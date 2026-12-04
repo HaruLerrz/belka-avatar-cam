@@ -10,7 +10,7 @@
 | 一次性臉部定位 | MediaPipe Tasks Vision 的 Web IMAGE mode | 圖片定位，產生固定座標資料；不開啟實體攝影機 |
 | 動畫 | WebGL renderer，優先驗證 Mesh Avatar Studio runtime | 真人照片分層與自然度是首個技術驗證項目 |
 | 動作控制 | 共用控制器＋renderer adapter | 待機、一次動作、toggle、幅度限制與平順轉換 |
-| 鏡頭輸出 | Python helper＋pyvirtualcam＋OBS Virtual Camera | Python 與原生套件隨 OS／CPU 架構打包 |
+| 鏡頭輸出 | Windows MF source＋原生 broker／Mac Camera Extension＋原生 producer | 原生元件與授權橋接隨 OS／CPU 架構打包 |
 | 高品質備料 | 可替換的一次性素材產生 adapter | 核對模型與偵測器授權後使用；播放不逐幀依賴大型生成模型 |
 
 先用既有引擎完成真人照片樣片，記錄可重用部分及差距。只有觀察到具體限制時才提出替換 renderer 的工程決策。
@@ -20,7 +20,7 @@
 1. 本機選圖 → EXIF 轉正／固定裁切 → canonical source 與 SHA-256。
 2. 偵測器 → 人臉與眼口區域 → 確定性的座標換算 → 分層／遮罩與 rig。
 3. 需要補素材時 → 生成 asset plan／遮罩工作包 → 驗證回覆 → 產生實際圖片 → 尺寸與幾何檢查 → 預覽確認。
-4. avatar 素材 → 動作控制器 → WebGL 離屏渲染 → 完整影格 → 有界 IPC → Python helper → 虛擬鏡頭。
+4. avatar 素材 → 動作控制器 → WebGL 離屏渲染 → 完整影格 → 有界 BVC1 IPC → 原生 broker／producer → 自有虛擬鏡頭。
 5. helper 回報本機裝置、影格尺寸、實際送幀與錯誤 → UI。Webex 是否收到畫面由目標應用實測確認。
 
 avatar 素材快取鍵包含 canonical source hash、模型版本、rig 版本與準備參數；版本不同時明確失效並重新準備。
@@ -48,14 +48,11 @@ avatar 素材快取鍵包含 canonical source hash、模型版本、rig 版本�
 
 ## 5. 平台與首次設定
 
-- 初版目標為 Windows x64、macOS 13+ arm64／x64。OS 與 CPU 架構由程式偵測。
-- pyvirtualcam 依賴已安裝的虛擬鏡頭後端。Mac 13+ 採 pyvirtualcam 0.14+／OBS 30+ 相容路徑，正式施工仍固定具體版本。
-- Mac 的一次性流程包含安裝 OBS、批准 Camera Extension、啟停一次虛擬鏡頭；之後可關閉 OBS，由 helper 供畫面。
-- 裝置不存在、尚未完成授權、裝置被占用、helper 架構不符應分開顯示；無法可靠判斷時明說並提供檢查步驟。
-- OBS 自己的輸出與 helper 不應同時占用同一 OBS 虛擬鏡頭。
-- Webex 的 Mac 虛擬鏡頭政策可能由組織控制；使用者在 Webex 是否可選裝置須先驗證，不能將本機送幀成功當作接收成功。
-- Python helper 必須是對應平台／架構的獨立資源，不依賴同學自行安裝 Python。Mac 簽章、公證與 helper 簽章列入發佈準備。
-- 不把 Linux 開發環境的建置或測試結果標成 Windows／Mac 實機通過。
+最新使用者決策取消一般使用者的 OBS 依賴，詳見 [原生鏡頭流程](native-camera-workflow.md)。Windows 11 x64 使用自有 CLSID 的 MF software source，安裝到受保護 Program Files；Windows 10 fallback 尚待實作。Mac 13+ arm64／x64 使用自有 source／sink Camera Extension、原生 producer 和 Electron Node-API 授權橋接；外層 App 必須正確簽章／公證並由本人批准。
+
+主程式只解析固定位置的自有元件，唯讀檢查不建立鏡頭或觸發權限。介面的明確安裝／啟用操作才開啟 OS 流程。Python＋pyvirtualcam 僅保留 `BELKA_SIMULATE=1` 或開發者明確指定 `BELKA_CAMERA_BACKEND=obs` 的原型測試；正式包不接受環境變數切回 OBS。
+
+本機發布、source 接收、Webex 顯示分開記錄。Webex 組織政策仍可能限制虛擬鏡頭；Mac 未取得真機時維持待驗證。
 
 ## 6. 生成式素材與授權
 

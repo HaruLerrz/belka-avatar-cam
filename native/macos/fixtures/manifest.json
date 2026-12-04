@@ -1,0 +1,38 @@
+{
+  "protocol": "BVC1",
+  "version": 1,
+  "sessionID": "11111111-2222-4333-8444-555555555555",
+  "origin": "Existing Python frame_protocol encoder; malformed fixtures are explicit byte mutations",
+  "files": [
+    {
+      "file": "valid-2x2.bvc1",
+      "bytes": 64,
+      "sha256": "def9ef55c175d91b6dca4d77b5a94707623841690cc751787a217068d5fcc0a3"
+    },
+    {
+      "file": "valid-stop.bvc1",
+      "bytes": 48,
+      "sha256": "8afa8f6c58c8479fcdf4a766f734ca328bdb12a7846613956f8ae342006102f4"
+    },
+    {
+      "file": "wrong-session.bvc1",
+      "bytes": 64,
+      "sha256": "89cfc356da829364a031232b8f71fe2de2ce5b07350db7a06400c3c3c458a452"
+    },
+    {
+      "file": "oversized-length.bvc1",
+      "bytes": 48,
+      "sha256": "e4bf17e250d3b0df62a1bf23b073f3ee891f6cddd4cf9885129a1a378a53f013"
+    },
+    {
+      "file": "nonzero-stop-metadata.bvc1",
+      "bytes": 48,
+      "sha256": "3214a75ccdf452e6dfd461dd9b3b719c90b5c665de329053684d78e8f0de1cf9"
+    },
+    {
+      "file": "truncated-frame.bvc1",
+      "bytes": 63,
+      "sha256": "bb6a0affb1c9800dc9bcacbb63df7b8f32b415eb3b60de04c180d12d265edca1"
+    }
+  ]
+}

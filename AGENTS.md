@@ -6,7 +6,7 @@
 - 最新使用者指示與 PR 已確認決策優先；發現文件矛盾時先處理仍可完成的部分，再提出會影響結果的具體問題。
 - 主要受眾為一般 Windows／Mac 使用者，日常流程須可用圖形介面完成。
 - 真人照片的動畫效果必須以樣片驗證；前端示範、插畫動畫與測試替身不可當成真人照片功能已完成。
-- 第一版共用 Electron／TypeScript／WebGL 核心，鏡頭橋接採打包的 Python helper 與 pyvirtualcam。先驗證可重用的動畫引擎。
+- 第一版共用 Electron／TypeScript／WebGL 核心。2026-12-04 使用者要求取消 OBS 安裝依賴，預設鏡頭改採自有 Windows MF／Mac Camera Extension；Python＋pyvirtualcam 僅保留為明確指定的開發原型。詳見 docs/native-camera-workflow.md。
 - 第一版自動分析照片，平常播放不依賴實體攝影機或 NVIDIA／CUDA。
 
 ## 2. 工程流程

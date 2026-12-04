@@ -9,16 +9,16 @@ export interface SourceMetadata {source_id:string;source_sha256:string;canonical
 export interface AvatarDocument {rig:Rig;assets:Record<string,Uint8Array>;sourceLabel:string;warnings:string[];seed:number;blinkEnabled:boolean;source:SourceMetadata;regions:readonly PhotoRegion[];composition?:{original:Uint8Array;mask:Uint8Array}}
 export interface SelectedPhoto {name:string;bytes:Uint8Array}
 export interface GeneratedInputs {portrait?:Uint8Array;person?:Uint8Array;background?:Uint8Array;closedEyes?:Uint8Array;sourceLabel:string;warnings:string[]}
-export interface Environment {platform:string;arch:string;appVersion:string;electronVersion:string;modelsReady:boolean;helperReady:boolean}
+export interface Environment {platform:string;arch:string;appVersion:string;electronVersion:string;modelsReady:boolean;helperReady:boolean;cameraBackend:'native-mf'|'native-cmio'|'simulated'|null}
 export interface OutputStatus {state:'stopped'|'starting'|'sending'|'stopping'|'error';message:string;details?:unknown}
-export type SetupSnapshot=import('./obs-setup.js').OBSSetupSnapshot;
+export type SetupSnapshot=import('./camera-backend.js').CameraSetupSnapshot;
 export interface BelkaBridge {
  environment():Promise<Environment>;clock():Promise<number>;restoreAvatar():Promise<AvatarDocument|null>;
  selectPhoto():Promise<SelectedPhoto|null>;markPhotoNeedsRepair(required:boolean):Promise<void>;saveCanonical(bytes:Uint8Array):Promise<{hash:string;width:number;height:number}>;
  setAvatar(document:AvatarDocument):Promise<void>;startOutput(settings:OutputSettings):Promise<void>;stopOutput():Promise<void>;
  action(action:Action):void;onAction(listener:(action:Action,atSeconds:number)=>void):()=>void;
  onOutputStatus(listener:(status:OutputStatus)=>void):()=>void;configureShortcuts(mapping:Record<Action,string>|null):Promise<string[]>;
- openSetup():Promise<void>;setupStatus():Promise<SetupSnapshot>;downloadSetup():Promise<SetupSnapshot>;launchSetup():Promise<SetupSnapshot>;onSetupProgress(listener:(snapshot:SetupSnapshot)=>void):()=>void;getOutputDocument():Promise<{document:AvatarDocument;settings:OutputSettings;fps:number}>;
+ setupStatus():Promise<SetupSnapshot>;launchSetup():Promise<SetupSnapshot>;onSetupProgress(listener:(snapshot:SetupSnapshot)=>void):()=>void;getOutputDocument():Promise<{document:AvatarDocument;settings:OutputSettings;fps:number}>;
  outputReady():void;outputError(message:string):void;
  reportAssetIssue(issue:'generated-alignment'|'closed-eyes-not-closed'):Promise<string>;copyInstructions():Promise<void>;exportWorkPackage():Promise<string|null>;importWorkPackage():Promise<GeneratedInputs|null>;
  importAssetFiles(files:readonly{name:string;bytes:Uint8Array}[]):Promise<GeneratedInputs>;

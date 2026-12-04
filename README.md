@@ -6,13 +6,13 @@
 
 第一版施工中，已有 Electron 桌面流程、本機照片定位與分層、固定原背景的 WebGL 動態、鍵盤控制、獨立隨機更新率、二進位鏡頭 helper 及 AI 工作包匯出／匯入。
 
-真人照片已留下 60 秒 software 樣片。Windows、Mac arm64、Mac x64 候選 ZIP 已產出；真正解壓後的 Windows 程式及內附依賴、模型、安裝橋接 9/9 通過。此機尚缺 OBS Virtual Camera，實際鏡頭及 Webex 接收仍待驗證。Mac 簽章、公證及實機仍待完成。這些進度尚未構成「Windows／Mac 全部可交付」驗收通過。
+真人照片已留下 60 秒 software 樣片，舊 OBS 原型的 Windows 套件測試有完整紀錄。依最新使用者決策，現在改為 Belka 自帶原生鏡頭，預設介面不再要求 OBS；原生版使用 `0.1.0-dev.2`，舊 `dev.1` ZIP 僅保留作原型證據。Windows 11 x64 原生元件正在本機建置與驗證；Mac 原生元件須在 Mac 完成編譯、簽章、公證與實測。這些進度尚未構成「Windows／Mac 全部可交付」驗收通過。
 
 ## 2. 日常流程
 
 1. 選一張清楚的單人頭肩照片，等待本機分析並看預覽。
 2. 需要補素材時，複製生成指令、把程式整理的工作包交給自己的 AI；將結果 ZIP 或整組 PNG＋JSON 拖回程式。
-3. 完成首次虛擬鏡頭設定後，按「開始輸出」，在 Webex 選擇 OBS Virtual Camera。
+3. 完成首次虛擬鏡頭設定後，按「開始輸出」，在 Webex 選擇 Belka Avatar Cam 鏡頭（Windows 名稱含 Windows Virtual Camera）。
 
 程式負責來源、尺寸、區域、檔案及 JSON 檢查。使用者不必手動組裝 rig 或編輯 JSON。人像與背景可分開提供；格式檢查成功後仍需確認新預覽。
 
@@ -20,7 +20,7 @@
 
 ## 3. 開發與建置
 
-需要 Node.js 22.12 以上，以及建置時使用的 Python 3.10 以上。一般使用者套件包含獨立 Python。
+需要 Node.js 22.12 以上，以及建置時使用的 Python 3.10 以上。原生使用者套件不要求 Python；Python 僅供開發封裝與舊原型測試。
 
 ```text
 npm ci
@@ -31,13 +31,13 @@ npm run test:helper
 npm run dev
 ```
 
-`npm run dev` 前可用 `node tools/package.mjs --prepare-runtime --target win32-x64` 準備 Windows 開發用鏡頭 runtime。模型由 Google 固定來源下載，驗證大小與 SHA-256，完成後可離線播放。
+Windows 原生元件以 `tools/build-native-windows.ps1` 建置，整合安裝程式以 `tools/build-camera-installer-windows.ps1` 建置；不執行安裝即可完成編譯、唯讀檢查與模擬通路測試。模型由 Google 固定來源下載，驗證大小與 SHA-256，完成後可離線播放。舊 Python 原型的測試 runtime 仍可用 `node tools/package.mjs --prepare-runtime --target win32-x64` 準備，但它不屬於新的正式輸出依賴。
 
 ```text
-node tools/package.mjs --target all
+node tools/package-native.mjs --target win32-x64
 ```
 
-產出 Windows x64、Mac Apple Silicon、Mac Intel 的各別候選 ZIP、雜湊及收據。各平台套件的存在與結構核對，須與實機及 Webex 驗收分開記錄。
+原生 Windows 封裝需要先完成原生元件及整合安裝程式建置，缺件時封裝直接失敗。Mac 需在 Mac 建置原生元件，使用 `tools/stage-native-macos.py` 組裝並簽署／公證合法外層 App；詳見原生平台文件。套件結構核對、OS 與 Webex 實測分開記錄。
 
 ## 4. 文件入口
 
@@ -47,7 +47,8 @@ node tools/package.mjs --target all
 | [使用流程與本輪決策](docs/first-version-workflow.md) | 照片、AI 工作包與更新率 |
 | [架構](docs/architecture.md) | 動畫核心及平台輸出 |
 | [設計規範](DESIGN.md) | 介面及鍵盤規則 |
-| [首次設定](docs/platform-setup.md) | 平台、OBS 與 Webex |
+| [首次設定](docs/platform-setup.md) | Belka 元件授權與 Webex |
+| [原生鏡頭決策](docs/native-camera-workflow.md) | 取消 OBS 依賴、平台範圍與證據界線 |
 | [照片驗證](docs/photo-feasibility.md) | 真人樣片、失敗紀錄及限制 |
 | [依賴來源與授權](docs/dependencies.md) | 固定版本、模型及散布邊界 |
 | [驗收](docs/acceptance.md) | 情境與證據等級 |

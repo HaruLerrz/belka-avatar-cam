@@ -172,3 +172,32 @@ test('independently chosen nonpreset 13 FPS is passed unchanged through the help
   await waitFor(() => camera.status.state === 'sending');
   await camera.stop();
 });
+
+test('native command mode keeps the lifecycle gate and explicit simulation evidence', async t => {
+  const path = await helperFixture(t, 'silent');
+  const events: VirtualcamStatus[] = [];
+  const camera = new VirtualcamSupervisor({
+    executablePath: pythonPath, prefixArguments: ['-u', path], backend: 'native-mf',
+    simulate: true, onStatus: status => events.push(status),
+    startupTimeoutMs: 3000, firstFrameTimeoutMs: 2000, receiptTimeoutMs: 2000, stopTimeoutMs: 150,
+  });
+  t.after(() => camera.stop());
+  await camera.start(config);
+  assert.equal(camera.status.state, 'starting');
+  camera.submitFrame(pixels);
+  await waitFor(() => camera.status.state === 'sending');
+  assert.equal(camera.status.evidence, 'simulated');
+  assert.equal(camera.status.details?.event, 'first_frame');
+  assert.ok(events.every(event => event.evidence === undefined || event.evidence === 'simulated'));
+  await camera.stop();
+  assert.equal(camera.stats.childPid, undefined);
+});
+
+test('native commands reject relative executable paths and control characters before spawning', () => {
+  assert.throws(() => new VirtualcamSupervisor({
+    executablePath: 'camera-host.exe', backend: 'native-mf', onStatus: () => {},
+  }), /完整路徑/);
+  assert.throws(() => new VirtualcamSupervisor({
+    executablePath: pythonPath, prefixArguments: ['bad\nargument'], backend: 'native-mf', onStatus: () => {},
+  }), /參數/);
+});

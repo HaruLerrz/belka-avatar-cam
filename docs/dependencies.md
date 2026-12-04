@@ -25,7 +25,7 @@
 
 來源根目錄為 `https://storage.googleapis.com/mediapipe-models/`。官方模型及使用限制以 [Face Landmarker 模型文件](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker/index) 與 [Image Segmenter 模型文件](https://ai.google.dev/edge/mediapipe/solutions/vision/image_segmenter/index) 為準；已核對 Google 官方 [Face Mesh V2 模型卡](https://storage.googleapis.com/mediapipe-assets/Model%20Card%20MediaPipe%20Face%20Mesh%20V2.pdf)、[BlazeFace 模型卡](https://storage.googleapis.com/mediapipe-assets/MediaPipe%20BlazeFace%20Model%20Card%20(Short%20Range).pdf)、[Blendshape V2 模型卡](https://storage.googleapis.com/mediapipe-assets/Model%20Card%20Blendshape%20V2.pdf) 與 [Multiclass Segmentation 模型卡](https://storage.googleapis.com/mediapipe-assets/Model%20Card%20Multiclass%20Segmentation.pdf) 所列 Apache-2.0；套件保存授權全文與四份原始模型卡。程式碼授權與模型條件分別記錄。模型分析只產生定位／遮罩，不能單獨證明真人動畫品質。
 
-## 3. Python helper 與原生 wheel
+## 3. 舊 OBS 原型的 Python helper 與原生 wheel
 
 | 元件 | 固定版本／來源 | 條款與用途 |
 | --- | --- | --- |
@@ -48,7 +48,7 @@
 - Mac 候選套件由 Windows 組裝 ZIP，保留 framework 與 Python 的符號連結及執行權限；外層 app 未由本專案簽章／公證。
 - 每個套件收據分開記錄結構檢查、OS 實測與 Webex 實測。跨平台檔案存在、CRC 通過與 CPU 架構匹配，皆不能代替實機啟動與鏡頭接收證據。
 - 本輪不新增付費遠端建置、不上傳私人照片、不自動安裝 OBS／修改系統權限，也不建立自訂攝影機驅動。
-## 5. OBS 首次設定下載核對
+## 5. 舊 OBS 原型首次設定下載核對
 
 `apps/desktop/obs-setup.ts` 只接受目前平台的固定來源，不接受 renderer 提供 URL 或檔名。下載與開啟安裝程式是兩個明確操作，下載尚未通過驗證時不啟用開啟按鈕。
 
@@ -61,3 +61,11 @@
 所有檔案來自 `https://github.com/obsproject/obs-studio/releases/download/33.0.3/`，與官方 release 的 checksum／GitHub asset digest 一致。Windows 額外要求 Authenticode Valid、發行者 `OBS Project, LLC` 與此固定版本證書指紋 `178EB178111547B52B3821A278653EEDC3E5B1F7`。Mac 程式路徑使用 codesign、OBS Team ID `2MMRE5MTB8` 與 Gatekeeper 評估；Mac 原生驗證仍待真機實測。
 
 官方 OBS 完整原始碼：[OBS-Studio-33.0.3-Sources.tar.gz](https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Sources.tar.gz)，SHA-256 `784879e4ce0c5cc69a34bb6ae0ed7f0a7c5fad59950ba04c3b43614f1df41a0c`。首次設定的下載器不啟用安裝程式的 silent 參數、不操作系統授權，也不將檔案登記存在當成鏡頭已實際送幀。
+
+## 6. 原生鏡頭版本
+
+`0.1.0-dev.2` 預設不散布或載入 OBS／pyvirtualcam／Python。Windows software media source 以 Microsoft Windows-Camera 固定 revision `626f8b19c5f367602f2e89c6b314573d3776c9df` 的 MIT sample 修改，保留授權全文；C++/WinRT 與 WIL 的固定版本、完整性與建置收據見 `tools/build-native-windows.ps1`。broker／source 使用靜態 CRT，避免使用者自行安裝開發工具。
+
+Mac Camera Extension／producer／host bridge 為依 Apple 官方介面撰寫的自有來源，不嵌入 OBS 的識別碼或二進位。正式 Mac 散布仍需有效的同團隊簽章、profile、公證與實機驗收，不能由 Windows ZIP 的結構檢查代替。
+
+前述第 3–5 節只記錄舊 OBS 原型及其保留的候選 ZIP。新原生套件的授權與輸入以個別封裝收據為準；專案自身授權仍待作者指定。

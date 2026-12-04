@@ -8,7 +8,7 @@ const api:BelkaBridge={
  action:action=>ipcRenderer.send('action',action),
  onAction:listener=>listen<{action:Action;atSeconds:number}>('action',event=>listener(event.action,event.atSeconds)),
  onOutputStatus:listener=>listen<OutputStatus>('output:status',listener),configureShortcuts:mapping=>ipcRenderer.invoke('shortcuts',mapping),
- openSetup:()=>ipcRenderer.invoke('setup:open'),setupStatus:()=>ipcRenderer.invoke('setup:status'),downloadSetup:()=>ipcRenderer.invoke('setup:download'),launchSetup:()=>ipcRenderer.invoke('setup:launch'),onSetupProgress:listener=>listen<SetupSnapshot>('setup:progress',listener),getOutputDocument:()=>ipcRenderer.invoke('output:document'),
+ setupStatus:()=>ipcRenderer.invoke('setup:status'),launchSetup:()=>ipcRenderer.invoke('setup:activate'),onSetupProgress:listener=>listen<SetupSnapshot>('setup:progress',listener),getOutputDocument:()=>ipcRenderer.invoke('output:document'),
  outputReady:()=>{const rect=document.getElementById('preview')!.getBoundingClientRect();ipcRenderer.send('output:ready',{width:innerWidth,height:innerHeight,frameWidth:rect.width,frameHeight:rect.height,x:rect.x,y:rect.y,dpr:devicePixelRatio});},outputError:message=>ipcRenderer.send('output:error',message),
  reportAssetIssue:issue=>ipcRenderer.invoke('assets:report-issue',issue),copyInstructions:()=>ipcRenderer.invoke('assets:copy-instructions'),exportWorkPackage:()=>ipcRenderer.invoke('assets:export'),
  importWorkPackage:()=>ipcRenderer.invoke('assets:import'),importAssetFiles:files=>ipcRenderer.invoke('assets:import-files',files)
