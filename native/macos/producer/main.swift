@@ -37,7 +37,7 @@ struct ProducerConfig {
         firstFrameTimeoutMS = try integer("--first-frame-timeout-ms", firstFrameTimeoutMS)
         reportIntervalMS = try integer("--report-interval-ms", reportIntervalMS)
         guard width >= 2, width <= 1280, width % 2 == 0, height >= 2, height <= 720, height % 2 == 0,
-              (7...24).contains(fps), [0,100,200].contains(bufferMS),
+              (CameraIdentity.minimumFPS...CameraIdentity.maximumFPS).contains(fps), [0,100,200].contains(bufferMS),
               (100...60000).contains(firstFrameTimeoutMS), (100...5000).contains(reportIntervalMS) else { throw BVCFailure("unsupported frame, rate, delay, or timeout") }
     }
 }

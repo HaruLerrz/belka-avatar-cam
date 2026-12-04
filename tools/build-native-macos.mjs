@@ -10,7 +10,7 @@ try {
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const source = join(root, 'native', 'macos');
 const argv = process.argv.slice(2);
-const booleanOptions = new Set(['check', 'preflight', 'compile', 'embed', 'sign', 'notarize', 'verify']);
+const booleanOptions = new Set(['check', 'preflight', 'compile', 'validate-api', 'verify-headers', 'embed', 'sign', 'notarize', 'verify']);
 const valueOptions = new Set(['arch', 'team-id', 'headers', 'out', 'app', 'identity', 'host-profile', 'extension-profile', 'build-version', 'keychain-profile']);
 const options = {};
 for (let i = 0; i < argv.length; i++) {
@@ -19,6 +19,35 @@ for (let i = 0; i < argv.length; i++) {
   if (booleanOptions.has(key)) options[key] = true;
   else if (valueOptions.has(key) && argv[i + 1] && !argv[i + 1].startsWith('--')) options[key] = argv[++i];
   else throw new Error(`Unknown or incomplete option: ${argv[i]}`);
+}
+const validationOnly = options['validate-api'] === true;
+if (validationOnly) {
+  for (const forbidden of ['compile', 'embed', 'sign', 'notarize', 'verify', 'app', 'team-id', 'identity', 'host-profile', 'extension-profile', 'keychain-profile'])
+    assert(!Object.hasOwn(options, forbidden), `--validate-api cannot be combined with --${forbidden}; validation is unsigned, never activated, and unshippable`);
+}
+const HEADER_PIN = Object.freeze({
+  electronVersion: '45.6.1',
+  url: 'https://artifacts.electronjs.org/headers/dist/v45.6.1/node-v45.6.1-headers.tar.gz',
+  sha256: 'd8770b151d5c252ba2808c19cca3caefc38e862df02bfba6b0b187e932127989',
+  bytes: 350612,
+  files: {
+    'config.gypi': '2959f247baee45aae567502e7b26cd7182e6cd13c14d9ff0ce1c82c237fb9f44',
+    'js_native_api.h': '239e46a0e9f74ded674fab6cd693e231a04b79732cdc044831f0b8b5307c569f',
+    'js_native_api_types.h': '4f19cb90d240765cc0961d92a1ee20f65fdc50db7de1ab0a5cb6bc227224e1a0',
+    'node_api.h': '2d4560831e525b47b060ec8a0864ab73993df9e20215ce9f0fe7b24cd31af32a',
+    'node_api_types.h': 'a25356630d3058f0a0c8937d9f297e9471e037fda58c2696d8a505c2bd99cb00',
+    'node_version.h': '56d10664836fccd6f411b573bc2386889318cd592b219995bf3fd582164e8f8a',
+  },
+});
+async function verifiedHeaders() {
+  assert(typeof options.headers === 'string' && options.headers.length > 0, '--headers must identify the pinned official Electron 45.6.1 include/node directory');
+  const directory = resolve(options.headers);
+  for (const [name, expected] of Object.entries(HEADER_PIN.files)) {
+    const path = join(directory, name), info = await lstat(path);
+    assert(info.isFile() && info.size <= 1024 * 1024, `Unexpected Electron header file: ${name}`);
+    assert(sha(await readFile(path)) === expected, `Pinned Electron header SHA-256 mismatch: ${name}`);
+  }
+  return { path: directory, ...HEADER_PIN, verification: 'PINNED_OFFICIAL_HEADER_FILES_MATCH' };
 }
 const config = JSON.parse(await readFile(join(source, 'camera-config.json'), 'utf8'));
 const pkg = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
@@ -54,6 +83,10 @@ async function check() {
   process.stdout.write(run(python, ['-B', join(source, 'tests', 'test_static.py')], { cwd: root }) + '\n');
   console.log(JSON.stringify({ check: 'macos-source-static', result: 'PASS', nativeCompile: 'NOT_RUN', activation: 'NOT_RUN', webex: 'NOT_RUN' }));
 }
+if (options['verify-headers']) {
+  console.log(JSON.stringify({ check: 'pinned-electron-headers', result: 'PASS', headers: await verifiedHeaders() }));
+  if (!['compile', 'validate-api', 'preflight', 'check', 'embed', 'sign', 'notarize', 'verify'].some(key => options[key])) process.exit(0);
+}
 if (options.check) {
   await check();
   if (![...booleanOptions].some(key => key !== 'check' && options[key])) process.exit(0);
@@ -66,19 +99,19 @@ const preflight = {
   clang: run('xcrun', ['--sdk', 'macosx', 'clang++', '--version']).split('\n')[0],
 };
 console.log(JSON.stringify({ preflight, result: 'SDK_AVAILABLE', nativeExecution: 'NOT_ESTABLISHED' }));
-if (options.preflight && !['compile', 'embed', 'sign', 'notarize', 'verify'].some(key => options[key])) process.exit(0);
-const team = options['team-id'];
-assert(typeof team === 'string' && /^[A-Z0-9]{10}$/.test(team), '--team-id must be an existing authorized Apple Developer Team ID');
+if (options.preflight && !['compile', 'validate-api', 'embed', 'sign', 'notarize', 'verify'].some(key => options[key])) process.exit(0);
+const team = validationOnly ? '' : options['team-id'];
+if (!validationOnly) assert(typeof team === 'string' && /^[A-Z0-9]{10}$/.test(team), '--team-id must be an existing authorized Apple Developer Team ID');
 const architecture = options.arch ?? process.arch;
 assert(['arm64', 'x64', 'all'].includes(architecture), '--arch must be arm64, x64, or all');
 assert(!(architecture === 'all' && options.app), 'Embed/sign one matching architecture per staged Electron app');
 const arches = architecture === 'all' ? ['arm64', 'x64'] : [architecture];
-const buildVersion = options['build-version'];
+const buildVersion = options['build-version'] ?? (validationOnly ? '1' : undefined);
 assert(typeof buildVersion === 'string' && /^\d{1,18}$/.test(buildVersion) && BigInt(buildVersion) > 0n, '--build-version must be an explicit increasing positive integer');
 const version = pkg.version.split('-')[0];
-const out = resolve(options.out ?? join(root, 'build', 'native-macos'));
+const out = resolve(options.out ?? join(root, 'build', validationOnly ? 'native-macos-validation' : 'native-macos'));
 assert(inside(join(root, 'build'), out), 'Output must be a new folder under this repository build/');
-const values = { TEAM_ID: team, VERSION: version, BUILD_VERSION: buildVersion };
+const values = { TEAM_ID: validationOnly ? 'UNSIGNED-VALIDATION' : team, VERSION: version, BUILD_VERSION: buildVersion };
 function render(text) {
   const result = text.replace(/@([A-Z_]+)@/g, (_, key) => {
     assert(Object.hasOwn(values, key), `Unknown template token ${key}`); return values[key];
@@ -86,7 +119,9 @@ function render(text) {
   assert(!/@[A-Z_]+@/.test(result), 'Unexpanded plist token');
   return result;
 }
-const receipt = { schemaVersion: 1, configuration: config, teamID: team, buildVersion, version, preflight,
+const receipt = { schemaVersion: 1, configuration: config, teamID: validationOnly ? null : team, buildVersion, version, preflight,
+  purpose: validationOnly ? 'UNSIGNED_API_VALIDATION_ONLY' : 'FORMAL_NATIVE_BUILD',
+  unshippable: validationOnly, signingEligible: !validationOnly,
   sourceGit: run('git', ['rev-parse', 'HEAD'], { cwd: root }),
   sourceDirty: run('git', ['status', '--porcelain'], { cwd: root }) !== '',
   nativeCompilation: 'NOT_RUN', nativeRuntime: 'NOT_RUN', activation: 'NOT_RUN', webex: 'NOT_RUN',
@@ -95,15 +130,12 @@ for (const file of [...await children(source), fileURLToPath(import.meta.url)].s
   receipt.sourceHashes[relative(root, file).split(sep).join('/')] = sha(await readFile(file));
 }
 await mkdir(dirname(out), { recursive: true });
-if (options.compile) {
+if (options.compile || validationOnly) {
+  const headerBinding = await verifiedHeaders();
   // Refuse to replace an earlier build/evidence directory.
   await mkdir(out, { recursive: false });
-  const headers = resolve(options.headers ?? '');
-  assert(options.headers && (await lstat(join(headers, 'node_api.h'))).isFile(), '--headers must identify include/node from the pinned official Electron headers');
-  const headerConfig = await readFile(join(headers, 'node_version.h'), 'utf8');
-  assert(/#define\s+NODE_MAJOR_VERSION\s+\d+/.test(headerConfig), 'Missing official Node/Electron header version');
-  // Only stable Node-API is used. The archive location/version is recorded; no unauthenticated network download happens here.
-  receipt.nodeAPIHeaders = { path: headers, nodeApiSHA256: sha(await readFile(join(headers, 'node_api.h'))), expectedElectron: config.electronVersion, provenance: 'developer-supplied-directory-must-be-verified-against-official-Electron-headers' };
+  const headers = headerBinding.path;
+  receipt.nodeAPIHeaders = headerBinding;
   for (const arch of arches) {
     const directory = join(out, arch), generated = join(directory, 'generated');
     await mkdir(generated, { recursive: true });
@@ -158,7 +190,8 @@ if (options.compile) {
     }
     receipt.targets.push({ arch, protocolExecution, binaries: binaryRecords });
   }
-  receipt.nativeCompilation = 'PASS';
+  receipt.nativeCompilation = validationOnly ? 'VALIDATION_ONLY_UNSHIPPABLE' : 'PASS';
+  if (validationOnly) receipt.validationCompilation = 'PASS';
 } else {
   assert((await lstat(out)).isDirectory(), '--out must identify a prior build from this tool');
   const candidates = (await readdir(out)).filter(name => /^BUILD-RECEIPT-\d+\.json$/.test(name)).sort().reverse();
@@ -314,10 +347,10 @@ if (app) {
     `Contents/Library/SystemExtensions/${config.extensionBundleID}.systemextension/Contents/MacOS/BelkaCameraExtension`,
   ]) receipt.stagedNativeFiles[part] = sha(await readFile(join(app, part)));
 }
-receipt.result = 'BUILD_OR_SIGNING_ONLY_NOT_A_NATIVE_RUNTIME_OR_WEBEX_ACCEPTANCE';
+receipt.result = validationOnly ? 'UNSIGNED_VALIDATION_ONLY_UNSHIPPABLE' : 'BUILD_OR_SIGNING_ONLY_NOT_A_NATIVE_RUNTIME_OR_WEBEX_ACCEPTANCE';
 await writeFile(join(out, `BUILD-RECEIPT-${Date.now()}.json`), JSON.stringify(receipt, null, 2));
 console.log(JSON.stringify({ out, result: receipt.result, nativeCompilation: receipt.nativeCompilation, signing: receipt.signing,
-  notarization: receipt.notarization, nativeRuntime: 'NOT_RUN', webex: 'NOT_RUN' }));
+  notarization: receipt.notarization, unshippable: validationOnly, purpose: receipt.purpose, nativeRuntime: 'NOT_RUN', webex: 'NOT_RUN' }));
 
 
 

@@ -18,7 +18,7 @@ Electron renderer 的最終 BGRA8 畫布
   → macOS 攝影機服務／Webex
 ```
 
-Producer 仍使用既有 session/request UUID、完整影格、receiver monotonic arrival time、0／100／200 ms 延遲與最多 8 個待選影格。輸入只接受偶數尺寸、最大 1280×720、緊密 BGRA8 與 7–24 FPS。原生 camera 格式固定為 1280×720 BGRA8；producer 以 CPU nearest-neighbor 等比例縮放及黑邊補齊，不裁切照片，透明像素明確合成到黑色。像素 pool 另設 4 個配置上限；queue 滿時丟棄這次輸出，不無限累積。
+Producer 仍使用既有 session/request UUID、完整影格、receiver monotonic arrival time、0／100／200 ms 延遲與最多 8 個待選影格。輸入只接受偶數尺寸、最大 1280×720、緊密 BGRA8 與 4–24 FPS。原生 camera 格式固定為 1280×720 BGRA8；producer 以 CPU nearest-neighbor 等比例縮放及黑邊補齊，不裁切照片，透明像素明確合成到黑色。像素 pool 另設 4 個配置上限；queue 滿時丟棄這次輸出，不無限累積。
 
 Extension 的 source／sink 採不同固定 UUID，producer 依裝置 UUID 與 stream direction 尋找 sink，不依賴裝置顯示名或 stream 排序。sink 僅授權 signing ID 為 `tw.belka.avatar-cam.producer` 且通過同一 Developer Team code requirement 的程序。此角色帳號中的 Security.framework 查驗仍須以 Mac 實測；若不支援則拒絕 producer，不退回接受任意寫入者。source 讀取端交由系統攝影機權限政策管理。
 

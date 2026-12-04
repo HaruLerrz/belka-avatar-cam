@@ -51,7 +51,7 @@ void belka_cmio_close(void) {
 int belka_cmio_open(int fps, char *error, size_t capacity) {
     @autoreleasepool {
         belka_cmio_close();
-        if (fps < 7 || fps > 24) return fail(error, capacity, "unsupported frame rate");
+        if (fps < 4 || fps > 24) return fail(error, capacity, "unsupported frame rate");
         std::vector<CMIOObjectID> devices;
         if (!ids(kCMIOObjectSystemObject, kCMIOHardwarePropertyDevices, devices)) return fail(error, capacity, "cannot enumerate camera entries");
         for (CMIOObjectID candidate : devices) {
