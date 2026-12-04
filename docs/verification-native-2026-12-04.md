@@ -72,3 +72,13 @@ Mac 的編譯、簽章／公證、真機與兩種 CPU 的會議接收驗證須�
 產品介面與說明已改為選擇名稱以「Belka Avatar Cam」開頭的鏡頭，Windows 後綴依系統語言顯示；內部 probe 的固定英文識別仍嚴格驗證。新的非桌面檢查66／66與型別／建置通過，紀錄為 `artifacts/local/localized-guidance-node-tests-20261204.log`。
 
 使用者後續明確要求暫不做 Webex 測試，因其正在遠端連回電腦；已停止 Webex 及桌面操作。後續只做來源修正、封裝與靜態／非 GUI 檢查，沒有再次啟動會議軟體或影像來源。Mac 編譯、簽章、公證及實機驗證仍維持未完成。
+
+## 8. 本地化新版封裝與暫停範圍
+
+新候選：`release/belka-avatar-cam-0.1.0-dev.2-native-20261204T144743Z-win32-x64.zip`，192,076,378 bytes，SHA256 `b24fdd9942c6a911432be1769b6db2b5eee72b0242745282e355400fd24d7135`，來源為乾淨 commit `406e38153e24ae8312d4c6ca304d21d94b1e3262`。
+
+靜態稽核37／37：`artifacts/local/native-package-audit/audit-20261204T145033Z.json`。137個來源檔、runtime／source maps、模型、原生元件、安裝程式實際內嵌資源與完整性皆核對通過；installer建置時的基底HEAD與封裝的乾淨commit分別記錄，實際sourceFiles SHA與封裝來源一致。
+
+新版已解壓但未開啟 App。broker／DLL與第7節真實接收成功的元件逐位元相同，不必重裝這台電腦的鏡頭。新installer只調整完成提示，沒有再次開啟安裝或更改Program Files／登錄。使用者暫停桌面／Webex測試後，只執行66項非GUI檢查、建置、封裝與靜態稽核。
+
+交付入口：`release/START-NATIVE-20261204T144743Z.md`；完整索引：`release/NATIVE-DELIVERY-20261204T144743Z.json`。Windows原生通路可供本機試用；Webex保留為依使用者要求暫不測試，Mac仍待建置／簽章／真機驗證，不能宣稱跨平台首版已全部驗收。
