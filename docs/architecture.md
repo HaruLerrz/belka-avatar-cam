@@ -32,7 +32,7 @@ avatar 素材快取鍵包含 canonical source hash、模型版本、rig 版本�
 - Node stream 的 chunk 不能當作完整影格。接收端依 header 與長度組裝，驗證不合法尺寸／長度，並限制最大記憶體。
 - 固定明確的像素格式，例如 BGRA8 或 RGB24；由 adapter 處理 channel order、alpha 合成與 Retina 尺寸。
 - 每次送往鏡頭的是完整畫面。若收到 dirty region，先更新完整 frame buffer。
-- 渲染與送幀各自計時。畫面未更新時，helper 仍按設定節奏送最近一張有效畫面。
+- 渲染與送幀各自計時。每次輸出由已驗證的 FPS 上下限獨立抽選目標值，同一設定交給離屏 renderer 與 helper；動畫按單調時間推進。畫面未更新時，helper 仍按設定節奏送最近一張有效畫面，統計新輸入幀與重複幀。
 - 關閉背景節流並驗證最小化行為；只在輸出期間維持必要渲染，停止後釋放資源。
 - 佇列採固定上限。預設選最新有效影格；啟用短緩衝時按時間戳選幀並淘汰過期資料。
 - 啟動握手區分 helper 已啟動、裝置已開啟、第一幀已送出、正在送幀。訊息具有 request/session ID，重試不重複啟動占用鏡頭。

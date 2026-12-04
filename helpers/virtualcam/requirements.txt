@@ -1,0 +1,3 @@
+# Native OBS backend. --simulate and protocol/lifecycle unit tests need stdlib only.
+pyvirtualcam==0.15.0
+numpy==2.2.6
