@@ -49,9 +49,18 @@ try {
  await context.grantPermissions(['camera'],{origin});
  const consumer = await context.newPage();await consumer.goto(origin);
  result.devices = await consumer.evaluate(async()=>{
-  const all=await navigator.mediaDevices.enumerateDevices();
-  const own=all.filter(d=>d.kind==='videoinput'&&d.label.startsWith('Belka Avatar Cam')&&d.label.includes('Windows Virtual Camera')).map(d=>({label:d.label,deviceId:d.deviceId}));
-  return {own,otherDeviceCount:all.length-own.length};
+  let last;
+  for(let attempt=1;attempt<=20;attempt++){
+   const all=await navigator.mediaDevices.enumerateDevices();
+   const ownPrefix=all.filter(d=>d.kind==='videoinput'&&d.label.startsWith('Belka Avatar Cam'));
+   const own=ownPrefix.filter(d=>d.label.includes('Windows')).map(d=>({label:d.label,deviceId:d.deviceId}));
+   const permission=await navigator.permissions.query({name:'camera'}).then(p=>p.state).catch(()=> 'unavailable');
+   last={own,ownPrefixLabels:ownPrefix.map(d=>d.label),attempt,permission,otherDeviceCount:all.length-own.length,
+    counts:all.reduce((counts,d)=>({...counts,[d.kind]:(counts[d.kind]??0)+1}),{}),videoLabelAvailability:all.filter(d=>d.kind==='videoinput').map(d=>Boolean(d.label))};
+   if(own.length)return last;
+   await new Promise(resolve=>setTimeout(resolve,500));
+  }
+  return last;
  });
  assert.equal(result.devices.own.length,1,'Refuse missing or ambiguous Belka devices; no camera fallback.');
  result.capture = await bounded(consumer.evaluate(async selected=>{

@@ -5,6 +5,7 @@ import path from 'node:path';
 import { promisify } from 'node:util';
 import { inspectWindowsCamera, nativeFilesPresent, resolveNativeCamera, type CameraLocations, type CameraSetupSnapshot, type NativeCameraCommand } from './camera-backend.js';
 import { verifiedCameraInstaller } from './camera-installer.js';
+import { cameraSelectionGuidance } from './camera-guidance.js';
 
 interface MacHostStatus { teamID: string; platform: string; state: string; hostBundleID: string; extensionBundleID: string; cameraName: string; extensionEmbedded: boolean; hostInApplications: boolean; activationState: string; requiresSystemApproval: boolean }
 interface MacRequestReceipt { state: string; operation: string; requestId: string; terminal: boolean; error?: { code: string; message: string } }
@@ -68,7 +69,7 @@ export function registerNativeSetup(options: NativeSetupOptions): { inspect: () 
     const { stdout } = await run('/usr/bin/systemextensionsctl', ['list'], { timeout: 5000, maxBuffer: 65536, encoding: 'utf8' });
     const line = stdout.split('\n').find(value => {const tokens=value.trim().split(/\s+/);return tokens.includes(info.teamID)&&tokens.includes(info.extensionBundleID)&&value.includes('[activated enabled]');});
     return emit({ state: line ? 'ready' : activationPending ? 'waiting-user-approval' : 'not-installed', backend: camera.backend, cameraName: camera.cameraName,
-      canInstall: !line && !activationPending, message: line ? 'Belka 鏡頭元件已啟用。開始輸出後，在 Webex 選擇「Belka Avatar Cam」。'
+      canInstall: !line && !activationPending, message: line ? 'Belka 鏡頭元件已啟用。'+cameraSelectionGuidance(camera.backend)
         : activationPending ? '請依 macOS 提示允許 Belka 鏡頭延伸功能，完成後按「重新檢查」。' : '第一次使用請按「啟用鏡頭元件」，並依 macOS 提示允許 Belka 鏡頭延伸功能。', details: { ...info, registered: Boolean(line) } });
   };
   const inspect = (): Promise<CameraSetupSnapshot> => {
