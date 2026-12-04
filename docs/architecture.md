@@ -1,0 +1,80 @@
+# 架構與選型
+
+狀態：工程設計；候選元件的單獨能力已查官方文件，完整組合尚待實作與目標平台驗證。
+
+## 1. 共用核心
+
+| 區塊 | 初版方向 | 邊界 |
+| --- | --- | --- |
+| 桌面介面與生命週期 | Electron＋TypeScript | 自訂快捷鍵、檔案選取、輸出狀態與 helper 管理 |
+| 一次性臉部定位 | MediaPipe Tasks Vision 的 Web IMAGE mode | 圖片定位，產生固定座標資料；不開啟實體攝影機 |
+| 動畫 | WebGL renderer，優先驗證 Mesh Avatar Studio runtime | 真人照片分層與自然度是首個技術驗證項目 |
+| 動作控制 | 共用控制器＋renderer adapter | 待機、一次動作、toggle、幅度限制與平順轉換 |
+| 鏡頭輸出 | Python helper＋pyvirtualcam＋OBS Virtual Camera | Python 與原生套件隨 OS／CPU 架構打包 |
+| 高品質備料 | 可替換的一次性素材產生 adapter | 核對模型與偵測器授權後使用；播放不逐幀依賴大型生成模型 |
+
+先用既有引擎完成真人照片樣片，記錄可重用部分及差距。只有觀察到具體限制時才提出替換 renderer 的工程決策。
+
+## 2. 資料流
+
+1. 本機選圖 → EXIF 轉正／固定裁切 → canonical source 與 SHA-256。
+2. 偵測器 → 人臉與眼口區域 → 確定性的座標換算 → 分層／遮罩與 rig。
+3. 需要補素材時 → 生成 asset plan／遮罩工作包 → 驗證回覆 → 產生實際圖片 → 尺寸與幾何檢查 → 預覽確認。
+4. avatar 素材 → 動作控制器 → WebGL 離屏渲染 → 完整影格 → 有界 IPC → Python helper → 虛擬鏡頭。
+5. helper 回報本機裝置、影格尺寸、實際送幀與錯誤 → UI。Webex 是否收到畫面由目標應用實測確認。
+
+avatar 素材快取鍵包含 canonical source hash、模型版本、rig 版本與準備參數；版本不同時明確失效並重新準備。
+
+## 3. 畫面輸出與程序通訊
+
+- 初版沿用 WebGL 的 GPU 渲染，透過 Electron offscreen bitmap 取得畫面。GPU 到 CPU 的複製成本列入量測。
+- 使用二進位 buffer 傳遞影格，避免逐幀 PNG／base64。協定需記錄版本、序號、時間戳、寬高、像素格式、stride 與 payload 長度。
+- Node stream 的 chunk 不能當作完整影格。接收端依 header 與長度組裝，驗證不合法尺寸／長度，並限制最大記憶體。
+- 固定明確的像素格式，例如 BGRA8 或 RGB24；由 adapter 處理 channel order、alpha 合成與 Retina 尺寸。
+- 每次送往鏡頭的是完整畫面。若收到 dirty region，先更新完整 frame buffer。
+- 渲染與送幀各自計時。畫面未更新時，helper 仍按設定節奏送最近一張有效畫面。
+- 關閉背景節流並驗證最小化行為；只在輸出期間維持必要渲染，停止後釋放資源。
+- 佇列採固定上限。預設選最新有效影格；啟用短緩衝時按時間戳選幀並淘汰過期資料。
+- 啟動握手區分 helper 已啟動、裝置已開啟、第一幀已送出、正在送幀。訊息具有 request/session ID，重試不重複啟動占用鏡頭。
+- stdout 僅供結構化 helper 回覆，診斷走 stderr。停止含逾時與有界清理，退出後檢查 helper 已結束。
+- IPC 數值、檔案與動作指令須驗證；renderer 透過有限 preload API 使用原生功能，保持 context isolation。
+
+## 4. 鍵盤與動畫
+
+- Electron globalShortcut 用於背景一次動作／toggle；不能假設它提供全域 keyup。
+- 註冊失敗時顯示衝突並可改鍵；保留系統常用快捷鍵。退出或停用控制時解除註冊。
+- 動作控制與輸出生命週期分離；手動姿態按明確優先序和待機動作合成，完成後平順回到待機。
+- 開發測試使用固定 seed；日常運行可改 seed。平滑、幅度與事件間隔由同一設定來源提供。
+
+## 5. 平台與首次設定
+
+- 初版目標為 Windows x64、macOS 13+ arm64／x64。OS 與 CPU 架構由程式偵測。
+- pyvirtualcam 依賴已安裝的虛擬鏡頭後端。Mac 13+ 採 pyvirtualcam 0.14+／OBS 30+ 相容路徑，正式施工仍固定具體版本。
+- Mac 的一次性流程包含安裝 OBS、批准 Camera Extension、啟停一次虛擬鏡頭；之後可關閉 OBS，由 helper 供畫面。
+- 裝置不存在、尚未完成授權、裝置被占用、helper 架構不符應分開顯示；無法可靠判斷時明說並提供檢查步驟。
+- OBS 自己的輸出與 helper 不應同時占用同一 OBS 虛擬鏡頭。
+- Webex 的 Mac 虛擬鏡頭政策可能由組織控制；使用者在 Webex 是否可選裝置須先驗證，不能將本機送幀成功當作接收成功。
+- Python helper 必須是對應平台／架構的獨立資源，不依賴同學自行安裝 Python。Mac 簽章、公證與 helper 簽章列入發佈準備。
+- 不把 Linux 開發環境的建置或測試結果標成 Windows／Mac 實機通過。
+
+## 6. 生成式素材與授權
+
+- schemas/asset-plan.schema.json 是準備階段的工作單契約，不是 Mesh Avatar Studio rig 格式，也不是圖片生成模型的回覆格式。
+- 座標與遮罩由程式準備；AI 引用固定 region ID。精確位置需要修正時進入可覆核流程。
+- Schema 檢查型別、允許值與結構；來源等值、ID 唯一、檔案存在、圖片尺寸、hash、遮罩與幾何一致性由程式另驗。
+- 圖片生成成功須有實際檔案回執；工作單 ready 僅描述規劃狀態。
+- Mesh Avatar Studio 的官方流程有選用專有圖像生成的部分；此專案基礎備料流程不得默默啟用該服務。
+- LivePortrait 可作一次性備料候選，但原套件內 InsightFace 預訓練權重有非商業研究限制；採替代偵測器與權重時逐項核對。
+- pyvirtualcam 採 GPL-2.0，Electron／候選 renderer 的授權分別記錄；不得將全部依賴概括標成 MIT。
+
+## 7. 已查官方來源
+
+- [MediaPipe Face Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker?tab=Web)
+- [Mesh Avatar Studio](https://github.com/shinshin86/mesh-avatar-studio)：官方目標為插畫，真人照片效果需本專案驗證。
+- [Mesh rig 欄位](https://github.com/shinshin86/mesh-avatar-studio/blob/main/docs/rig-fields.md)／[素材格式](https://github.com/shinshin86/mesh-avatar-studio/blob/main/docs/format.md)
+- [Electron 全域快捷鍵](https://www.electronjs.org/docs/latest/api/global-shortcut)／[離屏渲染](https://www.electronjs.org/docs/latest/tutorial/offscreen-rendering)／[背景節流](https://www.electronjs.org/docs/latest/api/browser-window)
+- [pyvirtualcam](https://github.com/letmaik/pyvirtualcam)／[OBS 虛擬鏡頭設定](https://obsproject.com/kb/virtual-camera-troubleshooting)
+- [Webex Mac 虛擬鏡頭政策](https://help.webex.com/en-us/article/njflt38/Configure-virtual-cameras-for-calls-and-meetings-in-Control-Hub)
+- [LivePortrait](https://github.com/KlingAIResearch/LivePortrait)／[授權](https://github.com/KlingAIResearch/LivePortrait/blob/main/LICENSE)／[MediaPipe 替代分支](https://github.com/kijai/ComfyUI-LivePortraitKJ)
+
+以上來源用於確認候選元件能力；版本變更與本專案整合結果需於施工紀錄更新。

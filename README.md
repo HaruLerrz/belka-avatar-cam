@@ -1,2 +1,39 @@
 # belka-avatar-cam
-Cross-platform photo avatars with keyboard control and virtual camera output
+
+把一張本人照片準備成可用鍵盤操控、能持續播放自然待機動作的 avatar，並透過虛擬攝影機提供給 Webex 等桌面會議軟體。
+
+## 1. 目前狀態
+
+目前是需求、架構、資料契約與第一階段施工工單。應用程式與安裝包尚未完成，Windows、macOS 和 Webex 的實機相容性尚待驗證。
+
+使用目標是「選照片 → 預覽 → 開始輸出」。第一次安裝由程式引導完成必要的虛擬攝影機設定；日常使用應不需要終端機、手動調整 OBS 場景或編輯 JSON。
+
+## 2. 已確認需求
+
+1. 從一張真人照片自動準備小幅臉部及上半身動畫。
+2. 鍵盤即可觸發動作，Webex 在前景時仍能控制。
+3. 提供低解析度、低幀率及有界的可選影像緩衝。
+4. 無操作時持續眨眼、呼吸和小幅姿態活動。
+5. 必要的生成式素材處理具有 prompt、結構化資料、驗證與匯入流程。
+6. 優先使用開源程式與授權相容的模型，降低 Windows／Mac 使用門檻。
+
+支援目標：Windows x64、macOS Apple Silicon、macOS Intel；macOS 初版以 13 以上為基準。這是待驗證的支援範圍。
+
+## 3. 文件入口
+
+| 文件 | 用途 |
+| --- | --- |
+| [產品規格](docs/product-spec.md) | 五項需求、操作流程與品質限制 |
+| [架構](docs/architecture.md) | 共用動畫核心、平台輸出與資料流 |
+| [設計規範](DESIGN.md) | 繁體中文介面、鍵盤、狀態與視覺規則 |
+| [驗收](docs/acceptance.md) | 測試情境、證據及平台狀態 |
+| [第一階段工單](docs/work-orders/0001-bootstrap-and-feasibility.md) | Codex 施工背景、範圍與交付要求 |
+| [AI 素材規劃 prompt](prompts/asset-plan.zh-TW.md) | 可由程式填入的工作包模板 |
+| [回覆 Schema](schemas/asset-plan.schema.json) | AI 工作單的格式約束 |
+| [契約範例](examples/asset-plan.example.json) | 合成測試資料，非真人分析結果 |
+
+## 4. 資料與授權
+
+照片、私人 avatar 素材及本機診斷資料存放在使用者資料目錄，預設於本機處理。模型與執行元件應快取，準備完成後的播放流程應可離線運行。
+
+各開源依賴與模型權重須分別核對來源、版本、授權與散布條件；正式散布前完成相依清單及專案授權。此階段尚未發佈可安裝版本。
