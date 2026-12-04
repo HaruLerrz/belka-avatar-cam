@@ -22,7 +22,7 @@ class StaticMacSource(unittest.TestCase):
         self.assertEqual(config['hostBundleID'], 'tw.belka.avatar-cam')
         self.assertEqual(config['extensionBundleID'], config['hostBundleID'] + '.camera-extension')
         self.assertEqual(config['cameraName'], 'Belka Avatar Cam')
-        self.assertEqual((config['minimumFPS'], config['maximumFPS']), (7, 24))
+        self.assertEqual((config['minimumFPS'], config['maximumFPS']), (4, 24))
         values = [config[k] for k in ('deviceUUID', 'sourceUUID', 'sinkUUID')]
         self.assertEqual(len(set(values)), 3)
         self.assertNotIn('7626645E-4425-469E-9D8B-97E0FA59AC75', values)
