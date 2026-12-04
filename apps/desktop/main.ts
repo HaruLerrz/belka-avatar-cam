@@ -1,11 +1,12 @@
-import { app, BrowserWindow, ipcMain, protocol, net, dialog, nativeImage, globalShortcut, shell, powerSaveBlocker } from 'electron';
+import { app, BrowserWindow, ipcMain, protocol, net, dialog, nativeImage, globalShortcut, powerSaveBlocker } from 'electron';
 import { readFile, writeFile, mkdir, access, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createHash, randomInt } from 'node:crypto';
 import { registerAssetWorkflow } from './asset-workflow.js';
-import { registerOBSSetup } from './obs-setup.js';
+import { registerNativeSetup } from './native-setup.js';
+import { nativeFilesPresent } from './camera-backend.js';
 import { VirtualcamSupervisor } from './virtualcam-supervisor.js';
 import { ACTIONS, PRESETS, type Action, type AvatarDocument, type OutputSettings, type OutputStatus } from './shared.js';
 
@@ -15,6 +16,7 @@ let mainWindow:BrowserWindow|null=null, outputWindow:BrowserWindow|null=null;
 let avatar:AvatarDocument|null=null, outputSettings:OutputSettings={quality:'standard',bufferMs:0,fpsMin:10,fpsMax:18};
 let selectedFps=15, generation=0, cancelReady:(()=>void)|undefined, stopPromise:Promise<void>|undefined;
 let canonicalSource:{png:Uint8Array;metadata:AvatarDocument['source'];goal?:'eyelids'|'photo-repair'}|null=null;
+let nativeSetup:ReturnType<typeof registerNativeSetup>|undefined;
 let supervisor:VirtualcamSupervisor|undefined, powerBlock:number|undefined, closing=false, starting=false;
 let outputStatus:OutputStatus={state:'stopped',message:'尚未開始輸出'};
 const root=app.getAppPath();
@@ -91,12 +93,18 @@ async function startOutput(requested:OutputSettings):Promise<void>{
  if(starting||outputWindow)throw new Error('鏡頭正在處理上一個操作，請稍候。');
  if(!avatar)throw new Error('請先選擇照片，完成預覽。');
  const settings=validateSettings(requested);
- if(!existsSync(pythonPath)||!existsSync(helperPath))throw new Error('鏡頭元件尚未備妥。請使用包含鏡頭元件的完整安裝包。');
+ const simulate=!app.isPackaged&&process.env.BELKA_SIMULATE==='1';
+ const legacy=!app.isPackaged&&process.env.BELKA_CAMERA_BACKEND==='obs';
+ let nativeCommand=nativeSetup?.command();
+ if(simulate||legacy){if(!existsSync(pythonPath)||!existsSync(helperPath))throw new Error('開發測試所需的 Python 鏡頭元件尚未備妥。');}
+ else if(!nativeCommand||!nativeFilesPresent(nativeCommand))throw new Error('這個版本缺少 Belka 原生鏡頭元件，請使用完整安裝包。');
  const current=++generation;starting=true;outputSettings=settings;selectedFps=randomInt(settings.fpsMin,settings.fpsMax+1);
  const ensureCurrent=():void=>{if(current!==generation||closing)throw new Error('已停止啟動鏡頭。');};
  try{
  await supervisor?.stop();ensureCurrent();
- supervisor=new VirtualcamSupervisor({pythonPath,helperPath,simulate:!app.isPackaged&&process.env.BELKA_SIMULATE==='1',onStatus:value=>{
+ if(!simulate&&!legacy){const setup=await nativeSetup!.inspect();ensureCurrent();if(setup.state!=='ready')throw new Error(setup.message);nativeCommand=nativeSetup!.command();if(!nativeCommand||!nativeFilesPresent(nativeCommand))throw new Error('Belka 鏡頭元件已變更，請重新檢查後再開始。');}
+ const launchOptions=simulate||legacy?{pythonPath,helperPath}:{executablePath:nativeCommand!.executablePath,backend:nativeCommand!.backend};
+ supervisor=new VirtualcamSupervisor({...launchOptions,simulate,onStatus:value=>{
    if(current!==generation)return;
    status({...value,details:{...value.details,targetFps:selectedFps}});
    if(value.state==='error'){if(outputWindow&&!outputWindow.isDestroyed())outputWindow.destroy();outputWindow=null;releasePower();}
@@ -163,9 +171,9 @@ app.whenReady().then(async()=>{
    const eyeMask=prepared?.assets['eye-edit-mask.png'];
    return prepared&&eyeMask&&prepared.composition?{...canonicalSource,regions:prepared.regions.map(({region_id,box,polygon})=>({region_id,box,polygon})),masks:{'eye-edit-mask.png':eyeMask,'motion-mask.png':prepared.composition.mask}}:canonicalSource;
  }});
- registerOBSSetup({getWindow:()=>mainWindow});
+ nativeSetup=registerNativeSetup({getWindow:()=>mainWindow,canChange:()=>!starting&&!outputWindow,locations:{platform:process.platform,arch:process.arch,packaged:app.isPackaged,root,resourcesPath:process.resourcesPath,...(process.env.ProgramFiles?{programFiles:process.env.ProgramFiles}:{})}});
  ipcMain.handle('clock',event=>{if(event.sender!==mainWindow?.webContents&&event.sender!==outputWindow?.webContents)throw new Error('無效來源');return Number(process.hrtime.bigint()/1000n)/1e6;});
- ipcMain.handle('environment',event=>{fromMain(event);return {platform:process.platform,arch:process.arch,appVersion:app.getVersion(),electronVersion:process.versions.electron,modelsReady:existsSync(path.join(modelRoot,'face_landmarker.task'))&&existsSync(path.join(modelRoot,'selfie_multiclass_256x256.tflite')),helperReady:existsSync(pythonPath)&&existsSync(helperPath)};});
+ ipcMain.handle('environment',event=>{fromMain(event);return {platform:process.platform,arch:process.arch,appVersion:app.getVersion(),electronVersion:process.versions.electron,modelsReady:existsSync(path.join(modelRoot,'face_landmarker.task'))&&existsSync(path.join(modelRoot,'selfie_multiclass_256x256.tflite')),helperReady:!app.isPackaged&&(process.env.BELKA_SIMULATE==='1'||process.env.BELKA_CAMERA_BACKEND==='obs')?existsSync(pythonPath)&&existsSync(helperPath):nativeFilesPresent(nativeSetup?.command()??null),cameraBackend:!app.isPackaged&&process.env.BELKA_SIMULATE==='1'?'simulated':nativeSetup?.command()?.backend??null};});
  ipcMain.handle('avatar:restore',event=>{fromMain(event);return avatar;});
  ipcMain.handle('photo:mark-repair',(event,required:unknown)=>{fromMain(event);if(typeof required!=='boolean'||!canonicalSource)throw new Error('請先選擇照片。');canonicalSource={...canonicalSource,goal:required?'photo-repair':'eyelids'};});
  ipcMain.handle('photo:select',async event=>{
@@ -199,7 +207,6 @@ app.whenReady().then(async()=>{
    }
    return failures;
  });
- ipcMain.handle('setup:open',event=>{fromMain(event);return shell.openExternal('https://obsproject.com/download');});
  mainWindow=new BrowserWindow({width:1100,height:850,minWidth:540,minHeight:480,show:process.env.BELKA_SMOKE!=='1',title:'Belka Avatar Cam',backgroundColor:'#07080A',webPreferences:{preload:path.join(root,'dist','preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,backgroundThrottling:false}});
  secureWindow(mainWindow);mainWindow.on('closed',()=>{mainWindow=null;app.quit();});
  await mainWindow.loadURL('belka://app/');

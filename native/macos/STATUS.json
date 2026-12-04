@@ -1,0 +1,15 @@
+{
+  "status": "SOURCE_ONLY_UNCOMPILED_UNVERIFIED",
+  "nativeMacBuild": "not-run-no-macos-host-or-sdk",
+  "signing": "not-run-no-authorized-identity",
+  "systemExtensionActivation": "not-run",
+  "webexCapture": "not-run",
+  "note": "Static checks and protocol fixtures do not establish compilation, installation, publishing, capture, or Webex compatibility.",
+  "portableChecks": {
+    "result": "PASS",
+    "staticTestCount": 6,
+    "platform": "Windows x64",
+    "evidence": "artifacts/local/native-macos-source/20261204T120508Z/evidence.json",
+    "meaning": "plist/protocol/cache/source checks only; no Swift compilation or Mac execution"
+  }
+}

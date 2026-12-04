@@ -12,6 +12,7 @@ const message=(error:unknown):string=>{const value=error instanceof Error?error.
 let offset=0;const now=():number=>performance.now()/1000+offset;
 async function calibrateClock():Promise<void>{let best=Infinity;for(let i=0;i<3;i++){const before=performance.now(),remote=await window.belka.clock(),after=performance.now();if(after-before<best){best=after-before;offset=remote-(before+after)/2000;}}}
 let currentDocument:AvatarDocument|null=null,currentSource:HTMLCanvasElement|null=null;
+let setupCanInstall=false;
 let preparing=false,hasSource=false,preparationToken=0,outputState:OutputStatus['state']='stopped',paused=false,frameRate=15;
 let engine:MeshAvatar|undefined,timer:ReturnType<typeof setInterval>|undefined,motion:MotionController|undefined,releaseUrls:(()=>void)|undefined;
 const stage=element<HTMLCanvasElement>('preview'),stageContext=context(stage);
@@ -63,6 +64,7 @@ async function mount(documentData:AvatarDocument,width:number,height:number,fps:
 }
 function setButtons():void{
  const ready=Boolean(currentDocument)&&!preparing;
+ element<HTMLButtonElement>('launch-setup').disabled=!setupCanInstall||!['stopped','error'].includes(outputState);
  element<HTMLButtonElement>('select-photo').disabled=preparing||!['stopped','error'].includes(outputState);
  element('cancel-preparation').hidden=!preparing;
  element<HTMLButtonElement>('output').disabled=preparing||(!ready&&!['starting','sending'].includes(outputState))||outputState==='stopping';
@@ -166,14 +168,14 @@ async function start():Promise<void>{
  element('quality').addEventListener('change',()=>{const preset=PRESETS[element<HTMLSelectElement>('quality').value as Quality];element<HTMLInputElement>('fps-min').value=String(preset.min);element<HTMLInputElement>('fps-max').value=String(preset.max);stage.width=preset.width;stage.height=preset.height;draw();});
 
  function showSetup(snapshot:Awaited<ReturnType<typeof window.belka.setupStatus>>):void{
-   element('setup-status').textContent=snapshot.message+(snapshot.state==='downloading'&&snapshot.totalBytes?' '+Math.floor(snapshot.receivedBytes/snapshot.totalBytes*100)+'%':'');
-   element<HTMLButtonElement>('download-setup').disabled=['checking','downloading','verifying'].includes(snapshot.state);
-   element<HTMLButtonElement>('launch-setup').disabled=snapshot.state!=='ready'&&snapshot.state!=='installer-opened';
+   element('setup-status').textContent=snapshot.message;
+   setupCanInstall=snapshot.canInstall;setButtons();
+   element<HTMLButtonElement>('launch-setup').textContent=snapshot.backend==='native-cmio'?'啟用鏡頭元件':'安裝鏡頭元件';
+   element('webex-note').textContent='開始輸出後，在 Webex 選擇「'+snapshot.cameraName+'」。';
  }
  window.belka.onSetupProgress(showSetup);void window.belka.setupStatus().then(showSetup).catch(error=>{element('setup-status').textContent=message(error);});
- element('download-setup').addEventListener('click',()=>void window.belka.downloadSetup().then(showSetup).catch(error=>{element('setup-status').textContent=message(error);}));
+ element('check-setup').addEventListener('click',()=>void window.belka.setupStatus().then(showSetup).catch(error=>{element('setup-status').textContent=message(error);}));
  element('launch-setup').addEventListener('click',()=>void window.belka.launchSetup().then(showSetup).catch(error=>{element('setup-status').textContent=message(error);}));
- element('open-setup').addEventListener('click',()=>void window.belka.openSetup());
  element('copy-instructions').addEventListener('click',()=>void window.belka.copyInstructions().then(()=>{element('asset-status').textContent='指令已複製。請搭配工作包附件交給自己的 AI。';}).catch(error=>{element('asset-status').textContent=message(error);}));
  element('export-package').addEventListener('click',()=>void window.belka.exportWorkPackage().then(name=>{if(name)element('asset-status').textContent='工作包已儲存：'+name;}).catch(error=>{element('asset-status').textContent=message(error);}));
  element('import-package').addEventListener('click',()=>void importPackage());

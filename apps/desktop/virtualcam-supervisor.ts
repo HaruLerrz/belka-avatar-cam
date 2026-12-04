@@ -16,9 +16,7 @@ export interface VirtualcamStatus {
   details?: Record<string, unknown>;
 }
 export interface VirtualcamConfig { width: number; height: number; fps: number; bufferMs: BufferDelayMs }
-export interface VirtualcamOptions {
-  pythonPath: string;
-  helperPath: string;
+interface SupervisorOptions {
   onStatus: (status: VirtualcamStatus) => void;
   /** Development only. Every receipt/status remains explicitly simulated. */
   simulate?: boolean;
@@ -26,6 +24,24 @@ export interface VirtualcamOptions {
   firstFrameTimeoutMs?: number;
   receiptTimeoutMs?: number;
   stopTimeoutMs?: number;
+}
+/** Legacy development backend; retained for the recorded OBS prototype. */
+export interface VirtualcamOptions extends SupervisorOptions {
+  pythonPath: string;
+  helperPath: string;
+}
+export type NativeCameraBackend = 'native-mf' | 'native-cmio';
+/** Trusted main-process command. No renderer-supplied executable or arguments. */
+export interface NativeVirtualcamOptions extends SupervisorOptions {
+  executablePath: string;
+  prefixArguments?: readonly string[];
+  backend: NativeCameraBackend;
+}
+interface ResolvedOptions extends Required<SupervisorOptions> {
+  executablePath: string;
+  prefixArguments: readonly string[];
+  requiredFiles: readonly string[];
+  backend: 'obs' | NativeCameraBackend;
 }
 interface Deferred<T> {
   promise: Promise<T>;
@@ -76,6 +92,15 @@ interface Run {
 }
 const MAX_RECEIPT_CHARS = 16384;
 const MAX_DIAGNOSTIC_CHARS = 8192;
+const WINDOWS_ERRORS: Readonly<Record<string, string>> = {
+  registration_required: 'Belka 鏡頭元件尚未完成安裝，請在下方安裝或重新檢查。',
+  installer_required: '請使用 Belka 的整合安裝程式完成鏡頭元件設定。',
+  camera_unavailable: '無法啟動 Belka 鏡頭，請檢查系統攝影機權限，停止其他 Belka 輸出後重試。',
+  unsupported_platform: '這一版 Belka 原生鏡頭需要 Windows 11 x64。',
+  first_frame_timeout: '鏡頭尚未收到完整畫面，請停止後重新開始。',
+  protocol_error: '鏡頭影格通訊格式不符，請重新開啟 Belka；若再次發生，請保留診斷資訊。',
+  pipe_unavailable: 'Belka 鏡頭連線無法建立，請停止其他 Belka 輸出後重試。',
+};
 const EVENTS = new Set(['helper_started', 'device_opened', 'first_frame', 'frames', 'error', 'stopped']);
 function numeric(value: unknown): value is number { return typeof value === 'number' && Number.isFinite(value); }
 function count(value: unknown): value is number { return numeric(value) && Number.isSafeInteger(value) && value >= 0; }
@@ -94,13 +119,22 @@ function validateConfig(config: VirtualcamConfig): void {
  * The caller supplies trusted main-process runtime paths. Never expose paths or spawn arguments in preload.
  */
 export class VirtualcamSupervisor {
-  private readonly options: Required<Omit<VirtualcamOptions, 'onStatus'>> & Pick<VirtualcamOptions, 'onStatus'>;
+  private readonly options: ResolvedOptions;
   private current: Run | undefined;
   private lastStatus: VirtualcamStatus = { state: 'stopped', message: '尚未開始輸出。' };
-  constructor(options: VirtualcamOptions) {
-    if (!isAbsolute(options.pythonPath) || !isAbsolute(options.helperPath)) throw new Error('Python 與 helper 必須使用完整路徑。');
+  constructor(options: VirtualcamOptions | NativeVirtualcamOptions) {
+    const legacy = 'pythonPath' in options;
+    const executablePath = legacy ? options.pythonPath : options.executablePath;
+    const prefixArguments = legacy ? ['-u', options.helperPath] : [...(options.prefixArguments ?? [])];
+    const requiredFiles = legacy ? [executablePath, options.helperPath] : [executablePath];
+    if (requiredFiles.some(file => !isAbsolute(file))) throw new Error('鏡頭執行元件必須使用完整路徑。');
+    if (prefixArguments.length > 16 || prefixArguments.some(arg => typeof arg !== 'string' || arg.length > 4096 || /[\x00-\x1f]/.test(arg))) {
+      throw new Error('鏡頭執行參數無效。');
+    }
+    if (!legacy && !['native-mf', 'native-cmio'].includes(options.backend)) throw new Error('不支援的原生鏡頭後端。');
     this.options = {
-      ...options, simulate: options.simulate ?? false,
+      ...options, executablePath, prefixArguments, requiredFiles,
+      backend: legacy ? 'obs' : options.backend, simulate: options.simulate ?? false,
       startupTimeoutMs: options.startupTimeoutMs ?? 10000,
       firstFrameTimeoutMs: options.firstFrameTimeoutMs ?? 10000,
       receiptTimeoutMs: options.receiptTimeoutMs ?? 3500,
@@ -152,16 +186,16 @@ export class VirtualcamSupervisor {
   }
   private async launch(run: Run): Promise<void> {
     try {
-      const files = await Promise.all([stat(this.options.pythonPath), stat(this.options.helperPath)]);
-      if (files.some(file => !file.isFile())) throw new Error('Python 或 helper 路徑不是可執行檔案。');
+      const files = await Promise.all(this.options.requiredFiles.map(file => stat(file)));
+      if (files.some(file => !file.isFile())) throw new Error('鏡頭執行元件路徑不是檔案。');
       if (run.stopping || run.closed || this.current !== run) { this.finish(run); return; }
       const env = { ...process.env };
       for (const name of Object.keys(env)) {
         if (['PYTHONPATH', 'PYTHONHOME', 'PYTHONSTARTUP', 'PYTHONINSPECT'].includes(name.toUpperCase())) delete env[name];
       }
       env.PYTHONNOUSERSITE = '1'; env.PYTHONUNBUFFERED = '1'; env.PYTHONUTF8 = '1';
-      const child = spawn(this.options.pythonPath, [
-        '-u', this.options.helperPath,
+      const child = spawn(this.options.executablePath, [
+        ...this.options.prefixArguments,
         '--session', run.sessionId, '--request-id', run.requestId,
         '--width', String(run.config.width), '--height', String(run.config.height),
         '--fps', String(run.config.fps), '--buffer-ms', String(run.config.bufferMs),
@@ -271,7 +305,7 @@ export class VirtualcamSupervisor {
     if (event === 'device_opened') {
       if (run.deviceReady || value.width !== run.config.width || value.height !== run.config.height
         || value.fps !== run.config.fps || value.bufferMs !== run.config.bufferMs
-        || value.backend !== (this.options.simulate ? 'simulated' : 'obs')
+        || value.backend !== (this.options.simulate ? 'simulated' : this.options.backend)
         || typeof value.device !== 'string' || !value.device) throw new Error('device configuration mismatch');
       run.deviceReady = true;
       clearTimeout(run.startupTimer);
@@ -286,7 +320,8 @@ export class VirtualcamSupervisor {
     }
     if (event === 'error') {
       if (typeof value.code !== 'string' || typeof value.message !== 'string') throw new Error('invalid error receipt');
-      this.fail(run, value.code, value.message, typeof value.detail === 'string' ? value.detail : undefined);
+      const text = this.options.backend === 'native-mf' ? WINDOWS_ERRORS[value.code] ?? 'Belka 鏡頭輸出中斷，請停止後重新開始；若再次發生，請保留診斷資訊。' : value.message;
+      this.fail(run, value.code, text, typeof value.detail === 'string' ? value.detail : value.message);
       return;
     }
     if (event === 'stopped') {

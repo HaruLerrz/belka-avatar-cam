@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "minimumMacOS": "13.0",
+  "hostBundleID": "tw.belka.avatar-cam",
+  "extensionBundleID": "tw.belka.avatar-cam.camera-extension",
+  "producerSigningID": "tw.belka.avatar-cam.producer",
+  "cameraName": "Belka Avatar Cam",
+  "deviceUUID": "4C3B6860-152B-4D3B-A3CE-6B3A9AC21573",
+  "sourceUUID": "6A202E94-1AEF-44E5-9B66-15DCD9AA03D2",
+  "sinkUUID": "95F397B6-EF87-43D6-9412-11EC654C7207",
+  "outputWidth": 1280,
+  "outputHeight": 720,
+  "minimumFPS": 7,
+  "maximumFPS": 24,
+  "nodeAPIVersion": 8,
+  "electronVersion": "45.6.1"
+}
