@@ -1,0 +1,63 @@
+# 固定依賴、來源與散布紀錄
+
+## 1. 應用程式與建置工具
+
+| 元件 | 固定版本／revision | 授權與來源 |
+| --- | --- | --- |
+| Electron | 45.6.1 | MIT；Chromium 與其他元件有各自條款。[官方 release](https://github.com/electron/electron/releases/tag/v45.6.1)，保留散布檔的 LICENSE 與 LICENSES.chromium.html |
+| TypeScript | 7.0.2 | Apache-2.0；僅建置工具 |
+| esbuild | 0.28.2 | MIT；僅建置工具 |
+| Node 型別 | @types/node 26.6.11 | MIT；僅建置工具 |
+| Ajv | 8.20.0 | MIT；JSON Schema draft 2020-12 驗證 |
+| MediaPipe Tasks Vision Web | 0.10.21 | Apache-2.0；[Google 官方程式碼](https://github.com/google-ai-edge/mediapipe)，本機 IMAGE mode，不開啟實體攝影機 |
+| Mesh Avatar runtime | mesh-avatar 0.9.0；上游查核 revision `fb823c05c9963d241fec42e772959be562c927eb` | MIT；[上游 runtime](https://github.com/shinshin86/mesh-avatar-studio/tree/fb823c05c9963d241fec42e772959be562c927eb/packages/runtime)，示範 artwork 不隨同授權 |
+
+精確 npm 相依樹與 integrity 由 `package-lock.json` 固定。套件保留已安裝 npm 元件的 LICENSE／NOTICE；不得把全部相依元件概括標成 MIT。
+
+## 2. 模型與播放端
+
+模型由 `tools/prepare-models.mjs` 自 Google 官方儲存區下載，先檢查長度與 SHA-256。開發環境保存在忽略的 `local-data/models/`；打包時放入 `resources/models/`。照片及私人 avatar 不列入 repo 或套件。
+
+| 模型 | 固定來源 | SHA-256／大小 |
+| --- | --- | --- |
+| Face Landmarker | `face_landmarker/face_landmarker/float16/1/face_landmarker.task` | `64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff`；3,758,596 bytes |
+| Selfie Multiclass | `image_segmenter/selfie_multiclass_256x256/float32/1/selfie_multiclass_256x256.tflite` | `c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0`；16,371,837 bytes |
+
+來源根目錄為 `https://storage.googleapis.com/mediapipe-models/`。官方模型及使用限制以 [Face Landmarker 模型文件](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker/index) 與 [Image Segmenter 模型文件](https://ai.google.dev/edge/mediapipe/solutions/vision/image_segmenter/index) 為準；已核對 Google 官方 [Face Mesh V2 模型卡](https://storage.googleapis.com/mediapipe-assets/Model%20Card%20MediaPipe%20Face%20Mesh%20V2.pdf)、[BlazeFace 模型卡](https://storage.googleapis.com/mediapipe-assets/MediaPipe%20BlazeFace%20Model%20Card%20(Short%20Range).pdf)、[Blendshape V2 模型卡](https://storage.googleapis.com/mediapipe-assets/Model%20Card%20Blendshape%20V2.pdf) 與 [Multiclass Segmentation 模型卡](https://storage.googleapis.com/mediapipe-assets/Model%20Card%20Multiclass%20Segmentation.pdf) 所列 Apache-2.0；套件保存授權全文與四份原始模型卡。程式碼授權與模型條件分別記錄。模型分析只產生定位／遮罩，不能單獨證明真人動畫品質。
+
+## 3. Python helper 與原生 wheel
+
+| 元件 | 固定版本／來源 | 條款與用途 |
+| --- | --- | --- |
+| CPython | 3.11.18，python-build-standalone 20261201 `install_only_stripped` | PSF 與打包之第三方條款；[Astral 官方散布](https://github.com/astral-sh/python-build-standalone/releases/tag/20261201)，保留 runtime 內的授權目錄 |
+| pyvirtualcam | 0.15.0，revision `dbac4732168c21f1337e30182957130f678aa058` | GPL-2.0；[上游](https://github.com/letmaik/pyvirtualcam/tree/dbac4732168c21f1337e30182957130f678aa058)，Python helper 載入原生虛擬攝影機 adapter |
+| NumPy | 2.2.6，CPython 3.11 wheel | NumPy BSD-3-Clause 與 wheel 內附第三方條款，保留 `.dist-info` 及 bundled library 授權 |
+| libyuv | `19bbedfd3e37329900d34e104021f04d7205ad78` | 上游 BSD-style 條款；pyvirtualcam 固定子模組，[官方來源](https://chromium.googlesource.com/libyuv/libyuv/+/19bbedfd3e37329900d34e104021f04d7205ad78) |
+| OBS Virtual Camera | App 首設引導固定 OBS Studio 33.0.3；使用者按鈕開啟官方安裝程式 | GPL；[官方固定 release](https://github.com/obsproject/obs-studio/releases/tag/33.0.3)，安裝與 OS 授權由本人完成；不隨 app 靜默安裝 |
+
+`tools/package-artifacts.json` 固定 Windows x64、Mac arm64、Mac x64 的 CPython、Electron 與每個 wheel 的官方 URL、大小及 SHA-256。Mac NumPy 使用 macOS 10.9 x64／11.0 arm64 wheel，避免不必要地提高到 14.0。實際應用程式最低 OS 仍須符合 Electron 散布檔的要求並由真機驗證。
+
+候選套件內的 `SOURCE-CODE.zip` 包含本次 app/helper 對應原始碼；`resources/licenses/sources/` 同時放入 pyvirtualcam 固定 commit 與 libyuv 固定子模組的完整來源封存檔。重建 pyvirtualcam 時，先解開 pyvirtualcam 來源，再將 libyuv 來源放入其 `external/libyuv/`，依上游的建置設定編譯。上游 wheel 維持原樣，沒有修改原生程式碼。
+
+本 repo 的專案自身授權仍待作者指定；此紀錄及附帶原始碼不代表所有相依元件改採相同條款，也不代表正式發佈授權審核已完成。
+
+## 4. 套件邊界與已知限制
+
+- 建置時需要開發者 Python；產出的使用者套件內含 Python，不依賴接收者安裝 Python／pip。
+- 下載先核對固定 SHA-256 與長度；打包不執行其他平台的二進位檔。
+- Mac 候選套件由 Windows 組裝 ZIP，保留 framework 與 Python 的符號連結及執行權限；外層 app 未由本專案簽章／公證。
+- 每個套件收據分開記錄結構檢查、OS 實測與 Webex 實測。跨平台檔案存在、CRC 通過與 CPU 架構匹配，皆不能代替實機啟動與鏡頭接收證據。
+- 本輪不新增付費遠端建置、不上傳私人照片、不自動安裝 OBS／修改系統權限，也不建立自訂攝影機驅動。
+## 5. OBS 首次設定下載核對
+
+`apps/desktop/obs-setup.ts` 只接受目前平台的固定來源，不接受 renderer 提供 URL 或檔名。下載與開啟安裝程式是兩個明確操作，下載尚未通過驗證時不啟用開啟按鈕。
+
+| 平台安裝檔 | 固定大小 | SHA-256 |
+| --- | --- | --- |
+| OBS-Studio-33.0.3-Windows-x64-Installer.exe | 193,809,816 bytes | `700be33c01468c2a1e43820bbcc49ba914f570f0f82250022bb680fba43b2a67` |
+| OBS-Studio-33.0.3-macOS-Apple.dmg | 209,590,030 bytes | `92212873b6f84c54285203cac3f846590ac00dfad76b312cf266100ff5edf0c8` |
+| OBS-Studio-33.0.3-macOS-Intel.dmg | 221,815,078 bytes | `45269723d1265563524cb3d635fe090a0b0e1104e3a2eb02ee5355bd16742903` |
+
+所有檔案來自 `https://github.com/obsproject/obs-studio/releases/download/33.0.3/`，與官方 release 的 checksum／GitHub asset digest 一致。Windows 額外要求 Authenticode Valid、發行者 `OBS Project, LLC` 與此固定版本證書指紋 `178EB178111547B52B3821A278653EEDC3E5B1F7`。Mac 程式路徑使用 codesign、OBS Team ID `2MMRE5MTB8` 與 Gatekeeper 評估；Mac 原生驗證仍待真機實測。
+
+官方 OBS 完整原始碼：[OBS-Studio-33.0.3-Sources.tar.gz](https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Sources.tar.gz)，SHA-256 `784879e4ce0c5cc69a34bb6ae0ed7f0a7c5fad59950ba04c3b43614f1df41a0c`。首次設定的下載器不啟用安裝程式的 silent 參數、不操作系統授權，也不將檔案登記存在當成鏡頭已實際送幀。

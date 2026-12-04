@@ -1,39 +1,62 @@
 # belka-avatar-cam
 
-把一張本人照片準備成可用鍵盤操控、能持續播放自然待機動作的 avatar，並透過虛擬攝影機提供給 Webex 等桌面會議軟體。
+用一張本人照片準備小幅動態，透過虛擬鏡頭交給 Webex 等會議軟體。基本播放在本機執行，使用鍵盤回應，不啟動實體攝影機或麥克風。
 
-## 1. 目前狀態
+## 1. 目前進度
 
-目前是需求、架構、資料契約與第一階段施工工單。應用程式與安裝包尚未完成，Windows、macOS 和 Webex 的實機相容性尚待驗證。
+第一版施工中，已有 Electron 桌面流程、本機照片定位與分層、固定原背景的 WebGL 動態、鍵盤控制、獨立隨機更新率、二進位鏡頭 helper 及 AI 工作包匯出／匯入。
 
-使用目標是「選照片 → 預覽 → 開始輸出」。第一次安裝由程式引導完成必要的虛擬攝影機設定；日常使用應不需要終端機、手動調整 OBS 場景或編輯 JSON。
+真人照片已留下 60 秒 software 樣片。Windows 原生 Python 與鏡頭依賴可載入；此機尚缺 OBS Virtual Camera，實際鏡頭及 Webex 接收仍待驗證。Mac arm64／x64 打包入口與固定輸入已備妥，簽章、公證及 Mac 實測仍待完成。這些進度尚未構成「Windows／Mac 全部可交付」驗收通過。
 
-## 2. 已確認需求
+## 2. 日常流程
 
-1. 從一張真人照片自動準備小幅臉部及上半身動畫。
-2. 鍵盤即可觸發動作，Webex 在前景時仍能控制。
-3. 提供低解析度、低幀率及有界的可選影像緩衝。
-4. 無操作時持續眨眼、呼吸和小幅姿態活動。
-5. 必要的生成式素材處理具有 prompt、結構化資料、驗證與匯入流程。
-6. 優先使用開源程式與授權相容的模型，降低 Windows／Mac 使用門檻。
+1. 選一張清楚的單人頭肩照片，等待本機分析並看預覽。
+2. 需要補素材時，複製生成指令、把程式整理的工作包交給自己的 AI；將結果 ZIP 或整組 PNG＋JSON 拖回程式。
+3. 完成首次虛擬鏡頭設定後，按「開始輸出」，在 Webex 選擇 OBS Virtual Camera。
 
-支援目標：Windows x64、macOS Apple Silicon、macOS Intel；macOS 初版以 13 以上為基準。這是待驗證的支援範圍。
+程式負責來源、尺寸、區域、檔案及 JSON 檢查。使用者不必手動組裝 rig 或編輯 JSON。人像與背景可分開提供；格式檢查成功後仍需確認新預覽。
 
-## 3. 文件入口
+每次開始輸出時，從可設定的 FPS 範圍獨立抽選更新率。動畫按單調時間推進，動作速度與輸出 FPS 分離。影像緩衝可選 0／100／200 ms。
+
+## 3. 開發與建置
+
+需要 Node.js 22.12 以上，以及建置時使用的 Python 3.10 以上。一般使用者套件包含獨立 Python。
+
+```text
+npm ci
+npm run prepare:models
+npm run check
+npm test
+npm run test:helper
+npm run dev
+```
+
+`npm run dev` 前可用 `node tools/package.mjs --prepare-runtime --target win32-x64` 準備 Windows 開發用鏡頭 runtime。模型由 Google 固定來源下載，驗證大小與 SHA-256，完成後可離線播放。
+
+```text
+node tools/package.mjs --target all
+```
+
+產出 Windows x64、Mac Apple Silicon、Mac Intel 的各別候選 ZIP、雜湊及收據。各平台套件的存在與結構核對，須與實機及 Webex 驗收分開記錄。
+
+## 4. 文件入口
 
 | 文件 | 用途 |
 | --- | --- |
-| [產品規格](docs/product-spec.md) | 五項需求、操作流程與品質限制 |
-| [架構](docs/architecture.md) | 共用動畫核心、平台輸出與資料流 |
-| [設計規範](DESIGN.md) | 繁體中文介面、鍵盤、狀態與視覺規則 |
-| [驗收](docs/acceptance.md) | 測試情境、證據及平台狀態 |
-| [第一階段工單](docs/work-orders/0001-bootstrap-and-feasibility.md) | Codex 施工背景、範圍與交付要求 |
-| [AI 素材規劃 prompt](prompts/asset-plan.zh-TW.md) | 可由程式填入的工作包模板 |
-| [回覆 Schema](schemas/asset-plan.schema.json) | AI 工作單的格式約束 |
-| [契約範例](examples/asset-plan.example.json) | 合成測試資料，非真人分析結果 |
+| [產品規格](docs/product-spec.md) | 需求與品質限制 |
+| [使用流程與本輪決策](docs/first-version-workflow.md) | 照片、AI 工作包與更新率 |
+| [架構](docs/architecture.md) | 動畫核心及平台輸出 |
+| [設計規範](DESIGN.md) | 介面及鍵盤規則 |
+| [首次設定](docs/platform-setup.md) | 平台、OBS 與 Webex |
+| [照片驗證](docs/photo-feasibility.md) | 真人樣片、失敗紀錄及限制 |
+| [依賴來源與授權](docs/dependencies.md) | 固定版本、模型及散布邊界 |
+| [驗收](docs/acceptance.md) | 情境與證據等級 |
+| [工單 0001](docs/work-orders/0001-bootstrap-and-feasibility.md) | 本次施工範圍 |
+| [素材計畫 Schema](schemas/asset-plan.schema.json) | 規劃階段資料契約 |
+| [素材結果 Schema](schemas/prepared-bundle.schema.json) | 實際生成圖片的匯入契約 |
 
-## 4. 資料與授權
+## 5. 資料處理
 
-照片、私人 avatar 素材及本機診斷資料存放在使用者資料目錄，預設於本機處理。模型與執行元件應快取，準備完成後的播放流程應可離線運行。
+照片與私人素材快取留在系統的使用者資料目錄；repo 不收私人照片、模型與本機輸出。程式不自動把照片送到雲端；外部 AI 由使用者主動匯出、選擇平台並傳送。
 
-各開源依賴與模型權重須分別核對來源、版本、授權與散布條件；正式散布前完成相依清單及專案授權。此階段尚未發佈可安裝版本。
+樣片使用具名公開來源，真人動態為程式生成。自然程度需以實際片段評估；目前近似眼皮較柔，未生成口內素材，張嘴保持停用。正式供同學使用前須完成各平台及 Webex 實測。

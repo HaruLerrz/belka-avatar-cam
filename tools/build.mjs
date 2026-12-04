@@ -1,0 +1,10 @@
+import { build } from 'esbuild';
+import { mkdir, copyFile, cp } from 'node:fs/promises';
+await mkdir('dist/renderer', { recursive: true });
+await build({ entryPoints: ['apps/desktop/main.ts'], outfile: 'dist/main.cjs', bundle: true, platform: 'node', format: 'cjs', external: ['electron'], sourcemap: true });
+await build({ entryPoints: ['apps/desktop/preload.ts'], outfile: 'dist/preload.cjs', bundle: true, platform: 'node', format: 'cjs', external: ['electron'], sourcemap: true });
+await build({ entryPoints: ['apps/desktop/renderer.ts'], outfile: 'dist/renderer/renderer.js', bundle: true, platform: 'browser', format: 'esm', sourcemap: true });
+await copyFile('apps/desktop/index.html', 'dist/renderer/index.html');
+await copyFile('apps/desktop/style.css', 'dist/renderer/style.css');
+await cp('node_modules/@mediapipe/tasks-vision/wasm', 'dist/renderer/wasm', { recursive: true });
+console.log('Built desktop main, isolated preload, renderer and local WASM.');
