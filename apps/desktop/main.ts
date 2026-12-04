@@ -7,6 +7,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createHash, randomInt, randomUUID } from 'node:crypto';
+import { normalizeShortcutAccelerator,shortcutLabel } from './shortcut-labels.js';
 import { registerAssetWorkflow } from './asset-workflow.js';
 import { registerNativeSetup } from './native-setup.js';
 import { nativeFilesPresent } from './camera-backend.js';
@@ -261,11 +262,13 @@ app.whenReady().then(async()=>{
  ipcMain.handle('shortcuts',(event,mapping:Record<Action,string>|null)=>{
    fromMain(event);globalShortcut.unregisterAll();if(mapping===null)return [];
    if(!hasCurrentShortcutKeys(mapping))throw new Error('請為四個動作填入快捷鍵。');
-   const failures:string[]=[];
+   const failures:string[]=[],registered=new Set<string>();
+   const actionLabels:Record<Action,string>={nod:'點頭','look-left':'看左邊','look-right':'看右邊',neutral:'回到待機'};
    for(const name of ACTIONS){
-     const accelerator=mapping[name];
-     if(typeof accelerator!=='string'||accelerator.length>80||!/^(?=.*(?:Control|Command|Alt))([A-Za-z0-9]+\+)+[A-Za-z0-9]+$/.test(accelerator)){failures.push(name+'：請使用包含 Ctrl、Cmd 或 Alt 的組合鍵');continue;}
-     try{if(!globalShortcut.register(accelerator,()=>action(name)))failures.push(name+'：'+accelerator+' 已被其他程式使用');}catch{failures.push(name+'：快捷鍵格式無效');}
+     const accelerator=normalizeShortcutAccelerator(mapping[name],process.platform),label=actionLabels[name];
+     if(!accelerator){failures.push(label+'：請點選欄位，再按下包含 Ctrl、Command 或 Alt 的組合鍵');continue;}
+     if(registered.has(accelerator)){failures.push(label+'：'+shortcutLabel(accelerator,process.platform)+' 已用於另一個動作，請換一組');continue;}
+     try{if(globalShortcut.register(accelerator,()=>action(name)))registered.add(accelerator);else failures.push(label+'：'+shortcutLabel(accelerator,process.platform)+' 無法使用，可能已被其他程式占用，請換一組');}catch{failures.push(label+'：快捷鍵無法使用，請換一組');}
    }
    return failures;
  });
