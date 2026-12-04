@@ -6,7 +6,7 @@
 
 第一版施工中，已有 Electron 桌面流程、本機照片定位與分層、固定原背景的 WebGL 動態、鍵盤控制、獨立隨機更新率、二進位鏡頭 helper 及 AI 工作包匯出／匯入。
 
-真人照片已留下 60 秒 software 樣片。Windows 原生 Python 與鏡頭依賴可載入；此機尚缺 OBS Virtual Camera，實際鏡頭及 Webex 接收仍待驗證。Mac arm64／x64 打包入口與固定輸入已備妥，簽章、公證及 Mac 實測仍待完成。這些進度尚未構成「Windows／Mac 全部可交付」驗收通過。
+真人照片已留下 60 秒 software 樣片。Windows、Mac arm64、Mac x64 候選 ZIP 已產出；真正解壓後的 Windows 程式及內附依賴、模型、安裝橋接 9/9 通過。此機尚缺 OBS Virtual Camera，實際鏡頭及 Webex 接收仍待驗證。Mac 簽章、公證及實機仍待完成。這些進度尚未構成「Windows／Mac 全部可交付」驗收通過。
 
 ## 2. 日常流程
 
