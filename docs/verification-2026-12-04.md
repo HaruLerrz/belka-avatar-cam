@@ -84,3 +84,16 @@ Windows x64、Mac arm64、Mac x64 的 19 個來源輸入已固定大小及 SHA-2
 3. 真人樣片自然度，以及使用者本人照片的預覽驗收。
 
 目前沒有 Mac 實機；相關項目維持待驗證。第一版可供同學使用的完成判準保持原工單要求，沒有以模擬通過或封裝檔存在代替。
+
+
+## 8. 封裝結果與已知限制
+
+三平台 ZIP 已由乾淨 runtime commit 4c1d8a1033c47309ed62a634fc4d734510f30b8b 產出，版本檔名時間為 20261204T104320Z。三包共用同一份 SOURCE-CODE.zip（SHA-256 6b4ca3970142384d8d2d62c00bc947551d7b583467280a11a4fdddb4080986c3），四個執行檔與 FINAL C QA 位元組相同。原始碼與 Git 的比較明確處理 checkout 的 CRLF／LF 正規化；沒有忽略程式差異。
+
+Windows ZIP 235,060,961 bytes；Mac arm64 199,847,797 bytes；Mac x64 211,054,700 bytes。兩個 Mac 包各保留 24 個框架及 Python 符號連結、最低 macOS 13.0。完整雜湊與逐包收據位於 release/PACKAGED-QA-20261204T104320Z.json 與 BUILD-BINDING-20261204T104320Z.json。
+
+真正解壓後的 Windows EXE（app.isPackaged=true）原生檢查 9/9 通過：套件資源、兩個固定模型實際回傳的大小與 SHA、隨包 Python／NumPy／pyvirtualcam、官方安裝檔及 UI 簽章橋接、預期的缺裝置錯誤及程序釋放。實機為 Windows 11 Pro 10.0.26300／Intel i7-10875H／x64。原生 helper 回報 camera_unavailable、零送幀；沒有宣稱 OBS 或 Webex 接收通過。完整證據在 artifacts/local/packaged-smoke/20261204T104320Z/qa-2026-12-04T10-51-52-352Z/evidence.json。
+
+已知介面限制：若在輸出中手動重新載入主視窗，快取人物就緒到下一次 helper 回報之間，按鈕可能短暫顯示開始；本機實測約 331–887 ms。此時主程序會拒絕重複啟動，原 helper 仍持續送幀，下一筆回報恢復停止按鈕；沒有第二個 helper 或殘留程序。證據在 artifacts/local/reload-probe/C-issue-evidence.json。一般開始、停止、最小化及啟動中取消均已另行通過。
+
+以上套件仍是驗收候選。Windows 的真實鏡頭／Webex、Mac 簽章／公證／原生實機／Webex、以及真人自然程度與本人照片驗收均保留待完成。封裝 runtime commit 與後續文件 tip 分別記錄，文件更新沒有改動已驗證的程式位元組。
