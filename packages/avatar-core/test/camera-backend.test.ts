@@ -3,6 +3,7 @@ import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
+import { cameraSelectionGuidance } from '../../../apps/desktop/camera-guidance.js';
 import { nativeFilesPresent, parseWindowsProbe, resolveNativeCamera, type NativeCameraCommand } from '../../../apps/desktop/camera-backend.js';
 
 test('native resolver chooses only fixed package paths and requires complete components', async t => {
@@ -35,10 +36,25 @@ test('probe states describe registration only and reject foreign or malformed re
   const parse = (changes = {}) => parseWindowsProbe(JSON.stringify({ ...probe, ...changes }), command);
   assert.equal(parse().state, 'not-installed');
   assert.equal(parse({ supported: false }).state, 'unsupported');
-  assert.equal(parse({ installed: true, registeredPath: command.componentPath }).state, 'ready');
-  for (const changes of [{ evidence: 'realOS' }, { backend: 'obs' }, { supported: 1 }, { protocolVersion: 2 }, { cameraName: 'unrelated camera' }, { installed: true }, { installPath: join(tmpdir(), 'other.dll') }]) {
+  const ready = parse({ installed: true, registeredPath: command.componentPath });
+  assert.equal(ready.state, 'ready');
+  assert.match(ready.message, /名稱以「Belka Avatar Cam」開頭/);
+  assert.match(ready.message, /後綴.*Windows.*語言/);
+  assert.doesNotMatch(ready.message, /Windows Virtual Camera/);
+  assert.equal(ready.details?.cameraName, 'Belka Avatar Cam Windows Virtual Camera');
+  for (const changes of [{ evidence: 'realOS' }, { backend: 'obs' }, { supported: 1 }, { protocolVersion: 2 }, { cameraName: 'unrelated camera' }, { cameraName: 'Belka Avatar Cam (Windows 虛擬攝影機)' }, { installed: true }, { installPath: join(tmpdir(), 'other.dll') }]) {
     assert.throws(() => parse(changes));
   }
   assert.throws(() => parseWindowsProbe(JSON.stringify(probe)+'\n'+JSON.stringify(probe), command));
   assert.throws(() => parseWindowsProbe('x'.repeat(16385), command));
+});
+
+test('camera selection guidance accepts a localized Windows picker suffix without changing Mac guidance', () => {
+  const windows = cameraSelectionGuidance('native-mf');
+  assert.match(windows, /名稱以「Belka Avatar Cam」開頭/);
+  assert.match(windows, /後綴.*Windows.*語言/);
+  assert.doesNotMatch(windows, /Windows Virtual Camera/);
+  const mac = cameraSelectionGuidance('native-cmio');
+  assert.match(mac, /選擇「Belka Avatar Cam」鏡頭/);
+  assert.doesNotMatch(mac, /Windows|後綴/);
 });

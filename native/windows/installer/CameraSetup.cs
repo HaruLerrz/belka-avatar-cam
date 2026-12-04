@@ -234,7 +234,7 @@ namespace BelkaAvatarCam.CameraSetup {
                     Payloads.VerifyFile(brokerPath, PayloadManifest.BrokerBytes, PayloadManifest.BrokerSha256); Payloads.VerifyFile(sourcePath, PayloadManifest.SourceBytes, PayloadManifest.SourceSha256);
                     Register(brokerPath, sourcePath);
                 }
-                return "元件設定完成。請回到 Belka Avatar Cam 開始輸出，再於 Webex 選擇「Belka Avatar Cam Windows Virtual Camera」。" + (backup == null ? "" : "\r\n上一版元件已保留：" + backup);
+                return "元件設定完成。請回到 Belka Avatar Cam 開始輸出，再於 Webex 選擇名稱以「Belka Avatar Cam」開頭的鏡頭；Windows 後綴會依系統語言顯示。" + (backup == null ? "" : "\r\n上一版元件已保留：" + backup);
                 }
             }
         }

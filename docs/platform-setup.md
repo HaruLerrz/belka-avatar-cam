@@ -6,7 +6,7 @@
 
 原生版目前目標 Windows 11 x64。完整解壓縮後開啟 `Belka Avatar Cam.exe`，在「第一次設定與鏡頭問題」按「安裝鏡頭元件」。程式先核對自己整合安裝包的 SHA-256 與大小，再開啟需要 Windows 管理員授權的安裝程式；使用者依系統提示完成。
 
-安裝程式只將 Belka 自有 broker／source DLL 放入受保護的 Program Files，註冊自有 CLSID。安裝後回到程式按「重新檢查」，再載入照片並開始輸出。Webex 選擇 `Belka Avatar Cam Windows Virtual Camera`。不需要另裝或操作 OBS。
+安裝程式只將 Belka 自有 broker／source DLL 放入受保護的 Program Files，註冊自有 CLSID。安裝後回到程式按「重新檢查」，再載入照片並開始輸出。Webex 選擇名稱以 `Belka Avatar Cam` 開頭的鏡頭。Windows 會依系統語言加上後綴，例如本機實測的 `Belka Avatar Cam (Windows 虛擬攝影機)`。不需要另裝或操作 OBS。
 
 Windows 10 的自有 DirectShow fallback 尚未實作，不能把 Windows 11 通過寫成 Windows 10 通過。開發候選尚無專案數位簽章時會在收據明列；正式散布體驗仍需驗證。
 

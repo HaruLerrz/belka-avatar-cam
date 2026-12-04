@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import type { NativeCameraBackend } from './virtualcam-supervisor.js';
+import { cameraSelectionGuidance } from './camera-guidance.js';
 
 export interface CameraLocations {
   platform: string;
@@ -69,7 +70,7 @@ export function parseWindowsProbe(stdout: string, command: NativeCameraCommand):
   if (!probe.supported) return { state: 'unsupported', backend: command.backend, cameraName: command.cameraName, canInstall: false,
     message: '這一版 Belka 原生鏡頭需要 Windows 11。', details: probe };
   return { state: probe.installed ? 'ready' : 'not-installed', backend: command.backend, cameraName: command.cameraName, canInstall: false,
-    message: probe.installed ? 'Belka 鏡頭元件已就緒。開始輸出後，在 Webex 選擇「'+command.cameraName+'」。'
+    message: probe.installed ? 'Belka 鏡頭元件已就緒。'+cameraSelectionGuidance(command.backend)
       : '尚未安裝 Belka 鏡頭元件，請使用包含鏡頭元件的 Belka 安裝包。', details: probe };
 }
 

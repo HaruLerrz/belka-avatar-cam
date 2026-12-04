@@ -2,9 +2,9 @@
 
 ## 1. 本次交付範圍
 
-Windows 11 build 22000 以上的 x64 軟體鏡頭原型，使用 Media Foundation `MFCreateVirtualCamera`。日常使用只需 Belka；不以 OBS／Streamlabs 作為必要條件，也不會開啟實體攝影機。鏡頭可見名稱為 **Belka Avatar Cam Windows Virtual Camera**；後綴由 Windows 自動加上。
+Windows 11 build 22000 以上的 x64 軟體鏡頭原型，使用 Media Foundation `MFCreateVirtualCamera`。日常使用只需 Belka；不以 OBS／Streamlabs 作為必要條件，也不會開啟實體攝影機。鏡頭可見名稱以 **Belka Avatar Cam** 開頭；Windows 會依系統語言加上後綴，本機實際名稱為 **Belka Avatar Cam (Windows 虛擬攝影機)**。原生 probe 的內部英文 cameraName 識別仍維持嚴格比對，不用它要求使用者比對作業系統選單。
 
-目前完成編譯、BVC1 協定測試、直接載入軟體來源 DLL 的狀態機與像素測試。**尚未執行管理員安裝、COM 註冊、FrameServer／LocalService 實際啟用、OS 相機擷取或 Webex 接收驗證。** Windows 10 的原生 DirectShow 後端仍待實作，不能把本原型宣稱為完整 Windows 10 支援。Mac 的相機元件也不由本文件的 Windows 測試涵蓋。
+已完成編譯、BVC1 協定測試與直接載入來源 DLL 的狀態機／像素測試。本機經使用者完成受保護元件安裝後，已通過實際 Windows OS 相機擷取：Edge 158.0.4370.45 以精確 Belka device ID、audio=false 接收 640×360 畫面，約 8 秒有 167 次畫面 callback、103 個不同畫面 hash，來源 ACK 170；broker 目標 13 FPS、實測 12.979 FPS。證據：artifacts/local/native-os-consumer/2026-12-04T14-35-42-403Z/evidence.json。**Webex 接收仍待獨立驗證。** Windows 10 的原生 DirectShow 後端仍待實作，不能把本原型宣稱為完整 Windows 10 支援。Mac 的相機元件也不由本文件的 Windows 測試涵蓋。
 
 ## 2. 元件與傳輸
 
@@ -12,13 +12,13 @@ Windows 11 build 22000 以上的 x64 軟體鏡頭原型，使用 Media Foundatio
 - `BelkaAvatarCamSource.dll`：基於 Microsoft MIT 範例的 SimpleMediaSource／SimpleMediaStream 狀態機。實體／Augmented camera 路徑已移除。來源只從 Belka 管線取得像素；離線或身分不符時輸出不透明黑色佔位畫面，不持續曝露上一張照片。
 - 正式來源 CLSID：`{9AD226F6-93D7-4A58-BA43-7F92A591A371}`。
 - 內部命名管線：`\\.\pipe\BelkaAvatarCam.Native.v1`，拒絕遠端連線、使用 first-instance 防止第二個 broker 擁有者。DACL 僅目前使用者、LocalService、SYSTEM；不使用 Everyone 或 Global 共享記憶體。
-- Broker 在啟用前將目前使用者 SID 與登入工作階段寫入 IMFVirtualCamera attributes。來源驗證管線 owner／DACL、server PID token SID／session，並驗證固定 Program Files broker 與來源 DLL 的路徑、owner 及寫入權限。實際 LocalService 下的權限可用性仍須 OS 測試；遇到拒絕時保持黑色佔位。
+- Broker 在啟用前將目前使用者 SID 與登入工作階段寫入 IMFVirtualCamera attributes。來源驗證管線 owner／DACL、server PID token SID／session，並驗證固定 Program Files broker 與來源 DLL 的路徑、owner 及寫入權限。本機實際 OS 相機擷取已通過；其他系統權限／政策仍須各自測試。遇到拒絕時保持黑色佔位。
 - Broker 只在自身暫時性 process／primary-token 物件的既有 DACL 中，加入 LocalService 的 PROCESS_QUERY_LIMITED_INFORMATION（4096）與 TOKEN_QUERY（8），供來源核對身分；保留既有 ACE，並檢查有效權限。不授予寫入、複製 token、模擬身分或除錯權限，也不修改全域安全政策。
 - 管線 I/O 有逾時；取消完成最多再等 500 ms。若取消無法確認，保留該一次 I/O 的 heap buffer／event 並停止該來源後續 I/O，避免釋放仍被核心使用的記憶體或無限等待。
 
 相機協商提供 320×180、640×360、1280×720，各有 NV12 與 RGB32，標示 30 FPS。Broker 的新照片影格可依每次輸出獨立選定的 7–24 FPS 更新；來源重複最新畫面以符合接收端協商的 30 FPS。這兩個速率分別回報，不能把重複畫面當成新增動畫影格。尺寸不同時只在這三種已知 16:9 全影格之間縮放，不拉伸未知 dirty rectangle。
 
-RGB32 明確指定正值 MF_MT_DEFAULT_STRIDE（top-down），寫入時使用實際 Lock2DSize pitch；負 pitch 目前拒絕。NV12 使用 top-down BT.601 limited range、2×2 UV 平均；媒體類型明確設定 MF_MT_YUV_MATRIX=MFVideoTransferMatrix_BT601、MF_MT_VIDEO_NOMINAL_RANGE=MFNominalRange_16_235，與實際像素運算一致。實際 OS 接收端的方向、色彩與格式相容性仍待驗證。
+RGB32 明確指定正值 MF_MT_DEFAULT_STRIDE（top-down），寫入時使用實際 Lock2DSize pitch；負 pitch 目前拒絕。NV12 使用 top-down BT.601 limited range、2×2 UV 平均；媒體類型明確設定 MF_MT_YUV_MATRIX=MFVideoTransferMatrix_BT601、MF_MT_VIDEO_NOMINAL_RANGE=MFNominalRange_16_235，與實際像素運算一致。本機 Edge 接收畫面已目視確認方向正確、照片可見；其他接收端的格式與 Webex 相容性仍待驗證。
 
 ## 3. CLI 與證據語意
 
@@ -56,6 +56,8 @@ stdout 只使用一行一筆 JSON receipt：helper_started、device_opened、fir
 
 安裝工具負責一次 UAC、驗證內嵌 SHA256／大小、將自己的檔案放到受保護目錄，再呼叫受保護 broker 的 `--install`。Broker 拒絕 GitHub／temp／使用者可寫目錄，不會自行提升權限，也不寫入 System32。它只註冊上述自己的 HKLM 64-bit CLSID；遇到不同既有路徑時拒絕覆寫。`--uninstall` 也只移除自己的相機與 CLSID，檔案由安裝工具處理。
 
+本次本地化指引修正包含安裝程式來源的完成提示。現有內嵌安裝程式與已安裝原生元件未重建或重新安裝，因此舊安裝程式完成畫面仍可能顯示英文後綴；App 與文件改以「Belka Avatar Cam」名稱前綴指引。這是來源文字與現有安裝程式二進位的明確差異，原生 broker／DLL 校驗碼不變。
+
 一般輸出使用 CurrentUser、Session lifetime；Stop／Shutdown 後相機不再可列舉。Windows 的相機隱私設定與管理政策仍會影響實際啟用，不承諾所有電腦都出現相同的首次權限對話框。
 
 本機沒有正式程式碼簽章憑證。原生元件使用 /MT 靜態 CRT，使用者不需自行安裝 Visual Studio。正式 Authenticode 信任與企業政策相容性須另行處理；本軟體相機 API 不採自訂核心驅動／WHQL 路線。
@@ -68,7 +70,7 @@ stdout 只使用一行一筆 JSON receipt：helper_started、device_opened、fir
 
 `native/windows/tests/run-tests.mjs` 會使用真實 broker exe、直接載入不同 CLSID 的 `BelkaAvatarCamSource.Test.dll`。測試 DLL 只略過受保護安裝位置檢查，仍驗證 SID／session／管線 ACL；**正式 DLL 沒有環境變數或執行時測試繞過開關**。測試 DLL 與 BelkaNativeSourceSmoke.exe 不得封裝成正式相機元件。
 
-已通過的綁定證據：artifacts/local/native-windows/tests/2026-12-04T12-02-01.866Z/evidence.json，19／19；包括錯誤／截斷 BVC1、alpha、緩衝上限、單一擁有者與重新開始、三尺寸 RGB32／NV12 像素、來源 Start／Stop／Shutdown、錯誤 SID／session、正式 DLL 拒絕開發位置、未完成管線要求的停止、離線佔位，以及公開 NASA 樣片的實際 renderer BGRA 逐位元保留。所有程序結束；相機未註冊，Webex 未驗證。先前編譯失敗與早期 15 項測試證據保留。
+已通過的綁定證據：artifacts/local/native-windows/tests/2026-12-04T12-02-01.866Z/evidence.json，19／19；包括錯誤／截斷 BVC1、alpha、緩衝上限、單一擁有者與重新開始、三尺寸 RGB32／NV12 像素、來源 Start／Stop／Shutdown、錯誤 SID／session、正式 DLL 拒絕開發位置、未完成管線要求的停止、離線佔位，以及公開 NASA 樣片的實際 renderer BGRA 逐位元保留。該免註冊測試階段的所有程序已結束，未建立 OS 相機，也未驗證 Webex。先前編譯失敗與早期 15 項測試證據保留。
 
 最終固定安裝路徑的 broker 另有唯讀／拒絕／模擬送幀檢查：artifacts/local/native-windows/final-fixedroot-20261204.json。之後僅新增 NV12 色彩屬性，對應三組針對性媒體屬性／像素／照片／正式路徑拒絕測試為 artifacts/local/native-windows/tests/2026-12-04T12-09-09.345Z/evidence.json（3／3）。各檢查自帶實際二進位 SHA256；保留前階段測試，未把它們冒充新版本的完整 OS 驗收。
 

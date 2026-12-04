@@ -19,7 +19,7 @@
 | --- | --- | --- |
 | BelkaAvatarCamBroker.exe | 339968 | `0faa451a506c90ca5c724dd24dd079bb607f3533327315b19f1ee93bcd8faf2c` |
 | BelkaAvatarCamSource.dll | 250368 | `722550154272e76c7646eb036754df2d050b993666abb89f6c2b8858d7f2ee36` |
-| BelkaAvatarCamCameraSetup.exe | 617984 | `01544166a9a36608b3f14d82fbd952345ef6884bc21e3b5e849641d112888a0a` |
+| BelkaAvatarCamCameraSetup.exe | 617984 | `653de420f6db99e10d878ac3899c4ae67072f5abd740eb904b10755ab850b8da` |
 
 完整來源集合與 binary 綁定：`artifacts/local/native-windows/final-source-binding.json`。
 
@@ -27,7 +27,7 @@
 
 涵蓋 BVC1 邊界、8 幀有界佇列、錯誤 SID／session、正式 DLL 拒絕開發位置、三尺寸 RGB32／NV12、明確 BT.601／16–235、來源 MFStart／Stop／Shutdown，以及公開 NASA renderer 影格逐位元保留。直接 DLL 測試使用不同 CLSID 的 Test DLL；正式 DLL 沒有執行時繞過開關。
 
-安裝程式驗證：`artifacts/local/native-windows/installer-build/20261204-121836-72667eb2/camera-installer-manifest.json`。已核對 x64、實際 requireAdministrator manifest、恰好兩個正式內嵌 payload、完整性，以及獨立 asInvoker verifier 的 11 項 ACL 測試。驗證程式不含安裝／註冊程式碼；正式安裝程式尚未執行。固定安裝位置、排他鎖、舊版備份、重新解析點／hardlink／ACL 拒絕另經來源審查。
+新版安裝程式驗證：`artifacts/local/native-windows/installer-build/20261204-144536-596146da/camera-installer-manifest.json`。已核對 x64、實際 requireAdministrator manifest、恰好兩個正式內嵌 payload、完整性，以及獨立 asInvoker verifier 的 11 項 ACL 測試。驗證程式不含安裝／註冊程式碼。先前 `01544166...` 安裝程式已由使用者完成 UAC 授權，成功安裝同一組 broker／DLL；新版 `653de420...` 只調整完成提示，未再次開啟安裝或修改已安裝元件。固定安裝位置、排他鎖、舊版備份、重新解析點／hardlink／ACL 拒絕另經來源審查。
 
 ## 4. Mac 來源與封裝流程
 
@@ -39,7 +39,7 @@ Mac 原生來源維持 SOURCE_ONLY_UNCOMPILED_UNVERIFIED。6 項來源靜態檢�
 
 ## 5. 待完成的交付門檻
 
-Windows 的管理員安裝、COM 註冊、FrameServer／LocalService 真正啟用與 Webex 擷取仍需另留實測證據。元件存在與 broker 發布不等於接收端顯示；自然程度也需要以實際片段判斷。Windows 10 fallback 尚未實作。本機候選未經專案 Authenticode 簽章。
+Windows 的管理員安裝、COM 註冊與 FrameServer／LocalService 真正接收已在當晚完成，詳見第 7 節。Webex 依使用者遠端連線時的明確要求暫不測試。元件存在與 broker 發布不能代替接收端證據；自然程度仍需要以片段判斷。Windows 10 fallback 尚未實作，本機候選未經專案 Authenticode 簽章。
 
 Mac 的編譯、簽章／公證、真機與兩種 CPU 的會議接收驗證須在可用 Mac 環境完成。沒有真機的項目不能以 Windows 或靜態測試替代。
 
@@ -53,4 +53,22 @@ Mac 的編譯、簽章／公證、真機與兩種 CPU 的會議接收驗證須�
 
 `tools/native-os-consumer-smoke.mjs` 已備妥供安裝後測試；目前僅通過語法與唯讀 preflight。真正執行時使用獨立 Edge 測試 context，只允許精確選取 Belka 虛擬鏡頭、audio=false，找不到或有多個 Belka 裝置即拒絕，不回退實體鏡頭。預期保存原生接收影格、8秒影片與 source ACK；實測完成前維持 NOT_RUN。Webex 仍須另驗。
 
-交付入口：`release/START-NATIVE-20261204T122138Z.md`；機器可讀索引：`release/NATIVE-DELIVERY-20261204T122138Z.json`。下一步需要使用者本人完成 Windows 管理員授權，然後才能進行真正的 FrameServer／接收端驗證。
+交付入口：`release/START-NATIVE-20261204T122138Z.md`；機器可讀索引：`release/NATIVE-DELIVERY-20261204T122138Z.json`。這個初始候選當時尚待 Windows 管理員授權；之後已完成，實際結果接續記錄於第 7 節。
+
+## 7. Windows 真實接收及本地化修正
+
+2026-12-04 晚間由使用者本人完成 Windows 授權，受保護的 broker 唯讀回報 installed=true、supported=true、protectedInstallLocation=true。安裝檔案實際 SHA 與第 3 節的 broker／DLL 相同。
+
+第一輪接收測試失敗，原因是測試把英文 `Windows Virtual Camera` 當成名稱必要條件；失敗證據完整保留於 `artifacts/local/native-os-consumer/2026-12-04T14-32-13-904Z/evidence.json`，當時未回退到任何實體鏡頭。
+
+修正名稱辨識後，原生系統接收通過：`artifacts/local/native-os-consumer/2026-12-04T14-35-42-403Z/evidence.json`。Windows 實際裝置名稱為 `Belka Avatar Cam (Windows 虛擬攝影機)`；以該裝置的 exact deviceId 請求，且確認 track ID／名稱相符、audio=false／沒有音訊 track。
+
+- 原始封裝 runtime 來源：`3aae6c52506a887562544f9724faa89f26788df0`；接收端 Microsoft Edge 158.0.4370.45。
+- 實際影格 640×360，約 7.95 秒的取樣有 167 次 callback、103 個不同影格 hash，非純黑，照片方向與背景已檢視。
+- 最後 native 回報新影格170、來源 ACK170、實際發布12.979 FPS，該輪目標13 FPS。
+- 實際影格及錄影：同資料夾 `consumer-frame.png`、`consumer-8s.webm`。
+- 此證據涵蓋 Windows 攝影機服務及獨立接收端，**不代表 Webex 驗收**。
+
+產品介面與說明已改為選擇名稱以「Belka Avatar Cam」開頭的鏡頭，Windows 後綴依系統語言顯示；內部 probe 的固定英文識別仍嚴格驗證。新的非桌面檢查66／66與型別／建置通過，紀錄為 `artifacts/local/localized-guidance-node-tests-20261204.log`。
+
+使用者後續明確要求暫不做 Webex 測試，因其正在遠端連回電腦；已停止 Webex 及桌面操作。後續只做來源修正、封裝與靜態／非 GUI 檢查，沒有再次啟動會議軟體或影像來源。Mac 編譯、簽章、公證及實機驗證仍維持未完成。

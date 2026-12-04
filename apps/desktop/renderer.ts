@@ -1,4 +1,5 @@
 import {createMeshAvatar,type MeshAvatar} from 'mesh-avatar';
+import {cameraSelectionGuidance} from './camera-guidance.js';
 import {preparePhoto} from '../../packages/avatar-core/src/photo-preparation.js';
 import {alignGeneratedClosedEyes,GeneratedAlignmentError} from '../../packages/avatar-core/src/generated-alignment.js';
 import {MotionController} from '../../packages/avatar-core/src/motion-controller.js';
@@ -171,7 +172,7 @@ async function start():Promise<void>{
    element('setup-status').textContent=snapshot.message;
    setupCanInstall=snapshot.canInstall;setButtons();
    element<HTMLButtonElement>('launch-setup').textContent=snapshot.backend==='native-cmio'?'啟用鏡頭元件':'安裝鏡頭元件';
-   element('webex-note').textContent='開始輸出後，在 Webex 選擇「'+snapshot.cameraName+'」。';
+   element('webex-note').textContent=cameraSelectionGuidance(snapshot.backend);
  }
  window.belka.onSetupProgress(showSetup);void window.belka.setupStatus().then(showSetup).catch(error=>{element('setup-status').textContent=message(error);});
  element('check-setup').addEventListener('click',()=>void window.belka.setupStatus().then(showSetup).catch(error=>{element('setup-status').textContent=message(error);}));
