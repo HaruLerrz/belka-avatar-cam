@@ -87,3 +87,9 @@ source.png、motion.json、idle／nod／look-left／look-right.png 共六檔，�
 第一個動態包內部為 320×180／12 FPS；原生輸出每次獨立抽選 4–8 FPS。更大的輸出格式目前只放大同一份低解析素材。使用者退回較長的眨眼，對 250 ms／12 FPS 最多一格全閉眼的短試作回覆「好多了」；新候選採該短節奏，未宣稱所有照片的自然度已通過。
 
 Windows CPU 備料 runtime 與原生通路分開封裝並核對實際 CPU 神經影格。Mac 的實際編譯／簽章／真機驗收仍未完成；使用者要求零額外付款，不能假設 GitHub 額度免費或啟動任何遠端費用。
+
+## 9. dev.4 元件按需安裝
+
+主程式保留輕量分析與已完成素材的播放器。`component-installation.ts` 由可信 main process 管理固定 manifest、CPython 下載／安全展開、單一 Python installer 子程序、下載與安裝進度、取消、啟動逾時及原子 CURRENT 指標。installer 在私有 pending 目錄核對 CPU wheels、來源、CRT 與模型；ready 收據同時綁定完整 manifest 與 runtime 檔案清單。正常程序不透過 shell、pip resolver、系統 Python 或帶私人 token 的伺服器安裝。
+
+初次安裝後僅切換已驗證 runtime，再由相同照片的 pending job 接續製作動態。下載或動態工作期間鎖定衝突操作；取消不開啟 partial runtime，不刪未知私人檔案。工作完成後保留人物素材並清理 per-frame 暫存。獨立 Setup 只安裝主程式，首次動態元件另在 GUI 明示下載。Windows 的 manifest／執行結果不代表 Mac 已有對應產品。

@@ -4,7 +4,7 @@ import test from 'node:test';
 import { zipSync, strToU8, zlibSync, Zip, ZipDeflate } from 'fflate';
 import {
   AssetBundleError, BUNDLE_LIMITS, assetInstructions, assetCorrectionInstructions, buildAssetWorkpack, extractPreparedZip,
-  importPreparedInputs, preparedManifestTemplate, validateWorkflowSource, type DecodeImage, type NamedBytes,
+  importPreparedInputs, importPreparedPhotoResult, preparedManifestTemplate, validateWorkflowSource, type DecodeImage, type NamedBytes,
   type PreparedManifest, type WorkflowSource, type WorkflowRegion, type ImageInfo,
 } from '../src/prepared-bundle.js';
 
@@ -332,4 +332,86 @@ test('photo-repair workpack and correction instructions retain the selected goal
   assert.match(retry, /匯入修正請求/);
   assert.match(retry, new RegExp(source.metadata.source_sha256));
   assert.doesNotMatch(retry, /只交 closed-eyes.png 也可/);
+});
+test('source preparation does neutral pose and missing-background completion in one delivery with frozen source', () => {
+  const repair = { ...source, png: png(2, 2, 'mixed', 222), goal: 'photo-repair' as const };
+  repair.metadata = { ...source.metadata, source_sha256: hash(repair.png) };
+  const original = repair.png.slice(), originalMetadata = structuredClone(repair.metadata);
+  const exported = new Map(extractPreparedZip(buildAssetWorkpack(repair, decode)).map(file => [file.name, file.bytes]));
+  const instructions = new TextDecoder().decode(exported.get('instructions.txt'));
+  assert.match(instructions, /同一次交付完成同人正面、中性閉嘴與完整自然背景/);
+  assert.match(instructions, /透明、去背、純色或沒有可辨認場景時/);
+  assert.match(instructions, /依當前人像可觀察的光線方向.*色溫.*拍攝角度/);
+  assert.match(instructions, /專屬生成簡單可信的固定居家室內背景/);
+  assert.match(instructions, /不使用共用套版背景/);
+  assert.match(instructions, /不合理景深/);
+  assert.match(instructions, /保存這張成品並持續使用同一設定/);
+  assert.match(instructions, /已有真實背景時保留/);
+  assert.match(instructions, /不要要求使用者先找背景、手動合成/);
+  assert.match(instructions, /不要猜造身份或任意選人/);
+  assert.deepEqual(exported.get('source.png'), original); assert.deepEqual(repair.metadata, originalMetadata);
+  const template = JSON.parse(new TextDecoder().decode(exported.get('result.template.json'))) as PreparedManifest;
+  assert.deepEqual(template.source, originalMetadata); assert.deepEqual(template.assets, [{ slot_id: 'portrait', file: 'portrait.png' }]);
+});
+
+test('a prepared portrait must already be opaque; transparent cutouts need a complete background pair', () => {
+  const repair: WorkflowSource = { ...source, goal: 'photo-repair' };
+  const transparentPortrait = png(2, 2, 'mixed', 223);
+  assert.throws(() => importPreparedInputs(files(manifest(), { 'portrait.png': transparentPortrait }), repair, decode), /portrait.*完整不透明背景.*同一次交付/);
+  assert.throws(() => importPreparedInputs(files(manifest(), { 'portrait.png': transparentPortrait }), source, decode), /portrait.*完整不透明背景/);
+  assert.deepEqual(importPreparedInputs(files(), repair, decode).portrait, portrait);
+  const pair = manifest([{ slot_id: 'person', file: 'person.png' }, { slot_id: 'background', file: 'background.png' }]);
+  assert.deepEqual(importPreparedInputs(files(pair, { 'person.png': person, 'background.png': background }), repair, decode).background, background);
+  assert.throws(() => importPreparedInputs(files(pair, { 'person.png': person, 'background.png': transparentPortrait }), repair, decode), /background.*透明缺口/);
+});
+
+test('trusted photo repair accepts one opaque PNG without JSON and keeps its original source immutable', () => {
+  const repair: WorkflowSource = { ...source, goal: 'photo-repair' };
+  const beforeSource = repair.png.slice(), beforeMetadata = structuredClone(repair.metadata);
+  const native = png(7, 9, 'opaque', 225), beforeResult = native.slice();
+  const imported = importPreparedPhotoResult([{ name: 'AI 生成的照片 2026.PNG', bytes: native }], repair, decode, '單張 PNG');
+  assert.deepEqual(imported.portrait, native); assert.notEqual(imported.portrait, native);
+  assert.equal(imported.sourceLabel, '單張 PNG');
+  assert.match(imported.warnings[0]!, /程式關聯至目前原圖，身份請本人預覽確認/);
+  assert.match(imported.warnings[0]!, /沒有 AI 來源回執/);
+  assert.deepEqual(repair.png, beforeSource); assert.deepEqual(repair.metadata, beforeMetadata); assert.deepEqual(native, beforeResult);
+  assert.throws(() => importPreparedInputs([{ name: 'AI.png', bytes: native }], repair, decode), /一份 result.json/);
+});
+
+test('single PNG convenience does not infer archive contents, multiple images or the eyelids workflow', () => {
+  const repair: WorkflowSource = { ...source, goal: 'photo-repair' };
+  const single = [{ name: 'AI.png', bytes: portrait }];
+  assert.throws(() => importPreparedPhotoResult(single, source, decode), /一份 result.json/);
+  assert.throws(() => importPreparedPhotoResult([{ name: 'generated.zip', bytes: zip(single) }], repair, decode), /一份 result.json/);
+  assert.throws(() => importPreparedPhotoResult([...single, { name: 'other.png', bytes: background }], repair, decode), /一份 result.json/);
+  assert.deepEqual(importPreparedPhotoResult(files(), repair, decode).portrait, portrait);
+  const pair = manifest([{ slot_id: 'person', file: 'person.png' }, { slot_id: 'background', file: 'background.png' }]);
+  assert.deepEqual(importPreparedPhotoResult(files(pair, { 'person.png': person, 'background.png': background }), repair, decode).person, person);
+});
+
+test('automatic single PNG receipt retains filename, source, byte, actual decode and opacity protections', () => {
+  const repair: WorkflowSource = { ...source, goal: 'photo-repair' };
+  assert.throws(() => importPreparedPhotoResult([{ name: '../AI.png', bytes: portrait }], repair, decode), /檔名/);
+  assert.throws(() => importPreparedPhotoResult([{ name: 'AI.png', bytes: new Uint8Array([255, 216, 255, 0]) }], repair, decode), /真正的 PNG/);
+  assert.throws(() => importPreparedPhotoResult([{ name: 'AI.png', bytes: new Uint8Array(BUNDLE_LIMITS.fileBytes + 1) }], repair, decode), /檔案大小/);
+  assert.throws(() => importPreparedPhotoResult([{ name: 'AI.png', bytes: png(2, 2, 'mixed', 226) }], repair, decode), /portrait.*完整不透明背景/);
+  const corrupt = portrait.slice(); corrupt[corrupt.length - 1] = corrupt[corrupt.length - 1]! ^ 1;
+  assert.throws(() => importPreparedPhotoResult([{ name: 'AI.png', bytes: corrupt }], repair, decode), /無法解碼/);
+  assert.throws(() => importPreparedPhotoResult([{ name: 'renamed.png', bytes: source.png }], repair, decode), /目前的原始照片/);
+  const changed = { ...repair, png: portrait };
+  assert.throws(() => importPreparedPhotoResult([{ name: 'AI.png', bytes: background }], changed, decode), /鎖定資訊/);
+});
+
+test('simple repair instructions allow a PNG directly and keep JSON as a tool-managed advanced option', () => {
+  const instructions = assetInstructions(source.metadata, 'photo-repair');
+  assert.match(instructions, /一張完整不透明 PNG.*由程式自動關聯至目前原圖/);
+  assert.match(instructions, /無須另製 result.json 或 ZIP/);
+  assert.match(instructions, /只有採用分層素材、多張圖片或 ZIP 的進階交付/);
+  assert.match(instructions, /ZIP 內沒有 result.json 時，程式不會猜測圖片用途/);
+  const correction = assetCorrectionInstructions(source.metadata, 'portrait 仍有透明像素', 'photo-repair');
+  assert.match(correction, /重新交付一張完整不透明 PNG 即可/);
+  const repair: WorkflowSource = { ...source, goal: 'photo-repair' };
+  const workpack = new Map(extractPreparedZip(buildAssetWorkpack(repair, decode)).map(file => [file.name, file.bytes]));
+  assert.match(new TextDecoder().decode(workpack.get('README.txt')), /直接回傳一張完整不透明 PNG 即可/);
+  assert.deepEqual(JSON.parse(new TextDecoder().decode(workpack.get('result.template.json'))).source, source.metadata);
 });

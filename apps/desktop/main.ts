@@ -1,4 +1,5 @@
 import {zipSync} from 'fflate';
+import {createComponentInstallation,type ComponentPlan,type ComponentProgress,type ComponentRuntimePaths,type ComponentInstallation} from './component-installation.js';
 import {createMotionPreparation} from './motion-preparation.js';
 import {importMotionBundle,type MotionBundle} from '../../packages/avatar-core/src/motion-bundle.js';
 import { app, BrowserWindow, ipcMain, protocol, net, dialog, nativeImage, globalShortcut, powerSaveBlocker } from 'electron';
@@ -16,11 +17,16 @@ import { ACTIONS, PRESETS, DEFAULT_OUTPUT_SETTINGS, validateOutputSettings, hasC
 
 protocol.registerSchemesAsPrivileged([{ scheme:'belka', privileges:{ standard:true, secure:true, supportFetchAPI:true, corsEnabled:true, stream:true } }]);
 if (process.env.BELKA_TEST_USER_DATA) app.setPath('userData', path.resolve(process.env.BELKA_TEST_USER_DATA));
+const ownsApplicationInstance=app.requestSingleInstanceLock();if(!ownsApplicationInstance)app.quit();
+app.on('second-instance',()=>{if(process.env.BELKA_SMOKE!=='1'&&mainWindow&&!mainWindow.isDestroyed()){if(mainWindow.isMinimized())mainWindow.restore();mainWindow.focus();}});
 let mainWindow:BrowserWindow|null=null, outputWindow:BrowserWindow|null=null;
 let avatar:AvatarDocument|null=null, outputSettings:OutputSettings={...DEFAULT_OUTPUT_SETTINGS};
 let selectedFps:number=PRESETS[DEFAULT_OUTPUT_SETTINGS.quality].fps, generation=0, cancelReady:(()=>void)|undefined, stopPromise:Promise<void>|undefined;
 let canonicalSource:{png:Uint8Array;metadata:AvatarDocument['source'];goal?:'eyelids'|'photo-repair';needsRepair?:boolean}|null=null;
 let motionPreparation:ReturnType<typeof createMotionPreparation>|undefined;
+let componentInstallation:ComponentInstallation|undefined,componentInstallBusy=false,motionPreparationBusy=false,configuredRuntimeRoot='';
+function configureMotionRuntime(paths:ComponentRuntimePaths):void{if(motionPreparation&&configuredRuntimeRoot===paths.root)return;if(motionPreparationBusy)throw new Error('人物動態製作中，暫時不能更換元件。');configuredRuntimeRoot=paths.root;motionPreparation=createMotionPreparation({pythonPath:paths.pythonPath,scriptPath:paths.scriptPath,sourceRoot:paths.sourceRoot,sourceReceipt:paths.sourceReceipt,modelsRoot:paths.modelsRoot,modelsReceipt:paths.modelsReceipt,workRoot:path.join(app.getPath('userData'),'motion-jobs'),device:'cpu'});}
+async function componentSnapshot():Promise<{ready:boolean;plan:ComponentPlan;reason?:string}>{if(!componentInstallation)throw new Error('此平台的本機 AI 元件尚未備妥。');const status=await componentInstallation.installedReady();if(status.ready&&status.paths&&!componentInstallBusy)configureMotionRuntime(status.paths);return {ready:status.ready,plan:await componentInstallation.plan(),...(status.reason?{reason:status.reason}:{})};}
 let nativeSetup:ReturnType<typeof registerNativeSetup>|undefined;
 let supervisor:VirtualcamSupervisor|undefined, powerBlock:number|undefined, closing=false, starting=false;
 let quitReady=false;
@@ -188,6 +194,7 @@ async function startOutput(requested:OutputSettings):Promise<void>{
  }finally{if(current===generation)starting=false;}
 }
 app.whenReady().then(async()=>{
+ if(!ownsApplicationInstance)return;
  protocol.handle('belka',async request=>{
    const url=new URL(request.url);if(url.hostname!=='app'||request.method!=='GET')return new Response('Forbidden',{status:403});
    let relative:string;try{relative=decodeURIComponent(url.pathname);}catch{return new Response('Invalid path',{status:400});}
@@ -203,8 +210,19 @@ app.whenReady().then(async()=>{
  });
  avatar=await restoreAvatar();
  if(avatar){const original=avatarSourcePng(avatar);if(original)canonicalSource={png:original,metadata:avatar.source};}
- const runtimeRoot=app.isPackaged?path.join(process.resourcesPath,'motion-prepare'):path.join(root,'.cache','liveportrait-proof');
- motionPreparation=createMotionPreparation({pythonPath:app.isPackaged?path.join(runtimeRoot,'python',process.platform==='win32'?'python.exe':'bin/python3'):path.join(runtimeRoot,'venv',process.platform==='win32'?'Scripts/python.exe':'bin/python3'),scriptPath:app.isPackaged?path.join(runtimeRoot,'tools','bank.py'):path.join(root,'tools','offline-neutral-motion','bank.py'),sourceRoot:path.join(runtimeRoot,'source'),sourceReceipt:path.join(runtimeRoot,'source-receipt.json'),modelsRoot:path.join(runtimeRoot,'models'),workRoot:path.join(app.getPath('userData'),'motion-jobs')});
+ const bootstrapRoot=app.isPackaged?path.join(process.resourcesPath,'runtime-bootstrap'):path.join(root,'tools','runtime-bootstrap');
+ if(process.platform==='win32'&&process.arch==='x64'){
+  componentInstallation=createComponentInstallation({componentsRoot:path.join(app.getPath('userData'),'components'),manifestPath:path.join(bootstrapRoot,'runtime-manifest-win32-x64.json'),installerPath:path.join(bootstrapRoot,'installer.py'),bundledRoot:bootstrapRoot,...(!app.isPackaged?{developerRuntimeRoot:path.join(root,'local-data','motion-runtime','win32-x64')}:{})});
+  try{const status=await componentInstallation.installedReady();if(status.ready&&status.paths)configureMotionRuntime(status.paths);}catch(error){console.error('Component startup check:',error instanceof Error?error.message:String(error));}
+ }
+ ipcMain.handle('components:status',async event=>{fromMain(event);return componentSnapshot();});
+ ipcMain.handle('components:install',async event=>{
+  fromMain(event);if(!componentInstallation)throw new Error('此平台尚未提供本機 AI 元件。');if(componentInstallBusy||motionPreparationBusy||starting||outputWindow)throw new Error('請先停止輸出，再安裝本機 AI 元件。');
+  componentInstallBusy=true;
+  try{const paths=await componentInstallation.install({onProgress:(progress:ComponentProgress)=>{if(!closing&&!mainWindow?.isDestroyed())mainWindow?.webContents.send('components:progress',progress);}});configureMotionRuntime(paths);return componentSnapshot();}
+  finally{componentInstallBusy=false;}
+ });
+ ipcMain.handle('components:cancel',async event=>{fromMain(event);await componentInstallation?.cancel();});
  registerAssetWorkflow({getWindow:()=>mainWindow,writeExport:saveUserFile,getSource:()=>{
    if(!canonicalSource)return null;
    const prepared=avatar?.kind!=='clips'&&avatar?.source.source_sha256===canonicalSource.metadata.source_sha256?avatar:null;
@@ -234,12 +252,13 @@ app.whenReady().then(async()=>{
  });
  ipcMain.handle('motion:cancel',async event=>{fromMain(event);canonicalGeneration++;await motionPreparation?.cancel();});
  ipcMain.handle('motion:prepare',async(event,input:MotionPreparationInput)=>{
-  fromMain(event);if(outputWindow||starting)throw new Error('請先停止鏡頭輸出，再準備動態。');
+  fromMain(event);if(componentInstallBusy||outputWindow||starting)throw new Error('請先停止鏡頭輸出，再準備動態。');
   const source=canonicalSource;if(!source||source.needsRepair===true||input?.sourceSha256!==source.metadata.source_sha256||input.sourceId!==source.metadata.source_id)throw new Error('照片已更新或仍需修復，請完成目前照片的準備。');
   if(!motionPreparation)throw new Error('動態準備元件尚未備妥。');
-  const files=await motionPreparation.prepare({png:source.png,landmarks:input.landmarks,sourceId:input.sourceId,sourceSha256:input.sourceSha256,onProgress:progress=>mainWindow?.webContents.send('motion:progress',progress)});
+  if(motionPreparationBusy)throw new Error('目前已在製作人物動態。');const owner=motionPreparation;motionPreparationBusy=true;
+  try{const files=await owner.prepare({png:source.png,landmarks:input.landmarks,sourceId:input.sourceId,sourceSha256:input.sourceSha256,onProgress:progress=>mainWindow?.webContents.send('motion:progress',progress)});
   if(canonicalSource?.metadata.source_sha256!==source.metadata.source_sha256)throw new Error('照片已更新，未套用上一張照片的動態。');
-  return importMotionBundle(files,{decodePng:decodeMotionPng,expectedSource:source.metadata});
+  return importMotionBundle(files,{decodePng:decodeMotionPng,expectedSource:source.metadata});}finally{motionPreparationBusy=false;}
  });
  ipcMain.handle('motion:export',async event=>{
   fromMain(event);const document=avatar;if(document?.kind!=='clips')throw new Error('請先完成照片動態準備。');
@@ -248,13 +267,13 @@ app.whenReady().then(async()=>{
   const packed=zipSync(Object.fromEntries(motionFiles(document.motionBundle).map(file=>[file.name,file.bytes])),{level:6});await saveUserFile(selected.filePath,packed);return selected.filePath;
  });
  ipcMain.handle('motion:import',async event=>{
-  fromMain(event);if(outputWindow||starting)throw new Error('請先停止鏡頭輸出。');
+  fromMain(event);if(componentInstallBusy||outputWindow||starting)throw new Error('請先停止鏡頭輸出。');
   const selected=await dialog.showOpenDialog(mainWindow!,{title:'匯入已準備的動態包',properties:['openFile'],filters:[{name:'Belka 動態工作包',extensions:['zip']}]});const file=selected.filePaths[0];if(selected.canceled||!file)return null;
   if((await stat(file)).size>96*1024*1024)throw new Error('動態工作包超過 96 MB，請重新匯出。');
   const bundle=importMotionBundle([{name:'motion.zip',bytes:new Uint8Array(await readFile(file))}],{decodePng:decodeMotionPng});
   canonicalGeneration++;avatar=null;canonicalSource={png:bundle.sourcePng,metadata:bundle.manifest.source,goal:'photo-repair',needsRepair:false};return bundle;
  });
- ipcMain.handle('avatar:set',async(event,document:AvatarDocument)=>{fromMain(event);if(outputWindow||starting)throw new Error('請先停止輸出，再更換照片。');if(document.kind!=='clips')throw new Error('舊版素材需要重新準備動態，無法直接套用。');if(canonicalSource&&canonicalSource.metadata.source_sha256!==document.source.source_sha256)throw new Error('照片已更新，請等候目前照片完成準備。');if(!hasCurrentNeutralAnalysis(document))throw new Error('照片尚未完成目前版本的中性表情檢查，請重新分析。');avatar=validateDocument(document);const original=avatarSourcePng(avatar);if(original)canonicalSource={png:original,metadata:avatar.source,goal:avatar.kind==='clips'?'photo-repair':'eyelids',needsRepair:false};const persistence=persistAvatar(avatar);latestPersistence=persistence;await persistence;});
+ ipcMain.handle('avatar:set',async(event,document:AvatarDocument)=>{fromMain(event);if(componentInstallBusy||outputWindow||starting)throw new Error('請先停止輸出，再更換照片。');if(document.kind!=='clips')throw new Error('舊版素材需要重新準備動態，無法直接套用。');if(canonicalSource&&canonicalSource.metadata.source_sha256!==document.source.source_sha256)throw new Error('照片已更新，請等候目前照片完成準備。');if(!hasCurrentNeutralAnalysis(document))throw new Error('照片尚未完成目前版本的中性表情檢查，請重新分析。');avatar=validateDocument(document);const original=avatarSourcePng(avatar);if(original)canonicalSource={png:original,metadata:avatar.source,goal:avatar.kind==='clips'?'photo-repair':'eyelids',needsRepair:false};const persistence=persistAvatar(avatar);latestPersistence=persistence;await persistence;});
  ipcMain.handle('output:start',async(event,settings:OutputSettings)=>{fromMain(event);await startOutput(settings);});
  ipcMain.handle('output:stop',async event=>{fromMain(event);await stopOutput();});
  ipcMain.handle('output:document',event=>{if(event.sender!==outputWindow?.webContents||!avatar)throw new Error('沒有已準備的人物');return {document:avatar,settings:outputSettings,fps:selectedFps,motionEpoch};});
@@ -279,5 +298,5 @@ app.whenReady().then(async()=>{
 }).catch(error=>{console.error(error);app.exit(1);});
 app.on('before-quit',event=>{
  globalShortcut.unregisterAll();if(quitReady)return;event.preventDefault();if(closing)return;closing=true;
- void Promise.allSettled([stopOutput(),motionPreparation?.cancel(),latestPersistence,manifestWrites,...pendingFileWrites]).finally(()=>{quitReady=true;app.quit();});
+ void Promise.allSettled([stopOutput(),motionPreparation?.cancel(),componentInstallation?.cancel(),latestPersistence,manifestWrites,...pendingFileWrites]).finally(()=>{quitReady=true;app.quit();});
 });

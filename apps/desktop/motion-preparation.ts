@@ -1,7 +1,7 @@
 import { spawn, type ChildProcess } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { lstat, mkdir, mkdtemp, readFile, realpath, stat, writeFile } from 'node:fs/promises';
-import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { lstat, mkdir, mkdtemp, readFile, readdir, realpath, rm, stat, writeFile } from 'node:fs/promises';
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { StringDecoder } from 'node:string_decoder';
 import type { NamedBytes } from '../../packages/avatar-core/src/prepared-bundle.js';
 
@@ -10,6 +10,8 @@ export interface MotionPreparationConfig {
   pythonPath: string; scriptPath: string; sourceRoot: string; sourceReceipt: string;
   modelsRoot: string; workRoot: string; modelsReceipt?: string;
   device?: 'auto' | 'cpu' | 'cuda'; timeoutMs?: number;
+  /** Development fixtures only. Normal users retain the finished avatar, not per-frame work folders. */
+  keepJobFiles?: boolean;
 }
 export interface MotionPreparationProgress {
   stage: string; message: string; progress: number;
@@ -100,6 +102,11 @@ function inspectSixFileZip(bytes: Uint8Array): void {
   if (offset !== end) bad();
   ranges.sort((a,b) => a[0] - b[0]); if (ranges.some((range,index) => index > 0 && ranges[index - 1]![1] > range[0])) bad();
 }
+async function removeOwnedJob(root:string,folder:string):Promise<void>{
+ const base=await realpath(root),actual=await realpath(folder);if(actual!==resolve(folder)||!inside(base,actual)||!basename(actual).startsWith('motion-job-'))throw new Error('Unsafe motion job cleanup path');
+ const pending=[actual];let count=0;while(pending.length){const parent=pending.pop()!;const info=await lstat(parent);if(info.isSymbolicLink())throw new Error('Motion cleanup refuses reparse paths');for(const child of await readdir(parent)){const target=join(parent,child);if(!inside(actual,target)||++count>50000)throw new Error('Motion cleanup bounds exceeded');const stat=await lstat(target);if(stat.isSymbolicLink())throw new Error('Motion cleanup refuses reparse paths');if(stat.isDirectory())pending.push(target);else if(!stat.isFile())throw new Error('Unknown motion cleanup entry');}}
+ await rm(actual,{recursive:true,force:true,maxRetries:2});
+}
 interface Job { child?: ChildProcess; failure?: MotionPreparationError; finished: Promise<void>; finish: () => void; killTimer?: ReturnType<typeof setTimeout> }
 
 /** Local-only, one-worker lifecycle. No discovery, fallback runtime, downloads, activation, or camera APIs. */
@@ -120,7 +127,7 @@ export function createMotionPreparation(config: MotionPreparationConfig): Motion
       const entries = await Promise.all(required.map(file => stat(file)));
       if (entries.some(entry => !entry.isFile() || entry.size === 0)) throw new Error('missing');
       return { available: true };
-    } catch { return { available: false, reason: '本機神經動作備料元件尚未完整提供，請使用含此元件的安裝包；目前無法準備或輸出照片人物。' }; }
+    } catch { return { available: false, reason: '本機神經動作備料元件尚未完整提供，請在程式中下載並安裝本機 AI 元件，再繼續製作人物動態。' }; }
   };
   const stop = (job: Job, error: MotionPreparationError): void => {
     job.failure ??= error;
@@ -148,11 +155,12 @@ export function createMotionPreparation(config: MotionPreparationConfig): Motion
       input.signal?.addEventListener('abort', abort, { once: true });
       if (input.signal?.aborted) abort();
       const deadline = setTimeout(() => stop(job, new MotionPreparationError('timeout', '本機動作備料已超過時間限制，已停止程序；原照片與既有素材均已保留。')), timeoutMs);
+      let ownedFolder:string|undefined,ownedRoot:string|undefined;
       try {
         const presence = await available(); check(job);
         if (!presence.available) throw new MotionPreparationError('unavailable', presence.reason!);
         await mkdir(paths.workRoot, { recursive: true }); check(job);
-        const root = await realpath(paths.workRoot), folder = await mkdtemp(join(root, 'motion-job-')); check(job);
+        const root = await realpath(paths.workRoot), folder = await mkdtemp(join(root, 'motion-job-'));ownedRoot=root;ownedFolder=folder;check(job);
         const inputRoot = join(folder, 'input'), outputRoot = join(folder, 'output');
         await mkdir(inputRoot);
         await writeFile(join(inputRoot, 'source.png'), snapshot.png, { flag: 'wx' });
@@ -228,6 +236,7 @@ export function createMotionPreparation(config: MotionPreparationConfig): Motion
       } finally {
         clearTimeout(deadline); if (job.killTimer) clearTimeout(job.killTimer);
         input.signal?.removeEventListener('abort', abort);
+        if(ownedFolder&&ownedRoot&&!config.keepJobFiles){try{await removeOwnedJob(ownedRoot,ownedFolder);}catch{try{await writeFile(join(ownedRoot,'last-cleanup-warning.json'),JSON.stringify({at:new Date().toISOString(),message:'暫存清理未完成，請先關閉程式後重試。',folder:ownedFolder})+'\n');}catch{/* Never hide the original preparation result. */}}}
         if (current === job) current = undefined;
         job.finish();
       }

@@ -17,6 +17,8 @@ concurrency:
 
 jobs:
   compile:
+    # Zero additional budget: do not allocate any hosted runner, even after manual dispatch.
+    if: ${{ false }}
     name: Compile APIs and protocol (${{ matrix.arch }})
     timeout-minutes: 20
     strategy:

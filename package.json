@@ -1,6 +1,6 @@
 {
   "name": "belka-avatar-cam",
-  "version": "0.1.0-dev.3",
+  "version": "0.1.0-dev.4",
   "private": true,
   "type": "module",
   "description": "本機照片 avatar 與虛擬鏡頭桌面工具",
@@ -15,9 +15,10 @@
     "test": "node tools/test.mjs",
     "test:helper": "python -m unittest discover -s helpers/virtualcam -p \"test_*.py\"",
     "prepare:models": "node tools/prepare-models.mjs",
-    "package": "node tools/package-native.mjs",
+    "package": "node tools/package-bootstrap.mjs",
     "test:photo": "node tools/photo-proof.mjs",
-    "package:obs-prototype": "node tools/package.mjs"
+    "package:obs-prototype": "node tools/package.mjs",
+    "package:installer": "python -B tools/build-bootstrap-installer.py"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "0.10.21",

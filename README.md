@@ -1,71 +1,79 @@
 # belka-avatar-cam
 
-用一張本人照片準備小幅動態，透過虛擬鏡頭交給 Webex 等會議軟體。基本播放在本機執行，使用鍵盤回應，不啟動實體攝影機或麥克風。
+用本人照片製作小幅人物動態，再透過 Belka 虛擬鏡頭交給 Webex。平常用鍵盤控制點頭與左右注視，基本流程不開啟實體攝影機或麥克風，也不要求安裝 OBS。
 
-## 1. 目前進度
+## 1. 先看這裡
 
-第一版施工中。Windows 11 x64 的自有虛擬鏡頭已被系統接收端及 Webex 本機視訊預覽接收；使用者已退回人像外觀：動態不足、來源帶笑、解析度及更新率過高。既有像素變化與送幀測試不能代替自然動態驗收。
+目前候選版本為 **0.1.0-dev.4，適用 Windows 11 x64**。新版採小於 200 MB 的主程式與首次由介面下載的本機 AI 元件；實際交付檔案大小、安裝驗收與新版 Webex 驗收仍待補齊。**目前沒有可交給 Mac 同學使用的安裝包**。
 
-`dev.3` 原始碼已改為課堂中性閉嘴來源、四個無笑容動作、預設 320×180／獨立隨機 4–8 FPS。一次性本機人像備料產生動態圖集，日常播放不依賴 Python／CUDA。使用者對縮短眨眼試作回覆「好多了」，完整 App 與新版鏡頭流程仍待整合驗收。舊 NASA 笑容素材及 `dev.2` Windows ZIP 只保留歷史測試用途。
+一般使用者請看 [Windows dev.4 使用指南](docs/windows-dev4-guide.zh-TW.md)。安裝與照片準備都由介面完成，不需要自行安裝 Python、Node.js、處理命令列或編輯 JSON。
 
-照片匯入黑畫面與快捷鍵內部名稱外露已修正，並提供只更新程式檔的 Windows dev.3 小更新流程；詳見 [返修與驗證紀錄](docs/import-preview-shortcuts-fix.md)。需修正表情時仍會先顯示原照並提供修正入口，不會將靜態照片當成已完成動態。
+## 2. 從照片到 Webex
 
-日常使用不要求 OBS。Mac 原生來源仍須完成編譯、簽章、公證及實測；目前沒有可供 Mac 同學使用的正式套件。Windows／Mac 第一版均尚未通過完整交付驗收。
+1. 按「選擇照片」。正面、側面、去背或白底照片都可以先交給程式，原照會先顯示出來。
+2. 程式能直接處理時，會顯示「製作人物動態」；需要 AI 協助時，依畫面的三步：**複製 AI 指令 → 儲存 AI 附件 → 匯入 AI 結果**。將指令和附件交給自己使用的 AI，取回一張包含完整人物與背景的不透明 PNG 即可，無須改檔名、製作 JSON 或 ZIP。
+3. 確認畫面上的耗時、下載量與磁碟需求後，按「製作人物動態」；缺元件時按鈕會顯示「下載元件並製作動態」。程式會在取得元件後接著處理，進度中可以取消。
+4. 動態完成後先看預覽，試試點頭、看左邊、看右邊與回到待機。第一次使用須在「第一次設定與鏡頭問題」安裝鏡頭元件，依 Windows 提示授權。
+5. 按「開始輸出」，到 Webex 的攝影機設定選擇名稱以 **Belka Avatar Cam** 開頭的裝置，確認個人預覽收到畫面。聲音沿用 Webex 原本的麥克風。
 
-## 2. 日常流程
+選照片後只會先做讀取與分析，大型人物動態運算由使用者按下按鈕後開始。顯示原照時尚未完成動態，也不能開始輸出。側面或去背照片能先匯入，仍可能需要 AI 整理人物與背景。
 
-1. 選一張自然放鬆、中性、嘴巴閉合的單人頭肩照片，等待本機分析與一次性動態準備，畫面會顯示進度，可取消；下次沿用已準備素材。
-2. 需要補素材時，複製生成指令、把程式整理的工作包交給自己的 AI；將結果 ZIP 或整組 PNG＋JSON 拖回程式。
-3. 完成首次虛擬鏡頭設定後，按「開始輸出」，在 Webex 選擇名稱以「Belka Avatar Cam」開頭的鏡頭；Windows 後綴會依系統語言顯示。
+課堂表情維持中性閉嘴，只有四個動作。預設畫面為 320×180，每次開始輸出會在 4–8 FPS 內獨立選取更新率；不同使用者不必共用同一 FPS。生成的人物、眼睛與動作仍須本人預覽確認。
 
-程式負責來源、尺寸、區域、檔案及 JSON 檢查。使用者不必手動組裝 rig 或編輯 JSON。人像與背景可分開提供；格式檢查成功後仍需確認新預覽。
+## 3. 下載量、時間與費用
 
-課堂只提供 1 點頭、2 看左邊、3 看右邊、4 回到待機四個動作，不提供微笑或張嘴控制。移除微笑控制不會改變原照片中已有的笑容，來源表情仍需確認。
+| 項目 | dev.4 的安排 |
+| --- | --- |
+| 主程式安裝檔 | 硬上限 200,000,000 bytes（200 MB）；實際大小以交付檔案為準 |
+| 全新電腦首次另下載的 AI 元件與模型 | **789,711,373 bytes，約 790 MB** |
+| AI 元件安裝後 | 約 1.40 GB |
+| AI 元件安裝過程所需空間 | 至少約 2.19 GB，主程式、照片與人物資料另計 |
+| 每張新照片製作動態 | 本機 CPU 推論，普通電腦可能需數十分鐘；有進度與取消功能 |
 
-每次開始輸出時，從可設定的 FPS 範圍獨立抽選更新率。動畫按單調時間推進，動作速度與輸出 FPS 分離。影像緩衝可選 0／100／200 ms。
+MB／GB 採十進位計算。主程式加首次元件下載合計仍可能接近 **1 GB**；拆開下載讓主程式先能啟動，首次完整需求沒有因此消失。元件與已製作人物可重用，日常播放不需再次下載或每次重做動態。
 
-## 3. 開發與建置
+程式使用已訓練完成的模型計算動態，**不會用你的照片訓練模型**，也不要求 NVIDIA 顯卡。Belka 不要求付款、綁卡或雲端 API 金鑰，下載公開元件與本機推論沒有 Belka 代付扣款流程。若需要外部 AI 整理照片，使用者自行選擇的平台，其訂閱、額度與費用依該平台規則；程式不代為購買服務。
 
-需要 Node.js 22.12 以上，以及建置時使用的 Python 3.10 以上。使用者套件內附一次性照片動態備料元件，無須另裝 Python。一般播放不載入 PyTorch；CPU 備料時間依電腦而異，不能把單幀測試當作完整照片處理時間。
+## 4. 資料與平台
+
+照片、生成素材與人物快取在本機處理。程式不會自動上傳照片；只有你主動把附件傳給外部 AI 時，該平台才會收到你傳送的資料。完成準備後，可使用「備份與還原」保存本人圖片與動態，日常播放可離線進行；Webex 會議本身仍需網路。
+
+Windows 原生鏡頭曾完成系統接收端及 Webex 個人預覽的歷史檢查，詳見 [原生驗證紀錄](docs/verification-native-2026-12-04.md)。這些紀錄不代表 dev.4 新安裝包、完整本人照片流程或自然度已完成驗收。Mac 尚需真機建置、簽章、公證及測試；Windows 10 與 Windows ARM 亦未列入本版交付範圍。
+
+## 5. 開發與建置
+
+以下供維護者使用；一般同學依上方指南操作即可。開發需要 Node.js 22.12 以上與 Python 3.10 以上。
 
 ```text
 npm ci
 npm run prepare:models
 npm run check
 npm test
-npm run test:helper
-npm run dev
+npm run build
 ```
 
-Windows 原生元件以 `tools/build-native-windows.ps1` 建置，整合安裝程式以 `tools/build-camera-installer-windows.ps1` 建置；不執行安裝即可完成編譯、唯讀檢查與模擬通路測試。模型由 Google 固定來源下載，驗證大小與 SHA-256，完成後可離線播放。舊 Python 原型的測試 runtime 仍可用 `node tools/package.mjs --prepare-runtime --target win32-x64` 準備，但它不屬於新的正式輸出依賴。
+Windows 原生元件使用 `tools/build-native-windows.ps1`，鏡頭安裝程式使用 `tools/build-camera-installer-windows.ps1` 建置。dev.4 封裝另需已核對的 Electron 快取、原生檔案與固定版本 bootstrap 小型資產，缺件會停止，不會將完整 Python／模型塞回主程式。
 
 ```text
-node tools/package-native.mjs --target win32-x64
+node tools/package-bootstrap.mjs --check-inputs
+node tools/package-bootstrap.mjs
 ```
 
-原生 Windows 封裝需要先完成原生元件及整合安裝程式建置，缺件時封裝直接失敗。Mac 需在 Mac 建置原生元件，使用 `tools/stage-native-macos.py` 組裝並簽署／公證合法外層 App；詳見原生平台文件。套件結構核對、OS 與 Webex 實測分開記錄。
+第二個命令才會寫出主程式 ZIP。Windows 單檔安裝器由 `tools/build-bootstrap-installer.py` 以該 ZIP 與其收據產生；封裝完整性檢查、實際安裝、鏡頭與 Webex 接收各自記錄。舊 OBS 原型及 dev.3 完整元件包保留作歷史用途。
 
-## 4. 文件入口
+## 6. 文件入口
 
 | 文件 | 用途 |
 | --- | --- |
+| [Windows dev.4 使用指南](docs/windows-dev4-guide.zh-TW.md) | 給一般同學的安裝、照片、AI 三步與日常操作 |
 | [產品規格](docs/product-spec.md) | 需求與品質限制 |
-| [使用流程與本輪決策](docs/first-version-workflow.md) | 照片、AI 工作包與更新率 |
 | [架構](docs/architecture.md) | 動畫核心及平台輸出 |
 | [設計規範](DESIGN.md) | 介面及鍵盤規則 |
-| [首次設定](docs/platform-setup.md) | Belka 元件授權與 Webex |
-| [原生鏡頭決策](docs/native-camera-workflow.md) | 取消 OBS 依賴、平台範圍與證據界線 |
+| [首次設定](docs/platform-setup.md) | 原生鏡頭的平台條件與歷史設定 |
+| [原生鏡頭決策](docs/native-camera-workflow.md) | 平台範圍與證據界線 |
 | [照片驗證](docs/photo-feasibility.md) | 真人樣片、失敗紀錄及限制 |
 | [依賴來源與授權](docs/dependencies.md) | 固定版本、模型及散布邊界 |
 | [驗收](docs/acceptance.md) | 情境與證據等級 |
-| [工單 0001](docs/work-orders/0001-bootstrap-and-feasibility.md) | 本次施工範圍 |
-| [素材計畫 Schema](schemas/asset-plan.schema.json) | 規劃階段資料契約 |
-| [素材結果 Schema](schemas/prepared-bundle.schema.json) | 實際生成圖片的匯入契約 |
-
-## 5. 資料處理
-
-照片與私人素材快取留在系統的使用者資料目錄；repo 不收私人照片、模型與本機輸出。程式不自動把照片送到雲端；外部 AI 由使用者主動匯出、選擇平台並傳送。
-
-樣片使用具名公開來源，真人動態為程式生成。自然程度需以實際片段評估；目前近似眼皮較柔，未生成口內素材，張嘴保持停用。正式供同學使用前須完成各平台及 Webex 實測。
-
-最新驗證：Windows 已由使用者完成原生元件安裝，獨立接收端實際取得 640×360 動態影像，13 FPS 目標的發布實測約 12.979 FPS。鏡頭名稱後綴會依 Windows 語言改變；請以 `Belka Avatar Cam` 開頭辨識。Webex 依使用者遠端連線需求暫不測試；Mac 仍待真機建置／簽章／驗證。詳見 [原生驗證紀錄](docs/verification-native-2026-12-04.md)。
+| [下載體積紀錄](docs/package-size-budget.md) | dev.3 基準與早期減量評估，歷史數字依版本辨識 |
+| [照片與快捷鍵返修](docs/import-preview-shortcuts-fix.md) | dev.3 返修與驗證紀錄 |
+| [素材結果 Schema](schemas/prepared-bundle.schema.json) | 分層或多圖進階匯入契約；普通單張 PNG 流程無須自行處理 |

@@ -1,3 +1,5 @@
+import { SourcePhotoNeedsPreparationError } from './source-photo-error.js';
+
 /** Heuristic guidance only: a low score does not establish a neutral or identity-correct portrait. */
 export interface SourceExpressionAssessment {
   readonly policyVersion: 1;
@@ -38,9 +40,9 @@ export function isCurrentSourceExpressionAssessment(value: unknown): value is So
     && stored.reasons.length === expected.reasons.length && expected.reasons.every((reason, index) => stored.reasons![index] === reason);
 }
 
-export class PhotoExpressionRepairError extends Error {
+export class PhotoExpressionRepairError extends SourcePhotoNeedsPreparationError {
   constructor(readonly assessment: SourceExpressionAssessment) {
-    super('照片看起來可能' + (assessment.reasons.includes('smile') ? '帶有笑容' : '')
+    super('expression', '照片看起來可能' + (assessment.reasons.includes('smile') ? '帶有笑容' : '')
       + (assessment.reasons.length === 2 ? '或' : '') + (assessment.reasons.includes('open-mouth') ? '嘴巴張開' : '')
       + '。課堂人物需要中性、閉嘴；程式已選擇主要人像修復。可換照片，或複製修正指令並匯出附件交給自己的 AI。模型可能判錯，修復後仍須預覽確認。');
     this.name = 'PhotoExpressionRepairError';

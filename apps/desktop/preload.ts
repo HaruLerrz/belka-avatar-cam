@@ -2,6 +2,7 @@ import {contextBridge,ipcRenderer} from 'electron';
 import type {Action,AvatarDocument,BelkaBridge,OutputSettings,OutputStatus,SetupSnapshot} from './shared.js';
 const listen=<T>(channel:string,listener:(value:T)=>void):(()=>void)=>{const handler=(_event:Electron.IpcRendererEvent,value:T):void=>listener(value);ipcRenderer.on(channel,handler);return()=>ipcRenderer.removeListener(channel,handler);};
 const api:BelkaBridge={
+ componentStatus:()=>ipcRenderer.invoke('components:status'),installComponents:()=>ipcRenderer.invoke('components:install'),cancelComponents:()=>ipcRenderer.invoke('components:cancel'),onComponentProgress:listener=>listen('components:progress',listener),
  environment:()=>ipcRenderer.invoke('environment'),clock:()=>ipcRenderer.invoke('clock'),restoreAvatar:()=>ipcRenderer.invoke('avatar:restore'),
  prepareMotion:input=>ipcRenderer.invoke('motion:prepare',input),cancelMotion:()=>ipcRenderer.invoke('motion:cancel'),onMotionProgress:listener=>listen('motion:progress',listener),importMotionPackage:()=>ipcRenderer.invoke('motion:import'),exportMotionPackage:()=>ipcRenderer.invoke('motion:export'),
  selectPhoto:()=>ipcRenderer.invoke('photo:select'),markPhotoNeedsRepair:(required,sourceSha256)=>ipcRenderer.invoke('photo:mark-repair',required,sourceSha256),saveCanonical:bytes=>ipcRenderer.invoke('photo:cache',bytes),
@@ -12,6 +13,6 @@ const api:BelkaBridge={
  onOutputStatus:listener=>listen<OutputStatus>('output:status',listener),configureShortcuts:mapping=>ipcRenderer.invoke('shortcuts',mapping),
  setupStatus:()=>ipcRenderer.invoke('setup:status'),launchSetup:()=>ipcRenderer.invoke('setup:activate'),onSetupProgress:listener=>listen<SetupSnapshot>('setup:progress',listener),getOutputDocument:()=>ipcRenderer.invoke('output:document'),
  outputReady:()=>{const rect=document.getElementById('preview')!.getBoundingClientRect();ipcRenderer.send('output:ready',{width:innerWidth,height:innerHeight,frameWidth:rect.width,frameHeight:rect.height,x:rect.x,y:rect.y,dpr:devicePixelRatio});},outputError:message=>ipcRenderer.send('output:error',message),
- reportAssetIssue:issue=>ipcRenderer.invoke('assets:report-issue',issue),copyInstructions:()=>ipcRenderer.invoke('assets:copy-instructions'),exportWorkPackage:()=>ipcRenderer.invoke('assets:export'),
+ reportAssetIssue:issue=>ipcRenderer.invoke('assets:report-issue',issue),getAssetInstructions:()=>ipcRenderer.invoke('assets:instructions'),copyInstructions:()=>ipcRenderer.invoke('assets:copy-instructions'),exportWorkPackage:()=>ipcRenderer.invoke('assets:export'),
  importWorkPackage:()=>ipcRenderer.invoke('assets:import'),importAssetFiles:files=>ipcRenderer.invoke('assets:import-files',files)
 };contextBridge.exposeInMainWorld('belka',api);

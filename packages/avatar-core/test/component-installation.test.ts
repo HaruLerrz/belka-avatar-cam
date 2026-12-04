@@ -1,0 +1,143 @@
+import assert from 'node:assert/strict';
+import { EventEmitter } from 'node:events';
+import { PassThrough } from 'node:stream';
+import { createHash } from 'node:crypto';
+import { watch } from 'node:fs';
+import { mkdtemp, mkdir, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { basename, dirname, isAbsolute, join, relative } from 'node:path';
+import { gzipSync } from 'node:zlib';
+import type { ChildProcess } from 'node:child_process';
+import test from 'node:test';
+import { createComponentInstallation, ComponentInstallationError, type ComponentInstallationConfig } from '../../../apps/desktop/component-installation.js';
+const sha=(bytes:Uint8Array|string)=>createHash('sha256').update(bytes).digest('hex');
+const known=['python/python.exe','python/Lib/site-packages/torch/lib/torch_cpu.dll','source/src/live_portrait_wrapper.py','source/src/config/models.yaml','source-receipt.json','models-receipt.json','tools/bank.py','tools/bank_math.py','tools/neutral_math.py','tools/proof.py','tools/render_core.py',
+ ...['appearance_feature_extractor.pth','motion_extractor.pth','warping_module.pth','spade_generator.pth'].map(name=>'models/liveportrait/base_models/'+name),'models/liveportrait/retargeting_models/stitching_retargeting_module.pth'];
+interface Entry{name:string;data:Buffer;type?:string}
+function tar(entries:Entry[]):Buffer{
+ const blocks:Buffer[]=[];for(const entry of entries){const header=Buffer.alloc(512);header.write(entry.name,0,100);header.write('0000644\0',100);header.write('0000000\0',108);header.write('0000000\0',116);header.write(entry.data.length.toString(8).padStart(11,'0')+'\0',124);header.write('00000000000\0',136);header.fill(32,148,156);header.write(entry.type??'0',156);header.write('ustar\0',257);header.write('00',263);header.write([...header].reduce((a,b)=>a+b,0).toString(8).padStart(6,'0')+'\0 ',148);blocks.push(header,entry.data,Buffer.alloc((512-entry.data.length%512)%512));}blocks.push(Buffer.alloc(1024));return gzipSync(Buffer.concat(blocks));
+}
+class FakeChild extends EventEmitter{
+ stdout=new PassThrough();stderr=new PassThrough();stdin=new PassThrough();closed=false;kills:string[]=[];cancelMessages=0;ignoreTerm=false;
+ kill(signal?:string):boolean{this.kills.push(signal??'SIGTERM');if(this.ignoreTerm&&signal==='SIGTERM')return true;this.close(1);return true;}
+ close(code:number):void{if(this.closed)return;this.closed=true;this.stdout.end();this.stderr.end();setImmediate(()=>this.emit('close',code));}
+}
+type Mode='success'|'wait'|'failed'|'flood'|'wrong-receipt'|'stubborn-install'|'stubborn-startup'|'startup-success';
+async function fixture(entries:Entry[]=[{name:'python/python.exe',data:Buffer.from('fixture-not-a-real-executable')},{name:'python/DLLs/local.pyd',data:Buffer.from('small')}]){
+ const root=await mkdtemp(join(tmpdir(),'belka-component-test-')),bundle=join(root,'bundle'),components=join(root,'components');await mkdir(bundle);
+ const installer='fixture trusted installer; never executed',installerPath=join(bundle,'installer.py');await writeFile(installerPath,installer);
+ const archive=tar(entries),python={name:'cpython-fixture.tar.gz',url:'https://fixture.invalid/python.tar.gz',size:archive.length,sha256:sha(archive)};
+ const payload=new Map<string,Buffer>(known.map(name=>[name,Buffer.from('fixture:'+name)]));payload.set('python/python.exe',entries.find(entry=>entry.name==='python/python.exe')?.data??Buffer.from('fixture'));
+ const crt=Buffer.from('fixture bootstrap CRT');payload.set('python/concrt140.dll',crt);await mkdir(join(bundle,'assets'));await writeFile(join(bundle,'assets','crt.dll'),crt);
+ const models=known.filter(name=>name.endsWith('.pth')).map(name=>({name:basename(name),url:'https://fixture.invalid/'+basename(name),size:payload.get(name)!.length,sha256:sha(payload.get(name)!)}));
+ const manifest={schemaVersion:1,runtimeId:'fixture-win32-x64',target:'win32-x64',python,wheels:[],models,bundledFiles:[{bundlePath:'assets/crt.dll',targetPath:'python/concrt140.dll',phase:'bootstrap',size:crt.length,sha256:sha(crt)}],installer:{bundlePath:'installer.py',size:Buffer.byteLength(installer),sha256:sha(installer)},requiredFiles:[...payload].map(([path,bytes])=>({path,size:bytes.length})),sizes:{downloadBytes:python.size+models.reduce((sum,item)=>sum+item.size,0),expandedBytes:2048,peakDiskBytes:100000},limits:{bootstrapExpandedBytes:entries.reduce((sum,entry)=>sum+entry.data.length,0),bootstrapEntries:entries.length}};
+ const manifestPath=join(bundle,'manifest.json'),manifestBytes=Buffer.from(JSON.stringify(manifest));await writeFile(manifestPath,manifestBytes);
+ let mode:Mode='success',downloads=0,spawned=0;const children:FakeChild[]=[],requests:Record<string,unknown>[]=[];
+ const config:ComponentInstallationConfig={componentsRoot:components,bundledRoot:bundle,manifestPath,installerPath,timeoutMs:5000,freeDiskBytes:async()=>10000000,
+  openDownload:async()=>{downloads++;return{contentLength:archive.length,chunks:(async function*(){yield archive;})()};},
+  spawnWorker:(pythonPath,args,options)=>{spawned++;assert.equal(basename(pythonPath),'python.exe');assert(args.includes('-I')&&args.includes('-B'));assert.equal(options.windowsHide,true);assert.equal(options.env?.PYTHONNOUSERSITE,'1');assert.equal(options.env?.PYTHONPATH,undefined);const child=new FakeChild();children.push(child);
+   child.stdin.on('data',(chunk:Buffer)=>{const request=JSON.parse(chunk.toString());if(request.action==='cancel'){child.cancelMessages++;if(!mode.startsWith('stubborn-'))child.close(1);return;}assert.deepEqual(Object.keys(request).sort(),['protocolVersion','action','runtimeId','manifestSha256','installRoot','cacheRoot','bundledRoot'].sort());requests.push(request);void(async()=>{
+    child.stdout.write(JSON.stringify({event:'progress',stage:mode==='stubborn-startup'||mode==='startup-success'?'startup':'fixture-running',message:'small fixture only',completedBytes:1,totalBytes:manifest.sizes.downloadBytes})+'\n');
+    if(mode==='wait'||mode.startsWith('stubborn-'))return;if(mode==='flood'){child.stdout.write('x'.repeat(17000));return;}if(mode==='failed'){child.stdout.write(JSON.stringify({event:'failed',code:'fixture',message:'intentional'})+'\n');child.close(1);return;}
+    const installRoot=request.installRoot as string;assert(relative(components,installRoot).startsWith('pending-'));assert.deepEqual(await readFile(join(installRoot,'python','concrt140.dll')),crt);
+    for(const[name,data]of payload){if(name==='python/python.exe'||name==='python/concrt140.dll')continue;await mkdir(dirname(join(installRoot,name)),{recursive:true});await writeFile(join(installRoot,name),data);}
+    const full=Buffer.from(JSON.stringify({schemaVersion:1,schemaKind:'belka-runtime-install-v1',status:'ready',runtimeId:manifest.runtimeId,manifestSha256:sha(manifestBytes),files:[...payload].map(([path,data])=>({path,size:data.length,sha256:sha(data)})).concat(entries.filter(entry=>entry.name!=='python/python.exe').map(entry=>({path:entry.name,size:entry.data.length,sha256:sha(entry.data)})))}));await writeFile(join(installRoot,'RUNTIME.json'),full);
+    await writeFile(join(installRoot,'COMPONENT-READY.json'),JSON.stringify({schemaVersion:1,status:'ready',runtimeId:manifest.runtimeId,manifestSha256:sha(manifestBytes),runtimeReceiptSha256:sha(full),runtimeReceiptBytes:full.length,verification:{cpuModulesImported:true,torchCudaBuild:null,cpuNeuralFrame:'NOT_RUN'}}));
+    child.stdout.write(JSON.stringify({event:'complete',runtimeId:manifest.runtimeId,receipt:mode==='wrong-receipt'?'../outside.json':'COMPONENT-READY.json'})+'\n');child.close(0);
+   })().catch(error=>{child.stderr.write(String(error));child.close(1);});});return child as unknown as ChildProcess;
+  }};
+ return{root,bundle,components,config,archive,manifest,manifestBytes,payload,children,requests,setMode:(value:Mode)=>{mode=value;},counts:()=>({downloads,spawned})};
+}
+async function cleanup(root:string):Promise<void>{const part=relative(tmpdir(),root);assert(part&&!part.startsWith('..')&&!isAbsolute(part)&&basename(root).startsWith('belka-component-test-'));await rm(root,{recursive:true,force:true});}
+const rejectsCode=(code:string)=>(error:unknown)=>error instanceof ComponentInstallationError&&error.code===code;
+
+test('small mocked install reveals exact plan, publishes only complete runtime, then reuses without downloading',async t=>{
+ const f=await fixture();t.after(()=>cleanup(f.root));const service=createComponentInstallation(f.config),plan=await service.plan();assert.equal(plan.downloadBytes,f.manifest.sizes.downloadBytes);assert.equal(plan.expandedBytes,2048);assert.equal(plan.peakDiskBytes,100000);assert.equal(plan.sources.length,6);assert.equal((await service.installedReady()).ready,false);
+ const phases:string[]=[];const paths=await service.install({onProgress:value=>phases.push(value.phase)});assert.equal(paths.modelsReceipt,join(paths.root,'models-receipt.json'));assert(paths.root.startsWith(join(f.components,'runtime-')));assert.equal((await service.installedReady()).origin,'installed');assert(phases.includes('bootstrap-validation')&&phases.includes('fixture-running')&&phases.includes('ready'));assert.deepEqual(f.counts(),{downloads:1,spawned:1});
+ assert.equal((await service.install()).root,paths.root);assert.deepEqual(f.counts(),{downloads:1,spawned:1});await rm(join(paths.root,'models/liveportrait/base_models/motion_extractor.pth'));assert.equal((await service.installedReady()).ready,false);assert.equal((await service.install()).root,paths.root);assert.equal((await service.installedReady()).ready,true);assert.deepEqual(f.counts(),{downloads:2,spawned:2});
+});
+
+test('factory and status tolerate a missing packaged manifest without starting any worker',async t=>{
+ const f=await fixture();t.after(()=>cleanup(f.root));await rm(f.config.manifestPath);const service=createComponentInstallation(f.config);assert.equal((await service.installedReady()).ready,false);await assert.rejects(service.plan(),rejectsCode('invalid-manifest'));assert.deepEqual(f.counts(),{downloads:0,spawned:0});
+});
+
+test('download corruption and insufficient disk fail before extraction/worker; no current pointer is written',async t=>{
+ for(const mode of ['corrupt','disk']){const f=await fixture();t.after(()=>cleanup(f.root));const config={...f.config,...(mode==='disk'?{freeDiskBytes:async()=>0}:{openDownload:async()=>({chunks:(async function*(){yield Buffer.from('corrupt');})()})})};await assert.rejects(createComponentInstallation(config).install(),rejectsCode(mode==='disk'?'insufficient-space':'download-failed'));assert.equal(f.counts().spawned,0);await assert.rejects(readFile(join(f.components,'CURRENT.json')));}
+});
+
+test('complete archive validation rejects traversal, link, reserved and case-colliding paths before writing Python',async t=>{
+ const variants:Entry[][]=[[{name:'python/../../escape',data:Buffer.from('no')}],[{name:'python/link',data:Buffer.alloc(0),type:'2'}],[{name:'python/CON.txt',data:Buffer.from('no')}],[{name:'python/python.exe',data:Buffer.from('one')},{name:'python/PYTHON.EXE',data:Buffer.from('two')}]];
+ for(const entries of variants){const validSize=entries.some(entry=>entry.data.length>0)?entries:[{name:'python/python.exe',data:Buffer.from('fixture')},...entries];const f=await fixture(validSize);t.after(()=>cleanup(f.root));await assert.rejects(createComponentInstallation(f.config).install(),rejectsCode('invalid-archive'));assert.equal(f.counts().spawned,0);const pending=(await readdir(f.components)).find(name=>name.startsWith('pending-'))!;assert.deepEqual(await readdir(join(f.components,pending)),[]);}
+});
+
+test('cancelled download discards partial bytes and retries in the same pending location',async t=>{
+ const f=await fixture();t.after(()=>cleanup(f.root));let downloading=true;const controller=new AbortController(),pendingNames:string[]=[];const service=createComponentInstallation({...f.config,openDownload:async(a,signal)=>{pendingNames.push((await readdir(f.components)).find(name=>name.startsWith('pending-'))!);if(!downloading)return f.config.openDownload!(a,signal);return{chunks:(async function*(){yield f.archive.subarray(0,10);await new Promise(resolve=>setTimeout(resolve,20));yield f.archive.subarray(10);})()};}});
+ await assert.rejects(service.install({signal:controller.signal,onProgress:value=>{if(value.phase==='bootstrap-download')controller.abort();}}),rejectsCode('cancelled'));downloading=false;assert.equal((await service.installedReady()).ready,false);await service.install();assert.equal(pendingNames[0],pendingNames[1]);assert.equal((await service.installedReady()).ready,true);
+});
+
+test('one-job exclusion, owned child cancellation and retry reuse verified Python instead of another download',async t=>{
+ const f=await fixture();f.setMode('wait');const service=createComponentInstallation(f.config);t.after(async()=>{await service.cancel();await cleanup(f.root);});let notify!:()=>void;const running=new Promise<void>(resolve=>{notify=resolve;});const result=service.install({onProgress:value=>{if(value.phase==='fixture-running')notify();}});const rejected=assert.rejects(result,rejectsCode('cancelled'));await running;await assert.rejects(service.install(),rejectsCode('busy'));await service.cancel();await rejected;assert.equal(f.children[0]!.closed,true);assert.equal((await service.installedReady()).ready,false);f.setMode('success');await service.install();assert.deepEqual(f.counts(),{downloads:1,spawned:2});assert.equal(f.requests[0]!.installRoot,f.requests[1]!.installRoot);
+});
+
+test('worker flood, wrong receipt and deadline are bounded and never activate partial components',async t=>{
+ for(const mode of ['flood','wrong-receipt','wait'] as const){const f=await fixture();f.setMode(mode);const service=createComponentInstallation({...f.config,timeoutMs:mode==='wait'?500:5000});t.after(async()=>{await service.cancel();await cleanup(f.root);});await assert.rejects(service.install(),rejectsCode(mode==='wait'?'timeout':'worker-failed'));assert.equal((await service.installedReady()).ready,false);assert(f.children.every(child=>child.closed));}
+});
+
+test('an existing live process lock is retained, not removed by the rejected installer',async t=>{
+ const f=await fixture();t.after(()=>cleanup(f.root));await mkdir(f.components);const lock=join(f.components,'.install-'+sha(f.manifestBytes).slice(0,24)+'.lock');await writeFile(lock,String(process.pid));await assert.rejects(createComponentInstallation(f.config).install(),rejectsCode('busy'));assert.equal(await readFile(lock,'utf8'),String(process.pid));assert.deepEqual(f.counts(),{downloads:0,spawned:0});
+});
+
+test('pre-existing junction inside pending cannot redirect archive writes',async t=>{
+ const f=await fixture();t.after(()=>cleanup(f.root));const external=join(f.root,'outside'),pending=join(f.components,'pending-'+sha(f.manifestBytes).slice(0,24));await mkdir(external);await writeFile(join(external,'original.txt'),'preserved');await mkdir(pending,{recursive:true});try{await symlink(external,join(pending,'python'),process.platform==='win32'?'junction':'dir');}catch(error){if(['EPERM','EACCES'].includes((error as NodeJS.ErrnoException).code??'')){t.skip('Host forbids creating the isolated link fixture');return;}throw error;}
+ await assert.rejects(createComponentInstallation(f.config).install(),rejectsCode('invalid-archive'));assert.deepEqual(await readdir(external),['original.txt']);assert.equal(await readFile(join(external,'original.txt'),'utf8'),'preserved');
+});
+
+
+test('managed-runtime repair preserves unknown user files instead of recursively deleting them',async t=>{
+ const f=await fixture();t.after(()=>cleanup(f.root));const service=createComponentInstallation(f.config),paths=await service.install();await writeFile(join(paths.root,'private-note.txt'),'keep this user-owned note');await rm(join(paths.root,'models/liveportrait/base_models/motion_extractor.pth'));await assert.rejects(service.install(),rejectsCode('invalid-output'));assert.equal(await readFile(join(paths.root,'private-note.txt'),'utf8'),'keep this user-owned note');assert.deepEqual(f.counts(),{downloads:1,spawned:1});
+});
+
+test('cancelling bootstrap validation or extraction preserves cache and unknown pending files without spawning Python',async t=>{
+ for(const phase of ['bootstrap-validation','bootstrap-extraction','installer-launch']){
+  const f=await fixture();t.after(()=>cleanup(f.root));const pending=join(f.components,'pending-'+sha(f.manifestBytes).slice(0,24));await mkdir(pending,{recursive:true});await writeFile(join(pending,'private-note.txt'),'keep this note');
+  const controller=new AbortController(),service=createComponentInstallation(f.config);
+  await assert.rejects(service.install({signal:controller.signal,onProgress:value=>{if(value.phase===phase)controller.abort();}}),rejectsCode('cancelled'));
+  assert.equal(f.counts().spawned,0);assert.equal((await service.installedReady()).ready,false);assert.equal(await readFile(join(pending,'private-note.txt'),'utf8'),'keep this note');
+  assert.equal(sha(await readFile(join(f.components,'downloads-'+sha(f.manifestBytes).slice(0,24),f.manifest.python.name))),f.manifest.python.sha256);await assert.rejects(readFile(join(f.components,'CURRENT.json')));
+ }
+});
+
+test('without any Python stdin listener, cancellation kills only the owned install/import child and preserves retry data',async t=>{
+ for(const mode of ['stubborn-install','stubborn-startup'] as const){
+  const f=await fixture();f.setMode(mode);const service=createComponentInstallation({...f.config,spawnWorker:(...args)=>{const child=f.config.spawnWorker!(...args) as unknown as FakeChild;child.ignoreTerm=mode==='stubborn-startup';return child as unknown as ChildProcess;}});t.after(async()=>{await service.cancel();await cleanup(f.root);});
+  let notify!:()=>void;const running=new Promise<void>(resolve=>{notify=resolve;});const installing=service.install({onProgress:value=>{if(value.phase==='fixture-running'||value.phase==='startup')notify();}});const rejected=assert.rejects(installing,rejectsCode('cancelled'));await running;
+  const pending=join(f.components,'pending-'+sha(f.manifestBytes).slice(0,24));await writeFile(join(pending,'private-note.txt'),'preserve during native import cancellation');
+  await service.cancel();await rejected;assert.deepEqual(f.children[0]!.kills,mode==='stubborn-startup'?['SIGTERM','SIGKILL']:['SIGTERM']);assert.equal(f.children[0]!.closed,true);assert.equal(await readFile(join(pending,'private-note.txt'),'utf8'),'preserve during native import cancellation');
+  assert.equal(f.counts().downloads,1);assert.equal((await service.installedReady()).ready,false);await assert.rejects(readFile(join(f.components,'CURRENT.json')));
+ }
+});
+
+test('startup has its own bounded deadline beginning at the first startup event and is not extended by repeated progress',async t=>{
+ const f=await fixture();f.setMode('stubborn-install');const service=createComponentInstallation({...f.config,startupTimeoutMs:80});t.after(async()=>{await service.cancel();await cleanup(f.root);});
+ let notify!:()=>void;const running=new Promise<void>(resolve=>{notify=resolve;});const result=service.install({onProgress:value=>{if(value.phase==='fixture-running')notify();}});const rejected=assert.rejects(result,rejectsCode('timeout'));await running;
+ await new Promise(resolve=>setTimeout(resolve,120));assert.deepEqual(f.children[0]!.kills,[]);assert.equal(f.children[0]!.cancelMessages,0);
+ const event=JSON.stringify({event:'progress',stage:'startup',message:'simulated native import'})+'\n';f.children[0]!.stdout.write(event);
+ const repeating=setInterval(()=>{if(!f.children[0]!.closed)f.children[0]!.stdout.write(event);},20);t.after(()=>clearInterval(repeating));
+ await new Promise(resolve=>setTimeout(resolve,250));assert.equal(f.children[0]!.cancelMessages,1,'startup deadline must fire before the 5-second overall deadline despite repeated progress');
+ await rejected;clearInterval(repeating);assert.deepEqual(f.children[0]!.kills,['SIGTERM']);assert.equal((await service.installedReady()).ready,false);assert.equal(f.children.length,1);
+});
+
+test('a successful startup closes its phase timer instead of terminating an already installed runtime',async t=>{
+ const f=await fixture();f.setMode('startup-success');const service=createComponentInstallation({...f.config,startupTimeoutMs:300});t.after(async()=>{await service.cancel();await cleanup(f.root);});
+ await service.install();await new Promise(resolve=>setTimeout(resolve,350));assert.equal((await service.installedReady()).ready,true);assert.deepEqual(f.children[0]!.kills,[]);
+});
+
+test('cancelling after atomic publication rejects the requested flow, keeps installed components, and never continues to motion preparation',async t=>{
+ const f=await fixture();await mkdir(f.components);const service=createComponentInstallation(f.config);let settled=false,cancelledBeforeReady=false,cancellation:Promise<void>|undefined,motionPreparations=0;const phases:string[]=[];
+ const watcher=watch(f.components,(_event,name)=>{if(String(name)==='CURRENT.json'&&!settled&&!cancellation){cancelledBeforeReady=!phases.includes('ready');cancellation=service.cancel();}});
+ t.after(async()=>{watcher.close();await service.cancel();await cleanup(f.root);});
+ const requestedFlow=service.install({onProgress:value=>phases.push(value.phase)}).then(paths=>{motionPreparations++;return paths;}).finally(()=>{settled=true;});
+ await assert.rejects(requestedFlow,rejectsCode('cancelled'));assert(cancellation,'fixture must cancel after CURRENT publication');await cancellation;
+ assert.equal(cancelledBeforeReady,true);assert.equal(motionPreparations,0);assert.equal((await service.installedReady()).ready,true);
+ assert.equal((await service.install()).root,(await service.installedReady()).paths!.root);assert.deepEqual(f.counts(),{downloads:1,spawned:1});
+});

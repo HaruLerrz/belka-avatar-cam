@@ -1,6 +1,6 @@
 # 介面與操作設計
 
-狀態：第一版設計規則。此 PR 未產出可執行 UI 或完成視覺驗收。
+狀態：第一版介面已實作；依本輪實際畫面與操作持續驗證，功能測試不代替一般使用者操作驗收。
 
 ## 1. 用途與主視覺
 
@@ -58,3 +58,18 @@ awesome-design-systems 已讀 catalog，並查閱 Apple HIG Keyboards／Accessib
 3. [open-design](https://github.com/nexu-io/open-design)：已讀技能、design-brief、animation-discipline；採用先確定用途與狀態、集中樣式變數、控制介面動畫及減少動態支援。
 
 此階段是桌面工具的規格工作，行銷頁版型與手機網站範本不適用。參考資源不改變已確認的 Electron／TypeScript／WebGL 技術方向。
+
+
+## 6. 2026-12-05：照片、首次安裝與長任務
+
+主視覺沿用既有 Raycast 深色中性層次、白色下一步操作與系統字型，不引入行銷頁大標、外部字體、React 元件庫或新裝飾。桌面將照片與需要時才出現的 AI 操作放在同一工作區；窄視窗先顯示原照片再放操作。原照不因內容或模型錯誤消失。
+
+每個階段只強調下一個有效動作。照片選入後仍可換圖；側面、表情、去背或白底需要補素材時，顯示現成 AI 指令與附件操作。一般 AI 回傳一張完整 PNG 即可，由程式關聯來源；不用讀懂或編輯 JSON。備份／還原與技術診斷收合，不以「動態包」作一般入口。背景由使用者選定的 AI 依本人照片製作並保存，沒有內建隨機背景輪播。
+
+主程式與首次 AI 元件下載分列；下載前顯示固定清單的實際 bytes、安裝空間及 CPU 耗時說明。明示是現成模型推論，不是訓練使用者照片、不要求 NVIDIA，日常播放沿用結果。只有可計數的 bytes、檔案或畫面才顯示量化進度；其他階段標示等待中、已等候時間與取消。15 秒沒有新回報時補提示，保留照片與重試；不把推估畫成假進度。相關階段清楚標示用途，避免下載百分比被誤當整個安裝已完成。
+
+本輪實際補讀：
+
+- awesome-design-md：技能、catalog、Raycast 分析的色彩角色、字體與表面層級。
+- awesome-design-systems：技能與 catalog 的 Apple／Fluent 項目；[Fluent Progress bar](https://fluent2.microsoft.design/components/web/react/core/progressbar/usage)、[Apple Progress indicators](https://developer.apple.com/design/human-interface-guidelines/progress-indicators.md)，採真實可量化進度、固定位置、狀態文字與取消操作，未引入其框架。
+- open-design：技能、catalog、Raycast DESIGN／tokens、frontend-design，以及 state-coverage、laws-of-ux、typography-hierarchy、typography。採空白／載入／失敗／可用／邊界狀態、保留輸入、一次一個主要操作與繁中 1.75 內文行高、零負字距。這是工具介面，原型範本及行銷 hero 不適用。

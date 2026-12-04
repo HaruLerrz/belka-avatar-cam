@@ -1,115 +1,183 @@
-/* A fresh, hidden Electron harness. Does not import product main, preload, helper, or camera modules. */
+/* Hidden isolated harness: actual compiled renderer + local MediaPipe, mocked main bridge.
+ * Evidence is small JSON/hashes plus three bounded UI captures. No original portrait/dist copies, desktop or media APIs. */
 const {app,BrowserWindow,ipcMain,nativeImage}=require('electron');
-const fs=require('node:fs/promises'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+const fs=require('node:fs/promises'),syncFs=require('node:fs'),path=require('node:path'),os=require('node:os'),http=require('node:http'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'../..'),out=path.resolve(process.argv[2]??''),photoPath=path.resolve(process.argv[3]??'');
 const allowed=path.join(root,'artifacts/local/renderer-import-ui-proof');
-if(!out.startsWith(allowed+path.sep)||require('node:fs').existsSync(out))throw new Error('Fresh ignored evidence directory required');
-app.on('window-all-closed',()=>{}); // Fixture intentionally replaces its hidden window before explicit app.exit().
-app.disableHardwareAcceleration();app.setPath('userData',path.join(out,'profile'));
+if(!out.startsWith(allowed+path.sep)||!syncFs.existsSync(out)||syncFs.readdirSync(out).length!==0)throw new Error('Launcher-reserved empty ignored evidence directory required');
+app.disableHardwareAcceleration();
+const profile=path.resolve(process.argv[4]??'');
+if(path.dirname(profile).toLowerCase()!==syncFs.realpathSync(os.tmpdir()).toLowerCase()||!/^BelkaPhotoWorkflowFixture-[A-Za-z0-9]+$/.test(path.basename(profile))||syncFs.lstatSync(profile).isSymbolicLink()||syncFs.realpathSync(profile).toLowerCase()!==profile.toLowerCase())throw new Error('Dedicated normal Windows Temp fixture profile required');
+app.setPath('userData',profile);
+app.commandLine.appendSwitch('disk-cache-size','1048576');app.commandLine.appendSwitch('disable-gpu-shader-disk-cache');
 const sha=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
-const evidence={schemaVersion:1,status:'running',kind:'actual-built-renderer-local-photo-import-ui',startedAt:new Date().toISOString(),checks:[],build:[],requests:[],blockedRequests:[],permissions:[],consoleErrors:[],snapshots:[],
- boundaries:{productMainLoaded:false,productPreloadLoaded:false,productAppLaunched:false,visibleWindows:false,desktopInput:false,photoUploaded:false,physicalCameraOpened:false,virtualCameraOpened:false,microphoneOpened:false,webexOpened:false,nativeOutputAPIs:'mock-only',clipboard:'mock-only',fileDialogs:'mock-only',hardwareAcceleration:false,offscreenSoftwarePaint:true,network:'exact local server origin only; blob/data allowed'}};
-let win,server,canonical,activeScenario='photo';
+const evidence={schemaVersion:2,status:'running',kind:'actual-built-renderer-photo-ai-workflow',startedAt:new Date().toISOString(),checks:[],build:[],requests:[],blockedRequests:[],permissions:[],snapshots:[],
+ boundaries:{productMainLoaded:false,productPreloadLoaded:false,productAppLaunched:false,visibleWindows:false,desktopInput:false,photoUploaded:false,physicalCameraOpened:false,virtualCameraOpened:false,microphoneOpened:false,webexOpened:false,clipboard:'mock-only',fileDialogs:'mock-only',AIOutputs:'mock-only; no generated result is claimed',screenshotsWritten:'at most three offscreen UI captures below 1,000,000 bytes total',portraitsCopied:false,builtRendererCopied:false,network:'exact local server origin only; blob/data allowed',temporaryProfile:profile}};
+let win,server,canonical,repairHash,photo,alpha,neutral,componentsReady=false,screenshotBytes=0;
 function check(name,condition,details={}){evidence.checks.push({name,passed:Boolean(condition),...details});assert(condition,name);}
 async function js(code){return win.webContents.executeJavaScript(code);}
 async function waitFor(expression,seconds=60){const deadline=Date.now()+seconds*1000;while(Date.now()<deadline){if(await js(expression))return;await new Promise(resolve=>setTimeout(resolve,40));}throw new Error('Fixture wait timeout: '+expression+'; '+await js('document.getElementById("preparation").textContent'));}
-async function paintScreenshot(name){
+async function snap(name){const state=await js('window.__uiFixture.snapshot()');evidence.snapshots.push({name,...state});return state;}
+async function screenshot(name,focusPhoto=false){
+ if(!['ui-blank.png','ui-ai.png','ui-progress.png'].includes(name)||evidence.screenshots?.some(row=>row.file===name))throw new Error('Only the three named UI screenshots are allowed');
+ if(focusPhoto)await js('window.scrollTo(0,Math.max(0,document.querySelector(".photo-panel").offsetTop-16))');
  await js('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))');
- const image=await new Promise((resolve,reject)=>{const timer=setTimeout(()=>{win.webContents.removeListener('paint',paint);reject(new Error('Offscreen full-frame repaint timeout'));},10000);const paint=(_event,_dirty,image)=>{clearTimeout(timer);resolve(image);};win.webContents.once('paint',paint);win.webContents.invalidate();});
- const bytes=image.toPNG();await fs.writeFile(path.join(out,name),bytes);const dom=await js('window.__uiFixture.snapshot()');evidence.paintedScreenshots??=[];evidence.paintedScreenshots.push({file:name,sha256:sha(bytes),size:image.getSize(),preparation:dom.preparation?.text,repairCardVisible:dom.repairCard?.visible,repairButtonEnabled:dom.repairButton?.disabled===false,outputDisabled:dom.output?.disabled===true,method:'offscreen software paint event after two requestAnimationFrame callbacks and full invalidate; no visible window'});
- return dom;
+ const frame=await new Promise((resolve,reject)=>{const timer=setTimeout(()=>{win.webContents.removeListener('paint',paint);reject(new Error('Offscreen repaint timeout'));},10000);const paint=(_event,_dirty,image)=>{clearTimeout(timer);resolve(image);};win.webContents.once('paint',paint);win.webContents.invalidate();});
+ const physicalSize=frame.getSize(),saved=physicalSize.width>1100?frame.resize({width:1100,quality:'better'}):frame,bytes=saved.toPNG();
+ if(screenshotBytes+bytes.length>1_000_000)throw new Error('Three UI screenshots exceed their aggregate 1 MB budget');
+ await fs.writeFile(path.join(out,name),bytes,{flag:'wx'});screenshotBytes+=bytes.length;
+ const state=await js('window.__uiFixture.snapshot()');
+ (evidence.screenshots??=[]).push({file:name,bytes:bytes.length,sha256:sha(bytes),physicalSize,savedSize:saved.getSize(),viewport:state.viewport,progress:state.progress,method:'hidden software offscreen paint after two animation frames; scaled to at most 1100px CSS-equivalent width'});
+ return state;
 }
-async function snap(label){const snapshot=await js('window.__uiFixture.snapshot()');evidence.snapshots.push({name:label,...snapshot});return snapshot;}
+
 function trusted(event){if(event.sender!==win?.webContents)throw new Error('Unexpected fixture sender');}
+function imageFacts(image){const size=image.getSize(),bitmap=image.toBitmap();let hasAlpha=false;for(let i=3;i<bitmap.length;i+=4){if(bitmap[i]<255){hasAlpha=true;break;}}return{...size,hasAlpha};}
+function syntheticAlpha(){const width=256,height=256,bitmap=Buffer.alloc(width*height*4);for(let y=32;y<224;y++)for(let x=48;x<208;x++){const i=(y*width+x)*4;bitmap[i]=120;bitmap[i+1]=170;bitmap[i+2]=210;bitmap[i+3]=255;}return nativeImage.createFromBitmap(bitmap,{width,height}).toPNG();}
 async function main(){
- await fs.mkdir(out,{recursive:true});await fs.mkdir(path.join(out,'built-renderer'));
- const photo=await fs.readFile(photoPath),image=nativeImage.createFromBuffer(photo),size=image.getSize();
- check('Provided local photo decodes without uploading',!image.isEmpty()&&size.width>=128&&size.height>=128,{sha256:sha(photo),bytes:photo.length,width:size.width,height:size.height});
- evidence.photo={sha256:sha(photo),bytes:photo.length,...size,privacy:'User-provided local photo; no original copy in tracked sources; screenshot evidence remains in ignored artifacts.'};
- const files={};for(const name of ['index.html','renderer.js','style.css']){const bytes=await fs.readFile(path.join(root,'dist/renderer',name));files['/'+name]=bytes;await fs.writeFile(path.join(out,'built-renderer',name),bytes);evidence.build.push({file:'dist/renderer/'+name,bytes:bytes.length,sha256:sha(bytes)});}
+ await fs.mkdir(out,{recursive:true});
+ const stat=await fs.stat(photoPath);check('Expression fixture is a bounded local image',stat.isFile()&&stat.size<=15*1024*1024);
+ photo=await fs.readFile(photoPath);const image=nativeImage.createFromBuffer(photo),facts=imageFacts(image);
+ check('Expression fixture decodes and is opaque so alpha cannot bypass its actual expression analysis',!image.isEmpty()&&facts.width>=128&&facts.height>=128&&!facts.hasAlpha,{bytes:photo.length,sha256:sha(photo),...facts});
+ evidence.photo={sha256:sha(photo),bytes:photo.length,...facts,privacy:'Input is read locally; original image and screenshot are never copied into evidence.'};
+ alpha=syntheticAlpha();const alphaFacts=imageFacts(nativeImage.createFromBuffer(alpha));
+ check('Transparent fixture is generated locally and remains tiny',alphaFacts.hasAlpha&&alpha.length<16384,{bytes:alpha.length,sha256:sha(alpha),...alphaFacts});
+ evidence.alpha={sha256:sha(alpha),bytes:alpha.length,...alphaFacts,kind:'synthetic shape only; no person, model result or user asset'};
+ const neutralPath=path.join(root,'artifacts/local/neutral-motion-proof/bank-short-b-20261204T174532Z/source.png');neutral=await fs.readFile(neutralPath);const neutralImage=nativeImage.createFromBuffer(neutral),neutralFacts=imageFacts(neutralImage);check('Existing public neutral source is bounded and opaque',!neutralImage.isEmpty()&&!neutralFacts.hasAlpha&&neutral.length<2*1024*1024,{sha256:sha(neutral),bytes:neutral.length,...neutralFacts});evidence.neutral={file:'artifacts/local/neutral-motion-proof/bank-short-b-20261204T174532Z/source.png',sha256:sha(neutral),bytes:neutral.length,...neutralFacts,kind:'Existing public photo; not copied into evidence'};
+ const files={};for(const name of ['index.html','renderer.js','style.css']){const bytes=await fs.readFile(path.join(root,'dist/renderer',name));files['/'+name]=bytes;evidence.build.push({file:'dist/renderer/'+name,bytes:bytes.length,sha256:sha(bytes)});}
  files['/fixture-bootstrap.js']=await fs.readFile(path.join(__dirname,'bootstrap.js'));
- const html=files['/index.html'].toString('utf8');const marker='<script type="module" src="/renderer.js">';
- check('Fixture injects instrumentation before unmodified compiled renderer',html.includes(marker));files['/']=Buffer.from(html.replace(marker,'<script src="/fixture-bootstrap.js"></script>'+marker));
- evidence.fixtureInputs=[];for(const name of ['run.mjs','main.cjs','preload.cjs','bootstrap.js']){const bytes=await fs.readFile(path.join(__dirname,name));await fs.writeFile(path.join(out,name),bytes);evidence.fixtureInputs.push({name,sha256:sha(bytes)});}
+ const html=files['/index.html'].toString('utf8'),marker='<script type="module" src="/renderer.js">';
+ check('Instrumentation precedes the unchanged compiled renderer',html.includes(marker));files['/']=Buffer.from(html.replace(marker,'<script src="/fixture-bootstrap.js"></script>'+marker));
+ evidence.fixtureInputs=[];for(const name of ['run.mjs','main.cjs','preload.cjs','bootstrap.js']){const bytes=await fs.readFile(path.join(__dirname,name));evidence.fixtureInputs.push({name,bytes:bytes.length,sha256:sha(bytes)});}
  const model=path.join(root,'local-data/models/face_landmarker.task');evidence.faceModel={file:'local-data/models/face_landmarker.task',sha256:sha(await fs.readFile(model))};
- server=http.createServer(async(req,res)=>{try{const name=new URL(req.url,'http://localhost').pathname;evidence.requests.push(name);let bytes=files[name],type=name.endsWith('.js')?'text/javascript':name.endsWith('.css')?'text/css':'text/html';
+ server=http.createServer(async(req,res)=>{try{const name=new URL(req.url,'http://localhost').pathname;if(evidence.requests.length>=200)throw new Error('Fixture request bound exceeded');evidence.requests.push(name);let bytes=files[name],type=name.endsWith('.js')?'text/javascript':name.endsWith('.css')?'text/css':'text/html';
   if(!bytes&&name==='/models/face_landmarker.task'){bytes=await fs.readFile(model);type='application/octet-stream';}
   if(!bytes&&name==='/models/selfie_multiclass_256x256.tflite'){bytes=await fs.readFile(path.join(root,'local-data/models/selfie_multiclass_256x256.tflite'));type='application/octet-stream';}
   if(!bytes&&/^\/wasm\/[\w.-]+$/.test(name)){bytes=await fs.readFile(path.join(root,'node_modules/@mediapipe/tasks-vision/wasm',path.basename(name)));type=name.endsWith('.wasm')?'application/wasm':'text/javascript';}
   if(!bytes){res.writeHead(404).end();return;}res.setHeader('Content-Type',type);res.end(bytes);
- }catch(error){res.writeHead(500).end(String(error));}});
+ }catch{res.writeHead(500).end('Fixture local file unavailable');}});
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const origin='http://127.0.0.1:'+server.address().port;
- const sourceMetadata={source_id:'ui-fixture-'+sha(photo).slice(0,16),source_sha256:sha(photo),canonical:{width:size.width,height:size.height}};
- const mockBundle={manifest:{source:sourceMetadata},sourcePng:new Uint8Array(photo),atlases:{},stats:{},warnings:['Mock smile-source bundle: no actual motion manifest or atlas decoding in this UI route test.']};
- ipcMain.on('ui-fixture:init',event=>{trusted(event);event.returnValue={photo:new Uint8Array(photo),bundle:mockBundle,scenario:activeScenario};});
- ipcMain.handle('ui-fixture:mock-motion',event=>{trusted(event);canonical={hash:sourceMetadata.source_sha256,...sourceMetadata.canonical};});
- ipcMain.handle('ui-fixture:canonical',(event,bytes)=>{trusted(event);const decoded=nativeImage.createFromBuffer(Buffer.from(bytes));canonical={hash:sha(bytes),...decoded.getSize()};return canonical;});
- ipcMain.handle('ui-fixture:repair',(event,required,hash)=>{trusted(event);assert.equal(required,true);assert.equal(hash,canonical?.hash);});
- async function createWindow(scenario){activeScenario=scenario;if(scenario==='restore')canonical={hash:sourceMetadata.source_sha256,...sourceMetadata.canonical};
- win=new BrowserWindow({show:false,width:1100,height:1000,webPreferences:{preload:path.join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,backgroundThrottling:false,offscreen:true,partition:'import-ui-fixture-'+scenario+'-'+Date.now()}});
- win.webContents.setFrameRate(30);win.webContents.startPainting();
+ const componentManifestBytes=await fs.readFile(path.join(root,'tools/runtime-bootstrap/runtime-manifest-win32-x64.json')),componentManifest=JSON.parse(componentManifestBytes);
+ const componentPlan={runtimeId:componentManifest.runtimeId,target:'win32-x64',manifestSha256:sha(componentManifestBytes),downloadBytes:componentManifest.sizes.totalDownloadBytes,expandedBytes:componentManifest.sizes.expandedBytes,peakDiskBytes:componentManifest.sizes.peakDiskBytes,sources:[...new Set([componentManifest.python,...componentManifest.wheels,...componentManifest.models].map(row=>new URL(row.url).hostname))],ready:false,reusedDeveloperRuntime:false};
+ evidence.componentPlan={...componentPlan,mocked:true,installExecuted:false};
+ ipcMain.on('ui-fixture:init',event=>{trusted(event);event.returnValue={photo:new Uint8Array(photo),alpha:new Uint8Array(alpha),neutral:new Uint8Array(neutral),componentPlan,componentsReady};});
+ ipcMain.handle('ui-fixture:canonical',(event,bytes)=>{trusted(event);const image=nativeImage.createFromBuffer(Buffer.from(bytes));assert(!image.isEmpty());canonical={hash:sha(bytes),...imageFacts(image)};repairHash=undefined;return canonical;});
+ ipcMain.handle('ui-fixture:repair',(event,required,hash)=>{trusted(event);assert.equal(required,true);assert.equal(hash,canonical?.hash);repairHash=hash;});
+ ipcMain.handle('ui-fixture:instructions',event=>{trusted(event);assert(canonical&&repairHash===canonical.hash,'Instructions must follow source-bound preparation request');return{sourceSha256:canonical.hash,hasAlpha:canonical.hasAlpha,text:'OFFLINE UI TEST PROMPT — not a real AI repair instruction.\n來源 SHA256: '+canonical.hash+'\n'+(canonical.hasAlpha?'SOURCE_ALPHA_TEST：保留人物並準備自然背景。':'EXPRESSION_TEST：保留同一人，準備中性閉嘴照片。')+'\n請附回對應的 result.json。'};});
+ ipcMain.handle('ui-fixture:ai-result',event=>{trusted(event);assert(canonical);return{portrait:new Uint8Array(photo),sourceLabel:'Mock AI result retaining supplied expression',warnings:['Renderer route mock; neither an AI repair nor validated generated files.'],originalSource:{source_id:'photo-'+canonical.hash.slice(0,16),source_sha256:canonical.hash,canonical:{width:canonical.width,height:canonical.height}}};});
+ win=new BrowserWindow({show:false,width:1100,height:850,webPreferences:{preload:path.join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,backgroundThrottling:false,offscreen:true,partition:'photo-workflow-fixture-'+Date.now()}});
+ win.webContents.setFrameRate(15);win.webContents.startPainting();
  const session=win.webContents.session;
  session.setPermissionRequestHandler((_,permission,callback)=>{evidence.permissions.push({permission,denied:true,request:true});callback(false);});session.setPermissionCheckHandler((_,permission)=>{evidence.permissions.push({permission,denied:true,check:true});return false;});
- session.webRequest.onBeforeRequest((details,callback)=>{const allowed=details.url.startsWith(origin+'/')||details.url.startsWith('blob:'+origin+'/')||details.url.startsWith('data:');if(!allowed)evidence.blockedRequests.push({url:details.url,cancelled:true,category:details.url.startsWith('http://local.adguard.org/')?'system-AdGuard-injection':'unexpected-external-request'});callback({cancel:!allowed});});
+ session.webRequest.onBeforeRequest((details,callback)=>{const allowed=details.url.startsWith(origin+'/')||details.url.startsWith('blob:'+origin+'/')||details.url.startsWith('data:');if(!allowed&&evidence.blockedRequests.length<50)evidence.blockedRequests.push({url:details.url.slice(0,1000),cancelled:true,category:details.url.startsWith('http://local.adguard.org/')?'system-AdGuard-injection':'unexpected-external-request'});callback({cancel:!allowed});});
  win.webContents.setWindowOpenHandler(()=>({action:'deny'}));win.webContents.on('will-navigate',(event,url)=>{if(!url.startsWith(origin+'/'))event.preventDefault();});
- win.webContents.on('console-message',(_event,...args)=>{const detail=args[0];if(typeof detail==='object'?detail.level==='error':detail>=3)evidence.consoleErrors.push({args});});
- await win.loadURL(origin+'/');await waitFor('Boolean(window.__uiFixture)&&document.querySelectorAll("#shortcut-settings input").length===4');}
- await createWindow('photo');
- check('No visible fixture windows',!win.isVisible());
- const initial=await snap('initial');
- check('Windows shortcut defaults display Ctrl without Electron accelerator syntax',initial.shortcutInputs.length===4&&initial.shortcutInputs.every(input=>input.value.includes('Ctrl')&&!/CommandOrControl|Command|\bControl\b/.test(input.value)),{inputs:initial.shortcutInputs});
- check('Shortcut fields capture keys instead of accepting raw accelerator syntax',initial.shortcutInputs.every(input=>input.readOnly));
+ await win.loadURL(origin+'/');await waitFor('Boolean(window.__uiFixture)&&document.querySelectorAll("#shortcut-settings input").length===4');
+ check('Fixture remains hidden',!win.isVisible());
+ const initial=await snap('initial');await screenshot('ui-blank.png');
+ check('Main photo row contains no backup controls or old sidebar',!initial.photoRowContainsBackup&&!initial.sidebarVisible);
+ check('Backup controls are tucked into a closed advanced section',initial.backup.open===false&&initial.backup.import?.visible===false&&initial.backup.export?.visible===false);
+ check('Initial output and AI actions are unavailable until a source is prepared',initial.output?.disabled===true&&!initial.repairCard?.visible&&initial.instructions?.readOnly===true);
  await js('document.getElementById("fps-min").value="";document.getElementById("select-photo").click()');
- await waitFor('window.__uiFixtureBridge.state().calls.some(call=>call.name==="markPhotoNeedsRepair")&&!document.getElementById("select-photo").disabled');
- const rejected=await snap('photo-needs-repair');check('Empty FPS input cannot block original display or preparation cleanup',await js('document.getElementById("fps-min").value===""&&!document.getElementById("select-photo").disabled&&document.getElementById("cancel-preparation").hidden'));await js('document.getElementById("fps-min").value="4"');const state=await js('window.__uiFixtureBridge.state()');
- check('Actual local MediaPipe analysis routes supplied photo to primary repair',evidence.requests.includes('/models/face_landmarker.task')&&state.calls.some(call=>call.name==='markPhotoNeedsRepair'&&call.required===true)&&/笑容|嘴角|嘴巴張開/.test(rejected.preparation?.text??''),{message:rejected.preparation?.text,canonical});
- check('Rejected photo remains visible rather than a black canvas',rejected.canvas.nonblackPixels/rejected.canvas.pixelCount>.05&&rejected.canvas.quantizedColors>20&&rejected.draws.length>0,{canvas:rejected.canvas,draws:rejected.draws});
- check('Photo label distinguishes static original from generated motion',rejected.label?.visible&&/原照|原照片/.test(rejected.label.text)&&/尚未|未產生|未準備|無動態/.test(rejected.label.text),{label:rejected.label});
- check('Repair card and one-click next step are visible and enabled',rejected.repairCard?.visible&&rejected.repairButton?.visible&&!rejected.repairButton.disabled);
- check('Camera output remains disabled for photo requiring repair',rejected.output?.disabled===true&&!state.calls.some(call=>['prepareMotion','startOutput','setAvatar'].includes(call.name)));
- const order=await js('(()=>{const card=document.getElementById("photo-repair-card"),help=document.getElementById("asset-help"),output=document.querySelector(".output-panel");return{cardBeforeHelp:Boolean(card.compareDocumentPosition(help)&Node.DOCUMENT_POSITION_FOLLOWING),helpBeforeOutput:Boolean(help.compareDocumentPosition(output)&Node.DOCUMENT_POSITION_FOLLOWING),samePhotoSection:card.closest("section")===document.getElementById("preview").closest("section")};})()');
- check('Repair guidance follows photo before output controls',order.cardBeforeHelp&&order.helpBeforeOutput&&order.samePhotoSection,{order});
- await fs.writeFile(path.join(out,'photo-needs-repair-preview.png'),Buffer.from((await js('window.__uiFixture.png()')).split(',')[1],'base64'));
- const painted=await paintScreenshot('photo-needs-repair-ui.png');check('Screenshot repaint reflects settled repair UI',painted.repairCard?.visible&&painted.repairButton?.disabled===false&&/笑容|嘴角|嘴巴張開/.test(painted.preparation?.text??''));
- await js('window.__uiFixtureBridge.setExportCancelled(true);document.getElementById("prepare-repair").click()');
- await waitFor('window.__uiFixtureBridge.state().calls.some(call=>call.name==="exportWorkPackage"&&call.cancelled)&&!document.getElementById("prepare-repair").disabled');
- check('Cancelling repair package does not copy instructions',(await js('window.__uiFixtureBridge.state()')).calls.filter(call=>call.name==='copyInstructions').length===0);
- await js('window.__uiFixtureBridge.setExportCancelled(false);document.getElementById("prepare-repair").click()');
- await waitFor('window.__uiFixtureBridge.state().calls.some(call=>call.name==="copyInstructions")&&!document.getElementById("prepare-repair").disabled');
- const prepared=await snap('repair-package-mocked');const calls=(await js('window.__uiFixtureBridge.state()')).calls;const exportIndex=calls.findIndex(call=>call.name==='exportWorkPackage'&&!call.cancelled),copyIndex=calls.findIndex(call=>call.name==='copyInstructions');
- check('Single repair action exports attachment before copying instructions',exportIndex>=0&&copyIndex>exportIndex&&prepared.repairStatus?.visible&&/複製|指令|AI|工作包|附件/.test(prepared.repairStatus.text),{status:prepared.repairStatus});
- await js('(()=>{const input=document.getElementById("shortcut-nod");input.closest("details").open=true;input.dispatchEvent(new FocusEvent("focus"));input.dispatchEvent(new KeyboardEvent("keydown",{key:"j",code:"KeyJ",ctrlKey:true,altKey:true,bubbles:true,cancelable:true}));input.dispatchEvent(new FocusEvent("blur"));document.getElementById("save-shortcuts").click();})()');
- await waitFor('window.__uiFixtureBridge.state().calls.some(call=>call.name==="configureShortcuts"&&call.mapping?.nod==="Control+Alt+J")');
- const final=await snap('shortcut-recorded');const finalCalls=(await js('window.__uiFixtureBridge.state()')).calls;const lastMap=finalCalls.filter(call=>call.name==='configureShortcuts'&&call.mapping).at(-1)?.mapping;
- check('Recorded key displays readable Windows shortcut',final.shortcutInputs.find(input=>input.id==='shortcut-nod')?.value==='Ctrl + Alt + J',{inputs:final.shortcutInputs});
- check('Recorded key normalizes to internal accelerator without OS registration',lastMap?.nod==='Control+Alt+J'&&finalCalls.some(call=>call.name==='configureShortcuts'&&call.mapping===null),{lastMap});
- const stored=await js('JSON.parse(localStorage.getItem("shortcuts"))');check('Only edited shortcut loses portable modifier in saved mapping',stored.nod==='Control+Alt+J'&&['look-left','look-right','neutral'].every(name=>stored[name].startsWith('CommandOrControl+')),{stored});
- const baselineHash=rejected.canvas.rgbaSha256;
- async function rejectedRoute(label,trigger,expectedBridge){
-  const count=(await js('window.__uiFixtureBridge.state()')).calls.filter(call=>call.name==='markPhotoNeedsRepair').length;
-  await js(trigger);await waitFor(`window.__uiFixtureBridge.state().calls.filter(call=>call.name==='markPhotoNeedsRepair').length>${count}&&!document.getElementById('select-photo').disabled`);
-  const snapshot=await snap(label),bridge=(await js('window.__uiFixtureBridge.state()')).calls;
-  check(label+' displays the same supplied original while repair blocks output',snapshot.canvas.rgbaSha256===baselineHash&&snapshot.repairCard?.visible&&snapshot.repairButton?.visible&&snapshot.output?.disabled===true&&/原照|原照片/.test(snapshot.label?.text??'')&&bridge.some(call=>call.name===expectedBridge),{canvas:snapshot.canvas,preparation:snapshot.preparation?.text,label:snapshot.label});
-  await fs.writeFile(path.join(out,label+'-preview.png'),Buffer.from((await js('window.__uiFixture.png()')).split(',')[1],'base64'));
-  return snapshot;
- }
- await rejectedRoute('motion-import-smile-source',"document.getElementById('import-motion').click()",'importMotionPackage');
- await rejectedRoute('ai-import-still-smiling',"document.getElementById('import-package').click()",'importWorkPackage');
- check('Rejected AI result does not leave a conflicting ready message',await js("/尚未完成/.test(document.getElementById('asset-status').textContent)&&!/檢查通過|動態已準備/.test(document.getElementById('asset-status').textContent)"));
- const primaryFinal=await snap('all-primary-routes-finished');
- evidence.primaryBridge=await js('window.__uiFixtureBridge.state()');
- check('Every primary route remains media-free and mock-only',primaryFinal.mediaAttempts.length===0&&primaryFinal.meshAttempts===0&&primaryFinal.errors.length===0&&!evidence.primaryBridge.calls.some(call=>call.forbidden));
- win.destroy();await createWindow('restore');
- await waitFor("window.__uiFixtureBridge.state().calls.some(call=>call.name==='markPhotoNeedsRepair')&&!document.getElementById('select-photo').disabled");
- const restored=await snap('restored-smile-source'),restoreBridge=await js('window.__uiFixtureBridge.state()');
- check('Restored smile-source bundle displays original and repair rather than stale or black preview',restored.canvas.rgbaSha256===baselineHash&&restored.repairCard?.visible&&restored.output?.disabled===true&&/原照|原照片/.test(restored.label?.text??'')&&restoreBridge.calls.some(call=>call.name==='restoreAvatar'&&call.scenario==='restore'),{canvas:restored.canvas,preparation:restored.preparation?.text,label:restored.label});
- check('Restore route remains hidden, media-free and mock-only',!win.isVisible()&&restored.mediaAttempts.length===0&&restored.meshAttempts===0&&restored.errors.length===0&&!restoreBridge.calls.some(call=>call.forbidden));
- evidence.restoreBridge=restoreBridge;await paintScreenshot('restored-smile-source-ui.png');
- await fs.writeFile(path.join(out,'restored-smile-source-preview.png'),Buffer.from((await js('window.__uiFixture.png()')).split(',')[1],'base64'));
- check('No media devices, mesh fallback, native APIs or renderer failures',final.mediaAttempts.length===0&&final.meshAttempts===0&&final.errors.length===0&&!finalCalls.some(call=>call.forbidden),{mediaAttempts:final.mediaAttempts,meshAttempts:final.meshAttempts,errors:final.errors,forbiddenCalls:finalCalls.filter(call=>call.forbidden)});
- check('Network policy cancels every external attempt',evidence.blockedRequests.every(request=>request.cancelled));
- check('No application external requests or media permission requests',evidence.blockedRequests.every(request=>request.category==='system-AdGuard-injection')&&evidence.permissions.every(permission=>permission.check&&permission.permission==='background-sync'),{blocked:evidence.blockedRequests,permissions:evidence.permissions});
- evidence.bridge={calls:finalCalls};evidence.buildAfter=[];for(const file of evidence.build){const digest=sha(await fs.readFile(path.join(root,file.file)));evidence.buildAfter.push({file:file.file,sha256:digest,sameAsSnapshot:digest===file.sha256});check('Build snapshot unchanged: '+file.file,digest===file.sha256);}
- evidence.status='passed';evidence.finishedAt=new Date().toISOString();evidence.limitations=['Actual compiled renderer and actual local MediaPipe analysis, but mock main-process bridge; does not prove product-main IPC, real export files or clipboard content.','User photograph appears only in ignored local screenshot evidence. No network upload, camera, microphone, Webex, visible app window, or desktop input.','Photo repair remains required; this test neither changes expression thresholds nor certifies neutral expression, identity or motion quality.','Global shortcut capture dispatches synthetic DOM focus/keydown/blur events because hidden windows do not acquire OS focus; this checks listeners and normalization, not real OS hotkey registration.','Motion import and restore use an intentionally incomplete mock bundle with the supplied smile source; AI import reuses the supplied photo as a mock still-smiling result. These checks verify renderer entry paths only, not real bundle decoding or AI repair.'];
+ await waitFor('document.getElementById("photo-repair-card").hidden===false&&document.getElementById("ai-instructions").value.length>0&&!document.getElementById("select-photo").disabled');
+ const expression=await snap('actual-expression-needs-ai'),firstCalls=(await js('window.__uiFixtureBridge.state()')).calls;
+ check('Actual local MediaPipe analysis routes expression photo into AI workflow',evidence.requests.includes('/models/face_landmarker.task')&&firstCalls.some(call=>call.name==='markPhotoNeedsRepair'&&call.required)&&expression.workflow?.reason==='expression');
+ check('Original photo remains visible with output blocked',expression.canvas.nonblackPixels/expression.canvas.pixelCount>.05&&expression.canvas.quantizedColors>20&&expression.drawCount>0&&expression.output?.disabled===true&&/原照|原照片/.test(expression.label?.text??''),{canvas:expression.canvas});
+ check('Empty FPS input cannot prevent original display or end-of-preparation cleanup',await js('document.getElementById("fps-min").value===""&&!document.getElementById("select-photo").disabled&&document.getElementById("cancel-preparation").hidden'));
+ await js('document.getElementById("fps-min").value="4"');
+ check('AI instructions appear automatically before copying or exporting',expression.instructions?.readOnly&&expression.promptOpen===false&&expression.instructions.value.includes('EXPRESSION_TEST')&&firstCalls.some(call=>call.name==='getAssetInstructions')&&!firstCalls.some(call=>['copyInstructions','exportWorkPackage'].includes(call.name)));
+ check('Three necessary AI actions are visible and enabled',expression.copy?.visible&&!expression.copy.disabled&&expression.attachments?.visible&&!expression.attachments.disabled&&expression.importAI?.visible&&!expression.importAI.disabled);
+ check('Only the next AI step is an enabled primary action',expression.enabledPrimaryButtons.length===1&&expression.enabledPrimaryButtons[0]==='copy-instructions');
+ const aiPaint=await screenshot('ui-ai.png',true);check('AI next step and original photo share the visible screenshot',aiPaint.label.visible&&aiPaint.copy.visible&&aiPaint.label.rect.y<aiPaint.viewport.height&&aiPaint.copy.rect.y<aiPaint.viewport.height&&aiPaint.label.rect.x<aiPaint.repairCard.rect.x,{viewport:aiPaint.viewport,label:aiPaint.label.rect,copy:aiPaint.copy.rect,card:aiPaint.repairCard.rect});
+ await js('window.__uiFixtureBridge.setExportCancelled(true);document.getElementById("export-package").click()');
+ await waitFor('window.__uiFixtureBridge.state().calls.some(call=>call.name==="exportWorkPackage"&&call.cancelled)');
+ check('Cancelling attachment save does not copy instructions',!(await js('window.__uiFixtureBridge.state()')).calls.some(call=>call.name==='copyInstructions'));
+ await js('window.__uiFixtureBridge.setExportCancelled(false);document.getElementById("copy-instructions").click();document.getElementById("export-package").click()');
+ await waitFor('window.__uiFixtureBridge.state().calls.some(call=>call.name==="copyInstructions")&&window.__uiFixtureBridge.state().calls.some(call=>call.name==="exportWorkPackage"&&!call.cancelled)');
+ const repairCount=firstCalls.filter(call=>call.name==='markPhotoNeedsRepair').length;
+ await js('document.getElementById("import-package").click()');
+ await waitFor('window.__uiFixtureBridge.state().calls.filter(call=>call.name==="markPhotoNeedsRepair").length>'+repairCount+'&&document.getElementById("ai-instructions").value.length>0&&!document.getElementById("select-photo").disabled');
+ const imported=await snap('mock-ai-result-rechecked');
+ check('AI import resumes actual source checks and cannot make still-smiling result output-ready',imported.output?.disabled===true&&imported.repairCard?.visible&&imported.instructions?.value.includes('EXPRESSION_TEST')&&imported.canvas.rgbaSha256===expression.canvas.rgbaSha256&&imported.workflow?.reason==='expression'&&!/動態已準備/.test(imported.assetStatus?.text??''));
+ const beforeAlpha=(await js('window.__uiFixtureBridge.state()')).calls.filter(call=>call.name==='getAssetInstructions').length;
+ await js('window.__uiFixtureBridge.setPhotoKind("alpha");document.getElementById("select-photo").click()');
+ await waitFor('window.__uiFixtureBridge.state().calls.filter(call=>call.name==="getAssetInstructions").length>'+beforeAlpha+'&&document.getElementById("ai-instructions").value.includes("SOURCE_ALPHA_TEST")&&!document.getElementById("select-photo").disabled');
+ const transparent=await snap('actual-transparent-background-needs-ai'),allCalls=(await js('window.__uiFixtureBridge.state()')).calls;
+ check('Same actual preprocessing accepts transparent PNG then requests background assistance',transparent.repairCard?.visible&&transparent.output?.disabled===true&&transparent.workflow?.reason==='transparent-background'&&/去背|透明|背景/.test(transparent.repairReason?.text??'')&&allCalls.some(call=>call.name==='getAssetInstructions'&&call.hasAlpha===true));
+ check('Transparent source replaces prior instructions and remains visible',transparent.instructions?.value.includes('SOURCE_ALPHA_TEST')&&!transparent.instructions.value.includes('EXPRESSION_TEST')&&transparent.canvas.nonblackPixels>0&&transparent.canvas.rgbaSha256!==expression.canvas.rgbaSha256&&/原照|原照片/.test(transparent.label?.text??''));
+ check('All routes avoid forbidden output, mesh, device and renderer errors',transparent.mediaAttempts.length===0&&transparent.meshAttempts===0&&transparent.errors.length===0&&!allCalls.some(call=>call.forbidden),{errors:transparent.errors,forbiddenCalls:allCalls.filter(call=>call.forbidden)});
+ check('Missing component plan exposes exact first-use download and disk disclosure',componentPlan.downloadBytes===789711373&&componentPlan.peakDiskBytes>=componentPlan.downloadBytes+componentPlan.expandedBytes&&transparent.componentPlan.text.includes(Math.ceil(componentPlan.downloadBytes/1e6)+' MB')&&transparent.componentPlan.text.includes((componentPlan.peakDiskBytes/1e9).toFixed(2)+' GB'),{plan:componentPlan,text:transparent.componentPlan.text});
+ await js('window.__uiFixtureBridge.setPhotoKind("neutral");window.__uiFixtureBridge.holdCanonical();document.getElementById("select-photo").click()');
+ await waitFor('window.__uiFixtureBridge.state().canonicalWaiting');
+ const immediate=await snap('public-neutral-original-before-analysis');
+ check('Public neutral original is drawn before the controlled canonical/analysis boundary completes',immediate.canvas.nonblackPixels/immediate.canvas.pixelCount>.05&&/原照|原照片/.test(immediate.label.text)&&!(await js('window.__uiFixtureBridge.state()')).calls.some(call=>call.name==='prepareMotion'));
+ await js('window.__uiFixtureBridge.releaseCanonical()');
+ await waitFor('!document.getElementById("local-preparation").hidden&&!document.getElementById("select-photo").disabled');
+ const missing=await snap('neutral-awaiting-explicit-install'),missingCalls=(await js('window.__uiFixtureBridge.state()')).calls;
+ check('Actual MP and segmentation stop at a disclosed explicit action without ML or installation',evidence.requests.includes('/models/selfie_multiclass_256x256.tflite')&&missing.localPreparation.visible&&!missing.prepareMotion.disabled&&/現成|本機 AI/.test(missing.localPreparation.text)&&/數十分鐘/.test(missing.localPreparation.text)&&/不會.*訓練/.test(missing.localPreparation.text)&&!missingCalls.some(call=>['prepareMotion','installComponents'].includes(call.name))&&missing.output.disabled);
+ const neutralHash=missing.canvas.rgbaSha256;
+ await js('document.getElementById("prepare-motion").click()');await waitFor('window.__uiFixtureBridge.state().componentPending');
+ const downloading=await snap('mock-component-download-initial');
+ check('Explicit missing-component action starts indeterminate download UI, not ML',downloading.progress.visible&&!downloading.progress.hasValue&&downloading.componentPlan.visible&&!(await js('window.__uiFixtureBridge.state()')).calls.some(call=>call.name==='prepareMotion'));
+ await js('window.__uiFixtureBridge.emitComponentProgress({phase:"bootstrap-download",message:"受控測試：正在下載元件，沒有實際下載",completedBytes:25494767,totalBytes:789711373})');
+ const countedDownload=await snap('mock-component-byte-progress');
+ check('Download bar uses supplied actual-byte fields rather than a timer percentage',countedDownload.progress.hasValue&&countedDownload.progress.value===25494767&&countedDownload.progress.max===789711373&&countedDownload.progress.detail.text.includes('790 MB'));
+ await js('window.__uiFixtureBridge.emitComponentProgress({phase:"startup",message:"受控測試：正在載入元件",completedBytes:0,totalBytes:1})');
+ const startupPhase=await snap('mock-component-startup-unknown-units');
+ check('An unmeasured startup step is not labelled as one megabyte or a byte percentage',startupPhase.progress.visible&&!startupPhase.progress.hasValue&&!/MB|GB|0.*1/.test(startupPhase.progress.detail.text));
+ await js('document.getElementById("cancel-components").click()');await waitFor('!window.__uiFixtureBridge.state().componentPending&&!document.getElementById("select-photo").disabled');
+ const stoppedDownload=await snap('mock-download-cancelled'),missingBridge=await js('window.__uiFixtureBridge.state()');
+ check('Cancelled component download retains original and does not chain into neural work',stoppedDownload.canvas.rgbaSha256===neutralHash&&stoppedDownload.output.disabled&&stoppedDownload.localPreparation.visible&&!missingBridge.calls.some(call=>call.name==='prepareMotion')&&missingBridge.calls.some(call=>call.name==='cancelComponents'));
+ evidence.phaseBridges=[{phase:'missing-components',...missingBridge}];
+ await js('window.__uiFixtureBridge.setComponentCancelOutcome("ready");document.getElementById("prepare-motion").click()');await waitFor('window.__uiFixtureBridge.state().componentPending');
+ await js('document.getElementById("cancel-components").click()');await waitFor('!window.__uiFixtureBridge.state().componentPending&&!document.getElementById("select-photo").disabled');
+ const lateSuccessCancel=await snap('mock-download-cancelled-after-publish'),lateSuccessBridge=await js('window.__uiFixtureBridge.state()');
+ check('Cancelling an install that resolves ready still prevents automatic neural continuation',lateSuccessBridge.componentsReady===true&&lateSuccessBridge.calls.some(call=>call.name==='cancelComponents'&&call.returnedReady===true)&&!lateSuccessBridge.calls.some(call=>call.name==='prepareMotion')&&lateSuccessCancel.canvas.rgbaSha256===neutralHash&&lateSuccessCancel.output.disabled&&lateSuccessCancel.localPreparation.visible&&!lateSuccessCancel.progress.visible);
+ evidence.phaseBridges.push({phase:'cancel-after-publish-late-success',...lateSuccessBridge});
+ await js('window.__uiFixtureBridge.setComponentCancelOutcome("reject")');
+ componentsReady=true;await win.loadURL(origin+'/?fixture=components-ready');await waitFor('Boolean(window.__uiFixture)&&document.querySelectorAll("#shortcut-settings input").length===4&&window.__uiFixtureBridge.state().calls.some(call=>call.name==="componentStatus")');
+ await js('window.__uiFixtureBridge.setPhotoKind("neutral");window.__uiFixtureBridge.holdCanonical();document.getElementById("select-photo").click()');await waitFor('window.__uiFixtureBridge.state().canonicalWaiting');
+ const readyOriginal=await snap('ready-components-original-before-analysis');check('Ready components still do not start ML while accepting the original',readyOriginal.canvas.nonblackPixels>0&&!(await js('window.__uiFixtureBridge.state()')).calls.some(call=>call.name==='prepareMotion'));
+ await js('window.__uiFixtureBridge.releaseCanonical()');await waitFor('!document.getElementById("local-preparation").hidden&&!document.getElementById("select-photo").disabled');
+ const neutralReady=await snap('neutral-ready-for-explicit-motion');check('Ready-components workflow exposes the cost before ML',neutralReady.localPreparation.visible&&!neutralReady.prepareMotion.disabled&&neutralReady.prepareMotion.text==='製作人物動態'&&/數十分鐘/.test(neutralReady.localPreparation.text)&&!(await js('window.__uiFixtureBridge.state()')).calls.some(call=>['prepareMotion','installComponents'].includes(call.name)));
+ await js('document.getElementById("prepare-motion").click()');await waitFor('window.__uiFixtureBridge.state().motionPending');
+ const loading=await snap('mock-motion-loading-indeterminate');check('Explicit motion action initially has no invented percentage',loading.progress.visible&&!loading.progress.hasValue&&/載入|模型/.test(loading.progress.title.text)&&loading.output.disabled);
+ await js('window.__uiFixtureBridge.emitMotionProgress({stage:"rendering",message:"受控測試：正在製作人物動態（未執行模型）",completed:12,total:196,frame:11,progress:12/196,estimatedRemainingSeconds:120})');
+ const countedMotion=await snap('mock-motion-real-field-counts');check('Motion bar and waiting text use supplied 12/196 fields',countedMotion.progress.hasValue&&countedMotion.progress.value===12&&countedMotion.progress.max===196&&/12.*196/.test(countedMotion.progress.detail.text)&&/已等候/.test(countedMotion.progress.detail.text)&&/剩餘/.test(countedMotion.progress.detail.text));
+ await js('new Promise(resolve=>setTimeout(resolve,16500))');
+ const stalled=await snap('mock-motion-stall-warning');check('A real fifteen-second reporting pause has a continue-or-cancel explanation',/尚未回報新進度/.test(stalled.progress.detail.text)&&/取消/.test(stalled.progress.detail.text));
+ const progressPaint=await screenshot('ui-progress.png',true);check('Progress and original remain simultaneously visible in the UI capture',progressPaint.progress.visible&&progressPaint.label.visible&&progressPaint.progress.title.rect.y<progressPaint.viewport.height&&progressPaint.label.rect.y<progressPaint.viewport.height);
+ await js('document.getElementById("cancel-preparation").click()');await waitFor('!window.__uiFixtureBridge.state().motionPending&&!document.getElementById("select-photo").disabled');
+ const cancelled=await snap('mock-motion-cancelled'),readyBridge=await js('window.__uiFixtureBridge.state()');
+ check('Cancelling mock ML retains the same original without enabling output',cancelled.canvas.rgbaSha256===neutralHash&&cancelled.output.disabled&&cancelled.localPreparation.visible&&!cancelled.progress.visible&&readyBridge.calls.some(call=>call.name==='cancelMotion')&&!readyBridge.calls.some(call=>['setAvatar','startOutput','installComponents'].includes(call.name)));
+ check('Positive routes remain hidden, device-free and explicitly mocked',!win.isVisible()&&cancelled.errors.length===0&&cancelled.mediaAttempts.length===0&&cancelled.meshAttempts===0&&!readyBridge.calls.some(call=>call.forbidden));
+ evidence.phaseBridges.push({phase:'components-ready',...readyBridge});
+ evidence.bridge={calls:readyBridge.calls};
+
+ check('External attempts are denied; only known system injection and background-sync checks may occur',evidence.blockedRequests.every(request=>request.cancelled&&request.category==='system-AdGuard-injection')&&evidence.permissions.every(permission=>permission.check&&permission.permission==='background-sync'),{blocked:evidence.blockedRequests,permissions:evidence.permissions});
+ evidence.negativeRouteBridge={calls:allCalls};
+ for(const file of evidence.build)check('Built input unchanged: '+file.file,sha(await fs.readFile(path.join(root,file.file)))===file.sha256);
+ check('Only three bounded UI screenshots precede the small JSON evidence',(await fs.readdir(out)).sort().join(',')==='ui-ai.png,ui-blank.png,ui-progress.png'&&evidence.screenshots.length===3&&screenshotBytes<1_000_000,{screenshotBytes});
+ evidence.status='passed';evidence.finishedAt=new Date().toISOString();
+ evidence.limitations=['Actual compiled renderer and actual local MediaPipe expression analysis, but a mocked main-process bridge; this does not prove product IPC, exported ZIP validation, clipboard contents, AI quality, native camera or Webex.','Transparent test uses a locally generated shape, not a person. It checks the actual transparent-background reason and background workflow; it does not validate subject extraction or background realism.','AI import intentionally returns the original expression photo. It tests continuing the workflow and keeping output blocked, not a successful AI correction.','Only three named offscreen UI screenshots (aggregate below 1 MB) are written; no original portraits, bundled source or dist copies. The launcher removes only its dedicated temporary profile after path/reparse inspection.','Positive source analysis uses actual local MediaPipe and segmentation. Neural preparation and component download stay pending mocks; progress is deliberately supplied through the real typed fields, not actual model work or network transfer.','Original-first analysis uses a controlled bridge pause at saveCanonical; the fifteen-second stalled-progress check uses actual elapsed time. No product main, native hotkey or media-device acceptance is claimed.'];
 }
-app.whenReady().then(async()=>{try{await main();}catch(error){evidence.status='failed';evidence.error=String(error.stack??error);process.exitCode=1;if(win&&!win.isDestroyed()){try{evidence.failureSnapshot=await js('window.__uiFixture.snapshot()');evidence.bridge=await js('window.__uiFixtureBridge.state()');}catch{}}}finally{await fs.mkdir(out,{recursive:true});await fs.writeFile(path.join(out,'evidence.json'),JSON.stringify(evidence,null,2)+'\n');if(win&&!win.isDestroyed())win.destroy();if(server)server.close();console.log(JSON.stringify({status:evidence.status,checks:evidence.checks.length,failed:evidence.checks.filter(check=>!check.passed),evidence:path.join(out,'evidence.json'),error:evidence.error}));app.exit(process.exitCode??0);}});
+app.whenReady().then(async()=>{
+ try{await main();}
+ catch(error){
+  evidence.status='failed';evidence.error=String(error.stack??error).slice(0,6000);process.exitCode=1;
+  if(win&&!win.isDestroyed()){try{evidence.failureSnapshot=await js('window.__uiFixture.snapshot()');evidence.bridge=await js('window.__uiFixtureBridge.state()');}catch{}}
+ }finally{
+  let evidenceBytes=0;
+  try{
+   await fs.mkdir(out,{recursive:true});
+   const json=JSON.stringify(evidence,null,2)+'\n';evidenceBytes=Buffer.byteLength(json);
+   if(evidenceBytes>2*1024*1024)throw new Error('Fixture evidence bound exceeded');
+   await fs.writeFile(path.join(out,'evidence.json'),json);
+  }catch(error){process.exitCode=1;console.error('Could not write bounded fixture evidence: '+String(error.message??error));}
+  finally{
+   if(win&&!win.isDestroyed())win.destroy();
+   if(server)server.close();
+   console.log(JSON.stringify({status:process.exitCode?'failed':evidence.status,checks:evidence.checks.length,failed:evidence.checks.filter(check=>!check.passed),evidence:path.join(out,'evidence.json'),evidenceBytes,error:evidence.error}));
+   app.exit(process.exitCode??0);
+  }
+ }
+});

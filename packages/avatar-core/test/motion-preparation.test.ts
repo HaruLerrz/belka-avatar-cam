@@ -44,7 +44,7 @@ async function setup(mode='success'):Promise<{root:string;config:MotionPreparati
  const files=[...['bank_math.py','neutral_math.py','proof.py','render_core.py'].map(name=>join(root,name)),sourceReceipt,modelsReceipt,join(sourceRoot,'src','live_portrait_wrapper.py'),join(sourceRoot,'src','config','models.yaml'),...models.map(name=>join(modelsRoot,'liveportrait',name))];
  for(const file of files){await mkdir(dirname(file),{recursive:true});await writeFile(file,'fixture, not real source/model');}
  await writeFile(scriptPath,fixture.replace('mode=MODE','mode='+JSON.stringify(mode)));
- return{root,config:{pythonPath,scriptPath,sourceRoot,sourceReceipt,modelsRoot,modelsReceipt,workRoot:join(root,'jobs'),timeoutMs:5000}};
+ return{root,config:{pythonPath,scriptPath,sourceRoot,sourceReceipt,modelsRoot,modelsReceipt,workRoot:join(root,'jobs'),timeoutMs:5000,keepJobFiles:true}};
 }
 async function remove(root:string):Promise<void>{
  const path=relative(tmpdir(),root);assert.ok(path&&!isAbsolute(path)&&!path.startsWith('..'));assert.match(path,/^belka-motion-worker-test-/);
@@ -91,4 +91,15 @@ test('abort signal and timeout terminate the fixture without touching an existin
 
 test('escaped output paths, non-six-file archives, excessive stdout and failed workers are rejected',async t=>{
  for(const mode of ['escape','five','wrong-source','flood','failed']){const {root,config}=await setup(mode),worker=createMotionPreparation(config);t.after(async()=>{await worker.cancel();await remove(root);});await assert.rejects(worker.prepare(input()),(error:unknown)=>error instanceof MotionPreparationError&&['invalid-output','worker-failed'].includes(error.code));}
+});
+
+
+test('ordinary preparation retains the returned pack and removes its private per-frame job after success or failure',async t=>{
+ for(const mode of ['success','failed']){
+  const {root,config}=await setup(mode);t.after(()=>remove(root));const original=join(root,'original-photo.png');await writeFile(original,png);
+  const worker=createMotionPreparation({...config,keepJobFiles:false});
+  if(mode==='success'){const files=await worker.prepare(input());assert.equal(files.length,1);assert.ok(files[0]!.bytes.length>22);}
+  else await assert.rejects(worker.prepare(input()),(error:unknown)=>error instanceof MotionPreparationError&&error.code==='worker-failed');
+  assert.deepEqual(await readdir(config.workRoot),[]);assert.deepEqual(new Uint8Array(await readFile(original)),new Uint8Array(png));
+ }
 });
