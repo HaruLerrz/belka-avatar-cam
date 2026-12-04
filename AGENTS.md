@@ -32,3 +32,8 @@
 - 實測紀錄包含作業系統、CPU 架構、app／OBS／Webex 版本、設定、結果與證據。
 - Windows .cmd／.bat 使用 UTF-8 無 BOM；PowerShell 5.1 的非 ASCII .ps1 使用 UTF-8 with BOM。依實際執行環境檢查編碼。
 - 使用者下載的安裝包與證據附件採全新版本檔名；repo 的固定入口與原始碼檔案以 Git 追蹤。
+
+
+## 5. 視覺與互動設計參考
+
+涉及視覺、版面、元件或互動設計時，實際讀取 awesome-design-md、awesome-design-systems、open-design 的 SKILL.md，再選讀當次相關索引、資源與必要官方文件。同對話已讀且適用可沿用，不能只看名稱宣稱使用。維持本專案技術棧、離線字型、既有主視覺與交付條件；精簡記錄採用規則，缺資料如實說明，可獨立完成的工作繼續，不因此增加一般確認流程。詳見 DESIGN.md 的實際來源與映射。

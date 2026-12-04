@@ -1,0 +1,500 @@
+// Per-user application installer. No network, camera, elevation, or runtime installation.
+// The appended payload is integrity checked, not authenticated: this build is unsigned.
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Drawing;
+using System.Globalization;
+using System.IO;
+using System.IO.Compression;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Web.Script.Serialization;
+using System.Windows.Forms;
+
+[assembly: AssemblyTitle("Belka Avatar Cam Setup")]
+[assembly: AssemblyProduct("Belka Avatar Cam")]
+[assembly: AssemblyVersion("0.1.0.4")]
+[assembly: AssemblyFileVersion("0.1.0.4")]
+
+namespace BelkaAvatarCam.BootstrapSetup {
+    internal sealed class SetupFailure : Exception {
+        internal readonly string Code;
+        internal SetupFailure(string code, string text) : base(text) { Code = code; }
+    }
+    internal sealed class FileRow { public string path; public long bytes; public string sha256; }
+    internal sealed class PackageManifest {
+        public int schemaVersion;
+        public string kind, version, target, rootPrefix, executable, payloadSha256;
+        public long payloadBytes, expandedBytes, firstUseDownloadBytes, firstUseExpandedBytes, firstUsePeakDiskBytes;
+        public FileRow[] files;
+    }
+    internal sealed class InstallReceipt {
+        public int schemaVersion;
+        public string kind, manifestSha256;
+        public PackageManifest package;
+    }
+    internal sealed class ProgressInfo {
+        internal readonly string Phase, Message; internal readonly long Done, Total;
+        internal ProgressInfo(string phase, string text, long done, long total) { Phase = phase; Message = text; Done = done; Total = total; }
+    }
+    internal static class Policy {
+        internal const long MaxSetupBytes = 200000000, MaxExpandedBytes = 1000000000;
+        internal const int MaxManifestBytes = 1048576, MaxEntries = 10000, FooterBytes = 112;
+        internal const string Receipt = "_BELKA-INSTALL.json", Kind = "belka-bootstrap-setup-v1";
+        internal static readonly byte[] Magic = Encoding.ASCII.GetBytes("BELKA-SETUP-v1\0\0");
+        internal static readonly JavaScriptSerializer Json = new JavaScriptSerializer { MaxJsonLength = MaxManifestBytes, RecursionLimit = 32 };
+        internal static readonly Regex HashPattern = new Regex("^[a-f0-9]{64}$", RegexOptions.CultureInvariant);
+        internal static string Hash(byte[] bytes) { using (SHA256 sha = SHA256.Create()) return Hex(sha.ComputeHash(bytes)); }
+        internal static string Hex(byte[] bytes) { return BitConverter.ToString(bytes).Replace("-", "").ToLowerInvariant(); }
+        internal static string Relative(string value) {
+            if (String.IsNullOrEmpty(value) || value.Length > 220 || value.StartsWith("/") || value.Contains("\\") || value.Any(c => c < 32 || c == 127 || "<>:\"|?*".Contains(c)))
+                throw new SetupFailure("unsafe_path", "安裝包內有不安全的檔案路徑，請重新取得完整安裝程式。");
+            foreach (string part in value.Split('/')) {
+                if (part.Length == 0 || part == "." || part == ".." || part.EndsWith(".") || part.EndsWith(" ") || Regex.IsMatch(part, "^(con|prn|aux|nul|com[0-9]|lpt[0-9])(?:\\.|$)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
+                    throw new SetupFailure("unsafe_path", "安裝包內有不安全的檔案名稱，請重新取得完整安裝程式。");
+            }
+            return value;
+        }
+        internal static string Full(string value) { return Path.GetFullPath(value).TrimEnd(Path.DirectorySeparatorChar); }
+        internal static string Under(string root, string relative) {
+            string result = Full(Path.Combine(root, Relative(relative).Replace('/', Path.DirectorySeparatorChar)));
+            if (!result.StartsWith(Full(root) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) || result.Length > 245)
+                throw new SetupFailure("unsafe_path", "安裝路徑過長或超出安裝資料夾，請使用一般 Windows 使用者路徑。");
+            return result;
+        }
+        internal static void NoReparse(string value) {
+            string full = Path.GetFullPath(value), cursor = Path.GetPathRoot(full);
+            foreach (string part in full.Substring(cursor.Length).Split(Path.DirectorySeparatorChar)) {
+                if (part.Length == 0) continue;
+                cursor = Path.Combine(cursor, part);
+                uint attr = Native.GetFileAttributes(cursor);
+                if (attr == 0xffffffff) {
+                    int error = Marshal.GetLastWin32Error();
+                    if (error == 2 || error == 3) continue;
+                    throw new SetupFailure("path_access", "無法檢查安裝位置的存取權限，請關閉其他程式後重試。");
+                }
+                if ((attr & 0x400) != 0) throw new SetupFailure("reparse_path", "安裝位置含連結或重新導向資料夾，已保留原有資料並停止安裝。");
+            }
+        }
+        internal static void Emit(Action<ProgressInfo> progress, string phase, string text, long done, long total) {
+            if (progress != null) progress(new ProgressInfo(phase, text, done, total));
+        }
+        internal static string HashStream(Stream input, long length, CancellationToken token, Action<long> progress) {
+            byte[] buffer = new byte[131072]; long count = 0;
+            using (SHA256 sha = SHA256.Create()) {
+                while (true) {
+                    token.ThrowIfCancellationRequested(); int read = input.Read(buffer, 0, buffer.Length); if (read == 0) break;
+                    count += read; if (count > length) throw new SetupFailure("file_size", "安裝檔案大小不符，請重新下載。");
+                    sha.TransformBlock(buffer, 0, read, buffer, 0); if (progress != null) progress(count);
+                }
+                if (count != length) throw new SetupFailure("file_size", "安裝檔案不完整，請重新下載。");
+                sha.TransformFinalBlock(new byte[0], 0, 0); return Hex(sha.Hash);
+            }
+        }
+        internal static string HashFile(string path, long length, CancellationToken token) {
+            NoReparse(path); using (FileStream stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read)) return HashStream(stream, length, token, null);
+        }
+        internal static byte[] SmallFile(string file) {
+            NoReparse(file); if (new FileInfo(file).Length > MaxManifestBytes) throw new SetupFailure("receipt_size", "原有安裝資料無法安全判讀，已保留原有檔案。");
+            return File.ReadAllBytes(file);
+        }
+        // Reflection field ordering is not a canonical JSON contract on .NET Framework.
+        internal static string ManifestIdentity(PackageManifest value) {
+            using (var stream = new MemoryStream()) {
+                using (var writer = new BinaryWriter(stream, Encoding.UTF8, true)) {
+                    writer.Write(value.schemaVersion); writer.Write(value.kind); writer.Write(value.version); writer.Write(value.target);
+                    writer.Write(value.rootPrefix); writer.Write(value.executable); writer.Write(value.payloadSha256);
+                    writer.Write(value.payloadBytes); writer.Write(value.expandedBytes); writer.Write(value.firstUseDownloadBytes); writer.Write(value.firstUseExpandedBytes); writer.Write(value.firstUsePeakDiskBytes);
+                    writer.Write(value.files.Length); foreach (FileRow row in value.files) { writer.Write(row.path); writer.Write(row.bytes); writer.Write(row.sha256); }
+                }
+                return Hash(stream.ToArray());
+            }
+        }
+        internal static void ValidateManifest(PackageManifest manifest) {
+            if (manifest == null || manifest.schemaVersion != 1 || manifest.kind != Kind || manifest.target != "win32-x64" || String.IsNullOrEmpty(manifest.version) || manifest.version.Length > 64 ||
+                manifest.rootPrefix != "Belka Avatar Cam-win32-x64/" || manifest.executable != "Belka Avatar Cam.exe" || !HashPattern.IsMatch(manifest.payloadSha256 ?? "") ||
+                manifest.payloadBytes < 22 || manifest.payloadBytes > MaxSetupBytes || manifest.expandedBytes < 1 || manifest.expandedBytes > MaxExpandedBytes ||
+                manifest.firstUseDownloadBytes != 789711373 || manifest.firstUseExpandedBytes != 1395437567 || manifest.firstUsePeakDiskBytes != 2189343244 ||
+                manifest.files == null || manifest.files.Length < 1 || manifest.files.Length > MaxEntries)
+                throw new SetupFailure("manifest", "安裝包的版本或固定元件清單不符，請重新下載。");
+            var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase); long total = 0;
+            foreach (FileRow row in manifest.files) {
+                if (row == null || row.bytes < 0 || row.bytes > MaxExpandedBytes || !HashPattern.IsMatch(row.sha256 ?? "")) throw new SetupFailure("manifest", "安裝包檔案清單不完整。");
+                Relative(row.path);
+                if (row.path.Equals(Receipt, StringComparison.OrdinalIgnoreCase) || !names.Add(row.path)) throw new SetupFailure("duplicate_path", "安裝包有重複或保留的檔案名稱。");
+                total = checked(total + row.bytes);
+            }
+            foreach (string name in names) {
+                string prefix = name;
+                while (prefix.Contains("/")) { prefix = prefix.Substring(0, prefix.LastIndexOf('/')); if (names.Contains(prefix)) throw new SetupFailure("path_collision", "安裝包的檔案與資料夾名稱互相衝突。"); }
+            }
+            if (total != manifest.expandedBytes || !names.Contains(manifest.executable)) throw new SetupFailure("manifest", "安裝包的展開大小或主程式不符。");
+        }
+    }
+    internal static class Native {
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)] internal static extern uint GetFileAttributes(string path);
+    }
+    // Keeps ZipArchive inside the appended ZIP. It cannot seek into the PE or footer.
+    internal sealed class SliceStream : Stream {
+        private readonly Stream source; private readonly long start, length; private long position;
+        internal SliceStream(Stream source, long start, long length) { this.source = source; this.start = start; this.length = length; }
+        public override bool CanRead { get { return true; } } public override bool CanSeek { get { return true; } } public override bool CanWrite { get { return false; } }
+        public override long Length { get { return length; } } public override long Position { get { return position; } set { Seek(value, SeekOrigin.Begin); } }
+        public override int Read(byte[] buffer, int offset, int count) { count = (int)Math.Min(count, length - position); if (count <= 0) return 0; source.Position = start + position; int read = source.Read(buffer, offset, count); position += read; return read; }
+        public override long Seek(long offset, SeekOrigin origin) { long next = origin == SeekOrigin.Begin ? offset : origin == SeekOrigin.Current ? checked(position + offset) : checked(length + offset); if (next < 0 || next > length) throw new IOException("Payload seek outside bounded ZIP"); position = next; return next; }
+        public override void Flush() { } public override void SetLength(long value) { throw new NotSupportedException(); } public override void Write(byte[] buffer, int offset, int count) { throw new NotSupportedException(); }
+    }
+    internal sealed class Bundle : IDisposable {
+        internal readonly string PathName, ManifestSha256; internal readonly PackageManifest Manifest;
+        private readonly FileStream file; private readonly long offset, length;
+        private Bundle(string path) {
+            PathName = Policy.Full(path); Policy.NoReparse(PathName);
+            file = new FileStream(PathName, FileMode.Open, FileAccess.Read, FileShare.Read);
+            try {
+                if (file.Length < 4096 + Policy.FooterBytes || file.Length > Policy.MaxSetupBytes) throw new SetupFailure("footer", "安裝程式大小不符，請重新下載完整檔案。");
+                using (var reader = new BinaryReader(file, Encoding.UTF8, true)) {
+                    if (reader.ReadUInt16() != 0x5a4d) throw new SetupFailure("footer", "安裝程式缺少 Windows 主程式。");
+                    file.Position = file.Length - Policy.FooterBytes;
+                    if (!reader.ReadBytes(16).SequenceEqual(Policy.Magic)) throw new SetupFailure("footer", "找不到安裝資料，請重新下載完整安裝程式。");
+                    offset = reader.ReadInt64(); length = reader.ReadInt64(); long manifestOffset = reader.ReadInt64(), manifestLength = reader.ReadInt64();
+                    string zipSha = Policy.Hex(reader.ReadBytes(32)); ManifestSha256 = Policy.Hex(reader.ReadBytes(32));
+                    if (offset < 4096 || offset > 2097152 || length < 22 || length > Policy.MaxSetupBytes || manifestLength < 2 || manifestLength > Policy.MaxManifestBytes ||
+                        checked(offset + length) != manifestOffset || checked(manifestOffset + manifestLength) != file.Length - Policy.FooterBytes)
+                        throw new SetupFailure("footer", "安裝程式的資料範圍無效，請重新下載。");
+                    file.Position = manifestOffset; byte[] raw = reader.ReadBytes((int)manifestLength);
+                    if (raw.Length != manifestLength || Policy.Hash(raw) != ManifestSha256) throw new SetupFailure("manifest_hash", "安裝資料清單完整性檢查失敗。");
+                    Manifest = Policy.Json.Deserialize<PackageManifest>(new UTF8Encoding(false, true).GetString(raw)); Policy.ValidateManifest(Manifest);
+                    if (Manifest.payloadBytes != length || Manifest.payloadSha256 != zipSha) throw new SetupFailure("manifest", "安裝資料與清單不一致。");
+                }
+            } catch { file.Dispose(); throw; }
+        }
+        internal static Bundle Open(string file) { return new Bundle(file); }
+        // Bound central-directory metadata before ZipArchive can allocate attacker-sized entry lists.
+        // The packager uses streaming ZIP64 local headers, but its <200MB central directory is ZIP32.
+        private void ValidateHeaders() {
+            using (var slice = new SliceStream(file, offset, length)) using (var reader = new BinaryReader(slice, Encoding.UTF8, true)) {
+                int tailLength = (int)Math.Min(length, 65557); slice.Position = length - tailLength; byte[] tail = reader.ReadBytes(tailLength); int end = -1;
+                for (int index = tail.Length - 22; index >= 0; index--) {
+                    if (BitConverter.ToUInt32(tail, index) == 0x06054b50 && index + 22 + BitConverter.ToUInt16(tail, index + 20) == tail.Length) { end = index; break; }
+                }
+                if (end < 0) throw new SetupFailure("zip_header", "安裝 ZIP 結尾不完整，請重新下載。");
+                long endOffset = length - tailLength + end; int count = BitConverter.ToUInt16(tail, end + 10);
+                long centralLength = BitConverter.ToUInt32(tail, end + 12), centralOffset = BitConverter.ToUInt32(tail, end + 16);
+                if (BitConverter.ToUInt16(tail, end + 4) != 0 || BitConverter.ToUInt16(tail, end + 6) != 0 || BitConverter.ToUInt16(tail, end + 8) != count || count != Manifest.files.Length || count > Policy.MaxEntries)
+                    throw new SetupFailure("entry_count", "安裝包的磁碟或檔案數量不符。");
+                if (centralLength < 46 || centralLength > 8388608 || centralOffset < 30 || centralOffset + centralLength != endOffset) throw new SetupFailure("zip_header", "安裝 ZIP 目錄範圍不符。");
+                slice.Position = centralOffset; var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase); var spans = new List<long[]>();
+                var rows = Manifest.files.ToDictionary(row => row.path, StringComparer.OrdinalIgnoreCase);
+                for (int index = 0; index < count; index++) {
+                    if (slice.Position + 46 > endOffset || reader.ReadUInt32() != 0x02014b50) throw new SetupFailure("zip_header", "安裝 ZIP 目錄不完整。");
+                    reader.ReadUInt16(); reader.ReadUInt16(); ushort flags = reader.ReadUInt16(), method = reader.ReadUInt16();
+                    reader.ReadUInt16(); reader.ReadUInt16(); reader.ReadUInt32(); uint compressed = reader.ReadUInt32(), expanded = reader.ReadUInt32();
+                    ushort nameLength = reader.ReadUInt16(), extraLength = reader.ReadUInt16(), commentLength = reader.ReadUInt16(), disk = reader.ReadUInt16();
+                    reader.ReadUInt16(); reader.ReadUInt32(); long localOffset = reader.ReadUInt32();
+                    if ((flags & ~0x080e) != 0 || (method != 0 && method != 8) || disk != 0 || nameLength < 1 || nameLength > 4096 || slice.Position + nameLength + extraLength + commentLength > endOffset)
+                        throw new SetupFailure("zip_header", "安裝 ZIP 含不支援的加密、壓縮或路徑資料。");
+                    byte[] nameBytes = reader.ReadBytes(nameLength); string name = new UTF8Encoding(false, true).GetString(nameBytes);
+                    if (!name.StartsWith(Manifest.rootPrefix, StringComparison.Ordinal)) throw new SetupFailure("unsafe_path", "安裝 ZIP 根路徑不符。");
+                    string relative = Policy.Relative(name.Substring(Manifest.rootPrefix.Length)); FileRow row;
+                    if (!seen.Add(relative) || !rows.TryGetValue(relative, out row) || row.path != relative || row.bytes != expanded) throw new SetupFailure("entry_mismatch", "安裝 ZIP 清單有重複或不符的項目。");
+                    slice.Position += extraLength + commentLength; long next = slice.Position;
+                    if (localOffset < 0 || localOffset + 30 > centralOffset) throw new SetupFailure("zip_header", "安裝 ZIP 檔案範圍無效。");
+                    slice.Position = localOffset;
+                    if (reader.ReadUInt32() != 0x04034b50) throw new SetupFailure("zip_header", "安裝 ZIP 檔案標頭不完整。");
+                    reader.ReadUInt16(); ushort localFlags = reader.ReadUInt16(), localMethod = reader.ReadUInt16();
+                    slice.Position += 16; ushort localNameLength = reader.ReadUInt16(), localExtraLength = reader.ReadUInt16();
+                    if (localFlags != flags || localMethod != method || localNameLength != nameLength || slice.Position + localNameLength + localExtraLength + compressed > centralOffset || !reader.ReadBytes(localNameLength).SequenceEqual(nameBytes))
+                        throw new SetupFailure("zip_header", "安裝 ZIP 的檔名或內容範圍不一致。");
+                    spans.Add(new[] { localOffset, slice.Position + localExtraLength + compressed }); slice.Position = next;
+                }
+                if (slice.Position != endOffset) throw new SetupFailure("zip_header", "安裝 ZIP 目錄含額外資料。");
+                long previousEnd = 0; foreach (long[] span in spans.OrderBy(value => value[0])) { if (span[0] < previousEnd) throw new SetupFailure("zip_header", "安裝 ZIP 檔案範圍重疊。"); previousEnd = span[1]; }
+            }
+        }
+        internal ZipArchive OpenZip() { ValidateHeaders(); return new ZipArchive(new SliceStream(file, offset, length), ZipArchiveMode.Read, false, Encoding.UTF8); }
+        internal Dictionary<string, ZipArchiveEntry> Entries(ZipArchive zip) {
+            if (zip.Entries.Count != Manifest.files.Length) throw new SetupFailure("entry_count", "安裝包的檔案數量不符。");
+            var rows = Manifest.files.ToDictionary(row => row.path, StringComparer.OrdinalIgnoreCase);
+            var entries = new Dictionary<string, ZipArchiveEntry>(StringComparer.OrdinalIgnoreCase);
+            foreach (ZipArchiveEntry entry in zip.Entries) {
+                if (!entry.FullName.StartsWith(Manifest.rootPrefix, StringComparison.Ordinal)) throw new SetupFailure("unsafe_path", "安裝包含不明根資料夾。");
+                string name = Policy.Relative(entry.FullName.Substring(Manifest.rootPrefix.Length));
+                int mode = (entry.ExternalAttributes >> 16) & 0xf000;
+                if ((mode != 0 && mode != 0x8000) || (entry.ExternalAttributes & 0x410) != 0) throw new SetupFailure("entry_link", "安裝包含連結或特殊檔案，已停止安裝。");
+                FileRow row;
+                if (!rows.TryGetValue(name, out row) || row.path != name || entries.ContainsKey(name) || row.bytes != entry.Length || entry.CompressedLength < 0 || entry.CompressedLength > length)
+                    throw new SetupFailure("entry_mismatch", "安裝包有重複、額外或大小不符的檔案。");
+                entries.Add(name, entry);
+            }
+            return entries;
+        }
+        internal void VerifyArchive(CancellationToken token, Action<ProgressInfo> progress, bool verifyContents) {
+            using (var input = new SliceStream(file, offset, length)) {
+                string hash = Policy.HashStream(input, length, token, done => Policy.Emit(progress, "payload", "正在檢查安裝程式完整性", done, length));
+                if (hash != Manifest.payloadSha256) throw new SetupFailure("payload_hash", "安裝程式完整性檢查失敗，請重新下載。");
+            }
+            using (ZipArchive zip = OpenZip()) {
+                Dictionary<string, ZipArchiveEntry> entries = Entries(zip);
+                if (verifyContents) {
+                    long done = 0;
+                    foreach (FileRow row in Manifest.files) {
+                        using (Stream input = entries[row.path].Open()) if (Policy.HashStream(input, row.bytes, token, null) != row.sha256) throw new SetupFailure("entry_hash", "安裝包內檔案完整性檢查失敗。");
+                        done += row.bytes; Policy.Emit(progress, "verify", "正在核對主程式檔案", done, Manifest.expandedBytes);
+                    }
+                }
+            }
+        }
+        public void Dispose() { file.Dispose(); }
+    }
+    internal static class Installation {
+        internal static HashSet<string> AllowedDirectories(PackageManifest manifest) {
+            var dirs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (FileRow row in manifest.files) { string name = row.path; while (name.Contains("/")) { name = name.Substring(0, name.LastIndexOf('/')); dirs.Add(name); } }
+            return dirs;
+        }
+        // Complete inventory first. No recursive deletion is permitted around unknown files.
+        internal static void Inventory(string root, PackageManifest manifest, bool complete, bool hashes, CancellationToken token) {
+            Policy.NoReparse(root); var known = manifest.files.ToDictionary(row => row.path, StringComparer.OrdinalIgnoreCase); var dirs = AllowedDirectories(manifest);
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase); var pending = new Stack<string>(); pending.Push(root);
+            while (pending.Count != 0) {
+                token.ThrowIfCancellationRequested(); string directory = pending.Pop(); Policy.NoReparse(directory);
+                foreach (string file in Directory.GetFileSystemEntries(directory)) {
+                    Policy.NoReparse(file); string relative = file.Substring(root.Length + 1).Replace(Path.DirectorySeparatorChar, '/');
+                    if (Directory.Exists(file)) { if (!dirs.Contains(relative)) throw new SetupFailure("unknown_file", "原有安裝資料夾含額外資料，已保留全部檔案。請先將自己的檔案移出再重試。"); pending.Push(file); }
+                    else {
+                        if (relative.Equals(Policy.Receipt, StringComparison.OrdinalIgnoreCase)) continue;
+                        FileRow row;
+                        if (!known.TryGetValue(relative, out row) || !seen.Add(relative)) throw new SetupFailure("unknown_file", "原有安裝資料夾含額外檔案，已保留全部資料。請先移出自己的檔案再重試。");
+                        if (complete && new FileInfo(file).Length != row.bytes) throw new SetupFailure("changed_file", "原有程式檔案已變更，已保留資料。請先關閉程式並檢查安裝資料夾。");
+                        if (hashes && Policy.HashFile(file, row.bytes, token) != row.sha256) throw new SetupFailure("changed_file", "原有程式檔案已變更，已保留資料。請先檢查安裝資料夾。");
+                    }
+                }
+            }
+            if (complete && seen.Count != known.Count) throw new SetupFailure("missing_file", "原有安裝缺少檔案，已保留資料。請先檢查安裝資料夾。");
+        }
+        internal static PackageManifest Existing(string root, CancellationToken token) {
+            Policy.NoReparse(root); string receiptPath = Policy.Under(root, Policy.Receipt);
+            if (!File.Exists(receiptPath)) throw new SetupFailure("unowned_folder", "安裝位置已有其他檔案，程式不會覆蓋或刪除。請先移開該資料夾再安裝。");
+            InstallReceipt receipt = Policy.Json.Deserialize<InstallReceipt>(Encoding.UTF8.GetString(Policy.SmallFile(receiptPath)));
+            if (receipt == null || receipt.schemaVersion != 1 || receipt.kind != "belka-app-install-v1" || !Policy.HashPattern.IsMatch(receipt.manifestSha256 ?? "")) throw new SetupFailure("unowned_folder", "原有安裝收據無效，已保留全部檔案。");
+            Policy.ValidateManifest(receipt.package);
+            if (Policy.ManifestIdentity(receipt.package) != receipt.manifestSha256) throw new SetupFailure("receipt_hash", "原有安裝收據已變更，已保留全部檔案。");
+            Inventory(root, receipt.package, true, true, token); return receipt.package;
+        }
+        internal static void RemoveKnown(string root, PackageManifest manifest) {
+            if (!Directory.Exists(root)) return; Inventory(root, manifest, false, false, CancellationToken.None);
+            var pending = new Stack<string>(); pending.Push(root); var directories = new List<string>();
+            while (pending.Count != 0) { string dir = pending.Pop(); Policy.NoReparse(dir); directories.Add(dir); foreach (string item in Directory.GetFileSystemEntries(dir)) { Policy.NoReparse(item); if (Directory.Exists(item)) pending.Push(item); else File.Delete(item); } }
+            foreach (string dir in directories.OrderByDescending(value => value.Length)) { Policy.NoReparse(dir); Directory.Delete(dir, false); }
+        }
+        internal static void CheckRunning(string root) {
+            foreach (Process process in Process.GetProcessesByName("Belka Avatar Cam")) {
+                using (process) {
+                    try { string file = Policy.Full(process.MainModule.FileName); if (file.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) throw new SetupFailure("app_running", "請先關閉 Belka Avatar Cam，再按「安裝」。"); }
+                    catch (SetupFailure) { throw; } catch { throw new SetupFailure("app_running", "偵測到 Belka Avatar Cam 正在執行，請先關閉再安裝。"); }
+                }
+            }
+        }
+        internal static string Install(Bundle bundle, string target, CancellationToken token, Action<ProgressInfo> progress, bool shortcuts, Action<string> testHook) {
+            string mutexName = "Local\\BelkaAvatarCam-Setup-" + Policy.Hash(Encoding.UTF8.GetBytes(Policy.Full(target).ToLowerInvariant())).Substring(0, 24);
+            using (var mutex = new Mutex(false, mutexName)) {
+                bool owned = false;
+                try { try { owned = mutex.WaitOne(0); } catch (AbandonedMutexException) { owned = true; }
+                    if (!owned) throw new SetupFailure("setup_busy", "另一個安裝程式正在處理，請等它完成後再重試。");
+                    return InstallLocked(bundle, target, token, progress, shortcuts, testHook);
+                } finally { if (owned) mutex.ReleaseMutex(); }
+            }
+        }
+        private static string InstallLocked(Bundle bundle, string target, CancellationToken token, Action<ProgressInfo> progress, bool shortcuts, Action<string> testHook) {
+            target = Policy.Full(target); string parent = Path.GetDirectoryName(target); Policy.NoReparse(target);
+            if (File.Exists(target)) throw new SetupFailure("unowned_folder", "安裝位置已有同名檔案，已保留原有資料。");
+            if (shortcuts) CheckRunning(target);
+            PackageManifest previous = Directory.Exists(target) ? Existing(target, token) : null;
+            bundle.VerifyArchive(token, progress, false); token.ThrowIfCancellationRequested();
+            Policy.NoReparse(parent); Directory.CreateDirectory(parent); Policy.NoReparse(parent);
+            DriveInfo drive = new DriveInfo(Path.GetPathRoot(parent));
+            if (drive.AvailableFreeSpace < bundle.Manifest.expandedBytes + 4194304) throw new SetupFailure("disk_space", "磁碟空間不足，請先清出至少 " + Ui.Bytes(bundle.Manifest.expandedBytes + 4194304) + " 再安裝。");
+            string id = Guid.NewGuid().ToString("N"), stage = Path.Combine(parent, ".Belka-install-" + id), backup = Path.Combine(parent, ".Belka-previous-" + id);
+            bool oldMoved = false, newMoved = false; ShortcutTransaction links = null;
+            try {
+                Policy.NoReparse(stage); Directory.CreateDirectory(stage);
+                using (ZipArchive zip = bundle.OpenZip()) {
+                    var entries = bundle.Entries(zip); long completed = 0; byte[] buffer = new byte[131072];
+                    foreach (FileRow row in bundle.Manifest.files) {
+                        token.ThrowIfCancellationRequested(); string destination = Policy.Under(stage, row.path); Policy.NoReparse(destination); Directory.CreateDirectory(Path.GetDirectoryName(destination)); Policy.NoReparse(destination);
+                        long written = 0;
+                        using (Stream input = entries[row.path].Open()) using (FileStream output = new FileStream(destination, FileMode.CreateNew, FileAccess.Write, FileShare.None)) using (SHA256 sha = SHA256.Create()) {
+                            while (true) { token.ThrowIfCancellationRequested(); int read = input.Read(buffer, 0, buffer.Length); if (read == 0) break; written += read; if (written > row.bytes) throw new SetupFailure("entry_size", "安裝包的檔案大小不符。"); output.Write(buffer, 0, read); sha.TransformBlock(buffer, 0, read, buffer, 0); Policy.Emit(progress, "extract", "正在安裝主程式", completed + written, bundle.Manifest.expandedBytes); }
+                            sha.TransformFinalBlock(new byte[0], 0, 0); output.Flush(true);
+                            if (written != row.bytes || Policy.Hex(sha.Hash) != row.sha256) throw new SetupFailure("entry_hash", "主程式檔案完整性檢查失敗，請重新下載。");
+                        }
+                        completed += row.bytes;
+                    }
+                }
+                Policy.Emit(progress, "verify-installed", "正在核對已安裝的主程式檔案", 0, 0);
+                Inventory(stage, bundle.Manifest, true, true, token);
+                var installed = new InstallReceipt { schemaVersion = 1, kind = "belka-app-install-v1", manifestSha256 = Policy.ManifestIdentity(bundle.Manifest), package = bundle.Manifest };
+                byte[] receipt = Encoding.UTF8.GetBytes(Policy.Json.Serialize(installed));
+                if (receipt.Length > Policy.MaxManifestBytes) throw new SetupFailure("receipt_size", "安裝收據過大，已停止安裝。");
+                using (FileStream output = new FileStream(Policy.Under(stage, Policy.Receipt), FileMode.CreateNew, FileAccess.Write, FileShare.None)) { output.Write(receipt, 0, receipt.Length); output.Flush(true); }
+                token.ThrowIfCancellationRequested(); if (shortcuts) { CheckRunning(target); links = ShortcutTransaction.Prepare(target, bundle.Manifest.executable); }
+                Policy.Emit(progress, "activate", "正在啟用主程式與捷徑", 0, 0); token.ThrowIfCancellationRequested();
+                Policy.NoReparse(target); Policy.NoReparse(stage);
+                if (previous != null) { Existing(target, token); Directory.Move(target, backup); oldMoved = true; }
+                if (testHook != null) testHook("after-old-moved");
+                Directory.Move(stage, target); newMoved = true;
+                if (links != null) links.Commit();
+                // Past this point cancellation no longer rolls back a complete installation.
+                if (oldMoved) { Policy.Emit(progress, "cleanup", "主程式已啟用，正在清理已核對的舊版備份", 0, 0); try { Inventory(backup, previous, true, true, CancellationToken.None); RemoveKnown(backup, previous); } catch { return "主程式已安裝；舊版備份含變更或無法移除，已保留在 " + backup; } }
+                return "安裝完成。從桌面或開始功能表開啟 Belka Avatar Cam，即可選擇照片。";
+            } catch {
+                if (links != null) { try { links.Rollback(); } catch { /* Preserve both shortcut copies if Windows blocks rollback. */ } }
+                if (newMoved) { try { RemoveKnown(target, bundle.Manifest); newMoved = false; } catch { /* Preserve changed/unknown files; do not overwrite them with a rollback. */ } }
+                if (oldMoved && !Directory.Exists(target) && Directory.Exists(backup)) { Policy.NoReparse(backup); Directory.Move(backup, target); oldMoved = false; }
+                throw;
+            } finally {
+                if (links != null) links.Dispose();
+                if (Directory.Exists(stage)) { try { RemoveKnown(stage, bundle.Manifest); } catch { /* Unknown files are deliberately preserved. */ } }
+            }
+        }
+    }
+    internal sealed class ShortcutTransaction : IDisposable {
+        private sealed class Link { internal string Destination, Temporary, Backup, Target; internal bool Published, HadOld; }
+        private readonly List<Link> links = new List<Link>(); private bool committed;
+        private static object Shell() { Type type = Type.GetTypeFromProgID("WScript.Shell", true); return Activator.CreateInstance(type); }
+        private static object Call(object value, string name, params object[] args) { return value.GetType().InvokeMember(name, BindingFlags.InvokeMethod, null, value, args, CultureInfo.InvariantCulture); }
+        private static object Get(object value, string name) { return value.GetType().InvokeMember(name, BindingFlags.GetProperty, null, value, null, CultureInfo.InvariantCulture); }
+        private static void Set(object value, string name, string text) { value.GetType().InvokeMember(name, BindingFlags.SetProperty, null, value, new object[] { text }, CultureInfo.InvariantCulture); }
+        private static void Release(object value) { if (value != null && Marshal.IsComObject(value)) Marshal.FinalReleaseComObject(value); }
+        private static bool Owned(string file, string target) { object shell = null, link = null; try { shell = Shell(); link = Call(shell, "CreateShortcut", file); return Policy.Full(Convert.ToString(Get(link, "TargetPath"), CultureInfo.InvariantCulture)).Equals(target, StringComparison.OrdinalIgnoreCase); } finally { Release(link); Release(shell); } }
+        internal static ShortcutTransaction Prepare(string root, string executable) {
+            var result = new ShortcutTransaction(); string target = Policy.Under(root, executable);
+            try {
+                foreach (Environment.SpecialFolder folder in new[] { Environment.SpecialFolder.Programs, Environment.SpecialFolder.DesktopDirectory }) {
+                    string directory = Environment.GetFolderPath(folder); if (String.IsNullOrEmpty(directory)) throw new SetupFailure("shortcut", "找不到桌面或開始功能表資料夾，請檢查 Windows 使用者設定。");
+                    Policy.NoReparse(directory); Directory.CreateDirectory(directory); string id = Guid.NewGuid().ToString("N");
+                    var link = new Link { Destination = Path.Combine(directory, "Belka Avatar Cam.lnk"), Temporary = Path.Combine(directory, ".Belka-" + id + ".lnk"), Backup = Path.Combine(directory, ".Belka-previous-" + id + ".lnk"), Target = target };
+                    result.links.Add(link); Policy.NoReparse(link.Destination); Policy.NoReparse(link.Temporary);
+                    if (Directory.Exists(link.Destination) || (File.Exists(link.Destination) && !Owned(link.Destination, target))) throw new SetupFailure("shortcut_conflict", "桌面或開始功能表已有同名的其他捷徑，已保留原檔案。請先重新命名後再安裝。");
+                    object shell = null, shortcut = null;
+                    try { shell = Shell(); shortcut = Call(shell, "CreateShortcut", link.Temporary); Set(shortcut, "TargetPath", target); Set(shortcut, "WorkingDirectory", root); Set(shortcut, "Description", "Belka Avatar Cam"); Set(shortcut, "IconLocation", target + ",0"); Call(shortcut, "Save"); }
+                    finally { Release(shortcut); Release(shell); }
+                    Policy.NoReparse(link.Temporary); if (!Owned(link.Temporary, target)) throw new SetupFailure("shortcut", "捷徑建立失敗，請檢查桌面資料夾是否可寫入。");
+                }
+                return result;
+            } catch { result.Dispose(); throw; }
+        }
+        internal void Commit() {
+            foreach (Link link in links) {
+                Policy.NoReparse(link.Destination); Policy.NoReparse(link.Temporary);
+                if (File.Exists(link.Destination)) { if (!Owned(link.Destination, link.Target)) throw new SetupFailure("shortcut_conflict", "同名捷徑已變更，原檔案已保留。"); File.Move(link.Destination, link.Backup); link.HadOld = true; }
+                File.Move(link.Temporary, link.Destination); link.Published = true;
+            }
+            committed = true;
+        }
+        internal void Rollback() {
+            committed = false;
+            foreach (Link link in links.AsEnumerable().Reverse()) {
+                Policy.NoReparse(link.Destination); Policy.NoReparse(link.Backup);
+                if (link.Published && File.Exists(link.Destination) && Owned(link.Destination, link.Target)) File.Delete(link.Destination);
+                if (link.HadOld && !File.Exists(link.Destination) && File.Exists(link.Backup)) { File.Move(link.Backup, link.Destination); link.HadOld = false; }
+            }
+        }
+        public void Dispose() {
+            foreach (Link link in links) {
+                foreach (string file in committed ? new[] { link.Temporary, link.Backup } : new[] { link.Temporary }) { try { Policy.NoReparse(file); if (File.Exists(file) && Owned(file, link.Target)) File.Delete(file); } catch { } }
+            }
+        }
+    }
+    internal sealed class Ui : Form {
+        private readonly Bundle bundle; private readonly string target;
+        private readonly Button install = new Button(), cancel = new Button(); private readonly Label status = new Label();
+        private readonly ProgressBar meter = new ProgressBar(); private readonly CheckBox launch = new CheckBox(); private readonly TextBox details = new TextBox();
+        private readonly System.Windows.Forms.Timer watchdog = new System.Windows.Forms.Timer();
+        private CancellationTokenSource cancellation; private bool busy, installed, committing; private DateTime lastProgress, lastUiProgress; private string currentPhaseMessage;
+        internal static string Bytes(long value) { return value < 1000000 ? value.ToString(CultureInfo.InvariantCulture) + " B" : value < 1000000000 ? (value / 1000000.0).ToString("0.0", CultureInfo.InvariantCulture) + " MB" : (value / 1000000000.0).ToString("0.00", CultureInfo.InvariantCulture) + " GB"; }
+        internal Ui(Bundle bundle) {
+            this.bundle = bundle; target = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "BelkaAvatarCam");
+            Text = "安裝 Belka Avatar Cam"; ClientSize = new Size(640, 640); MinimumSize = new Size(620, 540); StartPosition = FormStartPosition.CenterScreen;
+            Font = new Font("Microsoft JhengHei UI", 10); BackColor = Color.FromArgb(13, 13, 13); ForeColor = Color.FromArgb(244, 244, 246); AutoScaleDimensions = new SizeF(96, 96); AutoScaleMode = AutoScaleMode.Dpi;
+            var outer = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(24), ColumnCount = 1, RowCount = 3 };
+            outer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100)); outer.RowStyles.Add(new RowStyle(SizeType.Percent, 100)); outer.RowStyles.Add(new RowStyle(SizeType.AutoSize)); outer.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            var body = new Panel { Dock = DockStyle.Fill, AutoScroll = true, Margin = new Padding(0) };
+            var layout = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, ColumnCount = 1, RowCount = 7, Margin = new Padding(0) };
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+            for (int row = 0; row < 7; row++) layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            var title = new Label { Text = "準備好上課前的畫面", AutoSize = true, Font = new Font(Font.FontFamily, 17, FontStyle.Bold), Margin = new Padding(0, 0, 0, 16) };
+            var summary = new Label { AutoSize = true, MaximumSize = new Size(570, 0), Text = "主程式將使用 " + Bytes(bundle.Manifest.expandedBytes) + " 磁碟空間。\r\n第一次製作人物動態時，程式會再詢問並下載 " + Bytes(bundle.Manifest.firstUseDownloadBytes) + " 的本機 AI 元件。安裝器不會現在下載。", Margin = new Padding(0, 0, 0, 16) };
+            var storage = new Label { AutoSize = true, MaximumSize = new Size(570, 0), ForeColor = Color.FromArgb(205, 205, 205), Text = "AI 元件安裝後約 " + Bytes(bundle.Manifest.firstUseExpandedBytes) + "；首次安裝過程預留約 " + Bytes(bundle.Manifest.firstUsePeakDiskBytes) + "（包含下載與展開）。不需 NVIDIA 顯卡；照片與已準備的人物資料會保留在這台電腦。", Margin = new Padding(0, 0, 0, 16) };
+            var location = new Label { AutoSize = true, MaximumSize = new Size(570, 0), Text = "安裝位置：" + target + "\r\n此候選版尚未數位簽章。", ForeColor = Color.FromArgb(156, 156, 157), Margin = new Padding(0, 0, 0, 16) };
+            status.Text = "按「安裝」後，會檢查並解壓縮主程式，再建立桌面與開始功能表捷徑。"; status.AutoSize = true; status.MaximumSize = new Size(570, 0); status.Margin = new Padding(0, 0, 0, 12);
+            meter.Dock = DockStyle.Top; meter.Height = 20; meter.Margin = new Padding(0, 0, 0, 12); meter.Visible = false;
+            details.ReadOnly = true; details.Multiline = true; details.Height = 48; details.Dock = DockStyle.Top; details.BackColor = BackColor; details.ForeColor = Color.FromArgb(205, 205, 205); details.BorderStyle = BorderStyle.None; details.TabStop = false;
+            launch.Text = "完成後開啟 Belka Avatar Cam"; launch.AutoSize = true; launch.Checked = true; launch.Margin = new Padding(0, 16, 0, 16);
+            var buttons = new FlowLayoutPanel { AutoSize = true, FlowDirection = FlowDirection.LeftToRight, Dock = DockStyle.Top };
+            install.Text = "安裝(&I)"; install.Size = new Size(180, 42); install.BackColor = Color.White; install.ForeColor = Color.Black; install.UseVisualStyleBackColor = false;
+            cancel.Text = "取消(&C)"; cancel.Size = new Size(120, 42); buttons.Controls.Add(install); buttons.Controls.Add(cancel);
+            foreach (Control control in new Control[] { title, summary, storage, location, status, meter, details }) layout.Controls.Add(control);
+            body.Controls.Add(layout); outer.Controls.Add(body); outer.Controls.Add(launch); outer.Controls.Add(buttons); Controls.Add(outer); AcceptButton = install; CancelButton = cancel;
+            launch.CheckedChanged += (sender, args) => { if (installed) install.Text = launch.Checked ? "完成並開啟(&F)" : "完成(&F)"; };
+            watchdog.Interval = 1000; watchdog.Tick += (sender, args) => {
+                if (!busy || (DateTime.UtcNow - lastUiProgress).TotalSeconds < 15) return;
+                int seconds = (int)(DateTime.UtcNow - lastUiProgress).TotalSeconds;
+                status.Text = currentPhaseMessage + "（已 " + seconds + " 秒沒有新回報；" + (committing ? "正在完成最後步驟，請稍候。" : cancellation.IsCancellationRequested ? "正在取消並安全清理，請稍候。" : "可以繼續等待或取消。") + "）";
+            }; watchdog.Start(); Disposed += (sender, args) => { watchdog.Stop(); watchdog.Dispose(); };
+            install.Click += async (sender, args) => { if (installed) { Finish(); return; } await BeginInstallation(); };
+            cancel.Click += (sender, args) => { if (busy) { cancellation.Cancel(); status.Text = "正在取消，請稍候；原有程式與照片會保留。"; cancel.Enabled = false; } else Close(); };
+            FormClosing += (sender, args) => { if (busy) { args.Cancel = true; if (committing) status.Text = "正在完成安裝，請稍候。"; else { cancellation.Cancel(); status.Text = "正在取消並清理本次暫存，請稍候。"; } } };
+        }
+        private async Task BeginInstallation() {
+            busy = true; committing = false; install.Enabled = false; cancel.Text = "取消(&C)"; cancellation = new CancellationTokenSource(); details.Clear(); lastProgress = DateTime.MinValue; lastUiProgress = DateTime.UtcNow;
+            currentPhaseMessage = "正在檢查安裝位置與既有程式"; status.Text = currentPhaseMessage; meter.Visible = true; meter.Style = ProgressBarStyle.Marquee;
+            try {
+                var progress = new Progress<ProgressInfo>(value => {
+                    if (!busy) return; lastUiProgress = DateTime.UtcNow; currentPhaseMessage = value.Message; status.Text = value.Message; if (value.Phase == "activate" || value.Phase == "cleanup") { committing = true; cancel.Enabled = false; }
+                    meter.Style = value.Total > 0 ? ProgressBarStyle.Continuous : ProgressBarStyle.Marquee;
+                    if (value.Total > 0) { meter.Value = (int)Math.Min(100, value.Done * 100 / value.Total); details.Text = Bytes(value.Done) + " / " + Bytes(value.Total); }
+                });
+                Action<ProgressInfo> report = value => { if ((DateTime.UtcNow - lastProgress).TotalMilliseconds >= 100 || value.Done == value.Total || value.Total == 0) { lastProgress = DateTime.UtcNow; ((IProgress<ProgressInfo>)progress).Report(value); } };
+                string outcome = await Task.Run(() => Installation.Install(bundle, target, cancellation.Token, report, true, null));
+                installed = true; status.Text = outcome; details.Text = "首次選照片時，依介面指引完成 AI 元件與鏡頭設定。"; meter.Style = ProgressBarStyle.Continuous; meter.Value = 100; launch.Enabled = true; install.Text = launch.Checked ? "完成並開啟(&F)" : "完成(&F)";
+            } catch (OperationCanceledException) { status.Text = "安裝已取消，原有程式與照片保持原樣。可以再次按「安裝」。"; meter.Style = ProgressBarStyle.Continuous; meter.Value = 0; }
+            catch (Exception error) { var failure = error as SetupFailure; status.Text = failure == null ? "安裝未完成，原有檔案已保留。請關閉程式並重試。" : failure.Message; details.Text = failure == null ? error.GetType().Name + ": " + error.Message : "錯誤代碼：" + failure.Code; meter.Style = ProgressBarStyle.Continuous; meter.Value = 0; }
+            finally { busy = false; cancellation.Dispose(); cancellation = null; install.Enabled = true; cancel.Enabled = true; cancel.Text = installed ? "關閉(&C)" : "取消(&C)"; install.Focus(); }
+        }
+        private void Finish() { if (launch.Checked) { try { Policy.NoReparse(target); Process.Start(new ProcessStartInfo(Policy.Under(target, bundle.Manifest.executable)) { WorkingDirectory = target, UseShellExecute = true }); } catch { status.Text = "主程式已安裝，請從桌面捷徑開啟。"; return; } } Close(); }
+    }
+    internal static class Program {
+        [STAThread] private static int Main(string[] args) {
+            if (args.Length != 0) { try { Console.OutputEncoding = new UTF8Encoding(false); } catch { } }
+            try {
+#if SELFTEST
+                if (args.Length == 2 && args[0] == "--selftest-package") return SelfTest.Run(args[1]);
+#endif
+                if (args.Length >= 1 && args[0] == "--verify-payload") {
+                    if (args.Length > 2) throw new SetupFailure("arguments", "verify accepts at most one input path");
+                    using (Bundle bundle = Bundle.Open(args.Length == 2 ? args[1] : Assembly.GetExecutingAssembly().Location)) {
+                        bundle.VerifyArchive(CancellationToken.None, null, true);
+                        Console.WriteLine(Policy.Json.Serialize(new { status = "pass", kind = Policy.Kind, bytes = new FileInfo(bundle.PathName).Length, payloadBytes = bundle.Manifest.payloadBytes, payloadSha256 = bundle.Manifest.payloadSha256, expandedBytes = bundle.Manifest.expandedBytes, entryCount = bundle.Manifest.files.Length, networkUsed = false, applicationExecuted = false, filesWritten = false })); return 0;
+                    }
+                }
+                if (args.Length != 0) throw new SetupFailure("arguments", "不支援此安裝參數。");
+                Application.EnableVisualStyles(); Application.SetCompatibleTextRenderingDefault(false);
+                using (Bundle bundle = Bundle.Open(Assembly.GetExecutingAssembly().Location)) using (var form = new Ui(bundle)) Application.Run(form);
+                return 0;
+            } catch (Exception error) {
+                var failure = error as SetupFailure; string code = failure == null ? error.GetType().Name : failure.Code;
+                if (args.Length != 0) Console.WriteLine(Policy.Json.Serialize(new { status = "failed", code = code, message = error.Message }));
+                else MessageBox.Show(failure == null ? "安裝程式無法讀取，請重新下載完整檔案。" : failure.Message, "Belka Avatar Cam", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return 1;
+            }
+        }
+    }
+}

@@ -1,12 +1,16 @@
 # 下載體積預算與減量待辦
 
-## 1. 目前判斷與範圍
+## 1. dev.4 採用的交付方式
 
-2026-12-05 使用者要求：必須有足以說服同學下載接近 1 GB 的實際價值。現階段尚未完成自然度、完整本人照片流程及 Windows／Mac 首版驗收，不能要求全班先下載目前候選包，也不能以離線功能替代品質與可用性驗收。
+2026-12-05 使用者已明確選擇：主程式盡量控制在 20–200 MB，首次使用時再由同一介面說明並下載公開依賴與現成模型。本版採 200,000,000 bytes 的安裝檔硬上限，release 目錄總量硬上限 1,200,000,000 bytes；不再產生含整套 ML runtime 的一般使用者大包。這是已實作的交付策略，不將拆包描述成總下載消失。
 
-大型本機備料元件目前能支持的價值只有：照片可留在本機處理、基礎流程不需生成 API 費用，以及取得完整元件後可離線準備人物素材。這些是產品取捨的理由；現有體積與實際流程仍需最佳化、量測並讓使用者判斷是否值得。一般播放只使用已完成的動態包，不需持續執行 Python／PyTorch。
+目前完整主程式 ZIP 的實際計數預檢約 194.9 MB，尚待最終安裝檔核對。首次 AI 元件另下載 **789,711,373 bytes**；安裝 payload **1,395,437,567 bytes**，下載加展開尖峰上界 **2,189,343,244 bytes**，主程式與個人素材另計。單一 Windows Setup 在這個預算內提供完整主程式與桌面／開始功能表入口，不依賴被刪除的舊版資料夾。
 
-本文件保留下載體積待辦。優先修復新發現的可用性問題時，這項需求仍保持未完成。此紀錄沒有啟動全模型轉換、額外模型下載、照片上傳、GUI／鏡頭測試或付費工作。
+公開來源為固定版本的 CPython、18 個 CPU wheels 與五個 LivePortrait 模型，逐檔大小與 SHA-256 固定。程式不連自建付費服務，不帶私人 token，不要求同學裝 Python／NVIDIA 或提供 API 金鑰。介面先列大小與用途，由使用者按下按鈕後才下載並製作動態；元件與人物結果會重用。下載、展開、驗證及載入檢查分階段回報，可取消與重試。
+
+新的實際安裝證據已證明 production Node coordinator 與 Python installer 能用固定來源快取完成 CPU 元件安裝、原子發布與再次重用，沒有啟動鏡頭。這次走已存在的完整 SHA 快取，因此不宣稱已實際重新透過網路抓完 790 MB；24 個公開網址的 HEAD metadata 與檔案大小另有核對。完整 CPU 動態與安裝檔最後結果見新版驗證紀錄。
+
+以下 dev.3 表格與精度實驗保留為歷史量測。使用者已選擇按需下載，未採用未驗證的 INT8／FP16 模型作正式替換，也不把較小 feature 誤差當成人像品質通過。
 
 ## 2. 已量測的 Windows dev.3 基準
 
@@ -83,3 +87,32 @@ SciPy 現在因上游 helper 頂層匯入 `ConvexHull` 而必須存在；該符�
 最終下載說明必須分列主程式、首次必需元件、可重用素材、下載總量、解壓與暫存需求，以及一次性照片準備的實際時間。不要把下載延後取得寫成總量減少，不要用單幀推論時間估作完整備料時間。
 
 目前沒有新的尺寸硬上限或減量達標結論。恢復體積實作時先量測新產物，再根據完整流程、自然度及跨平台驗收，判斷是否有足夠價值讓同學下載。
+
+## 7. 明示首次下載決策與真安裝驗證（2026-12-05）
+
+使用者後續明確接受較小的主程式，首次執行時由 GUI 說明本機 ML 元件、來源、下載與磁碟需求，再從既有公開固定來源下載並安裝，之後重用。這個決策改變取得時機與操作流程；自行用本人照片備料者仍需完整元件，不能宣稱拆包降低總首次下載。FP16／ONNX 量化研究保留紀錄，目前沒有採用為正式備料路徑。
+
+Windows x64 固定安裝清單位於 `tools/runtime-bootstrap/runtime-manifest-win32-x64.json`：
+
+| 項目 | bytes | 說明 |
+| --- | ---: | --- |
+| 首次完整元件下載 | 789,711,373 | CPython、18 個 CPU wheels、5 個官方人像模型；未扣除開發機原有 cache |
+| 安裝 payload | 1,395,437,567 | 12,548 個固定檔案的精確合計 |
+| 收據保留上限 | 4,194,304 | 完整安裝收據與小型就緒收據 |
+| 安裝磁碟峰值上限 | 2,189,343,244 | 保留下載 cache＋payload＋收據；主程式自身空間另計 |
+
+主程序負責 portable CPython、相同 manifest 的單一 pending／cache、進度、取消、原子 CURRENT 指標與安裝後重用。Python 安裝器不使用系統 Python、Git 或 pip resolver，不啟動鏡頭，不做模型推論；下載固定公開 URL 並逐 SHA 檢查，只把清單允許的內容寫入 pending。隨附約 2.86 MB 的來源／原五個 worker／授權／CRT 小資源，使用者不需安裝 Visual Studio。成功啟用後，只清理由此 manifest 驗證的下載檔，取消則保留可重試部分。
+
+`COMPONENT-READY.json` 與 `RUNTIME.json` 使用獨立安裝 schema；快速 CPU imports 通過不等於已完成人物動態。收據明列 `cpuNeuralFrame: NOT_RUN`，首次真正備料另外驗證。
+
+真安裝 E2E 使用全新短路徑、已驗官方 cache 的 NTFS hardlinks，沒有重新對外下載或複製既有整份 runtime。首次兩次嘗試保留了 NumPy native import 停住的失敗／stack：相同 payload 的獨立對照在沒有 blocking stdin listener 時約 5.23 秒完成全部 CPU imports，加回 listener 即重現停住。安裝器已移除背景 stdin reader，取消由 Node 的自有子程序機制處理。
+
+修正後在同一份 pending 重驗並完成真 CPU imports、CURRENT 發布、installedReady 與第二次重用：
+
+- 安裝 manifest SHA：`a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a`。
+- 證據：`.cache/ri-proof-4b8f21c6/evidence-retry-3/evidence.json`。
+- Node 下載呼叫與 Python 外連 attempt 均為 0；全部原始 cache／bundle 來源後驗 SHA 不變。
+- 實際新資料邏輯合計約 1.404 GB，含 cluster／metadata 的新增配置上界約 1.453 GB，低於該次 1.6 GB 暫存預算；hardlink 邏輯量另列，未當作新增實體。
+- 第二次 install 重用耗時 32 ms，沒有新增 spawn；成功 runtime 保留供完整 CPU 動態驗證，尚未執行清除。
+
+上述 E2E 證明安裝與重用，沒有代替全新網路下載實測、完整 196 格 CPU 備料、人像自然度、真 App／Webex 或 Mac 驗收。新 Node 專用啟動 deadline 與取消修正另有小型測試，並以已發布 runtime 完成 0 spawn／0 download 重用核對：`artifacts/local/runtime-bootstrap-proof/node-final-reuse-20261204T233638306Z/evidence.json`。

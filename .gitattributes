@@ -2,3 +2,8 @@
 tools/offline-neutral-motion/*.py text eol=lf
 # This pinned Windows artifact manifest is also hashed inside the runtime receipt.
 tools/motion-runtime-artifacts.json text eol=crlf
+
+# Bootstrap integrity pins must survive a Windows/macOS Git checkout.
+tools/runtime-bootstrap/*.py text eol=lf
+tools/runtime-bootstrap/runtime-manifest-*.json text eol=lf
+tools/runtime-bootstrap/assets/** -text

@@ -3,7 +3,7 @@ import { readFile, stat, writeFile } from 'node:fs/promises';
 import { basename, extname } from 'node:path';
 import { createHash } from 'node:crypto';
 import {
-  AssetBundleError, BUNDLE_LIMITS, assetInstructions, assetCorrectionInstructions, buildAssetWorkpack, importPreparedInputs,
+  AssetBundleError, BUNDLE_LIMITS, assetInstructions, assetCorrectionInstructions, buildAssetWorkpack, importPreparedPhotoResult,
   validateWorkflowSource, type DecodeImage, type GeneratedInputs, type NamedBytes, type WorkflowSource,
 } from '../../packages/avatar-core/src/prepared-bundle.js';
 export type { GeneratedInputs } from '../../packages/avatar-core/src/prepared-bundle.js';
@@ -35,7 +35,7 @@ export function registerAssetWorkflow(options: AssetWorkflowOptions): () => void
   let lastImportIssue: { sourceKey: string; reason: string } | undefined;
   const keyOf = (source: WorkflowSource): string => JSON.stringify({ metadata: source.metadata, goal: source.goal ?? 'eyelids' });
   const rememberIssue = (source: WorkflowSource, error: unknown): void => {
-    const reason = error instanceof AssetBundleError ? error.message : '檔案讀取失敗或內容不完整，請重新匯出完整的 PNG 與 result.json。';
+    const reason = error instanceof AssetBundleError ? error.message : source.goal === 'photo-repair' ? '檔案讀取失敗或內容不完整，請重新提供完整不透明的人像 PNG。' : '檔案讀取失敗或內容不完整，請重新匯出完整的 PNG 與 result.json。';
     lastImportIssue = { sourceKey: keyOf(source), reason: reason.replace(/[\u0000-\u001f\u007f]/g, ' ').slice(0, 800) };
   };
   const instructionsFor = (source: WorkflowSource): string =>
@@ -77,7 +77,8 @@ export function registerAssetWorkflow(options: AssetWorkflowOptions): () => void
   };
   const importFiles = (files: readonly NamedBytes[], source: WorkflowSource, label: string): GeneratedInputs => {
     try {
-      const imported = importPreparedInputs(files, source, decodeImage, label);
+      stillCurrent(source);
+      const imported = importPreparedPhotoResult(files, source, decodeImage, label);
       stillCurrent(source);
       lastImportIssue = undefined;
       return Object.assign(imported, { originalSource: { ...source.metadata, canonical: { ...source.metadata.canonical } } });
@@ -122,7 +123,7 @@ export function registerAssetWorkflow(options: AssetWorkflowOptions): () => void
     const source = sourceSnapshot();
     try {
     const result = await dialog.showOpenDialog(window, {
-      title: '匯入 AI 回傳的 ZIP 或整組 PNG 與 JSON', properties: ['openFile', 'multiSelections'],
+      title: source.goal === 'photo-repair' ? '匯入 AI 生成的人像 PNG，或進階 ZIP／PNG＋JSON' : '匯入 AI 回傳的 ZIP 或整組 PNG 與 JSON', properties: ['openFile', 'multiSelections'],
       filters: [{ name: '素材 ZIP／PNG／JSON', extensions: ['zip', 'png', 'json'] }],
     });
     if (result.canceled || !result.filePaths.length) return null;
@@ -144,7 +145,7 @@ export function registerAssetWorkflow(options: AssetWorkflowOptions): () => void
       if (value === null || typeof value !== 'object' || Array.isArray(value)) throw new AssetBundleError('拖放檔案格式不符。');
       const file = value as Record<string, unknown>;
       if (Object.keys(file).some(key => key !== 'name' && key !== 'bytes') || typeof file.name !== 'string'
-        || !(file.bytes instanceof Uint8Array) || !['.png', '.json', '.zip'].includes(extname(file.name).toLowerCase())) throw new AssetBundleError('請拖入素材 ZIP，或它包含的 PNG 與 JSON；不接受檔案路徑或網址。');
+        || !(file.bytes instanceof Uint8Array) || !['.png', '.json', '.zip'].includes(extname(file.name).toLowerCase())) throw new AssetBundleError('請拖入生成的人像 PNG，或進階素材 ZIP／PNG 與 JSON；不接受檔案路徑或網址。');
       return { name: file.name, bytes: file.bytes };
     });
     return importFiles(files, source, files.length === 1 ? files[0]!.name : 'AI 素材（拖放檔案）');
