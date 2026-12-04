@@ -1,0 +1,94 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, isAbsolute, join, relative } from 'node:path';
+import test from 'node:test';
+import { createMotionPreparation, MotionPreparationError, type MotionPreparationConfig, type MotionPreparationInput } from '../../../apps/desktop/motion-preparation.js';
+
+const pythonPath = execFileSync(process.env.BELKA_TEST_PYTHON ?? 'python', ['-c','import sys;print(sys.executable)'], { encoding:'utf8', windowsHide:true }).trim();
+const models = ['base_models/appearance_feature_extractor.pth','base_models/motion_extractor.pth','base_models/warping_module.pth','base_models/spade_generator.pth','retargeting_models/stitching_retargeting_module.pth'];
+const fixture = String.raw`
+import argparse, json, os, pathlib, time, zipfile
+p=argparse.ArgumentParser()
+for key in ['source-root','source-receipt','models-root','models-receipt','input-root','image','landmarks','source-id','source-sha256','output-root','output','device','threads']:
+ p.add_argument('--'+key,required=True)
+a=p.parse_args()
+source=pathlib.Path(a.image); input_root=pathlib.Path(a.input_root)
+assert source.parent==input_root and pathlib.Path(a.landmarks).parent==input_root
+assert not pathlib.Path(a.output).exists()
+assert os.environ.get('PYTHONNOUSERSITE')=='1' and 'PYTHONPATH' not in os.environ
+(input_root/'worker.pid').write_text(str(os.getpid()))
+print(json.dumps({'event':'progress','stage':'fixture-running','message':'fixture lifecycle only, no inference','progress':0.1}),flush=True)
+mode=MODE
+if mode=='sleep': time.sleep(30)
+if mode=='flood': print('x'*18000,flush=True);time.sleep(30)
+if mode=='failed': print(json.dumps({'event':'failed','code':'fixture','message':'intentional'}),flush=True);raise SystemExit(1)
+out=pathlib.Path(a.output);out.mkdir()
+pack=out/'motion.zip'
+with zipfile.ZipFile(pack,'w',zipfile.ZIP_DEFLATED) as archive:
+ for i in range(5 if mode=='five' else 6): archive.writestr(str(i)+'.json','fixture data')
+if mode=='escape': pack=source
+print(json.dumps({'event':'complete','packPath':str(pack.resolve()),'sourceId':a.source_id,'sourceSha256':('b'*64 if mode=='wrong-source' else a.source_sha256)}),flush=True)
+`;
+function crc32(bytes:Uint8Array):number{let value=0xffffffff;for(const byte of bytes){value^=byte;for(let bit=0;bit<8;bit++)value=value&1?(value>>>1)^0xedb88320:value>>>1;}return(value^0xffffffff)>>>0;}
+function pngHeader():Uint8Array{
+ const b=Buffer.alloc(33);Buffer.from([137,80,78,71,13,10,26,10]).copy(b);b.writeUInt32BE(13,8);b.write('IHDR',12);b.writeUInt32BE(320,16);b.writeUInt32BE(180,20);b[24]=8;b[25]=6;b.writeUInt32BE(crc32(b.subarray(12,29)),29);return b;
+}
+const png=pngHeader();
+const input=():MotionPreparationInput=>({png:png.slice(),sourceId:'photo-test',sourceSha256:createHash('sha256').update(png).digest('hex'),landmarks:Array.from({length:478},()=>({x:.5,y:.5,z:-.01}))});
+async function setup(mode='success'):Promise<{root:string;config:MotionPreparationConfig}>{
+ const root=await mkdtemp(join(tmpdir(),'belka-motion-worker-test-')),sourceRoot=join(root,'source'),modelsRoot=join(root,'models');
+ const scriptPath=join(root,'bank.py'),sourceReceipt=join(root,'source-receipt.json'),modelsReceipt=join(root,'models-receipt.json');
+ const files=[...['bank_math.py','neutral_math.py','proof.py','render_core.py'].map(name=>join(root,name)),sourceReceipt,modelsReceipt,join(sourceRoot,'src','live_portrait_wrapper.py'),join(sourceRoot,'src','config','models.yaml'),...models.map(name=>join(modelsRoot,'liveportrait',name))];
+ for(const file of files){await mkdir(dirname(file),{recursive:true});await writeFile(file,'fixture, not real source/model');}
+ await writeFile(scriptPath,fixture.replace('mode=MODE','mode='+JSON.stringify(mode)));
+ return{root,config:{pythonPath,scriptPath,sourceRoot,sourceReceipt,modelsRoot,modelsReceipt,workRoot:join(root,'jobs'),timeoutMs:5000}};
+}
+async function remove(root:string):Promise<void>{
+ const path=relative(tmpdir(),root);assert.ok(path&&!isAbsolute(path)&&!path.startsWith('..'));assert.match(path,/^belka-motion-worker-test-/);
+ await rm(root,{recursive:true,force:true});
+}
+
+test('availability only checks fixed files and never starts the fixture worker',async t=>{
+ const {root,config}=await setup();t.after(()=>remove(root));const worker=createMotionPreparation(config);
+ assert.deepEqual(await worker.available(),{available:true});await assert.rejects(readdir(config.workRoot));
+ await rm(join(config.modelsRoot,'liveportrait',models[0]!));const result=await worker.available();assert.equal(result.available,false);assert.match(result.reason!,/完整/);
+ await assert.rejects(worker.prepare(input()),(error:unknown)=>error instanceof MotionPreparationError&&error.code==='unavailable');
+});
+
+test('an isolated fixture process completes only with a source-bound six-file ZIP and fresh job directories',async t=>{
+ const {root,config}=await setup();t.after(()=>remove(root));const worker=createMotionPreparation(config),progress:string[]=[];
+ for(let i=0;i<2;i++){const result=await worker.prepare({...input(),onProgress:value=>progress.push(value.stage)});assert.equal(result.length,1);assert.equal(result[0]!.name,'motion.zip');assert.equal(Buffer.from(result[0]!.bytes).readUInt32LE(0),0x04034b50);}
+ assert.deepEqual(progress,['fixture-running','fixture-running']);const jobs=await readdir(config.workRoot);assert.equal(jobs.length,2);
+ for(const job of jobs){const stored=JSON.parse(await readFile(join(config.workRoot,job,'input','landmarks.json'),'utf8'));assert.equal(stored.width,320);assert.equal(stored.height,180);assert.equal(stored.landmarks.length,478);assert.equal(stored.source_sha256,input().sourceSha256);}
+});
+
+test('invalid source hashes, point count and normalized coordinates are rejected before any worker or job starts',async t=>{
+ const {root,config}=await setup();t.after(()=>remove(root));const worker=createMotionPreparation(config);
+ for(const bad of [{...input(),sourceSha256:'b'.repeat(64)},{...input(),landmarks:input().landmarks.slice(1)},{...input(),landmarks:input().landmarks.map((p,i)=>i?p:{...p,x:NaN})}])
+  await assert.rejects(worker.prepare(bad),(error:unknown)=>error instanceof MotionPreparationError&&error.code==='invalid-input');
+ await assert.rejects(readdir(config.workRoot));
+});
+
+test('one-job exclusion and cancellation wait for only the owned process to close, then permit restart',async t=>{
+ const {root,config}=await setup('sleep'),worker=createMotionPreparation(config);t.after(async()=>{await worker.cancel();await remove(root);});
+ let notify!:()=>void;const running=new Promise<void>(resolve=>{notify=resolve;});
+ const result=worker.prepare({...input(),onProgress:()=>notify()});const rejected=assert.rejects(result,(error:unknown)=>error instanceof MotionPreparationError&&error.code==='cancelled');
+ await running;await assert.rejects(worker.prepare(input()),(error:unknown)=>error instanceof MotionPreparationError&&error.code==='busy');
+ const job=(await readdir(config.workRoot))[0]!,pid=Number(await readFile(join(config.workRoot,job,'input','worker.pid'),'utf8'));
+ await worker.cancel();await rejected;assert.throws(()=>process.kill(pid,0));
+ await writeFile(config.scriptPath,fixture.replace('mode=MODE','mode="success"'));assert.equal((await worker.prepare(input())).length,1);
+});
+
+test('abort signal and timeout terminate the fixture without touching an existing source file',async t=>{
+ const {root,config}=await setup('sleep');t.after(()=>remove(root));const original=join(root,'original-photo.png');await writeFile(original,png);
+ const worker=createMotionPreparation({...config,timeoutMs:200});await assert.rejects(worker.prepare(input()),(error:unknown)=>error instanceof MotionPreparationError&&error.code==='timeout');
+ const controller=new AbortController(),aborted=worker.prepare({...input(),signal:controller.signal});const rejected=assert.rejects(aborted,(error:unknown)=>error instanceof MotionPreparationError&&error.code==='cancelled');controller.abort();await rejected;
+ assert.deepEqual(new Uint8Array(await readFile(original)),new Uint8Array(png));
+});
+
+test('escaped output paths, non-six-file archives, excessive stdout and failed workers are rejected',async t=>{
+ for(const mode of ['escape','five','wrong-source','flood','failed']){const {root,config}=await setup(mode),worker=createMotionPreparation(config);t.after(async()=>{await worker.cancel();await remove(root);});await assert.rejects(worker.prepare(input()),(error:unknown)=>error instanceof MotionPreparationError&&['invalid-output','worker-failed'].includes(error.code));}
+});

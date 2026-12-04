@@ -60,7 +60,7 @@ window.runPhotoProof = async () => {
   const stopped = new Promise<void>((resolve, reject) => { recorder.onstop = () => resolve(); recorder.onerror = () => reject(new Error('Recording failed')); });
   const started = performance.now();
   let renderedFrames = 0, lastTime = 0, action = -1;
-  const phases = [{ at: 12, name: 'nod' }, { at: 23, name: 'look-left' }, { at: 33, name: 'look-right' }, { at: 43, name: 'smile' }, { at: 52, name: 'neutral' }] as const;
+  const phases = [{ at: 12, name: 'nod' }, { at: 23, name: 'look-left' }, { at: 33, name: 'look-right' }, { at: 43, name: 'neutral' }] as const;
   recorder.start(1000);
   await new Promise<void>(resolve => {
     const timer = setInterval(() => {

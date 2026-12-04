@@ -1,29 +1,35 @@
+import {createClipPlayer,type ClipPlayer} from '../../packages/avatar-core/src/clip-player.js';
+import type {MotionBundle} from '../../packages/avatar-core/src/motion-bundle.js';
 import {createMeshAvatar,type MeshAvatar} from 'mesh-avatar';
 import {cameraSelectionGuidance} from './camera-guidance.js';
-import {preparePhoto} from '../../packages/avatar-core/src/photo-preparation.js';
+import {preparePhoto,inspectPhotoExpression,PhotoExpressionRepairError} from '../../packages/avatar-core/src/photo-preparation.js';
 import {alignGeneratedClosedEyes,GeneratedAlignmentError} from '../../packages/avatar-core/src/generated-alignment.js';
 import {MotionController} from '../../packages/avatar-core/src/motion-controller.js';
-import {ACTIONS,PRESETS,type Action,type AvatarDocument,type GeneratedInputs,type OutputSettings,type OutputStatus,type Quality} from './shared.js';
+import {ACTIONS,PRESETS,DEFAULT_OUTPUT_SETTINGS,previewConfiguration,restoreShortcutMapping,hasCurrentNeutralAnalysis,avatarSourcePng,type ClipAvatarDocument,type Action,type AvatarDocument,type GeneratedInputs,type OutputSettings,type OutputStatus,type Quality,type SourceMetadata} from './shared.js';
 const element=<T extends HTMLElement=HTMLElement>(id:string):T=>{const found=document.getElementById(id);if(!found)throw new Error('Missing '+id);return found as T;};
 const context=(canvas:HTMLCanvasElement):CanvasRenderingContext2D=>{const c=canvas.getContext('2d');if(!c)throw new Error('無法建立畫面，請重新啟動程式。');return c;};
 const blob=(bytes:Uint8Array,type='image/png'):Blob=>new Blob([new Uint8Array(bytes)],{type});
 const png=async(canvas:HTMLCanvasElement):Promise<Uint8Array>=>new Uint8Array(await(await new Promise<Blob>((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('無法整理圖片。')),'image/png'))).arrayBuffer());
 const image=async(url:string):Promise<HTMLImageElement>=>new Promise((resolve,reject)=>{const value=new Image();value.onload=()=>resolve(value);value.onerror=()=>reject(new Error('圖片讀取失敗，請重新準備素材。'));value.src=url;});
 const message=(error:unknown):string=>{const value=error instanceof Error?error.message:String(error);return value.includes('Error: ')?value.slice(value.lastIndexOf('Error: ')+7):value;};
+let clipEpoch=0;
 let offset=0;const now=():number=>performance.now()/1000+offset;
 async function calibrateClock():Promise<void>{let best=Infinity;for(let i=0;i<3;i++){const before=performance.now(),remote=await window.belka.clock(),after=performance.now();if(after-before<best){best=after-before;offset=remote-(before+after)/2000;}}}
 let currentDocument:AvatarDocument|null=null,currentSource:HTMLCanvasElement|null=null;
 let setupCanInstall=false;
-let preparing=false,hasSource=false,preparationToken=0,outputState:OutputStatus['state']='stopped',paused=false,frameRate=15;
+let preparing=false,hasSource=false,preparationToken=0,outputState:OutputStatus['state']='stopped',paused=false,frameRate:number=PRESETS[DEFAULT_OUTPUT_SETTINGS.quality].fps;
+let clipPlayer:ClipPlayer|undefined,clipImages:Record<string,HTMLImageElement>={};
 let engine:MeshAvatar|undefined,timer:ReturnType<typeof setInterval>|undefined,motion:MotionController|undefined,releaseUrls:(()=>void)|undefined;
 const stage=element<HTMLCanvasElement>('preview'),stageContext=context(stage);
 const runtimeCanvas=document.createElement('canvas');runtimeCanvas.className='runtime-canvas';runtimeCanvas.setAttribute('aria-hidden','true');document.body.append(runtimeCanvas);
 const cutout=document.createElement('canvas'),cut=context(cutout);
 let lastTick=now(),sourceImage:HTMLImageElement|undefined,maskImage:HTMLImageElement|undefined,closedPatch:HTMLCanvasElement|undefined;
-const labels:Record<Action,string>={nod:'點頭',smile:'微笑','look-left':'看左邊','look-right':'看右邊',neutral:'回到待機'};
-function dispose():void{if(timer)clearInterval(timer);timer=undefined;engine?.destroy();engine=undefined;releaseUrls?.();releaseUrls=undefined;sourceImage=undefined;maskImage=undefined;closedPatch=undefined;}
+const labels:Record<Action,string>={nod:'點頭','look-left':'看左邊','look-right':'看右邊',neutral:'回到待機'};
+function dispose():void{if(timer)clearInterval(timer);timer=undefined;engine?.destroy();engine=undefined;motion=undefined;clipPlayer=undefined;clipImages={};releaseUrls?.();releaseUrls=undefined;sourceImage=undefined;maskImage=undefined;closedPatch=undefined;}
 function draw():void{
- if(!engine||!motion||!sourceImage||!maskImage||paused)return;
+ if(paused)return;
+ if(clipPlayer){const frame=clipPlayer.sample(now()),atlas=clipImages[frame.clipId];if(!atlas)return;const r=frame.sourceRect;stageContext.globalCompositeOperation='source-over';stageContext.drawImage(atlas,r.x,r.y,r.width,r.height,0,0,stage.width,stage.height);return;}
+ if(!engine||!motion||!sourceImage||!maskImage||paused||currentDocument?.kind==='clips')return;
  const t=now(),parameters=motion.sample(t,currentDocument?.blinkEnabled??true);
  engine.setParameters(parameters,1);engine.advance(Math.min(0.25,Math.max(0.001,t-lastTick)),60);lastTick=t;
  const width=runtimeCanvas.clientWidth,height=runtimeCanvas.clientHeight;
@@ -33,15 +39,28 @@ function draw():void{
  if(closedPatch){scene.globalAlpha=Math.max(0,Math.min(1,1-(parameters.eyeLOpen??1)));scene.drawImage(closedPatch,0,0,width,height);scene.globalAlpha=1;}
  const ratio=stage.width/stage.height;
  const cropWidth=Math.min(width,height*ratio),cropHeight=cropWidth/ratio;
- const head=currentDocument!.rig.head;
+ if(!currentDocument)return;const head=currentDocument.rig.head;
  const sx=Math.max(0,Math.min(width-cropWidth,head.cx-cropWidth*0.5)),sy=Math.max(0,Math.min(height-cropHeight,head.cy-cropHeight*0.38));
  stageContext.globalCompositeOperation='source-over';stageContext.fillStyle='#111';stageContext.fillRect(0,0,stage.width,stage.height);
  stageContext.drawImage(combined,sx,sy,cropWidth,cropHeight,0,0,stage.width,stage.height);
 }
 const sceneCanvas=document.createElement('canvas'),sceneContext=context(sceneCanvas);
+function updatePreviewLabel():void{element('preview-label').textContent='預覽 · '+stage.width+' × '+stage.height+' · '+frameRate+' FPS'+(frameRate<=8?' · 低更新率':'');}
 function schedule():void{if(timer)clearInterval(timer);lastTick=now();draw();timer=setInterval(draw,1000/frameRate);}
+function refreshPreview():void{
+ const config=previewConfiguration(settings());stage.width=config.width;stage.height=config.height;frameRate=config.fps;updatePreviewLabel();
+ if(engine||clipPlayer)schedule();
+}
 async function mount(documentData:AvatarDocument,width:number,height:number,fps:number):Promise<void>{
- dispose();currentDocument=documentData;motion=new MotionController(documentData.seed);frameRate=fps;
+ dispose();currentDocument=documentData;frameRate=fps;stage.width=width;stage.height=height;
+ if(new URLSearchParams(location.search).has('output')){stage.style.width=width+'px';stage.style.height=height+'px';}
+ if(documentData.kind==='clips'){
+  const urls:Record<string,string>={};for(const[id,atlas]of Object.entries(documentData.motionBundle.atlases))urls[id]=URL.createObjectURL(blob(atlas.png));
+  releaseUrls=()=>{for(const url of Object.values(urls))URL.revokeObjectURL(url);};
+  clipImages=Object.fromEntries(await Promise.all(Object.entries(urls).map(async([id,url])=>[id,await image(url)])));
+  clipPlayer=createClipPlayer(documentData.motionBundle,{idleEpochSeconds:clipEpoch});paused=false;updatePreviewLabel();schedule();return;
+ }
+ motion=new MotionController(documentData.seed);
  const urls:Record<string,string>={};for(const[name,data]of Object.entries(documentData.assets))urls[name]=URL.createObjectURL(blob(data,name.endsWith('.json')?'application/json':'image/png'));
  releaseUrls=()=>{for(const url of Object.values(urls))URL.revokeObjectURL(url);};
  const originalUrl=URL.createObjectURL(blob(documentData.composition!.original)),maskUrl=URL.createObjectURL(blob(documentData.composition!.mask));
@@ -61,16 +80,18 @@ async function mount(documentData:AvatarDocument,width:number,height:number,fps:
    for(const eye of documentData.rig.eyes){eyeContext.beginPath();eye.roi.forEach(([x,y],i)=>i?eyeContext.lineTo(x,y):eyeContext.moveTo(x,y));eyeContext.closePath();eyeContext.fill();}
    patch.drawImage(closed,0,0,sourceWidth,sourceHeight);patch.globalCompositeOperation='destination-in';patch.drawImage(eyeMask,0,0);
  }
- paused=false;schedule();
+ paused=false;updatePreviewLabel();schedule();
 }
 function setButtons():void{
- const ready=Boolean(currentDocument)&&!preparing;
+ const ready=Boolean(currentDocument&&hasCurrentNeutralAnalysis(currentDocument))&&!preparing;
  element<HTMLButtonElement>('launch-setup').disabled=!setupCanInstall||!['stopped','error'].includes(outputState);
+ element<HTMLButtonElement>('export-motion').disabled=preparing||currentDocument?.kind!=='clips';
+ element<HTMLButtonElement>('import-motion').disabled=preparing||!['stopped','error'].includes(outputState);
  element<HTMLButtonElement>('select-photo').disabled=preparing||!['stopped','error'].includes(outputState);
  element('cancel-preparation').hidden=!preparing;
  element<HTMLButtonElement>('output').disabled=preparing||(!ready&&!['starting','sending'].includes(outputState))||outputState==='stopping';
  element<HTMLButtonElement>('pause-preview').disabled=!ready;
- for(const button of document.querySelectorAll<HTMLButtonElement>('[data-action]'))button.disabled=!ready;
+ for(const button of document.querySelectorAll<HTMLButtonElement>('[data-action]'))button.disabled=!ready||['starting','stopping'].includes(outputState);
  for(const id of ['copy-instructions','export-package','import-package'])element<HTMLButtonElement>(id).disabled=!hasSource||preparing||!['stopped','error'].includes(outputState);
  for(const id of ['quality','buffer','fps-min','fps-max'])element<HTMLInputElement>(id).disabled=!['stopped','error'].includes(outputState);
 }
@@ -82,45 +103,47 @@ async function canonicalCanvas(bytes:Uint8Array):Promise<HTMLCanvasElement>{
  const scale=Math.min(1,1280/bitmap.width,960/bitmap.height),canvas=document.createElement('canvas');
  canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));context(canvas).drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();return canvas;
 }
-async function prepareSource(canvas:HTMLCanvasElement,name:string,extraWarnings:string[]=[],closedEyes?:Uint8Array):Promise<void>{
+async function prepareSource(canvas:HTMLCanvasElement,name:string,extraWarnings:string[]=[],_closedEyes?:Uint8Array,derivedFrom?:SourceMetadata):Promise<void>{
  const token=++preparationToken;preparing=true;dispose();currentDocument=null;hasSource=true;currentSource=canvas;setButtons();
  element('photo-name').textContent=name;element('preparation').textContent='正在整理照片…';element('empty-state').hidden=true;element('preview-label').hidden=false;
  stageContext.fillStyle='#101111';stageContext.fillRect(0,0,stage.width,stage.height);
- let prepared:Awaited<ReturnType<typeof preparePhoto>>|undefined;
+ let analyzedSourceHash='';let prepared:Awaited<ReturnType<typeof preparePhoto>>|undefined;
  try{
- const canonical=await png(canvas),cached=await window.belka.saveCanonical(canonical);if(token!==preparationToken)return;
- prepared=await preparePhoto(canvas,{faceModelUrl:'/models/face_landmarker.task',segmentationModelUrl:'/models/selfie_multiclass_256x256.tflite',wasmRoot:'/wasm',onProgress:stage=>{if(token===preparationToken)element('preparation').textContent=stage;}});
- if(token!==preparationToken)return;
- const assets:Record<string,Uint8Array>={};for(const[key,url]of Object.entries(prepared.assets))assets[key]=new Uint8Array(await(await fetch(url)).arrayBuffer());
- assets['source-background.png']=canonical;
- const editMask=document.createElement('canvas');editMask.width=canvas.width;editMask.height=canvas.height;const maskContext=context(editMask);maskContext.fillStyle='black';maskContext.fillRect(0,0,editMask.width,editMask.height);maskContext.fillStyle='white';
- for(const eye of prepared.rig.eyes){maskContext.beginPath();eye.roi.forEach(([x,y],index)=>index?maskContext.lineTo(x,y):maskContext.moveTo(x,y));maskContext.closePath();maskContext.fill();}
- assets['eye-edit-mask.png']=await png(editMask);
- const alignmentWarnings:string[]=[];let acceptedClosedEyes=false,alignmentIssue:'generated-alignment'|'closed-eyes-not-closed'|undefined;
- if(closedEyes){try{
-   const aligned=await alignGeneratedClosedEyes(canvas,await canonicalCanvas(closedEyes),{faceModelUrl:'/models/face_landmarker.task',wasmRoot:'/wasm',onProgress:progress=>{if(token===preparationToken)element('preparation').textContent=progress;}});
-   assets['closed-eyes.png']=await png(aligned.canvas);acceptedClosedEyes=true;alignmentWarnings.push(...aligned.warnings);
-   updateDiagnostics({generatedAlignment:aligned.metrics});element('asset-status').textContent='閉眼素材已自動整理並對齊，只套用雙眼附近；請確認眨眼預覽。';
- }catch(error){if(!(error instanceof GeneratedAlignmentError))throw error;alignmentIssue=error.code==='closed-eyes-not-closed'?'closed-eyes-not-closed':'generated-alignment';alignmentWarnings.push(message(error));element('asset-status').textContent=message(error);}}
- if(token!==preparationToken)return;
- const seed=crypto.getRandomValues(new Uint32Array(1))[0]!;
- const documentData:AvatarDocument={rig:prepared.rig,assets,sourceLabel:name,warnings:[...extraWarnings.filter(warning=>!acceptedClosedEyes||!warning.includes('尚待對齊')),...prepared.warnings,...alignmentWarnings],seed,blinkEnabled:prepared.capabilities.blink||acceptedClosedEyes,
- source:{source_id:'photo-'+cached.hash.slice(0,16),source_sha256:cached.hash,canonical:{width:cached.width,height:cached.height}},regions:prepared.regions,
- composition:{original:canonical,mask:assets['stationary-motion-mask.png']!}};
- await window.belka.setAvatar(documentData);if(token!==preparationToken)return;
- if(alignmentIssue)await window.belka.reportAssetIssue(alignmentIssue);
- const selected=PRESETS[element<HTMLSelectElement>('quality').value as Quality];await mount(documentData,selected.width,selected.height,15);
- element('preparation').textContent='已準備好，請確認預覽再開始輸出。';element('copy-instructions').textContent=alignmentIssue?'複製修正指令':'複製補素材指令';element('quality-note').textContent=acceptedClosedEyes?'已套用補充閉眼素材；請確認眨眼及人物相似度。':'小幅照片動態已就緒；眼皮為近似素材，可在下方流程補齊。';
- showWarnings(documentData.warnings);element<HTMLButtonElement>('pause-preview').textContent='暫停預覽';await applyShortcuts();
- }catch(error){if(token===preparationToken){const reason=message(error);element('preparation').textContent=reason;const repair=/眼睛太小|眼睛區域|眼區形狀|五官定位|五官座標|臉部佔比|頭部傾斜|清楚的人臉|多張人臉|人物與背景分離不可靠/.test(reason);if(repair){await window.belka.markPhotoNeedsRepair(true);element<HTMLDetailsElement>('asset-help').open=true;element('copy-instructions').textContent='複製照片修正指令';showWarnings(['可重新選照片，或直接複製照片修正指令並匯出附件；程式已替你選好主照片修復流程。']);}else showWarnings(['請依上方訊息檢查本機元件後重試，這項錯誤不需要重新生成照片。']);}}
- finally{prepared?.release();if(token===preparationToken){preparing=false;setButtons();}}
+  const canonical=await png(canvas),cached=await window.belka.saveCanonical(canonical);analyzedSourceHash=cached.hash;if(token!==preparationToken)return;
+  prepared=await preparePhoto(canvas,{faceModelUrl:'/models/face_landmarker.task',segmentationModelUrl:'/models/selfie_multiclass_256x256.tflite',wasmRoot:'/wasm',onProgress:stage=>{if(token===preparationToken)element('preparation').textContent=stage;}});
+  if(token!==preparationToken)return;
+  element('preparation').textContent='正在準備人物動態，首次處理會花一些時間，可隨時取消…';
+  const bundle=await window.belka.prepareMotion({landmarks:prepared.landmarks.map(point=>({x:point.x,y:point.y,z:point.z})),sourceSha256:cached.hash,sourceId:'photo-'+cached.hash.slice(0,16)});
+  if(token!==preparationToken)return;
+  const documentData:ClipAvatarDocument={kind:'clips',motionBundle:bundle,source:bundle.manifest.source,sourceLabel:name,seed:crypto.getRandomValues(new Uint32Array(1))[0]!,
+   neutralAnalysis:{source_sha256:cached.hash,assessment:prepared.expression},...(derivedFrom?{derivedFrom}:{}),warnings:[...extraWarnings,...bundle.warnings].slice(0,16)};
+  await window.belka.setAvatar(documentData);if(token!==preparationToken)return;
+  const selected=previewConfiguration(settings());await mount(documentData,selected.width,selected.height,selected.fps);
+  element('preparation').textContent='動態素材已準備，請確認閉嘴、人物相似度及動作後再開始。';
+  element('copy-instructions').textContent='複製照片修正指令';element('quality-note').textContent='先試點頭、左右視線及回到待機，確認人物表情與動作後再開始。';
+  showWarnings(documentData.warnings);element<HTMLButtonElement>('pause-preview').textContent='暫停預覽';await applyShortcuts();
+ }catch(error){if(token===preparationToken){const reason=message(error);element('preparation').textContent=reason;
+  const repair=error instanceof PhotoExpressionRepairError||/眼睛太小|眼睛區域|眼區形狀|五官定位|五官座標|臉部佔比|頭部傾斜|清楚的人臉|多張人臉|人物與背景分離不可靠/.test(reason);
+  if(repair&&analyzedSourceHash){await window.belka.markPhotoNeedsRepair(true,analyzedSourceHash);element<HTMLDetailsElement>('asset-help').open=true;element('copy-instructions').textContent='複製照片修正指令';showWarnings(['程式已選好主要人像修復。可換照片，或複製修正指令並匯出附件交給自己的 AI。']);}
+  else showWarnings([reason,'尚未完成動態準備，鏡頭不會以舊的近似動畫代替。']);
+ }}finally{prepared?.release();if(token===preparationToken){preparing=false;setButtons();}}
+}
+async function useMotionBundle(bundle:MotionBundle,label:string):Promise<void>{
+ const token=++preparationToken;preparing=true;dispose();currentDocument=null;hasSource=true;setButtons();
+ try{currentSource=await canonicalCanvas(bundle.sourcePng);element('preparation').textContent='正在檢查動態包的來源照片…';
+  const assessment=await inspectPhotoExpression(currentSource,{faceModelUrl:'/models/face_landmarker.task',wasmRoot:'/wasm'});if(token!==preparationToken)return;
+  const documentData:ClipAvatarDocument={kind:'clips',motionBundle:bundle,source:bundle.manifest.source,sourceLabel:label,seed:crypto.getRandomValues(new Uint32Array(1))[0]!,neutralAnalysis:{source_sha256:bundle.manifest.source.source_sha256,assessment},warnings:[...bundle.warnings]};
+  await window.belka.setAvatar(documentData);if(token!==preparationToken)return;const selected=previewConfiguration(settings());await mount(documentData,selected.width,selected.height,selected.fps);
+  element('photo-name').textContent=label;element('empty-state').hidden=true;element('preview-label').hidden=false;element('preparation').textContent='動態包已載入，請確認人物及動作後再開始。';showWarnings(documentData.warnings);await applyShortcuts();
+ }catch(error){if(token!==preparationToken)return;element('preparation').textContent=message(error);if(error instanceof PhotoExpressionRepairError){await window.belka.markPhotoNeedsRepair(true,bundle.manifest.source.source_sha256);element<HTMLDetailsElement>('asset-help').open=true;}}
+ finally{if(token===preparationToken){preparing=false;setButtons();}}
 }
 async function selectPhoto():Promise<void>{try{const selected=await window.belka.selectPhoto();if(selected)await prepareSource(await canonicalCanvas(selected.bytes),selected.name);}catch(error){element('preparation').textContent=message(error);}}
 function settings():OutputSettings{return {quality:element<HTMLSelectElement>('quality').value as Quality,bufferMs:Number(element<HTMLSelectElement>('buffer').value) as 0|100|200,fpsMin:Number(element<HTMLInputElement>('fps-min').value),fpsMax:Number(element<HTMLInputElement>('fps-max').value)};}
 function onOutputStatus(status:OutputStatus):void{
  outputState=status.state;element('output-status').textContent=status.message;element<HTMLButtonElement>('output').textContent=['starting','sending'].includes(status.state)?'停止輸出':status.state==='stopping'?'正在停止…':'開始輸出';
  const details=status.details as Record<string,unknown>|undefined;
- if(typeof details?.targetFps==='number'){frameRate=details.targetFps;if(engine)schedule();element('preview-label').textContent='預覽 · '+stage.width+' × '+stage.height+' · '+frameRate+' FPS';}
+ if(typeof details?.targetFps==='number'){const changed=frameRate!==details.targetFps;frameRate=details.targetFps;if((engine||clipPlayer)&&changed)schedule();updatePreviewLabel();}
  updateDiagnostics(status);
  if(status.state==='error')element<HTMLDetailsElement>('setup').open=true;setButtons();
 }
@@ -137,36 +160,42 @@ async function applyGenerated(inputs:GeneratedInputs):Promise<void>{
  else if(inputs.person&&inputs.background){
   canvas=await canonicalCanvas(inputs.background);const person=await createImageBitmap(blob(inputs.person));context(canvas).drawImage(person,0,0,canvas.width,canvas.height);person.close();
  }else if(currentSource)canvas=currentSource;
- else if(currentDocument?.composition)canvas=await canonicalCanvas(currentDocument.composition.original);
+ else if(currentDocument&&avatarSourcePng(currentDocument))canvas=await canonicalCanvas(avatarSourcePng(currentDocument)!);
  else throw new Error('請先選擇要補素材的照片。');
  element('asset-status').textContent='結果檢查通過，正在重新分析並準備預覽。';
- await prepareSource(canvas,inputs.sourceLabel,inputs.warnings,inputs.closedEyes);
+ await prepareSource(canvas,inputs.sourceLabel,inputs.warnings,inputs.closedEyes,(inputs.portrait||inputs.person)?inputs.originalSource:currentDocument?.derivedFrom);
 }
 async function importPackage():Promise<void>{try{if(preparing||!['stopped','error'].includes(outputState))throw new Error('請先停止輸出並完成目前準備，再匯入結果。');const inputs=await window.belka.importWorkPackage();if(inputs)await applyGenerated(inputs);}catch(error){element('asset-status').textContent=message(error);}}
 async function start():Promise<void>{
  await calibrateClock();
- window.belka.onAction((name,at)=>{motion?.trigger(name,at);if(paused){paused=false;element('pause-preview').textContent='暫停預覽';schedule();}});
+ window.belka.onMotionEpoch(at=>{clipEpoch=at;clipPlayer?.reset(at);});
+ window.belka.onAction((name,at)=>{clipPlayer?.trigger(name,at);motion?.trigger(name,at);if(paused){paused=false;element('pause-preview').textContent='暫停預覽';schedule();}});
  if(new URLSearchParams(location.search).has('output')){
    document.body.className='output';stage.className='output-stage';element('app').append(stage);
-   try{const payload=await window.belka.getOutputDocument();await mount(payload.document,PRESETS[payload.settings.quality].width,PRESETS[payload.settings.quality].height,payload.fps);window.belka.outputReady();}
+   try{const payload=await window.belka.getOutputDocument();clipEpoch=payload.motionEpoch;await mount(payload.document,PRESETS[payload.settings.quality].width,PRESETS[payload.settings.quality].height,payload.fps);window.belka.outputReady();}
    catch(error){window.belka.outputError(message(error));}return;
  }
  window.belka.onOutputStatus(onOutputStatus);
+ window.belka.onMotionProgress(progress=>{if(preparing){const count=typeof progress.completed==='number'?' '+progress.completed+(typeof progress.total==='number'?'/'+progress.total:''):'',remaining=typeof progress.estimatedRemainingSeconds==='number'?'，預估剩餘 '+Math.ceil(progress.estimatedRemainingSeconds/60)+' 分鐘':'';element('preparation').textContent='正在準備人物動態'+count+remaining+'；可隨時取消。';}});
  const env=await window.belka.environment();element('platform').textContent=(env.platform==='win32'?'Windows':env.platform==='darwin'?'macOS':env.platform)+' · '+env.arch;
  updateDiagnostics(env);if(!env.modelsReady)element('preparation').textContent='本機照片分析元件尚未備妥，請使用完整安裝包。';
- let stored:Record<string,string>|null=null;try{stored=JSON.parse(localStorage.getItem('shortcuts')??'null') as Record<string,string>|null;}catch{localStorage.removeItem('shortcuts');}
- for(const[name,index]of ACTIONS.map((name,index)=>[name,index] as const)){
-  const label=document.createElement('label');label.textContent=labels[name];const input=document.createElement('input');input.id='shortcut-'+name;input.value=stored?.[name]??'CommandOrControl+Alt+'+(index+1);input.setAttribute('aria-label',labels[name]+'全域快捷鍵');label.append(input);element('shortcut-settings').append(label);
+ let saved:unknown=null;try{saved=JSON.parse(localStorage.getItem('shortcuts')??'null');}catch{localStorage.removeItem('shortcuts');}
+ const stored=restoreShortcutMapping(saved);
+ for(const name of ACTIONS){
+  const label=document.createElement('label');label.textContent=labels[name];const input=document.createElement('input');input.id='shortcut-'+name;input.value=stored[name];input.setAttribute('aria-label',labels[name]+'全域快捷鍵');label.append(input);element('shortcut-settings').append(label);
  }
  element('select-photo').addEventListener('click',()=>void selectPhoto());
- element('cancel-preparation').addEventListener('click',()=>{preparationToken++;preparing=false;element('preparation').textContent='準備已取消，可以重新選擇照片。';setButtons();});
+ element('export-motion').addEventListener('click',()=>void window.belka.exportMotionPackage().then(file=>{if(file)element('preparation').textContent='動態包已儲存：'+file;}).catch(error=>{element('preparation').textContent=message(error);}));
+ element('import-motion').addEventListener('click',()=>void window.belka.importMotionPackage().then(bundle=>bundle?useMotionBundle(bundle,'已準備的動態包'):undefined).catch(error=>{element('preparation').textContent=message(error);}));
+ element('cancel-preparation').addEventListener('click',()=>{preparationToken++;element('preparation').textContent='正在取消準備…';void window.belka.cancelMotion().finally(()=>{preparing=false;element('preparation').textContent='準備已取消，可以重新選擇照片。';setButtons();});});
  element('output').addEventListener('click',()=>{if(['starting','sending'].includes(outputState)){void window.belka.stopOutput().catch(error=>onOutputStatus({state:'error',message:message(error)}));}else{onOutputStatus({state:'starting',message:'正在啟動鏡頭…'});void window.belka.startOutput(settings()).catch(error=>{if(outputState!=='stopped')onOutputStatus({state:'error',message:message(error)});});}});
  element('pause-preview').addEventListener('click',()=>{paused=!paused;element('pause-preview').textContent=paused?'繼續預覽':'暫停預覽';if(!paused)lastTick=now();});
  document.querySelectorAll<HTMLButtonElement>('[data-action]').forEach(button=>button.addEventListener('click',()=>window.belka.action(button.dataset.action as Action)));
- document.addEventListener('keydown',event=>{if(event.repeat||event.ctrlKey||event.metaKey||event.altKey||!currentDocument||preparing||event.target instanceof HTMLInputElement||event.target instanceof HTMLTextAreaElement||event.target instanceof HTMLSelectElement)return;const index=Number(event.key)-1;if(index>=0&&index<ACTIONS.length){event.preventDefault();window.belka.action(ACTIONS[index]!);}});
+ document.addEventListener('keydown',event=>{if(event.repeat||event.ctrlKey||event.metaKey||event.altKey||!currentDocument||preparing||['starting','stopping'].includes(outputState)||event.target instanceof HTMLInputElement||event.target instanceof HTMLTextAreaElement||event.target instanceof HTMLSelectElement)return;const index=Number(event.key)-1;if(index>=0&&index<ACTIONS.length){event.preventDefault();window.belka.action(ACTIONS[index]!);}});
  element('save-shortcuts').addEventListener('click',()=>void applyShortcuts().catch(error=>{element('shortcut-status').textContent=message(error);}));
  element('global-enabled').addEventListener('change',()=>void applyShortcuts().catch(error=>{element('shortcut-status').textContent=message(error);}));
- element('quality').addEventListener('change',()=>{const preset=PRESETS[element<HTMLSelectElement>('quality').value as Quality];element<HTMLInputElement>('fps-min').value=String(preset.min);element<HTMLInputElement>('fps-max').value=String(preset.max);stage.width=preset.width;stage.height=preset.height;draw();});
+ element('quality').addEventListener('change',()=>{const preset=PRESETS[element<HTMLSelectElement>('quality').value as Quality];element<HTMLInputElement>('fps-min').value=String(preset.min);element<HTMLInputElement>('fps-max').value=String(preset.max);refreshPreview();});
+ for(const id of ['fps-min','fps-max'])element(id).addEventListener('change',()=>{try{refreshPreview();}catch(error){element('quality-note').textContent=message(error);}});
 
  function showSetup(snapshot:Awaited<ReturnType<typeof window.belka.setupStatus>>):void{
    element('setup-status').textContent=snapshot.message;
@@ -184,7 +213,10 @@ async function start():Promise<void>{
  drop.addEventListener('dragover',event=>{event.preventDefault();drop.classList.add('dragging');});drop.addEventListener('dragleave',()=>drop.classList.remove('dragging'));
  drop.addEventListener('drop',event=>{event.preventDefault();drop.classList.remove('dragging');void(async()=>{try{if(preparing||!['stopped','error'].includes(outputState))throw new Error('請先停止輸出並完成目前準備，再匯入結果。');const files=Array.from(event.dataTransfer?.files??[]);if(files.length>20||files.some(f=>f.size>32*1024*1024)||files.reduce((sum,f)=>sum+f.size,0)>96*1024*1024)throw new Error('結果包太大，請交給 AI 依工作包尺寸重新輸出。');const inputs=await window.belka.importAssetFiles(await Promise.all(files.map(async file=>({name:file.name,bytes:new Uint8Array(await file.arrayBuffer())}))));await applyGenerated(inputs);}catch(error){element('asset-status').textContent=message(error);}})();});
  const cached=await window.belka.restoreAvatar();
- if(cached){hasSource=true;currentSource=await canonicalCanvas(cached.composition!.original);await mount(cached,640,360,15);element('photo-name').textContent=cached.sourceLabel;element('preparation').textContent='已載入上次準備的人物，確認預覽後即可開始。';element('empty-state').hidden=true;element('preview-label').hidden=false;showWarnings(cached.warnings);await applyShortcuts();}
+ if(cached){const source=avatarSourcePng(cached);if(source){
+  if(cached.kind==='clips')await useMotionBundle(cached.motionBundle,cached.sourceLabel);
+  else await prepareSource(await canonicalCanvas(source),cached.sourceLabel,['舊素材保留，正在改用新的動態準備流程。'],undefined,cached.derivedFrom);
+ }}
  setButtons();
 }
 window.addEventListener('beforeunload',dispose);

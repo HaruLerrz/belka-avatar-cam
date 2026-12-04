@@ -8,6 +8,8 @@
 
 基礎合成保留原照片背景及人物外緣：先畫完整原照片，再將 runtime 畫面限制於固定、羽化的臉部與衣服內側遮罩。遮罩會侵蝕人物邊界並排除低信心區域。人物外緣與原照片背景維持原位置；微動幅度有限，無法據此宣稱可做大角度轉頭。
 
+2026-12-05 使用者修訂要求課堂人物中性放鬆、嘴巴閉合，取消微笑動作。MotionController 的 mouthForm／eyeSmile／mouthOpen 固定為 0，但這不會改寫來源照片中的笑容或牙齒。先前微笑的 NASA 樣片只保留為歷史功能素材，不符合新的表情要求；像素變動與送幀通過也不構成真人動畫視覺驗收。新的來源及可見動畫須另行驗證。
+
 ## 2. 呼叫契約
 
 `preparePhoto(canvas, { faceModelUrl, segmentationModelUrl, wasmRoot, onProgress? })` 回傳 `rig`、檔名到 blob URL 的 `assets`、固定座標 `regions`、`warnings`、`capabilities`、`composition` 與 `release()`。

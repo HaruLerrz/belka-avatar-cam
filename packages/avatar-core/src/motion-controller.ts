@@ -1,16 +1,18 @@
-export type MotionAction = 'nod' | 'smile' | 'look-left' | 'look-right' | 'neutral';
+export const MOTION_ACTIONS = ['nod', 'look-left', 'look-right', 'neutral'] as const;
+export type MotionAction = typeof MOTION_ACTIONS[number];
+const motionActions = new Set<string>(MOTION_ACTIONS);
 const smooth = (x: number): number => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
 const noise = (seed: number): number => { let x = seed | 0; x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return (x >>> 0) / 4294967296; };
-type Offset = { angleY: number; mouthForm: number; eyeSmile: number; gazeX: number };
-const zero = (): Offset => ({ angleY: 0, mouthForm: 0, eyeSmile: 0, gazeX: 0 });
-/** One replaceable action, absolute monotonic time and bounded analytic idle; no keyup or action queue. */
+type Offset = { angleY: number; gazeX: number };
+const zero = (): Offset => ({ angleY: 0, gazeX: 0 });
+/** Time-based classroom actions. Zero expression offsets do not neutralize an already-smiling source texture. */
 export class MotionController {
  private action: { name: MotionAction; at: number } | undefined;
  private cancel: { at: number; from: Offset } | undefined;
  private lastTrigger = -Infinity;
  constructor(readonly seed = 7391) {}
  trigger(name: MotionAction, nowSeconds: number): boolean {
-   if (!Number.isFinite(nowSeconds) || nowSeconds < 0) return false;
+   if (!motionActions.has(name) || !Number.isFinite(nowSeconds) || nowSeconds < 0) return false;
    if (name !== 'neutral' && nowSeconds - this.lastTrigger < 0.12) return false;
    if (name === 'neutral') { this.cancel = { at: nowSeconds, from: this.offset(nowSeconds) }; this.action = undefined; }
    else { this.action = { name, at: nowSeconds }; this.cancel = undefined; }
@@ -24,7 +26,6 @@ export class MotionController {
    const envelope = smooth(age / 0.3) * (1 - smooth((age - duration + 0.45) / 0.45));
    switch (this.action.name) {
      case 'nod': return { ...zero(), angleY: -3 * Math.sin(age / duration * Math.PI * 2) * envelope };
-     case 'smile': return { ...zero(), mouthForm: 0.22 * envelope, eyeSmile: 0.15 * envelope };
      case 'look-left': return { ...zero(), gazeX: -0.3 * envelope };
      case 'look-right': return { ...zero(), gazeX: 0.3 * envelope };
      default: return zero();
@@ -43,7 +44,7 @@ export class MotionController {
      bodyAngleX: 0, bodyAngleZ: 0, weightShift: 0, armAngle: 0, handAngle: 0,
      breath: 0.1 + 0.08 * Math.sin(t * 1.5), eyeLOpen: 1 - blink * 0.95, eyeROpen: 1 - blink * 0.95,
      gazeX: 0.06 * Math.sin(t * 0.35 + phase) + manual.gazeX, gazeY: 0.025 * Math.sin(t * 0.52),
-     eyeSmile: manual.eyeSmile, mouthForm: manual.mouthForm, mouthOpen: 0, browY: 0, browAngle: 0, blush: 0
+     eyeSmile: 0, mouthForm: 0, mouthOpen: 0, browY: 0, browAngle: 0, blush: 0
    };
  }
 }

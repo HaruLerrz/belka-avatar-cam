@@ -82,3 +82,35 @@ Mac 的編譯、簽章／公證、真機與兩種 CPU 的會議接收驗證須�
 新版已解壓但未開啟 App。broker／DLL與第7節真實接收成功的元件逐位元相同，不必重裝這台電腦的鏡頭。新installer只調整完成提示，沒有再次開啟安裝或更改Program Files／登錄。使用者暫停桌面／Webex測試後，只執行66項非GUI檢查、建置、封裝與靜態稽核。
 
 交付入口：`release/START-NATIVE-20261204T144743Z.md`；完整索引：`release/NATIVE-DELIVERY-20261204T144743Z.json`。Windows原生通路可供本機試用；Webex保留為依使用者要求暫不測試，Mac仍待建置／簽章／真機驗證，不能宣稱跨平台首版已全部驗收。
+
+## 9. 恢復 Webex 預覽後的人像品質退件（2026-12-05）
+
+使用者回到電腦前，明確批准恢復 Webex 的本機視訊設定預覽，未加入會議。使用者選取 Belka 鏡頭並回報看到 NASA 測試人像；當時 source ACK 持續增加。這只證明原生鏡頭能被 Webex 選取及接收，**人像品質未通過**。
+
+- 使用者觀察：解析度過高且不自然、更新率過高、人像沒有足夠可見的動態，來源笑容有恐怖谷感。
+- 課堂表情要求：閉嘴、嘴角平直、自然放鬆；移除微笑動作，既有帶笑 NASA 素材不再作為候選預覽。只有取消控制或把嘴部參數歸零，不能改變照片內已有的笑容。
+- 該次預覽程序及停止紀錄：`artifacts/local/native-preview/2026-12-04T16-29-41-006Z/evidence.json`。使用者以實體 Escape 停止桌面控制後，已停止本專案的鏡頭持有程序；後續不再操作桌面、Webex 或任何攝影機。
+- 舊像素差異、影格 hash 與送幀統計不構成點頭、視線、眨眼或呼吸的可見效果驗收。既有 interior-mask 合成不能移動頭髮及頭部輪廓，因此需以新的真實動態片段驗證替代方向。
+- 正在修正的原始碼將預設更新率改為 320×180／4–8 FPS，保留每次開始獨立抽選；舊封裝及上述預覽仍使用 640×360／13 FPS，不包含這些修正。
+
+目前整體首版仍未可交付同學：Windows 通路已有實測，人像動畫退件；Mac 仍未完成原生編譯、簽章、公證及真機驗收。新的離線人像 proof 只供研發檢視，不能作為已完成的產品或跨平台安裝包。
+
+## 10. 中性真人動態與短眨眼候選（2026-12-05，尚非完整交付）
+
+使用合法公開中性、閉嘴照片 Pexels 8499301，MediaPipe canonical PNG SHA256 為 `289c5d371b02260e9316e76cb332b9bf8cbeab3457f22ce0ebf2e8a3200f6d4f`。本機核心繞開 InsightFace／stock Cropper／203 landmark；CPU 8 個實際語意影格成功，RTX 2080 GPU 生成完整 16 秒／6 FPS 試作。實際點頭、注視及閉眼影格已檢視，不使用像素 hash 差異代替動作語意。
+
+使用者退回其中 500／333 ms 左右的閉眼停留效果。A/B 另製短試作：總 250 ms、12 FPS 最多一格全閉眼、下一格半開，使用者回覆「好多了」。這是相對改善回饋，尚不是完整 App、所有照片或 Webex 品質驗收。新候選採 recipe `lp-neutral-bank-v2b`，低 FPS 正常取樣可漏掉部分眨眼，不延長閉眼以保證每次被拍到。
+
+- 完整舊研發 proof：`artifacts/local/neutral-motion-proof/render-gpu-v2-20261204T171929Z/`，保留使用者眨眼退件紀錄。
+- 短試作：`artifacts/local/neutral-motion-proof/blink-AB-20261204T173501Z/B-short-blink/`。
+- 新工作包：`artifacts/local/neutral-motion-proof/bank-short-b-20261204T174532Z/motion-short-b.zip`，8,351,099 bytes，SHA256 `521fd9eaafec9ccf27f6f1d0db6d86fc2ad1d2e0740b23af15c96c58466d280a`。
+- 舊 no-blink 包的實際 Electron 原生 PNG 解碼／TS parser／播放器驗證通過：`artifacts/local/motion-bank-validation/20261204T174042Z/evidence.json`；新 short-B manifest／idle 已另通過 `artifacts/local/motion-bank-validation/20261204T180119Z-short-b/evidence.json`，實際像素僅四格改變，其他來源與圖集 SHA 不變。
+- 新版來源整合 Node 102／102 通過：`artifacts/local/neutral-integration-tests-20261204T173846Z.log`；型別與建置通過。沒有因此宣稱完整 GUI／OS 接收／Webex 通過。
+- 獨立 CPU runtime 實際神經一幀及 12,543 檔驗證通過：`artifacts/local/motion-runtime-proof/20261204T175324Z/CPU-PROOF.json`、`STAGE-VERIFICATION.json`。Python 3.11.18、CPU PyTorch 2.14.1，CUDA build=null；約 29 秒包含該次載模、來源快取與一幀生成，不能當作完整動態包生成時間。
+
+使用者後續要求零額外付款；遠端 Mac CI 保留草稿 PR #2，未合併、未 dispatch、未因本次檢查產生費用。Mac 仍缺可用編譯／簽章／真機資源，不能用此 Windows 候選替代。
+
+
+隔離 renderer 最終 280／280：`artifacts/local/neutral-motion-proof/renderer-final-20261204T180741Z/evidence.json`。實際 renderer SHA256 `a761e7beb66fb535d2e421b7c8a3dcbd36773f6b89cc209934f90b2f281b69d7`；包含 258 個 canvas 實際像素樣本、四動作、4／8 FPS 等時、epoch 同步及匯出按鈕到 mock bridge。建立的是隱藏測試頁，沒有載入產品 main，沒有操作桌面、真實鏡頭或 Webex；AdGuard 注入的四次外連與 background-sync 權限均被拒絕，原失敗斷言紀錄保留。實際主程序與真實排程吞吐仍需另驗。
+
+CPU 封裝函式已通過 12,543 檔實際驗證與獨立來源審查；7 項小型邊界 fixture 修正後通過（原 GPU DLL 漏拒失敗保留）。匯出改為同目錄暫存完成後再取代，退出等待持久化及匯出，重複 quit 不繞過清理；取消／來源修復操作均綁定目前照片，原始照片與歷史素材保留。

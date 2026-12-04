@@ -1,0 +1,4 @@
+# Runtime worker receipts bind exact source bytes across Windows/Mac checkouts.
+tools/offline-neutral-motion/*.py text eol=lf
+# This pinned Windows artifact manifest is also hashed inside the runtime receipt.
+tools/motion-runtime-artifacts.json text eol=crlf

@@ -288,10 +288,10 @@ export function preparedManifestTemplate(source: SourceMetadata, goal: WorkflowG
 export function assetInstructions(source: SourceMetadata, goal: WorkflowGoal = 'eyelids'): string {
   if (goal === 'photo-repair') return `你是本機照片 avatar 的人像修復助理。本次原照片未通過人物備料檢查，請先修復主要人像；使用者應能將你回傳的 ZIP 或整組 PNG＋JSON 直接拖回程式，無須改檔名或編輯 JSON。
 
-1. 以隨附 source.png 的同一人物為依據，保留可辨識的身份與真實照片質感，輸出清楚的單人、正面或接近正面的頭肩照片。雙眼自然睜開且可見，眼口清楚，中性表情、嘴巴自然閉合。維持原照片的真實背景與空間內容，僅補齊修復人物後露出的區域。不要改成其他人物、卡通或過度磨皮；無法可靠保留身份時請說明需要更換原照片，不要猜造不清楚的人物細節。
+1. 以隨附 source.png 的同一人物為依據，保留可辨識的身份與真實照片質感，輸出清楚的單人、正面或接近正面的頭肩照片。雙眼自然睜開且可見，眼口清楚，中性表情、嘴巴自然閉合、嘴角平直，不微笑、不露齒、不加笑眼。維持原照片的真實背景與空間內容，僅補齊修復人物後露出的區域。不要改成其他人物、卡通或過度磨皮；無法可靠保留身份時請說明需要更換原照片，不要猜造不清楚的人物細節。
 2. 本次允許修正姿態、頭部朝向、構圖、人物位置與頭肩比例，以改善照片偵測及動畫備料。請盡量沿用 ${source.canonical.width}×${source.canonical.height} 或相同長寬比的完整畫布。工具若只支援原生固定解析度，直接交付該實際 PNG，程式會保留長寬比重新整理並重新偵測眼口與幾何；不要要求使用者手動縮放、裁切、對齊或編輯 JSON，也不要由 AI 回報座標。
 3. 主要交付 portrait.png，作為完整修復人像。若要提供分層素材，可改交真正透明且具有可見人物的 person.png，加上完整不透明的 background.png；兩張必須使用相同的實際畫布尺寸並相互對齊，合成後符合上述修復照片要求。portrait 與 person＋background 擇一。
-4. 主要人像修復完成後，可選擇另附 closed-eyes.png。請盡力保持與你交付的修復人像（或 person＋background 合成圖）相同的姿態、構圖、臉部位置與比例，僅將雙眼自然閉合；這是完整圖片，不是眼睛裁片。工具原生放大可由程式嘗試自動對齊；無法可靠對齊時會停用該素材並要求重新補圖，不能把相同尺寸當成已準確對齊。本次不能只交閉眼圖，因為原照片仍需要修復。不必生成未要求的口腔、其他表情或動作素材。
+4. 本次只需主要的中性閉嘴人像，或完整 person＋background；不需要另製作閉眼圖、口腔、其他表情或動作素材。目前眨眼仍在修正，額外閉眼圖片不會自動加入播放。不能只交閉眼圖 closed-eyes.png，因為原照片仍需要主要人像修復。
 5. 請建立 result.json，來源 source 欄位逐字複製下方模板，不要自行計算或猜測 SHA-256，不要加入座標、遮罩、網址、命令或任意欄位。source.canonical 永遠描述原始 source.png，與生成 PNG 的實際尺寸分開；即使修復姿態、構圖或解析度，也不能改寫 source_id、source_sha256 或 canonical。assets 只列出實際交付的 PNG，slot_id 僅能為 portrait、person、background、closed_eyes，各至多一次，file 精確引用實際檔名。
 6. 最佳交付是一個平面 ZIP，內含 result.json 與列出的 PNG，不含資料夾或程式；若工具無法建立 ZIP，交出同一組實際 PNG 與 result.json 供使用者一起拖入。請直接整理好檔案，不要要求使用者編輯 JSON、重命名圖片或自行處理檔案關聯；提示詞、狀態與網址不能代替實際圖片。
 7. 程式會檢查有界的實際圖片尺寸、重新分析修復人像並嘗試臉部錨點對齊，再提供預覽。格式、來源及尺寸檢查無法證明身份相似度、像素精確對齊、雙眼閉合或動畫自然度，請保留人工預覽確認。
@@ -303,7 +303,7 @@ ${JSON.stringify(preparedManifestTemplate(source, 'photo-repair'), null, 2)}
 
 可用 slot 與建議檔名：portrait→portrait.png；person→person.png；background→background.png；closed_eyes→closed-eyes.png。可以使用其他 PNG 檔名，但 result.json 必須準確引用。
 `;
-  return `你是本機照片 avatar 的素材準備助理。請以隨附 source.png 製作最少必要的動畫素材；使用者應能將你回傳的 ZIP 或整組 PNG＋JSON 直接拖回程式，無須改檔名或編輯 JSON。
+  return `你是本機照片 avatar 的素材準備助理。用途是上課待機，人像須中性放鬆、閉嘴、嘴角平直，不微笑、不露齒、不加笑眼。若原圖帶笑，請先交付中性主要人像 portrait.png 或完整 person＋background，不能只交閉眼圖沿用笑臉；保留可辨識的同一身份。請以隨附 source.png 製作最少必要的動畫素材；使用者應能將你回傳的 ZIP 或整組 PNG＋JSON 直接拖回程式，無須改檔名或編輯 JSON。
 
 1. 保留同一人物的外觀、原姿態、頭部位置與比例，盡量沿用 ${source.canonical.width}×${source.canonical.height} 或相同長寬比的完整畫布。不要為配合解析度而刻意裁切、鏡像、改變構圖、挪動眼口或重畫成其他人物；保留臉部真實質感。工具若只支援原生固定解析度，直接交付實際 PNG，程式會嘗試依臉部錨點自動對齊；使用者無須手動縮放、裁切或調位置。
 2. 優先只補必要的閉眼圖 closed-eyes.png：整張畫布中僅將雙眼自然閉合，盡力保持頭、嘴、髮型、衣服及背景位置。這是完整圖片，不能只交眼睛裁片。不要以相同像素尺寸保證已準確對齊，也不要把仍睜眼的照片當成閉眼素材。

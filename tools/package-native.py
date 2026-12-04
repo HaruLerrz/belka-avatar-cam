@@ -1,4 +1,4 @@
-"""Package the Belka native camera route. No OBS, Python or pyvirtualcam runtime."""
+"""Package native camera output with isolated CPU portrait preparation; no OBS/pyvirtualcam."""
 from __future__ import annotations
 import argparse
 import copy
@@ -34,8 +34,71 @@ def native_inputs(target):
     raise ValueError('Use python tools/stage-native-macos.py on the Mac build host with compiled native inputs and an explicitly supplied signing identity; unsigned native Mac packages are not deliverable')
 
 
+MOTION_WORKERS = ('bank.py', 'proof.py', 'neutral_math.py', 'bank_math.py', 'render_core.py')
+
+def motion_inputs(target):
+    if target != 'win32-x64':
+        raise ValueError('CPU preparation runtime must be verified on its target platform')
+    folder = ROOT / 'local-data/motion-runtime' / target
+    receipt_file = folder / 'RUNTIME.json'
+    if not receipt_file.is_file() or receipt_file.stat().st_size > 16 * 1024 * 1024:
+        raise ValueError('Missing verified CPU preparation runtime; import-only builds cannot be labelled complete')
+    receipt = json.loads(receipt_file.read_text(encoding='utf-8'))
+    proof, checks = receipt.get('proof', {}), receipt.get('verification', {})
+    if (receipt.get('schemaVersion') != 1 or receipt.get('target') != target
+            or receipt.get('pythonRelative') != 'python/python.exe'
+            or checks.get('cpuNeuralFrame') != 'PASS' or checks.get('pythonStartup') != 'PASS'
+            or checks.get('torchCudaBuild', 'unverified') is not None or checks.get('cudaAvailable') is not False
+            or proof.get('status') != 'PASS' or proof.get('kind') != 'actual-neural-cpu-one-frame'
+            or proof.get('device') != 'cpu' or proof.get('cudaBuild', 'unverified') is not None
+            or proof.get('cudaAvailable') is not False or proof.get('frameSize') != [320, 180]
+            or proof.get('neuralSize') != [512, 512]
+            or not receipt.get('environment', {}).get('torch', '').endswith('+cpu')):
+        raise ValueError('CPU runtime requires successful isolated startup and an actual CPU neural frame')
+    declared = receipt.get('files')
+    if not isinstance(declared, list) or not 1 <= len(declared) <= 50000:
+        raise ValueError('Invalid runtime file manifest')
+    paths, files, expanded = set(), [], 0
+    for item in declared:
+        relative = item.get('path', '')
+        safe_name(relative)
+        if relative in paths or relative == 'RUNTIME.json' or '\\' in relative:
+            raise ValueError('Duplicate/unsafe runtime path')
+        paths.add(relative)
+        lower = relative.lower()
+        gpu_dll = Path(lower).suffix == '.dll' and any(word in Path(lower).name for word in ('cuda', 'cudnn', 'cublas', 'cufft', 'curand', 'cusolver', 'cusparse', 'nvrtc', 'nvjitlink', 'nccl'))
+        if gpu_dll or any(word in lower for word in ('pyvirtualcam', 'obs-studio')) or '/nvidia/' in lower:
+            raise ValueError('Prototype or GPU runtime is not part of the CPU preparation package')
+        file = folder / relative
+        info = file.lstat()
+        if (not file.is_file() or file.is_symlink() or getattr(info, 'st_file_attributes', 0) & 0x400
+                or info.st_size != item.get('bytes') or sha256(file) != item.get('sha256')):
+            raise ValueError('CPU runtime file integrity mismatch: ' + relative)
+        expanded += info.st_size
+        files.append((relative, file))
+    actual = set()
+    for file in folder.rglob('*'):
+        if file.is_symlink() or getattr(file.lstat(), 'st_file_attributes', 0) & 0x400:
+            raise ValueError('Reparse points are forbidden in the runtime')
+        if file.is_file() and file.name != 'RUNTIME.json': actual.add(file.relative_to(folder).as_posix())
+    required = {'python/python.exe', 'source-receipt.json', 'models-receipt.json', 'source/LICENSE', 'licenses/ARTIFACTS.json'}
+    if paths != actual or not required <= paths or expanded > 3 * 1024 ** 3:
+        raise ValueError('Runtime contains undeclared files, missing requirements or excessive data')
+    inputs = {item['path']: item for item in receipt.get('workerInputs', [])}
+    workers = []
+    for name in MOTION_WORKERS:
+        relative = 'tools/offline-neutral-motion/' + name
+        file = ROOT / relative
+        item = inputs.get(relative)
+        if not item or file.stat().st_size != item.get('bytes') or sha256(file) != item.get('sha256'):
+            raise ValueError('Worker source changed since CPU proof: ' + name)
+        workers.append((name, file))
+    return folder, files, workers, receipt, sha256(receipt_file)
+
+
 def package(target, stamp, timestamp, source, revision, status):
     folder, names, native = native_inputs(target)
+    motion_folder, motion_files, motion_workers, motion_receipt, motion_sha = motion_inputs(target)
     spec = MANIFEST['targets'][target]
     app = json.loads((ROOT / 'package.json').read_text(encoding='utf-8'))
     base = 'Belka Avatar Cam-' + target + '/'
@@ -70,6 +133,9 @@ def package(target, stamp, timestamp, source, revision, status):
             file = ROOT / 'local-data/models' / name
             if file.stat().st_size != size or sha256(file) != digest: raise ValueError('Model integrity mismatch: ' + name)
             add(resources + 'models/' + name, file.read_bytes())
+        for relative, file in motion_files: add(resources + 'motion-prepare/' + relative, file.read_bytes())
+        add(resources + 'motion-prepare/RUNTIME.json', (motion_folder / 'RUNTIME.json').read_bytes())
+        for name, file in motion_workers: add(resources + 'motion-prepare/tools/' + name, file.read_bytes())
         add(base + 'SOURCE-CODE.zip', source)
         add(resources + 'licenses/BUILD-SOURCE-REVISION.txt', ('Base revision: ' + revision + '\nWorking changes included in SOURCE-CODE.zip:\n' + status).encode())
         add(resources + 'licenses/Microsoft-Windows-Camera-MIT.txt', (ROOT / 'native/windows/LICENSE.microsoft.txt').read_bytes())
@@ -88,14 +154,14 @@ def package(target, stamp, timestamp, source, revision, status):
         for name in ('native-windows-camera.md', 'native-camera-workflow.md'):
             add(base + name, (ROOT / 'docs' / name).read_bytes())
         add(base + 'START-HERE.txt', ('Belka Avatar Cam 原生鏡頭開發測試版\n\n解壓縮整個資料夾，開啟 Belka Avatar Cam.exe。\n第一次使用，在程式中按「安裝鏡頭元件」，依 Windows 提示允許安裝，再按「重新檢查」。\n選擇照片、確認預覽、開始輸出後，在 Webex 選擇 Belka Avatar Cam Windows Virtual Camera。\n不必另裝 OBS、Python 或 Node.js。\n本套件未由專案數位簽章；Windows 11 x64 及 Webex 實測狀態請見交付收據。\n').encode('utf-8'))
-        add(resources + 'NATIVE-PACKAGE-INPUTS.json', json.dumps({'target': target, 'electron': spec['electron'], 'native': native, 'models': MODELS}, indent=2).encode())
+        add(resources + 'NATIVE-PACKAGE-INPUTS.json', json.dumps({'target': target, 'electron': spec['electron'], 'native': native, 'models': MODELS, 'motionRuntime': {'receiptSha256': motion_sha, 'target': target, 'verification': motion_receipt['verification']}}, indent=2).encode())
     with zipfile.ZipFile(pending) as archive:
         if archive.testzip(): raise ValueError('Package CRC failure')
-        if any('/python/' in name or '/virtualcam/' in name or 'obs-studio' in name.lower() for name in archive.namelist()):
+        if any(('/python/' in name and not name.startswith(resources + 'motion-prepare/python/')) or '/virtualcam/' in name or 'pyvirtualcam' in name.lower() or 'obs-studio' in name.lower() for name in archive.namelist()):
             raise ValueError('Unexpected prototype backend in native package')
         if native_architecture(archive.read(base + 'Belka Avatar Cam.exe')[:8192]) != {'x64'}: raise ValueError('Electron architecture mismatch')
     pending.replace(final)
-    receipt = {'file': final.name, 'sha256': sha256(final), 'bytes': final.stat().st_size, 'target': target, 'cameraBackend': 'native-mf', 'version': app['version'], 'baseRevision': revision, 'sourceSnapshotSha256': hashlib.sha256(source).hexdigest(), 'createdUtc': stamp, 'nativeInputs': native, 'signedByProject': False, 'structuralChecks': {'crc': 'pass', 'electronArchitecture': 'pass', 'nativeArchitecture': 'pass', 'embeddedInstallerBinding': 'pass'}, 'installation': 'not-tested', 'realOSConsumer': 'not-tested', 'Webex': 'not-tested', 'deliveryState': 'review-candidate-until-real-camera-and-Webex-acceptance'}
+    receipt = {'file': final.name, 'sha256': sha256(final), 'bytes': final.stat().st_size, 'target': target, 'cameraBackend': 'native-mf', 'version': app['version'], 'baseRevision': revision, 'sourceSnapshotSha256': hashlib.sha256(source).hexdigest(), 'createdUtc': stamp, 'nativeInputs': native, 'motionRuntime': {'receiptSha256': motion_sha, 'verification': motion_receipt['verification'], 'playbackRequiresPython': False}, 'signedByProject': False, 'structuralChecks': {'crc': 'pass', 'electronArchitecture': 'pass', 'nativeArchitecture': 'pass', 'embeddedInstallerBinding': 'pass'}, 'installation': 'not-tested', 'realOSConsumer': 'not-tested', 'Webex': 'not-tested', 'deliveryState': 'review-candidate-until-real-camera-and-Webex-acceptance'}
     final.with_suffix('.receipt.json').write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
     final.with_suffix('.sha256').write_text(receipt['sha256'] + '  ' + final.name + '\n', encoding='utf-8')
     print(json.dumps({'package': str(final), 'receipt': str(final.with_suffix('.receipt.json')), 'sha256': receipt['sha256'], 'bytes': receipt['bytes']}), flush=True)
@@ -107,6 +173,7 @@ def main():
     parser.add_argument('--target', choices=['win32-x64', 'darwin-arm64', 'darwin-x64'], default='win32-x64' if sys.platform == 'win32' else 'darwin-arm64')
     args = parser.parse_args()
     native_inputs(args.target)  # fail before making a misleading artifact
+    motion_inputs(args.target)
     for name in ['dist/main.cjs', 'dist/preload.cjs', 'dist/renderer/renderer.js']:
         if not (ROOT / name).is_file(): raise ValueError('Missing desktop build: ' + name)
     now = dt.datetime.now(tz=dt.timezone.utc)
