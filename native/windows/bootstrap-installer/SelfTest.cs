@@ -105,8 +105,30 @@ namespace BelkaAvatarCam.BootstrapSetup {
                 }
             });
             Case("no temporary version trees left after known failures", () => {
-                Assert(Directory.GetDirectories(Root, ".Belka-install-*").Length == 0, "Staging directory leaked");
-                Assert(Directory.GetDirectories(Root, ".Belka-previous-*").Length == 0, "Backup directory leaked");
+                Assert(Directory.GetDirectories(Root, Policy.StagePrefix + "*").Length == 0, "Staging directory leaked");
+                Assert(Directory.GetDirectories(Root, Policy.BackupPrefix + "*").Length == 0, "Backup directory leaked");
+            });
+            Case("long OpenCV license installs at the former deep-stage boundary and 32-character profiles pass preflight", () => {
+                const string license = "resources/runtime-bootstrap/assets/licenses/wheels/opencv-python-headless/c9025a9fcfa511d5-haarcascade_license_plate_rus_16stages.xml";
+                using (Bundle bundle = Bundle.Open(Path.Combine(Root, "long-license.exe"))) {
+                    string profileParent = "C:\\Users\\" + new string('u', 32) + "\\AppData\\Local\\Programs";
+                    try { Policy.Under(Path.Combine(profileParent, ".Belka-install-" + new string('0', 32)), license); throw new Exception("Old stage should exceed the path cap"); } catch (SetupFailure error) { Assert(error.Code == "unsafe_path", "Unexpected original failure"); }
+                    string stage = Path.Combine(profileParent, Policy.StagePrefix + new string('0', Policy.TransactionTokenCharacters)), backup = Path.Combine(profileParent, Policy.BackupPrefix + new string('0', Policy.TransactionTokenCharacters));
+                    Policy.PreflightInstallPaths(bundle.Manifest, Path.Combine(profileParent, "BelkaAvatarCam"), stage, backup);
+                    string target = Path.Combine(Root, "lp");
+                    Installation.Install(bundle, target, CancellationToken.None, null, false, null);
+                    Installation.Existing(target, CancellationToken.None);
+                    Assert(File.ReadAllText(Policy.Under(target, license)) == "tiny long-path license\n", "Long license was not installed intact");
+                }
+            });
+            Case("an unsupported deep final path is rejected before extracting any file", () => {
+                string target = Path.Combine(Root, new string('u', 130));
+                using (Bundle bundle = Bundle.Open(Path.Combine(Root, "long-license.exe"))) {
+                    try { Installation.Install(bundle, target, CancellationToken.None, null, false, null); throw new Exception("Expected path preflight refusal"); }
+                    catch (SetupFailure error) { Assert(error.Code == "unsafe_path", "Wrong preflight refusal"); }
+                }
+                Assert(!Directory.Exists(target), "Overlong target was written before preflight");
+                Assert(Directory.GetDirectories(Root, Policy.StagePrefix + "*").Length == 0, "Preflight wrote a staging folder");
             });
             Case("offscreen WinForms layout renders without showing a window", () => {
                 using (Bundle bundle = Bundle.Open(Path.Combine(Root, "good.exe"))) using (var form = new Ui(bundle)) {

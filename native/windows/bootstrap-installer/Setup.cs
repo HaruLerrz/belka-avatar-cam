@@ -47,6 +47,8 @@ namespace BelkaAvatarCam.BootstrapSetup {
     internal static class Policy {
         internal const long MaxSetupBytes = 200000000, MaxExpandedBytes = 1000000000;
         internal const int MaxManifestBytes = 1048576, MaxEntries = 10000, FooterBytes = 112;
+        internal const int MaxPathCharacters = 245, TransactionTokenCharacters = 16;
+        internal const string StagePrefix = ".b-", BackupPrefix = ".p-";
         internal const string Receipt = "_BELKA-INSTALL.json", Kind = "belka-bootstrap-setup-v1";
         internal static readonly byte[] Magic = Encoding.ASCII.GetBytes("BELKA-SETUP-v1\0\0");
         internal static readonly JavaScriptSerializer Json = new JavaScriptSerializer { MaxJsonLength = MaxManifestBytes, RecursionLimit = 32 };
@@ -64,10 +66,24 @@ namespace BelkaAvatarCam.BootstrapSetup {
         }
         internal static string Full(string value) { return Path.GetFullPath(value).TrimEnd(Path.DirectorySeparatorChar); }
         internal static string Under(string root, string relative) {
-            string result = Full(Path.Combine(root, Relative(relative).Replace('/', Path.DirectorySeparatorChar)));
-            if (!result.StartsWith(Full(root) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) || result.Length > 245)
+            string basePath = Full(root), combined = Path.Combine(basePath, Relative(relative).Replace('/', Path.DirectorySeparatorChar));
+            // Reject before .NET Framework normalization can itself throw PathTooLongException.
+            if (combined.Length > MaxPathCharacters) throw new SetupFailure("unsafe_path", "安裝路徑過長，尚未寫入主程式。請將錯誤代碼提供給專案維護者。");
+            string result = Full(combined);
+            if (!result.StartsWith(basePath + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
                 throw new SetupFailure("unsafe_path", "安裝路徑過長或超出安裝資料夾，請使用一般 Windows 使用者路徑。");
             return result;
+        }
+        internal static string TransactionPath(string parent, string prefix, string token) {
+            if ((prefix != StagePrefix && prefix != BackupPrefix) || !Regex.IsMatch(token, "^[a-f0-9]{" + TransactionTokenCharacters + "}$")) throw new SetupFailure("transaction_path", "安裝暫存位置不完整。");
+            string result = Full(Path.Combine(parent, prefix + token));
+            if (!String.Equals(Path.GetDirectoryName(result), Full(parent), StringComparison.OrdinalIgnoreCase)) throw new SetupFailure("transaction_path", "安裝暫存位置超出範圍。");
+            NoReparse(result);
+            if (File.Exists(result) || Directory.Exists(result)) throw new SetupFailure("transaction_conflict", "安裝暫存位置已被使用，已保留原有資料。請重試安裝。");
+            return result;
+        }
+        internal static void PreflightInstallPaths(PackageManifest manifest, params string[] roots) {
+            foreach (string root in roots) { NoReparse(root); Under(root, Receipt); foreach (FileRow row in manifest.files) Under(root, row.path); }
         }
         internal static void NoReparse(string value) {
             string full = Path.GetFullPath(value), cursor = Path.GetPathRoot(full);
@@ -314,6 +330,10 @@ namespace BelkaAvatarCam.BootstrapSetup {
         }
         private static string InstallLocked(Bundle bundle, string target, CancellationToken token, Action<ProgressInfo> progress, bool shortcuts, Action<string> testHook) {
             target = Policy.Full(target); string parent = Path.GetDirectoryName(target); Policy.NoReparse(target);
+            string id = Guid.NewGuid().ToString("N").Substring(0, Policy.TransactionTokenCharacters);
+            string stage = Policy.TransactionPath(parent, Policy.StagePrefix, id), backup = Policy.TransactionPath(parent, Policy.BackupPrefix, id);
+            // Check every final, staging and backup filename before writing any payload bytes.
+            Policy.PreflightInstallPaths(bundle.Manifest, target, stage, backup);
             if (File.Exists(target)) throw new SetupFailure("unowned_folder", "安裝位置已有同名檔案，已保留原有資料。");
             if (shortcuts) CheckRunning(target);
             PackageManifest previous = Directory.Exists(target) ? Existing(target, token) : null;
@@ -321,7 +341,6 @@ namespace BelkaAvatarCam.BootstrapSetup {
             Policy.NoReparse(parent); Directory.CreateDirectory(parent); Policy.NoReparse(parent);
             DriveInfo drive = new DriveInfo(Path.GetPathRoot(parent));
             if (drive.AvailableFreeSpace < bundle.Manifest.expandedBytes + 4194304) throw new SetupFailure("disk_space", "磁碟空間不足，請先清出至少 " + Ui.Bytes(bundle.Manifest.expandedBytes + 4194304) + " 再安裝。");
-            string id = Guid.NewGuid().ToString("N"), stage = Path.Combine(parent, ".Belka-install-" + id), backup = Path.Combine(parent, ".Belka-previous-" + id);
             bool oldMoved = false, newMoved = false; ShortcutTransaction links = null;
             try {
                 Policy.NoReparse(stage); Directory.CreateDirectory(stage);
