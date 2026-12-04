@@ -42,3 +42,15 @@ Mac 原生來源維持 SOURCE_ONLY_UNCOMPILED_UNVERIFIED。6 項來源靜態檢�
 Windows 的管理員安裝、COM 註冊、FrameServer／LocalService 真正啟用與 Webex 擷取仍需另留實測證據。元件存在與 broker 發布不等於接收端顯示；自然程度也需要以實際片段判斷。Windows 10 fallback 尚未實作。本機候選未經專案 Authenticode 簽章。
 
 Mac 的編譯、簽章／公證、真機與兩種 CPU 的會議接收驗證須在可用 Mac 環境完成。沒有真機的項目不能以 Windows 或靜態測試替代。
+
+## 6. 真正封裝版與下一步
+
+原生 Windows ZIP：`release/belka-avatar-cam-0.1.0-dev.2-native-20261204T122138Z-win32-x64.zip`，192,066,969 bytes，SHA256 `df2a0161d6a07391c4613ef96ce567e640b71cc3c035af7d555b9d3c938b628e`，來源為乾淨 commit `3aae6c52506a887562544f9724faa89f26788df0`。Source snapshot、runtime、三個正式元件與模型都已綁定。
+
+獨立套件稽核35／35：`artifacts/local/native-package-audit/audit-20261204T122514Z.json`。確認官方 Electron 位元組、135 個乾淨來源檔、source maps、內嵌安裝 payload，且未包含測試 DLL、SDK、OBS 或 Python runtime。
+
+直接開啟解壓後的 `.exe`，4／4 通過：`artifacts/local/native-setup-smoke/2026-12-04T12-24-24-639Z/evidence.json`。`app.isPackaged=true`，模型與鏡頭元件存在，內嵌安裝程式通過完整性檢查、安裝按鈕可用，開發環境模擬／OBS 覆寫均被忽略；未安裝時拒絕輸出。這一輪只檢查，沒有執行安裝程式。
+
+`tools/native-os-consumer-smoke.mjs` 已備妥供安裝後測試；目前僅通過語法與唯讀 preflight。真正執行時使用獨立 Edge 測試 context，只允許精確選取 Belka 虛擬鏡頭、audio=false，找不到或有多個 Belka 裝置即拒絕，不回退實體鏡頭。預期保存原生接收影格、8秒影片與 source ACK；實測完成前維持 NOT_RUN。Webex 仍須另驗。
+
+交付入口：`release/START-NATIVE-20261204T122138Z.md`；機器可讀索引：`release/NATIVE-DELIVERY-20261204T122138Z.json`。下一步需要使用者本人完成 Windows 管理員授權，然後才能進行真正的 FrameServer／接收端驗證。
