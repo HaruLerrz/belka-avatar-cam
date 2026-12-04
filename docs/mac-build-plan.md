@@ -1,5 +1,7 @@
 # 1. 現在要完成的下一步
 
+> 2026-12-05 最新決策：使用者沒有額外預算，不允許增加付款。本次不合併 bootstrap PR #2、不 dispatch；PR 保留草稿，沒有啟動任何遠端 Mac job。下列費用僅為方案研究，不能當成已授權支出。
+
 把 Mac 原生來源從「只有 Windows 靜態檢查」推進到 **真正的 macOS arm64／x64 編譯、API／連結驗證與 Foundation-only 協定測試**。本次只準備可供審查的工作檔與工具，尚未推送、合併、dispatch、建立帳號／secret／憑證，亦未消耗遠端額度。
 
 這一步不需要 Apple Developer Team ID 或發行憑證。新的 `--validate-api` 模式只產生驗證用 binary 及收據，明確標為 `UNSIGNED_VALIDATION_ONLY_UNSHIPPABLE`。它禁止同時提供 Team ID、app、簽名、嵌入、公證或正式驗證選項；既有 stager 只接受 `nativeCompilation:'PASS'` 的正式 compile receipt，所以拒絕此驗證結果。

@@ -1,23 +1,33 @@
+import {zipSync} from 'fflate';
+import {createMotionPreparation} from './motion-preparation.js';
+import {importMotionBundle,type MotionBundle} from '../../packages/avatar-core/src/motion-bundle.js';
 import { app, BrowserWindow, ipcMain, protocol, net, dialog, nativeImage, globalShortcut, powerSaveBlocker } from 'electron';
-import { readFile, writeFile, mkdir, access, stat } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, access, stat, rename } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { createHash, randomInt } from 'node:crypto';
+import { createHash, randomInt, randomUUID } from 'node:crypto';
 import { registerAssetWorkflow } from './asset-workflow.js';
 import { registerNativeSetup } from './native-setup.js';
 import { nativeFilesPresent } from './camera-backend.js';
 import { VirtualcamSupervisor } from './virtualcam-supervisor.js';
-import { ACTIONS, PRESETS, type Action, type AvatarDocument, type OutputSettings, type OutputStatus } from './shared.js';
+import { ACTIONS, PRESETS, DEFAULT_OUTPUT_SETTINGS, validateOutputSettings, hasCurrentShortcutKeys, hasCurrentNeutralAnalysis, isSourceMetadata, avatarSourcePng, type MeshAvatarDocument, type ClipAvatarDocument, type MotionPreparationInput, type Action, type AvatarDocument, type OutputSettings, type OutputStatus } from './shared.js';
 
 protocol.registerSchemesAsPrivileged([{ scheme:'belka', privileges:{ standard:true, secure:true, supportFetchAPI:true, corsEnabled:true, stream:true } }]);
 if (process.env.BELKA_TEST_USER_DATA) app.setPath('userData', path.resolve(process.env.BELKA_TEST_USER_DATA));
 let mainWindow:BrowserWindow|null=null, outputWindow:BrowserWindow|null=null;
-let avatar:AvatarDocument|null=null, outputSettings:OutputSettings={quality:'standard',bufferMs:0,fpsMin:10,fpsMax:18};
-let selectedFps=15, generation=0, cancelReady:(()=>void)|undefined, stopPromise:Promise<void>|undefined;
-let canonicalSource:{png:Uint8Array;metadata:AvatarDocument['source'];goal?:'eyelids'|'photo-repair'}|null=null;
+let avatar:AvatarDocument|null=null, outputSettings:OutputSettings={...DEFAULT_OUTPUT_SETTINGS};
+let selectedFps:number=PRESETS[DEFAULT_OUTPUT_SETTINGS.quality].fps, generation=0, cancelReady:(()=>void)|undefined, stopPromise:Promise<void>|undefined;
+let canonicalSource:{png:Uint8Array;metadata:AvatarDocument['source'];goal?:'eyelids'|'photo-repair';needsRepair?:boolean}|null=null;
+let motionPreparation:ReturnType<typeof createMotionPreparation>|undefined;
 let nativeSetup:ReturnType<typeof registerNativeSetup>|undefined;
 let supervisor:VirtualcamSupervisor|undefined, powerBlock:number|undefined, closing=false, starting=false;
+let quitReady=false;
+const pendingFileWrites=new Set<Promise<void>>();
+let canonicalGeneration=0;
+let manifestWrites:Promise<void>=Promise.resolve();
+let latestPersistence:Promise<void>=Promise.resolve();
+let motionEpoch=0;
 let outputStatus:OutputStatus={state:'stopped',message:'尚未開始輸出'};
 const root=app.getAppPath();
 const modelRoot=app.isPackaged?path.join(process.resourcesPath,'models'):path.join(root,'local-data','models');
@@ -30,48 +40,73 @@ const bytes=(value:unknown,max=40*1024*1024):Uint8Array=>{
  return value;
 };
 const fromMain=(event:Electron.IpcMainInvokeEvent|Electron.IpcMainEvent):void=>{
+ if(closing)throw new Error('程式正在關閉，請等待完成。');
  if(event.sender!==mainWindow?.webContents||!event.senderFrame?.url.startsWith('belka://app/'))throw new Error('無效的操作來源');
 };
 const status=(value:OutputStatus):void=>{outputStatus=value;mainWindow?.webContents.send('output:status',value);};
 const action=(name:unknown):void=>{
- if(typeof name!=='string'||!actionSet.has(name))return;
+ if(typeof name!=='string'||!actionSet.has(name)||starting||outputStatus.state==='stopping')return;
  const event={action:name,atSeconds:Number(process.hrtime.bigint()/1000n)/1e6};
  mainWindow?.webContents.send('action',event);outputWindow?.webContents.send('action',event);
 };
-const validateSettings=(value:OutputSettings):OutputSettings=>{
- if(!value||!Object.hasOwn(PRESETS,value.quality)||![0,100,200].includes(value.bufferMs))throw new Error('請選擇有效的畫質與影像緩衝。');
- if(!Number.isInteger(value.fpsMin)||!Number.isInteger(value.fpsMax)||value.fpsMin<7||value.fpsMax>24||value.fpsMin>value.fpsMax)throw new Error('更新率範圍須介於 7–24 FPS，且下限不可超過上限。');
- return {quality:value.quality,bufferMs:value.bufferMs,fpsMin:value.fpsMin,fpsMax:value.fpsMax};
+async function saveUserFile(destination:string,data:Uint8Array):Promise<void>{
+ if(closing)throw new Error('程式正在關閉，未寫出新檔案。');
+ const temporary=path.join(path.dirname(destination),'.Belka-save-'+randomUUID()+'.tmp');
+ const operation=(async()=>{await writeFile(temporary,data,{flag:'wx'});await rename(temporary,destination);})();
+ pendingFileWrites.add(operation);try{await operation;}finally{pendingFileWrites.delete(operation);}
+}
+const decodeMotionPng=(png:Uint8Array):{width:number;height:number;rgba:Uint8Array}=>{
+ const image=nativeImage.createFromBuffer(Buffer.from(png));if(image.isEmpty())throw new Error('動態 PNG 無法解碼。');
+ const {width,height}=image.getSize(),bgra=image.toBitmap();if(bgra.length!==width*height*4)throw new Error('動態 PNG 像素長度不符。');
+ const rgba=new Uint8Array(bgra);for(let i=0;i<rgba.length;i+=4){const red=rgba[i+2]!;rgba[i+2]=rgba[i]!;rgba[i]=red;}
+ return {width,height,rgba};
 };
+const motionFiles=(bundle:MotionBundle):{name:string;bytes:Uint8Array}[]=>[
+ {name:'motion.json',bytes:new TextEncoder().encode(JSON.stringify(bundle.manifest))},{name:'source.png',bytes:bundle.sourcePng},
+ ...Object.entries(bundle.atlases).map(([id,atlas])=>({name:id+'.png',bytes:atlas.png}))
+];
 const validateDocument=(value:AvatarDocument):AvatarDocument=>{
- if(!value||typeof value!=='object'||!value.rig||JSON.stringify(value.rig).length>300000||typeof value.sourceLabel!=='string'||value.sourceLabel.length>256||!Number.isInteger(value.seed))throw new Error('人物資料無效，請重新準備照片。');
- if(!value.assets||Object.keys(value.assets).length>32)throw new Error('素材數量不合適。');
- let total=0;
- for(const [name,data]of Object.entries(value.assets)){if(!/^[a-zA-Z0-9_.-]+$/.test(name))throw new Error('素材名稱無效。');total+=bytes(data,20*1024*1024).byteLength;}
- if(total>64*1024*1024)throw new Error('素材太大，請縮小照片後重試。');
+ if(!value||typeof value!=='object'||typeof value.sourceLabel!=='string'||value.sourceLabel.length>256||!Number.isInteger(value.seed))throw new Error('人物資料無效，請重新準備照片。');
  if(!Array.isArray(value.warnings)||value.warnings.length>16||value.warnings.some(x=>typeof x!=='string'||x.length>1000))throw new Error('素材提示無效。');
- if(typeof value.blinkEnabled!=='boolean'||!value.source||!Array.isArray(value.regions)||value.regions.length>4)throw new Error('照片定位資料不完整。');
+ if(!isSourceMetadata(value.source)||(value.derivedFrom!==undefined&&!isSourceMetadata(value.derivedFrom)))throw new Error('照片來源關聯不完整，請重新準備。');
+ if(value.neutralAnalysis&&JSON.stringify(value.neutralAnalysis).length>2000)throw new Error('表情分析資料無效，請重新分析。');
+ if(value.kind==='clips')return {...value,motionBundle:importMotionBundle(motionFiles(value.motionBundle),{decodePng:decodeMotionPng,expectedSource:value.source})};
+ if(!value.rig||JSON.stringify(value.rig).length>300000||!value.assets||Object.keys(value.assets).length>32)throw new Error('舊人物素材資料不完整。');
+ let total=0;for(const[name,data]of Object.entries(value.assets)){if(!/^[a-zA-Z0-9_.-]+$/.test(name))throw new Error('素材名稱無效。');total+=bytes(data,20*1024*1024).byteLength;}
+ if(total>64*1024*1024)throw new Error('素材太大，請縮小照片後重試。');
+ if(typeof value.blinkEnabled!=='boolean'||!Array.isArray(value.regions)||value.regions.length>4)throw new Error('照片定位資料不完整。');
  if(value.composition){const original=bytes(value.composition.original,20*1024*1024);bytes(value.composition.mask,20*1024*1024);if(createHash('sha256').update(original).digest('hex')!==value.source.source_sha256)throw new Error('照片來源已變更，請重新準備。');}
  return value;
 };
 async function persistAvatar(document:AvatarDocument):Promise<void>{
  const folder=path.join(app.getPath('userData'),'prepared-avatar');await mkdir(folder,{recursive:true});
- const assets:string[]=[];
- for(const [name,data]of Object.entries(document.assets)){await writeFile(path.join(folder,name),data);assets.push(name);}
+ if(document.kind==='clips'){
+  const bundleFolder='motion-'+randomUUID(),destination=path.join(folder,bundleFolder);await mkdir(destination);
+  for(const file of motionFiles(document.motionBundle))await writeFile(path.join(destination,file.name),file.bytes);
+  const meta={kind:'clips',bundleFolder,sourceLabel:document.sourceLabel,warnings:document.warnings,seed:document.seed,source:document.source,neutralAnalysis:document.neutralAnalysis,derivedFrom:document.derivedFrom};
+  const pending=path.join(folder,'manifest-'+randomUUID()+'.json');await writeFile(pending,JSON.stringify(meta));const commit=manifestWrites.catch(()=>{}).then(async()=>{if(avatar===document)await rename(pending,path.join(folder,'manifest.json'));});manifestWrites=commit;await commit;return;
+ }
+ const assets:string[]=[];for(const[name,data]of Object.entries(document.assets)){await writeFile(path.join(folder,name),data);assets.push(name);}
  if(document.composition){await writeFile(path.join(folder,'_original.png'),document.composition.original);await writeFile(path.join(folder,'_motion-mask.png'),document.composition.mask);}
- await writeFile(path.join(folder,'manifest.json'),JSON.stringify({rig:document.rig,assets,sourceLabel:document.sourceLabel,warnings:document.warnings,seed:document.seed,source:document.source,regions:document.regions,blinkEnabled:document.blinkEnabled,composition:Boolean(document.composition)}));
+ await writeFile(path.join(folder,'manifest.json'),JSON.stringify({rig:document.rig,assets,sourceLabel:document.sourceLabel,warnings:document.warnings,seed:document.seed,source:document.source,regions:document.regions,blinkEnabled:document.blinkEnabled,neutralAnalysis:document.neutralAnalysis,derivedFrom:document.derivedFrom,composition:Boolean(document.composition)}));
 }
 async function restoreAvatar():Promise<AvatarDocument|null>{
  try{
- const folder=path.join(app.getPath('userData'),'prepared-avatar');
- const raw=await readFile(path.join(folder,'manifest.json'));if(raw.length>350000)return null;
- const meta=JSON.parse(raw.toString()) as {rig:AvatarDocument['rig'];assets:string[];sourceLabel:string;warnings:string[];seed:number;source:AvatarDocument['source'];regions:AvatarDocument['regions'];blinkEnabled:boolean;composition:boolean};
- if(!Array.isArray(meta.assets)||meta.assets.length>32)return null;
- const assets:Record<string,Uint8Array>={};
- for(const name of meta.assets){if(!/^[a-zA-Z0-9_.-]+$/.test(name))return null;assets[name]=await readFile(path.join(folder,name));}
- const doc:AvatarDocument={rig:meta.rig,assets,sourceLabel:meta.sourceLabel,warnings:meta.warnings,seed:meta.seed,source:meta.source,regions:meta.regions,blinkEnabled:meta.blinkEnabled};
- if(meta.composition)doc.composition={original:await readFile(path.join(folder,'_original.png')),mask:await readFile(path.join(folder,'_motion-mask.png'))};
- return validateDocument(doc);
+  const folder=path.join(app.getPath('userData'),'prepared-avatar'),raw=await readFile(path.join(folder,'manifest.json'));if(raw.length>350000)return null;
+  const meta=JSON.parse(raw.toString());
+  if(meta.kind==='clips'){
+   if(typeof meta.bundleFolder!=='string'||!/^motion-[a-f0-9-]{36}$/.test(meta.bundleFolder))return null;
+   const files=[];for(const name of ['motion.json','source.png','idle.png','nod.png','look-left.png','look-right.png']){
+    const file=path.join(folder,meta.bundleFolder,name);if((await stat(file)).size>32*1024*1024)return null;files.push({name,bytes:new Uint8Array(await readFile(file))});
+   }
+   const motionBundle=importMotionBundle(files,{decodePng:decodeMotionPng,expectedSource:meta.source});
+   return validateDocument({kind:'clips',motionBundle,source:meta.source,sourceLabel:meta.sourceLabel,warnings:meta.warnings,seed:meta.seed,neutralAnalysis:meta.neutralAnalysis,...(meta.derivedFrom?{derivedFrom:meta.derivedFrom}:{})});
+  }
+  if(!Array.isArray(meta.assets)||meta.assets.length>32)return null;
+  const assets:Record<string,Uint8Array>={};for(const name of meta.assets){if(!/^[a-zA-Z0-9_.-]+$/.test(name))return null;assets[name]=await readFile(path.join(folder,name));}
+  const doc:MeshAvatarDocument={rig:meta.rig,assets,sourceLabel:meta.sourceLabel,warnings:meta.warnings,seed:meta.seed,source:meta.source,regions:meta.regions,blinkEnabled:meta.blinkEnabled,...(meta.neutralAnalysis?{neutralAnalysis:meta.neutralAnalysis}:{}),...(meta.derivedFrom?{derivedFrom:meta.derivedFrom}:{})};
+  if(meta.composition)doc.composition={original:await readFile(path.join(folder,'_original.png')),mask:await readFile(path.join(folder,'_motion-mask.png'))};
+  return validateDocument(doc);
  }catch{return null;}
 }
 function secureWindow(win:BrowserWindow):void{
@@ -92,7 +127,9 @@ async function startOutput(requested:OutputSettings):Promise<void>{
  if(stopPromise)await stopPromise;
  if(starting||outputWindow)throw new Error('鏡頭正在處理上一個操作，請稍候。');
  if(!avatar)throw new Error('請先選擇照片，完成預覽。');
- const settings=validateSettings(requested);
+ if(avatar.kind!=='clips')throw new Error('這份舊素材需要重新準備人物動態，請重新選擇照片。');
+ if(!hasCurrentNeutralAnalysis(avatar)||canonicalSource?.needsRepair===true||canonicalSource?.metadata.source_sha256!==avatar.source.source_sha256)throw new Error('照片仍待本機中性表情檢查或主要人像修復，請先完成照片準備。');
+ const settings=validateOutputSettings(requested);motionEpoch=Number(process.hrtime.bigint()/1000n)/1e6;mainWindow?.webContents.send('motion:epoch',motionEpoch);
  const simulate=!app.isPackaged&&process.env.BELKA_SIMULATE==='1';
  const legacy=!app.isPackaged&&process.env.BELKA_CAMERA_BACKEND==='obs';
  let nativeCommand=nativeSetup?.command();
@@ -164,10 +201,12 @@ app.whenReady().then(async()=>{
    try{await access(file);return await net.fetch(pathToFileURL(file).href);}catch{return new Response('Not found',{status:404});}
  });
  avatar=await restoreAvatar();
- if(avatar?.composition)canonicalSource={png:avatar.composition.original,metadata:avatar.source};
- registerAssetWorkflow({getWindow:()=>mainWindow,getSource:()=>{
+ if(avatar){const original=avatarSourcePng(avatar);if(original)canonicalSource={png:original,metadata:avatar.source};}
+ const runtimeRoot=app.isPackaged?path.join(process.resourcesPath,'motion-prepare'):path.join(root,'.cache','liveportrait-proof');
+ motionPreparation=createMotionPreparation({pythonPath:app.isPackaged?path.join(runtimeRoot,'python',process.platform==='win32'?'python.exe':'bin/python3'):path.join(runtimeRoot,'venv',process.platform==='win32'?'Scripts/python.exe':'bin/python3'),scriptPath:app.isPackaged?path.join(runtimeRoot,'tools','bank.py'):path.join(root,'tools','offline-neutral-motion','bank.py'),sourceRoot:path.join(runtimeRoot,'source'),sourceReceipt:path.join(runtimeRoot,'source-receipt.json'),modelsRoot:path.join(runtimeRoot,'models'),workRoot:path.join(app.getPath('userData'),'motion-jobs')});
+ registerAssetWorkflow({getWindow:()=>mainWindow,writeExport:saveUserFile,getSource:()=>{
    if(!canonicalSource)return null;
-   const prepared=avatar?.source.source_sha256===canonicalSource.metadata.source_sha256?avatar:null;
+   const prepared=avatar?.kind!=='clips'&&avatar?.source.source_sha256===canonicalSource.metadata.source_sha256?avatar:null;
    const eyeMask=prepared?.assets['eye-edit-mask.png'];
    return prepared&&eyeMask&&prepared.composition?{...canonicalSource,regions:prepared.regions.map(({region_id,box,polygon})=>({region_id,box,polygon})),masks:{'eye-edit-mask.png':eyeMask,'motion-mask.png':prepared.composition.mask}}:canonicalSource;
  }});
@@ -175,7 +214,7 @@ app.whenReady().then(async()=>{
  ipcMain.handle('clock',event=>{if(event.sender!==mainWindow?.webContents&&event.sender!==outputWindow?.webContents)throw new Error('無效來源');return Number(process.hrtime.bigint()/1000n)/1e6;});
  ipcMain.handle('environment',event=>{fromMain(event);return {platform:process.platform,arch:process.arch,appVersion:app.getVersion(),electronVersion:process.versions.electron,modelsReady:existsSync(path.join(modelRoot,'face_landmarker.task'))&&existsSync(path.join(modelRoot,'selfie_multiclass_256x256.tflite')),helperReady:!app.isPackaged&&(process.env.BELKA_SIMULATE==='1'||process.env.BELKA_CAMERA_BACKEND==='obs')?existsSync(pythonPath)&&existsSync(helperPath):nativeFilesPresent(nativeSetup?.command()??null),cameraBackend:!app.isPackaged&&process.env.BELKA_SIMULATE==='1'?'simulated':nativeSetup?.command()?.backend??null};});
  ipcMain.handle('avatar:restore',event=>{fromMain(event);return avatar;});
- ipcMain.handle('photo:mark-repair',(event,required:unknown)=>{fromMain(event);if(typeof required!=='boolean'||!canonicalSource)throw new Error('請先選擇照片。');canonicalSource={...canonicalSource,goal:required?'photo-repair':'eyelids'};});
+ ipcMain.handle('photo:mark-repair',(event,required:unknown,expectedSourceHash:unknown)=>{fromMain(event);if(typeof required!=='boolean'||!canonicalSource||expectedSourceHash!==canonicalSource.metadata.source_sha256)throw new Error('請先選擇照片。');canonicalSource={...canonicalSource,goal:required||avatar?.kind==='clips'?'photo-repair':'eyelids',needsRepair:required};if(required)avatar=null;});
  ipcMain.handle('photo:select',async event=>{
    fromMain(event);const result=(!app.isPackaged&&process.env.BELKA_TEST_PHOTO)?{canceled:false,filePaths:[path.resolve(process.env.BELKA_TEST_PHOTO)]}:await dialog.showOpenDialog(mainWindow!,{title:'選擇一張清楚的單人頭肩照片',properties:['openFile'],filters:[{name:'照片',extensions:['png','jpg','jpeg','webp']}]});
    const file=result.filePaths[0];if(result.canceled||!file)return null;
@@ -185,20 +224,43 @@ app.whenReady().then(async()=>{
    return {name:path.basename(file),bytes:new Uint8Array(content)};
  });
  ipcMain.handle('photo:cache',async(event,value:unknown)=>{
-   fromMain(event);const data=bytes(value,20*1024*1024),image=nativeImage.createFromBuffer(Buffer.from(data)),size=image.getSize();
+   fromMain(event);const requestGeneration=++canonicalGeneration;const data=bytes(value,20*1024*1024),image=nativeImage.createFromBuffer(Buffer.from(data)),size=image.getSize();
    if(image.isEmpty()||size.width>2048||size.height>2048)throw new Error('整理後的照片尺寸無效，請重新選擇。');
    const hash=createHash('sha256').update(data).digest('hex'),folder=path.join(app.getPath('userData'),'canonical');await mkdir(folder,{recursive:true});await writeFile(path.join(folder,hash+'.png'),data);
+   if(requestGeneration!==canonicalGeneration)throw new Error('照片已取消或更換，未套用過期的分析來源。');
    canonicalSource={png:new Uint8Array(data),metadata:{source_id:'photo-'+hash.slice(0,16),source_sha256:hash,canonical:{width:size.width,height:size.height}}};
    return {hash,width:size.width,height:size.height};
  });
- ipcMain.handle('avatar:set',async(event,document:AvatarDocument)=>{fromMain(event);if(outputWindow||starting)throw new Error('請先停止輸出，再更換照片。');if(canonicalSource&&canonicalSource.metadata.source_sha256!==document.source.source_sha256)throw new Error('照片已更新，請等候目前照片完成準備。');avatar=validateDocument(document);if(avatar.composition)canonicalSource={png:avatar.composition.original,metadata:avatar.source,goal:'eyelids'};await persistAvatar(avatar);});
+ ipcMain.handle('motion:cancel',async event=>{fromMain(event);canonicalGeneration++;await motionPreparation?.cancel();});
+ ipcMain.handle('motion:prepare',async(event,input:MotionPreparationInput)=>{
+  fromMain(event);if(outputWindow||starting)throw new Error('請先停止鏡頭輸出，再準備動態。');
+  const source=canonicalSource;if(!source||source.needsRepair===true||input?.sourceSha256!==source.metadata.source_sha256||input.sourceId!==source.metadata.source_id)throw new Error('照片已更新或仍需修復，請完成目前照片的準備。');
+  if(!motionPreparation)throw new Error('動態準備元件尚未備妥。');
+  const files=await motionPreparation.prepare({png:source.png,landmarks:input.landmarks,sourceId:input.sourceId,sourceSha256:input.sourceSha256,onProgress:progress=>mainWindow?.webContents.send('motion:progress',progress)});
+  if(canonicalSource?.metadata.source_sha256!==source.metadata.source_sha256)throw new Error('照片已更新，未套用上一張照片的動態。');
+  return importMotionBundle(files,{decodePng:decodeMotionPng,expectedSource:source.metadata});
+ });
+ ipcMain.handle('motion:export',async event=>{
+  fromMain(event);const document=avatar;if(document?.kind!=='clips')throw new Error('請先完成照片動態準備。');
+  const selected=await dialog.showSaveDialog(mainWindow!,{title:'儲存可直接匯入的動態包',defaultPath:'Belka-motion.zip',filters:[{name:'Belka 動態工作包',extensions:['zip']}]});if(selected.canceled||!selected.filePath)return null;
+  if(avatar!==document)throw new Error('人物已更新，請重新儲存目前的動態。');
+  const packed=zipSync(Object.fromEntries(motionFiles(document.motionBundle).map(file=>[file.name,file.bytes])),{level:6});await saveUserFile(selected.filePath,packed);return selected.filePath;
+ });
+ ipcMain.handle('motion:import',async event=>{
+  fromMain(event);if(outputWindow||starting)throw new Error('請先停止鏡頭輸出。');
+  const selected=await dialog.showOpenDialog(mainWindow!,{title:'匯入已準備的動態包',properties:['openFile'],filters:[{name:'Belka 動態工作包',extensions:['zip']}]});const file=selected.filePaths[0];if(selected.canceled||!file)return null;
+  if((await stat(file)).size>96*1024*1024)throw new Error('動態工作包超過 96 MB，請重新匯出。');
+  const bundle=importMotionBundle([{name:'motion.zip',bytes:new Uint8Array(await readFile(file))}],{decodePng:decodeMotionPng});
+  canonicalGeneration++;avatar=null;canonicalSource={png:bundle.sourcePng,metadata:bundle.manifest.source,goal:'photo-repair',needsRepair:false};return bundle;
+ });
+ ipcMain.handle('avatar:set',async(event,document:AvatarDocument)=>{fromMain(event);if(outputWindow||starting)throw new Error('請先停止輸出，再更換照片。');if(document.kind!=='clips')throw new Error('舊版素材需要重新準備動態，無法直接套用。');if(canonicalSource&&canonicalSource.metadata.source_sha256!==document.source.source_sha256)throw new Error('照片已更新，請等候目前照片完成準備。');if(!hasCurrentNeutralAnalysis(document))throw new Error('照片尚未完成目前版本的中性表情檢查，請重新分析。');avatar=validateDocument(document);const original=avatarSourcePng(avatar);if(original)canonicalSource={png:original,metadata:avatar.source,goal:avatar.kind==='clips'?'photo-repair':'eyelids',needsRepair:false};const persistence=persistAvatar(avatar);latestPersistence=persistence;await persistence;});
  ipcMain.handle('output:start',async(event,settings:OutputSettings)=>{fromMain(event);await startOutput(settings);});
  ipcMain.handle('output:stop',async event=>{fromMain(event);await stopOutput();});
- ipcMain.handle('output:document',event=>{if(event.sender!==outputWindow?.webContents||!avatar)throw new Error('沒有已準備的人物');return {document:avatar,settings:outputSettings,fps:selectedFps};});
+ ipcMain.handle('output:document',event=>{if(event.sender!==outputWindow?.webContents||!avatar)throw new Error('沒有已準備的人物');return {document:avatar,settings:outputSettings,fps:selectedFps,motionEpoch};});
  ipcMain.on('action',(event,name:unknown)=>{try{fromMain(event);action(name);}catch{/* Ignore untrusted messages. */}});
  ipcMain.handle('shortcuts',(event,mapping:Record<Action,string>|null)=>{
    fromMain(event);globalShortcut.unregisterAll();if(mapping===null)return [];
-   if(typeof mapping!=='object'||Object.keys(mapping).length!==ACTIONS.length)throw new Error('請為五個動作填入快捷鍵。');
+   if(!hasCurrentShortcutKeys(mapping))throw new Error('請為四個動作填入快捷鍵。');
    const failures:string[]=[];
    for(const name of ACTIONS){
      const accelerator=mapping[name];
@@ -213,6 +275,6 @@ app.whenReady().then(async()=>{
  if(process.env.BELKA_SMOKE==='1')console.log('BELKA_APP_READY');
 }).catch(error=>{console.error(error);app.exit(1);});
 app.on('before-quit',event=>{
- globalShortcut.unregisterAll();if(closing)return;event.preventDefault();closing=true;
- void stopOutput().finally(()=>app.quit());
+ globalShortcut.unregisterAll();if(quitReady)return;event.preventDefault();if(closing)return;closing=true;
+ void Promise.allSettled([stopOutput(),motionPreparation?.cancel(),latestPersistence,manifestWrites,...pendingFileWrites]).finally(()=>{quitReady=true;app.quit();});
 });

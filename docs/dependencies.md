@@ -69,3 +69,11 @@
 Mac Camera Extension／producer／host bridge 為依 Apple 官方介面撰寫的自有來源，不嵌入 OBS 的識別碼或二進位。正式 Mac 散布仍需有效的同團隊簽章、profile、公證與實機驗收，不能由 Windows ZIP 的結構檢查代替。
 
 前述第 3–5 節只記錄舊 OBS 原型及其保留的候選 ZIP。新原生套件的授權與輸入以個別封裝收據為準；專案自身授權仍待作者指定。
+
+## 2026-12-05 本機人像備料
+
+第一版候選的預設真人動態改由固定 LivePortrait core 一次性生成。官方來源固定 `9b294b3d0536135442ea73cb01e6cb3ca7029dd3`，五個人像權重固定 KlingTeam revision `82a4fa6735ca58432b6ce39301b4b9ee066dea47`、總計 522,320,239 bytes。只使用 MIT core／該五個官方人像權重；不提供或初始化 InsightFace、203 landmark、XPose、Gradio 或付費服務。定位沿用 MediaPipe 478 點，眼部比例適配的自然度以實際照片及片段判斷。
+
+Windows 隔離 CPU runtime 的每個官方 Python／wheel／CRT 來源、大小與 SHA 固定於 `tools/motion-runtime-artifacts.json`。包含 CPython 3.11.18、CPU PyTorch 2.14.1+cpu、NumPy 1.26.4、OpenCV 4.10 與必要相依；各套件及內含第三方授權分別保留，不概括標為 MIT。Microsoft CRT 從已授權 VS BuildTools 的可重散布目錄取得，保留官方授權、檔案 hash 及簽章來源。沒有把 System32 任意 DLL 或原有 pyvirtualcam runtime 混入。
+
+`tools/prepare-motion-runtime.py` 以全新目錄建置，實際 CPU 神經影格成功且 CUDA build 為 null 才產生 RUNTIME.json；封裝再核對全部實際檔案及五個 worker 來源 SHA。使用者照片、產生影格與私人快取不進 repo；一般播放不需這個 Python runtime。Mac runtime 不能以 Windows 的 CPU 測試宣稱通過。

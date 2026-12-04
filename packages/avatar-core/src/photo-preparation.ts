@@ -1,6 +1,8 @@
 import { FaceLandmarker, FilesetResolver, ImageSegmenter, type NormalizedLandmark } from '@mediapipe/tasks-vision';
 import { parseRig, type Eye, type Point, type Rig } from 'mesh-avatar';
 import type { RegionId } from './asset-plan';
+import { assessSourceExpression, PhotoExpressionRepairError, type SourceExpressionAssessment } from './source-expression.js';
+export { assessSourceExpression, PhotoExpressionRepairError, type SourceExpressionAssessment } from './source-expression.js';
 
 export interface PhotoPreparationOptions {
   faceModelUrl: string;
@@ -18,7 +20,27 @@ export interface PhotoRegion {
   readonly occluded: false;
 }
 
+async function detectSourceFace(source: HTMLCanvasElement, vision: Awaited<ReturnType<typeof FilesetResolver.forVisionTasks>>, faceModelUrl: string): Promise<{ face: NormalizedLandmark[]; expression: SourceExpressionAssessment }> {
+  const detector = await FaceLandmarker.createFromOptions(vision, { baseOptions: { modelAssetPath: faceModelUrl, delegate: 'CPU' }, runningMode: 'IMAGE', numFaces: 2, minFaceDetectionConfidence: 0.6, minFacePresenceConfidence: 0.6, outputFaceBlendshapes: true, outputFacialTransformationMatrixes: false });
+  try {
+    const result = detector.detect(source);
+    if (result.faceLandmarks.length === 0) throw new Error('沒有找到清楚的人臉，請換一張正面、雙眼與嘴巴清楚的頭肩照。');
+    if (result.faceLandmarks.length !== 1) throw new Error('照片中有多張人臉，請裁切或換成只有一人的照片。');
+    const expression = assessSourceExpression(result.faceBlendshapes[0]?.categories ?? []);
+    if (expression.requiresRepair) throw new PhotoExpressionRepairError(expression);
+    return { face: result.faceLandmarks[0]!, expression };
+  } finally { detector.close(); }
+}
+/** Recheck cached pixels without rebuilding or replacing the saved rig, source, or generated eye patch. */
+export async function inspectPhotoExpression(source: HTMLCanvasElement, options: Pick<PhotoPreparationOptions, 'faceModelUrl' | 'wasmRoot'>): Promise<SourceExpressionAssessment> {
+  const vision = await FilesetResolver.forVisionTasks(options.wasmRoot);
+  return (await detectSourceFace(source, vision, options.faceModelUrl)).expression;
+}
+
 export interface PreparedPhoto {
+  readonly expression: SourceExpressionAssessment;
+  /** A copy of the same detection in original normalized x/y/z coordinates; no second detector run. */
+  readonly landmarks: readonly Readonly<NormalizedLandmark>[];
   readonly rig: Rig;
   readonly assets: Record<string, string>;
   readonly regions: readonly PhotoRegion[];
@@ -197,14 +219,8 @@ export async function preparePhoto(source: HTMLCanvasElement, options: PhotoPrep
   const original = context(source).getImageData(0, 0, width, height);
   options.onProgress?.('正在定位照片中的五官…');
   const vision = await FilesetResolver.forVisionTasks(options.wasmRoot);
-  const detector = await FaceLandmarker.createFromOptions(vision, { baseOptions: { modelAssetPath: options.faceModelUrl, delegate: 'CPU' }, runningMode: 'IMAGE', numFaces: 2, minFaceDetectionConfidence: 0.6, minFacePresenceConfidence: 0.6, outputFaceBlendshapes: false, outputFacialTransformationMatrixes: false });
-  let rig: Rig;
-  try {
-    const faces = detector.detect(source).faceLandmarks;
-    if (faces.length === 0) throw new Error('沒有找到清楚的人臉，請換一張正面、雙眼與嘴巴清楚的頭肩照。');
-    if (faces.length !== 1) throw new Error('照片中有多張人臉，請裁切或換成只有一人的照片。');
-    rig = landmarksToRig(faces[0]!, width, height);
-  } finally { detector.close(); }
+  const detected = await detectSourceFace(source, vision, options.faceModelUrl);
+  const rig = landmarksToRig(detected.face, width, height);
   options.onProgress?.('正在分離人物與背景…');
   const segmenter = await ImageSegmenter.createFromOptions(vision, { baseOptions: { modelAssetPath: options.segmentationModelUrl, delegate: 'CPU' }, runningMode: 'IMAGE', outputCategoryMask: false, outputConfidenceMasks: true });
   const base = new ImageData(new Uint8ClampedArray(original.data), width, height);
@@ -282,6 +298,6 @@ export async function preparePhoto(source: HTMLCanvasElement, options: PhotoPrep
     for (const [name, canvas] of Object.entries(images)) assets[name] = URL.createObjectURL(await canvasBlob(canvas));
     assets['layers.json'] = URL.createObjectURL(new Blob([JSON.stringify({ version: 1, size: [width, height], build: cacheKey, layers: rectangles, eyes: rig.eyes.map(({ x0, x1, top, bot }) => ({ x0, x1, top, bot })) })], { type: 'application/json' }));
     let released = false;
-    return { rig, assets, regions, warnings, composition: { mode: 'original-background-fixed-mask', sourceUrl: assets['source-background.png']!, motionMaskUrl: assets['stationary-motion-mask.png']!, width, height }, sourceSha256, cacheKey, capabilities: { blink, mouthOpen: false, gaze: true, nod: true }, metrics: { width, height, personCoverage: coverage, faceCount: 1 }, release() { if (released) return; released = true; for (const url of Object.values(assets)) URL.revokeObjectURL(url); } };
+    return { expression: detected.expression, landmarks: detected.face.map(landmark => ({ ...landmark })), rig, assets, regions, warnings, composition: { mode: 'original-background-fixed-mask', sourceUrl: assets['source-background.png']!, motionMaskUrl: assets['stationary-motion-mask.png']!, width, height }, sourceSha256, cacheKey, capabilities: { blink, mouthOpen: false, gaze: true, nod: true }, metrics: { width, height, personCoverage: coverage, faceCount: 1 }, release() { if (released) return; released = true; for (const url of Object.values(assets)) URL.revokeObjectURL(url); } };
   } catch (error) { for (const url of Object.values(assets)) URL.revokeObjectURL(url); throw error; }
 }

@@ -9,6 +9,7 @@ import {
 export type { GeneratedInputs } from '../../packages/avatar-core/src/prepared-bundle.js';
 
 export interface AssetWorkflowOptions {
+  writeExport?: (file:string,bytes:Uint8Array)=>Promise<void>;
   getWindow: () => BrowserWindow | null;
   getSource: () => WorkflowSource | null;
 }
@@ -79,7 +80,7 @@ export function registerAssetWorkflow(options: AssetWorkflowOptions): () => void
       const imported = importPreparedInputs(files, source, decodeImage, label);
       stillCurrent(source);
       lastImportIssue = undefined;
-      return imported;
+      return Object.assign(imported, { originalSource: { ...source.metadata, canonical: { ...source.metadata.canonical } } });
     } catch (error) { rememberIssue(source, error); throw error; }
   };
   ipcMain.handle('assets:report-issue', (event, issue: unknown) => {
@@ -113,7 +114,7 @@ export function registerAssetWorkflow(options: AssetWorkflowOptions): () => void
     if (result.canceled || !result.filePath) return null;
     // Freeze the selected source throughout the dialog; old packages remain bound to that exact source.
     const bytes = buildAssetWorkpack(source, decodeImage);
-    await writeFile(result.filePath, bytes);
+    await (options.writeExport ?? writeFile)(result.filePath, bytes);
     return basename(result.filePath);
   });
   ipcMain.handle('assets:import', async event => {

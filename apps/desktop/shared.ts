@@ -1,24 +1,77 @@
+import type { MotionBundle } from '../../packages/avatar-core/src/motion-bundle.js';
 import type { Rig } from 'mesh-avatar';
 import type { PhotoRegion } from '../../packages/avatar-core/src/photo-preparation.js';
-export const ACTIONS=['nod','smile','look-left','look-right','neutral'] as const;
+import { isCurrentSourceExpressionAssessment, type SourceExpressionAssessment } from '../../packages/avatar-core/src/source-expression.js';
+import { MOTION_ACTIONS } from '../../packages/avatar-core/src/motion-controller.js';
+export const ACTIONS=MOTION_ACTIONS;
 export type Action=typeof ACTIONS[number];
+export function hasCurrentShortcutKeys(value:unknown):boolean{
+ if(!value||typeof value!=='object'||Array.isArray(value))return false;
+ const keys=Object.keys(value).filter(name=>name!=='smile'); // Ignore only the removed legacy action.
+ return keys.length===ACTIONS.length&&ACTIONS.every(name=>Object.hasOwn(value,name));
+}
+export function restoreShortcutMapping(value:unknown):Record<Action,string>{
+ const prefix='CommandOrControl+Alt+',defaults=Object.fromEntries(ACTIONS.map((name,index)=>[name,prefix+(index+1)])) as Record<Action,string>;
+ if(!value||typeof value!=='object'||Array.isArray(value))return defaults;
+ const stored=value as Record<string,unknown>,legacy=['nod','smile','look-left','look-right','neutral'];
+ if(legacy.every((name,index)=>stored[name]===prefix+(index+1)))return defaults;
+ for(const name of ACTIONS){const accelerator=stored[name];if(typeof accelerator==='string'&&accelerator.trim()&&accelerator.length<=80)defaults[name]=accelerator;}
+ return defaults;
+}
 export type Quality='economy'|'standard'|'clear';
-export const PRESETS={economy:{width:320,height:180,fps:10,min:7,max:12},standard:{width:640,height:360,fps:15,min:10,max:18},clear:{width:1280,height:720,fps:24,min:18,max:24}} as const;
+export const DEFAULT_QUALITY:Quality='economy';
+export const MIN_OUTPUT_FPS=4,MAX_OUTPUT_FPS=24;
+export const PRESETS={economy:{width:320,height:180,fps:6,min:4,max:8},standard:{width:640,height:360,fps:8,min:6,max:11},clear:{width:1280,height:720,fps:13,min:10,max:16}} as const;
 export interface OutputSettings {quality:Quality;bufferMs:0|100|200;fpsMin:number;fpsMax:number}
+export const DEFAULT_OUTPUT_SETTINGS:Readonly<OutputSettings>=Object.freeze({quality:DEFAULT_QUALITY,bufferMs:0,fpsMin:PRESETS[DEFAULT_QUALITY].min,fpsMax:PRESETS[DEFAULT_QUALITY].max});
+export function validateOutputSettings(value:OutputSettings):OutputSettings{
+ if(!value||!Object.hasOwn(PRESETS,value.quality)||![0,100,200].includes(value.bufferMs))throw new Error('請選擇有效的畫質與影像緩衝。');
+ if(!Number.isInteger(value.fpsMin)||!Number.isInteger(value.fpsMax)||value.fpsMin<MIN_OUTPUT_FPS||value.fpsMax>MAX_OUTPUT_FPS||value.fpsMin>value.fpsMax)throw new Error('更新率範圍須介於 4–24 FPS，且下限不可超過上限。');
+ return {quality:value.quality,bufferMs:value.bufferMs,fpsMin:value.fpsMin,fpsMax:value.fpsMax};
+}
+/** A stable pre-output preview rate within the user's range; output chooses independently on each start. */
+export function previewConfiguration(value:OutputSettings):{width:number;height:number;fps:number}{
+ const settings=validateOutputSettings(value),preset=PRESETS[settings.quality];
+ return {width:preset.width,height:preset.height,fps:Math.min(settings.fpsMax,Math.max(settings.fpsMin,preset.fps))};
+}
 export interface SourceMetadata {source_id:string;source_sha256:string;canonical:{width:number;height:number}}
-export interface AvatarDocument {rig:Rig;assets:Record<string,Uint8Array>;sourceLabel:string;warnings:string[];seed:number;blinkEnabled:boolean;source:SourceMetadata;regions:readonly PhotoRegion[];composition?:{original:Uint8Array;mask:Uint8Array}}
+export function isSourceMetadata(value:unknown):value is SourceMetadata{
+ if(!value||typeof value!=='object')return false;
+ const source=value as SourceMetadata;
+ return typeof source.source_id==='string'&&/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(source.source_id)
+  &&typeof source.source_sha256==='string'&&/^[a-f0-9]{64}$/.test(source.source_sha256)
+  &&Boolean(source.canonical)&&[source.canonical.width,source.canonical.height].every(size=>Number.isInteger(size)&&size>=1&&size<=16384);
+}
+export interface NeutralAnalysis {source_sha256:string;assessment:SourceExpressionAssessment}
+/** Analysis completed is distinct from human acceptance of expression, identity and motion. */
+export function hasCurrentNeutralAnalysis(value:{source:SourceMetadata;neutralAnalysis?:NeutralAnalysis}):boolean{
+ if(!value||!isSourceMetadata(value.source))return false;
+ const review=value.neutralAnalysis,assessment=review?.assessment;
+ return Boolean(review&&review.source_sha256===value.source.source_sha256
+  &&isCurrentSourceExpressionAssessment(assessment)&&assessment.requiresRepair===false);
+}
+interface AvatarBase {neutralAnalysis?:NeutralAnalysis;derivedFrom?:SourceMetadata;sourceLabel:string;warnings:string[];seed:number;source:SourceMetadata}
+export interface MeshAvatarDocument extends AvatarBase {kind?:'mesh';rig:Rig;assets:Record<string,Uint8Array>;blinkEnabled:boolean;regions:readonly PhotoRegion[];composition?:{original:Uint8Array;mask:Uint8Array}}
+export interface ClipAvatarDocument extends AvatarBase {kind:'clips';motionBundle:MotionBundle}
+export type AvatarDocument=MeshAvatarDocument|ClipAvatarDocument;
+export function avatarSourcePng(document:AvatarDocument):Uint8Array|undefined{return document.kind==='clips'?document.motionBundle.sourcePng:document.composition?.original;}
+export interface MotionProgress {event?:string;stage?:string;message?:string;progress?:number;phase?:string;clip?:string;frame?:number;total?:number;completed?:number;estimatedRemainingSeconds?:number}
+export interface MotionPreparationInput {landmarks:readonly Readonly<{x:number;y:number;z:number}>[];sourceSha256:string;sourceId:string}
+
 export interface SelectedPhoto {name:string;bytes:Uint8Array}
-export interface GeneratedInputs {portrait?:Uint8Array;person?:Uint8Array;background?:Uint8Array;closedEyes?:Uint8Array;sourceLabel:string;warnings:string[]}
+export interface GeneratedInputs {originalSource?:SourceMetadata;portrait?:Uint8Array;person?:Uint8Array;background?:Uint8Array;closedEyes?:Uint8Array;sourceLabel:string;warnings:string[]}
 export interface Environment {platform:string;arch:string;appVersion:string;electronVersion:string;modelsReady:boolean;helperReady:boolean;cameraBackend:'native-mf'|'native-cmio'|'simulated'|null}
 export interface OutputStatus {state:'stopped'|'starting'|'sending'|'stopping'|'error';message:string;details?:unknown}
 export type SetupSnapshot=import('./camera-backend.js').CameraSetupSnapshot;
 export interface BelkaBridge {
  environment():Promise<Environment>;clock():Promise<number>;restoreAvatar():Promise<AvatarDocument|null>;
- selectPhoto():Promise<SelectedPhoto|null>;markPhotoNeedsRepair(required:boolean):Promise<void>;saveCanonical(bytes:Uint8Array):Promise<{hash:string;width:number;height:number}>;
+ prepareMotion(input:MotionPreparationInput):Promise<MotionBundle>;cancelMotion():Promise<void>;onMotionProgress(listener:(progress:MotionProgress)=>void):()=>void;importMotionPackage():Promise<MotionBundle|null>;exportMotionPackage():Promise<string|null>;
+ selectPhoto():Promise<SelectedPhoto|null>;markPhotoNeedsRepair(required:boolean,sourceSha256:string):Promise<void>;saveCanonical(bytes:Uint8Array):Promise<{hash:string;width:number;height:number}>;
  setAvatar(document:AvatarDocument):Promise<void>;startOutput(settings:OutputSettings):Promise<void>;stopOutput():Promise<void>;
  action(action:Action):void;onAction(listener:(action:Action,atSeconds:number)=>void):()=>void;
+ onMotionEpoch(listener:(atSeconds:number)=>void):()=>void;
  onOutputStatus(listener:(status:OutputStatus)=>void):()=>void;configureShortcuts(mapping:Record<Action,string>|null):Promise<string[]>;
- setupStatus():Promise<SetupSnapshot>;launchSetup():Promise<SetupSnapshot>;onSetupProgress(listener:(snapshot:SetupSnapshot)=>void):()=>void;getOutputDocument():Promise<{document:AvatarDocument;settings:OutputSettings;fps:number}>;
+ setupStatus():Promise<SetupSnapshot>;launchSetup():Promise<SetupSnapshot>;onSetupProgress(listener:(snapshot:SetupSnapshot)=>void):()=>void;getOutputDocument():Promise<{document:AvatarDocument;settings:OutputSettings;fps:number;motionEpoch:number}>;
  outputReady():void;outputError(message:string):void;
  reportAssetIssue(issue:'generated-alignment'|'closed-eyes-not-closed'):Promise<string>;copyInstructions():Promise<void>;exportWorkPackage():Promise<string|null>;importWorkPackage():Promise<GeneratedInputs|null>;
  importAssetFiles(files:readonly{name:string;bytes:Uint8Array}[]):Promise<GeneratedInputs>;

@@ -75,3 +75,15 @@ avatar 素材快取鍵包含 canonical source hash、模型版本、rig 版本�
 - [LivePortrait](https://github.com/KlingAIResearch/LivePortrait)／[授權](https://github.com/KlingAIResearch/LivePortrait/blob/main/LICENSE)／[MediaPipe 替代分支](https://github.com/kijai/ComfyUI-LivePortraitKJ)
 
 以上來源用於確認候選元件能力；版本變更與本專案整合結果需於施工紀錄更新。
+
+## 8. 2026-12-05 真人動態路徑修訂
+
+使用者退回舊 Mesh Avatar 的固定內側遮罩效果及 NASA 笑容素材。預設改為一次性 LivePortrait 人像備料，再播放有界 PNG 圖集；舊 mesh 資料保留作歷史快取，主程序拒絕直接輸出，沒有失敗時默默回退的路徑。
+
+本機選圖與同次 MediaPipe 478 點 → 中性表情強訊號修復引導 → 固定 Python worker → 官方五個人像模型 → source-bound 的四動作圖集包 → 純 Canvas 按單調時間取格 → 原有 BVC1／原生鏡頭。一般播放不載入 Python／PyTorch；一次性準備提供 CPU 路徑及進度／取消，不把有 NVIDIA GPU 作為使用前提。
+
+source.png、motion.json、idle／nod／look-left／look-right.png 共六檔，逐項驗來源 SHA、實際 PNG、RGBA8 共用中性錨點、未用格及總解碼預算。每次輸出共用同一 clock epoch，開始／停止過渡時阻擋動作，最新意圖取代舊意圖；回中性選最近端點且不積累佇列。資料驗證與實際外觀仍是不同驗收。
+
+第一個動態包內部為 320×180／12 FPS；原生輸出每次獨立抽選 4–8 FPS。更大的輸出格式目前只放大同一份低解析素材。使用者退回較長的眨眼，對 250 ms／12 FPS 最多一格全閉眼的短試作回覆「好多了」；新候選採該短節奏，未宣稱所有照片的自然度已通過。
+
+Windows CPU 備料 runtime 與原生通路分開封裝並核對實際 CPU 神經影格。Mac 的實際編譯／簽章／真機驗收仍未完成；使用者要求零額外付款，不能假設 GitHub 額度免費或啟動任何遠端費用。

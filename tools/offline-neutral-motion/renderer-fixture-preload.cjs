@@ -1,0 +1,31 @@
+const {contextBridge,ipcRenderer}=require('electron');
+const data=ipcRenderer.sendSync('fixture:init');
+let time=data.epoch;
+const calls=[],listeners={action:[],epoch:[],status:[],motion:[],setup:[]};
+const log=(name,details)=>calls.push({name,time,...details});
+const listen=(kind,fn)=>{listeners[kind].push(fn);return()=>{listeners[kind]=listeners[kind].filter(x=>x!==fn);};};
+const forbidden=name=>async()=>{log(name,{forbidden:true});throw new Error('Offline fixture forbids '+name);};
+const setup={state:'unsupported',backend:null,cameraName:'OFFLINE FIXTURE',message:'Offline renderer fixture: camera unavailable',canInstall:false};
+const bridge={
+ environment:async()=>({platform:process.platform,arch:process.arch,appVersion:'offline-renderer-fixture',electronVersion:process.versions.electron,modelsReady:true,helperReady:false,cameraBackend:null}),
+ clock:async()=>time,restoreAvatar:async()=>{log('restoreAvatar');return data.document;},
+ prepareMotion:forbidden('prepareMotion'),cancelMotion:forbidden('cancelMotion'),onMotionProgress:fn=>listen('motion',fn),importMotionPackage:forbidden('importMotionPackage'),
+ exportMotionPackage:async()=>{log('exportMotionPackage',{mocked:true});return null;},selectPhoto:forbidden('selectPhoto'),markPhotoNeedsRepair:forbidden('markPhotoNeedsRepair'),saveCanonical:forbidden('saveCanonical'),
+ setAvatar:async doc=>{log('setAvatar',{kind:doc.kind,sourceSha256:doc.source.source_sha256,neutralAnalysis:doc.neutralAnalysis});},
+ startOutput:async settings=>{log('startOutput',{settings,mocked:true});for(const fn of listeners.status)fn({state:'sending',message:'MOCK ONLY',details:{targetFps:settings.fpsMin}});},
+ stopOutput:async()=>{log('stopOutput',{mocked:true});for(const fn of listeners.status)fn({state:'stopped',message:'MOCK ONLY'});},
+ action:name=>{log('action',{action:name});for(const fn of listeners.action)fn(name,time);},onAction:fn=>listen('action',fn),
+ onMotionEpoch:fn=>{const off=listen('epoch',fn);fn(data.epoch);return off;},onOutputStatus:fn=>listen('status',fn),
+ configureShortcuts:async mapping=>{log('configureShortcuts',{mapping,osRegistration:false});return[];},
+ setupStatus:async()=>{log('setupStatus',{mocked:true});return setup;},launchSetup:forbidden('launchSetup'),onSetupProgress:fn=>listen('setup',fn),
+ getOutputDocument:async()=>{log('getOutputDocument');return{document:data.document,settings:{quality:'economy',bufferMs:0,fpsMin:4,fpsMax:8},fps:8,motionEpoch:data.epoch};},
+ outputReady:()=>log('outputReady'),outputError:message=>log('outputError',{message}),
+ reportAssetIssue:forbidden('reportAssetIssue'),copyInstructions:forbidden('copyInstructions'),exportWorkPackage:forbidden('exportWorkPackage'),importWorkPackage:forbidden('importWorkPackage'),importAssetFiles:forbidden('importAssetFiles')
+};
+contextBridge.exposeInMainWorld('belka',bridge);
+contextBridge.exposeInMainWorld('__fixtureBridge',{
+ info:()=>({epoch:data.epoch,atlasHashes:data.atlasHashes}),setTime:t=>{time=t;},
+ emitEpoch:t=>{time=t;for(const fn of listeners.epoch)fn(t);log('epoch',{at:t});},
+ emitAction:name=>{for(const fn of listeners.action)fn(name,time);log('bridgeAction',{action:name});},
+ state:()=>({calls:[...calls],listenerCounts:Object.fromEntries(Object.entries(listeners).map(([k,v])=>[k,v.length]))})
+});
