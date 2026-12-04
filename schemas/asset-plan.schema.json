@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:belka-avatar-cam:asset-plan:1.0.0",
+  "title": "Belka Avatar Cam preparation asset plan",
+  "description": "準備階段的 AI 素材規劃回覆契約；不包含 avatar rig、偵測座標、素材檔案或素材完成證明。",
+  "$comment": "呼叫端另須驗證鎖定來源欄位等值、asset_id 跨項唯一、region_id 存在及幾何已確認。JSON Schema 通過不代表規劃內容正確或 PNG 已生成。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source_id",
+    "source_sha256",
+    "canonical",
+    "status",
+    "motion_profile",
+    "asset_requests",
+    "review_reasons"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "description": "由呼叫端提供的鎖定來源識別碼，回覆必須逐字保留。"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "由呼叫端計算的 canonical 圖片檔案位元組 SHA-256；回覆必須逐字保留。"
+    },
+    "canonical": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384,
+          "description": "由呼叫端解碼 canonical 圖片取得的鎖定像素寬度。"
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384,
+          "description": "由呼叫端解碼 canonical 圖片取得的鎖定像素高度。"
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ready", "needs_assets", "needs_review"],
+      "description": "ready 僅表示本次準備規劃沒有待補素材或待審事項，不代表 avatar 已可輸出。"
+    },
+    "motion_profile": {
+      "const": "subtle"
+    },
+    "asset_requests": {
+      "type": "array",
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/asset_request"
+      },
+      "description": "待準備素材的清單。每個區域至多一項；列入清單僅表示需要素材，不表示已產生檔案。"
+    },
+    "review_reasons": {
+      "type": "array",
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "unknown_geometry",
+          "low_confidence_region",
+          "missing_region",
+          "occluded_region",
+          "multiple_faces",
+          "unsupported_source"
+        ]
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {"const": "ready"}
+        },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "asset_requests": {"maxItems": 0},
+          "review_reasons": {"maxItems": 0}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {"const": "needs_assets"}
+        },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "asset_requests": {"minItems": 1},
+          "review_reasons": {"maxItems": 0}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {"const": "needs_review"}
+        },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "review_reasons": {"minItems": 1}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "asset_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["asset_id", "kind", "region_id"],
+      "properties": {
+        "asset_id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^asset_[a-z0-9]+(?:_[a-z0-9]+)*$",
+          "description": "本計畫內唯一的素材請求識別碼；不含檔名、路徑或副檔名。"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["closed_eye", "mouth_open_small", "background_fill"]
+        },
+        "region_id": {
+          "type": "string",
+          "enum": ["eye_image_left", "eye_image_right", "mouth", "background_gap"],
+          "description": "固定區域識別碼；image_left／image_right 指 canonical 圖片中的畫面左右。"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {"const": "closed_eye"}
+            },
+            "required": ["kind"]
+          },
+          "then": {
+            "properties": {
+              "region_id": {"enum": ["eye_image_left", "eye_image_right"]}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {"const": "mouth_open_small"}
+            },
+            "required": ["kind"]
+          },
+          "then": {
+            "properties": {
+              "region_id": {"const": "mouth"}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {"const": "background_fill"}
+            },
+            "required": ["kind"]
+          },
+          "then": {
+            "properties": {
+              "region_id": {"const": "background_gap"}
+            }
+          }
+        }
+      ]
+    }
+  }
+}
