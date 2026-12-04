@@ -114,3 +114,17 @@ Mac 的編譯、簽章／公證、真機與兩種 CPU 的會議接收驗證須�
 隔離 renderer 最終 280／280：`artifacts/local/neutral-motion-proof/renderer-final-20261204T180741Z/evidence.json`。實際 renderer SHA256 `a761e7beb66fb535d2e421b7c8a3dcbd36773f6b89cc209934f90b2f281b69d7`；包含 258 個 canvas 實際像素樣本、四動作、4／8 FPS 等時、epoch 同步及匯出按鈕到 mock bridge。建立的是隱藏測試頁，沒有載入產品 main，沒有操作桌面、真實鏡頭或 Webex；AdGuard 注入的四次外連與 background-sync 權限均被拒絕，原失敗斷言紀錄保留。實際主程序與真實排程吞吐仍需另驗。
 
 CPU 封裝函式已通過 12,543 檔實際驗證與獨立來源審查；7 項小型邊界 fixture 修正後通過（原 GPU DLL 漏拒失敗保留）。匯出改為同目錄暫存完成後再取代，退出等待持久化及匯出，重複 quit 不繞過清理；取消／來源修復操作均綁定目前照片，原始照片與歷史素材保留。
+
+## 11. dev.3 Windows 真正封裝候選與待恢復的鏡頭檢查
+
+乾淨 worktree 來源為 `561b24fc5cf6269e30374bfcb02d1f4c15d9ad61`；型別、102 項 Node、建置重跑通過。因 node_modules junction 的 esbuild 註解路徑及 CRLF，clean renderer bytes 與原 ROOT build 不同，已實際重驗，不假設 byte 等價：`478046ff76da260c9ee1ce8108cd5ac5c51b13224b7a9a5dca1135fa5643b649`，280／280 通過。證據 `.cache/deliver-dev3-561b24f/artifacts/local/neutral-motion-proof/renderer-final-20261204T183932Z/evidence.json`。
+
+ZIP：`release/belka-avatar-cam-0.1.0-dev.3-native-20261204T184138Z-win32-x64.zip`，938,405,536 bytes，SHA256 `61ae4fc3cd332d27a6cee1d35f57b8f825f7ca59805c0050b86d3664c27c1cf8`，完整解壓 1,824,623,368 bytes。來源 snapshot SHA `e625fc6e9db26bb2d550386d662ad5023b3f2a7db7606b4aa200a22b2e216897`，包含 172 檔來源，沒有私人照片／模型二進位；實際 source bytes 對 clean working tree 相符，依 Git attributes 換行正規化後亦對 commit OID 相符。
+
+獨立 ZIP 稽核通過、0 failures：`artifacts/local/windows-zip-audit/audit-20261204T184845Z/evidence.json`。12,543 runtime 檔、五 worker、全部 dist、固定原生元件、官方 Electron／模型／授權均核對；沒有 OBS、pyvirtualcam 或 CUDA DLL。稽核未執行 App／installer／鏡頭。原 ZIP 內舊英文 camera 後綴指引差異已記為已知限制，實際選擇仍以前綴「Belka Avatar Cam」及 GUI 為準；外部說明 `release/START-DEV3-20261204T184138Z.md` 已對齊。
+
+候選已全新解壓至 `.cache/v3-review/`，未因此啟動 App。`tools/native-motion-consumer-proof.mjs` 已準備真 short-B clips profile，未預填 neutralAnalysis，以便真正啟動後重新分析來源。預設／`--preflight` 只讀、不執行 broker；`--prepare-profile` 只準備檔案；只有 `--execute` 會啟動已稽核候選與 exact Belka 軟體鏡頭，audio=false、沒有裝置 fallback，也不開 Webex。
+
+使用者先前以 Escape 停止電腦操作；已重新詢問是否恢復限定軟體鏡頭的本機接收測試，**新同意尚未收到，所以未 execute**。預備檢查 8／8、清理純 mock 三情境與獨立 guard review 通過。原生 media type 的協商容器仍為 30 FPS，工具必分別記錄 container／callback、producer 4／8 FPS、內容更新／重複與 source ACK，不會把容器 30 說成 OS 4／8。
+
+目前狀態仍是 Windows 驗收候選，並非完整 Windows／Mac 首版交付。Mac 實際 SDK 編譯、CPU 推論、完整 bundle／簽章公證、啟用及會議接收缺少可用且零新增付款的 Mac／既有團隊資源；沒有啟動任何付費遠端 job，也不要求一般同學各自購買開發者會員。
