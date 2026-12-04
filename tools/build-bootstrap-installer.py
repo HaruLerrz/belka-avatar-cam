@@ -197,7 +197,7 @@ def selftest_package():
     stub = fixture / 'stub.exe'
     compiled = compile_stub(stub, selftest=True)
     contents = [('Belka Avatar Cam.exe', b'MZ tiny non-executable fixture\n'), ('resources/fixture.txt', b'tiny local fixture\n')]
-    def create(name, *, entries=None, mutate=None):
+    def create(name, *, entries=None, mutate=None, manifest_entries=None):
         rows = entries if entries is not None else contents
         archive = fixture / (name + '.zip')
         class StreamingSink:
@@ -228,7 +228,7 @@ def selftest_package():
             with archive.open('r+b') as changed:
                 changed.seek(30)
                 changed.write(b'X')
-        manifest_rows = [{'path': path, 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()} for path, data in contents]
+        manifest_rows = [{'path': path, 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()} for path, data in (manifest_entries if manifest_entries is not None else contents)]
         manifest = {'schemaVersion': 1, 'kind': 'belka-bootstrap-setup-v1', 'version': '0.1.0-dev.4', 'target': 'win32-x64', 'rootPrefix': PREFIX, 'executable': 'Belka Avatar Cam.exe',
             'payloadBytes': archive.stat().st_size, 'payloadSha256': digest(archive), 'expandedBytes': sum(row['bytes'] for row in manifest_rows), **FIRST_USE, 'files': manifest_rows}
         if mutate:
@@ -237,6 +237,8 @@ def selftest_package():
         append_bundle(stub, archive, manifest, bundle)
         return bundle
     create('good')
+    long_rows = contents + [('resources/runtime-bootstrap/assets/licenses/wheels/opencv-python-headless/c9025a9fcfa511d5-haarcascade_license_plate_rus_16stages.xml', b'tiny long-path license\n')]
+    create('long-license', entries=long_rows, manifest_entries=long_rows)
     create('traversal', entries=[contents[0], ('../outside.txt', contents[1][1])])
     create('symlink')
     create('duplicate', entries=contents + [('BELKA AVATAR CAM.EXE', b'other')])
