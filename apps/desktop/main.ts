@@ -499,7 +499,16 @@ app.whenReady().then(async()=>{
   const bundle=importMotionBundle([{name:'motion.zip',bytes:new Uint8Array(await readFile(file))}],{decodePng:decodeMotionPng});
   canonicalGeneration++;speakingSince=null;avatar=null;motionReuseCandidate=bundle;canonicalSource={png:bundle.sourcePng,metadata:bundle.manifest.source,goal:'photo-repair',needsRepair:false};return bundle;
  });
- ipcMain.handle('avatar:set',async(event,document:AvatarDocument)=>{fromMain(event);if(componentStorageBusy||componentInstallBusy||outputWindow||starting)throw new Error('請先停止輸出，再更換照片。');if(document.kind!=='clips')throw new Error('舊版素材需要重新準備動態，無法直接套用。');if(canonicalSource&&canonicalSource.metadata.source_sha256!==document.source.source_sha256)throw new Error('照片已更新，請等候目前照片完成準備。');if(!hasCurrentNeutralAnalysis(document))throw new Error('照片尚未完成目前版本的中性表情檢查，請重新分析。');releasePuppet(undefined,true);bodyState=null;bodyRendererAvailable=undefined;bodyRendererReason='';avatar=validateDocument(document);motionReuseCandidate=undefined;speakingSince=null;lastControllerAction=null;publishController();const original=avatarSourcePng(avatar);if(original)canonicalSource={png:original,metadata:avatar.source,goal:avatar.kind==='clips'?'photo-repair':'eyelids',needsRepair:false};const persistence=persistAvatar(avatar);latestPersistence=persistence;await persistence;});
+ ipcMain.handle('avatar:set',async(event,document:AvatarDocument)=>{
+  fromMain(event);if(componentStorageBusy||componentInstallBusy||outputWindow||starting)throw new Error('請先停止輸出，再更換照片。');if(document.kind!=='clips')throw new Error('舊版素材需要重新準備動態，無法直接套用。');if(canonicalSource&&canonicalSource.metadata.source_sha256!==document.source.source_sha256)throw new Error('照片已更新，請等候目前照片完成準備。');if(!hasCurrentNeutralAnalysis(document))throw new Error('照片尚未完成目前版本的中性表情檢查，請重新分析。');
+  const next=validateDocument(document),previous=avatar,previousCanonical=canonicalSource,previousReuse=motionReuseCandidate,sourceGeneration=canonicalGeneration;
+  releasePuppet(undefined,true);bodyState=null;bodyRendererAvailable=undefined;bodyRendererReason='';avatar=next;motionReuseCandidate=undefined;speakingSince=null;lastControllerAction=null;const original=avatarSourcePng(next);if(original)canonicalSource={png:original,metadata:next.source,goal:'photo-repair',needsRepair:false};const nextCanonical=canonicalSource;publishController();
+  const persistence=persistAvatar(next);latestPersistence=persistence;
+  try{await persistence;}catch(error){
+   if(avatar===next){avatar=previous;if(canonicalGeneration===sourceGeneration){motionReuseCandidate=previousReuse;if(canonicalSource===nextCanonical)canonicalSource=previousCanonical;}bodyState=null;bodyRendererAvailable=undefined;bodyRendererReason='';speakingSince=null;lastControllerAction=null;publishController();}
+   throw error;
+  }
+ });
  ipcMain.handle('output:start',async(event,settings:OutputSettings)=>{fromMain(event);await startOutput(settings);});
  ipcMain.handle('output:stop',async event=>{fromMain(event);await stopOutput();});
  ipcMain.handle('output:document',event=>{if(event.sender!==outputWindow?.webContents||!avatar)throw new Error('沒有已準備的人物');return {document:avatar,settings:outputSettings,fps:selectedFps,motionEpoch,speakingSince,aim:aimState};});
