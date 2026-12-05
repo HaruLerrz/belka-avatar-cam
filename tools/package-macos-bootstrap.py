@@ -175,7 +175,8 @@ def make_plan(target,shared,timestamp):
                 add(dest,data=plistlib.dumps(plist));continue
             add(dest,member=item.filename,mode=mode or 0o100644,size=item.file_size)
     for n,t in links.items():resolve_link(n,t,{e.name for e in entries},links)
-    add(base+'belka-portable.json',data=b'{"schemaVersion":1,"kind":"belka-portable","dataDirectory":"data"}\n')
+    destination=base+'BelkaAvatarCam/'
+    add(destination+'belka-portable.json',data=b'{"schemaVersion":1,"kind":"belka-portable","dataDirectory":"data"}\n')
     add(resources+'app/package.json',data=(json.dumps({k:app[k] for k in ('name','version','description','main','private')},ensure_ascii=False,indent=2)+'\n').encode())
     dist=normal(ROOT/'dist');required={'main.cjs','preload.cjs','renderer/renderer.js','renderer/index.html','renderer/style.css','speaking-motion/speaking_worker.py','speaking-motion/speaking_math.py'};actual=set();stack=[dist]
     while stack:
@@ -189,7 +190,7 @@ def make_plan(target,shared,timestamp):
     for name in ('virtualcam_helper.py','frame_protocol.py'):add(resources+'virtualcam/'+name,file=regular(ROOT/'helpers/virtualcam'/name))
     for name,(digest,size) in MODELS.items():add(resources+'models/'+name,file=pinned([ROOT,shared],'local-data/models/'+name,size,digest),digest=digest)
     for name,file,digest in assets:add(resources+'runtime-bootstrap/'+name,file=file,digest=digest)
-    source,revision,status=source_snapshot(timestamp);add(base+'SOURCE-CODE.zip',data=source)
+    source,revision,status=source_snapshot(timestamp);add(destination+'SOURCE-CODE.zip',data=source)
     for spec in MANIFEST['sources']:
         add(resources+'licenses/sources/'+spec['name'],file=pinned([ROOT,shared],'.cache/package-downloads/'+spec['name'],spec['size'],spec['sha256']),digest=spec['sha256'])
     modules=normal(Path(shared)/'node_modules')
@@ -203,9 +204,10 @@ def make_plan(target,shared,timestamp):
         for item in sorted(dependency.iterdir()):
             if item.is_file() and item.name.lower().startswith(('license','licence','copying','notice')):
                 add(resources+'licenses/npm/'+item.relative_to(modules).as_posix(),file=normal(item))
-    readme=('Belka Avatar Cam Mac 候選版（尚無 Mac 實機驗證）\n\n完整解壓縮並保留 .app、belka-portable.json 與同層 data；整個資料夾可移至本人選擇的本機可寫位置。不要只拖出 .app。\n照片、模型與設定保存在同層 data；關閉程式後整包搬移／刪除。缺標記、唯讀位置或 macOS 隔離暫存位置時會停止，不會默默安裝到 App Support。\n本候選尚未由專案簽章／公證，Gatekeeper、啟動、CPU 生成與 Webex 都待 Mac 本人實測；不自動移除隔離標記或更改系統安全設定。\n\n第一次依介面下載官方 OBS，放入應用程式並開啟；本人依 macOS 允許 Camera Extension，再按 OBS Start Virtual Camera、Stop，然後關閉 OBS。不需要設定 scene。首次開 OBS 可能啟用本人既有 OBS 來源，請自行確認；Belka 不背景開啟或修改 OBS 設定。之後 Belka 直接送畫面至 OBS Virtual Camera，日常不需 OBS 開著。\nWebex 請選 OBS Virtual Camera；學校／組織管理員可能禁止 Mac 虛擬鏡頭，需另行確認。\n\n此版 Mac 使用 CPU，Apple GPU/MPS 未驗證，每張照片可能需要數十分鐘。先確認下載量再安裝；完成後沿用動態，無麥克風／攝影機驅動與聲音同步。\n'+f'完整首次 AI／鏡頭 Python 元件下載 {m["sizes"]["downloadBytes"]:,} bytes；另需官方 OBS 主程式，詳介面。展開／尖峰磁碟依保守上界列出，不是已量測實機值。\n主程式低於 200 MB 不代表完整首次下載低於 200 MB。\n')
+    readme=('Belka Avatar Cam Mac 候選版（尚無 Mac 實機驗證）\n\n先完整解壓縮。使用 Finder 把外層「Belka Avatar Cam.app」本身拖進旁邊的「BelkaAvatarCam」資料夾，再開啟裡面的 App。這是一次明確安裝步驟；不要直接開啟外層待安裝的 App。\n完成後，App、belka-portable.json 與同層 data 在同一目的資料夾；關閉程式後，可把整個目的資料夾搬到本人選擇的本機可寫位置或整包移除。照片、模型與設定不會寫進 .app，也不會在缺標記時默默安裝到 App Support。\n本候選尚未由專案簽章／公證，Gatekeeper、Finder 啟動、CPU 生成與 Webex 都待 Mac 本人實測。Apple 官方示例是以 Finder 移動 App 本身，不承諾只移動父資料夾可解除隔離；程式不偵測或推算原始 translocation 位置、不移除隔離標記、不更改系統安全設定。\n\n第一次依介面下載官方 OBS，放入應用程式並開啟；本人依 macOS 允許 Camera Extension，再按 OBS Start Virtual Camera、Stop，然後關閉 OBS。不需要設定 scene。首次開 OBS 可能啟用本人既有 OBS 來源，請自行確認；Belka 不背景開啟或修改 OBS 設定。之後 Belka 直接送畫面至 OBS Virtual Camera，日常不需 OBS 開著。\nWebex 請選 OBS Virtual Camera；學校／組織管理員可能禁止 Mac 虛擬鏡頭，需另行確認。\n\n此版 Mac 使用 CPU，Apple GPU/MPS 未驗證，每張照片可能需要數十分鐘。先確認下載量再安裝；完成後沿用動態，無麥克風／攝影機驅動與聲音同步。\n'+f'完整首次 AI／鏡頭 Python 元件下載 {m["sizes"]["downloadBytes"]:,} bytes；另需官方 OBS 主程式，詳介面。展開／尖峰磁碟依保守上界列出，不是已量測實機值。\n主程式低於 200 MB 不代表完整首次下載低於 200 MB。\n')
     add(base+'START-HERE.txt',data=readme.encode('utf-8'))
-    inputs={'schemaVersion':1,'kind':'macos-obs-bootstrap-candidate','target':target,'version':app['version'],'buildIdentity':identity,'electron':artifact,'originalElectronMain':ORIGINAL_MAIN_PINS[target],'nestedMachOPolicy':'unchanged bytes from fixed official Electron archive; no executable editing','runtimeManifestSha256':assets[0][2],'runtimeSizes':m['sizes'],'cameraBackend':'obs-cmioextension','embeddedPythonRuntime':False,'embeddedNeuralModels':False,'signedByProject':False,'notarized':False,'macOSExecution':'NOT_RUN','Webex':'NOT_RUN'}
+    add(destination+'START-HERE.txt',data=readme.encode('utf-8'))
+    inputs={'schemaVersion':1,'kind':'macos-obs-bootstrap-candidate','target':target,'version':app['version'],'buildIdentity':identity,'electron':artifact,'originalElectronMain':ORIGINAL_MAIN_PINS[target],'nestedMachOPolicy':'unchanged bytes from fixed official Electron archive; no executable editing','installation':{'method':'explicit-Finder-move-app-into-adjacent-folder','initialApp':bundle,'destinationFolder':destination,'portableMarker':destination+'belka-portable.json','dataDirectoryAfterInstall':destination+'data','FinderAndGatekeeperAcceptance':'NOT_RUN'},'runtimeManifestSha256':assets[0][2],'runtimeSizes':m['sizes'],'cameraBackend':'obs-cmioextension','embeddedPythonRuntime':False,'embeddedNeuralModels':False,'signedByProject':False,'notarized':False,'macOSExecution':'NOT_RUN','Webex':'NOT_RUN'}
     add(resources+'BOOTSTRAP-PACKAGE-INPUTS.json',data=(json.dumps(inputs,ensure_ascii=False,indent=2)+'\n').encode())
     return {'entries':entries,'electron':electron,'electronSha256':artifact['sha256'],'base':base,'bundle':bundle,'links':links,'inputs':inputs,'sourceRevision':revision,'sourceSnapshotSha256':hashlib.sha256(source).hexdigest()}
 
@@ -231,6 +233,9 @@ def verify(file,rows,bundle,target):
         if archive.testzip():raise ValueError('ZIP CRC error')
         if len(archive.infolist())!=len(rows):raise ValueError('Unexpected ZIP entries')
         expected={r['path']:r for r in rows};links={}
+        if len(expected)!=len(rows) or len({r['path'].casefold() for r in rows})!=len(rows):raise ValueError('Duplicate receipt entries')
+        archive_names=[i.filename.casefold() for i in archive.infolist()]
+        if len(set(archive_names))!=len(archive_names):raise ValueError('Duplicate archive entries')
         for info in archive.infolist():
             safe(info.filename);row=expected.get(info.filename)
             if row is None or info.file_size!=row['bytes'] or (info.external_attr>>16)&0xffff!=row['mode']:raise ValueError('ZIP entry metadata mismatch')
@@ -244,6 +249,11 @@ def verify(file,rows,bundle,target):
         with archive.open(executable) as handle:arch=native_architecture(handle.read(8192))
         if target.split('-')[1] not in arch or not expected[executable]['mode']&0o111:raise ValueError('Wrong Mac Electron architecture or executable mode')
         if len(links)<1:raise ValueError('Mac framework links lost')
+        base=PurePosixPath(bundle.rstrip('/')).parent.as_posix()+'/'
+        marker=base+'BelkaAvatarCam/belka-portable.json'
+        if marker not in expected or base+'belka-portable.json' in expected:raise ValueError('Missing explicit Finder install destination marker')
+        if json.loads(archive.read(marker))!={'schemaVersion':1,'kind':'belka-portable','dataDirectory':'data'}:raise ValueError('Invalid portable install marker')
+        if any(n.startswith(base+'BelkaAvatarCam/data/') for n in expected):raise ValueError('Candidate must never contain user data')
     return {'crc':'PASS','allEntrySHA256':'PASS','macElectronArchitecture':'PASS','relativeSymlinks':'PASS','symlinkCount':len(links),'macOSExecution':'NOT_RUN','Gatekeeper':'NOT_RUN','Webex':'NOT_RUN'}
 
 def package(target,shared,check_only):
@@ -254,13 +264,14 @@ def package(target,shared,check_only):
     release=ROOT/'release';release.mkdir(exist_ok=True);normal(release)
     current=sum(p.stat().st_size for p in release.iterdir() if p.is_file())
     if current+counter.count+2*1024*1024>RELEASE_LIMIT:raise ValueError('Mac worktree release exceeds 1.2 GB')
-    name=f'belka-avatar-cam-{plan["inputs"]["version"]}-mac-candidate-{stamp}-{target}.zip';final=release/name;partial=final.with_suffix('.zip.partial')
+    label='macOS-Apple-arm64' if target=='darwin-arm64' else 'macOS-Intel-x64'
+    name=f'belka-avatar-cam-{plan["inputs"]["version"]}-{plan["inputs"]["buildIdentity"]["buildHash"]}-{label}-candidate.zip';final=release/name;partial=final.with_suffix('.zip.partial')
     if final.exists() or partial.exists():raise ValueError('Refusing to overwrite candidate')
     with partial.open('xb') as destination:
         actual=Sink(LIMIT,destination);final_rows=stream(plan,actual,timestamp);destination.flush();os.fsync(destination.fileno())
     if actual.count!=counter.count or rows!=final_rows or current_identity()['sourceFingerprint']!=plan['inputs']['buildIdentity']['sourceFingerprint']:raise ValueError('Sources changed after dry pass; preserve partial and rebuild')
     checks=verify(partial,rows,plan['bundle'],target);partial.rename(final)
-    receipt={**plan['inputs'],'file':name,'bytes':final.stat().st_size,'sha256':sha256(final),'files':rows,'structuralChecks':checks,'sourceRevision':plan['sourceRevision'],'sourceSnapshotSha256':plan['sourceSnapshotSha256'],'gatekeeperActivationAndMLAcceptance':'PENDING real Mac verification; candidate is not a validated Mac release'}
+    receipt={**plan['inputs'],'file':name,'bytes':final.stat().st_size,'sha256':sha256(final),'createdUtc':stamp,'files':rows,'structuralChecks':checks,'sourceRevision':plan['sourceRevision'],'sourceSnapshotSha256':plan['sourceSnapshotSha256'],'gatekeeperActivationAndMLAcceptance':'PENDING real Mac verification; candidate is not a validated Mac release'}
     final.with_suffix('.receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({'status':'CANDIDATE-PACKAGED-NOT-MAC-VALIDATED','file':str(final),'bytes':receipt['bytes'],'sha256':receipt['sha256']}))
 

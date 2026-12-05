@@ -6,7 +6,10 @@ import {configureDesktopStorage,PortableStorageError,type StorageApp,type Storag
 export interface MacVolumeInspection {local:boolean;readOnly:boolean;mountPoint:string;deviceIdentifier:string}
 export interface PlatformStorageOptions extends StorageOptions {inspectMacVolume?:(folder:string)=>MacVolumeInspection}
 const fixed=['session','logs','crashDumps','canonical','prepared-avatar','components','motion-jobs','speaking-jobs'];
-function fail(detail:string):never{throw new PortableStorageError('unsafe-location',detail);}
+class MacPortableStorageError extends PortableStorageError{
+ constructor(code:'unsafe-location'|'invalid-marker',detail:string,options?:ErrorOptions){super(code,detail,options);this.message=detail;}
+}
+function fail(detail:string):never{throw new MacPortableStorageError('unsafe-location',detail);}
 function normalAncestors(filename:string):void{
  const resolved=path.resolve(filename);let current=path.parse(resolved).root;
  for(const part of resolved.slice(current.length).split(path.sep)){if(!part)continue;current=path.join(current,part);try{const entry=lstatSync(current);if(entry.isSymbolicLink())fail('Mac 的程式或資料位置包含連結，請移動完整資料夾後重試。');}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;}}
@@ -31,7 +34,6 @@ export function configurePlatformStorage(app:StorageApp,options:PlatformStorageO
  if(options.platform!=='darwin'||!options.packaged||options.testUserData)return configureDesktopStorage(app,options);
  const macOS=path.dirname(options.exePath),contents=path.dirname(macOS),bundle=path.dirname(contents),appFolder=path.dirname(bundle);
  if(path.basename(macOS)!=='MacOS'||path.basename(contents)!=='Contents'||!path.basename(bundle).endsWith('.app'))fail('Mac 程式的資料夾結構不完整，請重新取得完整候選套件。');
- if(/[\\/]AppTranslocation[\\/]/i.test(options.exePath))fail('macOS 正從暫存隔離位置開啟程式；請先在 Finder 移動完整套件資料夾到本機可寫位置，再重新開啟。');
  const marker=path.join(appFolder,'belka-portable.json'),dataPath=path.join(appFolder,'data');
  try{
   normalAncestors(options.exePath);normalAncestors(marker);
@@ -40,7 +42,7 @@ export function configurePlatformStorage(app:StorageApp,options:PlatformStorageO
   if(!value||typeof value!=='object'||Array.isArray(value))throw new Error('Invalid marker');
   const v=value as Record<string,unknown>;if(Object.keys(v).sort().join(',')!=='dataDirectory,kind,schemaVersion'||v.schemaVersion!==1||v.kind!=='belka-portable'||v.dataDirectory!=='data')throw new Error('Invalid marker schema');
   const after=lstatSync(marker);if(before.ino!==after.ino||before.size!==after.size||before.mtimeMs!==after.mtimeMs)throw new Error('Marker changed');
- }catch(error){if(error instanceof PortableStorageError)throw error;throw new PortableStorageError('invalid-marker','請完整解壓縮 Mac 候選套件，保留 .app 旁的 belka-portable.json；不要只拖出 .app。照片與元件會儲存在同層 data。',{cause:error});}
+ }catch(error){if(error instanceof PortableStorageError)throw error;throw new MacPortableStorageError('invalid-marker','請完整解壓縮 Mac 候選套件，使用 Finder 把「Belka Avatar Cam.app」本身拖進旁邊的「BelkaAvatarCam」資料夾，再開啟裡面的 App。照片與元件會留在目的資料夾的 data；不會改用 App Support。若 macOS 仍拒絕開啟，請保留提示供協助測試者確認。',{cause:error});}
  for(const name of ['',...fixed])normalAncestors(path.join(dataPath,name));
  const volume=(options.inspectMacVolume??inspectMacStorageVolume)(appFolder);
  if(!volume.local||volume.readOnly)fail('請把完整 Mac 套件移到本機可寫入的資料夾；無法直接從網路磁碟或唯讀映像儲存照片與元件。');
