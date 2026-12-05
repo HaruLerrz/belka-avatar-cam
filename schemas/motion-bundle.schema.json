@@ -112,19 +112,25 @@
           "minLength": 1,
           "maxLength": 128,
           "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "look_control_version": {
+          "const": "lp-look-control-v1"
         }
       }
     },
     "clips": {
       "type": "array",
       "minItems": 4,
-      "maxItems": 5,
+      "maxItems": 6,
       "items": {
         "$ref": "#/$defs/clip"
       }
     },
     "composition": {
       "$ref": "#/$defs/nativeComposition"
+    },
+    "look_control": {
+      "$ref": "#/$defs/lookControl"
     }
   },
   "$defs": {
@@ -219,7 +225,8 @@
             "nod",
             "look-left",
             "look-right",
-            "speaking"
+            "speaking",
+            "look-control"
           ]
         },
         "file": {
@@ -228,7 +235,8 @@
             "nod.png",
             "look-left.png",
             "look-right.png",
-            "speaking.png"
+            "speaking.png",
+            "look-control.png"
           ]
         },
         "sha256": {
@@ -326,6 +334,58 @@
           }
         }
       }
+    },
+    "lookControl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "frame_indices"
+      ],
+      "properties": {
+        "x": {
+          "const": [
+            -1,
+            -0.5,
+            0,
+            0.5,
+            1
+          ]
+        },
+        "y": {
+          "const": [
+            -1,
+            0,
+            1
+          ]
+        },
+        "frame_indices": {
+          "const": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              6,
+              7,
+              0,
+              8,
+              9
+            ],
+            [
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          ]
+        }
+      }
     }
   },
   "allOf": [
@@ -391,6 +451,174 @@
             "items": {
               "$ref": "#/$defs/legacyClip"
             }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "properties": {
+              "look_control": {}
+            },
+            "required": [
+              "look_control"
+            ]
+          },
+          {
+            "properties": {
+              "preparation": {
+                "type": "object",
+                "properties": {
+                  "look_control_version": {}
+                },
+                "required": [
+                  "look_control_version"
+                ]
+              }
+            }
+          },
+          {
+            "properties": {
+              "clips": {
+                "type": "array",
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "const": "look-control"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "required": [
+          "composition",
+          "look_control"
+        ],
+        "properties": {
+          "preparation": {
+            "type": "object",
+            "required": [
+              "look_control_version"
+            ],
+            "properties": {
+              "recipe_version": {
+                "const": "lp-native-camera-v5"
+              },
+              "look_control_version": {
+                "const": "lp-look-control-v1"
+              }
+            }
+          },
+          "clips": {
+            "type": "array",
+            "minItems": 6,
+            "maxItems": 6,
+            "allOf": [
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "const": "idle"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "const": "nod"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "const": "look-left"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "const": "look-right"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "const": "speaking"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "const": "look-control"
+                    },
+                    "frame_count": {
+                      "const": 16
+                    },
+                    "fps": {
+                      "const": 12
+                    },
+                    "columns": {
+                      "const": 4
+                    },
+                    "rows": {
+                      "const": 4
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "frame_count",
+                    "fps",
+                    "columns",
+                    "rows"
+                  ]
+                }
+              }
+            ]
           }
         }
       }
