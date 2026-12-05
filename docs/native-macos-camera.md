@@ -1,5 +1,7 @@
 # 1. 目標與目前證據
 
+> 歷史自有 Camera Extension／編譯方案，不是 dev.6 Mac 候選的執行路線。現行免費官方 OBS Camera Extension 路線見[Mac 使用指南](mac-candidate-guide.zh-TW.md)及[候選建置紀錄](macos-free-camera-build.md)。本輪沒有新增 hosted CI／付費簽章；下文舊方案及費用研究不構成目前的執行或收費。
+
 使用者安裝 Belka Avatar Cam、依 macOS 的要求允許鏡頭 extension，之後在 Webex 選取 **Belka Avatar Cam**。此路徑不需要 OBS 主程式、OBS 驅動或 pyvirtualcam，也不讀取實體攝影機／麥克風。
 
 目前提供 `native/macos/` 的來源與 `tools/build-native-macos.mjs`，狀態為 **SOURCE_ONLY_UNCOMPILED_UNVERIFIED**。2026-12-04 在 Windows 執行的 6 項靜態檢查通過；BVC1 fixtures 亦與既有 TypeScript／Python encoder 位元組相同。Swift 編譯、Mac 原生執行、系統啟用、鏡頭接收及 Webex 均未執行。`--preflight` 在 Windows 會以缺少 macOS SDK 明確失敗。

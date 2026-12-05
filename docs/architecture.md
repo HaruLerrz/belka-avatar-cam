@@ -10,7 +10,7 @@
 | 一次性臉部定位 | MediaPipe Tasks Vision 的 Web IMAGE mode | 圖片定位，產生固定座標資料；不開啟實體攝影機 |
 | 動畫 | WebGL renderer，優先驗證 Mesh Avatar Studio runtime | 真人照片分層與自然度是首個技術驗證項目 |
 | 動作控制 | 共用控制器＋renderer adapter | 待機、一次動作、toggle、幅度限制與平順轉換 |
-| 鏡頭輸出 | Windows MF source＋原生 broker／Mac Camera Extension＋原生 producer | 原生元件與授權橋接隨 OS／CPU 架構打包 |
+| 鏡頭輸出 | Windows MF source＋原生 broker／Mac 官方 OBS Camera Extension＋pyvirtualcam | 原生元件與授權橋接隨 OS／CPU 架構打包 |
 | 高品質備料 | 可替換的一次性素材產生 adapter | 核對模型與偵測器授權後使用；播放不逐幀依賴大型生成模型 |
 
 先用既有引擎完成真人照片樣片，記錄可重用部分及差距。只有觀察到具體限制時才提出替換 renderer 的工程決策。
@@ -48,9 +48,9 @@ avatar 素材快取鍵包含 canonical source hash、模型版本、rig 版本�
 
 ## 5. 平台與首次設定
 
-最新使用者決策取消一般使用者的 OBS 依賴，詳見 [原生鏡頭流程](native-camera-workflow.md)。Windows 11 x64 使用自有 CLSID 的 MF software source，安裝到受保護 Program Files；Windows 10 fallback 尚待實作。Mac 13+ arm64／x64 使用自有 source／sink Camera Extension、原生 producer 和 Electron Node-API 授權橋接；外層 App 必須正確簽章／公證並由本人批准。
+Windows 11 x64 使用自有 CLSID 的 MF software source，不依賴 OBS；Windows 10 fallback 尚待實作。Mac13+ 候選使用免費官方 OBS Camera Extension＋pyvirtualcam0.15.0 預編譯 adapter，首次引導啟用，日常由 Belka 直接送幀。自有 Mac source／sink extension 與 Node-API bridge 保留為歷史 source-only 實作。詳見[平台鏡頭流程](native-camera-workflow.md)。
 
-主程式只解析固定位置的自有元件，唯讀檢查不建立鏡頭或觸發權限。介面的明確安裝／啟用操作才開啟 OS 流程。Python＋pyvirtualcam 僅保留 `BELKA_SIMULATE=1` 或開發者明確指定 `BELKA_CAMERA_BACKEND=obs` 的原型測試；正式包不接受環境變數切回 OBS。
+主程式只解析固定位置的自有元件，唯讀檢查不建立鏡頭或觸發權限。介面的明確安裝／啟用操作才開啟 OS 流程。Windows 正式包不接受環境變數切回 OBS；Mac 候選使用主程序固定的 obs-cmioextension 路線，與本機 CPU 元件共享一份隔離 Python。鏡頭登記、helper／裝置啟動、第一幀及會議接收分開記錄。
 
 本機發布、source 接收、Webex 顯示分開記錄。Webex 組織政策仍可能限制虛擬鏡頭；Mac 未取得真機時維持待驗證。
 
@@ -86,7 +86,7 @@ source.png、motion.json、idle／nod／look-left／look-right.png 共六檔，�
 
 第一個動態包內部為 320×180／12 FPS；原生輸出每次獨立抽選 4–8 FPS。更大的輸出格式目前只放大同一份低解析素材。使用者退回較長的眨眼，對 250 ms／12 FPS 最多一格全閉眼的短試作回覆「好多了」；新候選採該短節奏，未宣稱所有照片的自然度已通過。
 
-Windows CPU 備料 runtime 與原生通路分開封裝並核對實際 CPU 神經影格。Mac 的實際編譯／簽章／真機驗收仍未完成；使用者要求零額外付款，不能假設 GitHub 額度免費或啟動任何遠端費用。
+Windows CPU 備料 runtime 與原生通路分開封裝並核對實際 CPU 神經影格。Mac 自有 extension 的編譯／簽章尚未完成；目前候選改用官方鏡頭元件，仍需 Mac 真機驗證；使用者要求零額外付款，不能假設 GitHub 額度免費或啟動任何遠端費用。
 
 ## 9. dev.4 元件按需安裝
 

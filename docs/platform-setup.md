@@ -1,6 +1,6 @@
 # 首次設定與平台驗證
 
-目前預設版本採 Belka 原生鏡頭。舊 `0.1.0-dev.1` OBS 原型收據與指引只屬歷史證據，不適用新的 `dev.2` 原生路徑。
+dev.6 Windows 使用 Belka 自有原生鏡頭；Mac 候選使用官方 OBS Camera Extension。兩者首次設定不同，依本平台指南操作，歷史原型收據不代表目前版本已驗收。
 
 ## 1. Windows
 
@@ -10,11 +10,13 @@
 
 Windows 10 的自有 DirectShow fallback 尚未實作，不能把 Windows 11 通過寫成 Windows 10 通過。開發候選尚無專案數位簽章時會在收據明列；正式散布體驗仍需驗證。
 
-## 2. Mac
+## 2. Mac 候選
 
-目標 macOS 13+ 的 Apple Silicon 與 Intel。完整簽章／公證的 Belka App 放入「應用程式」，開啟後按「啟用鏡頭元件」，依 macOS 提示由本人允許 Belka Camera Extension。需要重新啟動時依系統提示完成。
+目標 macOS 13+、Apple Silicon／arm64 與 Intel／x64。依[Mac 一般使用指南](mac-candidate-guide.zh-TW.md)完整解壓縮，使用 Finder 將 App 本身拖入旁邊的 BelkaAvatarCam 資料夾，再開啟。照片、模型及設定保存在同層 data，沒有默默改用 App Support 的大型資料位置。
 
-Mac 原生元件目前須由有 Mac SDK 與有效開發者簽章環境的建置主機編譯；Windows 上保留的 source-only 檔案不構成可用安裝包。不得要求同學停用系統保護或自行執行終端機指令來補足未完成封裝。
+首次依介面取得官方 OBS，完成一次 Start Virtual Camera／Stop 及 macOS 本人允許相機延伸功能，之後關閉 OBS，由 Belka 直接傳送畫面；不需設定場景。已有舊版或不完整 OBS 會引導更新。Webex 選 OBS Virtual Camera，學校／組織仍可能禁止虛擬鏡頭。
+
+這條路沿用官方已簽章的鏡頭元件，不需自行簽署本專案 source-only extension；Belka App 自身尚未開發者簽章／公證。候選的 Finder／Gatekeeper、CPU 推論、真正送幀與 Webex 仍需 Mac 實機驗證。
 
 ## 3. 日常流程
 
