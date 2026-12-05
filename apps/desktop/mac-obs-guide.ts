@@ -1,12 +1,12 @@
 /** Browser-safe first-use copy. Registration is never a claim that a consumer received frames. */
 export interface MacOBSGuideState {
- schemaVersion:1;platform:'darwin';osVersion:string;supportedOS:boolean;obsDetected:boolean;
+ schemaVersion:1;platform:'darwin';osVersion:string;supportedOS:boolean;obsDetected:boolean;supportedHost:boolean;hostVersion:string|null;extensionPresent:boolean;
  cameraRegistration:'registered'|'approval-required'|'not-found'|'unknown';runtimeReady:boolean;helperAvailable:boolean;
  installerState:string;installerVerified:boolean;receivedBytes:number;totalBytes:number;busy:boolean;
 }
 export function isMacOBSGuideState(value:unknown):value is MacOBSGuideState{
  if(!value||typeof value!=='object')return false;const row=value as MacOBSGuideState;
- return row.schemaVersion===1&&row.platform==='darwin'&&typeof row.osVersion==='string'&&typeof row.supportedOS==='boolean'&&typeof row.obsDetected==='boolean'&&['registered','approval-required','not-found','unknown'].includes(row.cameraRegistration)&&typeof row.runtimeReady==='boolean'&&typeof row.helperAvailable==='boolean'&&typeof row.installerState==='string'&&typeof row.installerVerified==='boolean'&&Number.isSafeInteger(row.receivedBytes)&&row.receivedBytes>=0&&Number.isSafeInteger(row.totalBytes)&&row.totalBytes>=0&&typeof row.busy==='boolean';
+ return row.schemaVersion===1&&row.platform==='darwin'&&typeof row.osVersion==='string'&&typeof row.supportedOS==='boolean'&&typeof row.obsDetected==='boolean'&&typeof row.supportedHost==='boolean'&&(row.hostVersion===null||typeof row.hostVersion==='string')&&typeof row.extensionPresent==='boolean'&&['registered','approval-required','not-found','unknown'].includes(row.cameraRegistration)&&typeof row.runtimeReady==='boolean'&&typeof row.helperAvailable==='boolean'&&typeof row.installerState==='string'&&typeof row.installerVerified==='boolean'&&Number.isSafeInteger(row.receivedBytes)&&row.receivedBytes>=0&&Number.isSafeInteger(row.totalBytes)&&row.totalBytes>=0&&typeof row.busy==='boolean';
 }
 export function macCameraApprovalLocation(version:string):string{
  const major=Number(/^([0-9]+)/.exec(version)?.[1]);
@@ -16,8 +16,8 @@ export function macCameraApprovalLocation(version:string):string{
 }
 export function macOBSPrimaryLabel(state:MacOBSGuideState):string{
  if(state.busy)return state.installerState==='verifying'?'正在核對官方簽章…':'正在處理 OBS 設定…';
- if(state.obsDetected&&state.cameraRegistration==='approval-required')return '開啟系統設定，允許 OBS';
- if(!state.obsDetected)return state.installerVerified?'開啟官方 OBS 安裝映像':'下載官方 OBS（約 '+Math.ceil(state.totalBytes/1e6)+' MB）';
+ if(state.supportedHost&&state.cameraRegistration==='approval-required')return '開啟系統設定，允許 OBS';
+ if(!state.supportedHost)return state.installerVerified?'開啟官方 OBS 安裝映像':(state.obsDetected?'下載新版官方 OBS':'下載官方 OBS')+'（約 '+Math.ceil(state.totalBytes/1e6)+' MB）';
  return '開啟 OBS 完成一次設定';
 }
 export interface MacCameraEvidence {helperReady:boolean;deviceOpened:boolean;firstFrame:boolean;consumerVerified:false}
