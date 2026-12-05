@@ -140,6 +140,9 @@
     },
     "look_camera": {
       "$ref": "#/$defs/lookCamera"
+    },
+    "body_lean": {
+      "$ref": "#/$defs/bodyLean"
     }
   },
   "$defs": {
@@ -407,6 +410,72 @@
       "properties": {
         "base_look_sha256": {
           "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "bodyLean": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "neutral_frame_sha256",
+        "background",
+        "mask"
+      ],
+      "properties": {
+        "version": {
+          "const": "body-lean-v1"
+        },
+        "neutral_frame_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "background": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file",
+            "sha256",
+            "width",
+            "height"
+          ],
+          "properties": {
+            "file": {
+              "const": "body-background.png"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "width": {
+              "const": 320
+            },
+            "height": {
+              "const": 180
+            }
+          }
+        },
+        "mask": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file",
+            "sha256",
+            "width",
+            "height"
+          ],
+          "properties": {
+            "file": {
+              "const": "body-mask.png"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "width": {
+              "const": 320
+            },
+            "height": {
+              "const": 180
+            }
+          }
         }
       }
     }
@@ -817,6 +886,42 @@
                 "rows": {
                   "const": 4
                 }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "body_lean"
+        ],
+        "properties": {
+          "body_lean": {}
+        }
+      },
+      "then": {
+        "required": [
+          "composition"
+        ],
+        "properties": {
+          "frame": {
+            "type": "object",
+            "properties": {
+              "width": {
+                "const": 1280
+              },
+              "height": {
+                "const": 720
+              }
+            }
+          },
+          "preparation": {
+            "type": "object",
+            "properties": {
+              "recipe_version": {
+                "const": "lp-native-camera-v5"
               }
             }
           }

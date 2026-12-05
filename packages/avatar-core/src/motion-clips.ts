@@ -8,6 +8,9 @@ export function hasSpeaking(bundle:{readonly manifest:{readonly clips:readonly {
 export const SPEAKING_VERSION='lp-speaking-shapes-v2' as const;
 export const LOOK_CONTROL_VERSION='lp-look-control-v1' as const;
 export const LOOK_CAMERA_VERSION='lp-look-camera-v1' as const;
+export const BODY_LEAN_VERSION='body-lean-v1' as const;
+export interface BodyLeanMetadata {readonly version:typeof BODY_LEAN_VERSION;readonly neutral_frame_sha256:string;readonly background:{readonly file:'body-background.png';readonly sha256:string;readonly width:320;readonly height:180};readonly mask:{readonly file:'body-mask.png';readonly sha256:string;readonly width:320;readonly height:180}}
+export const BODY_LEAN_DECODED_BYTES=320*180*4*2;
 export const CAMERA_GAZE_LIMITS=Object.freeze({width:384,height:160,decodedBytes:4*1024*1024,headAreaFraction:.4,headHeightFraction:.5});
 export interface LookControlMetadata {
  readonly x:readonly [-1,-.5,0,.5,1];readonly y:readonly [-1,0,1];
@@ -22,7 +25,7 @@ export function isLookControlMetadata(value:unknown):value is LookControlMetadat
 }
 interface Region {readonly x:number;readonly y:number;readonly width:number;readonly height:number}
 interface CameraMotionLike {
- readonly manifest:{readonly frame?:{readonly width:number;readonly height:number};readonly composition?:{readonly mode:string;readonly direction_semantics:string};readonly preparation:{readonly recipe_version:string;readonly look_control_version?:string;readonly speaking_version?:string;readonly look_gaze_version?:string};readonly look_control?:unknown;readonly look_camera?:unknown;readonly clips:readonly {readonly id:string;readonly sha256?:string;readonly frame_count:number;readonly fps:number;readonly columns:number;readonly rows:number;readonly region?:Region;readonly neutral_frame_sha256?:string}[]};
+ readonly manifest:{readonly frame?:{readonly width:number;readonly height:number};readonly composition?:{readonly mode:string;readonly direction_semantics:string};readonly preparation:{readonly recipe_version:string;readonly look_control_version?:string;readonly speaking_version?:string;readonly look_gaze_version?:string};readonly look_control?:unknown;readonly look_camera?:unknown;readonly neutral_frame_sha256?:string;readonly body_lean?:unknown;readonly clips:readonly {readonly id:string;readonly sha256?:string;readonly frame_count:number;readonly fps:number;readonly columns:number;readonly rows:number;readonly region?:Region;readonly neutral_frame_sha256?:string}[]};
 }
 /** Identifies the app's quiet-idle generation recipe, not human acceptance of realism. */
 export const CALM_MOTION_RECIPE='lp-neutral-speaking-v3' as const;
@@ -50,11 +53,20 @@ export function hasCameraGaze(bundle:CameraMotionLike):boolean {
  return Object.keys(binding).join(',')==='base_look_sha256'&&typeof binding.base_look_sha256==='string'&&/^[0-9a-f]{64}$/.test(binding.base_look_sha256)&&binding.base_look_sha256===head?.sha256
   &&Boolean(eyes&&head?.region&&eyes.region&&eyes.frame_count===16&&eyes.fps===12&&eyes.columns===4&&eyes.rows===4&&regionHash(eyes)&&isCameraGazeRegion(eyes.region,head.region));
 }
+function bodyMetadata(m:CameraMotionLike['manifest']):boolean {
+ const b=m.body_lean;if(!b||typeof b!=='object'||Array.isArray(b))return false;const v=b as Record<string,unknown>;
+ if(Object.keys(v).sort().join(',')!=='background,mask,neutral_frame_sha256,version'||v.version!==BODY_LEAN_VERSION||v.neutral_frame_sha256!==m.neutral_frame_sha256||typeof v.neutral_frame_sha256!=='string'||!/^[a-f0-9]{64}$/.test(v.neutral_frame_sha256))return false;
+ for(const key of ['background','mask']as const){const asset=v[key];if(!asset||typeof asset!=='object'||Array.isArray(asset))return false;const a=asset as Record<string,unknown>;if(Object.keys(a).sort().join(',')!=='file,height,sha256,width'||a.file!==(key==='mask'?'body-mask.png':'body-background.png')||a.width!==320||a.height!==180||typeof a.sha256!=='string'||!/^[a-f0-9]{64}$/.test(a.sha256))return false;}
+ return true;
+}
+/** Bounded local 2D person-layer assets, never proof of hidden anatomy or scene recovery. */
+export function hasBodyLean(bundle:CameraMotionLike):boolean{return hasCurrentCameraMotion(bundle)&&bodyMetadata(bundle.manifest);}
 function currentSpeakingShape(m:CameraMotionLike['manifest']):boolean {const clips=m.clips.filter(c=>c.id==='speaking'),c=clips[0];return m.preparation.speaking_version===SPEAKING_VERSION&&clips.length===1&&Boolean(c&&c.frame_count===49&&c.fps===12&&c.columns===7&&c.rows===7&&regionHash(c));}
 /** Only identifies the optional photo-relative speech shape revision; never claims lip sync or realism. */
 export function hasCurrentSpeaking(bundle:CameraMotionLike):boolean{return hasCurrentCameraMotion(bundle)&&currentSpeakingShape(bundle.manifest);}
 export function hasCurrentCameraMotion(bundle:CameraMotionLike):boolean {
  const m=bundle.manifest;if(!nativeV5(m)||![5,6,7].includes(m.clips.length))return false;
+ if(m.body_lean!==undefined&&!bodyMetadata(m))return false;
  if(m.preparation.speaking_version!==undefined&&!currentSpeakingShape(m))return false;
  if(m.clips.length>=6?!hasLookControl(bundle):m.preparation.look_control_version!==undefined||m.look_control!==undefined)return false;
  const gaze=m.preparation.look_gaze_version!==undefined||m.look_camera!==undefined||m.clips.some(c=>c.id==='look-camera');

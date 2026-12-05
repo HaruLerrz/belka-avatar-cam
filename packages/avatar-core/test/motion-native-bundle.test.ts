@@ -38,7 +38,7 @@ test('portable export includes neutral.png, returns owned bytes and strictly rou
   const exportedSource=files.find(x=>x.name==='source.png')!.bytes;assert.notEqual(exportedSource,imported.sourcePng);exportedSource[0]=0;assert.equal(imported.sourcePng[0],137);
   if(imported.neutral){const neutral=files.find(x=>x.name==='neutral.png')!.bytes;assert.notEqual(neutral,imported.neutral.png);neutral[0]=0;assert.equal(imported.neutral.png[0],137);}
  }
- assert.equal(BUNDLE_LIMITS.files,20);assert.equal(MOTION_BUNDLE_LIMITS.files,10);assert.equal(MOTION_BUNDLE_LIMITS.decodedBytes,96*1024*1024);
+ assert.equal(BUNDLE_LIMITS.files,20);assert.equal(MOTION_BUNDLE_LIMITS.files,12);assert.equal(MOTION_BUNDLE_LIMITS.decodedBytes,96*1024*1024);
 });
 
 test('native region integers and in-bounds constraints reject malicious rectangles before any PNG decoding',()=>{
