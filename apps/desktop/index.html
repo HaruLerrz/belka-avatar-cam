@@ -88,13 +88,14 @@
     <p class="muted">完成後會保存結果；之後上課直接播放，不必每次重做。處理時可取消。</p>
     <p id="motion-install-status" role="status" aria-live="polite"></p><button id="prepare-motion" class="primary" disabled>製作人物動態</button><div id="motion-progress-slot" class="progress-slot"></div>
   </div>
+  <details id="body-layer-preview" class="body-layer-preview" hidden><summary>確認人物與固定房間</summary><p class="muted">左圖應只有人物，透明處顯示棋盤格；椅子、桌子留在右圖。主預覽是合成後的畫面。</p><div class="body-layer-pair"><figure><canvas id="body-person-preview" width="640" height="360"></canvas><figcaption>透明人物：不含椅子、桌子</figcaption></figure><figure><canvas id="body-background-preview" width="640" height="360"></canvas><figcaption>固定房間：椅子完整保留</figcaption></figure></div></details>
   <div class="preview-tools">
     <p id="quality-note" class="muted">人物準備好後，先確認表情、眼睛與動作，再開始輸出。預覽為鏡像，鏡頭輸出維持原方向。</p>
     <button id="pause-preview" disabled>暫停預覽</button>
   </div>
   </div>
   <div id="photo-repair-card" class="repair-card" hidden>
-    <h2>讓自己的 AI 協助準備照片</h2>
+    <h2 id="ai-card-heading">讓自己的 AI 協助準備照片</h2>
     <p id="repair-reason"></p>
     <p id="ai-step-help" class="muted">把下方指令和附件交給你平常使用的 AI，取得結果後回到這裡匯入。程式會整理好需要的資料。</p>
     <details class="ai-prompt-details"><summary>查看已整理的 AI 指令</summary><label class="ai-instructions-label" for="ai-instructions">給 AI 的指令
@@ -111,7 +112,7 @@
       </div>
       <div>
         <button id="import-package" disabled>3. 匯入 AI 結果</button>
-        <p class="muted">程式檢查後會接著準備預覽。</p>
+        <p id="ai-import-help" class="muted">程式檢查後會接著準備預覽。</p>
       </div>
     </div>
     <div id="drop-zone" tabindex="0" role="button" aria-label="選取或拖入 AI 回傳的結果">也可以把 AI 回傳的結果檔案拖到這裡</div>
@@ -139,7 +140,7 @@
 </section>
 <section class="panel">
   <h2>動作與說話嘴型</h2>
-  <div class="button-row"><button id="open-controller">開啟小控制窗</button><button id="prepare-directions" hidden>補上上下與斜向控制</button><button id="prepare-camera-gaze" hidden>準備視線切換</button><button id="prepare-body" hidden>準備身體姿勢</button></div>
+  <div class="button-row"><button id="open-controller">開啟小控制窗</button><button id="prepare-directions" hidden>補上上下與斜向控制</button><button id="prepare-camera-gaze" hidden>準備視線切換</button><button id="prepare-body" hidden>準備穩定身體</button></div>
   <p class="muted">小控制窗可置頂，用滑鼠或方向鍵調整視線。啟用全域快捷鍵後，Ctrl／⌘ + Alt + 0 可開關小窗。</p>
   <p id="body-status" role="status" aria-live="polite"></p><div id="body-progress-slot" class="progress-slot"></div>
   <p id="direction-status" role="status" aria-live="polite"></p><div id="direction-progress-slot" class="progress-slot"></div>

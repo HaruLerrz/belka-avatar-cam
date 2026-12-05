@@ -118,11 +118,11 @@ test('malformed look-control metadata/layout is rejected while the original five
 const nativeV3Player=(fps=6,version:'lp-speaking-motion-v3'|'lp-speaking-shapes-v2'='lp-speaking-motion-v3')=>{const m=nativeManifest();return createClipPlayer({manifest:{...m,preparation:{...m.preparation,speaking_version:version}}},{seed:44,outputFps:fps});};
 const exactV3Closed=new Set([0,20,21,22,23,24,44,45,46,47,48]);
 
-test('native v3 speech completes visible phrases within a second and preserves a quarter-second closed interval',()=>{
+test('native v3 speech uses gentle existing poses within a second and preserves a quarter-second closed interval',()=>{
  const p=nativeV3Player();p.trigger('talk',0);
- assert.equal(p.sample(.25).frameIndex,9);assert.equal(p.sample(.5).frameIndex,18);
+ assert.equal(p.sample(.25).frameIndex,7);assert.equal(p.sample(.5).frameIndex,2);
  for(const t of [.55,.6,.7,.799]){const f=p.sample(t);assert.equal(f.phase,'speaking');assert.equal(f.frameIndex,20);}
- assert.equal(p.sample(.8).frameIndex,0);assert.equal(p.sample(1.05).frameIndex,9);assert.equal(p.sample(1.6).frameIndex,0);
+ assert.equal(p.sample(.8).frameIndex,0);assert.equal(p.sample(1.05).frameIndex,7);assert.equal(p.sample(1.6).frameIndex,0);
  const legacy=nativeV3Player(6,'lp-speaking-shapes-v2');legacy.trigger('talk',0);assert.equal(legacy.sample(1).frameIndex,12);assert.equal(legacy.sample(2).frameIndex,24);
 });
 
@@ -145,8 +145,8 @@ test('stopping native v3 during an exact closed cell never reopens the mouth',()
 });
 
 test('native v3 open-mouth cancellation reaches neutral within350ms and does not queue speech',()=>{
- for(let index=1;index<20;index++){
-  const p=nativeV3Player();p.trigger('talk',0);const at=index*.55/20;assert.equal(p.sample(at).frameIndex,index);p.trigger('neutral',at);assert.equal(p.isSpeaking,false);
+ for(let index=1;index<=7;index++){
+  const p=nativeV3Player();p.trigger('talk',0);const at=Math.asin(index/7)*.55/Math.PI;assert.equal(p.sample(at).frameIndex,index);p.trigger('neutral',at);assert.equal(p.isSpeaking,false);
   const end=p.sample(at+.35);assert.equal(end.clipId,'idle');assert.equal(end.frameIndex,0);assert.equal(end.phase,'idle');assert.equal(p.sample(5).phase,'idle');
  }
 });
@@ -156,3 +156,18 @@ test('paced native v3 is determined by shared physical time, including late cons
  for(let tick=0;tick<160;tick++){const t=tick/8,expected=b.sample(t);if(tick%2===0)assert.deepEqual(a.sample(t),expected);}
  const late=nativeV3Player(6);late.trigger('talk',0);assert.deepEqual(late.sample(20),b.sample(20));late.reset(30);assert.equal(late.isSpeaking,false);late.trigger('talk',30);assert.equal(late.sample(30.6).frameIndex,20);
 });
+
+
+test('gentle native-v3 speech never selects wide mouth states or reopens wide while stopping',()=>{
+ for(const fps of [4,6,8]){
+  const p=nativeV3Player(fps);p.trigger('talk',0);const states=new Set<number>();
+  for(let tick=0;tick<fps*12;tick++){const f=p.sample(tick/fps);states.add(f.frameIndex);assert(f.frameIndex<=7||f.frameIndex===20);}
+  assert(states.size>=4,'speech must remain visibly varied at '+fps+'FPS');
+ }
+ const p=nativeV3Player();p.trigger('talk',0);p.sample(.275);p.trigger('neutral',.275);
+ for(let tick=0;tick<=28;tick++){const f=p.sample(.275+tick/80);if(f.clipId==='speaking')assert(f.frameIndex<=7);}
+ assert.equal(p.isSpeaking,false);
+});
+
+
+test('true foreground patches retain native local rectangles and gentle v3 speech selection',()=>{const m=nativeManifest();const foreground={...m,composition:{...m.composition!,mode:'foreground-patches-v2' as const},preparation:{...m.preparation,speaking_version:'lp-speaking-motion-v3' as const}};const p=createClipPlayer({manifest:foreground},{seed:44,outputFps:4});p.trigger('talk',0);const open=p.sample(.25);assert.equal(open.frameIndex,7);assert.deepEqual(open.destinationRect,{x:400,y:160,width:288,height:240});assert.equal(open.sourceRect.width,288);assert.equal(p.sample(.6).frameIndex,20);p.trigger('neutral',.61);assert.equal(p.sample(.7).clipId,'idle');});

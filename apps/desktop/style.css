@@ -65,3 +65,5 @@ h1,h2{letter-spacing:0;line-height:1.4}
 #preview.preview-mirrored{transform:scaleX(-1)}body.output #preview{transform:none}
 
 .component-storage{border-top:1px solid var(--border);margin-top:18px;padding-top:14px}.component-storage h3{font-size:15px;font-weight:600;color:#f4f4f6;margin:0 0 6px}.component-storage .button-row{margin-top:10px}#component-storage-status:empty{display:none}
+
+.body-layer-preview{margin-top:16px;padding:14px;border:1px solid var(--border);border-radius:6px}.body-layer-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.body-layer-pair figure{margin:0;min-width:0}.body-layer-pair canvas{display:block;width:100%;height:auto;border-radius:4px;background:repeating-conic-gradient(#565a5c 0 25%,#383c3e 0 50%) 0 0/16px 16px}.body-layer-pair figcaption{font-size:13px;line-height:1.7;margin-top:6px;color:#cdcdcd}@media(max-width:650px){.body-layer-pair{grid-template-columns:1fr}}

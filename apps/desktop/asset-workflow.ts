@@ -35,7 +35,7 @@ export function registerAssetWorkflow(options: AssetWorkflowOptions): () => void
   let lastImportIssue: { sourceKey: string; reason: string } | undefined;
   const keyOf = (source: WorkflowSource): string => JSON.stringify({ metadata: source.metadata, goal: source.goal ?? 'eyelids' });
   const rememberIssue = (source: WorkflowSource, error: unknown): void => {
-    const reason = error instanceof AssetBundleError ? error.message : source.goal === 'photo-repair' ? '檔案讀取失敗或內容不完整，請重新提供完整不透明的人像 PNG。' : '檔案讀取失敗或內容不完整，請重新匯出完整的 PNG 與 result.json。';
+    const reason = error instanceof AssetBundleError ? error.message : source.goal === 'body-layer' ? '請一起提供真正透明的人物PNG與完整空房間PNG，或包含這兩張圖的ZIP。不需要JSON。' : source.goal === 'photo-repair' ? '檔案讀取失敗或內容不完整，請重新提供完整不透明的人像 PNG。' : '檔案讀取失敗或內容不完整，請重新匯出完整的 PNG 與 result.json。';
     lastImportIssue = { sourceKey: keyOf(source), reason: reason.replace(/[\u0000-\u001f\u007f]/g, ' ').slice(0, 800) };
   };
   const instructionsFor = (source: WorkflowSource): string =>
@@ -107,7 +107,7 @@ export function registerAssetWorkflow(options: AssetWorkflowOptions): () => void
   ipcMain.handle('assets:export', async event => {
     const window = trusted(event);
     const source = sourceSnapshot();
-    const photoReference = source.goal === 'photo-repair';
+    const photoReference = source.goal === 'photo-repair'||source.goal === 'body-layer';
     const result = await dialog.showSaveDialog(window, {
       title: photoReference ? '儲存給 AI 的參考照片' : '匯出 AI 素材工作包',
       defaultPath: photoReference ? 'source.png' : `belka-avatar-workpack-${Date.now()}.zip`,
@@ -125,7 +125,7 @@ export function registerAssetWorkflow(options: AssetWorkflowOptions): () => void
     const source = sourceSnapshot();
     try {
     const result = await dialog.showOpenDialog(window, {
-      title: source.goal === 'photo-repair' ? '匯入 AI 生成的人像 PNG，或進階 ZIP／PNG＋JSON' : '匯入 AI 回傳的 ZIP 或整組 PNG 與 JSON', properties: ['openFile', 'multiSelections'],
+      title: source.goal === 'body-layer' ? '一起選透明人物與空房間兩張PNG，或包含它們的ZIP' : source.goal === 'photo-repair' ? '匯入 AI 生成的人像 PNG，或進階 ZIP／PNG＋JSON' : '匯入 AI 回傳的 ZIP 或整組 PNG 與 JSON', properties: ['openFile', 'multiSelections'],
       filters: [{ name: '素材 ZIP／PNG／JSON', extensions: ['zip', 'png', 'json'] }],
     });
     if (result.canceled || !result.filePaths.length) return null;
