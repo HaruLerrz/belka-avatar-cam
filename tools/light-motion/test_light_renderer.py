@@ -115,6 +115,14 @@ class LightTests(unittest.TestCase):
   for good in ({'lipPouting':.04,'lipPursing':8.},{'lipPouting':.06,'lipPursing':12.},{'lipPursing':4.,'lipCloseOpen':-8.}):L.validate_controls(good,.03,.005)
   for bad in ({'lipPouting':.061},{'lipPursing':12.1},{'lipCloseOpen':-8.1},{'lipPouting':True},{'lipPursing':float('nan')},{'lipPouting':.01,'yawDegrees':1},{'lipPursing':1,'eyeClosure':.1},{'lipPursing':1,'smile':.1}):
    with self.assertRaises(ValueError):L.validate_controls(bad,.03,.005)
+ def test_lip_expression18_is_bounded_local_and_cannot_double_scalar_retarget(self):
+  import numpy as np
+  source=np.zeros((1,21,3),np.float32);values=[.001*(i+1)for i in range(18)];p={'lipExpressionDelta18':values};L.validate_controls(p,None,.005);out=L.apply_lip_expression(source.copy(),p)
+  self.assertEqual({int(row[1])for row in np.argwhere(out)},set(L.LIP_EXPRESSION_INDICES));self.assertFalse(source.any())
+  untouched=L.apply_lip_expression(source.copy(),{'lipExpressionDelta18':[0.]*18});self.assertEqual(untouched.tobytes(),source.tobytes())
+  for bad in ({'lipExpressionDelta18':values[:-1]},{'lipExpressionDelta18':[.081]*18},{'lipExpressionDelta18':[True]*18},{'lipExpressionDelta18':[float('nan')]*18},dict(p,lipPouting=.01),dict(p,eyeClosure=.1),dict(p,yawDegrees=1),dict(p,smile=.1)):
+   with self.assertRaises(ValueError):L.validate_controls(bad,None,.005)
+  with self.assertRaises(ValueError):L.validate_controls(p,.03,.005)
  def test_default_native_controls_keep_exact_driving_and_new_lips_do_not_mutate_source(self):
   import numpy as np,cv2
   from PIL import Image
@@ -130,6 +138,8 @@ class LightTests(unittest.TestCase):
   self.assertEqual(drivings[0].tobytes(),before);self.assertEqual(drivings[1].tobytes(),before)
   r.native({'lipPouting':.04,'lipPursing':8.,'lipCloseOpen':-8.},.03);self.assertNotEqual(drivings[2].tobytes(),before);self.assertEqual(r.info['exp'].tobytes(),before)
   r.native({});self.assertEqual(drivings[3].tobytes(),before)
+  r.native({'lipExpressionDelta18':[.001]*18});self.assertNotEqual(drivings[4].tobytes(),before);self.assertEqual(r.info['exp'].tobytes(),before)
+  r.native({});self.assertEqual(drivings[5].tobytes(),before)
 
 def io_bytes_image(mode):
  import io

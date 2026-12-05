@@ -41,26 +41,35 @@ def photo_lip_peak(source_lip_ratio):
  if not isinstance(source_lip_ratio,(int,float)) or not math.isfinite(source_lip_ratio) or not 0<=source_lip_ratio<=.08:raise ValueError('Invalid closed-mouth photo baseline')
  return min(PHOTO_PEAK_CAP,source_lip_ratio+PHOTO_PEAK_DELTA)
 
-SPEAKING_VERSION='lp-speaking-shapes-v2'
-SPEAKING_LIP_CAP,SPEAKING_LIP_DELTA=.08,.04
-# Generic vocabulary only, not phonemes or a personal/audio-derived driver.
-# Pouting stays zero: the official implicit kp19.x edit laterally shifts mouths.
-# Keep pursing/close/open; do not compensate positions or tune to an individual face.
-# Each tuple is frame, relative opening, official pouting, pursing, close/open.
-SPEAKING_KEYS=((0,0.,0.,0.,0.),(4,.025,0.,0.,0.),(8,.04,0.,8.,0.),(12,0.,0.,4.,-8.),(16,.02,0.,12.,0.),(20,.025,0.,0.,0.),(24,0.,0.,4.,-8.),(29,.04,0.,8.,0.),(34,.025,0.,0.,0.),(38,.02,0.,12.,0.),(43,0.,0.,4.,-8.),(48,0.,0.,0.,0.))
+SPEAKING_VERSION='lp-speaking-motion-v3'
+SPEECH_LIP_INDICES=(6,12,14,17,19,20)
+SPEECH_DELTA_BOUND=.08
+SPEECH_GAIN=.65
 
-def speaking_lip_peak(baseline):
- if type(baseline) not in (int,float) or not math.isfinite(baseline) or not 0<=baseline<=.08:raise ValueError('Invalid speaking photo baseline')
- return min(SPEAKING_LIP_CAP,baseline+SPEAKING_LIP_DELTA)
+def validate_speech_template(value):
+ if not isinstance(value,dict) or set(value)!={'schema_version','kind','speaking_version','source','model','sampling','lip_indices','gain','storage','samples'}:raise ValueError('Invalid lip motion template fields')
+ if value['schema_version']!='1.0.0' or value['kind']!='belka-lip-motion-template' or value['speaking_version']!=SPEAKING_VERSION or value['storage']!='rounded-decimal-6':raise ValueError('Invalid lip motion template version')
+ if value['source']!={'page':'https://commons.wikimedia.org/wiki/File:Wikimedia.webm','url':'https://upload.wikimedia.org/wikipedia/commons/b/bc/Wikimedia.webm','author':'OJjnr','license':'CC0-1.0','video_sha256':'40f4a0836f734e56580baa01cca5781c2bc1df8c381876ce35eee712471a41b5'}:raise ValueError('Invalid lip motion source provenance')
+ if value['model']!={'source_revision':'9b294b3d0536135442ea73cb01e6cb3ca7029dd3','manifest_sha256':'1e50a628c13e041b0f3a849a0f60ea005500ef5986171c09daf7f7e754d87e33','motion_graph_sha256':'4266c188e8cc2d1928f0961f2e79aa31f00ecf6531a57dad6069de507dbd5587'}:raise ValueError('Invalid lip motion model provenance')
+ if value['sampling']!={'fps_num':24000,'fps_den':1001,'start_frame':0,'frame_count':37} or value['lip_indices']!=list(SPEECH_LIP_INDICES) or type(value['gain']) not in (int,float) or value['gain']!=SPEECH_GAIN:raise ValueError('Invalid lip motion sampling')
+ samples=value['samples']
+ if not isinstance(samples,list) or len(samples)!=37 or any(not isinstance(row,list) or len(row)!=18 or any(type(v) not in (int,float) or not math.isfinite(v) or abs(v)>SPEECH_DELTA_BOUND for v in row)for row in samples) or any(samples[0]):raise ValueError('Invalid bounded lip motion samples')
+ return value
 
-def speaking_controls(index,source_sha256,baseline):
+def speaking_controls(index,source_sha256,baseline,template):
  if type(index) is not int or not 0<=index<SPEAKING_FRAMES:raise ValueError('Invalid native speaking frame')
- if len(source_sha256)!=64 or any(c not in '0123456789abcdef' for c in source_sha256):raise ValueError('Invalid native source SHA')
- speaking_lip_peak(baseline)
- left,right=next((a,b) for a,b in zip(SPEAKING_KEYS,SPEAKING_KEYS[1:]) if a[0]<=index<=b[0])
- blend=(1-math.cos(math.pi*(index-left[0])/(right[0]-left[0])))*.5
- opening,pouting,pursing,close_open=(a+(b-a)*blend for a,b in zip(left[1:],right[1:]))
- p=zero();p.update(frame=index,timeSeconds=index/SPEAKING_FPS,lipTargetRatio=min(SPEAKING_LIP_CAP,baseline+opening),lipPouting=pouting,lipPursing=pursing,lipCloseOpen=close_open,mouthOpening=opening/SPEAKING_LIP_DELTA,audioSynchronized=False,speakingVersion=SPEAKING_VERSION)
+ if not isinstance(source_sha256,str) or len(source_sha256)!=64 or any(c not in '0123456789abcdef' for c in source_sha256):raise ValueError('Invalid native source SHA')
+ photo_lip_peak(baseline);validate_speech_template(template)
+ # Two generic public-motion phrases, with exact closed gaps; never audio sync.
+ phrase=index if index<=20 else index-24 if 24<=index<=44 else None
+ position=0.;envelope=0.
+ if phrase is not None:
+  position=phrase*36./20
+  fade=min(1.,phrase/2.,(20-phrase)/2.)
+  envelope=(1-math.cos(math.pi*fade))*.5
+ lo=min(36,int(position));hi=min(36,lo+1);mix=position-lo
+ values=[((1-mix)*a+mix*b)*SPEECH_GAIN*envelope for a,b in zip(template['samples'][lo],template['samples'][hi])]
+ p=zero();p.update(frame=index,timeSeconds=index/SPEAKING_FPS,lipExpressionDelta18=values,lipPouting=0.,lipPursing=0.,lipCloseOpen=0.,audioSynchronized=False,speakingVersion=SPEAKING_VERSION,templateFrame=position,phraseEnvelope=envelope)
  return p
 
 LOOK_CONTROL_VERSION='lp-look-control-v1'

@@ -196,12 +196,33 @@ def apply_lip_shape(delta,p):
   delta[0,19,1]+=close_open*.001;delta[0,19,2]+=close_open*.0001;delta[0,17,1]+=close_open*-.0001
  return delta
 
+LIP_EXPRESSION_INDICES=(6,12,14,17,19,20)
+LIP_EXPRESSION_BOUND=.08
+
+def lip_expression_values(p):
+ if 'lipExpressionDelta18' not in p:return None
+ values=p['lipExpressionDelta18']
+ if not isinstance(values,(list,tuple)) or len(values)!=18 or any(type(v) not in (int,float) or not math.isfinite(v) or abs(v)>LIP_EXPRESSION_BOUND for v in values):raise ValueError("Bounded finite18D lip expression required")
+ if any(p.get(k,0)!=0 for k in ("pitchDegrees","yawDegrees","rollDegrees","eyeballX","eyeballY","eyeClosure","smile","wink","eyebrow","lipPouting","lipPursing","lipCloseOpen")) or p.get('lipTargetRatio') is not None:raise ValueError("Lip motion cannot mix with head, eyes, smile or scalar shapes")
+ return tuple(float(v) for v in values)
+
+def apply_lip_expression(delta,p):
+ """Source-relative delta on pinned official lip-only indices; no driver pose/eyes."""
+ values=lip_expression_values(p)
+ if values is not None:
+  for row,index in enumerate(LIP_EXPRESSION_INDICES):
+   for axis in range(3):
+    value=values[row*3+axis]
+    if value:delta[0,index,axis]+=value
+ return delta
+
 def validate_controls(p,lip_target,baseline):
  if not isinstance(p,dict):raise ValueError("Native control object required")
  for name,bound in (("pitchDegrees",4),("yawDegrees",3),("rollDegrees",0),("eyeballX",14),("eyeballY",0),("smile",0),("wink",0),("eyebrow",0)):
   value=p.get(name,0)
   if type(value) not in (int,float) or not math.isfinite(value) or abs(value)>bound:raise ValueError("Light native control exceeds bound: "+name)
  lip_shape_values(p)
+ if lip_expression_values(p) is not None and lip_target is not None:raise ValueError("Lip motion cannot use a scalar retarget")
  closure=p.get("eyeClosure",0)
  if type(closure) not in (int,float) or not math.isfinite(closure) or not 0<=closure<=1:raise ValueError("Light eye closure exceeds bound")
  if lip_target is not None:
@@ -361,7 +382,7 @@ class LightRenderer:
 
  def native(self,p,lip_target=None):
   np,cv2,Image=self.np,self.cv2,self.Image;closure=validate_controls(p,lip_target,self.lip_baseline);before=time.perf_counter();info=self.info
-  delta=apply_lip_shape(info["exp"].copy(),p);gx=p.get("eyeballX",0);delta[0,11,0]+=gx*(.0007 if gx>0 else .001);delta[0,15,0]+=gx*(.001 if gx>0 else .0007)
+  delta=apply_lip_expression(apply_lip_shape(info["exp"].copy(),p),p);gx=p.get("eyeballX",0);delta[0,11,0]+=gx*(.0007 if gx>0 else .001);delta[0,15,0]+=gx*(.001 if gx>0 else .0007)
   driving=(info["scale"][...,None]*(info["kp"]@rotation(np,info["pitch"]+p.get("pitchDegrees",0),info["yaw"]+p.get("yawDegrees",0),info["roll"]+p.get("rollDegrees",0))+delta)+info["t"][:,None,:]).astype(np.float32)
   if closure>0:
    ratio=np.array([[*self.ratios["eyeRatios"],self.ratios["targetOpenEyeRatio"]*(1-closure)]],dtype=np.float32)

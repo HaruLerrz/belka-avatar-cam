@@ -4,8 +4,10 @@ import argparse,contextlib,datetime,hashlib,json,math,os,re,shutil,stat,sys,time
 from pathlib import Path
 sys.dont_write_bytecode=True
 MODULE_ROOT=Path(os.path.abspath(__file__)).parent
-LIGHT_RENDERER_SHA256='fd9755934fe7d78e3b0d43486cfe2bfaf43b784b239924f31ee898c0877d89b5'
-NATIVE_MATH_SHA256='3a170f28de5f6f63f98637c66693d1f54b0bf7d22e96d942d6b01224953f96a3'
+LIGHT_RENDERER_SHA256='876aa04268a30df229d80cad1b566d367c35ba133b2c68eb72d5599f65938538'
+NATIVE_MATH_SHA256='36e33bd1cf2130a341061cc46ebfeb8b3fc3a73083faec146a39f04bc49d9923'
+SPEECH_TEMPLATE_SHA256='c85fae03ae1fb6c0e3adaf48061c422317c942b89218c24305b3b98fd34bd51d'
+SPEECH_TEMPLATE_BYTES=6543
 CORE_PINS={'bank.py':'9e45cabd0597f1f0eaf183b5a8bfcf13ce1fde0d44c95da79815d77ed56cc098','bank_math.py':'b54192edc1a00f9c0e0870804df7436e7ad99bcf6de5e210f131cafc7ba94d27','neutral_math.py':'5c1c140fbcd4e0e56cf7eafe584abfc10dc54377eeaafd37d08f75a435ad8adc','proof.py':'a92bb09fed64eda98c2d7c47ffa516c506c4fdca9254483263110c1e70eba781','render_core.py':'6bc77b62a33642fbf9a7ce4b3764b9e102570977e99ac6aab62588a818384001'}
 
 def normal(path):
@@ -57,8 +59,29 @@ def apply_lip_shape(delta,p):
   delta[0,19,1]+=close_open*.001;delta[0,19,2]+=close_open*.0001;delta[0,17,1]+=close_open*-.0001
  return delta
 
+LIP_EXPRESSION_INDICES=(6,12,14,17,19,20)
+LIP_EXPRESSION_BOUND=.08
+
+def lip_expression_values(p):
+ if 'lipExpressionDelta18' not in p:return None
+ values=p['lipExpressionDelta18']
+ if not isinstance(values,(list,tuple)) or len(values)!=18 or any(type(v) not in (int,float) or not math.isfinite(v) or abs(v)>LIP_EXPRESSION_BOUND for v in values):raise ValueError("Bounded finite18D lip expression required")
+ if any(p.get(k,0)!=0 for k in ("pitchDegrees","yawDegrees","rollDegrees","eyeballX","eyeballY","eyeClosure","smile","wink","eyebrow","lipPouting","lipPursing","lipCloseOpen")) or p.get('lipTargetRatio') is not None:raise ValueError("Lip motion cannot mix with head, eyes, smile or scalar shapes")
+ return tuple(float(v) for v in values)
+
+def apply_lip_expression(delta,p):
+ """Source-relative delta on pinned official lip-only indices; no driver pose/eyes."""
+ values=lip_expression_values(p)
+ if values is not None:
+  for row,index in enumerate(LIP_EXPRESSION_INDICES):
+   for axis in range(3):
+    value=values[row*3+axis]
+    if value:delta[0,index,axis]+=value
+ return delta
+
 def validate_lip_target(control,baseline,target,normal_peak,calibration=False):
  lip_shape_values(control)
+ if lip_expression_values(control) is not None:raise ValueError('Lip motion cannot use a scalar retarget')
  if any(control.get(k,0)!=0 for k in ('pitchDegrees','yawDegrees','rollDegrees','eyeballX','eyeballY','eyeClosure','smile','wink','eyebrow')) or not math.isfinite(target) or not baseline<=target<=(.20 if calibration else normal_peak):raise ValueError('Native speaking must be local, neutral and photo bounded')
 
 def load_math():
@@ -66,6 +89,11 @@ def load_math():
  if sha(file)!=NATIVE_MATH_SHA256:raise ValueError('Fixed native math SHA differs')
  sys.path.insert(0,str(MODULE_ROOT));import native_math
  return native_math
+
+def load_speech_template(limits):
+ file=normal(MODULE_ROOT/'speech-motion-v3.json')
+ if not file.is_file() or file.stat().st_size!=SPEECH_TEMPLATE_BYTES or sha(file)!=SPEECH_TEMPLATE_SHA256:raise ValueError('Fixed lip motion template SHA/bytes differs')
+ return limits.validate_speech_template(json.loads(file.read_text(encoding='utf-8')))
 
 def load_base_neutral(input_root,file,expected_rgba_sha256):
  from PIL import Image
@@ -193,6 +221,7 @@ def main():
  args=ap.parse_args();out=None;e=None;started=time.perf_counter()
  try:
   limits=load_math()
+  speech_template=load_speech_template(limits) if args.phase in ('speaking','generate') else None
   validate_source_binding(args.source_id,args.source_sha256)
   if not 1<=args.threads<=16:raise ValueError('Invalid native thread count')
   look_phase=args.phase in ('look-control','look-control-proof');speaking_phase=args.phase=='speaking';camera_phase=args.phase=='look-camera';addon_phase=look_phase or speaking_phase or camera_phase
@@ -236,7 +265,8 @@ def main():
     torch,info=self.torch,self.info;before=time.perf_counter()
     with torch.inference_mode():
      rotation=self.rotation(info['pitch']+p.get('pitchDegrees',0),info['yaw']+p.get('yawDegrees',0),info['roll']+p.get('rollDegrees',0))
-     delta=apply_lip_shape(info['exp'].clone(),p);gx,gy=p.get('eyeballX',0),p.get('eyeballY',0)
+     if lip_expression_values(p) is not None and lip_target is not None:raise ValueError('Lip motion cannot use a scalar retarget')
+     delta=apply_lip_expression(apply_lip_shape(info['exp'].clone(),p),p);gx,gy=p.get('eyeballX',0),p.get('eyeballY',0)
      if abs(gx)>14 or gy!=0:raise ValueError('Native gaze control exceeds bound')
      delta[0,11,0]+=gx*(.0007 if gx>0 else .001);delta[0,15,0]+=gx*(.001 if gx>0 else .0007)
      driven=info['scale'][...,None]*(info['kp']@rotation+delta)+info['t'][:,None,:]
@@ -276,7 +306,7 @@ def main():
    original.save(out/'source-anchor-1280.png');neural_neutral.save(out/'neural-neutral-1280.png');neutral_raw.save(out/'neutral-raw512.png');neutral.save(out/'neutral.png')
   eyes,mouth,regions=local_masks(renderer);eyes.save(out/'eye-mask.png');mouth.save(out/'mouth-mask.png')
   e.update(maskRegions=regions,fullNeutralRgbaSha256=rgba_hash(neutral),sourceAnchorRgbaSha256=rgba_hash(original),neuralNeutralRgbaSha256=rgba_hash(neural_neutral),sourceCanonicalSize=list(renderer.source.size),nativePipeline='raw512 -> original-size paste_back -> original viewport1280x720; no320 intermediate',mouthPolicy={'sourceLipRatio':renderer.lip_baseline,'peakTargetRatio':limits.photo_lip_peak(renderer.lip_baseline),'cap':limits.PHOTO_PEAK_CAP,'delta':limits.PHOTO_PEAK_DELTA,'noAutomaticHeadEyeBlink':True,'manualTeethTextureOrPainting':False,'neuralAppearanceRequiresReview':True})
-  if args.phase in ('speaking','generate'):e['mouthPolicy'].update(version=limits.SPEAKING_VERSION,peakTargetRatio=limits.speaking_lip_peak(renderer.lip_baseline),cap=limits.SPEAKING_LIP_CAP,delta=limits.SPEAKING_LIP_DELTA,grin=0,manualGenericMouthShapes=True,audioSynchronized=False)
+  if speech_template is not None:e['mouthPolicy']={'sourceLipRatio':renderer.lip_baseline,'version':limits.SPEAKING_VERSION,'templateSha256':SPEECH_TEMPLATE_SHA256,'control':'source-relative18D-lip-only-expression','lipIndices':list(limits.SPEECH_LIP_INDICES),'maxRawTemplateDelta':limits.SPEECH_DELTA_BOUND,'gain':limits.SPEECH_GAIN,'driverPrefixSeconds':[0,1.5015],'driverPoseEyesAppearanceTransferred':False,'pouting':0,'pursing':0,'grin':0,'audioSynchronized':False,'manualTeethTextureOrPainting':False,'neuralAppearanceRequiresReview':True}
   def render(p,kind,lip_target=None):
    if lip_target is not None:validate_lip_target(p,renderer.lip_baseline,lip_target,limits.photo_lip_peak(renderer.lip_baseline),args.phase=='calibrate')
    with contextlib.redirect_stdout(sys.stderr):frame,raw,diag=renderer.native(p,lip_target)
@@ -322,10 +352,10 @@ def main():
   elif speaking_phase:
    frames=[];curve=[]
    for index in range(limits.SPEAKING_FRAMES):
-    p=limits.speaking_controls(index,args.source_sha256,renderer.lip_baseline)
-    frame=neutral.copy() if index in (0,limits.SPEAKING_FRAMES-1) else render(p,'mouth',p['lipTargetRatio'])[0]
+    p=limits.speaking_controls(index,args.source_sha256,renderer.lip_baseline,speech_template)
+    frame=neutral.copy() if not any(p['lipExpressionDelta18']) else render(p,'mouth')[0]
     frames.append(frame);curve.append(p)
-    emit('progress',stage='speaking',message='正在製作收唇、噘唇與合唇說話素材…',progress=.05+.85*(index+1)/limits.SPEAKING_FRAMES,frame=index,total=limits.SPEAKING_FRAMES,completed=index+1)
+    emit('progress',stage='speaking',message='正在製作自然開合與閉口間隙的說話素材…',progress=.05+.85*(index+1)/limits.SPEAKING_FRAMES,frame=index,total=limits.SPEAKING_FRAMES,completed=index+1)
    clip,decoded=pack_clip(out,'speaking',frames,limits.SPEAKING_FPS,neutral,limits)
    if (clip['columns'],clip['rows'])!=(7,7) or decoded+1280*720*4>limits.DECODED_LIMIT:raise ValueError('Speaking addon layout or decoded budget exceeded')
    from neutral_math import SOURCE_REVISION
@@ -337,7 +367,7 @@ def main():
    with zipfile.ZipFile(out/'motion.zip') as archive:
     if len(archive.namelist())!=2 or set(archive.namelist())!={'speaking.json','speaking.png'} or archive.testzip() is not None:raise ValueError('Speaking ZIP contents invalid')
    contact(out,[('speaking frame '+str(i),frames[i])for i in (0,4,8,12,16,20,24,29,34,38,43,48)])
-   e.update(status='speaking-generated-awaiting-visual-review',speakingVersion=limits.SPEAKING_VERSION,clip=clip,addonDecodedAtlasBytes=decoded,package={'path':str(out/'motion.zip'),'bytes':(out/'motion.zip').stat().st_size,'sha256':sha(out/'motion.zip'),'members':['speaking.json','speaking.png']},neutralEndpointsAndPaddingVerified=True,speaking={'version':limits.SPEAKING_VERSION,'neutralGeneratedAgain':False,'baseNeutralRgbaSha256':rgba_hash(neutral),'headEyeSmileAndGrinZero':True,'audioSynchronized':False,'sameGenericVocabularyForEveryPhoto':True})
+   e.update(status='speaking-generated-awaiting-visual-review',speakingVersion=limits.SPEAKING_VERSION,clip=clip,addonDecodedAtlasBytes=decoded,package={'path':str(out/'motion.zip'),'bytes':(out/'motion.zip').stat().st_size,'sha256':sha(out/'motion.zip'),'members':['speaking.json','speaking.png']},neutralEndpointsAndPaddingVerified=True,speaking={'version':limits.SPEAKING_VERSION,'neutralGeneratedAgain':False,'baseNeutralRgbaSha256':rgba_hash(neutral),'headEyeSmileAndGrinZero':True,'audioSynchronized':False,'samePublicLipMotionForEveryPhoto':True,'templateSha256':SPEECH_TEMPLATE_SHA256,'driverHeadEyesAppearanceNotTransferred':True})
   elif args.phase=='blink-calibrate':
    # Four bounded eye-only calls; normal authored states, mouth policy and recipe are untouched.
    from PIL import ImageDraw
@@ -391,11 +421,11 @@ def main():
    for name,count,fps in clip_specs:
     frames=[];curve=[]
     for i in range(count):
-     p=limits.look_control_controls(i) if name=='look-control' else limits.idle_controls(i) if name=='idle' else limits.speaking_controls(i,args.source_sha256,renderer.lip_baseline) if name=='speaking' else limits.action_controls(name,i)
-     if i in (0,count-1):frame=neutral.copy()
+     p=limits.look_control_controls(i) if name=='look-control' else limits.idle_controls(i) if name=='idle' else limits.speaking_controls(i,args.source_sha256,renderer.lip_baseline,speech_template) if name=='speaking' else limits.action_controls(name,i)
+     if i in (0,count-1) or name=='speaking' and not any(p['lipExpressionDelta18']):frame=neutral.copy()
      else:
       kind='eye' if name=='idle' and i in (1,2,5,6) else 'mouth' if name=='speaking' else 'head'
-      frame,_=render(p,kind,p['lipTargetRatio'] if name=='speaking' else None)
+      frame,_=render(p,kind)
      source_changes|=np.any(np.asarray(frame)!=original_pixels,axis=2)
      frames.append(frame);curve.append(p);completed+=1
      emit('progress',stage='rendering',message='正在製作原生720p局部動態…',progress=.05+.85*completed/total,clip=name,frame=i,total=total,completed=completed)
