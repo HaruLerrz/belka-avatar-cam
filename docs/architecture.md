@@ -93,3 +93,13 @@ Windows CPU 備料 runtime 與原生通路分開封裝並核對實際 CPU 神經
 主程式保留輕量分析與已完成素材的播放器。`component-installation.ts` 由可信 main process 管理固定 manifest、CPython 下載／安全展開、單一 Python installer 子程序、下載與安裝進度、取消、啟動逾時及原子 CURRENT 指標。installer 在私有 pending 目錄核對 CPU wheels、來源、CRT 與模型；ready 收據同時綁定完整 manifest 與 runtime 檔案清單。正常程序不透過 shell、pip resolver、系統 Python 或帶私人 token 的伺服器安裝。
 
 初次安裝後僅切換已驗證 runtime，再由相同照片的 pending job 接續製作動態。下載或動態工作期間鎖定衝突操作；取消不開啟 partial runtime，不刪未知私人檔案。工作完成後保留人物素材並清理 per-frame 暫存。獨立 Setup 只安裝主程式，首次動態元件另在 GUI 明示下載。Windows 的 manifest／執行結果不代表 Mac 已有對應產品。
+
+## 10. 原生 720p 返修路徑
+
+當前 `lp-native-camera-v4` 不再使用第8節的320p全景圖集。已安裝的固定五個core worker與模型保持原樣，App隨附的native worker從512×512神經人臉結果直接貼回來源尺寸，再以原viewport產生1280×720；沒有320p中間影格。中性重建基底統一眼形及姿勢，來源PNG另存並保持原bytes。
+
+動態包為來源PNG、完整720p中性PNG、manifest及五個局部圖集，共八檔。每段region取實際像素差的聯集，每個格子以region尺寸存放；全景只存一張，播放器每幀先畫完整neutral再貼局部格子。PNG檔案hash、全景RGBA hash及cropRGBA hash分開核對，所有首尾和padding必須等於共用neutral對應crop。來源、全景及全部padding解碼合計仍限制96MiB；這是素材解碼預算，不是整個程序或一次性PyTorch峰值記憶體。
+
+六格idle是neutral、閉眼、半開、兩個極小頭部姿勢、neutral的資源，不按順序重複播放。共享seed／單調epoch／實際輸出FPS選擇不規則事件；4／6FPS閉一格就開眼，8FPS以上才使用半開格。稀疏小姿勢不代表獨立全身或胸部呼吸模型。頭眼方向採本人自身左右，App自拍預覽只以CSS鏡像，送出的像素保持正常方向。
+
+原生Canvas合成之後在720p加入有界輕微Y/C細雜訊，不重取樣、不改幾何、不累積上一幀、不統一壓暗。只有使用者手選較小輸出時，才於最後依設定縮放。Windows與Mac共用此播放器及native備料；Mac候選仍以CPU準備，沒有暗中回到舊320p worker。
