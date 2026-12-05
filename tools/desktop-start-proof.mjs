@@ -6,8 +6,6 @@ import crypto from 'node:crypto';
 import {spawn} from 'node:child_process';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {build} from 'esbuild';
-import {unzipSync} from 'fflate';
-import {assertReleaseBudget} from './release-budget.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 if(process.argv[2]==='--check'){console.log(JSON.stringify({status:'PASS-source-check',execute:false,version:'0.1.0-dev.6',testUserDataOverride:true,debugPortCandidates:['profile/DevToolsActivePort','profile/session/DevToolsActivePort'],storageAssertions:['portable=false','dataPath=test profile','four actual Electron paths under profile']}));process.exit(0);}
 const photo=process.argv[2];if(!photo||!path.isAbsolute(photo))throw new Error('An explicit provided local photo path is required');
@@ -60,8 +58,7 @@ try{
  const helper=path.join(profile,'prepared-core.mjs');await build({entryPoints:[path.join(root,'packages/avatar-core/src/prepared-bundle.ts')],outfile:helper,bundle:true,platform:'node',format:'esm',logLevel:'silent'});const core=await import(pathToFileURL(helper));
  const source={png:new Uint8Array(canonical),metadata:{source_id:'photo-'+hash.slice(0,16),source_sha256:hash,canonical:{width:facts.width,height:facts.height}},goal:'photo-repair'};
  check('Real main instruction text equals production core for its canonical source',core.assetInstructions(source.metadata,'photo-repair')===state.instructions);
- const pack=core.buildAssetWorkpack(source,bytes=>{if(sha(bytes)!==hash)throw new Error('Unexpected workpack decode input');return facts;});assertReleaseBudget(pack.length+30000);
- const workpackRoot=path.join(root,'local-data','ai-workpacks');await fsp.mkdir(workpackRoot,{recursive:true});let workpack=path.join(workpackRoot,'Belka-AI-photo-'+hash.slice(0,12)+'-'+stamp+'.zip'),packedBytes=pack,reused=false;const expectedFiles=unzipSync(pack);for(const name of await fsp.readdir(workpackRoot)){if(!name.startsWith('Belka-AI-photo-'+hash.slice(0,12)+'-')||!name.endsWith('.zip'))continue;const candidate=path.join(workpackRoot,name);const saved=await fsp.readFile(candidate);const members=unzipSync(saved);if(Object.keys(members).length===Object.keys(expectedFiles).length&&Object.keys(expectedFiles).every(key=>members[key]&&Buffer.from(members[key]).equals(Buffer.from(expectedFiles[key])))){workpack=candidate;packedBytes=saved;reused=true;break;}}if(!reused)await fsp.writeFile(workpack,pack,{flag:'wx'});evidence.workpack={file:workpack,bytes:packedBytes.length,sha256:sha(packedBytes),reused,source:source.metadata,privacy:'Local user-provided photo; never uploaded or added to Git'};
+ evidence.referencePhoto={defaultFilename:'source.png',bytes:canonical.length,sha256:hash,format:'PNG',actualExportDialogOpened:false,exportHandlerProof:'asset-reference-export-proof; separate mocked Electron dialog test'};
  evidence.visualBoundary='Actual hidden product DOM/canvas verified; screenshots are provided separately by the offscreen built-renderer fixture. No screenshot requested from a hidden non-offscreen product window.';
  check('No unexpected external application request',evidence.requests.every(request=>request.url.startsWith('belka:')||request.url.startsWith('blob:')||request.url.startsWith('data:')||request.url.startsWith('http://local.adguard.org/')));
  check('Actual renderer has no page errors',evidence.errors.length===0,evidence.errors);
@@ -72,5 +69,5 @@ finally{
  if(!exited)await Promise.race([finished,new Promise(resolve=>setTimeout(resolve,8000))]);if(!exited){child.kill();await Promise.race([finished,new Promise(resolve=>setTimeout(resolve,5000))]);}
  evidence.process={pid:child.pid,exited,exitCode,stdout,stderr};evidence.finishedAt=new Date().toISOString();
  if(exited&&profile.startsWith(path.join(root,'.cache','desktop-start-proof-'))){const items=[profile];let safe=true;while(items.length&&safe){for(const item of await fsp.readdir(items.pop(),{withFileTypes:true})){const entry=path.join(item.parentPath,item.name);const stat=await fsp.lstat(entry);if(stat.isSymbolicLink()){safe=false;break;}if(stat.isDirectory())items.push(entry);}}if(safe){await fsp.rm(profile,{recursive:true,force:true,maxRetries:3,retryDelay:150});evidence.profileCleaned=true;}}
- await fsp.writeFile(path.join(out,'evidence.json'),JSON.stringify(evidence,null,2)+'\n');console.log(JSON.stringify({status:evidence.status,checks:evidence.checks.length,error:evidence.error,evidence:path.join(out,'evidence.json'),workpack:evidence.workpack}));
+ await fsp.writeFile(path.join(out,'evidence.json'),JSON.stringify(evidence,null,2)+'\n');console.log(JSON.stringify({status:evidence.status,checks:evidence.checks.length,error:evidence.error,evidence:path.join(out,'evidence.json'),referencePhoto:evidence.referencePhoto}));
 }
