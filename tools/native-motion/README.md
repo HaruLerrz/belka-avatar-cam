@@ -1,0 +1,40 @@
+# Native camera v4 worker
+
+`native_worker.py` is independent of the immutable five human-core workers and of the v3 addon. It verifies those core file hashes, loads the same official source/models, and never downloads, opens a camera/audio/UI, starts a child process, or changes a runtime or an existing bank.
+
+Run with the already installed runtime Python (CPU or CUDA explicitly):
+
+    python -I -B -u -X utf8 tools/native-motion/native_worker.py
+      --core-root <runtime/tools>
+      --source-root <runtime/source> --source-receipt <runtime/source-receipt.json>
+      --models-root <runtime/models> --models-receipt <runtime/models-receipt.json>
+      --input-root <owned-input> --image <owned-input/source.png>
+      --landmarks <owned-input/landmarks.json>
+      --source-id <bound-id> --source-sha256 <exact-source-PNG-SHA256>
+      --output-root <owned-job> --output <fresh-owned-job/output>
+      --device cuda --threads 4 --phase proof
+
+Both input files must be regular, below input-root, and free of reparse ancestors. The source is an opaque bounded PNG with genuine source-bound468/478 normalized MediaPipe points. No invented landmarks or base motion bundle is used. `--device cpu` uses the same CPU route; MPS/automatic fallback is not implemented.
+
+`--phase proof` writes the original native source viewport, neural-neutral native viewport, left/right/nod peaks, closed/half eyes, two tiny settled poses, two mouth targets, raw512 counterparts, masks, contact and evidence. This is at most10 actual neural frames and **not** a completed delivery bank or a naturalness acceptance. No complete motion ZIP is produced in this phase.
+
+`--phase generate` is the default. It produces `motion.zip` with exactly:
+
+- `motion.json`, `source.png`, `neutral.png`
+- `idle.png`, `nod.png`, `look-left.png`, `look-right.png`, `speaking.png`
+
+The native image path is raw neural512 -> original-size `paste_back` -> original16:9 viewport at1280x720. It never creates or enlarges a320x180 intermediate. For an exact1280x720 source the source anchor preserves its pixels without resampling. Other source aspect ratios use the unchanged core's original viewport and one direct native resample; source.png always preserves the canonical input bytes.
+
+The default anchor is `--neutral-anchor neural`, selected after reviewing both native anchors: all head/eye/mouth states use the same raw512 pasted-back neutral reconstruction, avoiding a source-to-neural appearance jump. `--neutral-anchor source` remains an explicit proof/debug comparison only. Neither choice changes source.png. Both native anchor PNGs are kept in the output for comparison.
+
+Bundle contract: schema1.0.0, kind `belka-motion-bundle`, frame1280x720, recipe `lp-native-camera-v4`, composition `{mode:'native-patches-v1',neutral:{file:'neutral.png',sha256:<PNG-byte-SHA>},direction_semantics:'subject-relative'}`. Top-level `neutral_frame_sha256` is full neutral RGBA SHA. Every clip has `region:{x,y,width,height}` and its own `neutral_frame_sha256` for that neutral RGBA crop. Atlas cell size is region size. First/last/padding cells exactly equal the neutral crop. Cropping is computed from the union of actual changed pixels, not an assumed whole-frame resize.
+
+Idle is six12FPS states: neutral, closed1, half.531, tiny poseA, tiny poseB, neutral. These are state resources; no regular blink timing is baked. The player schedules them. Manual nod/left/right are17@8FPS (2seconds). Left/right are **the person's own** left/right: legacy yaw sign, opposite eyeX sign. Speaking is49@12FPS, manually toggled, source-photo-relative cap.10/delta.04, with all head/gaze/blink/smile controls zero. Neural mouth/lowerface and eyelids are pasted through separate fixed feather masks, with every pixel outside each mask exactly preserved. No teeth painting or added texture is used; the neural model may still reconstruct teeth/oral appearance incorrectly, so proof needs human review.
+
+Limits are inherited, not raised: total decoded source+neutral+all padded atlases <=96MiB; each PNG <=32MiB encoded; atlas <=16MiPixels and dimension<=16384; finalZIP <=32MiB. Unknown output folders are never reused or deleted. JSONL progress is on stdout; model messages go to stderr. Completion is `{event:'complete',packPath:<absolute-motion.zip>,sourceId,sourceSha256,...}` only after verified generation; proof completion has `packPath:null`.
+
+Tiny checks (no models):
+
+    python -I -B -X utf8 tools/native-motion/test_native.py
+
+`export-landmarks.mjs` is a separate, hidden, local-only proof utility currently pinned to the reviewed b74 source. It uses existing MediaPipe/WASM files and returns genuine478 points; it never enters a product or a camera. `--check` starts no browser.
