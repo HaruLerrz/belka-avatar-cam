@@ -1,6 +1,7 @@
 #if SELFTEST
 // Compiled only into the tiny isolated test runner, never into a delivery installer.
 using System;
+using System.Reflection;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Imaging;
@@ -135,16 +136,43 @@ namespace BelkaAvatarCam.BootstrapSetup {
                 Assert(!Directory.Exists(target), "Overlong target was written before preflight");
                 Assert(Directory.GetDirectories(Root, Policy.StagePrefix + "*").Length == 0, "Preflight wrote a staging folder");
             });
-            Case("offscreen WinForms layout renders without showing a window", () => {
+            Case("offscreen installer wording and progress stay beside actions at minimum size", () => {
                 using (Bundle bundle = Bundle.Open(Path.Combine(Root, "good.exe"))) using (var form = new Ui(bundle)) {
                     form.Text += "（離屏小型測試，未安裝）";
                     CreateHiddenHandles(form); form.PerformLayout();
+                    var action = (Button)form.Controls.Find("install-action", true)[0];
+                    var stage = (Label)form.Controls.Find("install-stage", true)[0];
+                    var meter = (ProgressBar)form.Controls.Find("install-meter", true)[0];
+                    var detail = (TextBox)form.Controls.Find("install-progress-detail", true)[0];
+                    Assert(action.Text == "安裝(&I)" && form.Text.Contains("安裝") && !form.Text.Contains("綠色"), "User wording must describe installation");
                     using (var bitmap = new Bitmap(form.Width, form.Height)) {
                         form.DrawToBitmap(bitmap, new Rectangle(0, 0, bitmap.Width, bitmap.Height));
                         bitmap.Save(Path.Combine(Root, "installer-fixture.png"), ImageFormat.Png);
                     }
+                    typeof(Ui).GetField("busy", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(form, true);
+                    MethodInfo progress = typeof(Ui).GetMethod("ShowProgress", BindingFlags.Instance | BindingFlags.NonPublic);
+                    progress.Invoke(form, new object[] { new ProgressInfo("extract", "正在安裝程式檔案", 12000000, 24000000) });
+                    Assert(meter.Value == 50 && detail.Text.Contains("12.0 MB") && detail.Text.Contains("24.0 MB"), "Actual byte count was not shown");
+                    progress.Invoke(form, new object[] { new ProgressInfo("preflight", "正在檢查安裝位置", 0, 0) });
+                    Assert(meter.Style == ProgressBarStyle.Marquee && !detail.Text.Contains("12.0 MB"), "Unknown stage retained a stale prior-stage counter");
+                    progress.Invoke(form, new object[] { new ProgressInfo("extract", "正在安裝程式檔案", 12000000, 24000000) });
+                    form.Size = form.MinimumSize; form.PerformLayout();
+                    Rectangle actionBounds = form.RectangleToClient(action.RectangleToScreen(action.ClientRectangle));
+                    Rectangle stageBounds = form.RectangleToClient(stage.RectangleToScreen(stage.ClientRectangle));
+                    Rectangle meterBounds = form.RectangleToClient(meter.RectangleToScreen(meter.ClientRectangle));
+                    Rectangle detailBounds = form.RectangleToClient(detail.RectangleToScreen(detail.ClientRectangle));
+                    Assert(stage.Parent == meter.Parent && detail.Parent == meter.Parent && meter.Parent.Name == "install-progress", "Progress controls are not in a single group");
+                    Assert(stageBounds.Top >= 0 && stageBounds.Bottom <= meterBounds.Top && meterBounds.Bottom <= detailBounds.Top && detailBounds.Bottom <= actionBounds.Top, "Progress order or fixed placement changed");
+                    Assert(actionBounds.Bottom <= form.ClientSize.Height && meterBounds.Bottom <= form.ClientSize.Height && actionBounds.Top - meterBounds.Bottom <= 110, "Progress or actions fell out of the minimum viewport");
+                    Assert(form.AcceptButton == action && form.CancelButton != null, "Keyboard install/cancel defaults missing");
+                    using (var bitmap = new Bitmap(form.Width, form.Height)) {
+                        form.DrawToBitmap(bitmap, new Rectangle(0, 0, bitmap.Width, bitmap.Height));
+                        bitmap.Save(Path.Combine(Root, "installer-progress-fixture.png"), ImageFormat.Png);
+                    }
+                    typeof(Ui).GetField("busy", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(form, false);
                     Assert(!form.Visible, "The fixture must remain hidden");
-                    Assert(new FileInfo(Path.Combine(Root, "installer-fixture.png")).Length <= 500000, "Screenshot exceeds its bound");
+                    foreach (string file in new[] { "installer-fixture.png", "installer-progress-fixture.png" })
+                        Assert(new FileInfo(Path.Combine(Root, file)).Length <= 500000, "Screenshot exceeds its bound");
                 }
             });
             Case("portable destination is selectable, defaults to Downloads, and shortcuts are opt-in", () => {
@@ -200,6 +228,19 @@ namespace BelkaAvatarCam.BootstrapSetup {
                     }
                 }
                 Assert(Directory.GetDirectories(Root, Policy.StagePrefix + "*").Length == 0 && Directory.GetDirectories(Root, Policy.BackupPrefix + "*").Length == 0, "Completed rollback left a version tree");
+            });
+            Case("dev5 installation upgrades to dev6 without renaming its marker or losing data", () => {
+                using (Bundle previous = Bundle.Open(Path.Combine(Root, "previous-version.exe"))) using (Bundle current = Bundle.Open(Path.Combine(Root, "good.exe"))) {
+                    string target = Path.Combine(Root, "previous-version");
+                    Installation.Install(previous, target, CancellationToken.None, null, false, null);
+                    Directory.CreateDirectory(Path.Combine(target, "data")); File.WriteAllText(Path.Combine(target, "data", "keep.txt"), "dev5 user content");
+                    Installation.Install(current, target, CancellationToken.None, null, false, null);
+                    Assert(File.ReadAllText(Path.Combine(target, "data", "keep.txt")) == "dev5 user content", "Existing user data changed");
+                    Assert(Installation.Existing(target, CancellationToken.None).version == Policy.CurrentVersion, "Version did not upgrade");
+                    Assert(Policy.PortableMarker == "belka-portable.json", "Internal marker renamed");
+                }
+                try { using (Bundle invalid = Bundle.Open(Path.Combine(Root, "missing-previous-marker.exe"))) { } throw new Exception("Accepted dev5 without its required marker"); }
+                catch (SetupFailure error) { Assert(error.Code == "portable_marker", "Wrong previous-version marker refusal"); }
             });
             Case("legacy without data upgrades, while legacy private folders and unknown root files are preserved by refusal", () => {
                 using (Bundle legacy = Bundle.Open(Path.Combine(Root, "legacy.exe"))) using (Bundle portable = Bundle.Open(Path.Combine(Root, "good.exe"))) {

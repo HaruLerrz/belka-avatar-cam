@@ -18,10 +18,10 @@ using System.Threading.Tasks;
 using System.Web.Script.Serialization;
 using System.Windows.Forms;
 
-[assembly: AssemblyTitle("Belka Avatar Cam Portable Extractor")]
+[assembly: AssemblyTitle("Belka Avatar Cam Installer")]
 [assembly: AssemblyProduct("Belka Avatar Cam")]
-[assembly: AssemblyVersion("0.1.0.5")]
-[assembly: AssemblyFileVersion("0.1.0.5")]
+[assembly: AssemblyVersion("0.1.0.6")]
+[assembly: AssemblyFileVersion("0.1.0.6")]
 
 namespace BelkaAvatarCam.BootstrapSetup {
     internal sealed class SetupFailure : Exception {
@@ -50,7 +50,7 @@ namespace BelkaAvatarCam.BootstrapSetup {
         internal const int MaxPathCharacters = 245, TransactionTokenCharacters = 16;
         internal const string StagePrefix = ".b-", BackupPrefix = ".p-";
         internal const string Receipt = "_BELKA-INSTALL.json", Kind = "belka-bootstrap-setup-v1";
-        internal const string CurrentVersion = "0.1.0-dev.5", PortableMarker = "belka-portable.json", DataDirectory = "data";
+        internal const string CurrentVersion = "0.1.0-dev.6", PortableMarker = "belka-portable.json", DataDirectory = "data";
         internal static readonly byte[] Magic = Encoding.ASCII.GetBytes("BELKA-SETUP-v1\0\0");
         internal static readonly JavaScriptSerializer Json = new JavaScriptSerializer { MaxJsonLength = MaxManifestBytes, RecursionLimit = 32 };
         internal static readonly Regex HashPattern = new Regex("^[a-f0-9]{64}$", RegexOptions.CultureInvariant);
@@ -88,7 +88,7 @@ namespace BelkaAvatarCam.BootstrapSetup {
         }
         internal static string Destination(string text) {
             if (String.IsNullOrWhiteSpace(text) || !Regex.IsMatch(text.Trim(), "^[A-Za-z]:[\\\\/]")) throw new SetupFailure("destination", "請選擇本機磁碟的完整目的路徑，例如 D:\\BelkaAvatarCam。");
-            string target = Full(text.Trim()); if (Path.GetPathRoot(target).TrimEnd('\\').Equals(target, StringComparison.OrdinalIgnoreCase)) throw new SetupFailure("destination", "請選擇程式專用資料夾，避免直接解壓縮到磁碟根目錄。");
+            string target = Full(text.Trim()); if (Path.GetPathRoot(target).TrimEnd('\\').Equals(target, StringComparison.OrdinalIgnoreCase)) throw new SetupFailure("destination", "請選擇程式專用資料夾，避免直接安裝到磁碟根目錄。");
             NoReparse(target); return target;
         }
         internal static void ValidatePortableMarker(byte[] bytes) {
@@ -97,7 +97,7 @@ namespace BelkaAvatarCam.BootstrapSetup {
                 var value = Json.Deserialize<Dictionary<string, object>>(new UTF8Encoding(false, true).GetString(bytes));
                 if (value == null || value.Count != 3 || !value.ContainsKey("schemaVersion") || !(value["schemaVersion"] is int) || (int)value["schemaVersion"] != 1 ||
                     !value.ContainsKey("kind") || Convert.ToString(value["kind"], CultureInfo.InvariantCulture) != "belka-portable" || !value.ContainsKey("dataDirectory") || Convert.ToString(value["dataDirectory"], CultureInfo.InvariantCulture) != DataDirectory) throw new Exception();
-            } catch { throw new SetupFailure("portable_marker", "綠色版資料標記不完整，已保留原有資料。請重新取得完整套件。"); }
+            } catch { throw new SetupFailure("portable_marker", "程式資料標記不完整，已保留原有資料。請重新取得完整套件。"); }
         }
         internal static void NoReparse(string value) {
             string full = Path.GetFullPath(value), cursor = Path.GetPathRoot(full);
@@ -167,7 +167,7 @@ namespace BelkaAvatarCam.BootstrapSetup {
                 while (prefix.Contains("/")) { prefix = prefix.Substring(0, prefix.LastIndexOf('/')); if (names.Contains(prefix)) throw new SetupFailure("path_collision", "安裝包的檔案與資料夾名稱互相衝突。"); }
             }
             if (total != manifest.expandedBytes || !names.Contains(manifest.executable)) throw new SetupFailure("manifest", "安裝包的展開大小或主程式不符。");
-            if (manifest.version == CurrentVersion && !manifest.files.Any(row => row.path == PortableMarker)) throw new SetupFailure("portable_marker", "綠色版套件缺少必要的資料標記。");
+            if ((manifest.version == CurrentVersion || manifest.version == "0.1.0-dev.5") && !manifest.files.Any(row => row.path == PortableMarker)) throw new SetupFailure("portable_marker", "安裝套件缺少必要的資料標記。");
         }
     }
     internal static class Native {
@@ -276,10 +276,10 @@ namespace BelkaAvatarCam.BootstrapSetup {
             }
             FileRow marker = Manifest.files.FirstOrDefault(row => row.path == Policy.PortableMarker);
             if (marker != null) {
-                if (marker.bytes > 4096) throw new SetupFailure("portable_marker", "綠色版資料標記大小不符。");
+                if (marker.bytes > 4096) throw new SetupFailure("portable_marker", "程式資料標記大小不符。");
                 using (Stream input = entries[marker.path].Open()) using (var buffer = new MemoryStream()) {
-                    byte[] block = new byte[4097]; int read; while ((read = input.Read(block, 0, block.Length)) != 0) { if (buffer.Length + read > 4096) throw new SetupFailure("portable_marker", "綠色版資料標記過大。"); buffer.Write(block, 0, read); }
-                    byte[] bytes = buffer.ToArray(); if (bytes.Length != marker.bytes || Policy.Hash(bytes) != marker.sha256) throw new SetupFailure("portable_marker", "綠色版資料標記校驗失敗。"); Policy.ValidatePortableMarker(bytes);
+                    byte[] block = new byte[4097]; int read; while ((read = input.Read(block, 0, block.Length)) != 0) { if (buffer.Length + read > 4096) throw new SetupFailure("portable_marker", "程式資料標記過大。"); buffer.Write(block, 0, read); }
+                    byte[] bytes = buffer.ToArray(); if (bytes.Length != marker.bytes || Policy.Hash(bytes) != marker.sha256) throw new SetupFailure("portable_marker", "程式資料標記校驗失敗。"); Policy.ValidatePortableMarker(bytes);
                 }
             }
             return entries;
@@ -306,7 +306,7 @@ namespace BelkaAvatarCam.BootstrapSetup {
         internal static bool PortableMarkerValid(string root, PackageManifest manifest) {
             FileRow marker = manifest.files.FirstOrDefault(row => row.path == Policy.PortableMarker); if (marker == null) return false;
             string file = Policy.Under(root, Policy.PortableMarker); byte[] bytes = Policy.SmallFile(file);
-            if (bytes.Length != marker.bytes || Policy.Hash(bytes) != marker.sha256) throw new SetupFailure("portable_marker", "原綠色版資料標記已變更，已保留全部檔案。");
+            if (bytes.Length != marker.bytes || Policy.Hash(bytes) != marker.sha256) throw new SetupFailure("portable_marker", "原程式資料標記已變更，已保留全部檔案。");
             Policy.ValidatePortableMarker(bytes); return true;
         }
         internal static bool HasPrivateData(string root) {
@@ -328,7 +328,7 @@ namespace BelkaAvatarCam.BootstrapSetup {
                 foreach (string file in Directory.GetFileSystemEntries(directory)) {
                     Policy.NoReparse(file); string relative = file.Substring(root.Length + 1).Replace(Path.DirectorySeparatorChar, '/');
                     if (relative.Equals(Policy.DataDirectory, StringComparison.OrdinalIgnoreCase) && Directory.Exists(file)) {
-                        if (!allowPrivateData) throw new SetupFailure("unknown_file", "只有具有效收據與綠色版標記的 data 資料夾可以保留升級，原資料已完整保留。");
+                        if (!allowPrivateData) throw new SetupFailure("unknown_file", "只有具有效收據與程式資料標記的 data 資料夾可以保留升級，原資料已完整保留。");
                         continue; // Opaque private subtree: never enumerate, hash, copy, or remove its contents.
                     }
                     if (Directory.Exists(file)) { if (!dirs.Contains(relative)) throw new SetupFailure("unknown_file", "原有安裝資料夾含額外資料，已保留全部檔案。請先將自己的檔案移出再重試。"); pending.Push(file); }
@@ -364,7 +364,7 @@ namespace BelkaAvatarCam.BootstrapSetup {
         internal static void CheckRunning(string root) {
             foreach (Process process in Process.GetProcessesByName("Belka Avatar Cam")) {
                 using (process) {
-                    try { string file = Policy.Full(process.MainModule.FileName); if (file.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) throw new SetupFailure("app_running", "請先關閉 Belka Avatar Cam，再按「解壓縮」。"); }
+                    try { string file = Policy.Full(process.MainModule.FileName); if (file.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) throw new SetupFailure("app_running", "請先關閉 Belka Avatar Cam，再按「安裝」。"); }
                     catch (SetupFailure) { throw; } catch { throw new SetupFailure("app_running", "偵測到 Belka Avatar Cam 正在執行，請先關閉再繼續。"); }
                 }
             }
@@ -390,7 +390,7 @@ namespace BelkaAvatarCam.BootstrapSetup {
             bool emptyDestination = Directory.Exists(target) && Directory.GetFileSystemEntries(target).Length == 0;
             PackageManifest previous = Directory.Exists(target) && !emptyDestination ? Existing(target, token) : null;
             bool oldData = previous != null && HasPrivateData(target);
-            if (oldData && !bundle.Manifest.files.Any(row => row.path == Policy.PortableMarker)) throw new SetupFailure("portable_marker", "新套件沒有綠色版資料標記，已保留原有程式與 data。");
+            if (oldData && !bundle.Manifest.files.Any(row => row.path == Policy.PortableMarker)) throw new SetupFailure("portable_marker", "新套件沒有程式資料標記，已保留原有程式與 data。");
             bundle.VerifyArchive(token, progress, false); token.ThrowIfCancellationRequested();
             Policy.NoReparse(parent); Directory.CreateDirectory(parent); Policy.NoReparse(parent);
             DriveInfo drive = new DriveInfo(Path.GetPathRoot(parent));
@@ -404,7 +404,7 @@ namespace BelkaAvatarCam.BootstrapSetup {
                         token.ThrowIfCancellationRequested(); string destination = Policy.Under(stage, row.path); Policy.NoReparse(destination); Directory.CreateDirectory(Path.GetDirectoryName(destination)); Policy.NoReparse(destination);
                         long written = 0;
                         using (Stream input = entries[row.path].Open()) using (FileStream output = new FileStream(destination, FileMode.CreateNew, FileAccess.Write, FileShare.None)) using (SHA256 sha = SHA256.Create()) {
-                            while (true) { token.ThrowIfCancellationRequested(); int read = input.Read(buffer, 0, buffer.Length); if (read == 0) break; written += read; if (written > row.bytes) throw new SetupFailure("entry_size", "安裝包的檔案大小不符。"); output.Write(buffer, 0, read); sha.TransformBlock(buffer, 0, read, buffer, 0); Policy.Emit(progress, "extract", "正在解壓縮綠色版", completed + written, bundle.Manifest.expandedBytes); }
+                            while (true) { token.ThrowIfCancellationRequested(); int read = input.Read(buffer, 0, buffer.Length); if (read == 0) break; written += read; if (written > row.bytes) throw new SetupFailure("entry_size", "安裝包的檔案大小不符。"); output.Write(buffer, 0, read); sha.TransformBlock(buffer, 0, read, buffer, 0); Policy.Emit(progress, "extract", "正在安裝程式檔案", completed + written, bundle.Manifest.expandedBytes); }
                             sha.TransformFinalBlock(new byte[0], 0, 0); output.Flush(true);
                             if (written != row.bytes || Policy.Hex(sha.Hash) != row.sha256) throw new SetupFailure("entry_hash", "主程式檔案完整性檢查失敗，請重新下載。");
                         }
@@ -440,8 +440,8 @@ namespace BelkaAvatarCam.BootstrapSetup {
                 if (testHook != null) testHook("after-new-moved");
                 if (links != null) links.Commit();
                 // Past this point cancellation no longer rolls back a complete installation.
-                if (oldMoved) { Policy.Emit(progress, "cleanup", "主程式已啟用，正在清理已核對的舊版備份", 0, 0); try { Inventory(backup, previous, true, true, CancellationToken.None); RemoveKnown(backup, previous); } catch { return "程式已解壓縮；舊版備份含變更或無法移除，已保留在 " + backup; } }
-                return "解壓縮完成。開啟目的資料夾中的 Belka Avatar Cam.exe，即可選擇照片。";
+                if (oldMoved) { Policy.Emit(progress, "cleanup", "主程式已啟用，正在清理已核對的舊版備份", 0, 0); try { Inventory(backup, previous, true, true, CancellationToken.None); RemoveKnown(backup, previous); } catch { return "程式已安裝；舊版備份含變更或無法移除，已保留在 " + backup; } }
+                return "安裝完成。開啟目的資料夾中的 Belka Avatar Cam.exe，即可選擇照片。";
             } catch {
                 if (links != null) { try { links.Rollback(); } catch { /* Preserve both shortcut copies if Windows blocks rollback. */ } }
                 if (dataMoved) {
@@ -523,35 +523,45 @@ namespace BelkaAvatarCam.BootstrapSetup {
             this.bundle = bundle;
             string downloads; try { downloads = Native.Downloads(); } catch { downloads = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory); }
             destination.Text = String.IsNullOrWhiteSpace(downloads) ? "" : Path.Combine(downloads, "BelkaAvatarCam");
-            Text = "Belka Avatar Cam 綠色版"; ClientSize = new Size(680, 720); MinimumSize = new Size(640, 600); StartPosition = FormStartPosition.CenterScreen;
+            Text = "安裝 Belka Avatar Cam"; ClientSize = new Size(680, 720); MinimumSize = new Size(640, 600); StartPosition = FormStartPosition.CenterScreen;
             Font = new Font("Microsoft JhengHei UI", 10); BackColor = Color.FromArgb(13, 13, 13); ForeColor = Color.FromArgb(244, 244, 246); AutoScaleDimensions = new SizeF(96, 96); AutoScaleMode = AutoScaleMode.Dpi;
-            var outer = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(24), ColumnCount = 1, RowCount = 4 };
-            outer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100)); outer.RowStyles.Add(new RowStyle(SizeType.Percent, 100)); outer.RowStyles.Add(new RowStyle(SizeType.AutoSize)); outer.RowStyles.Add(new RowStyle(SizeType.AutoSize)); outer.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            var outer = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(24), ColumnCount = 1, RowCount = 5 };
+            outer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100)); outer.RowStyles.Add(new RowStyle(SizeType.Percent, 100)); outer.RowStyles.Add(new RowStyle(SizeType.AutoSize)); outer.RowStyles.Add(new RowStyle(SizeType.AutoSize)); outer.RowStyles.Add(new RowStyle(SizeType.AutoSize)); outer.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             var body = new Panel { Dock = DockStyle.Fill, AutoScroll = true, Margin = new Padding(0) };
-            var layout = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, ColumnCount = 1, RowCount = 9, Margin = new Padding(0) };
+            var layout = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, ColumnCount = 1, RowCount = 6, Margin = new Padding(0) };
             layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-            for (int row = 0; row < 9; row++) layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            var title = new Label { Text = "把綠色版放到你的資料夾", AutoSize = true, Font = new Font(Font.FontFamily, 17, FontStyle.Bold), Margin = new Padding(0, 0, 0, 16) };
-            var summary = new Label { AutoSize = true, MaximumSize = new Size(610, 0), Text = "主程式使用 " + Bytes(bundle.Manifest.expandedBytes) + "。照片、人物素材與元件都保存在程式旁的 data，可整包移動或移除。\r\n首次製作動態時，程式會詢問並下載 " + Bytes(bundle.Manifest.firstUseDownloadBytes) + " 本機 AI 元件；這裡不會下載。", Margin = new Padding(0, 0, 0, 16) };
-            var storage = new Label { AutoSize = true, MaximumSize = new Size(610, 0), ForeColor = Color.FromArgb(205, 205, 205), Text = "AI 元件安裝後約 " + Bytes(bundle.Manifest.firstUseExpandedBytes) + "；首次安裝過程預留約 " + Bytes(bundle.Manifest.firstUsePeakDiskBytes) + "（包含下載與展開）。不需 NVIDIA 顯卡。", Margin = new Padding(0, 0, 0, 16) };
-            var location = new Label { AutoSize = true, MaximumSize = new Size(610, 0), Text = "解壓縮到：", Margin = new Padding(0, 0, 0, 8) };
+            for (int row = 0; row < 6; row++) layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            var title = new Label { Text = "安裝到你選的資料夾", AutoSize = true, Font = new Font(Font.FontFamily, 17, FontStyle.Bold), Margin = new Padding(0, 0, 0, 16) };
+            var summary = new Label { AutoSize = true, MaximumSize = new Size(610, 0), Text = "主程式安裝後使用 " + Bytes(bundle.Manifest.expandedBytes) + "。照片、設定、人物素材與元件保存在程式旁的 data；關閉後可以整個資料夾搬移。", Margin = new Padding(0, 0, 0, 16) };
+            var storage = new Label { AutoSize = true, MaximumSize = new Size(610, 0), ForeColor = Color.FromArgb(205, 205, 205), Text = "第一次製作人物動態還需要運算元件。主程式會先檢查 GPU／CPU，列出所選方案的下載量、空間與等待時間，確認後才安裝。\r\n這裡只安裝主程式，不會開始製作動態。", Margin = new Padding(0, 0, 0, 16) };
+            var location = new Label { AutoSize = true, MaximumSize = new Size(610, 0), Text = "安裝到：", Margin = new Padding(0, 0, 0, 8) };
             var destinationRow = new TableLayoutPanel { AutoSize = true, Dock = DockStyle.Top, ColumnCount = 2, Margin = new Padding(0, 0, 0, 16) };
             destinationRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100)); destinationRow.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-            destination.Name = "destination"; destination.AccessibleName = "綠色版目的資料夾"; destination.Dock = DockStyle.Fill; destination.Margin = new Padding(0, 7, 12, 0); destination.BackColor = Color.FromArgb(16, 17, 17); destination.ForeColor = ForeColor;
+            destination.Name = "destination"; destination.AccessibleName = "安裝資料夾"; destination.Dock = DockStyle.Fill; destination.Margin = new Padding(0, 7, 12, 0); destination.BackColor = Color.FromArgb(16, 17, 17); destination.ForeColor = ForeColor;
             browse.Name = "browse-destination"; browse.Text = "瀏覽(&B)…"; browse.Size = new Size(110, 38); destinationRow.Controls.Add(destination); destinationRow.Controls.Add(browse);
-            var cameraNote = new Label { AutoSize = true, MaximumSize = new Size(610, 0), Text = "虛擬鏡頭仍需由主程式另外引導登錄到 Windows；移除綠色版資料夾不會自動移除已登錄的鏡頭。此候選版尚未數位簽章。", ForeColor = Color.FromArgb(156, 156, 157), Margin = new Padding(0, 0, 0, 16) };
-            status.Text = "按「解壓縮」將程式放到目的資料夾。升級時會保留原有 data。"; status.AutoSize = true; status.MaximumSize = new Size(610, 0); status.Margin = new Padding(0, 0, 0, 12);
-            meter.Dock = DockStyle.Top; meter.Height = 20; meter.Margin = new Padding(0, 0, 0, 12); meter.Visible = false;
-            details.ReadOnly = true; details.Multiline = true; details.Height = 48; details.Dock = DockStyle.Top; details.BackColor = BackColor; details.ForeColor = Color.FromArgb(205, 205, 205); details.BorderStyle = BorderStyle.None; details.TabStop = false;
+            var cameraNote = new Label { AutoSize = true, MaximumSize = new Size(610, 0), Text = "虛擬鏡頭仍需由主程式另外引導登錄到 Windows；刪除主程式資料夾不會自動移除已登錄的鏡頭。此候選版尚未數位簽章。", ForeColor = Color.FromArgb(156, 156, 157), Margin = new Padding(0, 0, 0, 16) };
+            status.Name = "install-stage"; status.Text = "按「安裝」將程式安裝到你選的資料夾。升級時會保留原有 data。"; status.AutoSize = true; status.MaximumSize = new Size(610, 0); status.Margin = new Padding(0, 0, 0, 12);
+            meter.Name = "install-meter"; meter.Dock = DockStyle.Top; meter.Height = 20; meter.Margin = new Padding(0, 0, 0, 12); meter.Visible = false;
+            details.Name = "install-progress-detail"; details.ReadOnly = true; details.Multiline = true; details.Height = 48; details.Dock = DockStyle.Top; details.BackColor = BackColor; details.ForeColor = Color.FromArgb(205, 205, 205); details.BorderStyle = BorderStyle.None; details.TabStop = false; details.Visible = false;
             launch.Text = "完成後開啟 Belka Avatar Cam"; launch.AutoSize = true; launch.Checked = true; launch.Margin = new Padding(0, 16, 0, 16);
             createShortcuts.Name = "create-shortcuts"; createShortcuts.Text = "建立桌面與開始功能表捷徑（選用）"; createShortcuts.AutoSize = true; createShortcuts.Checked = false; createShortcuts.Margin = new Padding(0, 12, 0, 0);
             var buttons = new FlowLayoutPanel { AutoSize = true, FlowDirection = FlowDirection.LeftToRight, Dock = DockStyle.Top };
-            install.Text = "解壓縮(&E)"; install.Size = new Size(180, 42); install.BackColor = Color.White; install.ForeColor = Color.Black; install.UseVisualStyleBackColor = false;
+            install.Name = "install-action"; install.Text = "安裝(&I)"; install.Size = new Size(180, 42); install.BackColor = Color.White; install.ForeColor = Color.Black; install.UseVisualStyleBackColor = false;
             cancel.Text = "取消(&C)"; cancel.Size = new Size(120, 42); buttons.Controls.Add(install); buttons.Controls.Add(cancel);
-            foreach (Control control in new Control[] { title, summary, storage, location, destinationRow, cameraNote, status, meter, details }) layout.Controls.Add(control);
-            body.Controls.Add(layout); outer.Controls.Add(body); outer.Controls.Add(createShortcuts); outer.Controls.Add(launch); outer.Controls.Add(buttons); Controls.Add(outer); AcceptButton = install; CancelButton = cancel;
+            foreach (Control control in new Control[] { title, summary, storage, location, destinationRow, cameraNote }) layout.Controls.Add(control);
+            var progressPanel = new TableLayoutPanel { Name = "install-progress", AutoSize = true, Dock = DockStyle.Top, ColumnCount = 1, RowCount = 3, Margin = new Padding(0, 12, 0, 12) };
+            progressPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+            for (int row = 0; row < 3; row++) progressPanel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            progressPanel.Controls.Add(status); progressPanel.Controls.Add(meter); progressPanel.Controls.Add(details);
+            body.Controls.Add(layout); outer.Controls.Add(body); outer.Controls.Add(createShortcuts); outer.Controls.Add(launch); outer.Controls.Add(progressPanel); outer.Controls.Add(buttons); Controls.Add(outer); AcceptButton = install; CancelButton = cancel;
+            Action fitText = () => {
+                int width = Math.Max(240, body.ClientSize.Width - 20);
+                foreach (Label label in new[] { title, summary, storage, cameraNote }) label.MaximumSize = new Size(width, 0);
+                status.MaximumSize = new Size(Math.Max(240, progressPanel.ClientSize.Width), 0);
+            };
+            Resize += (sender, args) => fitText(); fitText();
             browse.Click += (sender, args) => {
-                using (var dialog = new FolderBrowserDialog { Description = "選擇綠色版的專用目的資料夾；其他未知檔案不會被覆寫。", ShowNewFolderButton = true }) {
+                using (var dialog = new FolderBrowserDialog { Description = "選擇程式專用的安裝資料夾；其他未知檔案不會被覆寫。", ShowNewFolderButton = true }) {
                     try { string current = Policy.Destination(destination.Text); dialog.SelectedPath = Directory.Exists(current) ? current : Path.GetDirectoryName(current); } catch { dialog.SelectedPath = downloads; }
                     if (dialog.ShowDialog(this) == DialogResult.OK) destination.Text = dialog.SelectedPath;
                 }
@@ -566,25 +576,30 @@ namespace BelkaAvatarCam.BootstrapSetup {
             cancel.Click += (sender, args) => { if (busy) { cancellation.Cancel(); status.Text = "正在取消，請稍候；原有程式與照片會保留。"; cancel.Enabled = false; } else Close(); };
             FormClosing += (sender, args) => { if (busy) { args.Cancel = true; if (committing) status.Text = "正在完成檔案切換，請稍候。"; else { cancellation.Cancel(); status.Text = "正在取消並清理本次暫存，請稍候。"; } } };
         }
+        private void ShowProgress(ProgressInfo value) {
+            if (!busy) return;
+            lastUiProgress = DateTime.UtcNow; currentPhaseMessage = value.Message; status.Text = value.Message;
+            if (value.Phase == "activate" || value.Phase == "cleanup") { committing = true; cancel.Enabled = false; }
+            meter.Visible = true; details.Visible = true;
+            meter.Style = value.Total > 0 ? ProgressBarStyle.Continuous : ProgressBarStyle.Marquee;
+            details.Text = value.Total > 0 ? Bytes(value.Done) + " / " + Bytes(value.Total) : "目前階段尚無可計算的進度，請稍候。";
+            if (value.Total > 0) meter.Value = (int)Math.Min(100, value.Done * 100 / value.Total);
+        }
         private async Task BeginInstallation() {
             try { target = Policy.Destination(destination.Text); destination.Text = target; } catch (Exception error) { status.Text = error.Message; destination.Focus(); return; }
             bool shortcuts = createShortcuts.Checked; destination.Enabled = false; browse.Enabled = false; createShortcuts.Enabled = false;
-            busy = true; committing = false; install.Enabled = false; cancel.Text = "取消(&C)"; cancellation = new CancellationTokenSource(); details.Clear(); lastProgress = DateTime.MinValue; lastUiProgress = DateTime.UtcNow;
+            busy = true; committing = false; install.Enabled = false; cancel.Text = "取消(&C)"; cancellation = new CancellationTokenSource(); details.Visible = true; details.Clear(); lastProgress = DateTime.MinValue; lastUiProgress = DateTime.UtcNow;
             currentPhaseMessage = "正在檢查目的位置與既有程式"; status.Text = currentPhaseMessage; meter.Visible = true; meter.Style = ProgressBarStyle.Marquee;
             try {
-                var progress = new Progress<ProgressInfo>(value => {
-                    if (!busy) return; lastUiProgress = DateTime.UtcNow; currentPhaseMessage = value.Message; status.Text = value.Message; if (value.Phase == "activate" || value.Phase == "cleanup") { committing = true; cancel.Enabled = false; }
-                    meter.Style = value.Total > 0 ? ProgressBarStyle.Continuous : ProgressBarStyle.Marquee;
-                    if (value.Total > 0) { meter.Value = (int)Math.Min(100, value.Done * 100 / value.Total); details.Text = Bytes(value.Done) + " / " + Bytes(value.Total); }
-                });
+                var progress = new Progress<ProgressInfo>(ShowProgress);
                 Action<ProgressInfo> report = value => { if ((DateTime.UtcNow - lastProgress).TotalMilliseconds >= 100 || value.Done == value.Total || value.Total == 0) { lastProgress = DateTime.UtcNow; ((IProgress<ProgressInfo>)progress).Report(value); } };
                 string outcome = await Task.Run(() => Installation.Install(bundle, target, cancellation.Token, report, shortcuts, null));
                 installed = true; status.Text = outcome; details.Text = "目的資料夾：" + target; meter.Style = ProgressBarStyle.Continuous; meter.Value = 100; launch.Enabled = true; install.Text = launch.Checked ? "完成並開啟(&F)" : "完成(&F)";
-            } catch (OperationCanceledException) { status.Text = "解壓縮已取消，原有程式與個人 data 保持原樣。可以再次按「解壓縮」。"; meter.Style = ProgressBarStyle.Continuous; meter.Value = 0; }
-            catch (Exception error) { var failure = error as SetupFailure; status.Text = failure == null ? "解壓縮未完成，原有檔案已保留。請關閉程式並重試。" : failure.Message; details.Text = failure == null ? error.GetType().Name + ": " + error.Message : "錯誤代碼：" + failure.Code; meter.Style = ProgressBarStyle.Continuous; meter.Value = 0; }
+            } catch (OperationCanceledException) { status.Text = "安裝已取消，原有程式與個人 data 保持原樣。可以再次按「安裝」。"; meter.Style = ProgressBarStyle.Continuous; meter.Value = 0; }
+            catch (Exception error) { var failure = error as SetupFailure; status.Text = failure == null ? "安裝未完成，原有檔案已保留。請關閉程式並重試。" : failure.Message; details.Text = failure == null ? error.GetType().Name + ": " + error.Message : "錯誤代碼：" + failure.Code; meter.Style = ProgressBarStyle.Continuous; meter.Value = 0; }
             finally { busy = false; cancellation.Dispose(); cancellation = null; install.Enabled = true; cancel.Enabled = true; destination.Enabled = !installed; browse.Enabled = !installed; createShortcuts.Enabled = !installed; cancel.Text = installed ? "關閉(&C)" : "取消(&C)"; install.Focus(); }
         }
-        private void Finish() { if (launch.Checked) { try { Policy.NoReparse(target); Process.Start(new ProcessStartInfo(Policy.Under(target, bundle.Manifest.executable)) { WorkingDirectory = target, UseShellExecute = true }); } catch { status.Text = "檔案已解壓縮，請從目的資料夾開啟 Belka Avatar Cam.exe。"; return; } } Close(); }
+        private void Finish() { if (launch.Checked) { try { Policy.NoReparse(target); Process.Start(new ProcessStartInfo(Policy.Under(target, bundle.Manifest.executable)) { WorkingDirectory = target, UseShellExecute = true }); } catch { status.Text = "程式已安裝，請從目的資料夾開啟 Belka Avatar Cam.exe。"; return; } } Close(); }
     }
     internal static class Program {
         [STAThread] private static int Main(string[] args) {

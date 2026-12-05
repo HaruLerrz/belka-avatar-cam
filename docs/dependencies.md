@@ -77,3 +77,11 @@ Mac Camera Extension／producer／host bridge 為依 Apple 官方介面撰寫的
 Windows 隔離 CPU runtime 的每個官方 Python／wheel／CRT 來源、大小與 SHA 固定於 `tools/motion-runtime-artifacts.json`。包含 CPython 3.11.18、CPU PyTorch 2.14.1+cpu、NumPy 1.26.4、OpenCV 4.10 與必要相依；各套件及內含第三方授權分別保留，不概括標為 MIT。Microsoft CRT 從已授權 VS BuildTools 的可重散布目錄取得，保留官方授權、檔案 hash 及簽章來源。沒有把 System32 任意 DLL 或原有 pyvirtualcam runtime 混入。
 
 `tools/prepare-motion-runtime.py` 以全新目錄建置，實際 CPU 神經影格成功且 CUDA build 為 null 才產生 RUNTIME.json；封裝再核對全部實際檔案及五個 worker 來源 SHA。使用者照片、產生影格與私人快取不進 repo；一般播放不需這個 Python runtime。Mac runtime 不能以 Windows 的 CPU 測試宣稱通過。
+
+## 2026-12-05 dev.6 NVIDIA 加速設定
+
+GPU 與原本 CPU 環境分開安裝及驗證，CPU manifest/installer 保持原始位元組。GPU 固定清單在 `tools/runtime-bootstrap/runtime-manifest-win32-x64-cuda.json`：CPython 3.11、PyTorch 2.0.1+cu118，沿用同版 NumPy/OpenCV 與共同依賴，五個人像模型仍為相同來源與 SHA。Torch wheel 從 PyTorch 官方 cu118 索引釘選，大小 2,619,152,705 bytes，SHA256 `b663a4ee744d574095dbd612644de345944247c0605692309fd9f6c7ccdea022`。授權依 wheel 內的 LICENSE 與第三方 notices 分別保留。
+
+GPU 全新下載 3,284,885,731 bytes，展開 5,838,967,820 bytes，安裝時預留 9,128,047,855 bytes。主程式只內附 CUDA manifest 與小型入口，不內附 PyTorch、CUDA runtime 或模型。CPython、模型與既有已核對的相同檔案可沿用；未通過完整大小與 SHA 校驗的內容不啟用。
+
+硬體偵測使用受保護的 Windows 固定位置 NVIDIA 查詢工具，沒有下載、安裝驅動或 CUDA Toolkit。相容裝置仍須在獨立 GPU 環境通過真實 CUDA 張量、矩陣乘法及 5D GridSample；選 GPU 失敗時不偷偷改 CPU。完整 196 張影格與畫面品質另行驗證，安裝收據的小型 CUDA 成功本身不代表動態品質驗收。

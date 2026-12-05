@@ -180,7 +180,7 @@ namespace BelkaAvatarCam.CameraSetup {
             using (RegistryKey machine = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64))
             using (RegistryKey key = machine.CreateSubKey(ArpPath)) {
                 key.SetValue("DisplayName", DisplayName);
-                key.SetValue("DisplayVersion", "0.1.0-dev.5");
+                key.SetValue("DisplayVersion", "0.1.0-dev.6");
                 key.SetValue("InstallLocation", root);
                 key.SetValue("UninstallString", "\"" + Path.Combine(root, Manager) + "\"");
                 key.SetValue("DisplayIcon", Path.Combine(root, Manager));

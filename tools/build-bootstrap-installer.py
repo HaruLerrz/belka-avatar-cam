@@ -30,7 +30,7 @@ MAX_BYTES = 200_000_000
 MAX_MANIFEST = 1024 * 1024
 FIRST_USE = {'firstUseDownloadBytes': 789_711_373, 'firstUseExpandedBytes': 1_395_437_567, 'firstUsePeakDiskBytes': 2_189_343_244}
 PREFIX = 'Belka Avatar Cam-win32-x64/'
-VERSION = '0.1.0-dev.5'
+VERSION = '0.1.0-dev.6'
 PORTABLE_MARKER = b'{"schemaVersion":1,"kind":"belka-portable","dataDirectory":"data"}\n'
 CHUNK = 1024 * 1024
 
@@ -78,7 +78,7 @@ def compile_stub(destination, *, selftest=False):
     with manifest.open('x', encoding='utf-8') as output:
         output.write('''<?xml version="1.0" encoding="utf-8"?>
 <assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
-<assemblyIdentity version="0.1.0.5" name="BelkaAvatarCam.BootstrapSetup"/>
+<assemblyIdentity version="0.1.0.6" name="BelkaAvatarCam.BootstrapSetup"/>
 <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3"><security><requestedPrivileges><requestedExecutionLevel level="asInvoker" uiAccess="false"/></requestedPrivileges></security></trustInfo>
 <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1"><application><supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}"/></application></compatibility>
 <application xmlns="urn:schemas-microsoft-com:asm.v3"><windowsSettings><dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true</dpiAware></windowsSettings></application>
@@ -101,7 +101,7 @@ def validate_payload(payload, receipt):
     if payload.stat().st_size > MAX_BYTES:
         raise ValueError('Payload exceeds the 200 MB delivery limit')
     if receipt.get('schemaVersion') != 1 or receipt.get('kind') != 'windows-bootstrap-app' or receipt.get('target') != 'win32-x64' or receipt.get('version') != VERSION or receipt.get('file') != payload.name:
-        raise ValueError('Expected the verified Windows dev.5 portable bootstrap app receipt')
+        raise ValueError('Expected the verified Windows dev.6 folder-install bootstrap app receipt')
     if receipt.get('bytes') != payload.stat().st_size or receipt.get('sha256') != digest(payload):
         raise ValueError('Payload ZIP does not match its verified receipt')
     sizes = receipt.get('bootstrap', {}).get('sizes', {})
@@ -118,7 +118,7 @@ def validate_payload(payload, receipt):
             raise ValueError('Unexpected payload root')
         name = relative(name[len(PREFIX):])
         if name.casefold() == 'data' or name.casefold().startswith('data/'):
-            raise ValueError('Portable payload must never contain private data files')
+            raise ValueError('Application payload must never contain private data files')
         if name.casefold() in known or name.casefold() == '_belka-install.json' or type(row.get('bytes')) is not int or not 0 <= row['bytes'] <= 1_000_000_000 or not re.fullmatch('[a-f0-9]{64}', row.get('sha256', '')):
             raise ValueError('Invalid payload file inventory')
         mapped = {'path': name, 'bytes': row['bytes'], 'sha256': row['sha256']}
@@ -150,14 +150,14 @@ def validate_payload(payload, receipt):
                     count += len(chunk)
                     if name == 'belka-portable.json':
                         if count > 4096:
-                            raise ValueError('Portable marker exceeds its bound')
+                            raise ValueError('Application data marker exceeds its bound')
                         marker_bytes.extend(chunk)
                 if count != row['bytes'] or calculated.hexdigest() != row['sha256']:
                     raise ValueError('ZIP file hash differs from receipt')
                 if name == 'belka-portable.json':
                     marker_value = json.loads(marker_bytes)
                     if not isinstance(marker_value, dict) or type(marker_value.get('schemaVersion')) is not int or marker_value != {'schemaVersion': 1, 'kind': 'belka-portable', 'dataDirectory': 'data'}:
-                        raise ValueError('Portable marker differs from its fixed schema')
+                        raise ValueError('Application data marker differs from its fixed schema')
     expanded = sum(row['bytes'] for row in files)
     if not 0 < expanded <= 1_000_000_000 or 'belka avatar cam.exe' not in known or 'belka-portable.json' not in known:
         raise ValueError('Payload expansion or entry point is invalid')
@@ -253,6 +253,8 @@ def selftest_package():
     create('good')
     legacy = [row for row in contents if row[0] != 'belka-portable.json']
     create('legacy', entries=legacy, manifest_entries=legacy, version='0.1.0-dev.4')
+    create('previous-version', version='0.1.0-dev.5')
+    create('missing-previous-marker', entries=legacy, manifest_entries=legacy, version='0.1.0-dev.5')
     private_payload = contents + [('data/private.txt', b'must never ship user data')]
     create('private-payload', entries=private_payload, manifest_entries=private_payload)
     invalid_marker = [row if row[0] != 'belka-portable.json' else (row[0], b'{"schemaVersion":1,"kind":"belka-portable","dataDirectory":"../outside"}') for row in contents]
@@ -314,12 +316,17 @@ def selftest_package():
     (destination / 'evidence.json').write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (destination / 'stdout.json').write_text(result.stdout + '\n', encoding='utf-8')
     (destination / 'stderr.txt').write_text(result.stderr, encoding='utf-8')
-    screenshot = fixture / 'installer-fixture.png'
-    if screenshot.exists():
-        if screenshot.stat().st_size > 500000:
-            raise ValueError('Offscreen UI screenshot exceeds 500KB')
-        shutil.copyfile(screenshot, destination / screenshot.name)
-        evidence['offscreenScreenshot'] = {'path': str(destination / screenshot.name), 'bytes': screenshot.stat().st_size, 'sha256': digest(screenshot), 'windowShown': False, 'fixtureOnly': True}
+    screenshots = []
+    for name in ['installer-fixture.png', 'installer-progress-fixture.png']:
+        screenshot = fixture / name
+        if screenshot.exists():
+            if screenshot.stat().st_size > 500000:
+                raise ValueError('Offscreen UI screenshot exceeds 500KB')
+            shutil.copyfile(screenshot, destination / screenshot.name)
+            screenshots.append({'path': str(destination / screenshot.name), 'bytes': screenshot.stat().st_size, 'sha256': digest(screenshot), 'windowShown': False, 'fixtureOnly': True})
+    if screenshots:
+        evidence['offscreenScreenshot'] = screenshots[0]
+        evidence['offscreenScreenshots'] = screenshots
         (destination / 'evidence.json').write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(json.dumps({'evidence': str(destination / 'evidence.json'), 'status': evidence.get('status'), 'passed': evidence.get('passed'), 'failed': evidence.get('failed'), 'fixtureRoot': str(fixture)}, ensure_ascii=False))
     if result.returncode or evidence['failed']:

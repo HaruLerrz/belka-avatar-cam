@@ -21,8 +21,8 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("Belka Avatar Cam Camera Setup")]
 [assembly: AssemblyProduct("Belka Avatar Cam")]
-[assembly: AssemblyVersion("0.1.0.5")]
-[assembly: AssemblyFileVersion("0.1.0.5")]
+[assembly: AssemblyVersion("0.1.0.6")]
+[assembly: AssemblyFileVersion("0.1.0.6")]
 
 namespace BelkaAvatarCam.CameraSetup {
     internal static class Constants {
@@ -282,7 +282,7 @@ namespace BelkaAvatarCam.CameraSetup {
             progress.SetBounds(24, 94, 640, 18); progress.Visible = false;
             details.SetBounds(24, 130, 640, 210); details.Multiline = true; details.ReadOnly = true; details.ScrollBars = ScrollBars.Vertical;
             details.BackColor = Color.FromArgb(25, 25, 25); details.ForeColor = Color.White;
-            details.Text = "主程式與個人照片可留在綠色資料夾。\r\n系統鏡頭另放 Program Files\\BelkaAvatarCam\\native，需要 Windows 管理員核准。\r\n\r\n移除鏡頭不會刪除人物、照片或本機 AI 元件。最後的小型管理程式清理可能需要重新啟動 Windows，程式不會自動重啟。";
+            details.Text = "主程式與個人照片可留在你選的程式資料夾。\r\n系統鏡頭另放 Program Files\\BelkaAvatarCam\\native，需要 Windows 管理員核准。\r\n\r\n移除鏡頭不會刪除人物、照片或本機 AI 元件。最後的小型管理程式清理可能需要重新啟動 Windows，程式不會自動重啟。";
             install.SetBounds(24, 370, 200, 42); install.Text = "安裝／修復";
             install.UseVisualStyleBackColor = false; install.BackColor = Color.White; install.ForeColor = Color.Black;
             remove.SetBounds(240, 370, 200, 42); remove.Text = "移除鏡頭元件";
