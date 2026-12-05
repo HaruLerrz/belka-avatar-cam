@@ -6,10 +6,10 @@ module.exports=async function({preview,create,js,sample,epoch,snapshot,expected,
  const key=(win,value,repeat=false)=>js(win,`document.dispatchEvent(new KeyboardEvent('keydown',{key:'${value}',repeat:${repeat},bubbles:true}))`);
  const controls=win=>js(win,`({pressed:document.getElementById('talk-action').getAttribute('aria-pressed'),label:document.getElementById('talk-label').textContent,disabled:document.getElementById('talk-action').disabled,status:document.getElementById('speaking-status').textContent})`);
  await epoch(preview,5000);
- const before=await controls(preview);scheck('authored talk button starts enabled with explicit inactive label',!before.disabled&&before.pressed==='false'&&before.label==='開始說話',{controls:before});
+ const before=await controls(preview);scheck('authored talk button starts enabled with explicit inactive label',!before.disabled&&before.pressed==='false'&&before.label==='開始說話'&&before.status.includes('沒有聲音同步'),{controls:before});
  await ssample(preview,5000,'idle',0,{save:path.join(out,'speaking-closed.png')});
  await click(preview,'talk');let ui=await controls(preview);
- scheck('DOM button starts manual talk and exposes active aria/label',ui.pressed==='true'&&ui.label==='停止說話'&&ui.status.includes('沒有聲音同步'),{controls:ui});
+ scheck('DOM button starts manual talk and exposes active aria/label',ui.pressed==='true'&&ui.label==='停止說話',{controls:ui});
  await ssample(preview,5001,'speaking',12,{save:path.join(out,'speaking-open.png'),label:'Speaking: DOM talk selects the real authored mouth atlas'});
  await click(preview,'talk');ui=await controls(preview);scheck('second DOM click requests stop with inactive aria/label',ui.pressed==='false'&&ui.label==='開始說話',{controls:ui});
  await ssample(preview,5001.35,'idle',0,{save:path.join(out,'speaking-stopped.png'),label:'Speaking: DOM stop reaches the exact shared closed-mouth anchor'});
@@ -36,12 +36,13 @@ module.exports=async function({preview,create,js,sample,epoch,snapshot,expected,
    const elapsed=i/fps;let clip,index;
    if(elapsed===1||elapsed===7){await js(preview,`window.__fixture.setTime(${at+elapsed})`);await click(preview,'talk');}
    if(elapsed<1){clip='idle';index=Math.floor(elapsed*12+1e-9)%96;}
-   else if(elapsed<7){clip='speaking';index=Math.floor((elapsed-1)*12+1e-9)%48;}
-   else if(elapsed<7.35){clip='speaking';index=Math.round(24*(1-(elapsed-7)/.35));}
+   else if(elapsed<1.35){clip='idle';index=Math.round(12*(1-(elapsed-1)/.35));}
+   else if(elapsed<7){clip='speaking';index=Math.floor((elapsed-1.35)*12+1e-9)%48;}
+   else if(elapsed<7.35){clip='speaking';index=Math.round(19*(1-(elapsed-7)/.35));}
    else{clip='idle';index=Math.floor((elapsed-7.35)*12+1e-9)%96;}
    await ssample(preview,at+elapsed,clip,index,{save:path.join(folder,'frame-'+String(i).padStart(3,'0')+'.png'),label:`Speaking: actual renderer film ${fps}fps sample ${i}`});
   }
-  const item={fps,frames:8*fps,width:320,height:180,durationSeconds:8,source:'actual compiled renderer preview canvas; authored manual speech',clock:'virtual-time correctness fixture; no throughput claim',framesDirectory:path.relative(out,folder),outputDirectory:'speaking-'+fps+'fps',talkStartsAtSeconds:1,talkStopRequestedAtSeconds:7,exactNeutralAtSeconds:7.35,audio:false};evidence.videos.push(item);films.push(item);
+  const item={fps,frames:8*fps,width:320,height:180,durationSeconds:8,source:'actual compiled renderer preview canvas; authored manual speech',clock:'virtual-time correctness fixture; no throughput claim',framesDirectory:path.relative(out,folder),outputDirectory:'speaking-'+fps+'fps',talkStartRequestedAtSeconds:1,talkStartsAtSeconds:1.35,talkStopRequestedAtSeconds:7,exactNeutralAtSeconds:7.35,audio:false};evidence.videos.push(item);films.push(item);
  }
  await epoch(preview,20000,20000);const wanted=await ssample(preview,20001.5,'speaking',18);
  const output=await create('speaking-output','?output=1',{epoch:20000,clockSeconds:20001.5,speakingSince:20000});
