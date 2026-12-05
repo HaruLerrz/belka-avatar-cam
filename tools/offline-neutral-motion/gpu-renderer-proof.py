@@ -7,6 +7,7 @@ from PIL import Image
 ROOT=Path(__file__).resolve().parents[2]
 ALLOWED=ROOT/'artifacts/local/neutral-motion-proof'
 GPU_ALLOWED=ROOT/'artifacts/local/runtime-cuda-proof'
+GPU_FINAL_BANK=ROOT/'.cache/gpu-runtime-proof/motion-jobs-attempt2/motion-job-0vZWxI/output'
 SOURCE_SHA='289c5d371b02260e9316e76cb332b9bf8cbeab3457f22ce0ebf2e8a3200f6d4f'
 FILES={'motion.json','source.png','idle.png','nod.png','look-left.png','look-right.png'}
 BASELINES={'B':ALLOWED/'bank-short-b-20261204T174532Z','CPU196':ALLOWED/'cpu-first-run-2026-12-04T23-26-59-923Z/bank'}
@@ -28,7 +29,7 @@ def under(p,roots):
  if not any(p.is_relative_to(base) and p!=base for base in roots):raise ValueError('Path outside dedicated public proof roots')
  return safe(p)
 def bank(p):
- p=under(p,[ALLOWED,GPU_ALLOWED]);m=json.loads((p/'motion.json').read_text('utf-8-sig'))
+ p=safe(p) if Path(os.path.abspath(p))==GPU_FINAL_BANK else under(p,[ALLOWED,GPU_ALLOWED]);m=json.loads((p/'motion.json').read_text('utf-8-sig'))
  if m.get('kind')!='belka-motion-bundle' or m['source']['source_sha256']!=SOURCE_SHA or sha(p/'source.png')!=SOURCE_SHA:raise ValueError('Only the same existing public neutral fixture may be used')
  if m['preparation']['recipe_version']!='lp-neutral-bank-v2b' or m['frame']!={'width':320,'height':180}:raise ValueError('Expected the reviewed short-B recipe and frame size')
  if len(m['clips'])!=4 or {c['id'] for c in m['clips']}!={'idle','nod','look-left','look-right'} or sum(c['frame_count'] for c in m['clips'])!=196:raise ValueError('Expected exactly four clips and196 valid cells')

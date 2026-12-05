@@ -12,7 +12,7 @@ const bridge={
  accelerationStatus:async()=>{log('accelerationStatus',{mocked:true});return acceleration();},setAcceleration:async mode=>{if(mode!=='cpu')throw new Error('Offline fixture supports only the explicit ready CPU mock');log('setAcceleration',{mode,mocked:true});return acceleration();},
  storageLocation:async()=>({portable:true,appFolder:'D:\\BelkaAvatarCam',dataPath:'D:\\BelkaAvatarCam\\data'}),openStorageFolder:forbidden('openStorageFolder'),manageCamera:forbidden('manageCamera'),
  componentStatus:async()=>({ready:true,plan:fixtureCpuPlan}),installComponents:forbidden('installComponents'),cancelComponents:forbidden('cancelComponents'),onComponentProgress:fn=>listen('components',fn),
- environment:async()=>({platform:process.platform,arch:process.arch,appVersion:'offline-renderer-fixture',electronVersion:process.versions.electron,modelsReady:true,helperReady:false,cameraBackend:null}),
+ environment:async()=>({platform:process.platform,arch:process.arch,appVersion:data.buildIdentity.version,buildHash:data.buildIdentity.buildHash,sourceFingerprint:data.buildIdentity.sourceFingerprint,sourceRevision:data.buildIdentity.sourceRevision,electronVersion:process.versions.electron,modelsReady:true,helperReady:false,cameraBackend:null}),
  clock:async()=>time,restoreAvatar:async()=>{log('restoreAvatar');return data.document;},
  prepareMotion:forbidden('prepareMotion'),cancelMotion:forbidden('cancelMotion'),onMotionProgress:fn=>listen('motion',fn),importMotionPackage:forbidden('importMotionPackage'),
  exportMotionPackage:async()=>{log('exportMotionPackage',{mocked:true});return null;},selectPhoto:forbidden('selectPhoto'),markPhotoNeedsRepair:forbidden('markPhotoNeedsRepair'),saveCanonical:forbidden('saveCanonical'),
