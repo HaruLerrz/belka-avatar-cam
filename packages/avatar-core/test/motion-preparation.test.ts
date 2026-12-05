@@ -10,14 +10,19 @@ import { createMotionPreparation, MotionPreparationError, type MotionPreparation
 const pythonPath = execFileSync(process.env.BELKA_TEST_PYTHON ?? 'python', ['-c','import sys;print(sys.executable)'], { encoding:'utf8', windowsHide:true }).trim();
 const models = ['base_models/appearance_feature_extractor.pth','base_models/motion_extractor.pth','base_models/warping_module.pth','base_models/spade_generator.pth','retargeting_models/stitching_retargeting_module.pth'];
 const fixture = String.raw`
-import argparse, json, os, pathlib, sys, time, zipfile
+import argparse, hashlib, json, os, pathlib, sys, time, zipfile
 p=argparse.ArgumentParser()
 for key in ['source-root','source-receipt','models-root','models-receipt','input-root','image','landmarks','source-id','source-sha256','output-root','output','device','threads']:
  p.add_argument('--'+key,required=True)
 p.add_argument('--core-root',required=False)
-p.add_argument('--phase',choices=['look-control','speaking'],required=False)
+p.add_argument('--phase',choices=['look-control','look-camera','speaking'],required=False)
 p.add_argument('--base-neutral',required=False)
 p.add_argument('--base-neutral-rgba-sha256',required=False)
+p.add_argument('--base-look-control',required=False)
+p.add_argument('--base-look-sha256',required=False)
+p.add_argument('--base-look-region',nargs=4,type=int,required=False)
+p.add_argument('--with-look-control',action='store_true')
+p.add_argument('--with-look-camera',action='store_true')
 a=p.parse_args()
 source=pathlib.Path(a.image); input_root=pathlib.Path(a.input_root)
 assert source.parent==input_root and pathlib.Path(a.landmarks).parent==input_root
@@ -38,6 +43,10 @@ out=pathlib.Path(a.output);out.mkdir()
 pack=out/'motion.zip'
 with zipfile.ZipFile(pack,'w',zipfile.ZIP_DEFLATED) as archive:
  names=['motion.json','source.png','neutral.png','idle.png','nod.png','look-left.png','look-right.png','speaking.png'] if mode.startswith('native') else [str(i)+'.json' for i in range(5 if mode=='five' else 6)]
+ if a.with_look_control: names.append('look-control.png')
+ if a.with_look_camera: names.append('look-camera.png')
+ if a.phase=='look-camera':
+  q=pathlib.Path(a.base_look_control);assert q.parent==input_root and hashlib.sha256(q.read_bytes()).hexdigest()==a.base_look_sha256 and a.base_look_region==[400,200,64,32]
  if a.phase:
   assert pathlib.Path(a.base_neutral).parent==input_root and pathlib.Path(a.base_neutral).is_file() and a.base_neutral_rgba_sha256=='a'*64
   names=[a.phase+'.json',a.phase+'.png']
@@ -49,8 +58,8 @@ if mode=='escape': pack=source
 print(json.dumps({'event':'complete','packPath':str(pack.resolve()),'sourceId':a.source_id,'sourceSha256':('b'*64 if mode=='wrong-source' else a.source_sha256)}),flush=True)
 `;
 function crc32(bytes:Uint8Array):number{let value=0xffffffff;for(const byte of bytes){value^=byte;for(let bit=0;bit<8;bit++)value=value&1?(value>>>1)^0xedb88320:value>>>1;}return(value^0xffffffff)>>>0;}
-function pngHeader():Uint8Array{
- const b=Buffer.alloc(33);Buffer.from([137,80,78,71,13,10,26,10]).copy(b);b.writeUInt32BE(13,8);b.write('IHDR',12);b.writeUInt32BE(320,16);b.writeUInt32BE(180,20);b[24]=8;b[25]=6;b.writeUInt32BE(crc32(b.subarray(12,29)),29);return b;
+function pngHeader(width=320,height=180):Uint8Array{
+ const b=Buffer.alloc(33);Buffer.from([137,80,78,71,13,10,26,10]).copy(b);b.writeUInt32BE(13,8);b.write('IHDR',12);b.writeUInt32BE(width,16);b.writeUInt32BE(height,20);b[24]=8;b[25]=6;b.writeUInt32BE(crc32(b.subarray(12,29)),29);return b;
 }
 const png=pngHeader();
 const input=():MotionPreparationInput=>({png:png.slice(),sourceId:'photo-test',sourceSha256:createHash('sha256').update(png).digest('hex'),landmarks:Array.from({length:478},()=>({x:.5,y:.5,z:-.01}))});
@@ -58,6 +67,7 @@ async function setup(mode='success'):Promise<{root:string;config:MotionPreparati
  const root=await mkdtemp(join(tmpdir(),'belka-motion-worker-test-')),sourceRoot=join(root,'source'),modelsRoot=join(root,'models');
  const scriptPath=join(root,'bank.py'),sourceReceipt=join(root,'source-receipt.json'),modelsReceipt=join(root,'models-receipt.json');
  const files=[...['bank_math.py','neutral_math.py','proof.py','render_core.py'].map(name=>join(root,name)),sourceReceipt,modelsReceipt,join(sourceRoot,'src','live_portrait_wrapper.py'),join(sourceRoot,'src','config','models.yaml'),...models.map(name=>join(modelsRoot,'liveportrait',name))];
+ files.push(join(root,'speech-motion-v3.json'));
  for(const file of files){await mkdir(dirname(file),{recursive:true});await writeFile(file,'fixture, not real source/model');}
  await writeFile(scriptPath,fixture.replace('mode=MODE','mode='+JSON.stringify(mode)));
  return{root,config:{pythonPath,scriptPath,sourceRoot,sourceReceipt,modelsRoot,modelsReceipt,workRoot:join(root,'jobs'),timeoutMs:5000,keepJobFiles:true}};
@@ -165,4 +175,22 @@ test('native isolated worker forces UTF-8 and decodes Traditional Chinese across
  const received:string[]=[];const worker=createMotionPreparation({...config,nativeCamera:true,coreRoot:root,device:'cpu'});
  await worker.prepare({...input(),onProgress:p=>{if(p.stage==='light-device')received.push(p.message);}});
  assert.deepEqual(received,['輕量製作使用 相容顯示卡（測試顯示卡）']);assert(!received[0]!.includes('\ufffd'));
+});
+
+
+test('camera-gaze addon passes only a hash-bound head atlas and fixed region to the isolated worker',async t=>{
+ const {root,config}=await setup('native-addon-success');t.after(()=>remove(root));await writeFile(join(root,'native_math.py'),'fixture');
+ const head=pngHeader(256,128),request={...input(),baseNeutral:{png:pngHeader(1280,720),rgbaSha256:'a'.repeat(64)},baseLookControl:{png:head,sha256:createHash('sha256').update(head).digest('hex'),region:{x:400,y:200,width:64,height:32}}};
+ const worker=createMotionPreparation({...config,nativeCamera:true,coreRoot:root,device:'cpu',lookCameraAddon:true});
+ const result=await worker.prepare(request);assert.equal(Buffer.from(result[0]!.bytes).readUInt16LE(result[0]!.bytes.length-14),2);
+});
+test('camera-gaze addon rejects missing or changed head data before creating a job',async t=>{
+ const {root,config}=await setup('native-addon-success');t.after(()=>remove(root));await writeFile(join(root,'native_math.py'),'fixture');
+ const worker=createMotionPreparation({...config,nativeCamera:true,coreRoot:root,device:'cpu',lookCameraAddon:true}),base={...input(),baseNeutral:{png:pngHeader(1280,720),rgbaSha256:'a'.repeat(64)}};
+ await assert.rejects(worker.prepare(base),(e:unknown)=>e instanceof MotionPreparationError&&e.code==='invalid-input');
+ await assert.rejects(worker.prepare({...base,baseLookControl:{png:pngHeader(256,128),sha256:'a'.repeat(64),region:{x:400,y:200,width:64,height:32}}}),(e:unknown)=>e instanceof MotionPreparationError&&e.code==='invalid-input');await assert.rejects(readdir(config.workRoot));
+});
+test('a full new native bank accepts exactly ten declared files when both direction modes are requested',async t=>{
+ const {root,config}=await setup('native-success');t.after(()=>remove(root));await writeFile(join(root,'native_math.py'),'fixture');
+ const worker=createMotionPreparation({...config,nativeCamera:true,coreRoot:root,device:'cpu',withLookControl:true,withLookCamera:true});const result=await worker.prepare(input());assert.equal(Buffer.from(result[0]!.bytes).readUInt16LE(result[0]!.bytes.length-14),10);
 });

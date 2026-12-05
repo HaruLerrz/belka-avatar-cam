@@ -369,3 +369,12 @@ export async function preparePhoto(source: HTMLCanvasElement, options: PhotoPrep
     return { expression: detected.expression, landmarks: detected.face.map(landmark => ({ ...landmark })), rig, assets, regions, warnings, composition: { mode: 'original-background-fixed-mask', sourceUrl: assets['source-background.png']!, motionMaskUrl: assets['stationary-motion-mask.png']!, width, height }, sourceSha256, cacheKey, capabilities: { blink, mouthOpen: false, gaze: true, nod: true }, metrics: { width, height, personCoverage: coverage, faceCount: 1 }, release() { if (released) return; released = true; for (const url of Object.values(assets)) URL.revokeObjectURL(url); } };
   } catch (error) { for (const url of Object.values(assets)) URL.revokeObjectURL(url); throw error; }
 }
+
+
+/** Segmentation only, in the final native frame's coordinates. No camera or face analysis. */
+export async function prepareBodyLeanMask(source:HTMLCanvasElement,options:Pick<PhotoPreparationOptions,'segmentationModelUrl'|'wasmRoot'|'onProgress'>):Promise<Uint8Array>{
+ if(source.width!==1280||source.height!==720)throw new Error('身體姿勢需要完整720p人物畫面。');
+ options.onProgress?.('正在讀取本機人物分離元件');const vision=await FilesetResolver.forVisionTasks(options.wasmRoot);
+ const segmenter=await ImageSegmenter.createFromOptions(vision,{baseOptions:{modelAssetPath:options.segmentationModelUrl,delegate:'CPU'},runningMode:'IMAGE',outputCategoryMask:false,outputConfidenceMasks:true});
+ try{options.onProgress?.('正在準備人物輪廓');const result=segmenter.segment(source);try{const background=result.confidenceMasks?.[0];if(!background||result.confidenceMasks?.length!==6)throw new Error('人物輪廓尚未正確取得，請重試或換一張有完整上半身的照片。');const values=checkedConfidenceMask(background),alpha=new Uint8Array(320*180);for(let y=0;y<180;y++)for(let x=0;x<320;x++)alpha[y*320+x]=Math.round(255*clamp((1-sampleMask(values,background.width,background.height,x,y,320,180)-.12)/.76));return alpha;}finally{result.close();}}finally{segmenter.close();}
+}

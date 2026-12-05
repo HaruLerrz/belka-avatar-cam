@@ -178,7 +178,7 @@ def make_plan(target,shared,timestamp):
     destination=base+'BelkaAvatarCam/'
     add(destination+'belka-portable.json',data=b'{"schemaVersion":1,"kind":"belka-portable","dataDirectory":"data"}\n')
     add(resources+'app/package.json',data=(json.dumps({k:app[k] for k in ('name','version','description','main','private')},ensure_ascii=False,indent=2)+'\n').encode())
-    dist=normal(ROOT/'dist');required={'main.cjs','preload.cjs','renderer/renderer.js','renderer/index.html','renderer/style.css', 'controller-preload.cjs', 'renderer/controller.js', 'renderer/controller.html', 'renderer/controller.css', 'native-motion/native_worker.py', 'native-motion/native_math.py', 'light-motion/light_renderer.py', 'light-motion/component-manifest-win32-x64.json','speaking-motion/speaking_worker.py','speaking-motion/speaking_math.py'};actual=set();stack=[dist]
+    dist=normal(ROOT/'dist');required={'main.cjs','preload.cjs','renderer/renderer.js','renderer/index.html','renderer/style.css', 'controller-preload.cjs', 'renderer/controller.js', 'renderer/controller.html', 'renderer/controller.css', 'native-motion/native_worker.py', 'native-motion/native_math.py', 'native-motion/speech-motion-v3.json', 'light-motion/light_renderer.py', 'light-motion/component-manifest-win32-x64.json','speaking-motion/speaking_worker.py','speaking-motion/speaking_math.py'};actual=set();stack=[dist]
     while stack:
         for file in sorted(stack.pop().iterdir()):
             file=normal(file)

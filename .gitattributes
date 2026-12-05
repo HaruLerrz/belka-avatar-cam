@@ -19,3 +19,7 @@ tools/runtime-bootstrap/mac-assets/** -text
 # App-bound lightweight renderer and catalog must preserve their pinned bytes.
 tools/light-motion/*.py text eol=lf
 tools/light-motion/component-manifest-*.json text eol=lf
+
+# App-bound motion code and tiny generic expression templates use exact byte pins.
+tools/native-motion/*.py text eol=lf
+tools/native-motion/*.json text eol=lf

@@ -18,7 +18,7 @@ await cp(join(visionRoot,'wasm'), 'dist/renderer/wasm', { recursive: true });
 await mkdir('dist/speaking-motion',{recursive:true});
 for(const name of ['speaking_worker.py','speaking_math.py'])await copyFile('tools/speaking-motion/'+name,'dist/speaking-motion/'+name);
 await mkdir('dist/native-motion',{recursive:true});
-for(const name of ['native_worker.py','native_math.py'])await copyFile('tools/native-motion/'+name,'dist/native-motion/'+name);
+for(const name of ['native_worker.py','native_math.py','speech-motion-v3.json'])await copyFile('tools/native-motion/'+name,'dist/native-motion/'+name);
 await mkdir('dist/light-motion',{recursive:true});
 for(const name of ['light_renderer.py','component-manifest-win32-x64.json'])await copyFile('tools/light-motion/'+name,'dist/light-motion/'+name);
 const after=await createBuildMetadata(projectRoot,buildInfo.sourceRevision);if(after.sourceFingerprint!==buildInfo.sourceFingerprint)throw new Error('Production sources changed while building; save files and rebuild.');
