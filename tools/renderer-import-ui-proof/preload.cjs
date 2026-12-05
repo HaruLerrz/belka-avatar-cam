@@ -38,7 +38,7 @@ const api={
  getOutputDocument:forbidden('getOutputDocument'),outputReady:()=>log('outputReady',{forbidden:true}),outputError:message=>log('outputError',{forbidden:true,message}),
  reportAssetIssue:forbidden('reportAssetIssue'),
  copyInstructions:async()=>{log('copyInstructions',{mocked:true,clipboardWritten:false});},
- exportWorkPackage:async()=>{log('exportWorkPackage',{mocked:true,cancelled:exportCancelled,fileWritten:false});return exportCancelled?null:'mock-ai-attachments.zip';},
+ exportWorkPackage:async()=>{log('exportWorkPackage',{mocked:true,cancelled:exportCancelled,fileWritten:false});return exportCancelled?null:'source.png';},
  importWorkPackage:async()=>{log('importWorkPackage',{mocked:true,generatedByAI:false,fileValidation:false});return await ipcRenderer.invoke('ui-fixture:ai-result');},
  importAssetFiles:forbidden('importAssetFiles')
 };
