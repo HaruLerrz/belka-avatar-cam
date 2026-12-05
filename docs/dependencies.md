@@ -85,3 +85,11 @@ GPU 與原本 CPU 環境分開安裝及驗證，CPU manifest/installer 保持原
 GPU 全新下載 3,284,885,731 bytes，展開 5,838,967,820 bytes，安裝時預留 9,128,047,855 bytes。主程式只內附 CUDA manifest 與小型入口，不內附 PyTorch、CUDA runtime 或模型。CPython、模型與既有已核對的相同檔案可沿用；未通過完整大小與 SHA 校驗的內容不啟用。
 
 硬體偵測使用受保護的 Windows 固定位置 NVIDIA 查詢工具，沒有下載、安裝驅動或 CUDA Toolkit。相容裝置仍須在獨立 GPU 環境通過真實 CUDA 張量、矩陣乘法及 5D GridSample；選 GPU 失敗時不偷偷改 CPU。完整 196 張影格與畫面品質另行驗證，安裝收據的小型 CUDA 成功本身不代表動態品質驗收。
+
+## dev.6 Mac 候選的固定依賴
+
+Mac 新路線使用官方 OBS33.0.3 Camera Extension，保留其官方身份及簽章，不抽取改名成 Belka extension。首次由使用者明確下載／安裝，官方 DMG 大小及 SHA 由主程序固定。原型第3節的 NumPy2.2.6 不適用此新共用 runtime。
+
+兩個架構各自固定 CPython3.11.18 與19個 wheels，其中包含 NumPy1.26.4、pyvirtualcam0.15.0；Apple Silicon 的 CPU Torch2.7.1、Intel 的 CPU Torch2.2.2。完整官方 URL、大小、SHA、原生平台及來源證據見 `tools/runtime-bootstrap/runtime-manifest-darwin-{arm64,x64}.json` 與 `mac-assets/MAC-ARTIFACT-PINS.json`，保留各 wheel 的 LICENSE／dist-info 與模型條件，不概括成單一授權。
+
+實際安裝會保留相對路徑收據，先匯入固定函式庫及檢查 CPU 張量；這個快速 ready 不表示196格＋v3推論、鏡頭裝置或 Webex 已成功。兩個真 CPython tar 已唯讀驗完整性及解析；沒有在 Windows 執行 Mac binary，也未為此重新下載完整 runtime。

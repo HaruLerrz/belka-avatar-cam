@@ -1,5 +1,7 @@
 # 1. 現在要完成的下一步
 
+> 歷史自有 Camera Extension／編譯方案，不是 dev.6 Mac 候選的執行路線。現行免費官方 OBS Camera Extension 路線見[Mac 使用指南](mac-candidate-guide.zh-TW.md)及[候選建置紀錄](macos-free-camera-build.md)。本輪沒有新增 hosted CI／付費簽章；下文舊方案及費用研究不構成目前的執行或收費。
+
 > 2026-12-05 最新決策：使用者沒有額外預算，不允許增加付款。本次不合併 bootstrap PR #2、不 dispatch；PR 保留草稿，沒有啟動任何遠端 Mac job。下列費用僅為方案研究，不能當成已授權支出。
 
 把 Mac 原生來源從「只有 Windows 靜態檢查」推進到 **真正的 macOS arm64／x64 編譯、API／連結驗證與 Foundation-only 協定測試**。本次只準備可供審查的工作檔與工具，尚未推送、合併、dispatch、建立帳號／secret／憑證，亦未消耗遠端額度。

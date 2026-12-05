@@ -124,3 +124,11 @@ Windows 辨識 NVIDIA／AMD／Intel，包括內顯加獨顯。NVIDIA 是否可�
 所有人物與背景在同一完整場景處理：原始320×180格先以中心bilinear降至240×135再回320，Gaussian預設0，避免重疊模糊；UV半尺寸、灰階grain1.2及輕Y2/C4量化。Seed與共用內容時間決定微量dither/grain，4Hz時間格；不以draw次數累積，不套景深、暗角、掃描線或全域壓暗。Node/browser相同options/input/time得到同pixels，preview/output可同步。
 
 沿用本對話實讀三技能：awesome-design-md／Raycast資訊層級，awesome-design-systems／Apple、Fluent真實狀態與下一步，open-design保留輸入、狀態覆蓋及繁中排版。此輪沒有換品牌、加框架或增加使用者操作。
+
+## Mac 候選的首次設定
+
+沿用本對話已讀的三組參考，不改品牌、字體或框架：awesome-design-md 的 Raycast 中性層次保留一個清楚的下一步；awesome-design-systems 的 Apple／Fluent 狀態與進度原則，用於下載、本人授權及可重試操作；open-design 的狀態覆蓋與繁中排版，避免把技術證據堆成主要流程。
+
+設定主區只顯示目前人話狀態與操作，helper／裝置／第一幀的細節收在既有診斷。本人開啟 OBS 的按鈕旁提示既有場景可能啟動相機或麥克風；不以檔案存在或登記完成冒充會議收到。舊版／不完整／未知 OBS 提供更新入口，沒有要求同學設定場景。Mac 磁碟容量標為保守上限，Windows 已量測數字保留原措辭。
+
+一般 AI 參考附件直接是 PNG，操作名為「儲存參考照片」；進階 ZIP 不進普通人的主要步驟。包內一般安裝採 Finder 明確拖動 App 到指定資料夾，資料位置可見，沒有默默換到大型隱藏資料位置。
