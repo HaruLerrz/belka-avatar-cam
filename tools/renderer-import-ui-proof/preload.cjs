@@ -2,7 +2,7 @@
 const {contextBridge,ipcRenderer}=require('electron');
 const data=ipcRenderer.sendSync('ui-fixture:init');
 const calls=[],listeners={action:[],epoch:[],status:[],motion:[],setup:[],components:[]};
-let photoKind='photo',exportCancelled=false,holdCanonical=false,releaseCanonical,canonicalValue,motionJob,componentJob,componentCancelOutcome='reject',selection='cpu',accelerationJob,holdAcceleration=false,componentCancelGate,motionCancelGate,holdComponentCancellation=false,holdMotionCancellation=false;
+let photoKind='photo',aiResultKind='expression',hasPositiveAiResult=false,exportCancelled=false,holdCanonical=false,releaseCanonical,canonicalValue,motionJob,componentJob,componentCancelOutcome='reject',selection='cpu',accelerationJob,holdAcceleration=false,componentCancelGate,motionCancelGate,holdComponentCancellation=false,holdMotionCancellation=false;
 let registeredShortcut=null;
 const readyModes={cpu:Boolean(data.componentsReady),cuda:false};
 const plans={cpu:data.componentPlan,...(data.gpuAvailable||data.amdOnly?{cuda:data.gpuPlan}:{})};
@@ -22,12 +22,12 @@ const api={
  onComponentProgress:fn=>listen('components',fn),
  environment:async()=>({platform:'win32',arch:'x64',appVersion:data.buildIdentity.version,buildHash:data.buildIdentity.buildHash,sourceFingerprint:data.buildIdentity.sourceFingerprint,sourceRevision:data.buildIdentity.sourceRevision,electronVersion:process.versions.electron,modelsReady:true,helperReady:false,cameraBackend:null}),
  clock:async()=>performance.now()/1000,
- restoreAvatar:async()=>{log('restoreAvatar',{mocked:true,restored:Boolean(data.restoredBundle)});return data.restoredBundle?{kind:'clips',motionBundle:data.restoredBundle,source:data.restoredBundle.manifest.source,sourceLabel:'Existing private wide bank; text-only fixture restoration',warnings:[],seed:7}:null;},
- selectPhoto:async()=>{log('selectPhoto',{mocked:true,photoKind});const names={photo:'local-expression-source.png',alpha:'synthetic-transparent-source.png',neutral:'private-wide-positive-source.png',close:'public-close-framing-source.png'};return{name:names[photoKind],bytes:new Uint8Array(data[photoKind])};},
+ restoreAvatar:async()=>{log('restoreAvatar',{mocked:true,restored:Boolean(data.restoredBundle)});return data.restoredBundle?{kind:'clips',motionBundle:data.restoredBundle,source:data.restoredBundle.manifest.source,sourceLabel:'Existing AI-photo bank; text-only fixture restoration',warnings:[],seed:7}:null;},
+ selectPhoto:async()=>{log('selectPhoto',{mocked:true,photoKind});const names={photo:'local-expression-source.png',alpha:'synthetic-transparent-source.png',neutral:'AI-generated-webcam-source.png',close:'public-close-framing-source.png'};return{name:names[photoKind],bytes:new Uint8Array(data[photoKind])};},
  saveCanonical:async bytes=>{const result=await ipcRenderer.invoke('ui-fixture:canonical',bytes);canonicalValue=result;log('saveCanonical',{...result,mocked:true,held:holdCanonical});if(holdCanonical)await new Promise(resolve=>{releaseCanonical=resolve;});return result;},
  markPhotoNeedsRepair:async(required,sourceSha256)=>{await ipcRenderer.invoke('ui-fixture:repair',required,sourceSha256);log('markPhotoNeedsRepair',{required,sourceSha256,mocked:true});},
  getAssetInstructions:async()=>{const result=await ipcRenderer.invoke('ui-fixture:instructions');log('getAssetInstructions',{sourceSha256:result.sourceSha256,hasAlpha:result.hasAlpha,mocked:true});return result.text;},
- prepareMotion:async input=>{if((photoKind!=='neutral'&&!data.restoredBundle)||input.sourceSha256!==canonicalValue?.hash||input.landmarks?.length!==478)throw new Error('Mock ML boundary requires the analyzed private wide source');log('prepareMotion',{mocked:true,pending:true,neuralInference:false,mode:selection,sourceSha256:input.sourceSha256,landmarkCount:input.landmarks.length});if(motionJob)throw new Error('Fixture motion job already pending');return new Promise((resolve,reject)=>{motionJob={resolve,reject};});},
+ prepareMotion:async input=>{if((photoKind!=='neutral'&&!hasPositiveAiResult&&!data.restoredBundle)||input.sourceSha256!==canonicalValue?.hash||input.landmarks?.length!==478)throw new Error('Mock ML boundary requires the analyzed AI-photo source');log('prepareMotion',{mocked:true,pending:true,neuralInference:false,mode:selection,sourceSha256:input.sourceSha256,landmarkCount:input.landmarks.length});if(motionJob)throw new Error('Fixture motion job already pending');return new Promise((resolve,reject)=>{motionJob={resolve,reject};});},
  cancelMotion:async()=>{log('cancelMotion',{mocked:true,mode:selection});if(holdMotionCancellation)await new Promise(resolve=>{motionCancelGate=resolve;});if(motionJob){const job=motionJob;motionJob=undefined;job.reject(new Error('受控測試：動態準備已取消，沒有執行神經模型。'));}},
  onMotionProgress:fn=>listen('motion',fn),
  importMotionPackage:forbidden('importMotionPackage'),exportMotionPackage:forbidden('exportMotionPackage'),setAvatar:async document=>{if(!data.restoredBundle||document.kind!=='clips'||document.source.source_sha256!==data.restoredBundle.manifest.source.source_sha256){log('setAvatar',{forbidden:true});throw new Error('Fixture avatar commit is only allowed for its restored private source');}log('setAvatar',{mocked:true,sourceSha256:document.source.source_sha256,clipCount:document.motionBundle.manifest.clips.length});},
@@ -39,7 +39,7 @@ const api={
  reportAssetIssue:forbidden('reportAssetIssue'),
  copyInstructions:async()=>{log('copyInstructions',{mocked:true,clipboardWritten:false});},
  exportWorkPackage:async()=>{log('exportWorkPackage',{mocked:true,cancelled:exportCancelled,fileWritten:false});return exportCancelled?null:'mock-ai-attachments.zip';},
- importWorkPackage:async()=>{log('importWorkPackage',{mocked:true,generatedByAI:false,fileValidation:false});return await ipcRenderer.invoke('ui-fixture:ai-result');},
+ importWorkPackage:async()=>{log('importWorkPackage',{mocked:true,actualSinglePngParser:true,positiveAiResult:aiResultKind==='positive',productIpc:false});const result=await ipcRenderer.invoke('ui-fixture:ai-result',aiResultKind);hasPositiveAiResult=aiResultKind==='positive';return result;},
  importAssetFiles:forbidden('importAssetFiles')
 };
 contextBridge.exposeInMainWorld('belka',api);
@@ -52,6 +52,7 @@ contextBridge.exposeInMainWorld('__uiFixtureBridge',{
  failComponents:message=>{if(!componentJob||typeof message!=='string'||message.length>500||/\.whl|[A-Za-z]:[\\/]/.test(message))throw new Error('Fixture failure must be a bounded sanitized user message');const job=componentJob;componentJob=undefined;log('failComponents',{mocked:true,mode:job.mode,sanitized:true,realFailure:false});job.reject(new Error(message));},
  completeComponents:()=>{if(!componentJob)throw new Error('No fixture install pending');const job=componentJob;componentJob=undefined;readyModes[job.mode]=true;log('completeComponents',{mocked:true,mode:job.mode,actualDownload:false});job.resolve(readySnapshot(job.mode));},
  setComponentCancelOutcome:value=>{if(!['reject','ready'].includes(value))throw new Error('Invalid component cancellation outcome');componentCancelOutcome=value;},
+ setAiResultKind:value=>{if(!['expression','positive'].includes(value))throw new Error('Invalid fixture AI result');aiResultKind=value;},
  setExportCancelled:value=>{exportCancelled=Boolean(value);},
  setPhotoKind:value=>{if(!['photo','alpha','neutral','close'].includes(value))throw new Error('Invalid local fixture photo kind');photoKind=value;},
  holdCanonical:()=>{holdCanonical=true;},

@@ -7,8 +7,8 @@ import {fileURLToPath} from 'node:url';
 import electron from 'electron';
 const here=path.dirname(fileURLToPath(import.meta.url)),root=path.resolve(here,'../..');
 const args=process.argv.slice(2),option=name=>{const i=args.indexOf(name);return i<0?undefined:args[i+1];};
-if(args.some((value,i)=>i%2===0&&!['--photo','--out','--positive-bank'].includes(value))||args.length%2)throw new Error('Usage: node tools/renderer-import-ui-proof/run.mjs --photo <local-opaque-expression-photo.png> [--positive-bank <verified private wide merged-bank>] [--out <new ignored artifact directory>]');
-const positiveBank=option('--positive-bank');if(positiveBank&&!path.isAbsolute(positiveBank))throw new Error('--positive-bank must be an explicit absolute directory');
+if(args.some((value,i)=>i%2===0&&!['--photo','--out','--positive-bank','--positive-source-sha256'].includes(value))||args.length%2)throw new Error('Usage: node tools/renderer-import-ui-proof/run.mjs --photo <local-opaque-expression-photo.png> [--positive-bank <verified AI-photo merged-bank> --positive-source-sha256 <reviewed canonical SHA256>] [--out <new ignored artifact directory>]');
+const positiveBank=option('--positive-bank'),positiveSourceSha256=option('--positive-source-sha256');if(positiveBank&&(!path.isAbsolute(positiveBank)||!/^[a-f0-9]{64}$/.test(positiveSourceSha256??''))||!positiveBank&&positiveSourceSha256)throw new Error('A positive AI-photo bank requires its explicit absolute directory and reviewed canonical source SHA256');
 const photo=option('--photo');if(!photo)throw new Error('--photo is required; this fixture never downloads a portrait');
 const timestamp=new Date().toISOString().replace(/[:.]/g,'-'),out=path.resolve(option('--out')??path.join(root,'artifacts/local/renderer-import-ui-proof',timestamp));
 if(!out.startsWith(path.join(root,'artifacts/local/renderer-import-ui-proof')+path.sep))throw new Error('Fresh ignored evidence directory required');
@@ -16,7 +16,7 @@ const photoInfo=await stat(path.resolve(photo));if(!photoInfo.isFile()||photoInf
 await mkdir(path.dirname(out),{recursive:true});await mkdir(out); // Reserve exactly this run; never reuse prior evidence.
 const tempRoot=await realpath(os.tmpdir()),profile=await mkdtemp(path.join(tempRoot,'BelkaPhotoWorkflowFixture-'));
 const env={...process.env};delete env.ELECTRON_RUN_AS_NODE;
-const child=spawn(electron,[path.join(here,'main.cjs'),out,path.resolve(photo),profile,positiveBank??''],{cwd:root,stdio:'inherit',windowsHide:true,env});
+const child=spawn(electron,[path.join(here,'main.cjs'),out,path.resolve(photo),profile,positiveBank??'',positiveSourceSha256??''],{cwd:root,stdio:'inherit',windowsHide:true,env});
 let timedOut=false;
 const timeout=setTimeout(()=>{timedOut=true;child.kill();},180000);
 function cleanupOwnedProfile(){
