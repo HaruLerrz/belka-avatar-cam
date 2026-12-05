@@ -168,3 +168,12 @@ body為來源分層的0.7°小roll與≤2.6%淺透視，非單張重建3D。背�
 shader實作參照threejs-shaders的GLSL300 highp、單一座標空間、uniform及編譯診斷原則，保留原Canvas/rawWebGL技術棧；不引入three.js或額外程式依賴。身體先於整景相機成像及訊號效果處理，兩個consumer沿同內容時間取樣。
 
 查閱scenario-blender-animation作適用性評估，其Blender執行／骨架流程不直接套到現有LivePortrait照片動畫；官方curated目錄沒有本專案專用技能。另查media-lipsync外部指南，對其audio/CUDA等說法回到上游釘選版核對，不照單安裝。真說話改採明確授權的泛用lip motion參考，只取唇部相對18維，排除參考影片後段笑容／頭／眼動作；未把擬噘嘴當音素。
+
+
+## 身體合成與低 FPS 說話返修（2026-12-06）
+
+沿用已實讀三技能的 Raycast 工具層級、Apple／Fluent 控制狀態及 open-design 繁中規範，本輪沒有新增介面元件。影像合成沿用 shader 指引的 highp、單一座標空間及 CPU／GPU 對照。
+
+Soft mask 是覆蓋範圍，不能把 uncertain RGB 除以 alpha 後 clamp 反推前景顏色。只在原覆蓋率大於新覆蓋率的差額補估計背景，其餘由原像素與移動像素做非負且總和為1的混合，確保位移趨近0時顏色也連續回原色；不能只檢查0姿勢的旁路。照片邊緣是裁切範圍，RGB與mask使用一致clamp；人物觸及的裁切邊以平滑權重固定，最外列精確保留原圖，避免下身變成透明缺口。原前傾／側傾幅度不變，仍是有限2D動作。
+
+Native v3說話以共用物理時間取樣，兩個相同24格半段可視為同一短句。每800ms一輪，前550ms走0–19，後250ms固定exact closed20，低4FPS保留閉嘴取樣；authoring12FPS不代表兩秒一次開合的播放限制。停止／換動作時認內部exact closed錨點，已閉嘴不能逆走到張嘴；張嘴時按有效速度到最近閉嘴，最長350ms。舊v2及其他圖集保留原時序，不要求同學重新製作已完成v3素材。

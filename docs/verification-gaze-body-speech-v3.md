@@ -1,5 +1,7 @@
 # 獨立視線、身體姿勢與說話 v3 返修
 
+> 2026-12-06 使用者實錄發現本版身體椅背洗色與底線，並回報說話過慢。這份歷史測試不能視為視覺品質已通過；後續修正與同圖對照見 [身體／說話返修](verification-body-speech-repair.md)。
+
 本輪對應 `0.1.0-dev.6 · 337be04c60b3`，production source `63653cca5967a50638cc71791aea2813b701b7d6`，112 個輸入；完整 fingerprint `337be04c60b3aa54c5519a972bbbf9c974f62e1123a2bba35eba64d640517391`。前輪 `6b06c08cc45e` 的記錄保留在 [前輪文件](verification-puppet-webcam.md)，不能拿它的 renderer 驗證數量代替這一輪。
 
 ## 1. 這次改動
