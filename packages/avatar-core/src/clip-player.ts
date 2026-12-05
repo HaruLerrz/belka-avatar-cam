@@ -1,14 +1,15 @@
 import {sampleAim,createAimTransition,validateAimTransition,type AimTransition,type AimPoint} from './aim-control.js';
 import {NaturalIdle} from './natural-idle.js';
 import type {MotionBundle,MotionClipManifest} from './motion-bundle.js';
-import {BASE_MOTION_CLIP_IDS,MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,hasLookControl as bundleHasLookControl,LOOK_CONTROL_GRID,type MotionClipId} from './motion-clips.js';
+import {BASE_MOTION_CLIP_IDS,MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,hasLookControl as bundleHasLookControl,hasCameraGaze as bundleHasCameraGaze,LOOK_CONTROL_GRID,type MotionClipId} from './motion-clips.js';
 export {hasSpeaking} from './motion-clips.js';
 
 export type ClipAction='nod'|'look-left'|'look-right'|'neutral'|'talk';
-type ActionClip=Exclude<MotionClipId,'idle'|'look-control'>;
+type ActionClip=Exclude<MotionClipId,'idle'|'look-control'|'look-camera'>;
 export interface ClipSample {
  readonly clipId:MotionClipId;readonly frameIndex:number;
  readonly sourceRect:{readonly x:number;readonly y:number;readonly width:number;readonly height:number};
+ readonly overlay?:{readonly clipId:'look-camera';readonly frameIndex:number;readonly sourceRect:{readonly x:number;readonly y:number;readonly width:number;readonly height:number};readonly destinationRect:{readonly x:number;readonly y:number;readonly width:number;readonly height:number}};
  readonly destinationRect?:{readonly x:number;readonly y:number;readonly width:number;readonly height:number};
  readonly phase:'idle'|'action'|'speaking'|'returning'|'aim';readonly pendingAction:ActionClip|null;
 }
@@ -18,6 +19,7 @@ export interface ClipPlayerOptions {
  readonly seed?:number;
  readonly outputFps?:number;
  readonly blinkEnabled?:boolean;
+ readonly eyesFollowHead?:boolean;
  /** Reverse/finish the current segment to its nearest exact neutral endpoint before the latest intent. */
  readonly returnToNeutralMs?:number;
 }
@@ -40,7 +42,7 @@ export class ClipPlayer {
  private blinkEnabled:boolean;private readonly nativePatches:boolean;private readonly idleSeed:number;private naturalIdle:NaturalIdle;private idleEpochSeconds:number;
  private state:State;
  private lastSampleSeconds:number;
- private lastEventSeconds=-Infinity;private aimSnapshot:AimTransition|null=null;private lastAimSeq=-1;private readonly lookControlAvailable:boolean;
+ private lastEventSeconds=-Infinity;private aimSnapshot:AimTransition|null=null;private lastAimSeq=-1;private readonly lookControlAvailable:boolean;private readonly cameraGazeAvailable:boolean;private eyesFollowHead:boolean;
  constructor(bundle:Pick<MotionBundle,'manifest'>,options:ClipPlayerOptions={}){
   const {manifest}=bundle;
   if(manifest.kind!=='belka-motion-bundle'||manifest.schema_version!=='1.0.0')throw new Error('Unsupported motion bundle.');
@@ -51,17 +53,20 @@ export class ClipPlayer {
    if(!ids.includes(clip.id)||this.clips.has(clip.id)||!Number.isInteger(clip.frame_count)||clip.frame_count<3||clip.frame_count>240
     ||!Number.isInteger(clip.fps)||clip.fps<1||clip.fps>30||!Number.isInteger(clip.columns)||clip.columns<1
     ||!Number.isInteger(clip.rows)||clip.rows<1||clip.frame_count>clip.columns*clip.rows)throw new Error('Invalid clip timing or layout.');
-   if(this.nativePatches){const region=(clip as typeof clip&{region?:{x:number;y:number;width:number;height:number}}).region;if(!region||Object.values(region).some(value=>!Number.isInteger(value))||region.x<0||region.y<0||region.width<1||region.height<1||region.x+region.width>this.width||region.y+region.height>this.height)throw new Error('Invalid native patch region.');if(clip.id==='idle'&&clip.frame_count!==8)throw new Error('Native idle requires eight authored states.');const expected=clip.id==='idle'?[8,12]:clip.id==='speaking'?[49,12]:clip.id==='look-control'?[16,12]:[17,8];if(clip.frame_count!==expected[0]||clip.fps!==expected[1])throw new Error('Invalid native camera clip recipe.');}
+   if(this.nativePatches){const region=(clip as typeof clip&{region?:{x:number;y:number;width:number;height:number}}).region;if(!region||Object.values(region).some(value=>!Number.isInteger(value))||region.x<0||region.y<0||region.width<1||region.height<1||region.x+region.width>this.width||region.y+region.height>this.height)throw new Error('Invalid native patch region.');if(clip.id==='idle'&&clip.frame_count!==8)throw new Error('Native idle requires eight authored states.');const expected=clip.id==='idle'?[8,12]:clip.id==='speaking'?[49,12]:(clip.id==='look-control'||clip.id==='look-camera')?[16,12]:[17,8];if(clip.frame_count!==expected[0]||clip.fps!==expected[1])throw new Error('Invalid native camera clip recipe.');}
    this.clips.set(clip.id,clip);
   }
   if((this.nativePatches?BASE_MOTION_CLIP_IDS:REQUIRED_MOTION_CLIP_IDS).some(id=>!this.clips.has(id)))throw new Error('Missing motion clip.');
   this.lookControlAvailable=this.nativePatches&&bundleHasLookControl(bundle);if(this.clips.has('look-control')&&!this.lookControlAvailable)throw new Error('Invalid authored look-control metadata.');
+  this.cameraGazeAvailable=bundleHasCameraGaze(bundle);if(this.clips.has('look-camera')&&!this.cameraGazeAvailable)throw new Error('Invalid camera-gaze metadata.');this.eyesFollowHead=options.eyesFollowHead??false;if(typeof this.eyesFollowHead!=='boolean')throw new TypeError('Eyes-follow-head must be boolean.');
   const returnMs=options.returnToNeutralMs??350;
   if(!Number.isFinite(returnMs)||returnMs<0||returnMs>1000)throw new RangeError('Neutral return must be within 0–1000 ms.');
   this.returnSeconds=returnMs/1000;
   const epoch=finiteTime(options.idleEpochSeconds??0);
   this.idleEpochSeconds=epoch;this.state={phase:'idle',startSeconds:epoch};this.lastSampleSeconds=epoch;
  }
+ get hasCameraGaze():boolean{return this.cameraGazeAvailable;}
+ setEyesFollowHead(enabled:boolean):void{if(typeof enabled!=='boolean')throw new TypeError('Eyes-follow-head must be boolean.');this.eyesFollowHead=enabled;}
  get hasLookControl():boolean{return this.lookControlAvailable;}
  get isAiming():boolean{return this.state.phase==='aim';}
  get hasSpeaking():boolean{return this.clips.has('speaking');}
@@ -150,7 +155,9 @@ export class ClipPlayer {
    index=state.phase==='idle'||state.phase==='speaking'?frame%(clip.frame_count-1):Math.min(clip.frame_count-1,frame);
   }
   const region=this.nativePatches?(clip as typeof clip&{region:{x:number;y:number;width:number;height:number}}).region:undefined,width=region?.width??this.width,height=region?.height??this.height;
-  return {clipId,frameIndex:index,sourceRect:{x:(index%clip.columns)*width,y:Math.floor(index/clip.columns)*height,width,height},...(region?{destinationRect:region}:{}),phase:state.phase,pendingAction:state.phase==='returning'||state.phase==='aim'?state.pendingAction:null};
+  const eyeClip=state.phase==='aim'&&clipId==='look-control'&&this.cameraGazeAvailable&&!this.eyesFollowHead?this.clips.get('look-camera'):undefined,eye=eyeClip?.region;
+  const overlay:ClipSample['overlay']=eyeClip&&eye?{clipId:'look-camera',frameIndex:index,sourceRect:{x:index%eyeClip.columns*eye.width,y:Math.floor(index/eyeClip.columns)*eye.height,width:eye.width,height:eye.height},destinationRect:eye}:undefined;
+  return {clipId,frameIndex:index,...(overlay?{overlay}:{}),sourceRect:{x:(index%clip.columns)*width,y:Math.floor(index/clip.columns)*height,width,height},...(region?{destinationRect:region}:{}),phase:state.phase,pendingAction:state.phase==='returning'||state.phase==='aim'?state.pendingAction:null};
  }
 }
 export function createClipPlayer(bundle:Pick<MotionBundle,'manifest'>,options:ClipPlayerOptions={}):ClipPlayer{return new ClipPlayer(bundle,options);}
