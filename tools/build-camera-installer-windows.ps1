@@ -99,7 +99,7 @@ $taskManifest=[ordered]@{
  protocolVersion=1;installerName='BelkaAvatarCamCameraSetup.exe';installerSha256=Get-BelkaHash $taskExe;installerBytes=(Get-Item -LiteralPath $taskExe).Length;
  brokerName='BelkaAvatarCamBroker.exe';brokerSha256=$taskBrokerHash;brokerBytes=$taskBrokerBytes;
  sourceName='BelkaAvatarCamSource.dll';sourceSha256=$taskDllHash;sourceBytes=$taskDllBytes;
- platform='win32';architecture='x64';version='0.1.0-dev.5';installRoot='%ProgramFiles%\BelkaAvatarCam\native';
+ platform='win32';architecture='x64';version='0.1.0-dev.6';installRoot='%ProgramFiles%\BelkaAvatarCam\native';
  buildProvenance=[ordered]@{builtAtUtc=[DateTime]::UtcNow.ToString('o');sourceCommit=$taskCommit;compiler=$taskCompiler;compilerVersion=(Get-Item -LiteralPath $taskCompiler).VersionInfo.FileVersion;compilerSha256=Get-BelkaHash $taskCompiler;sourceFiles=$taskInputHashes;buildDirectory=$taskBuild;verifierResult=$taskVerified;lifecycleMockResult=$taskLifecycleResult;staticAudit=$taskStatic;buildScriptSha256=Get-BelkaHash $PSCommandPath;installerExecuted=$false;uacInvoked=$false;registrationPerformed=$false;authenticode='unsigned; package manifest pins bytes'}
 }
 $taskManifestPath=Join-Path $taskBuild 'camera-installer-manifest.json'

@@ -21,8 +21,10 @@
 <details class="panel" id="component-setup">
   <summary id="component-summary">第一次製作動態需要的本機 AI 元件</summary>
   <p id="component-plan">正在計算下載量與所需空間…</p>
-  <p class="muted">包括 Python、PyTorch CPU、影像處理函式庫與 LivePortrait 人物模型。使用已訓練模型，不會訓練你的照片；不需 NVIDIA 顯卡，也沒有程式代付的 API 或伺服器費用。</p>
-  <div class="button-row"><button id="install-components" disabled>下載並安裝本機 AI 元件</button><button id="cancel-components" hidden>取消安裝</button><button id="check-components">重新檢查</button></div>
+  <div class="acceleration-settings"><label for="acceleration-mode">人物動態的運算方式</label><select id="acceleration-mode" disabled><option value="cuda">顯示卡加速</option><option value="cpu">CPU（較慢）</option></select><p id="acceleration-status" class="muted">正在檢查可用的加速裝置…</p></div>
+  <p class="muted">使用現成模型，不會訓練你的照片。這裡列出目前選擇的元件、下載量與空間需求，確認後才開始安裝。</p>
+  <div id="component-progress-slot" class="progress-slot"></div>
+  <div class="button-row"><button id="install-components" disabled>下載並安裝本機 AI 元件</button><button id="check-components">重新檢查</button></div>
   <p id="component-status" role="status" aria-live="polite">正在檢查這台電腦的元件…</p>
 </details>
 <details class="panel storage-panel" id="storage-settings">
@@ -30,7 +32,7 @@
   <p id="storage-description" class="muted">正在確認程式與資料位置…</p>
   <dl class="storage-paths"><dt>程式資料夾</dt><dd id="app-folder"></dd><dt>模型、照片與設定</dt><dd id="data-folder"></dd></dl>
   <div class="button-row"><button id="open-app-folder" disabled>開啟程式資料夾</button><button id="open-data-folder" disabled>開啟資料資料夾</button></div>
-  <p class="muted">不再使用時，先用下方按鈕移除 Windows 的鏡頭元件，再關閉程式、刪除整個綠色版資料夾。程式內的照片與模型也會一起刪除。</p>
+  <p class="muted">不再使用時，先用下方按鈕移除 Windows 的鏡頭元件，再關閉程式、刪除整個程式資料夾。程式內的照片與模型也會一起刪除。</p>
   <div class="button-row"><button id="manage-camera" disabled>管理／移除系統鏡頭</button></div>
   <p id="storage-status" role="status" aria-live="polite"></p>
 </details>
@@ -48,14 +50,17 @@
     <div class="button-row">
       <button id="select-photo" class="primary">選擇照片</button>
       <button id="retry-preparation" hidden>再試一次</button>
-      <button id="cancel-preparation" hidden>取消準備</button>
+
     </div>
   </div>
   <p id="photo-workflow-step" class="workflow-status" role="status" aria-live="polite">程式會先嘗試準備；需要 AI 協助時，操作步驟會出現在這裡。</p>
-  <div id="preparation-progress" class="preparation-progress" role="status" aria-live="polite" hidden>
-    <p id="progress-title">正在處理</p>
+  <div id="photo-progress-slot" class="progress-slot">
+   <div id="preparation-progress" class="preparation-progress" role="status" aria-live="polite" hidden>
+    <div class="progress-heading"><strong id="progress-title">正在處理</strong><span id="progress-percent"></span></div>
     <progress id="preparation-meter" max="100" aria-label="目前處理進度"></progress>
     <p id="progress-detail" class="muted"></p>
+    <div class="progress-actions"><button id="cancel-components" hidden>取消安裝</button><button id="cancel-preparation" hidden>取消準備</button></div>
+   </div>
   </div>
   <div class="photo-workspace"><div class="photo-preview-column">
   <div class="preview">
@@ -69,9 +74,9 @@
   </div>
   <div id="local-preparation" class="local-preparation" hidden>
     <h2>製作這張照片的人物動態</h2>
-    <p>第一次會用本機 AI 模型處理，普通電腦可能需要數十分鐘。使用現成模型，不會用你的照片訓練模型，也不要求 NVIDIA 顯卡。</p>
+    <p id="motion-device-note">正在檢查適合這台電腦的運算方式。</p><button id="change-acceleration" class="secondary">更換運算方式</button>
     <p class="muted">完成後會保存結果；之後上課直接播放，不必每次重做。處理時可取消。</p>
-    <button id="prepare-motion" class="primary" disabled>製作人物動態</button>
+    <p id="motion-install-status" role="status" aria-live="polite"></p><button id="prepare-motion" class="primary" disabled>製作人物動態</button><div id="motion-progress-slot" class="progress-slot"></div>
   </div>
   <div class="preview-tools">
     <p id="quality-note" class="muted">人物準備好後，先確認表情、眼睛與動作，再開始輸出。</p>

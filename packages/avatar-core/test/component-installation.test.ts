@@ -18,31 +18,37 @@ function tar(entries:Entry[]):Buffer{
  const blocks:Buffer[]=[];for(const entry of entries){const header=Buffer.alloc(512);header.write(entry.name,0,100);header.write('0000644\0',100);header.write('0000000\0',108);header.write('0000000\0',116);header.write(entry.data.length.toString(8).padStart(11,'0')+'\0',124);header.write('00000000000\0',136);header.fill(32,148,156);header.write(entry.type??'0',156);header.write('ustar\0',257);header.write('00',263);header.write([...header].reduce((a,b)=>a+b,0).toString(8).padStart(6,'0')+'\0 ',148);blocks.push(header,entry.data,Buffer.alloc((512-entry.data.length%512)%512));}blocks.push(Buffer.alloc(1024));return gzipSync(Buffer.concat(blocks));
 }
 class FakeChild extends EventEmitter{
- stdout=new PassThrough();stderr=new PassThrough();stdin=new PassThrough();closed=false;kills:string[]=[];cancelMessages=0;ignoreTerm=false;
+ stdout=new PassThrough();stderr=new PassThrough();stdin=new PassThrough();closed=false;work:Promise<void>|undefined;kills:string[]=[];cancelMessages=0;ignoreTerm=false;
  kill(signal?:string):boolean{this.kills.push(signal??'SIGTERM');if(this.ignoreTerm&&signal==='SIGTERM')return true;this.close(1);return true;}
- close(code:number):void{if(this.closed)return;this.closed=true;this.stdout.end();this.stderr.end();setImmediate(()=>this.emit('close',code));}
+ close(code:number):void{if(this.closed)return;this.closed=true;this.stdout.end();this.stderr.end();const finished=()=>setImmediate(()=>this.emit('close',code));if(this.work)void this.work.finally(finished);else finished();}
 }
-type Mode='success'|'wait'|'failed'|'flood'|'wrong-receipt'|'stubborn-install'|'stubborn-startup'|'startup-success';
-async function fixture(entries:Entry[]=[{name:'python/python.exe',data:Buffer.from('fixture-not-a-real-executable')},{name:'python/DLLs/local.pyd',data:Buffer.from('small')}]){
+type Mode='success'|'wait'|'failed'|'flood'|'wrong-receipt'|'stubborn-install'|'stubborn-startup'|'startup-success'|'cpu-disguised'|'resume-once'|'network-once'|'network-always'|'hash-failed'|'timeout-once'|'gpu-large-progress';
+async function fixture(entries:Entry[]=[{name:'python/python.exe',data:Buffer.from('fixture-not-a-real-executable')},{name:'python/DLLs/local.pyd',data:Buffer.from('small')}],computeMode:'cpu'|'cuda'='cpu'){
  const root=await mkdtemp(join(tmpdir(),'belka-component-test-')),bundle=join(root,'bundle'),components=join(root,'components');await mkdir(bundle);
- const installer='fixture trusted installer; never executed',installerPath=join(bundle,'installer.py');await writeFile(installerPath,installer);
+ const installer='fixture trusted installer; never executed',installerPath=join(bundle,computeMode==='cuda'?'installer-cuda.py':'installer.py');await writeFile(installerPath,installer);if(computeMode==='cuda')await writeFile(join(bundle,'installer.py'),installer);
  const archive=tar(entries),python={name:'cpython-fixture.tar.gz',url:'https://fixture.invalid/python.tar.gz',size:archive.length,sha256:sha(archive)};
  const payload=new Map<string,Buffer>(known.map(name=>[name,Buffer.from('fixture:'+name)]));payload.set('python/python.exe',entries.find(entry=>entry.name==='python/python.exe')?.data??Buffer.from('fixture'));
+ if(computeMode==='cuda')payload.set('python/Lib/site-packages/torch/lib/torch_cuda.dll',Buffer.from('fixture CUDA DLL'));
  const crt=Buffer.from('fixture bootstrap CRT');payload.set('python/concrt140.dll',crt);await mkdir(join(bundle,'assets'));await writeFile(join(bundle,'assets','crt.dll'),crt);
  const models=known.filter(name=>name.endsWith('.pth')).map(name=>({name:basename(name),url:'https://fixture.invalid/'+basename(name),size:payload.get(name)!.length,sha256:sha(payload.get(name)!)}));
- const manifest={schemaVersion:1,runtimeId:'fixture-win32-x64',target:'win32-x64',python,wheels:[],models,bundledFiles:[{bundlePath:'assets/crt.dll',targetPath:'python/concrt140.dll',phase:'bootstrap',size:crt.length,sha256:sha(crt)}],installer:{bundlePath:'installer.py',size:Buffer.byteLength(installer),sha256:sha(installer)},requiredFiles:[...payload].map(([path,bytes])=>({path,size:bytes.length})),sizes:{downloadBytes:python.size+models.reduce((sum,item)=>sum+item.size,0),expandedBytes:2048,peakDiskBytes:100000},limits:{bootstrapExpandedBytes:entries.reduce((sum,entry)=>sum+entry.data.length,0),bootstrapEntries:entries.length}};
+ const manifest={schemaVersion:1,runtimeId:computeMode==='cuda'?'fixture-cuda-win32-x64':'fixture-win32-x64',target:'win32-x64',python,wheels:[],models,bundledFiles:[{bundlePath:'assets/crt.dll',targetPath:'python/concrt140.dll',phase:'bootstrap',size:crt.length,sha256:sha(crt)}],installer:{bundlePath:computeMode==='cuda'?'installer-cuda.py':'installer.py',size:Buffer.byteLength(installer),sha256:sha(installer)},requiredFiles:[...payload].map(([path,bytes])=>({path,size:bytes.length})),sizes:{downloadBytes:python.size+models.reduce((sum,item)=>sum+item.size,0),expandedBytes:2048,peakDiskBytes:100000},limits:{bootstrapExpandedBytes:entries.reduce((sum,entry)=>sum+entry.data.length,0),bootstrapEntries:entries.length},...(computeMode==='cuda'?{modeExpected:{device:'cuda',torchCudaBuild:'11.8'},bootstrapFiles:[...entries.map(entry=>({path:entry.name,size:entry.data.length,sha256:sha(entry.data)})),{path:'python/concrt140.dll',size:crt.length,sha256:sha(crt)}],baseInstaller:{bundlePath:'installer.py',size:Buffer.byteLength(installer),sha256:sha(installer)}}:{})};
  const manifestPath=join(bundle,'manifest.json'),manifestBytes=Buffer.from(JSON.stringify(manifest));await writeFile(manifestPath,manifestBytes);
  let mode:Mode='success',downloads=0,spawned=0;const children:FakeChild[]=[],requests:Record<string,unknown>[]=[];
- const config:ComponentInstallationConfig={componentsRoot:components,bundledRoot:bundle,manifestPath,installerPath,timeoutMs:5000,freeDiskBytes:async()=>10000000,
+ const config:ComponentInstallationConfig={componentsRoot:components,...(computeMode==='cuda'?{mode:'cuda' as const}:{}),bundledRoot:bundle,manifestPath,installerPath,timeoutMs:5000,freeDiskBytes:async()=>10000000,
   openDownload:async()=>{downloads++;return{contentLength:archive.length,chunks:(async function*(){yield archive;})()};},
   spawnWorker:(pythonPath,args,options)=>{spawned++;assert.equal(basename(pythonPath),'python.exe');assert(args.includes('-I')&&args.includes('-B'));assert.equal(options.windowsHide,true);assert.equal(options.env?.PYTHONNOUSERSITE,'1');assert.equal(options.env?.PYTHONPATH,undefined);const child=new FakeChild();children.push(child);
-   child.stdin.on('data',(chunk:Buffer)=>{const request=JSON.parse(chunk.toString());if(request.action==='cancel'){child.cancelMessages++;if(!mode.startsWith('stubborn-'))child.close(1);return;}assert.deepEqual(Object.keys(request).sort(),['protocolVersion','action','runtimeId','manifestSha256','installRoot','cacheRoot','bundledRoot'].sort());requests.push(request);void(async()=>{
-    child.stdout.write(JSON.stringify({event:'progress',stage:mode==='stubborn-startup'||mode==='startup-success'?'startup':'fixture-running',message:'small fixture only',completedBytes:1,totalBytes:manifest.sizes.downloadBytes})+'\n');
+   child.stdin.on('data',(chunk:Buffer)=>{const request=JSON.parse(chunk.toString());if(request.action==='cancel'){child.cancelMessages++;if(!mode.startsWith('stubborn-'))child.close(1);return;}assert.deepEqual(Object.keys(request).sort(),['protocolVersion','action','runtimeId','manifestSha256','installRoot','cacheRoot','bundledRoot',...(computeMode==='cuda'?['reuseRoots']:[])].sort());assert.equal(request.protocolVersion,computeMode==='cuda'?2:1);requests.push(request);child.work=(async()=>{
+    child.stdout.write(JSON.stringify({event:'progress',stage:mode==='stubborn-startup'||mode==='startup-success'?'startup':'fixture-running',message:'small fixture only',completedBytes:1,totalBytes:mode==='gpu-large-progress'?5838967820:manifest.sizes.downloadBytes})+'\n');if(child.closed)return;
+    if(mode==='resume-once'||mode==='network-once'||mode==='network-always'||mode==='hash-failed'||mode==='timeout-once'){
+     const failureMode=mode,a=manifest.models[0]!;await mkdir(request.cacheRoot as string,{recursive:true});await writeFile(join(request.cacheRoot as string,a.name+'.partial'),'123');await writeFile(join(request.cacheRoot as string,'private-user-note.partial'),'preserve unknown private file');
+     child.stdout.write(JSON.stringify({event:'progress',stage:'download',message:'下載 '+a.name,completedBytes:3,totalBytes:manifest.sizes.downloadBytes})+'\n');
+     child.stdout.write(JSON.stringify({event:'failed',code:failureMode==='resume-once'?'download_resume':failureMode==='hash-failed'?'integrity':'installation_failed',message:failureMode==='resume-once'?'伺服器暫不接受續傳':failureMode==='hash-failed'?'fixture SHA mismatch':failureMode==='timeout-once'?'The read operation timed out':'connection reset by peer while downloading fixture-private-tech-name.whl'})+'\n');if(failureMode==='resume-once'||failureMode==='network-once'||failureMode==='timeout-once')mode='success';child.close(1);return;
+    }
     if(mode==='wait'||mode.startsWith('stubborn-'))return;if(mode==='flood'){child.stdout.write('x'.repeat(17000));return;}if(mode==='failed'){child.stdout.write(JSON.stringify({event:'failed',code:'fixture',message:'intentional'})+'\n');child.close(1);return;}
-    const installRoot=request.installRoot as string;assert(relative(components,installRoot).startsWith('pending-'));assert.deepEqual(await readFile(join(installRoot,'python','concrt140.dll')),crt);
-    for(const[name,data]of payload){if(name==='python/python.exe'||name==='python/concrt140.dll')continue;await mkdir(dirname(join(installRoot,name)),{recursive:true});await writeFile(join(installRoot,name),data);}
+    const installRoot=request.installRoot as string;assert(relative(config.componentsRoot,installRoot).startsWith('pending-'));assert.deepEqual(await readFile(join(installRoot,'python','concrt140.dll')),crt);
+    for(const[name,data]of payload){if(child.closed)return;if(name==='python/python.exe'||name==='python/concrt140.dll')continue;await mkdir(dirname(join(installRoot,name)),{recursive:true});if(child.closed)return;await writeFile(join(installRoot,name),data);}if(child.closed)return;
     const full=Buffer.from(JSON.stringify({schemaVersion:1,schemaKind:'belka-runtime-install-v1',status:'ready',runtimeId:manifest.runtimeId,manifestSha256:sha(manifestBytes),files:[...payload].map(([path,data])=>({path,size:data.length,sha256:sha(data)})).concat(entries.filter(entry=>entry.name!=='python/python.exe').map(entry=>({path:entry.name,size:entry.data.length,sha256:sha(entry.data)})))}));await writeFile(join(installRoot,'RUNTIME.json'),full);
-    await writeFile(join(installRoot,'COMPONENT-READY.json'),JSON.stringify({schemaVersion:1,status:'ready',runtimeId:manifest.runtimeId,manifestSha256:sha(manifestBytes),runtimeReceiptSha256:sha(full),runtimeReceiptBytes:full.length,verification:{cpuModulesImported:true,torchCudaBuild:null,cpuNeuralFrame:'NOT_RUN'}}));
+    await writeFile(join(installRoot,'COMPONENT-READY.json'),JSON.stringify({schemaVersion:1,status:'ready',runtimeId:manifest.runtimeId,manifestSha256:sha(manifestBytes),runtimeReceiptSha256:sha(full),runtimeReceiptBytes:full.length,verification:{cpuModulesImported:true,...(computeMode==='cuda'&&mode!=='cpu-disguised'?{torchCudaBuild:'11.8',cudaAvailable:true,actualDevice:'cuda',cudaTensorProbe:'PASS',deviceName:'fixture NVIDIA sm75',capability:[7,5]}:{torchCudaBuild:null}),cpuNeuralFrame:'NOT_RUN'}}));
     child.stdout.write(JSON.stringify({event:'complete',runtimeId:manifest.runtimeId,receipt:mode==='wrong-receipt'?'../outside.json':'COMPONENT-READY.json'})+'\n');child.close(0);
    })().catch(error=>{child.stderr.write(String(error));child.close(1);});});return child as unknown as ChildProcess;
   }};
@@ -159,4 +165,58 @@ test('cancelling after atomic publication rejects the requested flow, keeps inst
  await assert.rejects(requestedFlow,rejectsCode('cancelled'));assert(cancellation,'fixture must cancel after CURRENT publication');await cancellation;
  assert.equal(cancelledBeforeReady,true);assert.equal(motionPreparations,0);assert.equal((await service.installedReady()).ready,true);
  assert.equal((await service.install()).root,(await service.installedReady()).paths!.root);assert.deepEqual(f.counts(),{downloads:1,spawned:1});
+});
+
+
+test('GPU runtime has its own pointer, reuses verified CPU bootstrap and preserves the CPU fallback',async t=>{
+ const cpu=await fixture(),gpu=await fixture(undefined,'cuda');t.after(()=>cleanup(cpu.root));t.after(()=>cleanup(gpu.root));
+ const cpuService=createComponentInstallation(cpu.config),cpuPaths=await cpuService.install(),cpuPointer=await readFile(join(cpu.components,'CURRENT.json'));
+ gpu.config.componentsRoot=cpu.components;gpu.config.reuseRoots=async()=>[cpuPaths.root];const gpuService=createComponentInstallation(gpu.config),phases:string[]=[];
+ const gpuPaths=await gpuService.install({onProgress:progress=>phases.push(progress.phase)});assert.equal((await gpuService.installedReady()).ready,true);assert.equal((await cpuService.installedReady()).ready,true);
+ assert.notEqual(gpuPaths.root,cpuPaths.root);assert.deepEqual(await readFile(join(cpu.components,'CURRENT.json')),cpuPointer);assert.equal(JSON.parse(await readFile(join(cpu.components,'CURRENT-CUDA.json'),'utf8')).directory,basename(gpuPaths.root));
+ assert.deepEqual(gpu.counts(),{downloads:0,spawned:1});assert(phases.includes('bootstrap-reuse'));assert.deepEqual(gpu.requests[0]!.reuseRoots,[cpuPaths.root]);
+ for(const name of ['python/python.exe','python/DLLs/local.pyd','python/concrt140.dll'])assert.deepEqual(await readFile(join(gpuPaths.root,name)),await readFile(join(cpuPaths.root,name)));
+ assert.equal((await gpuService.install()).root,gpuPaths.root);assert.deepEqual(gpu.counts(),{downloads:0,spawned:1});
+});
+
+test('GPU mode refuses a CPU-only receipt and never publishes or silently enables CPU',async t=>{
+ const f=await fixture(undefined,'cuda');t.after(()=>cleanup(f.root));f.setMode('cpu-disguised');const service=createComponentInstallation(f.config);
+ await assert.rejects(service.install(),rejectsCode('invalid-output'));assert.equal((await service.installedReady()).ready,false);await assert.rejects(readFile(join(f.components,'CURRENT-CUDA.json')));await assert.rejects(readFile(join(f.components,'CURRENT.json')));
+});
+
+test('only GPU manifests accept the larger pinned payload budget and base installer binding is enforced',async t=>{
+ const cpu=await fixture(),gpu=await fixture(undefined,'cuda');t.after(()=>cleanup(cpu.root));t.after(()=>cleanup(gpu.root));
+ for(const f of [cpu,gpu]){const manifest={...f.manifest,sizes:{...f.manifest.sizes,expandedBytes:5839310265,peakDiskBytes:9128000000}};await writeFile(f.config.manifestPath,JSON.stringify(manifest));}
+ await assert.rejects(createComponentInstallation(cpu.config).plan(),rejectsCode('invalid-manifest'));assert.equal((await createComponentInstallation(gpu.config).plan()).expandedBytes,5839310265);
+ await writeFile(gpu.config.manifestPath,gpu.manifestBytes);await writeFile(join(gpu.bundle,'installer.py'),'changed base');await assert.rejects(createComponentInstallation(gpu.config).install(),rejectsCode('invalid-manifest'));assert.equal(gpu.counts().spawned,0);
+});
+
+
+test('a temporary worker network failure retries once, preserves partial and complete cache, and never exposes raw cause in UI text',async t=>{
+ const f=await fixture();t.after(()=>cleanup(f.root));f.setMode('network-once');const phases:string[]=[];const result=await createComponentInstallation(f.config).install({onProgress:value=>phases.push(value.phase)});
+ assert(result.root);assert.deepEqual(f.counts(),{downloads:1,spawned:2});assert(phases.includes('download-retry'));const cache=f.requests[0]!.cacheRoot as string;assert.equal(await readFile(join(cache,f.manifest.models[0]!.name+'.partial'),'utf8'),'123');assert.equal(await readFile(join(cache,'private-user-note.partial'),'utf8'),'preserve unknown private file');
+});
+
+test('explicit rejected resume resets only its exact manifest-owned partial before one safe retry',async t=>{
+ const f=await fixture();t.after(()=>cleanup(f.root));f.setMode('resume-once');await createComponentInstallation(f.config).install();assert.deepEqual(f.counts(),{downloads:1,spawned:2});const cache=f.requests[0]!.cacheRoot as string;await assert.rejects(readFile(join(cache,f.manifest.models[0]!.name+'.partial')));assert.equal(await readFile(join(cache,'private-user-note.partial'),'utf8'),'preserve unknown private file');
+});
+
+test('repeated network failure is capped at two workers and persists original code, stage and cause in bounded diagnostics',async t=>{
+ const f=await fixture();t.after(()=>cleanup(f.root));f.setMode('network-always');const logs=join(f.root,'data','logs');const service=createComponentInstallation({...f.config,diagnosticsRoot:logs});
+ await assert.rejects(service.install(),error=>error instanceof ComponentInstallationError&&error.code==='worker-failed'&&error.message.includes('連線中斷')&&error.message.includes('重試')&&!error.message.includes('.whl')&&error.details?.causeCode==='installation_failed'&&error.details.stage==='download'&&error.details.category==='network');assert.deepEqual(f.counts(),{downloads:1,spawned:2});
+ const names=await readdir(logs);assert.equal(names.length,1);assert(names[0]!.startsWith('component-installation-cpu-'));const diagnosticBytes=await readFile(join(logs,names[0]!));assert(diagnosticBytes.length<512*1024);const diagnostic=JSON.parse(diagnosticBytes.toString());assert.equal(diagnostic.code,'worker-failed');assert.equal(diagnostic.stage,'download');assert.equal(diagnostic.category,'network');assert(diagnostic.cause.includes('fixture-private-tech-name.whl'));assert.equal(diagnostic.error.details.causeCode,'installation_failed');assert.equal((await service.installedReady()).ready,false);
+});
+
+test('integrity failures never trigger automatic network retry or erase unknown partial files',async t=>{
+ const f=await fixture();t.after(()=>cleanup(f.root));f.setMode('hash-failed');await assert.rejects(createComponentInstallation(f.config).install(),error=>error instanceof ComponentInstallationError&&error.details?.category==='checksum'&&!error.message.includes('fixture SHA'));assert.deepEqual(f.counts(),{downloads:1,spawned:1});const cache=f.requests[0]!.cacheRoot as string;assert.equal(await readFile(join(cache,'private-user-note.partial'),'utf8'),'preserve unknown private file');
+});
+
+
+test('GPU progress accepts the real 5838967820-byte expanded total while CPU retains its original limit',async t=>{
+ const f=await fixture(undefined,'cuda');t.after(()=>cleanup(f.root));f.setMode('gpu-large-progress');const totals:number[]=[];await createComponentInstallation(f.config).install({onProgress:progress=>{if(progress.totalBytes!==undefined)totals.push(progress.totalBytes);}});assert(totals.includes(5838967820));assert.deepEqual(f.counts(),{downloads:1,spawned:1});
+ const cpu=await fixture();t.after(()=>cleanup(cpu.root));cpu.setMode('gpu-large-progress');await assert.rejects(createComponentInstallation(cpu.config).install(),rejectsCode('worker-failed'));assert.equal(cpu.counts().spawned,1);
+});
+
+test('a transient read timeout retries only once and reuses the original bootstrap and partial download',async t=>{
+ const f=await fixture();t.after(()=>cleanup(f.root));f.setMode('timeout-once');const phases:string[]=[];await createComponentInstallation(f.config).install({onProgress:progress=>phases.push(progress.phase)});assert.deepEqual(f.counts(),{downloads:1,spawned:2});assert.equal(phases.filter(phase=>phase==='download-retry').length,1);const cache=f.requests[0]!.cacheRoot as string;assert.equal(await readFile(join(cache,f.manifest.models[0]!.name+'.partial'),'utf8'),'123');
 });

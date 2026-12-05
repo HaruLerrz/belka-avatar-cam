@@ -53,7 +53,7 @@ namespace BelkaAvatarCam.BootstrapSetup {
                     using (Bundle bundle = Bundle.Open(setup)) {
                         PackageManifest manifest = bundle.Manifest;
                         if (manifest.version != Policy.CurrentVersion || manifest.target != "win32-x64" || manifest.expandedBytes + ReserveBytes >= NewDataCap)
-                            throw new SetupFailure("proof_budget", "Proof accepts only dev.5 portable Windows x64 with new payload plus reserve strictly below 1 GB.");
+                            throw new SetupFailure("proof_budget", "Proof accepts only dev.6 folder-install Windows x64 with new payload plus reserve strictly below 1 GB.");
                         long newDataUpperBound = manifest.expandedBytes + ReserveBytes;
                         if (new DriveInfo(Path.GetPathRoot(root)).AvailableFreeSpace < newDataUpperBound) throw new SetupFailure("proof_disk", "Insufficient free disk space for the bounded proof payload.");
                         string target = Policy.Under(root, "app"); string outcome = null;

@@ -3,7 +3,8 @@ import type {Action,AvatarDocument,BelkaBridge,OutputSettings,OutputStatus,Setup
 const listen=<T>(channel:string,listener:(value:T)=>void):(()=>void)=>{const handler=(_event:Electron.IpcRendererEvent,value:T):void=>listener(value);ipcRenderer.on(channel,handler);return()=>ipcRenderer.removeListener(channel,handler);};
 const api:BelkaBridge={
  storageLocation:()=>ipcRenderer.invoke('storage:location'),openStorageFolder:target=>ipcRenderer.invoke('storage:open-folder',target),manageCamera:()=>ipcRenderer.invoke('setup:manage'),
- componentStatus:()=>ipcRenderer.invoke('components:status'),installComponents:()=>ipcRenderer.invoke('components:install'),cancelComponents:()=>ipcRenderer.invoke('components:cancel'),onComponentProgress:listener=>listen('components:progress',listener),
+ accelerationStatus:()=>ipcRenderer.invoke('acceleration:status'),setAcceleration:mode=>ipcRenderer.invoke('acceleration:select',mode),
+ componentStatus:()=>ipcRenderer.invoke('components:status'),installComponents:mode=>ipcRenderer.invoke('components:install',mode),cancelComponents:()=>ipcRenderer.invoke('components:cancel'),onComponentProgress:listener=>listen('components:progress',listener),
  environment:()=>ipcRenderer.invoke('environment'),clock:()=>ipcRenderer.invoke('clock'),restoreAvatar:()=>ipcRenderer.invoke('avatar:restore'),
  prepareMotion:input=>ipcRenderer.invoke('motion:prepare',input),cancelMotion:()=>ipcRenderer.invoke('motion:cancel'),onMotionProgress:listener=>listen('motion:progress',listener),importMotionPackage:()=>ipcRenderer.invoke('motion:import'),exportMotionPackage:()=>ipcRenderer.invoke('motion:export'),
  selectPhoto:()=>ipcRenderer.invoke('photo:select'),markPhotoNeedsRepair:(required,sourceSha256)=>ipcRenderer.invoke('photo:mark-repair',required,sourceSha256),saveCanonical:bytes=>ipcRenderer.invoke('photo:cache',bytes),

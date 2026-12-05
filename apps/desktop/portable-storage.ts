@@ -14,7 +14,7 @@ export interface StorageOptions {
 }
 export class PortableStorageError extends Error {
  constructor(readonly code:'invalid-marker'|'unsafe-location'|'not-writable'|'configuration',detail:string,options?:ErrorOptions){
-  super(detail+' 請關閉程式，把完整程式資料夾移到本機可寫入的位置後重新開啟；設定檔不完整時，請重新解壓縮完整程式。',options);this.name='PortableStorageError';
+  super(detail+' 請關閉程式，把完整程式資料夾移到本機可寫入的位置後重新開啟；設定檔不完整時，請重新安裝完整程式。',options);this.name='PortableStorageError';
  }
 }
 const markerName='belka-portable.json';
@@ -26,7 +26,7 @@ function existingAncestors(value:string):string[]{
  return chain;
 }
 export function assertLocalWindowsExecutable(exePath:string):void {
- if(!/^[a-zA-Z]:[\\/]/.test(exePath)||!path.win32.isAbsolute(exePath))throw new PortableStorageError('unsafe-location','綠色版需要從本機磁碟開啟，無法直接使用網路或特殊裝置路徑。');
+ if(!/^[a-zA-Z]:[\\/]/.test(exePath)||!path.win32.isAbsolute(exePath))throw new PortableStorageError('unsafe-location','程式需要從本機磁碟開啟，無法直接使用網路或特殊裝置路徑。');
 }
 /** One bounded, hidden, built-in Windows query: no downloads, traversal or external dependencies. */
 export function inspectWindowsStorageLocation(driveRoot:string,existingPaths:readonly string[]):WindowsLocationInspection {
@@ -36,7 +36,7 @@ export function inspectWindowsStorageLocation(driveRoot:string,existingPaths:rea
   const result=JSON.parse(execFileSync(executable,['-NoProfile','-NonInteractive','-Command',script],{input:JSON.stringify({driveRoot,paths:existingPaths}),encoding:'utf8',windowsHide:true,timeout:5000,maxBuffer:65536}));
   if(!result||!Number.isInteger(result.driveType)||(result.reparsePath!==null&&typeof result.reparsePath!=='string'))throw new Error('Invalid Windows storage inspection');
   return result as WindowsLocationInspection;
- }catch(error){throw new PortableStorageError('unsafe-location','無法確認這個綠色版資料夾可以安全儲存資料。',{cause:error});}
+ }catch(error){throw new PortableStorageError('unsafe-location','無法確認這個程式資料夾可以安全儲存資料。',{cause:error});}
 }
 function directory(value:string,recursive=false):void {
  const entry=info(value);
@@ -68,7 +68,7 @@ export function configureDesktopStorage(app:StorageApp,options:StorageOptions):S
  if(options.platform!=='win32'||!options.packaged)return {portable:false,dataPath:app.getPath('userData'),appFolder};
  assertLocalWindowsExecutable(options.exePath);
  const marker=path.join(appFolder,markerName);let markerInfo:Stats|null;
- try{markerInfo=info(marker);}catch(error){throw new PortableStorageError('invalid-marker','無法讀取綠色版設定檔。',{cause:error});}
+ try{markerInfo=info(marker);}catch(error){throw new PortableStorageError('invalid-marker','無法讀取程式設定檔。',{cause:error});}
  if(!markerInfo)return {portable:false,dataPath:app.getPath('userData'),appFolder};
  const dataPath=path.join(appFolder,'data');
  try{
@@ -78,12 +78,12 @@ export function configureDesktopStorage(app:StorageApp,options:StorageOptions):S
   const record=value as Record<string,unknown>;
   if(Object.keys(record).sort().join(',')!=='dataDirectory,kind,schemaVersion'||record.schemaVersion!==1||record.kind!=='belka-portable'||record.dataDirectory!=='data')throw new Error('Invalid portable marker schema');
   const after=lstatSync(marker);if(after.isSymbolicLink()||after.ino!==markerInfo.ino||after.size!==markerInfo.size||after.mtimeMs!==markerInfo.mtimeMs)throw new Error('Portable marker changed during read');
- }catch(error){throw new PortableStorageError('invalid-marker','這份綠色版的設定檔不完整或已變更。',{cause:error});}
+ }catch(error){throw new PortableStorageError('invalid-marker','這份程式的設定檔不完整或已變更。',{cause:error});}
  try{
   const checks=[options.exePath,marker,dataPath,...fixedDirectories.map(name=>path.join(dataPath,name))];
   const existing=[...new Set(checks.flatMap(existingAncestors))];
   const inspection=(options.inspectWindowsLocation??inspectWindowsStorageLocation)(path.parse(path.resolve(options.exePath)).root,existing);
-  if(![2,3,6].includes(inspection.driveType)||inspection.reparsePath)throw new PortableStorageError('unsafe-location','這個位置是網路磁碟、唯讀磁碟或包含重新導向，無法作為綠色版資料夾。');
+  if(![2,3,6].includes(inspection.driveType)||inspection.reparsePath)throw new PortableStorageError('unsafe-location','這個位置是網路磁碟、唯讀磁碟或包含重新導向，無法作為程式資料夾。');
   directory(dataPath);applyStorage(app,dataPath,checkWritable);
  }catch(error){if(error instanceof PortableStorageError)throw error;throw new PortableStorageError('not-writable','程式無法在旁邊的 data 資料夾儲存照片、元件與設定，已停止啟動。',{cause:error});}
  return {portable:true,dataPath,appFolder};

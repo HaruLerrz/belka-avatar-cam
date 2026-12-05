@@ -2,17 +2,22 @@
 const {contextBridge,ipcRenderer}=require('electron');
 const data=ipcRenderer.sendSync('ui-fixture:init');
 const calls=[],listeners={action:[],epoch:[],status:[],motion:[],setup:[],components:[]};
-let photoKind='photo',exportCancelled=false,holdCanonical=false,releaseCanonical,canonicalValue,motionJob,componentJob,componentCancelOutcome='reject';
+let photoKind='photo',exportCancelled=false,holdCanonical=false,releaseCanonical,canonicalValue,motionJob,componentJob,componentCancelOutcome='reject',selection='cpu',accelerationJob,holdAcceleration=false,componentCancelGate,motionCancelGate,holdComponentCancellation=false,holdMotionCancellation=false;
+const readyModes={cpu:Boolean(data.componentsReady),cuda:false};
+const plans={cpu:data.componentPlan,...(data.gpuAvailable?{cuda:data.gpuPlan}:{})};
 const log=(name,details={})=>{if(calls.length>=400)throw new Error('Fixture bridge call limit exceeded');calls.push({name,...details});};
 const listen=(kind,fn)=>{listeners[kind].push(fn);return()=>{listeners[kind]=listeners[kind].filter(value=>value!==fn);};};
 const forbidden=name=>async()=>{log(name,{forbidden:true});throw new Error('Offline UI fixture forbids '+name);};
 const setup={state:'unsupported',backend:null,cameraName:'OFFLINE UI FIXTURE',message:'Offline UI fixture: camera unavailable',canInstall:false};
-const readySnapshot=()=>({ready:data.componentsReady,plan:{...data.componentPlan,ready:data.componentsReady},reason:'Offline fixture; component status is mocked'});
+const readySnapshot=(mode=selection)=>({ready:readyModes[mode],plan:{...plans[mode],ready:readyModes[mode]},reason:'Offline fixture; component status is mocked'});
+const accelerationSnapshot=()=>({deviceName:data.gpuAvailable?'NVIDIA GeForce RTX 2080':null,selection,recommended:data.gpuAvailable?'cuda':'cpu',cudaAvailable:Boolean(data.gpuAvailable),reason:data.gpuAvailable?'受控測試：RTX 2080 可用；沒有探測或使用實際顯示卡。':'受控測試：僅 CPU；沒有執行實際硬體探測。',plans:{cpu:{...plans.cpu,ready:readyModes.cpu},...(plans.cuda?{cuda:{...plans.cuda,ready:readyModes.cuda}}:{})},ready:readyModes[selection]});
 const api={
  storageLocation:async()=>({portable:true,appFolder:'D:\\BelkaAvatarCam',dataPath:'D:\\BelkaAvatarCam\\data'}),openStorageFolder:async target=>{log('openStorageFolder',{target,mocked:true});},manageCamera:forbidden('manageCamera'),
- componentStatus:async()=>{log('componentStatus',{mocked:true,networkUsed:false,ready:data.componentsReady});return readySnapshot();},
- installComponents:async()=>{log('installComponents',{mocked:true,pending:true,downloadExecuted:false});if(componentJob)throw new Error('Fixture component job already pending');return new Promise((resolve,reject)=>{componentJob={resolve,reject};});},
- cancelComponents:async()=>{log('cancelComponents',{mocked:true,returnedReady:componentCancelOutcome==='ready'});if(componentJob){const job=componentJob;componentJob=undefined;if(componentCancelOutcome==='ready'){data.componentsReady=true;job.resolve(readySnapshot());}else job.reject(new Error('受控測試：元件下載已取消，沒有下載實際檔案。'));}},
+ accelerationStatus:async()=>{log('accelerationStatus',{mocked:true,hardwareProbed:false,selection});return accelerationSnapshot();},
+ setAcceleration:async mode=>{if(!['cpu','cuda'].includes(mode)||!plans[mode])throw new Error('Unavailable fixture acceleration mode');if(componentJob||motionJob||accelerationJob)throw new Error('Fixture operation still pending');log('setAcceleration',{mocked:true,mode,pending:holdAcceleration});if(holdAcceleration)return new Promise((resolve,reject)=>{accelerationJob={mode,resolve,reject};});selection=mode;return accelerationSnapshot();},
+ componentStatus:async()=>{log('componentStatus',{mocked:true,networkUsed:false,mode:selection,ready:readyModes[selection]});return readySnapshot();},
+ installComponents:async mode=>{if(mode!==selection||accelerationJob)throw new Error('Fixture install mode does not match settled selection');log('installComponents',{mocked:true,mode,pending:true,downloadExecuted:false});if(componentJob)throw new Error('Fixture component job already pending');return new Promise((resolve,reject)=>{componentJob={mode,resolve,reject};});},
+ cancelComponents:async()=>{log('cancelComponents',{mocked:true,mode:selection,returnedReady:componentCancelOutcome==='ready'});if(holdComponentCancellation)await new Promise(resolve=>{componentCancelGate=resolve;});if(componentJob){const job=componentJob;componentJob=undefined;if(componentCancelOutcome==='ready'){readyModes[job.mode]=true;job.resolve(readySnapshot(job.mode));}else job.reject(new Error('受控測試：元件下載已取消，沒有下載實際檔案。'));}},
  onComponentProgress:fn=>listen('components',fn),
  environment:async()=>({platform:'win32',arch:'x64',appVersion:'offline-photo-workflow-fixture',electronVersion:process.versions.electron,modelsReady:true,helperReady:false,cameraBackend:null}),
  clock:async()=>performance.now()/1000,
@@ -21,8 +26,8 @@ const api={
  saveCanonical:async bytes=>{const result=await ipcRenderer.invoke('ui-fixture:canonical',bytes);canonicalValue=result;log('saveCanonical',{...result,mocked:true,held:holdCanonical});if(holdCanonical)await new Promise(resolve=>{releaseCanonical=resolve;});return result;},
  markPhotoNeedsRepair:async(required,sourceSha256)=>{await ipcRenderer.invoke('ui-fixture:repair',required,sourceSha256);log('markPhotoNeedsRepair',{required,sourceSha256,mocked:true});},
  getAssetInstructions:async()=>{const result=await ipcRenderer.invoke('ui-fixture:instructions');log('getAssetInstructions',{sourceSha256:result.sourceSha256,hasAlpha:result.hasAlpha,mocked:true});return result.text;},
- prepareMotion:async input=>{if(photoKind!=='neutral'||input.sourceSha256!==canonicalValue?.hash||input.landmarks?.length!==478)throw new Error('Mock ML boundary requires the analyzed public neutral source');log('prepareMotion',{mocked:true,pending:true,neuralInference:false,sourceSha256:input.sourceSha256,landmarkCount:input.landmarks.length});if(motionJob)throw new Error('Fixture motion job already pending');return new Promise((resolve,reject)=>{motionJob={resolve,reject};});},
- cancelMotion:async()=>{log('cancelMotion',{mocked:true});if(motionJob){const job=motionJob;motionJob=undefined;job.reject(new Error('受控測試：動態準備已取消，沒有執行神經模型。'));}},
+ prepareMotion:async input=>{if(photoKind!=='neutral'||input.sourceSha256!==canonicalValue?.hash||input.landmarks?.length!==478)throw new Error('Mock ML boundary requires the analyzed public neutral source');log('prepareMotion',{mocked:true,pending:true,neuralInference:false,mode:selection,sourceSha256:input.sourceSha256,landmarkCount:input.landmarks.length});if(motionJob)throw new Error('Fixture motion job already pending');return new Promise((resolve,reject)=>{motionJob={resolve,reject};});},
+ cancelMotion:async()=>{log('cancelMotion',{mocked:true,mode:selection});if(holdMotionCancellation)await new Promise(resolve=>{motionCancelGate=resolve;});if(motionJob){const job=motionJob;motionJob=undefined;job.reject(new Error('受控測試：動態準備已取消，沒有執行神經模型。'));}},
  onMotionProgress:fn=>listen('motion',fn),
  importMotionPackage:forbidden('importMotionPackage'),exportMotionPackage:forbidden('exportMotionPackage'),setAvatar:forbidden('setAvatar'),
  startOutput:forbidden('startOutput'),stopOutput:forbidden('stopOutput'),action:name=>log('action',{forbidden:true,action:name}),onAction:fn=>listen('action',fn),
@@ -38,7 +43,12 @@ const api={
 };
 contextBridge.exposeInMainWorld('belka',api);
 contextBridge.exposeInMainWorld('__uiFixtureBridge',{
- state:()=>({calls:[...calls],motionPending:!!motionJob,componentPending:!!componentJob,componentsReady:data.componentsReady,canonicalWaiting:!!releaseCanonical}),
+ state:()=>({calls:[...calls],motionPending:!!motionJob,componentPending:!!componentJob,componentsReady:readyModes[selection],selection,gpuAvailable:Boolean(data.gpuAvailable),accelerationPending:!!accelerationJob,componentCancelWaiting:!!componentCancelGate,motionCancelWaiting:!!motionCancelGate,canonicalWaiting:!!releaseCanonical}),
+ holdAcceleration:()=>{holdAcceleration=true;},releaseAcceleration:()=>{holdAcceleration=false;const job=accelerationJob;accelerationJob=undefined;if(job){selection=job.mode;job.resolve(accelerationSnapshot());}},
+ holdComponentCancellation:()=>{holdComponentCancellation=true;},releaseComponentCancellation:()=>{holdComponentCancellation=false;const release=componentCancelGate;componentCancelGate=undefined;release?.();},
+ holdMotionCancellation:()=>{holdMotionCancellation=true;},releaseMotionCancellation:()=>{holdMotionCancellation=false;const release=motionCancelGate;motionCancelGate=undefined;release?.();},
+ failComponents:message=>{if(!componentJob||typeof message!=='string'||message.length>500||/\.whl|[A-Za-z]:[\\/]/.test(message))throw new Error('Fixture failure must be a bounded sanitized user message');const job=componentJob;componentJob=undefined;log('failComponents',{mocked:true,mode:job.mode,sanitized:true,realFailure:false});job.reject(new Error(message));},
+ completeComponents:()=>{if(!componentJob)throw new Error('No fixture install pending');const job=componentJob;componentJob=undefined;readyModes[job.mode]=true;log('completeComponents',{mocked:true,mode:job.mode,actualDownload:false});job.resolve(readySnapshot(job.mode));},
  setComponentCancelOutcome:value=>{if(!['reject','ready'].includes(value))throw new Error('Invalid component cancellation outcome');componentCancelOutcome=value;},
  setExportCancelled:value=>{exportCancelled=Boolean(value);},
  setPhotoKind:value=>{if(!['photo','alpha','neutral'].includes(value))throw new Error('Invalid local fixture photo kind');photoKind=value;},

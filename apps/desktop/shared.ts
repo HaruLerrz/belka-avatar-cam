@@ -64,10 +64,13 @@ export interface Environment {platform:string;arch:string;appVersion:string;elec
 export interface OutputStatus {state:'stopped'|'starting'|'sending'|'stopping'|'error';message:string;details?:unknown}
 export type SetupSnapshot=import('./camera-backend.js').CameraSetupSnapshot;
 export interface StorageLocation {portable:boolean;dataPath:string;appFolder:string;storagePaths?:{userData:string;sessionData:string;logs:string;crashDumps:string}}
+export type AccelerationMode='cpu'|'cuda';
+export interface AccelerationSnapshot {deviceName:string|null;selection:AccelerationMode;recommended:AccelerationMode;cudaAvailable:boolean;reason:string;plans:{cpu:import('./component-installation.js').ComponentPlan;cuda?:import('./component-installation.js').ComponentPlan};ready:boolean}
 export interface ComponentSnapshot {ready:boolean;plan:import('./component-installation.js').ComponentPlan;reason?:string}
 export interface BelkaBridge {
  storageLocation():Promise<StorageLocation>;openStorageFolder(target:'app'|'data'):Promise<void>;manageCamera():Promise<SetupSnapshot>;
- componentStatus():Promise<ComponentSnapshot>;installComponents():Promise<ComponentSnapshot>;cancelComponents():Promise<void>;onComponentProgress(listener:(progress:import('./component-installation.js').ComponentProgress)=>void):()=>void;
+ accelerationStatus():Promise<AccelerationSnapshot>;setAcceleration(mode:AccelerationMode):Promise<AccelerationSnapshot>;
+ componentStatus():Promise<ComponentSnapshot>;installComponents(mode:AccelerationMode):Promise<ComponentSnapshot>;cancelComponents():Promise<void>;onComponentProgress(listener:(progress:import('./component-installation.js').ComponentProgress)=>void):()=>void;
  environment():Promise<Environment>;clock():Promise<number>;restoreAvatar():Promise<AvatarDocument|null>;
  prepareMotion(input:MotionPreparationInput):Promise<MotionBundle>;cancelMotion():Promise<void>;onMotionProgress(listener:(progress:MotionProgress)=>void):()=>void;importMotionPackage():Promise<MotionBundle|null>;exportMotionPackage():Promise<string|null>;
  selectPhoto():Promise<SelectedPhoto|null>;markPhotoNeedsRepair(required:boolean,sourceSha256:string):Promise<void>;saveCanonical(bytes:Uint8Array):Promise<{hash:string;width:number;height:number}>;

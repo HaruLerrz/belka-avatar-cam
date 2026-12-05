@@ -1,4 +1,4 @@
-"""Windows dev.5 bootstrap package: cached inputs, streamed ZIP, no embedded CPU runtime.
+"""Windows dev.6 bootstrap package: cached inputs, streamed ZIP, no embedded Python runtime or neural models.
 
 A dry compression pass measures the exact archive before any ZIP is written.
 The app remains below its delivery budget; first-use public downloads are disclosed
@@ -23,7 +23,7 @@ sys.dont_write_bytecode = True
 from package import ROOT, RELEASE, CACHE, MANIFEST, MODELS, native_architecture, safe_name, sha256, source_snapshot, zip_info
 
 TARGET = 'win32-x64'
-VERSION = '0.1.0-dev.5'
+VERSION = '0.1.0-dev.6'
 BOOTSTRAP_MANIFEST = ROOT / 'tools/runtime-bootstrap/runtime-manifest-win32-x64.json'
 RECEIPT_RESERVE = 2 * 1024 * 1024
 CHUNK = 1024 * 1024
@@ -217,13 +217,46 @@ def bootstrap_inputs():
         raise ValueError('Bootstrap assets unexpectedly exceed 32 MiB')
     return manifest, manifest_file, files
 
+
+def cuda_bootstrap_inputs(cpu, cpu_files):
+    """Package only the CUDA catalog/entrypoint; common pinned assets appear once."""
+    file = repo_file('tools/runtime-bootstrap/runtime-manifest-win32-x64-cuda.json')
+    if file.stat().st_size > 4 * 1024 * 1024:
+        raise ValueError('CUDA manifest is excessive')
+    raw = file.read_bytes()
+    manifest = json.loads(raw.decode('utf-8-sig'))
+    if manifest.get('schemaVersion') != 1 or manifest.get('target') != TARGET or manifest.get('modeExpected') != {'device': 'cuda', 'torchCudaBuild': '11.8'}:
+        raise ValueError('Unsupported CUDA profile')
+    sizes = manifest.get('sizes', {})
+    artifacts = [manifest.get('python'), *manifest.get('wheels', []), *manifest.get('models', [])]
+    if any(not isinstance(row, dict) or type(row.get('size')) is not int or row['size'] <= 0 or not re.fullmatch(r'[0-9a-f]{64}', str(row.get('sha256', ''))) or not str(row.get('url', '')).startswith('https://') for row in artifacts):
+        raise ValueError('Every CUDA artifact requires a public HTTPS pin')
+    if sizes.get('downloadBytes') != sizes.get('totalDownloadBytes') or sum(row['size'] for row in artifacts) != sizes.get('downloadBytes') or not 0 < sizes.get('expandedBytes', 0) < 8_000_000_000 or not sizes['expandedBytes'] + sizes['downloadBytes'] <= sizes.get('peakDiskBytes', 0) < 10_000_000_000:
+        raise ValueError('CUDA download/disk disclosure differs from its fixed artifacts')
+    if manifest.get('python') != cpu['python'] or manifest.get('models') != cpu['models'] or manifest.get('baseInstaller') != cpu['installer']:
+        raise ValueError('CUDA profile must share the original pinned CPython/models/base installer')
+    common = {row['bundlePath']: row for row in cpu['bundledFiles']}
+    if not manifest.get('bundledFiles') or any(common.get(row.get('bundlePath')) != row for row in manifest['bundledFiles']):
+        raise ValueError('CUDA assets must match the original common payload')
+    installer = manifest.get('installer')
+    if not isinstance(installer, dict) or installer.get('input') != 'tools/runtime-bootstrap/installer-cuda.py' or installer.get('bundlePath') != 'installer-cuda.py':
+        raise ValueError('Missing fixed CUDA entrypoint binding')
+    require_pin(installer)
+    files = [('runtime-manifest-win32-x64-cuda.json', file, hashlib.sha256(raw).hexdigest()),
+             ('installer-cuda.py', repo_file(installer['input'], installer['size'], installer['sha256']), installer['sha256'])]
+    if sum(item.stat().st_size for _, item, _ in cpu_files + files) > 32 * 1024 * 1024:
+        raise ValueError('Combined bootstrap assets exceed 32 MiB')
+    return manifest, files
+
 def build_plan(timestamp):
     app = json.loads(repo_file('package.json').read_text(encoding='utf-8'))
     if app.get('name') != 'belka-avatar-cam' or app.get('version') != VERSION or app.get('main') != 'dist/main.cjs' or app.get('private') is not True:
-        raise ValueError('Only the explicitly labelled Windows dev.5 bootstrap app may be packaged')
+        raise ValueError('Only the explicitly labelled Windows dev.6 bootstrap app may be packaged')
     policy = load_budget()
     native_folder, native_names, native, native_manifest_sha = validate_native()
     bootstrap, bootstrap_file, bootstrap_files = bootstrap_inputs()
+    cuda_bootstrap, cuda_files = cuda_bootstrap_inputs(bootstrap, bootstrap_files)
+    bootstrap_files += cuda_files
     electron = cached(MANIFEST['targets'][TARGET]['electron'])
     source, revision, status = source_snapshot(timestamp)
     base = 'Belka Avatar Cam-' + TARGET + '/'
@@ -305,13 +338,14 @@ def build_plan(timestamp):
             if file.is_file() and file.name.lower().startswith(('license', 'licence', 'copying', 'notice')):
                 add(resources + 'licenses/npm/' + file.relative_to(modules).as_posix(), file=file)
     sizes = bootstrap['sizes']
-    readme = ('Belka Avatar Cam Windows dev.5 綠色版\n\n'
-        '1. 雙擊綠色版自解壓檔，選擇目的資料夾並按「解壓縮」；若使用 ZIP，解壓縮整個資料夾後開啟 Belka Avatar Cam.exe。\n'
-        '2. 第一次準備本人照片時，程式會說明下載與磁碟需求；由你按下同意後下載公開的 CPU 備料元件與模型。\n'
+    readme = ('Belka Avatar Cam Windows dev.6 安裝版\n\n'
+        '1. 雙擊安裝檔，選擇目的資料夾並按「安裝」，完成後開啟 Belka Avatar Cam。\n'
+        '2. 程式會檢查顯示卡，建議相容 NVIDIA 使用 GPU；也可選較慢的 CPU。確認該方式的下載與磁碟需求，再按安裝運算元件。\n'
         '3. 按介面指引準備照片；需要 AI 時，複製指令、儲存附件，再匯入 AI 結果。\n'
         '4. 首次安裝 Belka 鏡頭元件後，開始輸出，在 Webex 選擇名稱以 Belka Avatar Cam 開頭的鏡頭。\n\n'
-        f'全新電腦首次另下載：{sizes["totalDownloadBytes"]:,} bytes（{sizes["totalDownloadBytes"]/1_000_000:.1f} MB）。\n'
-        f'備料元件展開資料：{sizes["expandedBytes"]:,} bytes；首次準備所需尖峰磁碟空間：{sizes["peakDiskBytes"]:,} bytes。\n'
+        f'CPU 全新安裝另下載：{sizes["totalDownloadBytes"]:,} bytes（{sizes["totalDownloadBytes"]/1_000_000:.1f} MB）。\n'
+        f'NVIDIA GPU 全新安裝另下載：{cuda_bootstrap["sizes"]["totalDownloadBytes"]:,} bytes；安裝後 {cuda_bootstrap["sizes"]["expandedBytes"]:,} bytes，安裝時預留 {cuda_bootstrap["sizes"]["peakDiskBytes"]:,} bytes。\n'
+        f'CPU 元件展開資料：{sizes["expandedBytes"]:,} bytes；首次準備所需尖峰磁碟空間：{sizes["peakDiskBytes"]:,} bytes。\n'
         '以上依固定 manifest 實算，沒有用開發機快取扣減。主程式小於 200 MB，不代表完整首次下載總量變小。\n'
         '照片處理使用已訓練模型進行推論，不是在你的電腦上訓練模型。CPU 準備可能需要數十分鐘，依電腦與照片而異；介面顯示進度並可取消。\n'
         '下載與備料完成後，一般播放不載入 Python/PyTorch，可沿用已準備的人物素材。\n'
@@ -323,11 +357,12 @@ def build_plan(timestamp):
     inputs = {'schemaVersion': 1, 'kind': 'windows-bootstrap-app', 'version': VERSION, 'target': TARGET,
         'electron': MANIFEST['targets'][TARGET]['electron'], 'native': native, 'models': MODELS,
         'bootstrapManifestSha256': bootstrap_manifest_sha, 'firstUseDownloadBytes': sizes['totalDownloadBytes'],
+        'runtimePlans': {'cpu': sizes, 'cuda': cuda_bootstrap['sizes']}, 'cudaManifestSha256': cuda_files[0][2],
         'embeddedPythonRuntime': False, 'embeddedNeuralModels': False, 'playbackRequiresPython': False}
     add(resources + 'BOOTSTRAP-PACKAGE-INPUTS.json', data=(json.dumps(inputs, ensure_ascii=False, indent=2) + '\n').encode())
     return {'entries': entries, 'electron': electron, 'electronSha256': MANIFEST['targets'][TARGET]['electron']['sha256'], 'base': base, 'resources': resources,
         'source': {'baseRevision': revision, 'workingChanges': status, 'sourceSnapshotSha256': hashlib.sha256(source).hexdigest()},
-        'bootstrap': {'manifestSha256': bootstrap_manifest_sha, 'sizes': sizes}, 'native': native, 'policy': policy}
+        'bootstrap': {'manifestSha256': bootstrap_manifest_sha, 'sizes': sizes, 'cuda': {'manifestSha256': cuda_files[0][2], 'sizes': cuda_bootstrap['sizes']}}, 'native': native, 'policy': policy}
 
 def stream_plan(plan, sink, timestamp):
     if plan.get('electronSha256') and sha256(normal_path(plan['electron'])) != plan['electronSha256']:

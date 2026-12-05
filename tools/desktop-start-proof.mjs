@@ -9,7 +9,7 @@ import {build} from 'esbuild';
 import {unzipSync} from 'fflate';
 import {assertReleaseBudget} from './release-budget.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-if(process.argv[2]==='--check'){console.log(JSON.stringify({status:'PASS-source-check',execute:false,testUserDataOverride:true,debugPortCandidates:['profile/DevToolsActivePort','profile/session/DevToolsActivePort'],storageAssertions:['portable=false','dataPath=test profile','four actual Electron paths under profile']}));process.exit(0);}
+if(process.argv[2]==='--check'){console.log(JSON.stringify({status:'PASS-source-check',execute:false,version:'0.1.0-dev.6',testUserDataOverride:true,debugPortCandidates:['profile/DevToolsActivePort','profile/session/DevToolsActivePort'],storageAssertions:['portable=false','dataPath=test profile','four actual Electron paths under profile']}));process.exit(0);}
 const photo=process.argv[2];if(!photo||!path.isAbsolute(photo))throw new Error('An explicit provided local photo path is required');
 const sha=data=>crypto.createHash('sha256').update(data).digest('hex');
 const stamp=new Date().toISOString().replace(/[:.]/g,'-'),out=path.join(root,'artifacts/local/desktop-start-proof',stamp),profile=path.join(root,'.cache','desktop-start-proof-'+crypto.randomBytes(5).toString('hex'));
@@ -27,19 +27,23 @@ try{
  while(Date.now()<deadline&&!exited){for(const candidate of [path.join(profile,'DevToolsActivePort'),path.join(profile,'session','DevToolsActivePort')]){try{const fields=(await fsp.readFile(candidate,'utf8')).split('\n');if(/^\d+$/.test(fields[0])){port=Number(fields[0]);evidence.devToolsPortFile=candidate;break;}}catch{}}if(port)break;await new Promise(resolve=>setTimeout(resolve,100));}
  check('Owned hidden product exposes only ephemeral local debug endpoint',Number.isInteger(port)&&port>0&&port<65536,{pid:child.pid,port});
  const {chromium}=await import(pathToFileURL('C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1203-760-0_26.1203.760.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/playwright/index.mjs'));
- browser=await chromium.connectOverCDP('http://127.0.0.1:'+port);page=browser.contexts()[0].pages().find(p=>p.url().startsWith('belka://app/'));
- if(!page){await new Promise(resolve=>setTimeout(resolve,1000));page=browser.contexts()[0].pages().find(p=>p.url().startsWith('belka://app/'));}
+ browser=await chromium.connectOverCDP('http://127.0.0.1:'+port);const pageDeadline=Date.now()+45000;while(Date.now()<pageDeadline&&!exited){page=browser.contexts()[0]?.pages().find(p=>p.url()==='belka://app/');if(page)break;await new Promise(resolve=>setTimeout(resolve,100));}
  check('Actual product page uses secure local application origin',page&&page.url()==='belka://app/');
  const storage=await page.evaluate(()=>window.belka.storageLocation());
  const samePath=(left,right)=>typeof left==='string'&&path.resolve(left).toLowerCase()===path.resolve(right).toLowerCase();
  check('Explicit test override isolates real storage instead of using portable or AppData defaults',storage.portable===false&&samePath(storage.dataPath,profile),storage);
  check('All four actual Electron paths are isolated under the test profile',Object.entries({userData:profile,sessionData:path.join(profile,'session'),logs:path.join(profile,'logs'),crashDumps:path.join(profile,'crashDumps')}).every(([name,value])=>samePath(storage.storagePaths?.[name],value)),storage.storagePaths);
  evidence.storage=storage;
+ const initialAcceleration=await page.evaluate(()=>window.belka.accelerationStatus());evidence.initialAcceleration=initialAcceleration;
+ check('Initial acceleration follows hardware recommendation and offers both pinned download plans',initialAcceleration.selection===initialAcceleration.recommended&&initialAcceleration.recommended===(initialAcceleration.cudaAvailable?'cuda':'cpu')&&initialAcceleration.plans.cpu.downloadBytes===789711373&&initialAcceleration.plans.cuda?.downloadBytes===3284885731,initialAcceleration);
+ await page.waitForFunction(()=>!document.getElementById('acceleration-mode').disabled,null,{timeout:30000});if(!await page.locator('#component-setup').evaluate(node=>node.open))await page.locator('#component-setup > summary').click();await page.locator('#acceleration-mode').selectOption('cpu');
+ await page.waitForFunction(()=>document.getElementById('acceleration-mode').value==='cpu'&&document.getElementById('component-summary').textContent.includes('已備妥'),null,{timeout:45000});
+ const chosen=await page.evaluate(()=>window.belka.accelerationStatus());check('Photo handoff test explicitly chooses existing CPU components without installation or hidden fallback',chosen.selection==='cpu'&&chosen.ready,chosen);
  page.on('pageerror',error=>evidence.errors.push(String(error.message)));
  page.on('request',request=>evidence.requests.push({url:request.url(),method:request.method()}));
- await page.waitForFunction(()=>document.getElementById('component-summary').textContent.includes('已備好'),null,{timeout:45000});
+ await page.waitForFunction(()=>document.getElementById('component-summary').textContent.includes('已備妥'),null,{timeout:45000});
  const initial=await page.evaluate(()=>({title:document.title,platform:document.getElementById('platform').textContent,componentSummary:document.getElementById('component-summary').textContent,plan:document.getElementById('component-plan').textContent,sourceSelected:!document.getElementById('empty-state').hidden,outputDisabled:document.getElementById('output').disabled}));
- check('Real IPC checks existing CPU component without installing it',initial.componentSummary.includes('已備好')&&initial.plan.includes('790 MB')&&initial.plan.includes('1.40 GB'),initial);
+ check('Real IPC checks existing CPU component without installing it',initial.componentSummary.includes('已備妥')&&initial.plan.includes('790 MB')&&initial.plan.includes('1.40 GB'),initial);
  check('Empty product keeps camera output disabled',initial.outputDisabled===true);
  await page.locator('#select-photo').click();
  await page.waitForFunction(()=>!document.getElementById('photo-repair-card').hidden&&document.getElementById('ai-instructions').value.length>200&&!document.getElementById('select-photo').disabled,null,{timeout:60000});
