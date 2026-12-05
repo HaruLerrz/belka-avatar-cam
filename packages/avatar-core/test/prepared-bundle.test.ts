@@ -343,7 +343,7 @@ test('source preparation does neutral pose and missing-background completion in 
   const instructions = new TextDecoder().decode(exported.get('instructions.txt'));
   assert.match(instructions, /同一次交付完成同一人物、中性閉嘴、自然的 16:9 普通筆電鏡頭構圖與完整自然房間背景/);
   assert.match(instructions, /透明、去背、白底、純色或缺少可辨認場景時/);
-  assert.match(instructions, /根據人物原有光線、陰影、色溫、角度與機位/);
+  assert.match(instructions, /先決定合理的普通居家房間、機位與主光，再依上述光線共同重建人物與背景/);
   assert.match(instructions, /為此人一次補成可信、固定、清楚的普通居家室內背景/);
   assert.match(instructions, /不要共用套版背景/);
   assert.match(instructions, /不要人像景深、bokeh、背景虛化/);
@@ -444,4 +444,28 @@ test('background defaults are tidy everyday rooms and never inherit clutter from
  assert.match(prompt,/不是樣品屋、室內設計雜誌、旅宿廣告或網紅攝影棚/);
  assert.match(prompt,/乾淨不等於精心布景/);
  assert.match(prompt,/普通筆電內建固定焦鏡頭、略廣角/);
+});
+
+
+test('photo repair sets room lighting first and reconstructs identity under that shared light, without preserving studio lighting',()=>{
+ const before=JSON.stringify(source.metadata),prompt=assetInstructions(source.metadata,'photo-repair');
+ assert.match(prompt,/保留可辨識的身份、髮型、服裝、年齡特徵及自然皺紋/);
+ assert.match(prompt,/身份保留不等於保留原照片的打光/);
+ assert.match(prompt,/先依本次房間的窗戶或燈具決定主要光源方向、色溫、強弱與陰影柔硬度，再在這個房間光線下重新建立臉部、頭髮、衣服、配件及其陰影/);
+ assert.match(prompt,/若原照有眼鏡，鏡片與鏡框反射也須服從同一光源/);
+ assert.match(prompt,/不要保留原棚拍的正面柔光箱、補光或輪廓光/);
+ assert.match(prompt,/不要反過來遷就人物原光/);assert.doesNotMatch(prompt,/請根據人物原有光線/);
+ assert.match(prompt,/人物與房間共用色調、白平衡、細節柔和程度、銳利度、雜訊及動態範圍/);
+ assert.match(prompt,/不要用人像磨皮或大片模糊掩蓋光影不一致/);
+ assert.match(prompt,/明亮原照可保持明亮/);assert.equal(JSON.stringify(source.metadata),before);
+});
+test('tidy room prompt has ordinary use and individual context without a shared decorated or personal-reference template',()=>{
+ const prompt=assetInstructions(source.metadata,'photo-repair');
+ assert.match(prompt,/有人日常使用的生活痕跡/);assert.match(prompt,/依房間用途放少量真正會用的物件，位置自然、有輕微個人化與正常使用狀態/);
+ assert.match(prompt,/不要求固定物件、興趣或家具樣式/);assert.match(prompt,/不從任何示範人物推測所有使用者的嗜好/);
+ assert.match(prompt,/不要共用套版背景/);assert.match(prompt,/不靠增加雜物製造真實感/);
+ assert.doesNotMatch(prompt,/窗光下的動漫工作室|統一長髮|固定眼鏡款式|每人都.*書櫃|每人都.*動漫/);
+ assert.match(prompt,/一張完整不透明 PNG.*由程式自動關聯至目前原圖/);assert.match(prompt,/無須另製 result.json 或 ZIP/);
+ const repair={...source,goal:'photo-repair' as const},files=new Map(extractPreparedZip(buildAssetWorkpack(repair,decode)).map(f=>[f.name,f.bytes]));
+ const readme=new TextDecoder().decode(files.get('README.txt'));assert.match(readme,/先定房間主光再讓人物與背景共用光線/);assert.doesNotMatch(readme,/配合人物光線/);
 });
