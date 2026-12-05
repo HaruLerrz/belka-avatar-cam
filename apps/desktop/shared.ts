@@ -27,14 +27,15 @@ export const DEFAULT_QUALITY:Quality='clear';
 export const MIN_OUTPUT_FPS=4,MAX_OUTPUT_FPS=24;
 export const PRESETS={economy:{width:320,height:180,fps:6,min:4,max:8},standard:{width:640,height:360,fps:8,min:6,max:11},clear:{width:1280,height:720,fps:6,min:4,max:8}} as const;
 export type CameraTexture='off'|'standard'|'strong'|'webcam';
-export interface OutputSettings {quality:Quality;bufferMs:0|100|200;fpsMin:number;fpsMax:number;cameraTexture?:CameraTexture;blinkEnabled?:boolean}
-export const DEFAULT_OUTPUT_SETTINGS:Readonly<OutputSettings>=Object.freeze({quality:DEFAULT_QUALITY,bufferMs:0,cameraTexture:'webcam',blinkEnabled:true,fpsMin:PRESETS[DEFAULT_QUALITY].min,fpsMax:PRESETS[DEFAULT_QUALITY].max});
+export interface OutputSettings {quality:Quality;bufferMs:0|100|200;fpsMin:number;fpsMax:number;cameraTexture?:CameraTexture;blinkEnabled?:boolean;signalArtifacts?:boolean}
+export const DEFAULT_OUTPUT_SETTINGS:Readonly<OutputSettings>=Object.freeze({quality:DEFAULT_QUALITY,bufferMs:0,cameraTexture:'webcam',blinkEnabled:true,signalArtifacts:false,fpsMin:PRESETS[DEFAULT_QUALITY].min,fpsMax:PRESETS[DEFAULT_QUALITY].max});
 export function validateOutputSettings(value:OutputSettings):OutputSettings{
  if(!value||!Object.hasOwn(PRESETS,value.quality)||![0,100,200].includes(value.bufferMs))throw new Error('請選擇有效的畫質與影像緩衝。');
  if(!Number.isInteger(value.fpsMin)||!Number.isInteger(value.fpsMax)||value.fpsMin<MIN_OUTPUT_FPS||value.fpsMax>MAX_OUTPUT_FPS||value.fpsMin>value.fpsMax)throw new Error('更新率範圍須介於 4–24 FPS，且下限不可超過上限。');
  if(value.cameraTexture!==undefined&&!['off','standard','strong','webcam'].includes(value.cameraTexture))throw new Error('請選擇原畫面、鏡頭雜訊或舊筆電鏡頭。');
+ if(value.signalArtifacts!==undefined&&typeof value.signalArtifacts!=='boolean')throw new Error('訊號效果設定不正確。');
  if(value.blinkEnabled!==undefined&&typeof value.blinkEnabled!=='boolean')throw new Error('眨眼設定無效。');
- return {quality:value.quality,bufferMs:value.bufferMs,fpsMin:value.fpsMin,fpsMax:value.fpsMax,cameraTexture:value.cameraTexture??'webcam',blinkEnabled:value.blinkEnabled??true};
+ return {quality:value.quality,bufferMs:value.bufferMs,fpsMin:value.fpsMin,fpsMax:value.fpsMax,cameraTexture:value.cameraTexture??'webcam',blinkEnabled:value.blinkEnabled??true,signalArtifacts:value.signalArtifacts??false};
 }
 /** A stable pre-output preview rate within the user's range; output chooses independently on each start. */
 export function previewConfiguration(value:OutputSettings):{width:number;height:number;fps:number}{
@@ -82,7 +83,7 @@ export interface ControllerBridge {
  setPinned(pinned:boolean):Promise<ControllerState>;action(action:Action):Promise<ControllerState>;setTalking(talking:boolean):Promise<ControllerState>;close():Promise<void>;prepareDirections():Promise<void>;onState(listener:(state:ControllerState)=>void):()=>void;
 }
 export interface BelkaBridge {
- openController():Promise<ControllerState>;controllerState():Promise<ControllerState>;onAim(listener:(aim:AimTransition)=>void):()=>void;onControllerState(listener:(state:ControllerState)=>void):()=>void;onLookControlRequest(listener:()=>void):()=>void;prepareLookControl(input:MotionPreparationInput):Promise<MotionBundle>;
+ openController():Promise<ControllerState>;controllerState():Promise<ControllerState>;onAim(listener:(aim:AimTransition)=>void):()=>void;onControllerState(listener:(state:ControllerState)=>void):()=>void;onLookControlRequest(listener:()=>void):()=>void;prepareLookControl(input:MotionPreparationInput):Promise<MotionBundle>;prepareSpeaking(input:MotionPreparationInput):Promise<MotionBundle>;
  componentStorage():Promise<ComponentStorageSnapshot>;releaseComponents(target:'unused'|'all'):Promise<{removedBytes:number}>;onComponentStorageProgress(listener:(progress:ComponentStorageProgress)=>void):()=>void;
  storageLocation():Promise<StorageLocation>;openStorageFolder(target:'app'|'data'):Promise<void>;manageCamera():Promise<SetupSnapshot>;
  accelerationStatus():Promise<AccelerationSnapshot>;setAcceleration(mode:AccelerationMode):Promise<AccelerationSnapshot>;
