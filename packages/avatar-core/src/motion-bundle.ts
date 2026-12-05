@@ -5,12 +5,12 @@ import {BUNDLE_LIMITS,extractPreparedZip,validateWorkflowSource,type NamedBytes}
 import type {SourceMetadata} from './asset-plan.js';
 
 export {motionBundleSchema};
-import {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,hasCurrentCameraMotion,hasCurrentSpeaking,hasLookControl,hasCameraGaze,hasBodyLean,BODY_LEAN_VERSION,BODY_LEAN_DECODED_BYTES,LOOK_CONTROL_VERSION,LOOK_CAMERA_VERSION,SPEAKING_VERSION,LEGACY_SPEAKING_VERSION,type LookControlMetadata,type LookCameraMetadata,type BodyLeanMetadata,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
-export {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,BASE_MOTION_CLIP_IDS,hasSpeaking,hasLookControl,hasCurrentSpeaking,hasCameraGaze,hasBodyLean,BODY_LEAN_VERSION,BODY_LEAN_DECODED_BYTES,LOOK_CONTROL_VERSION,LOOK_CAMERA_VERSION,SPEAKING_VERSION,LEGACY_SPEAKING_VERSION,LOOK_CONTROL_GRID,type LookControlMetadata,type LookCameraMetadata,type BodyLeanMetadata,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
+import {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,hasCurrentCameraMotion,hasCurrentSpeaking,hasLookControl,hasCameraGaze,hasBodyLean,hasForegroundPatches,hasReliableBodyLean,BODY_LEAN_VERSION,BODY_LAYERS_VERSION,BODY_LEAN_DECODED_BYTES,BODY_LAYERS_ADDITIONAL_DECODED_BYTES,FOREGROUND_OPAQUE_THRESHOLD,LOOK_CONTROL_VERSION,LOOK_CAMERA_VERSION,SPEAKING_VERSION,LEGACY_SPEAKING_VERSION,type LookControlMetadata,type LookCameraMetadata,type BodyLeanMetadata,type BodyLeanV1Metadata,type BodyLayersMetadata,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
+export {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,BASE_MOTION_CLIP_IDS,hasSpeaking,hasLookControl,hasCurrentSpeaking,hasCameraGaze,hasBodyLean,hasForegroundPatches,hasReliableBodyLean,BODY_LEAN_VERSION,BODY_LAYERS_VERSION,BODY_LEAN_DECODED_BYTES,BODY_LAYERS_ADDITIONAL_DECODED_BYTES,FOREGROUND_OPAQUE_THRESHOLD,LOOK_CONTROL_VERSION,LOOK_CAMERA_VERSION,SPEAKING_VERSION,LEGACY_SPEAKING_VERSION,LOOK_CONTROL_GRID,type LookControlMetadata,type LookCameraMetadata,type BodyLeanMetadata,type BodyLeanV1Metadata,type BodyLayersMetadata,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
 type ClipValues<T>=Record<RequiredMotionClipId,T>&Partial<Record<'speaking'|'look-control'|'look-camera',T>>;
 export interface MotionRegion {readonly x:number;readonly y:number;readonly width:number;readonly height:number}
 export interface MotionNativeComposition {
- readonly mode:'native-patches-v1';readonly neutral:{readonly file:'neutral.png';readonly sha256:string};readonly direction_semantics:'subject-relative';
+ readonly mode:'native-patches-v1'|'foreground-patches-v2';readonly neutral:{readonly file:'neutral.png';readonly sha256:string};readonly direction_semantics:'subject-relative';
 }
 export interface MotionClipManifest {
  readonly id:MotionClipId;readonly file:string;readonly sha256:string;
@@ -30,10 +30,13 @@ export interface MotionManifest {
  readonly clips:readonly MotionClipManifest[];
 }
 export interface DecodedMotionPng {readonly width:number;readonly height:number;readonly rgba:Uint8Array}
+export interface MotionImage {readonly png:Uint8Array;readonly width:number;readonly height:number}
+export interface MotionBodyLeanV1 {readonly version:typeof BODY_LEAN_VERSION;readonly background:{readonly png:Uint8Array;readonly width:320;readonly height:180};readonly mask:{readonly png:Uint8Array;readonly width:320;readonly height:180}}
+export interface MotionBodyLayersV2 {readonly version:typeof BODY_LAYERS_VERSION;readonly foreground:MotionImage;readonly background:{readonly png:Uint8Array;readonly width:1280;readonly height:720}}
 export interface MotionBundle {
  readonly manifest:MotionManifest;readonly sourcePng:Uint8Array;
  readonly neutral?:{readonly png:Uint8Array;readonly width:number;readonly height:number};
- readonly bodyLean?:{readonly background:{readonly png:Uint8Array;readonly width:320;readonly height:180};readonly mask:{readonly png:Uint8Array;readonly width:320;readonly height:180}};
+ readonly bodyLean?:MotionBodyLeanV1|MotionBodyLayersV2;
  readonly atlases:ClipValues<{readonly png:Uint8Array;readonly width:number;readonly height:number}>;
  readonly stats:{readonly decodedBytes:number;readonly distinctFrames:ClipValues<number>};
  readonly warnings:readonly string[];
@@ -90,18 +93,19 @@ export function importMotionBundle(input:readonly NamedBytes[],options:MotionBun
  let value:unknown;try{value=JSON.parse(textDecoder.decode(json));}catch{return fail('motion.json 無法解析。');}
  if(!validate(value))fail('動態 manifest 格式不符：'+(validate.errors?.[0]?.instancePath||'/')+' '+(validate.errors?.[0]?.message||''));
  const manifest=value as MotionManifest;
- const native=manifest.composition;
+ const native=manifest.composition,foreground=native?.mode==='foreground-patches-v2',body=manifest.body_lean;
  const hasLookMetadata=manifest.look_control!==undefined||manifest.preparation.look_control_version!==undefined||manifest.clips.some(c=>c.id==='look-control');
  if(hasLookMetadata&&!hasLookControl({manifest}))fail('視線控制必須完整包含原生 v5、固定控制格、版本及第六段 16 格圖集。');
  const hasGazeMetadata=manifest.look_camera!==undefined||manifest.preparation.look_gaze_version!==undefined||manifest.clips.some(c=>c.id==='look-camera');
  if(hasGazeMetadata&&!hasCameraGaze({manifest}))fail('看鏡頭眼神必須綁定同一原生 v5 頭部圖集、版本、固定 16 格與小型眼區。');
  if(manifest.preparation.speaking_version!==undefined&&!hasCurrentCameraMotion({manifest}))fail('新版說話動態必須包含原生 v5 與完整 49 格、12 fps、7×7 圖集。');
- if(manifest.body_lean!==undefined&&!hasBodyLean({manifest}))fail('身體微動資料必須綁定同一原生 v5 中性影格與固定 320×180 素材。');
- const expectedFiles=new Set(['motion.json','source.png',...(native?[native.neutral.file]:[]),...(manifest.body_lean?[manifest.body_lean.background.file,manifest.body_lean.mask.file]:[]),...manifest.clips.map(clip=>clip.file)]);
+ if((body!==undefined&&!hasBodyLean({manifest}))||(foreground&&!hasReliableBodyLean({manifest})))fail('身體微動資料必須完整綁定同一原生 v5 中性影格、對應版本及固定前景／背景素材。');
+ if(foreground&&(manifest.source.canonical.width!==1280||manifest.source.canonical.height!==720))fail('真前景來源必須是同畫布的完整 1280×720 不透明合成圖。');
+ const expectedFiles=new Set(['motion.json','source.png',...(native?[native.neutral.file]:[]),...(body?[body.background.file,...(body.version===BODY_LEAN_VERSION?[body.mask.file]:[])]:[]),...manifest.clips.map(clip=>clip.file)]);
  if(files.size!==expectedFiles.size||[...expectedFiles].some(name=>!files.has(name)))fail('動態包不完整或圖集檔案與 manifest 不符。');
  if(manifest.frame.width*9!==manifest.frame.height*16)fail('動態影格尺寸須為支援的 16:9 畫質。');
  if(options.expectedSource&&!sameSource(manifest.source,options.expectedSource))fail('動態工作包屬於其他照片或舊的來源。');
- const byId=new Map<MotionClipId,MotionClipManifest>();let decodedBytes=manifest.source.canonical.width*manifest.source.canonical.height*4+(native?manifest.frame.width*manifest.frame.height*4:0)+(manifest.body_lean?BODY_LEAN_DECODED_BYTES:0);
+ const byId=new Map<MotionClipId,MotionClipManifest>();let decodedBytes=manifest.source.canonical.width*manifest.source.canonical.height*4+(native?manifest.frame.width*manifest.frame.height*4:0)+(body?(body.version===BODY_LEAN_VERSION?BODY_LEAN_DECODED_BYTES:BODY_LAYERS_ADDITIONAL_DECODED_BYTES):0);
  for(const clip of manifest.clips){
   if(byId.has(clip.id)||clip.file!==clip.id+'.png')fail('動態 clip ID 重複或圖集檔名與動作不符。');
   if(clip.frame_count>clip.columns*clip.rows||clip.rows!==Math.ceil(clip.frame_count/clip.columns))fail('圖集格數與實際影格數不一致。');
@@ -126,22 +130,40 @@ export function importMotionBundle(input:readonly NamedBytes[],options:MotionBun
   });}catch(error){return fail(error instanceof Error?error.message:'PNG 無法完整解碼。');}
   return decoded!;
  };
- const sourcePng=files.get('source.png')!;decode(sourcePng,manifest.source);
+ const sourcePng=files.get('source.png')!,sourceDecoded=decode(sourcePng,manifest.source);
+ if(foreground)for(let i=3;i<sourceDecoded.rgba.length;i+=4)if(sourceDecoded.rgba[i]!==255)fail('真前景的 source.png 必須是完整不透明合成圖。');
  let neutral:MotionBundle['neutral'],neutralDecoded:DecodedMotionPng|undefined;
  if(native){
   const png=files.get(native.neutral.file)!;
   neutralDecoded=decode(png,{source_id:'motion-full-neutral',source_sha256:native.neutral.sha256,canonical:manifest.frame});
-  for(let i=3;i<neutralDecoded.rgba.length;i+=4)if(neutralDecoded.rgba[i]!==255)fail('原生完整中性影格必須是不透明的 1280x720 PNG。');
+  if(foreground){let sum=0,min=255,max=0;for(let i=3;i<neutralDecoded.rgba.length;i+=4){const a=neutralDecoded.rgba[i]!;sum+=a;min=Math.min(min,a);max=Math.max(max,a);if(a===0&&(neutralDecoded.rgba[i-3]!==0||neutralDecoded.rgba[i-2]!==0||neutralDecoded.rgba[i-1]!==0))fail('透明前景的 alpha0 像素必須清除隱藏 RGB，避免邊緣採樣帶入背景。');}const coverage=sum/(1280*720*255);if(min!==0||max/255<FOREGROUND_OPAQUE_THRESHOLD||coverage<.02||coverage>.90)fail('真前景必須包含透明外部、可見且實心的人物區域，不能使用合照或空白圖。');}
+  else for(let i=3;i<neutralDecoded.rgba.length;i+=4)if(neutralDecoded.rgba[i]!==255)fail('原生完整中性影格必須是不透明的 1280x720 PNG。');
   if(createHash('sha256').update(neutralDecoded.rgba).digest('hex')!==manifest.neutral_frame_sha256)fail('完整中性影格 RGBA 雜湊與中性錨點不符。');
   neutral={png:png.slice(),width:neutralDecoded.width,height:neutralDecoded.height};
  }
  let bodyLean:MotionBundle['bodyLean'];
- if(manifest.body_lean){
-  const metadata=manifest.body_lean,assets={} as {background:DecodedMotionPng;mask:DecodedMotionPng};
-  for(const key of ['background','mask']as const){const a=metadata[key],p=files.get(a.file)!;assets[key]=decode(p,{source_id:'motion-body-'+key,source_sha256:a.sha256,canonical:{width:a.width,height:a.height}});for(let i=3;i<assets[key].rgba.length;i+=4)if(assets[key].rgba[i]!==255)fail('身體微動素材必須為不透明的 320×180 PNG。');}
-  let sum=0,min=255,max=0;const mask=assets.mask.rgba;for(let i=0;i<mask.length;i+=4){const r=mask[i]!;if(mask[i+1]!==r||mask[i+2]!==r)fail('身體遮罩必須為 RGB 相同的灰階 PNG。');sum+=r;min=Math.min(min,r);max=Math.max(max,r);}
-  const coverage=sum/(320*180*255);if(coverage<.02||coverage>.90||max<128||min>12)fail('身體遮罩沒有可用的有限前景與背景區域。');
-  bodyLean={background:{png:files.get(metadata.background.file)!.slice(),width:320,height:180},mask:{png:files.get(metadata.mask.file)!.slice(),width:320,height:180}};
+ if(body){
+  if(body.version===BODY_LAYERS_VERSION){
+   if(!neutral||!neutralDecoded||!foreground)fail('真前景身體素材缺少同一 neutral.png 前景。');
+   const fg=neutralDecoded!,foregroundAlias=neutral!;
+   const png=files.get(body.background.file)!,background=decode(png,{source_id:'motion-body-background',source_sha256:body.background.sha256,canonical:{width:1280,height:720}});
+   for(let i=0;i<background.rgba.length;i+=4){
+    if(background.rgba[i+3]!==255)fail('獨立房間背景必須是完整不透明的 1280×720 PNG。');
+    const alpha=fg.rgba[i+3]!/255;
+    if(alpha<=FOREGROUND_OPAQUE_THRESHOLD)for(let c=0;c<3;c++){
+     const composite=Math.round(fg.rgba[i+c]!*alpha+background.rgba[i+c]!*(1-alpha)),delta=Math.abs(sourceDecoded.rgba[i+c]!-composite);
+     if(delta>(alpha===0?0:1))fail('真前景與空房間背景不屬於同一來源合成，或半透明人物外緣已被修改。');
+    }
+   }
+   // The existing neutral object/PNG is the foreground alias: no second decode/copy/accounting.
+   bodyLean={version:BODY_LAYERS_VERSION,foreground:foregroundAlias,background:{png:png.slice(),width:1280,height:720}};
+  }else{
+   const metadata=body,assets={} as {background:DecodedMotionPng;mask:DecodedMotionPng};
+   for(const key of ['background','mask']as const){const a=metadata[key],p=files.get(a.file)!;assets[key]=decode(p,{source_id:'motion-body-'+key,source_sha256:a.sha256,canonical:{width:a.width,height:a.height}});for(let i=3;i<assets[key].rgba.length;i+=4)if(assets[key].rgba[i]!==255)fail('身體微動素材必須為不透明的 320×180 PNG。');}
+   let sum=0,min=255,max=0;const mask=assets.mask.rgba;for(let i=0;i<mask.length;i+=4){const r=mask[i]!;if(mask[i+1]!==r||mask[i+2]!==r)fail('身體遮罩必須為 RGB 相同的灰階 PNG。');sum+=r;min=Math.min(min,r);max=Math.max(max,r);}
+   const coverage=sum/(320*180*255);if(coverage<.02||coverage>.90||max<128||min>12)fail('身體遮罩沒有可用的有限前景與背景區域。');
+   bodyLean={version:BODY_LEAN_VERSION,background:{png:files.get(metadata.background.file)!.slice(),width:320,height:180},mask:{png:files.get(metadata.mask.file)!.slice(),width:320,height:180}};
+  }
  }
  const atlases={} as MotionBundle['atlases'],distinctFrames={} as ClipValues<number>;
  for(const id of MOTION_CLIP_IDS){
@@ -150,7 +172,14 @@ export function importMotionBundle(input:readonly NamedBytes[],options:MotionBun
   const anchorHash=native?cropHash(neutralDecoded!,clip.region!):manifest.neutral_frame_sha256;
   if(native&&clip.neutral_frame_sha256!==anchorHash)fail(id+' 的中性裁切雜湊與完整中性影格不符。');
   const decoded=decode(png,{source_id:'motion-atlas-'+id,source_sha256:clip.sha256,canonical:{width,height}});
-  for(let i=3;i<decoded.rgba.length;i+=4)if(decoded.rgba[i]!==255)fail('動態圖集必須是不透明的完整影格，不能有透明缺口。');
+  if(foreground){
+   const region=clip.region!;
+   for(let index=0;index<clip.columns*clip.rows;index++)for(let y=0;y<region.height;y++)for(let x=0;x<region.width;x++){
+    const i=((Math.floor(index/clip.columns)*region.height+y)*width+(index%clip.columns)*region.width+x)*4,j=((region.y+y)*1280+region.x+x)*4,a=neutralDecoded!.rgba[j+3]!;
+    if(decoded.rgba[i+3]!==a)fail(id+' 的真前景 alpha 輪廓與中性前景不一致。');
+    if(a/255<=FOREGROUND_OPAQUE_THRESHOLD&&(decoded.rgba[i]!==neutralDecoded!.rgba[j]||decoded.rgba[i+1]!==neutralDecoded!.rgba[j+1]||decoded.rgba[i+2]!==neutralDecoded!.rgba[j+2]))fail(id+' 修改了半透明髮絲／前景外部；模型只能修改實心人物內部。');
+   }
+  }else for(let i=3;i<decoded.rgba.length;i+=4)if(decoded.rgba[i]!==255)fail('動態圖集必須是不透明的完整影格，不能有透明缺口。');
   const unique=new Set<string>();
   for(let index=0;index<clip.columns*clip.rows;index++){
    const digest=frameHash(decoded,index,clip.columns,size.width,size.height);
@@ -172,7 +201,13 @@ export function motionBundleFiles(bundle:MotionBundle):NamedBytes[]{
  if(Boolean(bundle.neutral)!==Boolean(bundle.manifest.composition))fail('完整中性影格與原生局部動態資訊不一致。');
  const files:NamedBytes[]=[{name:'motion.json',bytes:new TextEncoder().encode(JSON.stringify(bundle.manifest))},{name:'source.png',bytes:bundle.sourcePng.slice()}];
  if(bundle.neutral)files.push({name:'neutral.png',bytes:bundle.neutral.png.slice()});
- if(bundle.bodyLean)files.push({name:'body-background.png',bytes:bundle.bodyLean.background.png.slice()},{name:'body-mask.png',bytes:bundle.bodyLean.mask.png.slice()});
+ if(bundle.bodyLean){
+  const body=bundle.bodyLean,metadata=bundle.manifest.body_lean!;
+  if(body.version!==metadata.version)fail('身體素材版本與 manifest 不一致。');
+  files.push({name:'body-background.png',bytes:body.background.png.slice()});
+  if(body.version===BODY_LEAN_VERSION)files.push({name:'body-mask.png',bytes:body.mask.png.slice()});
+  else if(body.foreground!==bundle.neutral||metadata.version!==BODY_LAYERS_VERSION||!bundle.neutral)fail('真前景必須直接使用 neutral.png 的同一前景 alias。');
+ }
  for(const clip of bundle.manifest.clips){const atlas=bundle.atlases[clip.id]??fail('動態包缺少 '+clip.id+' 圖集。');files.push({name:clip.file,bytes:atlas.png.slice()});}
  if(files.length>MOTION_BUNDLE_LIMITS.files)fail('動態包最多只能包含十二個平面檔案。');
  return files;
@@ -302,19 +337,19 @@ export function attachLookCameraBundle(base:MotionBundle,input:readonly NamedByt
 /** Local person-mask/background assets are bound to the same full neutral frame. */
 export interface BodyLeanAddonManifest {
  readonly schema_version:'1.0.0';readonly kind:'belka-body-lean-addon';readonly source:SourceMetadata;
- readonly frame:{readonly width:1280;readonly height:720};readonly neutral_frame_sha256:string;readonly body_lean:BodyLeanMetadata;
+ readonly frame:{readonly width:1280;readonly height:720};readonly neutral_frame_sha256:string;readonly body_lean:BodyLeanV1Metadata;
 }
 const validateBodyLeanAddon=new Ajv2020({strict:true,allErrors:true,ownProperties:true}).compile<BodyLeanAddonManifest>({
  $schema:motionBundleSchema.$schema,type:'object',additionalProperties:false,$defs:motionBundleSchema.$defs,
  required:['schema_version','kind','source','frame','neutral_frame_sha256','body_lean'],properties:{schema_version:{const:'1.0.0'},kind:{const:'belka-body-lean-addon'},source:motionBundleSchema.properties.source,
-  frame:{type:'object',additionalProperties:false,required:['width','height'],properties:{width:{const:1280},height:{const:720}}},neutral_frame_sha256:{$ref:'#/$defs/sha256'},body_lean:{$ref:'#/$defs/bodyLean'},
+  frame:{type:'object',additionalProperties:false,required:['width','height'],properties:{width:{const:1280},height:{const:720}}},neutral_frame_sha256:{$ref:'#/$defs/sha256'},body_lean:{$ref:'#/$defs/bodyLeanV1'},
  },
 });
 /** Retains every motion PNG and uses the full importer for source, masks and budgets.
  * The low-resolution background may only approximate newly uncovered scene pixels.
  */
 export function attachBodyLeanBundle(base:MotionBundle,input:readonly NamedBytes[],decodePng:MotionBundleImportOptions['decodePng']):MotionBundle {
- if(!hasCurrentCameraMotion(base)||!base.neutral||!base.manifest.composition)fail('請先準備完整原生 v5 人物，再附加身體微動素材。');
+ if(!hasCurrentCameraMotion(base)||!base.neutral||!base.manifest.composition||hasForegroundPatches(base))fail('請先準備完整舊版原生 v5 人物；真前景人物不能附加估計遮罩。');
  if(!Array.isArray(input)||input.length!==3)fail('身體微動附加包必須恰含 body-lean.json、body-background.png 與 body-mask.png。');
  const files=new Map<string,Uint8Array>();let total=0;
  for(const file of input){if(!file||!['body-lean.json','body-background.png','body-mask.png'].includes(file.name)||files.has(file.name)||!(file.bytes instanceof Uint8Array)||!file.bytes.byteLength||file.bytes.byteLength>(file.name.endsWith('.json')?BUNDLE_LIMITS.jsonBytes:BUNDLE_LIMITS.fileBytes))fail('身體微動附加檔案的名稱、數量或大小不符。');total+=file.bytes.byteLength;files.set(file.name,file.bytes);}

@@ -469,3 +469,26 @@ test('tidy room prompt has ordinary use and individual context without a shared 
  const repair={...source,goal:'photo-repair' as const},files=new Map(extractPreparedZip(buildAssetWorkpack(repair,decode)).map(f=>[f.name,f.bytes]));
  const readme=new TextDecoder().decode(files.get('README.txt'));assert.match(readme,/先定房間主光再讓人物與背景共用光線/);assert.doesNotMatch(readme,/配合人物光線/);
 });
+
+
+test('body-layer accepts exactly two arbitrary-name PNGs or a flat ZIP without JSON and preserves independent layer bytes',()=>{
+ const context:WorkflowSource={...source,goal:'body-layer'},f=png(3,4,'mixed',181),b=png(8,5,'opaque',83),pair=[{name:'AI-result-42.PNG',bytes:b},{name:'my-portrait.png',bytes:f}];
+ for(const input of[pair,[{name:'result.zip',bytes:zip(pair)}]]){const result=importPreparedPhotoResult(input,context,decode);assert.deepEqual(result.person,f);assert.deepEqual(result.background,b);assert.notEqual(result.person,f);assert.notEqual(result.background,b);assert.equal(result.portrait,undefined);assert.match(result.warnings.join(' '),/對齊|預覽/);}
+ const template=preparedManifestTemplate(source.metadata,'body-layer');assert.deepEqual(template.assets.map(a=>a.slot_id),['person','background']);
+ const work=extractPreparedZip(buildAssetWorkpack(context,decode));assert.match(new TextDecoder().decode(work.find(f=>f.name==='README.txt')!.bytes),/兩張 PNG/);const receipt=work.find(f=>f.name==='result.template.json');assert(receipt);assert.deepEqual(JSON.parse(new TextDecoder().decode(receipt.bytes)).assets.map((a:{slot_id:string})=>a.slot_id),['person','background']);
+});
+test('body-layer rejects missing/ambiguous roles, fake checkerboard opaque files and unsafe mixed contents',()=>{
+ const context:WorkflowSource={...source,goal:'body-layer'};
+ for(const input of[[{name:'one.png',bytes:person}],[{name:'a.png',bytes:portrait},{name:'b.png',bytes:background}],[{name:'a.png',bytes:person},{name:'b.png',bytes:person}],[{name:'a.png',bytes:png(2,2,'empty')},{name:'b.png',bytes:background}],[{name:'a.png',bytes:person},{name:'b.png',bytes:background},{name:'readme.txt',bytes:strToU8('hi')}],[{name:'../a.png',bytes:person},{name:'b.png',bytes:background}]])assert.throws(()=>importPreparedInputs(input,context,decode),AssetBundleError);
+});
+test('body-layer advanced receipt remains source-bound and permits different native input sizes without flattening',()=>{
+ const context:WorkflowSource={...source,goal:'body-layer'},f=png(7,5,'mixed',171),b=png(9,6,'opaque',91),plan=manifest([{slot_id:'person',file:'fg.png'},{slot_id:'background',file:'room.png'}]),input=files(plan,{'fg.png':f,'room.png':b});
+ const result=importPreparedInputs(input,context,decode);assert.deepEqual(result.person,f);assert.deepEqual(result.background,b);
+ (plan.source as any).source_sha256='0'.repeat(64);assert.throws(()=>importPreparedInputs(files(plan,{'fg.png':f,'room.png':b}),context,decode),/其他照片|舊的來源/);
+ assert.throws(()=>importPreparedInputs(files(manifest(),{'portrait.png':portrait}),context,decode),/身體分層/);
+});
+
+test('body-layer rejects combined decoded header budget before decoding either returned layer',()=>{
+ const inflated=person.slice(),v=new DataView(inflated.buffer,inflated.byteOffset,inflated.byteLength);v.setUint32(16,4000);v.setUint32(20,3300);v.setUint32(29,crc32(inflated.subarray(12,29)));
+ let count=0;assert.throws(()=>importPreparedInputs([{name:'a.png',bytes:inflated},{name:'b.png',bytes:inflated}],{...source,goal:'body-layer'},b=>{count++;return decode(b);}),/解碼總量/);assert.equal(count,1,'Only the trusted current source is decoded, not returned oversized layers');
+});

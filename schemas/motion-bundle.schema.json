@@ -329,7 +329,10 @@
       ],
       "properties": {
         "mode": {
-          "const": "native-patches-v1"
+          "enum": [
+            "native-patches-v1",
+            "foreground-patches-v2"
+          ]
         },
         "direction_semantics": {
           "const": "subject-relative"
@@ -417,6 +420,16 @@
       }
     },
     "bodyLean": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/bodyLeanV1"
+        },
+        {
+          "$ref": "#/$defs/bodyLayersV2"
+        }
+      ]
+    },
+    "bodyLeanV1": {
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -477,6 +490,72 @@
             },
             "height": {
               "const": 180
+            }
+          }
+        }
+      }
+    },
+    "bodyLayersV2": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "neutral_frame_sha256",
+        "foreground",
+        "background"
+      ],
+      "properties": {
+        "version": {
+          "const": "body-layers-v2"
+        },
+        "neutral_frame_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "foreground": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file",
+            "sha256",
+            "width",
+            "height"
+          ],
+          "properties": {
+            "file": {
+              "const": "neutral.png"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "width": {
+              "const": 1280
+            },
+            "height": {
+              "const": 720
+            }
+          }
+        },
+        "background": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file",
+            "sha256",
+            "width",
+            "height"
+          ],
+          "properties": {
+            "file": {
+              "const": "body-background.png"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "width": {
+              "const": 1280
+            },
+            "height": {
+              "const": 720
             }
           }
         }
@@ -927,6 +1006,60 @@
                 "const": "lp-native-camera-v5"
               }
             }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": [
+          "composition"
+        ],
+        "properties": {
+          "composition": {
+            "type": "object",
+            "required": [
+              "mode"
+            ],
+            "properties": {
+              "mode": {
+                "const": "foreground-patches-v2"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "body_lean"
+        ],
+        "properties": {
+          "body_lean": {
+            "$ref": "#/$defs/bodyLayersV2"
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "canonical": {
+                "type": "object",
+                "properties": {
+                  "width": {
+                    "const": 1280
+                  },
+                  "height": {
+                    "const": 720
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "body_lean": {
+            "$ref": "#/$defs/bodyLeanV1"
           }
         }
       }

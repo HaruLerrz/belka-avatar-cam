@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {strToU8,zipSync} from 'fflate';
 import {importMotionBundle,attachBodyLeanBundle,attachLookCameraBundle,attachSpeakingBundle,motionBundleFiles,MotionBundleError,MOTION_BUNDLE_LIMITS,type BodyLeanAddonManifest,type MotionBundle} from '../src/motion-bundle.js';
-import {hasBodyLean,hasCameraGaze,hasCurrentSpeaking,hasCurrentCameraMotion,BODY_LEAN_VERSION,BODY_LEAN_DECODED_BYTES} from '../src/motion-clips.js';
+import {hasBodyLean,hasReliableBodyLean,hasCameraGaze,hasCurrentSpeaking,hasCurrentCameraMotion,BODY_LEAN_VERSION,BODY_LEAN_DECODED_BYTES} from '../src/motion-clips.js';
 import {lookCameraFixture} from './motion-look-camera-fixtures.js';
 import {speakingAddonFixture} from './motion-speaking-fixtures.js';
 import {png,hash} from './motion-bundle-fixtures.js';
@@ -17,7 +17,7 @@ function fixture(){
 
 test('body assets attach to five/six/seven clips with exact +460800 decoded bytes and full 10/11/12-file roundtrip',()=>{
  const f=fixture(),five=importMotionBundle(f.camera.head.baseFiles(),{decodePng:f.decode}),seven=attachLookCameraBundle(f.base,f.camera.addonFiles(),f.decode);
- for(const [old,expectedFiles]of[[five,10],[f.base,11],[seven,12]]as const){const b=attachBodyLeanBundle(old,f.files(),f.decode);assert(hasBodyLean(b)&&hasCurrentCameraMotion(b));assert.equal(b.stats.decodedBytes,old.stats.decodedBytes+BODY_LEAN_DECODED_BYTES);assert.equal(BODY_LEAN_DECODED_BYTES,460800);assert.equal(motionBundleFiles(b).length,expectedFiles);assert.deepEqual(b.bodyLean?.mask&&{width:b.bodyLean.mask.width,height:b.bodyLean.mask.height},{width:320,height:180});
+ for(const [old,expectedFiles]of[[five,10],[f.base,11],[seven,12]]as const){const b=attachBodyLeanBundle(old,f.files(),f.decode);assert(hasBodyLean(b)&&hasCurrentCameraMotion(b));assert(!hasReliableBodyLean(b));assert.equal(b.stats.decodedBytes,old.stats.decodedBytes+BODY_LEAN_DECODED_BYTES);assert.equal(BODY_LEAN_DECODED_BYTES,460800);assert.equal(motionBundleFiles(b).length,expectedFiles);assert(b.bodyLean?.version===BODY_LEAN_VERSION);assert.deepEqual(b.bodyLean.mask&&{width:b.bodyLean.mask.width,height:b.bodyLean.mask.height},{width:320,height:180});
   for(const file of motionBundleFiles(old).filter(f=>f.name!=='motion.json'))assert.deepEqual(motionBundleFiles(b).find(x=>x.name===file.name)!.bytes,file.bytes);
   assert.deepEqual(importMotionBundle(motionBundleFiles(b),{decodePng:f.decode}),b);
  }
@@ -31,7 +31,7 @@ test('body source, frame, full-neutral binding and fixed metadata reject before 
 });
 
 test('soft grayscale masks need bounded foreground/background but never require binary values or255',()=>{
- const good=fixture(),b=attachBodyLeanBundle(good.base,good.files(),good.decode),mask=good.decode(b.bodyLean!.mask.png).rgba;let max=0;for(let i=0;i<mask.length;i+=4)max=Math.max(max,mask[i]!);assert.equal(max,200);
+ const good=fixture(),b=attachBodyLeanBundle(good.base,good.files(),good.decode),mask=good.decode((b.bodyLean?.version===BODY_LEAN_VERSION?b.bodyLean.mask.png:assert.fail('Expectedlegacybody'))).rgba;let max=0;for(let i=0;i<mask.length;i+=4)max=Math.max(max,mask[i]!);assert.equal(max,200);
  for(const change of[(p:Uint8Array)=>{for(let i=0;i<p.length;i+=4)p.set([0,0,0,255],i);},(p:Uint8Array)=>p.fill(255),(p:Uint8Array)=>{for(let i=0;i<p.length;i+=4)p.set([127,127,127,255],i);},(p:Uint8Array)=>{for(let i=0;i<p.length;i+=4)if(p[i]===0)p.set([64,64,64,255],i);},(p:Uint8Array)=>{p[1]=1;},(p:Uint8Array)=>{p[3]=254;}]){const f=fixture();f.editMask(change);assert.throws(()=>attachBodyLeanBundle(f.base,f.files(),f.decode),/遮罩|不透明/);}
 });
 
