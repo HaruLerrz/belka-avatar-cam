@@ -10,7 +10,7 @@ import { createMotionPreparation, MotionPreparationError, type MotionPreparation
 const pythonPath = execFileSync(process.env.BELKA_TEST_PYTHON ?? 'python', ['-c','import sys;print(sys.executable)'], { encoding:'utf8', windowsHide:true }).trim();
 const models = ['base_models/appearance_feature_extractor.pth','base_models/motion_extractor.pth','base_models/warping_module.pth','base_models/spade_generator.pth','retargeting_models/stitching_retargeting_module.pth'];
 const fixture = String.raw`
-import argparse, json, os, pathlib, time, zipfile
+import argparse, json, os, pathlib, sys, time, zipfile
 p=argparse.ArgumentParser()
 for key in ['source-root','source-receipt','models-root','models-receipt','input-root','image','landmarks','source-id','source-sha256','output-root','output','device','threads']:
  p.add_argument('--'+key,required=True)
@@ -26,6 +26,11 @@ assert os.environ.get('PYTHONNOUSERSITE')=='1' and 'PYTHONPATH' not in os.enviro
 (input_root/'worker.pid').write_text(str(os.getpid()))
 print(json.dumps({'event':'progress','stage':'fixture-running','message':'fixture lifecycle only, no inference','progress':0.1}),flush=True)
 mode=MODE
+if mode=='native-encoding':
+ assert sys.flags.isolated==1 and sys.flags.utf8_mode==1
+ text=json.dumps({'event':'progress','stage':'light-device','message':'輕量製作使用 相容顯示卡（測試顯示卡）','progress':0.2},ensure_ascii=False).encode('utf-8')+b'\n'
+ split=text.index('輕'.encode('utf-8'))+1
+ sys.stdout.buffer.write(text[:split]);sys.stdout.buffer.flush();time.sleep(.01);sys.stdout.buffer.write(text[split:]);sys.stdout.buffer.flush()
 if mode=='sleep': time.sleep(30)
 if mode=='flood': print('x'*18000,flush=True);time.sleep(30)
 if mode=='failed': print(json.dumps({'event':'failed','code':'fixture','message':'intentional'}),flush=True);raise SystemExit(1)
@@ -152,4 +157,12 @@ test('addon generation refuses an absent base and incompatible two-addon configu
  const {root,config}=await setup('native-addon-success');t.after(()=>remove(root));const native={...config,nativeCamera:true,coreRoot:root,device:'cpu' as const};
  assert.throws(()=>createMotionPreparation({...native,speakingAddon:true,lookControlAddon:true}));
  const worker=createMotionPreparation({...native,speakingAddon:true});await assert.rejects(worker.prepare(input()),(e:unknown)=>e instanceof MotionPreparationError&&e.code==='invalid-input');await assert.rejects(readdir(config.workRoot));
+});
+
+
+test('native isolated worker forces UTF-8 and decodes Traditional Chinese across byte chunk boundaries',async t=>{
+ const {root,config}=await setup('native-encoding');t.after(()=>remove(root));await writeFile(join(root,'native_math.py'),'fixture math, no inference');
+ const received:string[]=[];const worker=createMotionPreparation({...config,nativeCamera:true,coreRoot:root,device:'cpu'});
+ await worker.prepare({...input(),onProgress:p=>{if(p.stage==='light-device')received.push(p.message);}});
+ assert.deepEqual(received,['輕量製作使用 相容顯示卡（測試顯示卡）']);assert(!received[0]!.includes('\ufffd'));
 });

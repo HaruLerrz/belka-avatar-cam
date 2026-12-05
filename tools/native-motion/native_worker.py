@@ -27,7 +27,8 @@ def sha(file):
   while b:=f.read(1024*1024):h.update(b)
  return h.hexdigest()
 
-def emit(event,**values):print(json.dumps(dict(event=event,**values),ensure_ascii=False,allow_nan=False),flush=True)
+# JSON wire output stays ASCII even under a Windows legacy stdout encoding.
+def emit(event,**values):print(json.dumps(dict(event=event,**values),ensure_ascii=True,allow_nan=False),flush=True)
 def write_json(path,value):
  pending=path.with_name(path.name+'.pending');pending.write_text(json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf8');os.replace(pending,path)
 def rgba_hash(image):return hashlib.sha256(image.convert('RGBA').tobytes()).hexdigest()
