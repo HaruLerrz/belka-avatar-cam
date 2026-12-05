@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "status": "packaged-structurally-verified-awaiting-macos-host-acceptance",
+  "sourceRevision": "e3195e0751bd96f2b2b949cc4f1a4719390128bc",
+  "sourceFingerprint": "83ee00fd833b1f17f1418404b94b8406bcce21bf3c4e847c5353c1a4f2ea023b",
+  "rendererSha256": "96cf4cd9f5bbf1f773a7e4c2d989a6881347bd9f636eda198af251f979a04029",
+  "artifacts": [
+    {
+      "file": "macOS/belka-avatar-cam-0.1.0-dev.6-83ee00fd833b-macOS-Apple-arm64-candidate.zip",
+      "target": "darwin-arm64",
+      "bytes": 159344230,
+      "sha256": "07fe96e8731e96a8cdab5d63bf7c6b8c4650a21e6b33e1ea58822f9ae7145e98",
+      "expandedBytes": 326996382,
+      "entryCount": 379,
+      "relativeSymlinks": 14,
+      "buildIdentity": {
+        "schemaVersion": 1,
+        "version": "0.1.0-dev.6",
+        "buildHash": "83ee00fd833b",
+        "sourceFingerprint": "83ee00fd833b1f17f1418404b94b8406bcce21bf3c4e847c5353c1a4f2ea023b",
+        "sourceRevision": "e3195e0751bd96f2b2b949cc4f1a4719390128bc",
+        "productionFiles": 93
+      },
+      "runtimeManifestSha256": "5637bd3dcf92af572953fc590473d83ac9fdd3f3725825b304609be295769226",
+      "firstUse": {
+        "downloadBytes": 733491526,
+        "expandedBytes": 3221225472,
+        "peakDiskBytes": 4030214470,
+        "expandedBytesIsUpperBound": true,
+        "peakIsUpperBound": true,
+        "diskEstimateBasis": "conservative3GiB runtime limit + all pinned downloads + receipts +64MiB temporary reserve; not measured Mac expansion",
+        "bundledBytes": 303547
+      },
+      "cameraBackend": "obs-cmioextension",
+      "receipt": "macOS/belka-avatar-cam-0.1.0-dev.6-83ee00fd833b-macOS-Apple-arm64-candidate.receipt.json",
+      "macOSExecution": "NOT_RUN",
+      "Gatekeeper": "NOT_RUN",
+      "neuralInference": "NOT_RUN",
+      "CMIOSending": "NOT_RUN",
+      "Webex": "NOT_RUN",
+      "digitallySignedByProject": false,
+      "notarized": false
+    },
+    {
+      "file": "macOS/belka-avatar-cam-0.1.0-dev.6-83ee00fd833b-macOS-Intel-x64-candidate.zip",
+      "target": "darwin-x64",
+      "bytes": 163799939,
+      "sha256": "3dc7dadcffbbefa2ab5ac73150a1160bc7d23747cedcbee16650dd22632f3df7",
+      "expandedBytes": 331459997,
+      "entryCount": 379,
+      "relativeSymlinks": 14,
+      "buildIdentity": {
+        "schemaVersion": 1,
+        "version": "0.1.0-dev.6",
+        "buildHash": "83ee00fd833b",
+        "sourceFingerprint": "83ee00fd833b1f17f1418404b94b8406bcce21bf3c4e847c5353c1a4f2ea023b",
+        "sourceRevision": "e3195e0751bd96f2b2b949cc4f1a4719390128bc",
+        "productionFiles": 93
+      },
+      "runtimeManifestSha256": "bca5f1d299c9aa6e083d551210fb45cfcbd6ff7941f0292ecb5044f477ddf6e1",
+      "firstUse": {
+        "downloadBytes": 833201926,
+        "expandedBytes": 3221225472,
+        "peakDiskBytes": 4129924870,
+        "expandedBytesIsUpperBound": true,
+        "peakIsUpperBound": true,
+        "diskEstimateBasis": "conservative3GiB runtime limit + all pinned downloads + receipts +64MiB temporary reserve; not measured Mac expansion",
+        "bundledBytes": 303547
+      },
+      "cameraBackend": "obs-cmioextension",
+      "receipt": "macOS/belka-avatar-cam-0.1.0-dev.6-83ee00fd833b-macOS-Intel-x64-candidate.receipt.json",
+      "macOSExecution": "NOT_RUN",
+      "Gatekeeper": "NOT_RUN",
+      "neuralInference": "NOT_RUN",
+      "CMIOSending": "NOT_RUN",
+      "Webex": "NOT_RUN",
+      "digitallySignedByProject": false,
+      "notarized": false
+    }
+  ],
+  "checks": {
+    "crossPlatformMergedNode": 280,
+    "bootstrapNode": 15,
+    "bootstrapPythonFixtures": 8,
+    "realCPythonTarArchivesReadOnly": 2,
+    "hostGuardNode": 14,
+    "hiddenRendererMockBridge": 17,
+    "packagePythonFixtures": 11,
+    "helperPython": 14,
+    "allEntryShaAndCrc": true,
+    "originalMachOFilesUnchangedPerArchitecture": 14
+  },
+  "scope": "No Mac binary execution, CPU inference, real camera or Webex acceptance; these are first-host-test candidates, not validated Mac releases",
+  "paidCIStarted": false,
+  "newLargeDownloads": false,
+  "modelsOrRuntimeEmbedded": false,
+  "userGuide": "docs/mac-candidate-guide.zh-TW.md",
+  "evidence": "docs/verification-macos-candidate.md"
+}
