@@ -175,11 +175,33 @@ def rotation(np,pitch,yaw,roll):
   rx=np.array([[1,0,0],[0,np.cos(a),-np.sin(a)],[0,np.sin(a),np.cos(a)]],dtype=np.float32);ry=np.array([[np.cos(b),0,np.sin(b)],[0,1,0],[-np.sin(b),0,np.cos(b)]],dtype=np.float32);rz=np.array([[np.cos(c),-np.sin(c),0],[np.sin(c),np.cos(c),0],[0,0,1]],dtype=np.float32);matrices.append((rz@ry@rx).T)
  return np.stack(matrices).astype(np.float32)
 
+def lip_shape_values(p):
+ values=[]
+ for name,low,high in (("lipPouting",0.,.06),("lipPursing",0.,12.),("lipCloseOpen",-8.,0.)):
+  value=p.get(name,0.)
+  if type(value) not in (int,float) or not math.isfinite(value) or not low<=value<=high:raise ValueError("Native lip shape exceeds bound: "+name)
+  values.append(float(value))
+ if any(values) and any(p.get(k,0)!=0 for k in ("pitchDegrees","yawDegrees","rollDegrees","eyeballX","eyeballY","eyeClosure","smile","wink","eyebrow")):raise ValueError("Native lip shapes must stay local with head, eyes and smile still")
+ return tuple(values)
+
+def apply_lip_shape(delta,p):
+ """Edit caller-owned expression clone using pinned official gradio rules L93-116.
+ No grin, teeth paint, personal tracking or inferred phoneme controls.
+ """
+ pout,purse,close_open=lip_shape_values(p)
+ if pout:delta[0,19,0]+=pout
+ if purse:
+  delta[0,14,1]+=purse*.001;delta[0,3,1]+=purse*-.0005;delta[0,7,1]+=purse*-.0005;delta[0,17,2]+=purse*-.0005
+ if close_open:
+  delta[0,19,1]+=close_open*.001;delta[0,19,2]+=close_open*.0001;delta[0,17,1]+=close_open*-.0001
+ return delta
+
 def validate_controls(p,lip_target,baseline):
  if not isinstance(p,dict):raise ValueError("Native control object required")
  for name,bound in (("pitchDegrees",4),("yawDegrees",3),("rollDegrees",0),("eyeballX",14),("eyeballY",0),("smile",0),("wink",0),("eyebrow",0)):
   value=p.get(name,0)
   if type(value) not in (int,float) or not math.isfinite(value) or abs(value)>bound:raise ValueError("Light native control exceeds bound: "+name)
+ lip_shape_values(p)
  closure=p.get("eyeClosure",0)
  if type(closure) not in (int,float) or not math.isfinite(closure) or not 0<=closure<=1:raise ValueError("Light eye closure exceeds bound")
  if lip_target is not None:
@@ -339,7 +361,7 @@ class LightRenderer:
 
  def native(self,p,lip_target=None):
   np,cv2,Image=self.np,self.cv2,self.Image;closure=validate_controls(p,lip_target,self.lip_baseline);before=time.perf_counter();info=self.info
-  delta=info["exp"].copy();gx=p.get("eyeballX",0);delta[0,11,0]+=gx*(.0007 if gx>0 else .001);delta[0,15,0]+=gx*(.001 if gx>0 else .0007)
+  delta=apply_lip_shape(info["exp"].copy(),p);gx=p.get("eyeballX",0);delta[0,11,0]+=gx*(.0007 if gx>0 else .001);delta[0,15,0]+=gx*(.001 if gx>0 else .0007)
   driving=(info["scale"][...,None]*(info["kp"]@rotation(np,info["pitch"]+p.get("pitchDegrees",0),info["yaw"]+p.get("yawDegrees",0),info["roll"]+p.get("rollDegrees",0))+delta)+info["t"][:,None,:]).astype(np.float32)
   if closure>0:
    ratio=np.array([[*self.ratios["eyeRatios"],self.ratios["targetOpenEyeRatio"]*(1-closure)]],dtype=np.float32)
