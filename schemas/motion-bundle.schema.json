@@ -115,6 +115,9 @@
         },
         "look_control_version": {
           "const": "lp-look-control-v1"
+        },
+        "speaking_version": {
+          "const": "lp-speaking-shapes-v2"
         }
       }
     },
@@ -619,6 +622,69 @@
                 }
               }
             ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "preparation": {
+            "type": "object",
+            "required": [
+              "speaking_version"
+            ],
+            "properties": {
+              "speaking_version": {}
+            }
+          }
+        },
+        "required": [
+          "preparation"
+        ]
+      },
+      "then": {
+        "required": [
+          "composition"
+        ],
+        "properties": {
+          "preparation": {
+            "type": "object",
+            "properties": {
+              "recipe_version": {
+                "const": "lp-native-camera-v5"
+              }
+            }
+          },
+          "clips": {
+            "type": "array",
+            "contains": {
+              "type": "object",
+              "required": [
+                "id",
+                "frame_count",
+                "fps",
+                "columns",
+                "rows"
+              ],
+              "properties": {
+                "id": {
+                  "const": "speaking"
+                },
+                "frame_count": {
+                  "const": 49
+                },
+                "fps": {
+                  "const": 12
+                },
+                "columns": {
+                  "const": 7
+                },
+                "rows": {
+                  "const": 7
+                }
+              }
+            }
           }
         }
       }
