@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "kind": "dev6-body-coverage-and-paced-speech-repair",
+  "createdUtc": "2026-12-05T17:42:31.634495+00:00",
+  "build": {
+    "schemaVersion": 1,
+    "version": "0.1.0-dev.6",
+    "buildHash": "184fa51de134",
+    "sourceFingerprint": "184fa51de1349126aac07cdbab98512de998abf3d5684edaa28e716b6850f0a3",
+    "sourceRevision": "a5b90055231931ca246f9ecfe208720818112839",
+    "productionFiles": 112
+  },
+  "productionHashes": {
+    "main.cjs": "7b7e698a7ab3de8291e8aeb7cc3dad27908508c10a6c2fa3fbbbb04c13baa3da",
+    "preload.cjs": "96e635578a5460c9ec446461e6d784686fd308b54d773777b4da34c150b02e2f",
+    "controller-preload.cjs": "af7361b1fe044105d999dd690bf41dc773de52b37c2a98314810ad0c28cd1c3d",
+    "renderer/renderer.js": "7f5a1ac5c8cad28faa484fb44fec4412ff919e5b75ccb25c43e7bc58c12e1ff7",
+    "renderer/controller.js": "0ec7a6573c8120bec2dff1fd76c78a045aac943212cd5f73867908f2a47d5002",
+    "renderer/controller.html": "e87db6d39c06e03fd94bc327984a21fa493d427e1b451e047824878f8e403a61",
+    "renderer/controller.css": "2caf07139abfe5fcec4e70e317b31cd71f3ee1809490b11e4af651a056aaebba",
+    "native-motion/native_worker.py": "0b76a7a02766f509eff5bf1c281775e1be83555e6393eab62a5bc5092110c6bc",
+    "native-motion/native_math.py": "36e33bd1cf2130a341061cc46ebfeb8b3fc3a73083faec146a39f04bc49d9923",
+    "native-motion/speech-motion-v3.json": "c85fae03ae1fb6c0e3adaf48061c422317c942b89218c24305b3b98fd34bd51d",
+    "light-motion/light_renderer.py": "876aa04268a30df229d80cad1b566d367c35ba133b2c68eb72d5599f65938538"
+  },
+  "verification": {
+    "typescript": "PASS",
+    "node": {
+      "passed": 442,
+      "failed": 0,
+      "skipped": 0,
+      "concurrency": 2
+    },
+    "bodyFocused": 14,
+    "clipPlayerFocused": 29,
+    "bodyGpu": {
+      "identities": 3,
+      "cpuReferenceMaxRgbDelta": 1,
+      "independentContextsEqual": true,
+      "amplitudeReduced": false,
+      "nearZeroPreviousMaxRgbJump": [
+        131,
+        146,
+        123
+      ],
+      "nearZeroCorrectedMaxRgbJump": [
+        0,
+        0,
+        0
+      ],
+      "nativeCropReviewed": true,
+      "userAppOrDataModified": false
+    },
+    "speechActualCore": {
+      "phaseCases": 1203,
+      "samples": 58947,
+      "fps": [
+        4,
+        6,
+        8
+      ],
+      "cycleSeconds": 0.8,
+      "motionSeconds": 0.55,
+      "closedSeconds": 0.25,
+      "closedStops": 30,
+      "openStops": 57,
+      "maxCloseMilliseconds": 275,
+      "neutralPixelsEqual": true,
+      "lateConsumersEqual": true,
+      "legacyV2Samples": 201
+    },
+    "actualRenderer": {
+      "passed": 871,
+      "samples": 171,
+      "fps": [
+        4,
+        6,
+        8
+      ],
+      "sampleCounts": [
+        24,
+        36,
+        48
+      ],
+      "visibleMouthShapes": [
+        11,
+        17,
+        20
+      ],
+      "decodedBundleBytes": 93509344,
+      "bridge": "mock",
+      "rendererAltered": false
+    },
+    "controllerReuse": {
+      "previousBuild": "337be04c60b3",
+      "exactSameControllerBytes": true,
+      "actualMiniPassed": 31,
+      "regressionPassed": 8
+    }
+  },
+  "existingAssetsReused": true,
+  "newModelInference": false,
+  "packages": [
+    {
+      "file": "Belka-Avatar-Cam-0.1.0-dev.6-184fa51de134-win32-x64-Setup.exe",
+      "bytes": 198075096,
+      "sha256": "50d14644cf0c6e6d4bb0b911094f62e325bbc785016163f975a4795433989459",
+      "target": "win32-x64",
+      "kind": "desktop-setup"
+    },
+    {
+      "file": "belka-avatar-cam-0.1.0-dev.6-184fa51de134-macOS-Apple-arm64-candidate.zip",
+      "bytes": 160198155,
+      "sha256": "340bba14348950431073b819ec3b354c5eaa2b196bea91c04b31971a0bb4147a",
+      "target": "darwin-arm64",
+      "kind": "desktop-candidate"
+    },
+    {
+      "file": "belka-avatar-cam-0.1.0-dev.6-184fa51de134-macOS-Intel-x64-candidate.zip",
+      "bytes": 164653819,
+      "sha256": "9c0efb9594e7e2d582687b635fd71b474c2ed8f8c290fe2cd4ba761d05dc7721",
+      "target": "darwin-x64",
+      "kind": "desktop-candidate"
+    },
+    {
+      "file": "Belka-Light-win32-x64-onnx-v1-8d95d0d36c26.zip",
+      "bytes": 381790103,
+      "sha256": "2fb27d701b634da979dc174d97f6a1b5f7ab5a9718770e581f0f7812028fb338",
+      "target": "win32-x64",
+      "kind": "optional-light-components",
+      "expandedBytes": 580705648,
+      "peakDiskBytes": 1029604615
+    }
+  ],
+  "windowsFreshMainAndLightDownloadBytes": 579865199,
+  "releaseCleanup": {
+    "removedPackageBytes": 720849190,
+    "lightUnchanged": true,
+    "binaryCount": 4,
+    "peakUpperBoundBytes": 1107044105
+  },
+  "actions": {
+    "applicationExecuted": false,
+    "installed": false,
+    "GUIOpened": false,
+    "cameraOpened": false,
+    "WebexOpened": false,
+    "modelOrRuntimeCopied": false,
+    "LightCopied": false,
+    "networkUsed": false,
+    "CIUsed": false
+  },
+  "limitations": [
+    "Bounded 2D body lean; unseen background remains estimated",
+    "Manual generic speech without audio sync; appearance not universally accepted",
+    "Hidden fixtures do not replace product-main/OS-key/Webex acceptance",
+    "Mac unsigned/unnotarized; startup, generation and Webex need hardware"
+  ],
+  "releaseBytesAfterMetadata": 904960814
+}

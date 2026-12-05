@@ -2,11 +2,11 @@
 
 用本人照片製作小幅人物動態，再透過虛擬鏡頭交給 Webex。可用鍵盤與可選置頂的小控制窗調整小幅注視、點頭及說話，Belka 日常播放不開啟實體攝影機或麥克風。Windows 使用自有鏡頭、不需 OBS；Mac 候選路線需要一次官方 OBS host 設定，之後可關閉 OBS。
 
-目前最新返修 **337be04c60b3** 加入獨立視線切換、小幅身體前傾／側傾與新版通用短句嘴型，並修正 GPU 準備進度的中文亂碼；[本輪驗證與交付狀態](docs/verification-gaze-body-speech-v3.md)。控制窗的「眼睛跟著轉頭」預設不勾，轉頭時保持看鏡頭；保持姿勢另有獨立選項。舊人物依介面一鍵補視線／身體，再按「更新說話嘴型」即可沿用其餘素材。這輪沒有新增模型下載，既有運算元件可重用。正式建置 hash 與大小以隨附 delivery.json 為準。
+目前最新返修 **184fa51de134** 修正身體微傾時椅背被洗白、下緣出現接縫，以及說話節奏過慢／閉嘴時停止反而重開嘴的問題；[本輪返修證據](docs/verification-body-speech-repair.md)。已完成的 v3 人物與身體素材直接沿用，只更新主程式，不必重做照片或重新下載元件。視線跟隨、保持姿勢與小控制窗操作維持原方式；正式大小與建置身份以隨附 delivery.json 為準。
 
 ## 1. 先看這裡
 
-目前版本為 **0.1.0-dev.6，Windows 11 x64 安裝候選＋Mac 雙架構首測候選**：可選安裝位置，程式、模型、照片與設定都放在同一資料夾，主程式不需反安裝器。系統鏡頭另由小型管理程式提供安裝／修復與移除；該系統流程仍待真實 Windows 移除驗收。Mac Apple Silicon／Intel各有約160／164MB的完整ZIP，一般操作見 [Mac 首次使用指南](docs/mac-candidate-guide.zh-TW.md)，尚未完成 Mac 啟動、模型生成或 Webex 真機驗收，**不是已驗證的 Mac 正式交付版**。
+目前版本為 **0.1.0-dev.6，Windows 11 x64 安裝候選＋Mac 雙架構首測候選**：可選安裝位置，程式、模型、照片與設定都放在同一資料夾，主程式不需反安裝器。系統鏡頭另由小型管理程式提供安裝／修復與移除；該系統流程仍待真實 Windows 移除驗收。Mac Apple Silicon／Intel各有約160／165MB的完整ZIP，一般操作見 [Mac 首次使用指南](docs/mac-candidate-guide.zh-TW.md)，尚未完成 Mac 啟動、模型生成或 Webex 真機驗收，**不是已驗證的 Mac 正式交付版**。
 
 一般使用者依平台看 [Windows 使用指南](docs/windows-dev6-guide.zh-TW.md)或 [Mac 首次使用指南](docs/mac-candidate-guide.zh-TW.md)；各版驗證範圍見下方文件。安裝與照片準備都由介面完成，不需要自行安裝 Python、Node.js、處理命令列或編輯 JSON。
 
@@ -26,8 +26,8 @@
 
 | 項目 | dev.6 的安排 |
 | --- | --- |
-| Windows 主程式 | 198,061,368 bytes（約198MB） |
-| Mac 主程式 | Apple Silicon 160,184,455 bytes；Intel 164,640,124 bytes |
+| Windows 主程式 | 198,075,096 bytes（約198MB） |
+| Mac 主程式 | Apple Silicon 160,198,155 bytes；Intel 164,653,819 bytes |
 | Windows 輕量元件包／安裝後 | **381,790,103 bytes／580,705,648 bytes**（約382MB／581MB），另提供ZIP，由程式安裝，不用解壓縮 |
 | Windows 原版 CPU 全新安裝下載 | **789,711,373 bytes，約 790 MB** |
 | Windows 原版 CPU 安裝後／安裝時預留 | 約 1.40 GB／2.19 GB |
@@ -49,7 +49,7 @@ MB／GB 採十進位計算。每份主程式硬上限200MB，依平台只拿一�
 
 Windows 原生鏡頭曾完成系統接收端及 Webex 個人預覽的歷史檢查，詳見 [原生驗證紀錄](docs/verification-native-2026-12-04.md)。這些紀錄不代表 dev.6 新安裝包、完整本人照片流程或自然度已完成驗收。Mac 候選改用官方預編譯 OBS Camera Extension 與 pyvirtualcam，不必編譯自有 camera producer；Belka App 仍未簽章或公證，Gatekeeper、Finder、CPU 生成與 Webex 都待真機。Windows 10 與 Windows ARM 亦未列入本版交付範圍。
 
-本輪三平台 build 身份、SHA 及驗證範圍見 [視線／身體／嘴型返修紀錄](docs/verification-gaze-body-speech-v3.md)；前輪成像紀錄保留在 [控制與成像返修紀錄](docs/verification-puppet-webcam.md)；Mac先前路線與限制見[Mac紀錄](docs/verification-macos-candidate.md)。只下載自己平台那一份，首次大型元件另由程式揭露及安裝。
+本輪三平台 build 身份、SHA 及驗證範圍見 [身體合成與說話節奏返修紀錄](docs/verification-body-speech-repair.md)；前輪成像紀錄保留在 [控制與成像返修紀錄](docs/verification-puppet-webcam.md)；Mac先前路線與限制見[Mac紀錄](docs/verification-macos-candidate.md)。只下載自己平台那一份，首次大型元件另由程式揭露及安裝。
 
 ## 5. 開發與建置
 
