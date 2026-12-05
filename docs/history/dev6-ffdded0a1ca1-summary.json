@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "status": "windows-candidate-mac-integration-in-progress",
+  "version": "0.1.0-dev.6",
+  "buildIdentity": {
+    "schemaVersion": 1,
+    "version": "0.1.0-dev.6",
+    "buildHash": "ffdded0a1ca1",
+    "sourceFingerprint": "ffdded0a1ca1797edc7de6df0d996568e82676b5f0ba816797e26330f8f27d2d",
+    "sourceRevision": "f58378815872789892c8ee4df2c5ebb7bdb42e02",
+    "productionFiles": 82
+  },
+  "rendererSha256": "77d6ea9b5a8f95f11896e9be918e5a3c66e09089d941ecbeda9329d5a21b3ea6",
+  "file": "Belka-Avatar-Cam-0.1.0-dev.6-ffdded0a1ca1-win32-x64-Setup.exe",
+  "bytes": 197038887,
+  "sha256": "1f31a0071153821c9731ce1d2575bec70b68a869b62f0fb9b20b4dbeea7f3e2a",
+  "appExpandedBytes": 438188305,
+  "checks": {
+    "node": 241,
+    "pythonMotionContract": 12,
+    "buildFingerprint": 3,
+    "actualMainPhotoHandoff": 17,
+    "rendererUiMockBridge": 98,
+    "actualRendererAiPhotoSensor": 977,
+    "fullPayloadItems": 323,
+    "packagedStartMoveIsolation": 44
+  },
+  "privateMediaIncluded": false,
+  "modelsIncluded": false,
+  "paidServicesStarted": false,
+  "macInstallable": false,
+  "naturalnessUserAccepted": false,
+  "webexRetested": false,
+  "dataDirectory": "data",
+  "cpu": {
+    "downloadBytes": 789711373,
+    "expandedBytes": 1395437567,
+    "peakDiskBytes": 2189343244
+  },
+  "cuda": {
+    "downloadBytes": 3284885731,
+    "expandedBytes": 5838967820,
+    "peakDiskBytes": 9128047855
+  },
+  "sourceReframing": "Guided external AI single PNG; geometric preflight does not certify image realism",
+  "sameSourceReuse": "Exact PNG bytes SHA and dimensions; visual equality after PNG re-encoding alone is not sufficient",
+  "sourceWorkflow": "One user AI portrait -> guided external-AI opaque PNG -> actual local neural v3 -> shared realtime sensor B; no personal recording required",
+  "motionVersion": "lp-neutral-speaking-v3",
+  "sensor": "B: native320 -> centered240x135 -> native320, half chroma, seeded4Hz grain and Y/C quantization; preserves mean exposure",
+  "userAccepted": "Ordinary-room AI prompt direction; residual lighting and final motion naturalness remain under review",
+  "macStatus": "Isolated implementation of free official OBS Camera Extension / pyvirtualcam0.15.0 route; no Mac hardware acceptance",
+  "candidateDigitallySigned": false,
+  "releasePolicy": "One complete Windows Setup and small metadata; intermediate ZIP retired; no models/runtime included",
+  "receiptNote": "Build-time Setup receipt retains historical cache staging policy; this local delivery record supersedes its storage location",
+  "evidence": "docs/verification-dev6.md"
+}

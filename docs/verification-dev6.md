@@ -1,14 +1,16 @@
-# dev.6 ffdded0a1ca1 Windows 候選驗證
+# dev.6 46f88690713e Windows 候選驗證
 
-目前本機交付為 **Windows 11 x64 完整安裝檔，197.04 MB**。使用者已肯定普通房間 AI prompt 的方向，仍指出人物光影像合成；本輪沿用同一房間修光並加入即時成像 B。這不代表最終動態自然度、這版 Webex 或 Mac 已驗收。
+目前本機交付為 **Windows 11 x64 完整安裝檔，197.05 MB**。使用者已肯定普通房間 AI prompt 的方向，仍指出人物光影像合成；本輪沿用同一房間修光並加入即時成像 B。這不代表最終動態自然度、這版 Webex 或 Mac 已驗收。
 
 ## 同一份交付來源
 
-- 版本 `0.1.0-dev.6`，標題 hash `ffdded0a1ca1`。
-- Production commit `f58378815872789892c8ee4df2c5ebb7bdb42e02`，82 個 production 檔 fingerprint `ffdded0a1ca1797edc7de6df0d996568e82676b5f0ba816797e26330f8f27d2d`。
-- Renderer SHA256 `77d6ea9b5a8f95f11896e9be918e5a3c66e09089d941ecbeda9329d5a21b3ea6`；原生／頁面標題、badge、封裝及證據一致。
-- `Belka-Avatar-Cam-0.1.0-dev.6-ffdded0a1ca1-win32-x64-Setup.exe`：**197,038,887 bytes**，SHA256 `1f31a0071153821c9731ce1d2575bec70b68a869b62f0fb9b20b4dbeea7f3e2a`；323 個 payload 項目，展開 **438,188,305 bytes**。
+- 版本 `0.1.0-dev.6`，標題 hash `46f88690713e`。
+- Production commit `b105d62171c81c6d21aecfdb53891e10b8eb6fb8`，82 個 production 檔 fingerprint `46f88690713e09d28b0983488dfe73fc6488b3d5e950174954470fe1002c69dd`。
+- Renderer SHA256 `75a52a9ed105de3bef1041953a3c94a04f3afa0f4d69aa99ea73382ca9b7894e`；原生／頁面標題、badge、封裝及證據一致。
+- `Belka-Avatar-Cam-0.1.0-dev.6-46f88690713e-win32-x64-Setup.exe`：**197,047,866 bytes**，SHA256 `b01954fa1583518d34c6c8653c59736ad0bc4e9187adba4cfa89ad121f5fa060`；323 個 payload 項目，展開 **438,198,493 bytes**。
 - release 只留一份完整 Setup 與小指南／收據；中間 ZIP 已核 SHA 移除。原始建置收據的 cache staging 敘述保留為歷史，最新位置以 `delivery.json` 為準。
+
+一般照片流程的「儲存參考照片」現在直接匯出來源 PNG，附給 AI 即可，不需解壓縮；進階 eyelid 素材仍保留 ZIP。Save dialog 開啟後若來源變更會拒絕舊來源匯出。8 項實際 production IPC handler＋mock Electron 邊界檢查通過；真 main 的17項不開儲存對話框，兩者分開記錄。本次沿用已驗 v3 圖集，不重跑推論或重抓模型。
 
 ## 亮色 AI 照片是主線
 
@@ -57,16 +59,19 @@ Preview/output 共用 epoch、speakingSince、seed 與 sensor B：320×180 → �
 
 Renderer fixture使用mock主橋接及受控內容時鐘。影片證明真renderer畫面，不代表OS／Webex收到或低階機效能。新版v3未另做完整CPU／Mac大型重算；前版CPU耗時不能冒稱本版效能。檢查數量不等於自然度接受。
 
+完整 Node 檢查曾有一次 negative-archive fixture 的 Windows teardown ENOTEMPTY，語意 assertions 已通過；保留失敗 log，僅為自有測試 rm 加有界重試後完整241/241通過。封裝測試器也曾在啟動產品前遇 Node18／WindowsApps 模組解析 EPERM，保留失敗，改用既有 Node24 測試器後同 guard 44項通過；沒有改 ACL 或產品來源。
+
 ## 本機證據與隱私
 
 以下皆在ignored `artifacts/local`，不提交本人圖片、影片、478點、生成圖集或權重。
 
-- `ai-bright-photo-proof/full-node-tests-v3-b-final.log`：241項；stale fixture失敗另留。
+- `asset-reference-export-proof/2026-12-05T07-22-35-563Z`：8項直接PNG匯出／取消／來源與進階相容。
+- `ai-bright-photo-proof/full-node-tests-direct-png-retry.log`：241項；stale fixture失敗另留。
 - `ai-bright-photo-proof/source3-full-v3-service/2026-12-05T06-37-38-885Z`：真v3推論。
-- `ai-bright-photo-proof/ai-photo-renderer-sensor-20261205T064257724261Z-0ff7b507`：977項、16秒calm→talk→stop及8秒talk→stop→nod實際影片；preview/output分別128/128、64/64逐像素相同。
-- `renderer-import-ui-proof/2026-12-05T06-44-21-957Z`：98項、三張已查看公開UI截圖；profile已清。
-- `desktop-start-proof/2026-12-05T06-46-28-927Z`：17項。
-- `bootstrap-full-package-proof/20261205T065525Z-2846dc8e`、`packaged-start-proof/2026-12-05T06-59-47-438Z`：同包323項與44項，清理收據保留。
+- `ai-bright-photo-proof/ai-photo-renderer-sensor-20261205T072506981722Z-cba1cedf`：977項、16秒calm→talk→stop及8秒talk→stop→nod實際影片；preview/output分別128/128、64/64逐像素相同。
+- `renderer-import-ui-proof/2026-12-05T07-23-25-727Z`：98項、三張已查看公開UI截圖；profile已清。
+- `desktop-start-proof/2026-12-05T07-23-23-656Z`：17項。
+- `bootstrap-full-package-proof/20261205T072831Z-67737ff6`、`packaged-start-proof/2026-12-05T07-30-01-756Z`：同包323項與44項，清理收據保留。
 
 私人真鏡頭影片只在本機QA比較，不上傳、不訓練、不作必要輸入或出貨driver。舊still432項、raw atlas492項及撤回2e版屬歷史，不混算。fixture的 `privateSource:false` 指未啟用舊私人webcam模式，不表示AI人像可公開。
 
