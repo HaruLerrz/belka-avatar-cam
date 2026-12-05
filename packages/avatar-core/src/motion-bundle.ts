@@ -5,9 +5,9 @@ import {BUNDLE_LIMITS,extractPreparedZip,validateWorkflowSource,type NamedBytes}
 import type {SourceMetadata} from './asset-plan.js';
 
 export {motionBundleSchema};
-import {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
-export {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,hasSpeaking,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
-type ClipValues<T>=Record<RequiredMotionClipId,T>&Partial<Record<'speaking',T>>;
+import {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,hasCurrentCameraMotion,hasLookControl,LOOK_CONTROL_VERSION,type LookControlMetadata,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
+export {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,BASE_MOTION_CLIP_IDS,hasSpeaking,hasLookControl,LOOK_CONTROL_VERSION,LOOK_CONTROL_GRID,type LookControlMetadata,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
+type ClipValues<T>=Record<RequiredMotionClipId,T>&Partial<Record<'speaking'|'look-control',T>>;
 export interface MotionRegion {readonly x:number;readonly y:number;readonly width:number;readonly height:number}
 export interface MotionNativeComposition {
  readonly mode:'native-patches-v1';readonly neutral:{readonly file:'neutral.png';readonly sha256:string};readonly direction_semantics:'subject-relative';
@@ -23,7 +23,8 @@ export interface MotionManifest {
  readonly schema_version:'1.0.0';readonly kind:'belka-motion-bundle';readonly source:SourceMetadata;
  readonly frame:{readonly width:number;readonly height:number};readonly neutral_frame_sha256:string;
  readonly composition?:MotionNativeComposition;
- readonly preparation:{readonly engine:'LivePortrait';readonly source_revision:string;readonly model_manifest_sha256:string;readonly recipe_version:string};
+ readonly look_control?:LookControlMetadata;
+ readonly preparation:{readonly engine:'LivePortrait';readonly source_revision:string;readonly model_manifest_sha256:string;readonly recipe_version:string;readonly look_control_version?:typeof LOOK_CONTROL_VERSION};
  readonly clips:readonly MotionClipManifest[];
 }
 export interface DecodedMotionPng {readonly width:number;readonly height:number;readonly rgba:Uint8Array}
@@ -39,7 +40,7 @@ export interface MotionBundleImportOptions {
  readonly decodePng:(png:Uint8Array)=>DecodedMotionPng;
  readonly expectedSource?:SourceMetadata;
 }
-export const MOTION_BUNDLE_LIMITS={...BUNDLE_LIMITS,files:8,decodedBytes:96*1024*1024,clipFrames:240,clipSeconds:20} as const;
+export const MOTION_BUNDLE_LIMITS={...BUNDLE_LIMITS,files:9,decodedBytes:96*1024*1024,clipFrames:240,clipSeconds:20} as const;
 export class MotionBundleError extends Error {constructor(message:string){super(message);this.name='MotionBundleError';}}
 const fail=(reason:string):never=>{throw new MotionBundleError(reason);};
 const validate=new Ajv2020({strict:true,allErrors:true,ownProperties:true}).compile<MotionManifest>(motionBundleSchema);
@@ -59,21 +60,21 @@ function cropHash(image:DecodedMotionPng,region:MotionRegion):string{
 }
 function clipFrameSize(manifest:MotionManifest,clip:MotionClipManifest):{width:number;height:number}{return manifest.composition?clip.region!:manifest.frame;}
 function flatFiles(input:readonly NamedBytes[]):Map<string,Uint8Array>{
- if(!Array.isArray(input)||input.length<1||input.length>MOTION_BUNDLE_LIMITS.files)fail('請提供動態 ZIP 或完整的六至八個工作包檔案。');
+ if(!Array.isArray(input)||input.length<1||input.length>MOTION_BUNDLE_LIMITS.files)fail('請提供動態 ZIP 或完整的六至九個工作包檔案。');
  const first=input[0];
  const files=input.length===1&&first&&typeof first.name==='string'&&first.name.toLowerCase().endsWith('.zip')
   ?extractPreparedZip(first.bytes):input;
- if(files.length>MOTION_BUNDLE_LIMITS.files)fail('動態包最多只能包含八個平面檔案。');
+ if(files.length>MOTION_BUNDLE_LIMITS.files)fail('動態包最多只能包含九個平面檔案。');
  const result=new Map<string,Uint8Array>();let expanded=0;
  for(const file of files){
   if(!file||typeof file.name!=='string'||!['motion.json','source.png','neutral.png',...MOTION_CLIP_IDS.map(id=>id+'.png')].includes(file.name)
-   ||!(file.bytes instanceof Uint8Array)||file.bytes.byteLength===0)fail('動態包只能包含 motion.json、source.png、四張必要動作圖集、選用的 speaking.png 與原生局部動態的 neutral.png；不接受路徑、網址、命令或其他檔案。');
+   ||!(file.bytes instanceof Uint8Array)||file.bytes.byteLength===0)fail('動態包只能包含 motion.json、source.png、四張必要動作圖集、選用的 speaking.png、look-control.png 與原生局部動態的 neutral.png；不接受路徑、網址、命令或其他檔案。');
   if(result.has(file.name))fail('動態包包含重複檔名。');
   expanded+=file.bytes.byteLength;
   if(file.bytes.byteLength>BUNDLE_LIMITS.fileBytes||expanded>BUNDLE_LIMITS.expandedBytes)fail('動態包超過每檔 32 MB 或總計 96 MB 上限。');
   result.set(file.name,file.bytes);
  }
- if(result.size!==6&&result.size!==7&&result.size!==8)fail('動態包不完整，請提供 motion.json、source.png 與 idle／nod／look-left／look-right PNG；說話包另含 speaking.png。');
+ if(result.size!==6&&result.size!==7&&result.size!==8&&result.size!==9)fail('動態包不完整，請提供 motion.json、source.png 與 idle／nod／look-left／look-right PNG；說話包另含 speaking.png。');
  return result;
 }
 /** Strict import only. Passing proves bytes/layout/anchors, never neutral appearance or animation quality. */
@@ -87,6 +88,8 @@ export function importMotionBundle(input:readonly NamedBytes[],options:MotionBun
  if(!validate(value))fail('動態 manifest 格式不符：'+(validate.errors?.[0]?.instancePath||'/')+' '+(validate.errors?.[0]?.message||''));
  const manifest=value as MotionManifest;
  const native=manifest.composition;
+ const hasLookMetadata=manifest.look_control!==undefined||manifest.preparation.look_control_version!==undefined||manifest.clips.some(c=>c.id==='look-control');
+ if(hasLookMetadata&&!hasLookControl({manifest}))fail('視線控制必須完整包含原生 v5、固定控制格、版本及第六段 16 格圖集。');
  const expectedFiles=new Set(['motion.json','source.png',...(native?[native.neutral.file]:[]),...manifest.clips.map(clip=>clip.file)]);
  if(files.size!==expectedFiles.size||[...expectedFiles].some(name=>!files.has(name)))fail('動態包不完整或圖集檔案與 manifest 不符。');
  if(manifest.frame.width*9!==manifest.frame.height*16)fail('動態影格尺寸須為支援的 16:9 畫質。');
@@ -154,6 +157,44 @@ export function motionBundleFiles(bundle:MotionBundle):NamedBytes[]{
  const files:NamedBytes[]=[{name:'motion.json',bytes:new TextEncoder().encode(JSON.stringify(bundle.manifest))},{name:'source.png',bytes:bundle.sourcePng.slice()}];
  if(bundle.neutral)files.push({name:'neutral.png',bytes:bundle.neutral.png.slice()});
  for(const clip of bundle.manifest.clips){const atlas=bundle.atlases[clip.id]??fail('動態包缺少 '+clip.id+' 圖集。');files.push({name:clip.file,bytes:atlas.png.slice()});}
- if(files.length>MOTION_BUNDLE_LIMITS.files)fail('動態包最多只能包含八個平面檔案。');
+ if(files.length>MOTION_BUNDLE_LIMITS.files)fail('動態包最多只能包含九個平面檔案。');
  return files;
+}
+
+export interface LookControlAddonManifest {
+ readonly schema_version:'1.0.0';readonly kind:'belka-look-control-addon';readonly source:SourceMetadata;
+ readonly frame:{readonly width:1280;readonly height:720};readonly neutral_frame_sha256:string;
+ readonly preparation:MotionManifest['preparation']&{readonly recipe_version:'lp-native-camera-v5';readonly look_control_version:typeof LOOK_CONTROL_VERSION};
+ readonly clip:MotionClipManifest;readonly look_control:LookControlMetadata;
+}
+const validateLookAddon=new Ajv2020({strict:true,allErrors:true,ownProperties:true}).compile<LookControlAddonManifest>({
+ $schema:motionBundleSchema.$schema,type:'object',additionalProperties:false,
+ required:['schema_version','kind','source','frame','neutral_frame_sha256','preparation','clip','look_control'],
+ $defs:motionBundleSchema.$defs,
+ properties:{schema_version:{const:'1.0.0'},kind:{const:'belka-look-control-addon'},source:motionBundleSchema.properties.source,
+  frame:{type:'object',additionalProperties:false,required:['width','height'],properties:{width:{const:1280},height:{const:720}}},
+  neutral_frame_sha256:{$ref:'#/$defs/sha256'},preparation:{...motionBundleSchema.properties.preparation,required:[...motionBundleSchema.properties.preparation.required,'look_control_version'],properties:{...motionBundleSchema.properties.preparation.properties,recipe_version:{const:'lp-native-camera-v5'}}},
+  clip:{allOf:[{$ref:'#/$defs/nativeClip'},{type:'object',properties:{id:{const:'look-control'},file:{const:'look-control.png'},frame_count:{const:16},fps:{const:12},columns:{const:4},rows:{const:4}}}]},
+  look_control:{$ref:'#/$defs/lookControl'},
+ },
+});
+/** Add exactly one source/neutral-bound authored lookup. The two-file sidecar stays
+ * outside portable bundles; every old PNG byte is retained, then strict import runs.
+ * Decoded/encoded budgets and endpoint crop hashes are never relaxed for an addon.
+ */
+export function attachLookControlBundle(base:MotionBundle,input:readonly NamedBytes[],decodePng:MotionBundleImportOptions['decodePng']):MotionBundle {
+ if(!hasCurrentCameraMotion(base)||!base.neutral||!base.manifest.composition||hasLookControl(base)||base.manifest.clips.length!==5)fail('請先準備完整的原生 v5 人物；視線控制只可附加一次。');
+ if(!Array.isArray(input)||input.length!==2)fail('視線控制附加包必須恰含 look-control.json 與 look-control.png。');
+ const files=new Map<string,Uint8Array>();
+ for(const file of input){if(!file||!['look-control.json','look-control.png'].includes(file.name)||files.has(file.name)||!(file.bytes instanceof Uint8Array)||!file.bytes.byteLength||file.bytes.byteLength>(file.name.endsWith('.json')?BUNDLE_LIMITS.jsonBytes:BUNDLE_LIMITS.fileBytes))fail('視線控制附加檔案的名稱、數量或大小不符。');files.set(file.name,file.bytes);}
+ let value:unknown;try{value=JSON.parse(textDecoder.decode(files.get('look-control.json')!));}catch{return fail('look-control.json 無法解析。');}
+ if(!validateLookAddon(value))fail('視線控制附加 manifest 格式不符：'+(validateLookAddon.errors?.[0]?.instancePath||'/'));
+ const addon=value as LookControlAddonManifest,m=base.manifest;
+ if(!sameSource(addon.source,m.source)||addon.frame.width!==m.frame.width||addon.frame.height!==m.frame.height||addon.neutral_frame_sha256!==m.neutral_frame_sha256)fail('視線控制附加包屬於其他照片或不同的完整中性錨點。');
+ for(const key of ['engine','source_revision','model_manifest_sha256','recipe_version'] as const)if(addon.preparation[key]!==m.preparation[key])fail('視線控制附加包與目前人物的模型、來源或製作版本不符。');
+ const atlas=files.get('look-control.png')!;if(createHash('sha256').update(atlas).digest('hex')!==addon.clip.sha256)fail('視線控制圖集的檔案雜湊不符。');
+ const manifest:MotionManifest={...m,preparation:{...m.preparation,look_control_version:LOOK_CONTROL_VERSION},look_control:addon.look_control,clips:[...m.clips,addon.clip]};
+ const merged=motionBundleFiles(base).filter(file=>file.name!=='motion.json');
+ merged.push({name:'motion.json',bytes:new TextEncoder().encode(JSON.stringify(manifest))},{name:'look-control.png',bytes:atlas});
+ return importMotionBundle(merged,{decodePng,expectedSource:m.source});
 }

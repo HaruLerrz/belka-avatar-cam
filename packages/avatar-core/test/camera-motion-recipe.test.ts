@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {hasCurrentCameraMotion,NATIVE_CAMERA_MOTION_RECIPE,MOTION_CLIP_IDS} from '../src/motion-clips.js';
-const fixture=()=>({manifest:{frame:{width:1280,height:720},composition:{mode:'native-patches-v1',direction_semantics:'subject-relative'},preparation:{recipe_version:NATIVE_CAMERA_MOTION_RECIPE as string},clips:MOTION_CLIP_IDS.map(id=>{const frame_count=id==='idle'?8:id==='speaking'?49:17;return {id,frame_count,fps:id==='idle'||id==='speaking'?12:8,columns:4,rows:Math.ceil(frame_count/4),region:{x:300,y:100,width:320,height:300},neutral_frame_sha256:'a'.repeat(64)};})}});
+import {hasCurrentCameraMotion,NATIVE_CAMERA_MOTION_RECIPE,BASE_MOTION_CLIP_IDS} from '../src/motion-clips.js';
+const fixture=()=>({manifest:{frame:{width:1280,height:720},composition:{mode:'native-patches-v1',direction_semantics:'subject-relative'},preparation:{recipe_version:NATIVE_CAMERA_MOTION_RECIPE as string},clips:BASE_MOTION_CLIP_IDS.map(id=>{const frame_count=id==='idle'?8:id==='speaking'?49:17;return {id,frame_count,fps:id==='idle'||id==='speaking'?12:8,columns:4,rows:Math.ceil(frame_count/4),region:{x:300,y:100,width:320,height:300},neutral_frame_sha256:'a'.repeat(64)};})}});
 
 test('native detail recipe upgrades all low-resolution v1–v3 banks rather than keeping old blink/direction pixels',()=>{
  assert.equal(hasCurrentCameraMotion(fixture()),true);
