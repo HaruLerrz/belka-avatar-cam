@@ -6,6 +6,7 @@ import {mkdtemp,mkdir,writeFile,readFile,readdir,rm,lstat,realpath} from 'node:f
 import {tmpdir} from 'node:os';
 import {join,relative,isAbsolute} from 'node:path';
 import {macCameraApprovalLocation,emptyMacCameraEvidence,nextMacCameraEvidence,macOBSPrimaryLabel,isMacOBSGuideState} from '../../../apps/desktop/mac-obs-guide.js';
+import {inspectMacOBSHosts,OBS_CAMERA_EXTENSION,type MacOBSHostReaders} from '../../../apps/desktop/mac-obs-host.js';
 import type {OBSSetupSnapshot} from '../../../apps/desktop/obs-setup.js';
 const nativeRequire=createRequire(import.meta.url);
 const compiled=buildSync({entryPoints:['apps/desktop/mac-obs-setup.ts'],bundle:true,platform:'node',format:'cjs',packages:'external',write:false}).outputFiles[0]!.text;
@@ -14,7 +15,7 @@ function fixture(version='15.2'){
  const win:any={isDestroyed:()=>false,webContents:{isDestroyed:()=>false,send:(...args:any[])=>sent.push(args)}};
  const electron={app:{on:()=>{},removeListener:()=>{},getPath:()=>'/fixture'},ipcMain:{handle:(key:string,value:any)=>{assert(!handlers.has(key));handlers.set(key,value);},removeHandler:(key:string)=>handlers.delete(key)},shell:{openPath:async()=>{throw new Error('Tests forbid actual native actions');}}};
  const module={exports:{} as any};new Function('require','module','exports',compiled)((name:string)=>name==='electron'?electron:nativeRequire(name),module,module.exports);
- let status:OBSSetupSnapshot={state:'not-downloaded',platform:'darwin',arch:'arm64',version:'33.0.3',installerName:'official.dmg',receivedBytes:0,totalBytes:209590030,sha256:'a'.repeat(64),signature:null,obsDetected:false,cameraRegistration:'not-found',message:'fixture'};
+ let status:OBSSetupSnapshot={state:'not-downloaded',platform:'darwin',arch:'arm64',version:'33.0.3',installerName:'official.dmg',receivedBytes:0,totalBytes:209590030,sha256:'a'.repeat(64),signature:null,obsDetected:false,supportedHost:false,hostVersion:null,extensionPresent:false,cameraRegistration:'not-found',message:'fixture'};
  let runtime=false,allowed=true,pending=false,onProgress:(value:OBSSetupSnapshot)=>void=()=>{},downloadGate:{resolve:()=>void;reject:(error:Error)=>void}|undefined;
  const service={inspect:async()=>{actions.push('inspect');return {...status};},download:async()=>{actions.push('download');status={...status,state:'downloading'};onProgress(status);if(pending)await new Promise<void>((resolve,reject)=>{downloadGate={resolve,reject};});status={...status,state:'ready',signature:{state:'verified',method:'macOS codesign + Gatekeeper',publisher:'Official fixture'}};onProgress(status);return status;},launch:async()=>{actions.push('installer');return status;},cancel:async()=>{actions.push('cancel');if(downloadGate){const gate=downloadGate;downloadGate=undefined;gate.reject(new Error('下載已取消。'));}},dispose:()=>actions.push('dispose')};
  const controller=module.exports.registerMacOBSSetup({getWindow:()=>win,canChange:()=>allowed,getRuntimePaths:async()=>runtime?{pythonPath:'/fixture/python3'}:null,helperPath:'/fixture/helper.py'},{platform:'darwin',arch:'arm64',getOSVersion:async()=>version,helperAvailable:async()=>true,createInstaller:(listener:any)=>{onProgress=listener;return service;},openOBS:async()=>{actions.push('host');},openSettings:async()=>{actions.push('settings');}});
@@ -27,16 +28,16 @@ test('Mac inspection is passive and missing official host does not trigger a dow
 });
 
 test('registration plus missing verified runtime is never presented as device-open or first-frame success',async()=>{
- const f=fixture();try{f.setStatus({obsDetected:true,cameraRegistration:'registered'});let state=await f.controller.inspect();assert.equal(state.state,'component-missing');f.setRuntime(true);state=await f.controller.inspect();assert.equal(state.state,'ready');assert.match(state.message,/前置設定已備妥/);assert.match(state.message,/個人預覽確認/);assert.doesNotMatch(state.message,/已開啟鏡頭|已送出/);for(const key of ['helperReady','deviceOpened','firstFrame','consumerVerified'])assert.equal(state.details[key],false);assert(!f.actions.some(action=>['download','host','installer'].includes(action)));}finally{f.controller.dispose();}
+ const f=fixture();try{f.setStatus({obsDetected:true,supportedHost:true,hostVersion:'33.0.3',extensionPresent:true,cameraRegistration:'registered'});let state=await f.controller.inspect();assert.equal(state.state,'component-missing');f.setRuntime(true);state=await f.controller.inspect();assert.equal(state.state,'ready');assert.match(state.message,/前置設定已備妥/);assert.match(state.message,/個人預覽確認/);assert.doesNotMatch(state.message,/已開啟鏡頭|已送出/);for(const key of ['helperReady','deviceOpened','firstFrame','consumerVerified'])assert.equal(state.details[key],false);assert(!f.actions.some(action=>['download','host','installer'].includes(action)));}finally{f.controller.dispose();}
 });
 
 test('approval and unreadable registration stay distinct; old macOS never invokes the installer',async()=>{
- for(const version of ['13.6','15.2']){const f=fixture(version);try{f.setStatus({obsDetected:true,cameraRegistration:'approval-required'});const state=await f.controller.inspect();assert.equal(state.state,'waiting-user-approval');assert.match(state.message,version==='13.6'?/隱私權與安全性/:/登入項目與延伸功能/);f.setStatus({cameraRegistration:'unknown'});assert.notEqual((await f.controller.inspect()).state,'ready');}finally{f.controller.dispose();}}
+ for(const version of ['13.6','15.2']){const f=fixture(version);try{f.setStatus({obsDetected:true,supportedHost:true,hostVersion:'33.0.3',extensionPresent:true,cameraRegistration:'approval-required'});const state=await f.controller.inspect();assert.equal(state.state,'waiting-user-approval');assert.match(state.message,version==='13.6'?/隱私權與安全性/:/登入項目與延伸功能/);f.setStatus({cameraRegistration:'unknown'});assert.notEqual((await f.controller.inspect()).state,'ready');}finally{f.controller.dispose();}}
  const old=fixture('12.7');try{assert.equal((await old.controller.inspect()).state,'unsupported');await assert.rejects(old.invoke('setup:activate'),/macOS 13/);assert.deepEqual(old.actions,[]);}finally{old.controller.dispose();}
 });
 
 test('only explicit next actions download, open the verified installer, then open the host without touching profiles',async()=>{
- const f=fixture();try{await f.invoke('setup:activate');assert.equal(f.actions.filter(action=>action==='download').length,1);await f.invoke('setup:activate');assert.equal(f.actions.filter(action=>action==='installer').length,1);f.setStatus({obsDetected:true});await f.invoke('setup:activate');assert.equal(f.actions.filter(action=>action==='host').length,1);await f.invoke('setup:approval');assert.equal(f.actions.filter(action=>action==='settings').length,1);assert(!f.actions.some(action=>/kill|profile|allow|camera-open/.test(action)));}finally{f.controller.dispose();}
+ const f=fixture();try{await f.invoke('setup:activate');assert.equal(f.actions.filter(action=>action==='download').length,1);await f.invoke('setup:activate');assert.equal(f.actions.filter(action=>action==='installer').length,1);f.setStatus({obsDetected:true,supportedHost:true,hostVersion:'33.0.3',extensionPresent:true});await f.invoke('setup:activate');assert.equal(f.actions.filter(action=>action==='host').length,1);await f.invoke('setup:approval');assert.equal(f.actions.filter(action=>action==='settings').length,1);assert(!f.actions.some(action=>/kill|profile|allow|camera-open/.test(action)));}finally{f.controller.dispose();}
 });
 
 test('foreign senders and a running output cannot invoke native setup actions',async()=>{
@@ -63,7 +64,7 @@ test('dispose removes only owned setup channels and no subsequent progress is de
 });
 
 test('approval-required next action opens only fixed system settings, never the OBS host',async()=>{
- const f=fixture();try{f.setStatus({obsDetected:true,cameraRegistration:'approval-required'});await f.invoke('setup:activate');assert.equal(f.actions.filter(action=>action==='settings').length,1);assert.equal(f.actions.filter(action=>action==='host').length,0);}finally{f.controller.dispose();}
+ const f=fixture();try{f.setStatus({obsDetected:true,supportedHost:true,hostVersion:'33.0.3',extensionPresent:true,cameraRegistration:'approval-required'});await f.invoke('setup:activate');assert.equal(f.actions.filter(action=>action==='settings').length,1);assert.equal(f.actions.filter(action=>action==='host').length,0);}finally{f.controller.dispose();}
 });
 
 test('official downloader preserves legacy/unknown partial files and removes only its newly owned failed transfer',async t=>{
@@ -73,4 +74,30 @@ test('official downloader preserves legacy/unknown partial files and removes onl
  const pin=module.exports.OBS_INSTALLERS[process.platform+'-'+process.arch];assert(pin,'local platform installer fixture');const downloadFolder=join(folder,'setup-downloads','obs-33.0.3');await mkdir(downloadFolder,{recursive:true});const legacy=join(downloadFolder,pin.name+'.partial');await writeFile(legacy,'unknown data must survive');
  const originalFetch=globalThis.fetch;let networkCalls=0;globalThis.fetch=(async()=>{networkCalls++;return{ok:true,status:200,url:pin.url,headers:{get:()=>String(pin.size)},body:(async function*(){yield new Uint8Array([1]);})()};}) as any;
  const service=module.exports.registerOBSSetup({getWindow:()=>null,registerIPC:false});try{await assert.rejects(service.download());assert.equal(networkCalls,1);assert.equal(await readFile(legacy,'utf8'),'unknown data must survive');assert.deepEqual(await readdir(downloadFolder),[pin.name+'.partial']);}finally{globalThis.fetch=originalFetch;service.dispose();}
+});
+
+function metadataFixture(hosts:Record<string,{version:string|null;extension:boolean}>){
+ const versionPaths:string[]=[],entries=new Map<string,{kind:'file'|'directory';size:number}>();
+ for(const [app,host]of Object.entries(hosts)){
+  entries.set(app,{kind:'directory',size:0});entries.set(app+'/Contents/Info.plist',{kind:'file',size:120});
+  if(host.extension){const folder=app+'/Contents/Library/SystemExtensions/'+OBS_CAMERA_EXTENSION+'.systemextension';entries.set(folder,{kind:'directory',size:0});entries.set(folder+'/Contents/Info.plist',{kind:'file',size:120});entries.set(folder+'/Contents/MacOS/'+OBS_CAMERA_EXTENSION,{kind:'file',size:1024});}
+ }
+ const read:MacOBSHostReaders={entry:async name=>entries.get(name)??null,version:async name=>{versionPaths.push(name);const host=hosts[name.slice(0,-'/Contents/Info.plist'.length)];if(host?.version===null)throw Error('Unreadable plist');return host?.version??'';}};
+ return {read,versionPaths,entries};
+}
+test('fixed host metadata requires OBS 30+ and a real modern extension; unknown is unsupported',async()=>{
+ for(const item of [{version:'29.1.3',extension:false,supported:false},{version:'33.0.3',extension:false,supported:false},{version:'30.0.0',extension:true,supported:true},{version:'33.0.3',extension:true,supported:true},{version:null,extension:true,supported:false},{version:'unknown',extension:true,supported:false}]){
+  const f=metadataFixture({'/Applications/OBS.app':item}),state=await inspectMacOBSHosts('/Users/fixture',f.read);
+  assert.equal(state.obsDetected,true);assert.equal(state.supportedHost,item.supported);assert.equal(state.extensionPresent,item.extension);assert.deepEqual(f.versionPaths,['/Applications/OBS.app/Contents/Info.plist']);
+ }
+ const empty=metadataFixture({});assert.equal((await inspectMacOBSHosts('/Users/fixture',empty.read)).obsDetected,false);assert.deepEqual(empty.versionPaths,[]);
+});
+test('an incomplete extension is rejected and a modern user Applications host wins over a legacy system host',async()=>{
+ const first=metadataFixture({'/Applications/OBS.app':{version:'33.0.3',extension:true}});first.entries.delete('/Applications/OBS.app/Contents/Library/SystemExtensions/'+OBS_CAMERA_EXTENSION+'.systemextension/Contents/MacOS/'+OBS_CAMERA_EXTENSION);assert.equal((await inspectMacOBSHosts('/Users/fixture',first.read)).supportedHost,false);
+ const both=metadataFixture({'/Applications/OBS.app':{version:'29.1.3',extension:false},'/Users/fixture/Applications/OBS.app':{version:'33.0.3',extension:true}}),state=await inspectMacOBSHosts('/Users/fixture',both.read);assert.equal(state.supportedHost,true);assert.equal(state.appPath,'/Users/fixture/Applications/OBS.app');
+});
+test('legacy, incomplete and unknown hosts offer an explicit upgrade even with stale registered-extension evidence',async()=>{
+ for(const item of [{hostVersion:'29.1.3',extensionPresent:false},{hostVersion:'33.0.3',extensionPresent:false},{hostVersion:null,extensionPresent:true}]){
+  const f=fixture();try{f.setStatus({obsDetected:true,supportedHost:false,cameraRegistration:'registered',...item});f.setRuntime(true);const state=await f.controller.inspect();assert.equal(state.state,'not-installed');assert.match(state.message,/下載新版官方 OBS/);assert.match(macOBSPrimaryLabel(state.details.macOBS),/下載新版官方 OBS/);assert.deepEqual(f.actions,['inspect']);await assert.rejects(f.invoke('setup:open-obs'),/新版官方 OBS/);assert(!f.actions.includes('host'));await f.invoke('setup:activate');assert(f.actions.includes('download'));assert(!f.actions.includes('host'));await f.invoke('setup:activate');assert(f.actions.includes('installer'));assert(!f.actions.includes('host'));}finally{f.controller.dispose();}
+ }
 });

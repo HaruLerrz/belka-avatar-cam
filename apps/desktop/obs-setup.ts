@@ -5,6 +5,7 @@ import { lstat, mkdir, open, rename, rm } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import path from 'node:path';
+import {inspectMacOBSHosts,type MacOBSHostState} from './mac-obs-host.js';
 
 /** Fixed official stable release, checked against GitHub asset digests and release checksums on 2026-12-04. */
 export const OBS_VERSION = '33.0.3';
@@ -18,7 +19,7 @@ export const OBS_INSTALLERS: Readonly<Record<string, OBSInstaller>> = {
   'darwin-x64': { name: 'OBS-Studio-33.0.3-macOS-Intel.dmg', size: 221815078, sha256: '45269723d1265563524cb3d635fe090a0b0e1104e3a2eb02ee5355bd16742903', url: base + 'OBS-Studio-33.0.3-macOS-Intel.dmg' },
 };
 export interface OBSSetupSignature { readonly state: 'verified'; readonly method: 'Windows Authenticode' | 'macOS codesign + Gatekeeper'; readonly publisher: string }
-export interface OBSSetupSnapshot {
+export interface OBSSetupSnapshot extends MacOBSHostState {
   readonly state: 'not-downloaded' | 'checking' | 'downloading' | 'verifying' | 'ready' | 'installer-opened' | 'error' | 'unsupported';
   readonly platform: string;
   readonly arch: string;
@@ -48,7 +49,7 @@ async function digestFile(filename: string): Promise<string> {
 }
 
 /** Does not install, activate, re-register or request camera permissions. */
-async function detectOBS(): Promise<Pick<OBSSetupSnapshot, 'obsDetected' | 'cameraRegistration'>> {
+async function detectOBS(): Promise<MacOBSHostState & Pick<OBSSetupSnapshot,'cameraRegistration'>> {
   if (process.platform === 'win32') {
     const folders = [process.env.ProgramFiles, process.env['ProgramW6432']].filter((folder): folder is string => Boolean(folder));
     const obsDetected = folders.some(folder => existsSync(path.join(folder, 'obs-studio', 'bin', '64bit', 'obs64.exe')));
@@ -56,18 +57,18 @@ async function detectOBS(): Promise<Pick<OBSSetupSnapshot, 'obsDetected' | 'came
     try {
       const { stdout } = await runFile(executable, ['query', 'HKCR\\CLSID\\{A3FCE0F5-3493-419F-958A-ABA1250EC20B}\\InprocServer32', '/ve', '/reg:64'], { windowsHide: true, timeout: 5000, maxBuffer: 16384, encoding: 'utf8' });
       const registered = /REG_(?:EXPAND_)?SZ\s+(.+)/.exec(stdout)?.[1]?.trim();
-      return { obsDetected, cameraRegistration: registered && existsSync(registered.replace(/^"|"$/g, '')) ? 'registered' : 'not-found' };
-    } catch { return { obsDetected, cameraRegistration: 'not-found' }; }
+      return { obsDetected, supportedHost:false,hostVersion:null,extensionPresent:false,cameraRegistration: registered && existsSync(registered.replace(/^"|"$/g, '')) ? 'registered' : 'not-found' };
+    } catch { return { obsDetected, supportedHost:false,hostVersion:null,extensionPresent:false,cameraRegistration: 'not-found' }; }
   }
   if (process.platform === 'darwin') {
-    const obsDetected = ['/Applications/OBS.app', path.join(app.getPath('home'), 'Applications', 'OBS.app')].some(existsSync);
+    const {appPath:_appPath,...host}=await inspectMacOBSHosts(app.getPath('home'));
     try {
       const { stdout } = await runFile('/usr/bin/systemextensionsctl', ['list'], { timeout: 5000, maxBuffer: 65536, encoding: 'utf8' });
       const line = stdout.split('\n').find(value => value.includes('2MMRE5MTB8') && value.includes('com.obsproject.obs-studio.mac-camera-extension'));
-      return { obsDetected, cameraRegistration: line?.includes('[activated enabled]') ? 'registered' : line ? 'approval-required' : 'not-found' };
-    } catch { return { obsDetected, cameraRegistration: 'unknown' }; }
+      return { ...host,cameraRegistration: line?.includes('[activated enabled]') ? 'registered' : line ? 'approval-required' : 'not-found' };
+    } catch { return { ...host,cameraRegistration: 'unknown' }; }
   }
-  return { obsDetected: false, cameraRegistration: 'unknown' };
+  return {obsDetected:false,supportedHost:false,hostVersion:null,extensionPresent:false,cameraRegistration:'unknown'};
 }
 
 async function verifyPublisher(filename: string): Promise<OBSSetupSignature> {
@@ -103,7 +104,7 @@ export function registerOBSSetup(options:OBSSetupOptions):OBSInstallerService {
   let snapshot: OBSSetupSnapshot = {
     state: installer ? 'not-downloaded' : 'unsupported', platform: process.platform, arch: process.arch, version: OBS_VERSION,
     installerName: installer?.name ?? null, receivedBytes: 0, totalBytes: installer?.size ?? 0, sha256: installer?.sha256 ?? null,
-    signature: null, obsDetected: false, cameraRegistration: 'unknown', message: installer ? '第一次使用需安裝 OBS 虛擬鏡頭元件。' : '此平台尚無對應的 OBS 安裝引導。',
+    signature: null, obsDetected: false,supportedHost:false,hostVersion:null,extensionPresent:false, cameraRegistration: 'unknown', message: installer ? '第一次使用需安裝 OBS 虛擬鏡頭元件。' : '此平台尚無對應的 OBS 安裝引導。',
   };
   let active: Promise<OBSSetupSnapshot> | undefined;
   let inspection: Promise<OBSSetupSnapshot> | undefined;
