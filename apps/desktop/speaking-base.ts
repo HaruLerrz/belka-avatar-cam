@@ -7,3 +7,10 @@ export function reusableSpeakingBase(bundle:MotionBundle|undefined,source:Source
  if(bundle.manifest.source.source_id===source.source_id)return bundle;
  return {...bundle,manifest:{...bundle.manifest,source:{...source,canonical:{...source.canonical}}}};
 }
+
+/** Retain the source and four required atlases when upgrading an older optional speaking recipe. */
+export function requiredMotionBase(bundle:MotionBundle):MotionBundle {
+ const {speaking:_speaking,...atlases}=bundle.atlases;
+ const {speaking:_count,...distinctFrames}=bundle.stats.distinctFrames;
+ return {...bundle,manifest:{...bundle.manifest,clips:bundle.manifest.clips.filter(clip=>clip.id!=='speaking')},atlases,stats:{...bundle.stats,distinctFrames}};
+}

@@ -2,7 +2,7 @@
 export type SourcePhotoPreparationReason =
   | 'no-reliable-face' | 'multiple-faces' | 'eyes-too-small' | 'eye-geometry'
   | 'face-too-small' | 'head-tilt' | 'profile-view' | 'cropped-face'
-  | 'source-resolution' | 'subject-separation' | 'transparent-background' | 'expression';
+  | 'source-resolution' | 'subject-separation' | 'transparent-background' | 'expression' | 'framing';
 
 export class SourcePhotoNeedsPreparationError extends Error {
   readonly workflowGoal = 'photo-repair' as const;

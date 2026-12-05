@@ -3,6 +3,7 @@ import { parseRig, type Eye, type Point, type Rig } from 'mesh-avatar';
 import type { RegionId } from './asset-plan';
 import { assessSourceExpression, PhotoExpressionRepairError, type SourceExpressionAssessment } from './source-expression.js';
 import { SourcePhotoNeedsPreparationError } from './source-photo-error.js';
+import { assessSourceFraming } from './source-framing.js';
 export { SourcePhotoNeedsPreparationError, type SourcePhotoPreparationReason } from './source-photo-error.js';
 export { assessSourceExpression, PhotoExpressionRepairError, type SourceExpressionAssessment } from './source-expression.js';
 
@@ -10,6 +11,8 @@ export interface PhotoPreparationOptions {
   faceModelUrl: string;
   segmentationModelUrl: string;
   wasmRoot: string;
+  /** Check the actual 16:9 neural viewport before costly segmentation or inference. */
+  webcamFraming?: boolean;
   onProgress?: (stage: string) => void;
 }
 
@@ -34,25 +37,43 @@ function assertLandmarkData(landmarks: readonly NormalizedLandmark[]): void {
     throw new Error('本機五官座標不合法，請檢查模型後重試，不必重新生成照片。');
 }
 /** Classifies a completed detection only; model loading/runtime errors are deliberately not caught. */
-export function assessDetectedSourceFace(result: SourceFaceDetection): { face: NormalizedLandmark[]; expression: SourceExpressionAssessment } {
+export function assessDetectedSourceFace(result: SourceFaceDetection, framing?: { width: number; height: number }): { face: NormalizedLandmark[]; expression: SourceExpressionAssessment } {
   if (!result || !Array.isArray(result.faceLandmarks) || !Array.isArray(result.faceBlendshapes))
     throw new Error('本機人臉分析結果格式不符，請檢查模型後重試，不必重新生成照片。');
   for (const face of result.faceLandmarks) assertLandmarkData(face);
-  if (result.faceLandmarks.length === 0) throw new SourcePhotoNeedsPreparationError('no-reliable-face', '這張照片沒有找到足以可靠備料的人臉；可保留原圖，讓自己的 AI 準備可辨識同一人的正面中性頭肩照，或改選照片。');
-  if (result.faceLandmarks.length !== 1) throw new SourcePhotoNeedsPreparationError('multiple-faces', '照片中有多張人臉，尚不能確認主要人物；可讓自己的 AI 準備只有本人的正面中性頭肩照，不需要自行裁切。');
+  if (result.faceLandmarks.length === 0) throw new SourcePhotoNeedsPreparationError('no-reliable-face', '這張照片沒有找到足以可靠備料的人臉；可保留原圖，讓自己的 AI 準備同一人物清楚、中性閉嘴、保留房間的普通鏡頭畫面，或改選照片。');
+  if (result.faceLandmarks.length !== 1) throw new SourcePhotoNeedsPreparationError('multiple-faces', '照片中有多張人臉，尚不能確認主要人物；可讓自己的 AI 準備只有本人、人物清楚、中性閉嘴、保留房間的普通鏡頭畫面，不需要自行裁切。');
   const expression = assessSourceExpression(result.faceBlendshapes[0]?.categories ?? []);
   if (expression.requiresRepair) throw new PhotoExpressionRepairError(expression);
+  if (framing) assertNeuralSourceGeometry(result.faceLandmarks[0]!, framing.width, framing.height);
+  if (framing && assessSourceFraming({ ...framing, landmarks: result.faceLandmarks[0]! }).requiresRepair)
+    throw new SourcePhotoNeedsPreparationError('framing', '這張照片轉成鏡頭畫面後，人物會太近、偏上或被裁切。請依下方 3 步，讓自己的 AI 一次整理成較遠、人物偏下、保留房間的普通筆電鏡頭畫面；不需要自行裁切或找背景。');
   return { face: result.faceLandmarks[0]!.map((point: NormalizedLandmark) => ({ ...point })), expression };
 }
-async function detectSourceFace(source: HTMLCanvasElement, vision: Awaited<ReturnType<typeof FilesetResolver.forVisionTasks>>, faceModelUrl: string): Promise<{ face: NormalizedLandmark[]; expression: SourceExpressionAssessment }> {
+/** Same pixel-distance gates as the pinned neural worker, checked before downloading or running it. */
+export function assertNeuralSourceGeometry(landmarks: readonly NormalizedLandmark[], width: number, height: number): void {
+  assertLandmarkData(landmarks);
+  if (!Number.isInteger(width) || !Number.isInteger(height) || width < 2 || height < 2) throw new Error('本機照片尺寸無效，請重新分析。');
+  const distance = (a: number, b: number) => Math.hypot((landmarks[a]!.x-landmarks[b]!.x)*(width-1),(landmarks[a]!.y-landmarks[b]!.y)*(height-1));
+  const mouthWidth=distance(61,291);
+  if(mouthWidth<8)throw new SourcePhotoNeedsPreparationError('face-too-small','嘴部細節太小，尚不能可靠製作動態；請依下方 3 步讓 AI 一次整理清楚的普通鏡頭畫面。');
+  if(distance(13,14)/mouthWidth>.08)throw new SourcePhotoNeedsPreparationError('expression','照片中的嘴巴仍有開口，不適合直接製作閉嘴待機。請依下方 3 步讓 AI 同時整理中性閉嘴表情、較遠構圖與房間背景。');
+  for(const [top,bottom,left,right] of [[159,145,33,133],[386,374,263,362]]){
+    const eyeWidth=distance(left!,right!);
+    if(eyeWidth<6)throw new SourcePhotoNeedsPreparationError('eyes-too-small','眼睛細節太小，尚不能可靠製作動態；請依下方 3 步讓 AI 一次整理清楚的普通鏡頭畫面。');
+    const ratio=distance(top!,bottom!)/eyeWidth;
+    if(!(ratio>.04&&ratio<.7))throw new SourcePhotoNeedsPreparationError('eye-geometry','眼睛開合形狀不適合直接製作動態；請依下方 3 步讓 AI 整理自然睜眼的普通鏡頭畫面。');
+  }
+}
+async function detectSourceFace(source: HTMLCanvasElement, vision: Awaited<ReturnType<typeof FilesetResolver.forVisionTasks>>, faceModelUrl: string, webcamFraming = false): Promise<{ face: NormalizedLandmark[]; expression: SourceExpressionAssessment }> {
   const detector = await FaceLandmarker.createFromOptions(vision, { baseOptions: { modelAssetPath: faceModelUrl, delegate: 'CPU' }, runningMode: 'IMAGE', numFaces: 2, minFaceDetectionConfidence: 0.6, minFacePresenceConfidence: 0.6, outputFaceBlendshapes: true, outputFacialTransformationMatrixes: false });
-  try { return assessDetectedSourceFace(detector.detect(source)); }
+  try { return assessDetectedSourceFace(detector.detect(source), webcamFraming ? { width: source.width, height: source.height } : undefined); }
   finally { detector.close(); }
 }
 /** Recheck cached pixels without rebuilding or replacing the saved rig, source, or generated eye patch. */
-export async function inspectPhotoExpression(source: HTMLCanvasElement, options: Pick<PhotoPreparationOptions, 'faceModelUrl' | 'wasmRoot'>): Promise<SourceExpressionAssessment> {
+export async function inspectPhotoExpression(source: HTMLCanvasElement, options: Pick<PhotoPreparationOptions, 'faceModelUrl' | 'wasmRoot' | 'webcamFraming'>): Promise<SourceExpressionAssessment> {
   const vision = await FilesetResolver.forVisionTasks(options.wasmRoot);
-  return (await detectSourceFace(source, vision, options.faceModelUrl)).expression;
+  return (await detectSourceFace(source, vision, options.faceModelUrl, options.webcamFraming)).expression;
 }
 
 export interface PreparedPhoto {
@@ -98,9 +119,9 @@ export function sampleEyeCurves(opening: readonly Point[]): Pick<Eye, 'x0' | 'x1
   if (opening.length < 3 || opening.some(p => p.length !== 2 || p.some(v => !Number.isFinite(v)))) throw new Error('本機眼睛區域沒有有效座標，請檢查模型後重試，不必重新生成照片。');
   const x0 = Math.min(...opening.map(p => p[0]));
   const x1 = Math.max(...opening.map(p => p[0]));
-  if (x1 - x0 < 6) throw new SourcePhotoNeedsPreparationError('eyes-too-small', '照片中的眼睛太小，尚不能可靠備料；可讓自己的 AI 準備雙眼清楚的正面頭肩照。');
+  if (x1 - x0 < 6) throw new SourcePhotoNeedsPreparationError('eyes-too-small', '照片中的眼睛太小，尚不能可靠備料；可讓自己的 AI 準備雙眼清楚、保留房間的正面畫面。');
   if (Math.max(...opening.map(p => p[1])) - Math.min(...opening.map(p => p[1])) < (x1 - x0) * 0.02)
-    throw new SourcePhotoNeedsPreparationError('eye-geometry', '眼睛開合或眼區形狀無法確認；可讓自己的 AI 準備雙眼自然睜開、沒有遮擋的中性頭肩照。');
+    throw new SourcePhotoNeedsPreparationError('eye-geometry', '眼睛開合或眼區形狀無法確認；可讓自己的 AI 準備雙眼自然睜開、沒有遮擋的中性普通鏡頭畫面。');
   const top: number[] = [], bot: number[] = [];
   for (let i = 0; i < EYE_SAMPLES; i++) {
     const x = mix(x0, x1, clamp(i / (EYE_SAMPLES - 1), 0.0001, 0.9999));
@@ -109,7 +130,7 @@ export function sampleEyeCurves(opening: readonly Point[]): Pick<Eye, 'x0' | 'x1
       const a = opening[j]!, b = opening[(j + 1) % opening.length]!;
       if (a[0] !== b[0] && x >= Math.min(a[0], b[0]) && x <= Math.max(a[0], b[0])) ys.push(mix(a[1], b[1], (x - a[0]) / (b[0] - a[0])));
     }
-    if (ys.length < 2) throw new SourcePhotoNeedsPreparationError('eye-geometry', '眼區形狀無法確認；可讓自己的 AI 準備雙眼清楚、較正面的中性頭肩照。');
+    if (ys.length < 2) throw new SourcePhotoNeedsPreparationError('eye-geometry', '眼區形狀無法確認；可讓自己的 AI 準備雙眼清楚、較正面的中性普通鏡頭畫面。');
     top.push(Math.min(...ys)); bot.push(Math.max(...ys));
   }
   // The corner samples close exactly, as required by the runtime's clipping shader.
@@ -127,7 +148,7 @@ export function landmarksToRig(landmarks: readonly NormalizedLandmark[], width: 
   assertLandmarkData(landmarks);
   const visible = [...EYE_CONTOURS.flat(), ...FACE_OVAL, 61, 291, 13, 14];
   if (visible.some(index => landmarks[index]!.x < -0.03 || landmarks[index]!.x > 1.03 || landmarks[index]!.y < -0.03 || landmarks[index]!.y > 1.03))
-    throw new SourcePhotoNeedsPreparationError('cropped-face', '照片中的頭部或五官超出畫面，尚不能可靠備料；可讓自己的 AI 自動整理完整頭肩構圖，不必自行裁圖。');
+    throw new SourcePhotoNeedsPreparationError('cropped-face', '照片中的頭部或五官超出畫面，尚不能可靠備料；可讓自己的 AI 自動整理完整人物與房間構圖，不必自行裁圖。');
   const p = (index: number): Point => {
     const value = landmarks[index]!;
     if (!Number.isFinite(value.x) || !Number.isFinite(value.y)) throw new Error('五官座標不合法，請重試。');
@@ -141,17 +162,17 @@ export function landmarksToRig(landmarks: readonly NormalizedLandmark[], width: 
   }).sort((a, b) => a.x0 - b.x0);
   const oval = FACE_OVAL.map(p), faceBox = bounds(oval, width, height);
   const [fx, fy, fw, fh] = faceBox, cx = fx + fw / 2, cy = fy + fh / 2;
-  if (fw < width * 0.12 || fh < 100) throw new SourcePhotoNeedsPreparationError('face-too-small', '照片中的臉部佔比太小；可讓自己的 AI 準備可辨識同一人的正面中性頭肩照，由工具處理構圖。');
+  if (fw < width * 0.12 || fh < 100) throw new SourcePhotoNeedsPreparationError('face-too-small', '照片中的臉部佔比太小；可讓自己的 AI 準備同一人物清楚、中性閉嘴、保留房間的普通鏡頭畫面，由工具處理構圖。');
   const eyeCenters = eyes.map(e => mean(e.opening));
   const roll = Math.abs(Math.atan2(eyeCenters[1]![1] - eyeCenters[0]![1], eyeCenters[1]![0] - eyeCenters[0]![0]));
-  if (roll > 0.28) throw new SourcePhotoNeedsPreparationError('head-tilt', '照片頭部傾斜較大；可讓自己的 AI 調整為自然直立的正面頭肩照，不必自行轉正或修圖。');
+  if (roll > 0.28) throw new SourcePhotoNeedsPreparationError('head-tilt', '照片頭部傾斜較大；可讓自己的 AI 調整為自然直立、保留房間的正面畫面，不必自行轉正或修圖。');
   const mouthLeft = p(61), mouthRight = p(291), mouthCenter = mean([p(13), p(14)]), nose = p(1);
   const eyeSpan = Math.hypot(eyeCenters[1]![0] - eyeCenters[0]![0], eyeCenters[1]![1] - eyeCenters[0]![1]);
   const eyeWidths = eyes.map(eye => eye.x1 - eye.x0);
   const eyeMidpoint = mean(eyeCenters);
   // Strong finite projection asymmetry is guidance, not a certified pose or occlusion detector.
   if (eyeSpan < 1 || Math.min(...eyeWidths) / Math.max(...eyeWidths) < 0.45 || Math.abs(nose[0] - eyeMidpoint[0]) / eyeSpan > 0.65)
-    throw new SourcePhotoNeedsPreparationError('profile-view', '這張照片的側面朝向或五官透視不適合直接備料；可讓自己的 AI 準備可辨識同一人的正面中性頭肩照，補齊看不到的細節後仍須本人預覽確認。');
+    throw new SourcePhotoNeedsPreparationError('profile-view', '這張照片的側面朝向或五官透視不適合直接備料；可讓自己的 AI 準備同一人物清楚、中性閉嘴、保留房間的普通鏡頭畫面，補齊看不到的細節後仍須本人預覽確認。');
   const eyeArea = (index: number) => { const center = eyeCenters[index]!; return ellipse(center[0], center[1], fw * 0.16, fh * 0.12); };
   const scale = Math.max(0.5, height / 960);
   const chestY = Math.min(height - 2, fy + fh * 1.45), neckY = Math.min(height - 3, fy + fh * 1.1);
@@ -262,11 +283,11 @@ export function assertPersonCoverage(coverage: number): void {
 export async function preparePhoto(source: HTMLCanvasElement, options: PhotoPreparationOptions): Promise<PreparedPhoto> {
   const width = source.width, height = source.height;
   if (!Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1 || width > 2048 || height > 2048) throw new Error('本機照片整理尺寸不合法，請重新載入照片，不必自行縮放或生成圖片。');
-  if (width < 128 || height < 128) throw new SourcePhotoNeedsPreparationError('source-resolution', '這張照片解析度不足以直接備料；可讓自己的 AI 準備清楚、可辨識同一人的正面中性頭肩照，或改選較清楚的照片。');
+  if (width < 128 || height < 128) throw new SourcePhotoNeedsPreparationError('source-resolution', '這張照片解析度不足以直接備料；可讓自己的 AI 準備清楚、同一人物、中性閉嘴、保留房間的普通鏡頭畫面，或改選較清楚的照片。');
   const original = context(source).getImageData(0, 0, width, height);
   options.onProgress?.('正在定位照片中的五官…');
   const vision = await FilesetResolver.forVisionTasks(options.wasmRoot);
-  const detected = await detectSourceFace(source, vision, options.faceModelUrl);
+  const detected = await detectSourceFace(source, vision, options.faceModelUrl, options.webcamFraming);
   const rig = landmarksToRig(detected.face, width, height);
   options.onProgress?.('正在分離人物與背景…');
   const segmenter = await ImageSegmenter.createFromOptions(vision, { baseOptions: { modelAssetPath: options.segmentationModelUrl, delegate: 'CPU' }, runningMode: 'IMAGE', outputCategoryMask: false, outputConfidenceMasks: true });

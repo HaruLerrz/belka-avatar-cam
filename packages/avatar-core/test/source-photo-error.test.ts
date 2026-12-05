@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { assessDetectedSourceFace, assertPersonCoverage, landmarksToRig, sampleEyeCurves, SourcePhotoNeedsPreparationError, PhotoExpressionRepairError } from '../src/photo-preparation.js';
+import { assessDetectedSourceFace, assertNeuralSourceGeometry, assertPersonCoverage, landmarksToRig, sampleEyeCurves, SourcePhotoNeedsPreparationError, PhotoExpressionRepairError } from '../src/photo-preparation.js';
 
 const categories = (smile = 0.02) => [
   { categoryName: 'mouthSmileLeft', score: smile }, { categoryName: 'mouthSmileRight', score: smile }, { categoryName: 'jawOpen', score: 0.02 },
@@ -70,4 +70,30 @@ test('finite unsuitable subject coverage offers source preparation and corrupt m
   assert.doesNotThrow(() => assertPersonCoverage(0.5));
   for (const value of [0.01, 0.995]) assert.throws(() => assertPersonCoverage(value), needs('subject-separation'));
   for (const value of [NaN, Infinity, -0.1, 1.1]) assert.throws(() => assertPersonCoverage(value), technical);
+});
+
+
+function neuralFace(){
+ const points=face();
+ for(const [i,x,y] of [[33,.32,.36],[133,.42,.36],[159,.37,.35],[145,.37,.37],[263,.58,.36],[362,.68,.36],[386,.63,.35],[374,.63,.37]] as const)points[i]={x,y,z:0,visibility:1};
+ return points;
+}
+
+test('camera flow rejects a source that only appears distant before portrait crop; generic rig geometry stays usable', () => {
+  const input = {faceLandmarks:[neuralFace()],faceBlendshapes:[{categories:categories()}]}, before = structuredClone(input);
+  assert.doesNotThrow(() => assessDetectedSourceFace(input));
+  assert.throws(() => assessDetectedSourceFace(input, {width:640,height:960}), needs('framing'));
+  assert.deepEqual(input,before);
+  const farther = neuralFace().map(p => ({...p,x:.52+(p.x-.5)*.43,y:.59+(p.y-.4)*.65}));
+  assert.doesNotThrow(() => assessDetectedSourceFace({faceLandmarks:[farther],faceBlendshapes:[{categories:categories()}]}, {width:1280,height:720}));
+});
+
+
+test('a low jaw score cannot bypass the neural worker pixel mouth gate',()=>{
+ const open=neuralFace();open[14]={...open[14]!,y:.57};
+ assert.doesNotThrow(()=>assessDetectedSourceFace({faceLandmarks:[open],faceBlendshapes:[{categories:categories()}]}));
+ assert.throws(()=>assertNeuralSourceGeometry(open,640,360),needs('expression'));
+ assert.doesNotThrow(()=>assertNeuralSourceGeometry(neuralFace(),640,360));
+ const closed=neuralFace();closed[159]={...closed[145]!};assert.throws(()=>assertNeuralSourceGeometry(closed,640,360),needs('eye-geometry'));
+ const malformed=neuralFace();malformed[14]={...malformed[14]!,x:NaN};assert.throws(()=>assertNeuralSourceGeometry(malformed,640,360),technical);
 });
