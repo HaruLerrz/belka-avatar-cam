@@ -1,3 +1,5 @@
+> 此文件保留先前候選的歷史證據；最新8ebee20返修及封裝見[原生720p驗證](verification-dev6-native720.md)。
+
 # Mac dev.6 83ee00fd833b 首測候選
 
 兩個架構已有完整 ZIP，位於本機 `release/macOS`，沒有包入大型 Python／Torch／模型。**這是已完成結構檢查的首測候選；沒有 Mac 實機，因此 Finder／Gatekeeper、CPU 人物生成、CMIO 送幀及 Webex 均未驗收。** 一般人操作以 [Mac 指南](mac-candidate-guide.zh-TW.md)為準。

@@ -2,9 +2,11 @@
 
 用本人照片製作小幅人物動態，再透過虛擬鏡頭交給 Webex。平常用鍵盤控制點頭與左右注視，Belka 日常播放不開啟實體攝影機或麥克風。Windows 使用自有鏡頭、不需 OBS；Mac 候選路線需要一次官方 OBS host 設定，之後可關閉 OBS。
 
+目前最新返修為 **8ebee20a7172**，修正頭眼方向、低FPS眨眼與320p放大；[新版本證據與完整包SHA](docs/verification-dev6-native720.md)。既有照片更新一次人物動態即可沿用本機元件。
+
 ## 1. 先看這裡
 
-目前版本為 **0.1.0-dev.6，Windows 11 x64 安裝候選＋Mac 雙架構首測候選**：可選安裝位置，程式、模型、照片與設定都放在同一資料夾，主程式不需反安裝器。系統鏡頭另由小型管理程式提供安裝／修復與移除；該系統流程仍待真實 Windows 移除驗收。Mac Apple Silicon／Intel各有159.34／163.80MB的完整ZIP，一般操作見 [Mac 首次使用指南](docs/mac-candidate-guide.zh-TW.md)，尚未完成 Mac 啟動、模型生成或 Webex 真機驗收，**不是已驗證的 Mac 正式交付版**。
+目前版本為 **0.1.0-dev.6，Windows 11 x64 安裝候選＋Mac 雙架構首測候選**：可選安裝位置，程式、模型、照片與設定都放在同一資料夾，主程式不需反安裝器。系統鏡頭另由小型管理程式提供安裝／修復與移除；該系統流程仍待真實 Windows 移除驗收。Mac Apple Silicon／Intel各有159.43／163.88MB的完整ZIP，一般操作見 [Mac 首次使用指南](docs/mac-candidate-guide.zh-TW.md)，尚未完成 Mac 啟動、模型生成或 Webex 真機驗收，**不是已驗證的 Mac 正式交付版**。
 
 一般使用者依平台看 [Windows 使用指南](docs/windows-dev6-guide.zh-TW.md)或 [Mac 首次使用指南](docs/mac-candidate-guide.zh-TW.md)；各版驗證範圍見下方文件。安裝與照片準備都由介面完成，不需要自行安裝 Python、Node.js、處理命令列或編輯 JSON。
 
@@ -18,14 +20,14 @@
 
 日常流程只需要照片；實拍影片不是必要素材，也不會拿個人影片當出貨動作。選照片後只會先做讀取與分析，大型人物動態運算由使用者按下按鈕後開始。顯示原照時尚未完成動態，也不能開始輸出。側面或去背照片能先匯入，仍可能需要 AI 整理人物與背景。
 
-待機維持中性閉嘴，不自動擺頭或左右掃視，只有稀疏短眨眼；控制包含點頭、看左邊、看右邊、回到待機，以及手動開始／停止說話。說話嘴型由本機人像模型準備，不開麥克風、沒有聲音同步；再按 5 或按 4／其他動作可停止。預設畫面為 320×180，每次開始輸出會在 4–8 FPS 內獨立選取更新率；不同使用者不必共用同一 FPS。生成的人物、眼睛與動作仍須本人預覽確認。
+待機維持中性閉嘴、長段安靜，偶爾短眨眼及極小頭部調整，不持續擺頭或左右掃視；控制包含點頭、看左邊、看右邊、回到待機，以及手動開始／停止說話。說話嘴型由本機人像模型準備，不開麥克風、沒有聲音同步；再按 5 或按 4／其他動作可停止。預設保留原生 1280×720 細節並加入輕微數位雜訊，每次開始輸出會在 4–8 FPS 內獨立選取更新率；不同使用者不必共用同一 FPS。生成的人物、眼睛與動作仍須本人預覽確認。
 
 ## 3. 下載量、時間與費用
 
 | 項目 | dev.6 的安排 |
 | --- | --- |
-| Windows 主程式 | 197,047,866 bytes（約197MB） |
-| Mac 主程式 | Apple Silicon 159,344,230 bytes；Intel 163,799,939 bytes |
+| Windows 主程式 | 197,293,064 bytes（約197MB） |
+| Mac 主程式 | Apple Silicon 159,428,510 bytes；Intel 163,884,211 bytes |
 | Windows CPU 全新安裝下載 | **789,711,373 bytes，約 790 MB** |
 | Windows CPU 安裝後／安裝時預留 | 約 1.40 GB／2.19 GB |
 | Windows NVIDIA GPU 全新安裝下載 | **3,284,885,731 bytes，約 3.28 GB** |
@@ -46,7 +48,7 @@ MB／GB 採十進位計算。每份主程式硬上限200MB，依平台只拿一�
 
 Windows 原生鏡頭曾完成系統接收端及 Webex 個人預覽的歷史檢查，詳見 [原生驗證紀錄](docs/verification-native-2026-12-04.md)。這些紀錄不代表 dev.6 新安裝包、完整本人照片流程或自然度已完成驗收。Mac 候選改用官方預編譯 OBS Camera Extension 與 pyvirtualcam，不必編譯自有 camera producer；Belka App 仍未簽章或公證，Gatekeeper、Finder、CPU 生成與 Webex 都待真機。Windows 10 與 Windows ARM 亦未列入本版交付範圍。
 
-兩平台各自的build身份、SHA及驗證範圍見 [Windows紀錄](docs/verification-dev6.md)／[Mac紀錄](docs/verification-macos-candidate.md)；只下載自己平台那一份，首次大型元件另由程式揭露及安裝。
+兩平台各自的build身份、SHA及驗證範圍見 [Windows與本輪整合紀錄](docs/verification-dev6-native720.md)／[Mac紀錄](docs/verification-macos-candidate.md)；只下載自己平台那一份，首次大型元件另由程式揭露及安裝。
 
 ## 5. 開發與建置
 
