@@ -15,7 +15,7 @@ test('optional seventh camera-eye clip attaches to exact head atlas, retains all
  for(const file of motionBundleFiles(old).filter(f=>f.name!=='motion.json'))assert.deepEqual(motionBundleFiles(b).find(x=>x.name===file.name)!.bytes,file.bytes);
  assert.equal(b.stats.decodedBytes,old.stats.decodedBytes+32*12*16*4);assert.equal(b.stats.distinctFrames['look-camera'],15);
  assert.deepEqual(importMotionBundle(motionBundleFiles(b),{decodePng:f.decode}),b);assert.deepEqual(importMotionBundle([{name:'camera.zip',bytes:zipSync(Object.fromEntries(f.fullFiles().map(x=>[x.name,x.bytes])))}],{decodePng:f.decode}),b);
- assert.equal(MOTION_BUNDLE_LIMITS.files,10);assert.equal(MOTION_BUNDLE_LIMITS.compressedBytes,32*1024*1024);assert.equal(MOTION_BUNDLE_LIMITS.decodedBytes,96*1024*1024);
+ assert.equal(MOTION_BUNDLE_LIMITS.files,12);assert.equal(MOTION_BUNDLE_LIMITS.compressedBytes,32*1024*1024);assert.equal(MOTION_BUNDLE_LIMITS.decodedBytes,96*1024*1024);
 });
 
 test('head and eye patch native composition changes only eye rectangle, with exact neutral endpoints',()=>{
