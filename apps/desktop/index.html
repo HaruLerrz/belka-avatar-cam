@@ -139,6 +139,9 @@
 </section>
 <section class="panel">
   <h2>動作與說話嘴型</h2>
+  <div class="button-row"><button id="open-controller">開啟小控制窗</button><button id="prepare-directions" hidden>補上上下與斜向控制</button></div>
+  <p class="muted">小控制窗可置頂，用滑鼠或方向鍵調整視線。啟用全域快捷鍵後，Ctrl／⌘ + Alt + 0 可開關小窗。</p>
+  <p id="direction-status" role="status" aria-live="polite"></p><div id="direction-progress-slot" class="progress-slot"></div>
   <div id="actions" class="actions">
     <button data-action="nod" disabled>點頭 <kbd>1</kbd></button>
     <button data-action="look-left" disabled>向左看（你的左側） <kbd>2</kbd></button>
@@ -161,7 +164,7 @@
   <summary>畫質與畫面更新速度</summary>
   <div class="settings-grid">
     <label>畫質<select id="quality"><option value="economy">節省資源 · 320 × 180 · 4–8 FPS</option><option value="standard">標準輸出 · 640 × 360 · 6–11 FPS</option><option value="clear" selected>原生 720p · 4–8 FPS</option></select></label>
-    <label>鏡頭質感<select id="camera-texture"><option value="off">關閉 · 原畫面</option><option value="standard" selected>標準 · 數位鏡頭質感</option><option value="strong">較強 · 更明顯的鏡頭顆粒</option></select></label>
+    <label>鏡頭質感<select id="camera-texture"><option value="off">關閉 · 原畫面</option><option value="webcam" selected>舊筆電鏡頭 · 柔化、彩噪與壓縮感</option><option value="standard">輕微 · 數位雜訊</option><option value="strong">較強 · 更明顯的鏡頭顆粒</option></select></label>
     <label>影像緩衝<select id="buffer"><option value="0">關閉 · 0 ms</option><option value="100">100 ms</option><option value="200">200 ms</option></select></label>
     <label>畫面更新率下限（FPS）<input id="fps-min" type="number" min="4" max="24" value="4"></label>
     <label>畫面更新率上限（FPS）<input id="fps-max" type="number" min="4" max="24" value="8"></label>

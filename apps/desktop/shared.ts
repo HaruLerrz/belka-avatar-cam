@@ -1,3 +1,4 @@
+import type {AimTransition} from '../../packages/avatar-core/src/aim-control.js';
 import type { MotionBundle } from '../../packages/avatar-core/src/motion-bundle.js';
 import type { Rig } from 'mesh-avatar';
 import type { PhotoRegion } from '../../packages/avatar-core/src/photo-preparation.js';
@@ -25,15 +26,15 @@ export type Quality='economy'|'standard'|'clear';
 export const DEFAULT_QUALITY:Quality='clear';
 export const MIN_OUTPUT_FPS=4,MAX_OUTPUT_FPS=24;
 export const PRESETS={economy:{width:320,height:180,fps:6,min:4,max:8},standard:{width:640,height:360,fps:8,min:6,max:11},clear:{width:1280,height:720,fps:6,min:4,max:8}} as const;
-export type CameraTexture='off'|'standard'|'strong';
+export type CameraTexture='off'|'standard'|'strong'|'webcam';
 export interface OutputSettings {quality:Quality;bufferMs:0|100|200;fpsMin:number;fpsMax:number;cameraTexture?:CameraTexture;blinkEnabled?:boolean}
-export const DEFAULT_OUTPUT_SETTINGS:Readonly<OutputSettings>=Object.freeze({quality:DEFAULT_QUALITY,bufferMs:0,cameraTexture:'standard',blinkEnabled:true,fpsMin:PRESETS[DEFAULT_QUALITY].min,fpsMax:PRESETS[DEFAULT_QUALITY].max});
+export const DEFAULT_OUTPUT_SETTINGS:Readonly<OutputSettings>=Object.freeze({quality:DEFAULT_QUALITY,bufferMs:0,cameraTexture:'webcam',blinkEnabled:true,fpsMin:PRESETS[DEFAULT_QUALITY].min,fpsMax:PRESETS[DEFAULT_QUALITY].max});
 export function validateOutputSettings(value:OutputSettings):OutputSettings{
  if(!value||!Object.hasOwn(PRESETS,value.quality)||![0,100,200].includes(value.bufferMs))throw new Error('請選擇有效的畫質與影像緩衝。');
  if(!Number.isInteger(value.fpsMin)||!Number.isInteger(value.fpsMax)||value.fpsMin<MIN_OUTPUT_FPS||value.fpsMax>MAX_OUTPUT_FPS||value.fpsMin>value.fpsMax)throw new Error('更新率範圍須介於 4–24 FPS，且下限不可超過上限。');
- if(value.cameraTexture!==undefined&&!['off','standard','strong'].includes(value.cameraTexture))throw new Error('請選擇關閉、標準或明顯的鏡頭質感。');
+ if(value.cameraTexture!==undefined&&!['off','standard','strong','webcam'].includes(value.cameraTexture))throw new Error('請選擇原畫面、鏡頭雜訊或舊筆電鏡頭。');
  if(value.blinkEnabled!==undefined&&typeof value.blinkEnabled!=='boolean')throw new Error('眨眼設定無效。');
- return {quality:value.quality,bufferMs:value.bufferMs,fpsMin:value.fpsMin,fpsMax:value.fpsMax,cameraTexture:value.cameraTexture??'standard',blinkEnabled:value.blinkEnabled??true};
+ return {quality:value.quality,bufferMs:value.bufferMs,fpsMin:value.fpsMin,fpsMax:value.fpsMax,cameraTexture:value.cameraTexture??'webcam',blinkEnabled:value.blinkEnabled??true};
 }
 /** A stable pre-output preview rate within the user's range; output chooses independently on each start. */
 export function previewConfiguration(value:OutputSettings):{width:number;height:number;fps:number}{
@@ -75,7 +76,13 @@ export interface AccelerationSnapshot {deviceName:string|null;selection:Accelera
 export interface ComponentSnapshot {ready:boolean;plan:import('./component-installation.js').ComponentPlan;reason?:string}
 export interface ComponentStorageSnapshot {supported:boolean;totalBytes:number;items:readonly {mode:'cpu'|'cuda';bytes:number;logicalBytes?:number;removable:boolean;reason?:string}[]}
 export interface ComponentStorageProgress {phase:'checking'|'removing';completedBytes:number;totalBytes:number}
+export interface ControllerState {revision:number;session:string|null;aim:AimTransition|null;speakingSince:number|null;lastAction:{name:Action;atSeconds:number}|null;ready:boolean;lookControl:boolean;busy:boolean;pinned:boolean;visible:boolean;output:OutputStatus['state'];shortcutLabel:string;shortcutAvailable:boolean;motionEpoch:number;buildHash:string}
+export interface ControllerBridge {
+ state():Promise<ControllerState>;clock():Promise<number>;setAim(x:number,y:number,session:string):Promise<ControllerState>;holdDirection(x:number,y:number,session:string):Promise<ControllerState>;release(session:string):Promise<ControllerState>;keepAlive(session:string):void;
+ setPinned(pinned:boolean):Promise<ControllerState>;action(action:Action):Promise<ControllerState>;setTalking(talking:boolean):Promise<ControllerState>;close():Promise<void>;prepareDirections():Promise<void>;onState(listener:(state:ControllerState)=>void):()=>void;
+}
 export interface BelkaBridge {
+ openController():Promise<ControllerState>;controllerState():Promise<ControllerState>;onAim(listener:(aim:AimTransition)=>void):()=>void;onControllerState(listener:(state:ControllerState)=>void):()=>void;onLookControlRequest(listener:()=>void):()=>void;prepareLookControl(input:MotionPreparationInput):Promise<MotionBundle>;
  componentStorage():Promise<ComponentStorageSnapshot>;releaseComponents(target:'unused'|'all'):Promise<{removedBytes:number}>;onComponentStorageProgress(listener:(progress:ComponentStorageProgress)=>void):()=>void;
  storageLocation():Promise<StorageLocation>;openStorageFolder(target:'app'|'data'):Promise<void>;manageCamera():Promise<SetupSnapshot>;
  accelerationStatus():Promise<AccelerationSnapshot>;setAcceleration(mode:AccelerationMode):Promise<AccelerationSnapshot>;
@@ -87,9 +94,9 @@ export interface BelkaBridge {
  action(action:Action):void;onAction(listener:(action:Action,atSeconds:number)=>void):()=>void;
  onMotionEpoch(listener:(atSeconds:number,speakingSince?:number|null)=>void):()=>void;
  onOutputStatus(listener:(status:OutputStatus)=>void):()=>void;configureShortcuts(mapping:Record<Action,string>|null):Promise<string[]>;
- setupStatus():Promise<SetupSnapshot>;launchSetup():Promise<SetupSnapshot>;openOBSHost():Promise<SetupSnapshot>;openCameraSettings():Promise<SetupSnapshot>;cancelCameraSetup():Promise<SetupSnapshot>;onSetupProgress(listener:(snapshot:SetupSnapshot)=>void):()=>void;getOutputDocument():Promise<{document:AvatarDocument;settings:OutputSettings;fps:number;motionEpoch:number;speakingSince:number|null}>;
+ setupStatus():Promise<SetupSnapshot>;launchSetup():Promise<SetupSnapshot>;openOBSHost():Promise<SetupSnapshot>;openCameraSettings():Promise<SetupSnapshot>;cancelCameraSetup():Promise<SetupSnapshot>;onSetupProgress(listener:(snapshot:SetupSnapshot)=>void):()=>void;getOutputDocument():Promise<{document:AvatarDocument;settings:OutputSettings;fps:number;motionEpoch:number;speakingSince:number|null;aim?:AimTransition|null}>;
  outputReady():void;outputError(message:string):void;
  reportAssetIssue(issue:'generated-alignment'|'closed-eyes-not-closed'):Promise<string>;getAssetInstructions():Promise<string>;copyInstructions():Promise<void>;exportWorkPackage():Promise<string|null>;importWorkPackage():Promise<GeneratedInputs|null>;
  importAssetFiles(files:readonly{name:string;bytes:Uint8Array}[]):Promise<GeneratedInputs>;
 }
-declare global {interface Window{belka:BelkaBridge}}
+declare global {interface Window{belka:BelkaBridge;remote:ControllerBridge}}
