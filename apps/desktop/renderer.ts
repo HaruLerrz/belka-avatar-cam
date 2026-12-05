@@ -1,7 +1,6 @@
 import {isMacOBSGuideState,macCameraApprovalLocation,macOBSPrimaryLabel,emptyMacCameraEvidence,nextMacCameraEvidence,type MacOBSGuideState} from './mac-obs-guide.js';
 import {createClipPlayer,hasSpeaking,type ClipPlayer} from '../../packages/avatar-core/src/clip-player.js';
 import {CcdSensor} from '../../packages/avatar-core/src/ccd-sensor.js';
-import {WebcamSensor} from '../../packages/avatar-core/src/webcam-sensor.js';
 import {hasCurrentCameraMotion} from '../../packages/avatar-core/src/motion-clips.js';
 import type {MotionBundle} from '../../packages/avatar-core/src/motion-bundle.js';
 import {createMeshAvatar,type MeshAvatar} from 'mesh-avatar';
@@ -37,6 +36,7 @@ let setupCanInstall=false,setupCanManage=false,repairBusy=false,aiInstructionsRe
 let accelerationChanging=false;
 let accelerationInfo:import('./shared.js').AccelerationSnapshot|undefined;
 let componentWorkflowPending=false;
+let componentsReleasing=false;let componentStorageInfo:Awaited<ReturnType<typeof window.belka.componentStorage>>|undefined;
 let componentsInstalling=false,componentsReady=false,componentPlan:import('./component-installation.js').ComponentPlan|undefined;
 let shortcutMapping=restoreShortcutMapping(null);
 let preparing=false,preparationFinalizing=false,hasSource=false,preparationToken=0,outputState:OutputStatus['state']='stopped',paused=false,frameRate:number=PRESETS[DEFAULT_OUTPUT_SETTINGS.quality].fps;
@@ -49,24 +49,24 @@ let engine:MeshAvatar|undefined,timer:ReturnType<typeof setInterval>|undefined,m
 const stage=element<HTMLCanvasElement>('preview'),stageContext=context(stage);
 const sensorCanvas=document.createElement('canvas');sensorCanvas.width=320;sensorCanvas.height=180;
 const sensorContext=sensorCanvas.getContext('2d',{willReadFrequently:true})!;
-const sensorPixels=new ImageData(320,180);let webcamSensor:WebcamSensor|undefined;
+const sensorPixels=new ImageData(320,180);let legacyCcd:CcdSensor|undefined;let cameraTexture:'off'|'standard'|'strong'='standard';let naturalBlinkEnabled=true;
 const nativeCanvas=document.createElement('canvas');nativeCanvas.width=1280;nativeCanvas.height=720;const nativeContext=nativeCanvas.getContext('2d',{willReadFrequently:true})!;let nativeNeutral:HTMLImageElement|undefined,nativeCcd:CcdSensor|undefined,nativePixels:ImageData|undefined,nativeRaw:ImageData|undefined,nativeFrameKey='';
 const runtimeCanvas=document.createElement('canvas');runtimeCanvas.className='runtime-canvas';runtimeCanvas.setAttribute('aria-hidden','true');document.body.append(runtimeCanvas);
 const cutout=document.createElement('canvas'),cut=context(cutout);
 let lastTick=now(),sourceImage:HTMLImageElement|undefined,maskImage:HTMLImageElement|undefined,closedPatch:HTMLCanvasElement|undefined;
 const labels:Record<Action,string>={nod:'點頭','look-left':'向左看（你的左側）','look-right':'向右看（你的右側）',neutral:'回到待機',talk:'說話／停止說話'};
-function dispose():void{if(timer)clearInterval(timer);timer=undefined;engine?.destroy();engine=undefined;motion=undefined;clipPlayer=undefined;clipImages={};webcamSensor=undefined;nativeNeutral=undefined;nativeCcd=undefined;nativePixels=undefined;nativeRaw=undefined;nativeFrameKey='';releaseUrls?.();releaseUrls=undefined;sourceImage=undefined;maskImage=undefined;closedPatch=undefined;}
+function dispose():void{if(timer)clearInterval(timer);timer=undefined;engine?.destroy();engine=undefined;motion=undefined;clipPlayer=undefined;clipImages={};legacyCcd=undefined;nativeNeutral=undefined;nativeCcd=undefined;nativePixels=undefined;nativeRaw=undefined;nativeFrameKey='';releaseUrls?.();releaseUrls=undefined;sourceImage=undefined;maskImage=undefined;closedPatch=undefined;}
 function draw():void{
  if(paused)return;
- if(clipPlayer&&nativeNeutral&&nativeCcd&&nativePixels){
+ if(clipPlayer&&nativeNeutral&&nativePixels){
   const t=now(),frame=clipPlayer.sample(t),atlas=clipImages[frame.clipId],r=frame.sourceRect,destination=frame.destinationRect;if(!atlas||!destination)return;const key=frame.clipId+':'+frame.frameIndex;
   if(nativeFrameKey!==key||!nativeRaw){nativeContext.globalCompositeOperation='copy';nativeContext.drawImage(nativeNeutral,0,0);nativeContext.globalCompositeOperation='source-over';nativeContext.drawImage(atlas,r.x,r.y,r.width,r.height,destination.x,destination.y,destination.width,destination.height);nativeRaw=nativeContext.getImageData(0,0,1280,720);nativeFrameKey=key;}
-  const contentTick=Math.floor(Math.max(0,t-clipEpoch)*frameRate+1e-8);nativePixels.data.set(nativeCcd.process(nativeRaw.data,contentTick/frameRate));
+  const contentTick=Math.floor(Math.max(0,t-clipEpoch)*frameRate+1e-8);nativePixels.data.set(nativeCcd?nativeCcd.process(nativeRaw.data,contentTick/frameRate):nativeRaw.data);
   if(stage.width===1280&&stage.height===720)stageContext.putImageData(nativePixels,0,0);else{nativeContext.putImageData(nativePixels,0,0);stageContext.globalCompositeOperation='copy';stageContext.imageSmoothingEnabled=true;stageContext.imageSmoothingQuality='high';stageContext.drawImage(nativeCanvas,0,0,stage.width,stage.height);}return;
  }
- if(clipPlayer&&webcamSensor){const t=now(),frame=clipPlayer.sample(t),atlas=clipImages[frame.clipId];if(!atlas)return;const r=frame.sourceRect;
+ if(clipPlayer&&!nativeNeutral){const t=now(),frame=clipPlayer.sample(t),atlas=clipImages[frame.clipId];if(!atlas)return;const r=frame.sourceRect;
   sensorContext.globalCompositeOperation='source-over';sensorContext.fillStyle='#101111';sensorContext.fillRect(0,0,320,180);sensorContext.drawImage(atlas,r.x,r.y,r.width,r.height,0,0,320,180);
-  sensorPixels.data.set(webcamSensor.process(sensorContext.getImageData(0,0,320,180).data,Math.max(0,t-clipEpoch)));sensorContext.putImageData(sensorPixels,0,0);
+  const raw=sensorContext.getImageData(0,0,320,180).data,contentTick=Math.floor(Math.max(0,t-clipEpoch)*frameRate+1e-8);sensorPixels.data.set(legacyCcd?legacyCcd.process(raw,contentTick/frameRate):raw);sensorContext.putImageData(sensorPixels,0,0);
   if(stage.width===320&&stage.height===180)stageContext.putImageData(sensorPixels,0,0);
   else{stageContext.globalCompositeOperation='source-over';stageContext.imageSmoothingEnabled=true;stageContext.imageSmoothingQuality='low';stageContext.drawImage(sensorCanvas,0,0,stage.width,stage.height);}return;}
  if(!engine||!motion||!sourceImage||!maskImage||paused||currentDocument?.kind==='clips')return;
@@ -87,7 +87,15 @@ function draw():void{
 const sceneCanvas=document.createElement('canvas'),sceneContext=context(sceneCanvas);
 function updatePreviewLabel():void{if(!engine&&!clipPlayer){element('preview-label').textContent='原照片 · 鏡像預覽 · 待準備';return;}element('preview-label').textContent=(new URLSearchParams(location.search).has('output')?'輸出 · ':'鏡像預覽 · ')+stage.width+' × '+stage.height+' · '+frameRate+' FPS'+(frameRate<=8?' · 低更新率':'');}
 function schedule():void{if(timer)clearInterval(timer);lastTick=now();draw();timer=setInterval(draw,1000/frameRate);}
+function configureCameraTexture(mode:'off'|'standard'|'strong'):void{
+ cameraTexture=mode;nativeCcd=undefined;legacyCcd=undefined;
+ if(mode==='off'||currentDocument?.kind!=='clips')return;
+ const preset=mode==='strong'?'camera-strong':'camera';
+ if(nativeNeutral)nativeCcd=new CcdSensor({width:1280,height:720,seed:currentDocument.seed,preset});
+ else legacyCcd=new CcdSensor({width:320,height:180,seed:currentDocument.seed,preset});
+}
 function refreshPreview():void{
+ configureCameraTexture(element<HTMLSelectElement>('camera-texture').value as typeof cameraTexture);naturalBlinkEnabled=element<HTMLInputElement>('natural-blink').checked;clipPlayer?.setBlinkEnabled(naturalBlinkEnabled);
  const config=previewConfiguration(settings());stage.width=config.width;stage.height=config.height;frameRate=config.fps;clipPlayer?.setOutputFps(frameRate);updatePreviewLabel();
  if(engine||clipPlayer)schedule();else drawOriginalPhoto();
 }
@@ -100,8 +108,8 @@ async function mount(documentData:AvatarDocument,width:number,height:number,fps:
   if(native){const neutral=documentData.motionBundle.neutral;if(!neutral||neutral.width!==1280||neutral.height!==720)throw new Error('完整原生中性畫面尚未備妥，請重新製作動態。');urls['native-neutral']=URL.createObjectURL(blob(neutral.png));}
   releaseUrls=()=>{for(const url of Object.values(urls))URL.revokeObjectURL(url);};
   clipImages=Object.fromEntries(await Promise.all(Object.entries(urls).map(async([id,url])=>[id,await image(url)])));
-  if(native){nativeNeutral=clipImages['native-neutral'];if(nativeNeutral?.naturalWidth!==1280||nativeNeutral.naturalHeight!==720)throw new Error('原生中性畫面尺寸不符，請重新製作動態。');nativeCcd=new CcdSensor({width:1280,height:720,seed:documentData.seed,preset:'light'});nativePixels=new ImageData(1280,720);}else webcamSensor=new WebcamSensor({seed:documentData.seed});
-  clipPlayer=createClipPlayer(documentData.motionBundle,{idleEpochSeconds:clipEpoch,seed:documentData.seed,outputFps:fps});if(typeof initialSpeakingSince==='number'&&clipPlayer.hasSpeaking)clipPlayer.trigger('talk',initialSpeakingSince);paused=false;updatePreviewLabel();schedule();return;
+  if(native){nativeNeutral=clipImages['native-neutral'];if(nativeNeutral?.naturalWidth!==1280||nativeNeutral.naturalHeight!==720)throw new Error('原生中性畫面尺寸不符，請重新製作動態。');nativePixels=new ImageData(1280,720);}configureCameraTexture(cameraTexture);
+  clipPlayer=createClipPlayer(documentData.motionBundle,{idleEpochSeconds:clipEpoch,seed:documentData.seed,outputFps:fps,blinkEnabled:naturalBlinkEnabled});if(typeof initialSpeakingSince==='number'&&clipPlayer.hasSpeaking)clipPlayer.trigger('talk',initialSpeakingSince);paused=false;updatePreviewLabel();schedule();if(!new URLSearchParams(location.search).has('output'))void refreshComponentStorage();return;
  }
  motion=new MotionController(documentData.seed);
  const urls:Record<string,string>={};for(const[name,data]of Object.entries(documentData.assets))urls[name]=URL.createObjectURL(blob(data,name.endsWith('.json')?'application/json':'image/png'));
@@ -185,26 +193,26 @@ async function addSpeakingToCurrent():Promise<void>{if(preparing||componentsInst
 function performAction(name:Action):void{if(name==='talk'&&!speakingAvailable()){void addSpeakingToCurrent().catch(error=>{element('speaking-status').textContent=message(error);});return;}window.belka.action(name);}
 function setButtons():void{
  const ready=Boolean(currentDocument&&hasCurrentNeutralAnalysis(currentDocument))&&!preparing;
- element<HTMLButtonElement>('manage-camera').disabled=!setupCanManage||preparing||componentsInstalling||!['stopped','error'].includes(outputState);
- element<HTMLButtonElement>('launch-setup').disabled=!setupCanInstall||preparing||componentsInstalling||!['stopped','error'].includes(outputState);
- for(const id of ['mac-open-settings'])element<HTMLButtonElement>(id).disabled=!macGuideState?.supportedOS||macGuideState.busy||preparing||componentsInstalling||!['stopped','error'].includes(outputState);
+ element<HTMLButtonElement>('manage-camera').disabled=!setupCanManage||preparing||componentsInstalling||componentsReleasing||!['stopped','error'].includes(outputState);
+ element<HTMLButtonElement>('launch-setup').disabled=!setupCanInstall||preparing||componentsInstalling||componentsReleasing||!['stopped','error'].includes(outputState);
+ for(const id of ['mac-open-settings'])element<HTMLButtonElement>(id).disabled=!macGuideState?.supportedOS||macGuideState.busy||preparing||componentsInstalling||componentsReleasing||!['stopped','error'].includes(outputState);
  element<HTMLButtonElement>('export-motion').disabled=preparing||currentDocument?.kind!=='clips';
- element<HTMLButtonElement>('import-motion').disabled=preparing||componentsInstalling||repairBusy||!['stopped','error'].includes(outputState);
- element<HTMLButtonElement>('select-photo').disabled=preparing||componentsInstalling||repairBusy||!['stopped','error'].includes(outputState);
+ element<HTMLButtonElement>('import-motion').disabled=preparing||componentsInstalling||componentsReleasing||repairBusy||!['stopped','error'].includes(outputState);
+ element<HTMLButtonElement>('select-photo').disabled=preparing||componentsInstalling||componentsReleasing||repairBusy||!['stopped','error'].includes(outputState);
  element('cancel-preparation').hidden=!preparing||preparationFinalizing;if(!preparing&&!componentsInstalling)endProgress();
- element('local-preparation').hidden=!pendingMotion;element('local-preparation').classList.toggle('is-working',progressArea==='motion'&&(preparing||componentsInstalling));
- element<HTMLSelectElement>('acceleration-mode').disabled=!accelerationInfo||accelerationChanging||preparing||componentsInstalling||!['stopped','error'].includes(outputState);
- element<HTMLButtonElement>('check-components').disabled=preparing||componentsInstalling||accelerationChanging;
- element<HTMLButtonElement>('change-acceleration').disabled=!accelerationInfo||accelerationChanging||preparing||componentsInstalling||!['stopped','error'].includes(outputState);
- element<HTMLButtonElement>('install-components').disabled=accelerationChanging||componentsReady||preparing||componentsInstalling||!componentPlan||!['stopped','error'].includes(outputState);element('cancel-components').hidden=!componentsInstalling;
- element<HTMLButtonElement>('prepare-motion').disabled=accelerationChanging||!pendingMotion||(!componentsReady&&!componentPlan)||preparing||componentsInstalling||repairBusy||!['stopped','error'].includes(outputState);
+ element('local-preparation').hidden=!pendingMotion;element('local-preparation').classList.toggle('is-working',progressArea==='motion'&&(preparing||componentsInstalling||componentsReleasing));
+ element<HTMLSelectElement>('acceleration-mode').disabled=!accelerationInfo||accelerationChanging||preparing||componentsInstalling||componentsReleasing||!['stopped','error'].includes(outputState);
+ element<HTMLButtonElement>('check-components').disabled=preparing||componentsInstalling||componentsReleasing||accelerationChanging;
+ element<HTMLButtonElement>('change-acceleration').disabled=!accelerationInfo||accelerationChanging||preparing||componentsInstalling||componentsReleasing||!['stopped','error'].includes(outputState);
+ element<HTMLButtonElement>('install-components').disabled=accelerationChanging||componentsReady||preparing||componentsInstalling||componentsReleasing||!componentPlan||!['stopped','error'].includes(outputState);element('cancel-components').hidden=!componentsInstalling;
+ element<HTMLButtonElement>('prepare-motion').disabled=accelerationChanging||!pendingMotion||(!componentsReady&&!componentPlan)||preparing||componentsInstalling||componentsReleasing||repairBusy||!['stopped','error'].includes(outputState);
  element<HTMLButtonElement>('output').disabled=preparing||componentsInstalling||(!ready&&!['starting','sending'].includes(outputState))||outputState==='stopping'||macPlatform&&macGuideState?.busy===true;
  element<HTMLButtonElement>('pause-preview').disabled=!ready;
- for(const button of document.querySelectorAll<HTMLButtonElement>('[data-action]'))button.disabled=!ready||componentsInstalling||['starting','stopping'].includes(outputState)||(button.dataset.action==='talk'&&!speakingAvailable()&&!['stopped','error'].includes(outputState));updateSpeakingControls();
- const optionalAi=element<HTMLButtonElement>('optional-ai-repair');optionalAi.hidden=!hasSource||!element('photo-repair-card').hidden;optionalAi.disabled=!hasSource||preparing||componentsInstalling||repairBusy||!activeSourceHash||!['stopped','error'].includes(outputState);
- for(const id of ['copy-instructions','export-package','import-package','prepare-repair'])element<HTMLButtonElement>(id).disabled=!hasSource||!aiInstructionsReady||preparing||componentsInstalling||repairBusy||!['stopped','error'].includes(outputState);
- element<HTMLButtonElement>('retry-preparation').disabled=!currentSource||preparing||componentsInstalling||repairBusy||!['stopped','error'].includes(outputState);
- for(const id of ['quality','buffer','fps-min','fps-max'])element<HTMLInputElement>(id).disabled=preparing||componentsInstalling||!['stopped','error'].includes(outputState);
+ for(const button of document.querySelectorAll<HTMLButtonElement>('[data-action]'))button.disabled=!ready||componentsInstalling||['starting','stopping'].includes(outputState)||(button.dataset.action==='talk'&&!speakingAvailable()&&!['stopped','error'].includes(outputState));updateSpeakingControls();componentReleaseButtons();
+ const optionalAi=element<HTMLButtonElement>('optional-ai-repair');optionalAi.hidden=!hasSource||!element('photo-repair-card').hidden;optionalAi.disabled=!hasSource||preparing||componentsInstalling||componentsReleasing||repairBusy||!activeSourceHash||!['stopped','error'].includes(outputState);
+ for(const id of ['copy-instructions','export-package','import-package','prepare-repair'])element<HTMLButtonElement>(id).disabled=!hasSource||!aiInstructionsReady||preparing||componentsInstalling||componentsReleasing||repairBusy||!['stopped','error'].includes(outputState);
+ element<HTMLButtonElement>('retry-preparation').disabled=!currentSource||preparing||componentsInstalling||componentsReleasing||repairBusy||!['stopped','error'].includes(outputState);
+ for(const id of ['quality','camera-texture','natural-blink','buffer','fps-min','fps-max'])element<HTMLInputElement>(id).disabled=preparing||componentsInstalling||componentsReleasing||!['stopped','error'].includes(outputState);
 }
 function updateDiagnostics(extra:unknown):void{element('diagnostics').textContent=JSON.stringify(extra,null,2);}
 function showWarnings(warnings:readonly string[]):void{const list=element('warnings');list.replaceChildren(...warnings.map(text=>{const item=document.createElement('li');item.textContent=text;return item;}));}
@@ -249,6 +257,24 @@ function showComponentSnapshot(snapshot:import('./shared.js').ComponentSnapshot)
  element('install-components').textContent='安裝運算元件（約 '+humanBytes(snapshot.plan.downloadBytes)+'）';
  element('prepare-motion').textContent=snapshot.ready?'使用'+deviceLabel()+'製作動態':'安裝並使用'+deviceLabel()+'製作（約 '+humanBytes(snapshot.plan.downloadBytes)+'）';setButtons();
 }
+async function refreshComponentStorage():Promise<void>{
+ if(macPlatform||typeof window.belka.componentStorage!=='function'||typeof window.belka.releaseComponents!=='function'){element('component-storage').hidden=true;return;}
+ try{componentStorageInfo=await window.belka.componentStorage();element('component-storage').hidden=!componentStorageInfo.supported;
+  element('component-storage-size').textContent=componentStorageInfo.items.map(item=>(item.mode==='cuda'?'顯示卡':'一般運算')+'元件 '+humanBytes(item.bytes)+(item.removable?'':'（'+(item.reason??'目前無法釋放')+'）')).join('；')||'目前沒有可釋放的製作元件。';
+ }catch(error){componentStorageInfo=undefined;element('component-storage').hidden=false;element('component-storage-status').textContent=message(error);}setButtons();
+}
+function componentReleaseButtons():void{
+ const info=componentStorageInfo,busy=componentsReleasing||preparing||componentsInstalling||accelerationChanging||repairBusy;
+ element<HTMLButtonElement>('release-unused-components').disabled=busy||!accelerationInfo||!info?.items.some(item=>item.removable&&item.bytes>0&&item.mode!==accelerationInfo?.selection);
+ element<HTMLButtonElement>('release-all-components').disabled=busy||!info?.items.some(item=>item.removable&&item.bytes>0);
+}
+async function releaseComponentStorage(target:'unused'|'all'):Promise<void>{
+ if(componentsReleasing||preparing||componentsInstalling||accelerationChanging||repairBusy)return;
+ componentsReleasing=true;setButtons();element('component-storage-status').textContent='正在釋放製作元件；人物與目前播放保留。';
+ try{const result=await window.belka.releaseComponents(target);element('component-storage-status').textContent='已釋放 '+humanBytes(result.removedBytes)+'。人物保留，下次製作時會再確認並下載所需元件。';if(target==='all')showComponentSnapshot(await window.belka.componentStatus());await refreshComponentStorage();}
+ catch(error){element('component-storage-status').textContent=message(error);}
+ finally{componentsReleasing=false;setButtons();}
+}
 async function refreshComponents():Promise<void>{try{showAcceleration(await window.belka.accelerationStatus());showComponentSnapshot(await window.belka.componentStatus());}catch(error){componentsReady=false;element('component-status').textContent=message(error);setButtons();}}
 function installationStage(progress:import('./component-installation.js').ComponentProgress):string{
  const phase=progress.phase,raw=progress.message;
@@ -261,7 +287,7 @@ function installationStage(progress:import('./component-installation.js').Compon
 }
 let componentInstallToken=0;
 async function installLocalComponents(area:'components'|'motion'='components'):Promise<boolean>{
- if(componentsInstalling||preparing||accelerationChanging)return false;element('motion-install-status').textContent='';if(!componentPlan){await refreshComponents();if(!componentPlan){element('component-status').textContent='尚未取得下載清單，請按「重新檢查」，確認大小後再安裝。';return false;}}const token=++componentInstallToken;componentsInstalling=true;componentWorkflowPending=true;workflowStep('正在安裝運算元件，進度在你操作的按鈕旁。',element('photo-workflow-step').dataset.preparationReason);setButtons();beginProgress('準備安裝運算元件',area);element('component-status').hidden=true;if(area==='components')element<HTMLDetailsElement>('component-setup').open=true;
+ if(componentsInstalling||componentsReleasing||preparing||accelerationChanging)return false;element('motion-install-status').textContent='';if(!componentPlan){await refreshComponents();if(!componentPlan){element('component-status').textContent='尚未取得下載清單，請按「重新檢查」，確認大小後再安裝。';return false;}}const token=++componentInstallToken;componentsInstalling=true;componentWorkflowPending=true;workflowStep('正在安裝運算元件，進度在你操作的按鈕旁。',element('photo-workflow-step').dataset.preparationReason);setButtons();beginProgress('準備安裝運算元件',area);element('component-status').hidden=true;if(area==='components')element<HTMLDetailsElement>('component-setup').open=true;
  try{
   showComponentSnapshot(await window.belka.installComponents(accelerationInfo?.selection??'cpu'));
   if(token!==componentInstallToken){componentWorkflowPending=true;if(area==='motion')element('motion-install-status').textContent='已取消接續製作，安裝好的元件會保留。';element('component-status').textContent='元件已保留，已取消接續製作人物動態。';workflowStep('已取消。照片與已安裝元件保留，準備好時再按「製作人物動態」。',element('photo-workflow-step').dataset.preparationReason);return false;}
@@ -269,14 +295,14 @@ async function installLocalComponents(area:'components'|'motion'='components'):P
  }catch(error){
   componentWorkflowPending=true;const cancelled=token!==componentInstallToken;const note=cancelled?'已取消這次設定，完成部分已保留；準備好時可重新檢查或繼續安裝。':message(error);element('component-status').textContent=note;if(area==='motion')element('motion-install-status').textContent=note;workflowStep(cancelled?'已取消設定，照片與完成部分保留。下一步可重新檢查或繼續安裝。':componentsReady?'元件已備妥，接續作業未完成；請依錯誤提示重試。':'元件安裝尚未完成，可以重試；照片仍保留。',element('photo-workflow-step').dataset.preparationReason);return false;
  }
- finally{componentsInstalling=false;element('component-status').hidden=false;setButtons();}
+ finally{componentsInstalling=false;element('component-status').hidden=false;setButtons();void refreshComponentStorage();}
 }
 function beginPreviewCommit():void{
  preparationFinalizing=true;setButtons();updateProgress('動態已生成，正在儲存人物並載入預覽');
  element('preparation').textContent='正在完成最後整理，請稍候；完成後會開放預覽與輸出。';
 }
 async function startMotionPreparation():Promise<void>{
- const pending=pendingMotion;if(!pending||preparing||componentsInstalling)return;
+ const pending=pendingMotion;if(!pending||preparing||componentsInstalling||componentsReleasing)return;
  if(!componentsReady){if(!await installLocalComponents('motion')||pendingMotion!==pending)return;}
  try{previewConfiguration(settings());}catch(error){element('quality-note').textContent=message(error);return;}
  element('motion-install-status').textContent='';const token=++preparationToken;preparing=true;setButtons();beginProgress('載入'+deviceLabel()+'與人像模型','motion');
@@ -304,7 +330,7 @@ async function useMotionBundle(bundle:MotionBundle,label:string):Promise<void>{
  finally{if(token===preparationToken){preparationFinalizing=false;preparing=false;setButtons();}}
 }
 async function selectPhoto():Promise<void>{try{const selected=await window.belka.selectPhoto();if(selected)await prepareSource(await canonicalCanvas(selected.bytes),selected.name);}catch(error){element('preparation').textContent=message(error);}}
-function settings():OutputSettings{return {quality:element<HTMLSelectElement>('quality').value as Quality,bufferMs:Number(element<HTMLSelectElement>('buffer').value) as 0|100|200,fpsMin:Number(element<HTMLInputElement>('fps-min').value),fpsMax:Number(element<HTMLInputElement>('fps-max').value)};}
+function settings():OutputSettings{return {quality:element<HTMLSelectElement>('quality').value as Quality,cameraTexture:element<HTMLSelectElement>('camera-texture').value as typeof cameraTexture,blinkEnabled:element<HTMLInputElement>('natural-blink').checked,bufferMs:Number(element<HTMLSelectElement>('buffer').value) as 0|100|200,fpsMin:Number(element<HTMLInputElement>('fps-min').value),fpsMax:Number(element<HTMLInputElement>('fps-max').value)};}
 function onOutputStatus(status:OutputStatus):void{
  if(macPlatform){macCameraEvidence=nextMacCameraEvidence(macCameraEvidence,status);renderMacCameraEvidence();}
  outputState=status.state;element('output-status').textContent=status.message;element<HTMLButtonElement>('output').textContent=['starting','sending'].includes(status.state)?'停止輸出':status.state==='stopping'?'正在停止…':'開始輸出';
@@ -341,7 +367,7 @@ async function start():Promise<void>{
  window.belka.onAction((name,at)=>{clipPlayer?.trigger(name,at);motion?.trigger(name,at);updateSpeakingControls();if(paused){paused=false;element('pause-preview').textContent='暫停預覽';schedule();}});
  if(new URLSearchParams(location.search).has('output')){
    document.body.className='output';stage.className='output-stage';stage.classList.remove('preview-mirrored');element('app').append(stage);
-   try{const payload=await window.belka.getOutputDocument();clipEpoch=payload.motionEpoch;await mount(payload.document,PRESETS[payload.settings.quality].width,PRESETS[payload.settings.quality].height,payload.fps,payload.speakingSince);window.belka.outputReady();}
+   try{const payload=await window.belka.getOutputDocument();clipEpoch=payload.motionEpoch;cameraTexture=payload.settings.cameraTexture??'standard';naturalBlinkEnabled=payload.settings.blinkEnabled??true;await mount(payload.document,PRESETS[payload.settings.quality].width,PRESETS[payload.settings.quality].height,payload.fps,payload.speakingSince);window.belka.outputReady();}
    catch(error){window.belka.outputError(message(error));}return;
  }
  window.belka.onOutputStatus(onOutputStatus);
@@ -389,6 +415,8 @@ async function start():Promise<void>{
  document.addEventListener('keydown',event=>{if(event.repeat||event.ctrlKey||event.metaKey||event.altKey||!currentDocument||preparing||['starting','stopping'].includes(outputState)||event.target instanceof HTMLInputElement||event.target instanceof HTMLTextAreaElement||event.target instanceof HTMLSelectElement)return;const index=Number(event.key)-1;if(index>=0&&index<ACTIONS.length){event.preventDefault();performAction(ACTIONS[index]!);}});
  element('save-shortcuts').addEventListener('click',()=>void applyShortcuts().catch(error=>{element('shortcut-status').textContent=message(error);}));
  element('global-enabled').addEventListener('change',()=>void applyShortcuts().catch(error=>{element('shortcut-status').textContent=message(error);}));
+ element('natural-blink').addEventListener('change',()=>refreshPreview());
+ element('camera-texture').addEventListener('change',()=>refreshPreview());
  element('quality').addEventListener('change',()=>{const preset=PRESETS[element<HTMLSelectElement>('quality').value as Quality];element<HTMLInputElement>('fps-min').value=String(preset.min);element<HTMLInputElement>('fps-max').value=String(preset.max);refreshPreview();});
  for(const id of ['fps-min','fps-max'])element(id).addEventListener('change',()=>{try{refreshPreview();}catch(error){element('quality-note').textContent=message(error);}});
 
@@ -408,6 +436,10 @@ async function start():Promise<void>{
   element<HTMLButtonElement>('open-app-folder').disabled=false;element<HTMLButtonElement>('open-data-folder').disabled=false;
  }).catch(error=>{element('storage-description').textContent=message(error);});
  for(const [id,target] of [['open-app-folder','app'],['open-data-folder','data']] as const)element(id).addEventListener('click',()=>void window.belka.openStorageFolder(target).catch(error=>{element('storage-status').textContent=message(error);}));
+ void refreshComponentStorage();
+ if(typeof window.belka.onComponentStorageProgress==='function')window.belka.onComponentStorageProgress(progress=>{if(componentsReleasing)element('component-storage-status').textContent='正在釋放製作元件：'+humanBytes(progress.completedBytes)+'／'+humanBytes(progress.totalBytes)+'；人物與目前播放保留。';});
+ element('release-unused-components').addEventListener('click',()=>void releaseComponentStorage('unused'));
+ element('release-all-components').addEventListener('click',()=>void releaseComponentStorage('all'));
  element('manage-camera').addEventListener('click',()=>void window.belka.manageCamera().then(showSetup).catch(error=>{element('storage-status').textContent=message(error);}));
  element('mac-open-settings').addEventListener('click',()=>void window.belka.openCameraSettings().then(showSetup).catch(error=>{element('setup-status').textContent=message(error);}));
  element('mac-cancel-setup').addEventListener('click',()=>{element<HTMLButtonElement>('mac-cancel-setup').disabled=true;element('setup-status').textContent='正在取消 OBS 下載，照片與素材保留。';void window.belka.cancelCameraSetup().then(showSetup).catch(error=>{element('setup-status').textContent=message(error);}).finally(()=>{element<HTMLButtonElement>('mac-cancel-setup').disabled=false;});});

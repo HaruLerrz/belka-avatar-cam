@@ -35,6 +35,14 @@
   <p id="camera-removal-note" class="muted">不再使用時，先用下方按鈕移除 Windows 的鏡頭元件，再關閉程式、刪除整個程式資料夾。程式內的照片與模型也會一起刪除。</p>
   <div class="button-row"><button id="manage-camera" disabled>管理／移除系統鏡頭</button></div>
   <p id="storage-status" role="status" aria-live="polite"></p>
+  <div id="component-storage" class="component-storage" hidden>
+    <h3>釋放製作元件</h3>
+    <p class="muted">人物做好後，日常播放不需製作元件。釋放後人物會保留，下次製作需重新下載。</p>
+    <p id="component-storage-size" class="muted"></p>
+    <div class="button-row"><button id="release-unused-components" disabled>釋放未選用元件</button><button id="release-all-components" disabled>保留人物，釋放製作元件</button></div>
+    <p id="component-storage-status" role="status" aria-live="polite"></p>
+  </div>
+
 </details>
 <ol class="workflow-path" aria-label="使用步驟">
   <li><span class="step-number" aria-hidden="true">1</span>選一張照片</li>
@@ -151,11 +159,13 @@
 <details class="panel">
   <summary>畫質與畫面更新速度</summary>
   <div class="settings-grid">
-    <label>畫質<select id="quality"><option value="economy">節省資源 · 320 × 180 · 4–8 FPS</option><option value="standard">標準輸出 · 640 × 360 · 6–11 FPS</option><option value="clear" selected>原生 720p · 輕量成像噪點 · 4–8 FPS</option></select></label>
+    <label>畫質<select id="quality"><option value="economy">節省資源 · 320 × 180 · 4–8 FPS</option><option value="standard">標準輸出 · 640 × 360 · 6–11 FPS</option><option value="clear" selected>原生 720p · 4–8 FPS</option></select></label>
+    <label>鏡頭質感<select id="camera-texture"><option value="off">關閉 · 原畫面</option><option value="standard" selected>標準 · 數位鏡頭質感</option><option value="strong">較強 · 更明顯的鏡頭顆粒</option></select></label>
     <label>影像緩衝<select id="buffer"><option value="0">關閉 · 0 ms</option><option value="100">100 ms</option><option value="200">200 ms</option></select></label>
     <label>畫面更新率下限（FPS）<input id="fps-min" type="number" min="4" max="24" value="4"></label>
     <label>畫面更新率上限（FPS）<input id="fps-max" type="number" min="4" max="24" value="8"></label>
   </div>
+  <label class="check"><input id="natural-blink" type="checkbox" checked>自然眨眼</label>
   <p class="muted">每次開始時，會在範圍內獨立選取更新速度。預設為每秒更新 4–8 次；調低更新率時，動作速度維持一致。</p>
 </details>
 <details class="panel">
