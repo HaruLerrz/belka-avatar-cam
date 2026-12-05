@@ -29,7 +29,6 @@
   "privateMediaIncluded": false,
   "modelsIncluded": false,
   "paidServicesStarted": false,
-  "macInstallable": false,
   "naturalnessUserAccepted": false,
   "webexRetested": false,
   "dataDirectory": "data",
@@ -49,10 +48,12 @@
   "motionVersion": "lp-neutral-speaking-v3",
   "sensor": "B: native320 -> centered240x135 -> native320, half chroma, seeded4Hz grain and Y/C quantization; preserves mean exposure",
   "userAccepted": "Ordinary-room AI prompt direction; residual lighting and final motion naturalness remain under review",
-  "macStatus": "Isolated implementation of free official OBS Camera Extension / pyvirtualcam0.15.0 route; no Mac hardware acceptance",
+  "macStatus": "Apple Silicon and Intel first-host-test ZIPs packaged and structurally verified; real Mac acceptance NOT_RUN",
   "candidateDigitallySigned": false,
   "releasePolicy": "One complete Windows Setup and small metadata; intermediate ZIP retired; no models/runtime included",
   "receiptNote": "Build-time Setup receipt retains historical cache staging policy; this local delivery record supersedes its storage location",
   "evidence": "docs/verification-dev6.md",
-  "aiReferenceExport": "Ordinary photo-repair exports the exact source PNG directly; advanced eyelid workpack remains ZIP; no unpacking needed for ordinary AI reference"
+  "aiReferenceExport": "Ordinary photo-repair exports the exact source PNG directly; advanced eyelid workpack remains ZIP; no unpacking needed for ordinary AI reference",
+  "macCandidatePackaged": true,
+  "macEvidence": "docs/evidence/macos-candidate-summary.json"
 }

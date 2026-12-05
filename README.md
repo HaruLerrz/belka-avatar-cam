@@ -4,9 +4,9 @@
 
 ## 1. 先看這裡
 
-目前候選版本為 **0.1.0-dev.6，Windows 11 x64 安裝版**：可選安裝位置，程式、模型、照片與設定都放在同一資料夾，主程式不需反安裝器。系統鏡頭另由小型管理程式提供安裝／修復與移除；該系統流程仍待真實 Windows 移除驗收。Mac 候選的一般操作見 [Mac 首次使用指南](docs/mac-candidate-guide.zh-TW.md)，尚未完成 Mac 啟動、模型生成或 Webex 真機驗收，**不是已驗證的 Mac 正式交付版**。
+目前版本為 **0.1.0-dev.6，Windows 11 x64 安裝候選＋Mac 雙架構首測候選**：可選安裝位置，程式、模型、照片與設定都放在同一資料夾，主程式不需反安裝器。系統鏡頭另由小型管理程式提供安裝／修復與移除；該系統流程仍待真實 Windows 移除驗收。Mac Apple Silicon／Intel各有159.34／163.80MB的完整ZIP，一般操作見 [Mac 首次使用指南](docs/mac-candidate-guide.zh-TW.md)，尚未完成 Mac 啟動、模型生成或 Webex 真機驗收，**不是已驗證的 Mac 正式交付版**。
 
-一般使用者請看 [Windows dev.6 使用指南](docs/windows-dev6-guide.zh-TW.md)；建置與證據見 [dev.6 驗證紀錄](docs/verification-dev6.md)。安裝與照片準備都由介面完成，不需要自行安裝 Python、Node.js、處理命令列或編輯 JSON。
+一般使用者依平台看 [Windows 使用指南](docs/windows-dev6-guide.zh-TW.md)或 [Mac 首次使用指南](docs/mac-candidate-guide.zh-TW.md)；各版驗證範圍見下方文件。安裝與照片準備都由介面完成，不需要自行安裝 Python、Node.js、處理命令列或編輯 JSON。
 
 ## 2. 從照片到 Webex
 
@@ -24,14 +24,17 @@
 
 | 項目 | dev.6 的安排 |
 | --- | --- |
-| 主程式安裝檔 | 197,047,866 bytes（約 197 MB）；硬上限 200 MB，SHA 見 dev.6 交付收據 |
-| CPU 全新安裝下載 | **789,711,373 bytes，約 790 MB** |
-| CPU 安裝後／安裝時預留 | 約 1.40 GB／2.19 GB |
-| NVIDIA GPU 全新安裝下載 | **3,284,885,731 bytes，約 3.28 GB** |
-| NVIDIA GPU 安裝後／安裝時預留 | 約 5.84 GB／9.13 GB |
-| 每張新照片製作動態 | 相容 NVIDIA 建議 GPU；CPU 可能需數十分鐘。有進度與取消，完成後沿用結果 |
+| Windows 主程式 | 197,047,866 bytes（約197MB） |
+| Mac 主程式 | Apple Silicon 159,344,230 bytes；Intel 163,799,939 bytes |
+| Windows CPU 全新安裝下載 | **789,711,373 bytes，約 790 MB** |
+| Windows CPU 安裝後／安裝時預留 | 約 1.40 GB／2.19 GB |
+| Windows NVIDIA GPU 全新安裝下載 | **3,284,885,731 bytes，約 3.28 GB** |
+| Windows NVIDIA GPU 安裝後／安裝時預留 | 約 5.84 GB／9.13 GB |
+| Mac CPU 首次元件 | Apple Silicon約733MB；Intel約833MB；安裝資料保守上限3.22GB，過程預留上限4.03／4.13GB |
+| Mac 官方 OBS（尚未安裝時） | Apple Silicon另約210MB；Intel另約222MB |
+| 每張新照片製作動態 | Windows相容 NVIDIA 建議 GPU；Mac候選目前CPU。CPU可能需數十分鐘。有進度與取消，完成後沿用結果 |
 
-MB／GB 採十進位計算。GPU 加速依賴包含 CUDA 函式庫，首次下載比 CPU 大；選擇前會列出完整下載及磁碟需求。已核對的共同模型與套件會重用，這裡的全新安裝數字沒有扣除快取。主程式小於 200 MB，並不代表首次完整下載也只有 200 MB。
+MB／GB 採十進位計算。每份主程式硬上限200MB，依平台只拿一份。Windows GPU 加速依賴包含 CUDA 函式庫，首次下載比 CPU 大；選擇前會列出完整下載及磁碟需求。已核對的共同模型與套件會重用，這裡的全新安裝數字沒有扣除快取。主程式小於 200 MB，並不代表首次完整下載也只有 200 MB。
 
 進度顯示在操作的按鈕旁；只有可計數的 bytes、檔案或畫面顯示百分比。元件與人物結果可重用，日常播放不必重新下載或重新製作。
 
@@ -42,6 +45,8 @@ MB／GB 採十進位計算。GPU 加速依賴包含 CUDA 函式庫，首次下�
 照片、生成素材與人物快取在本機處理。程式不會自動上傳照片；只有你主動把附件傳給外部 AI 時，該平台才會收到你傳送的資料。程式內「資料位置與移除」顯示實際資料夾，關閉後可整包搬移。完成準備後，可使用「備份與還原」保存本人圖片與動態，日常播放可離線進行；Webex 會議本身仍需網路。
 
 Windows 原生鏡頭曾完成系統接收端及 Webex 個人預覽的歷史檢查，詳見 [原生驗證紀錄](docs/verification-native-2026-12-04.md)。這些紀錄不代表 dev.6 新安裝包、完整本人照片流程或自然度已完成驗收。Mac 候選改用官方預編譯 OBS Camera Extension 與 pyvirtualcam，不必編譯自有 camera producer；Belka App 仍未簽章或公證，Gatekeeper、Finder、CPU 生成與 Webex 都待真機。Windows 10 與 Windows ARM 亦未列入本版交付範圍。
+
+兩平台各自的build身份、SHA及驗證範圍見 [Windows紀錄](docs/verification-dev6.md)／[Mac紀錄](docs/verification-macos-candidate.md)；只下載自己平台那一份，首次大型元件另由程式揭露及安裝。
 
 ## 5. 開發與建置
 

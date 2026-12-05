@@ -79,6 +79,6 @@ Renderer fixture使用mock主橋接及受控內容時鐘。影片證明真render
 
 Windows本機完整候選未數位簽章；新版系統鏡頭安裝／移除／重啟及Webex未自動操作。使用者曾確認舊測試像可被Webex接收，不能外推新版外觀已合格。
 
-Mac免費路線在隔離worktree實作：官方OBS Camera Extension＋pyvirtualcam0.15.0雙架構預編譯元件。首次須macOS核准及一次OBS啟用，之後Belka直接送幀；使用既有鏡頭元件不需另買Apple Developer帳號。Belka自身Gatekeeper、雙架構套件、Mac CPU推論、CMIO送幀及Webex尚未真機驗證，不能稱完整跨平台第一版完成。
+Mac免費路線已整合，並封裝Apple Silicon／Intel首測候選159.34／163.80MB：官方OBS Camera Extension＋pyvirtualcam0.15.0。首次須macOS本人核准及一次OBS啟用，之後Belka直接送幀；既有官方鏡頭元件不需另買Apple Developer帳號。工件結構已驗證，Belka自身Gatekeeper、Mac CPU推論、CMIO及Webex仍未真機驗證，不能稱完整跨平台驗收完成。詳見[Mac候選實測範圍](verification-macos-candidate.md)。
 
 撤回基準保留於 `docs/history/verification-dev6-2e3eb728dbb6-withdrawn.md`。
