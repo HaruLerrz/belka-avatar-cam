@@ -54,7 +54,7 @@ async function fixture(entries:Entry[]=[{name:'python/python.exe',data:Buffer.fr
   }};
  return{root,bundle,components,config,archive,manifest,manifestBytes,payload,children,requests,setMode:(value:Mode)=>{mode=value;},counts:()=>({downloads,spawned})};
 }
-async function cleanup(root:string):Promise<void>{const part=relative(tmpdir(),root);assert(part&&!part.startsWith('..')&&!isAbsolute(part)&&basename(root).startsWith('belka-component-test-'));await rm(root,{recursive:true,force:true});}
+async function cleanup(root:string):Promise<void>{const part=relative(tmpdir(),root);assert(part&&!part.startsWith('..')&&!isAbsolute(part)&&basename(root).startsWith('belka-component-test-'));await rm(root,{recursive:true,force:true,maxRetries:3,retryDelay:100});}
 const rejectsCode=(code:string)=>(error:unknown)=>error instanceof ComponentInstallationError&&error.code===code;
 
 test('small mocked install reveals exact plan, publishes only complete runtime, then reuses without downloading',async t=>{
