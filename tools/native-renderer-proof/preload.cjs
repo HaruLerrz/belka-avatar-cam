@@ -35,7 +35,7 @@ const bridge={
 };
 contextBridge.exposeInMainWorld('belka',bridge);
 contextBridge.exposeInMainWorld('__fixtureBridge',{
- info:()=>({epoch:data.epoch,clockSeconds:data.clockSeconds??data.epoch,atlasHashes:data.atlasHashes,sourceMode:data.sourceMode,sourceSha256:data.document.source.source_sha256,seed:renderedSeed,bodyReferenceAssets:data.bodyReferenceAssets,output:new URLSearchParams(location.search).has('output'),cameraTexture:data.cameraTexture??'standard',signalArtifacts:data.signalArtifacts??false}),setTime:t=>{time=t;},emitStatus:value=>{for(const fn of listeners.status)fn(value);},
+ info:()=>({epoch:data.epoch,clockSeconds:data.clockSeconds??data.epoch,atlasHashes:data.atlasHashes,sourceMode:data.sourceMode,sourceSha256:data.document.source.source_sha256,seed:renderedSeed,bodyReferenceAssets:data.bodyReferenceAssets,foregroundLayers:Boolean(data.foregroundLayers),output:new URLSearchParams(location.search).has('output'),cameraTexture:data.cameraTexture??'standard',signalArtifacts:data.signalArtifacts??false}),setTime:t=>{time=t;},emitStatus:value=>{for(const fn of listeners.status)fn(value);},
  emitEpoch:(t,since=null)=>{time=t;data.epoch=t;speakingSince=since;lastAction=null;controlRevision++;for(const fn of listeners.epoch)fn(t,speakingSince);log('epoch',{at:t});},
  emitAim:aim=>{remoteAim=aim;lastAction=null;speakingSince=null;controlRevision++;for(const fn of listeners.aim)fn(aim);for(const fn of listeners.controller)fn(controlState());log('remoteAim',{aim});},
  emitBody:body=>{remoteBody=body;controlRevision++;for(const fn of listeners.controller)fn(controlState());log('remoteBody',{body});},
