@@ -4,13 +4,13 @@ import argparse,contextlib,datetime,hashlib,json,math,os,stat,sys,time,traceback
 from pathlib import Path
 sys.dont_write_bytecode=True
 MODULE_ROOT=Path(os.path.abspath(__file__)).parent
-MATH_SHA256='6e4982cc6cf37840308818768c27007e98c5f8d956766606cd67bb5708687621'
+MATH_SHA256='41d7449041a17c61f756e09ddaf6856da970d6ffb32a6debf6679befab92f6ff'
 for module_part in [*reversed(MODULE_ROOT.parents),MODULE_ROOT,MODULE_ROOT/'speaking_math.py']:
  module_stat=module_part.lstat()
  if stat.S_ISLNK(module_stat.st_mode) or getattr(module_stat,'st_file_attributes',0)&0x400:raise RuntimeError('Reparse addon module refused')
 if hashlib.sha256((MODULE_ROOT/'speaking_math.py').read_bytes()).hexdigest()!=MATH_SHA256:raise RuntimeError('Fixed speaking math SHA differs')
 sys.path.insert(0,str(MODULE_ROOT))
-from speaking_math import controls,FPS,FRAME_COUNT,RECIPE_VERSION,MAX_LIP_RATIO,calm_idle_controls,calm_blink_schedule,CALM_IDLE_FRAME_COUNT,CALM_IDLE_RECIPE_VERSION,CALM_EYE_CLOSURES
+from speaking_math import controls,FPS,FRAME_COUNT,RECIPE_VERSION,MAX_LIP_RATIO,calm_idle_controls,calm_blink_schedule,CALM_IDLE_FRAME_COUNT,CALM_IDLE_RECIPE_VERSION,CALM_EYE_CLOSURES,photo_lip_peak,PHOTO_PEAK_CAP,PHOTO_PEAK_DELTA
 sys.dont_write_bytecode=True
 
 CORE_PINS={'bank.py':'9e45cabd0597f1f0eaf183b5a8bfcf13ce1fde0d44c95da79815d77ed56cc098','bank_math.py':'b54192edc1a00f9c0e0870804df7436e7ad99bcf6de5e210f131cafc7ba94d27','neutral_math.py':'5c1c140fbcd4e0e56cf7eafe584abfc10dc54377eeaafd37d08f75a435ad8adc','proof.py':'a92bb09fed64eda98c2d7c47ffa516c506c4fdca9254483263110c1e70eba781','render_core.py':'6bc77b62a33642fbf9a7ce4b3764b9e102570977e99ac6aab62588a818384001'}
@@ -39,7 +39,7 @@ def main():
  ap=argparse.ArgumentParser(description=__doc__)
  for key in ('core-root','source-root','source-receipt','models-root','models-receipt','input-root','image','landmarks','base-bank','output-root','output'):ap.add_argument('--'+key,type=Path,required=True)
  ap.add_argument('--source-id',required=True);ap.add_argument('--source-sha256',required=True);ap.add_argument('--device',choices=('cpu','cuda'),required=True);ap.add_argument('--threads',type=int,default=4)
- ap.add_argument('--phase',choices=('calibrate','generate'),default='generate');ap.add_argument('--peak-ratio',type=float,default=.18);ap.add_argument('--proof-preview',action='store_true')
+ ap.add_argument('--phase',choices=('calibrate','generate'),default='generate');ap.add_argument('--peak-ratio',type=float,default=None,help='Debug calibration only; normal app derives the peak from its single photo.');ap.add_argument('--proof-preview',action='store_true')
  args=ap.parse_args();out=None;e=None;started=time.perf_counter()
  try:
   core=normal(args.core_root)
@@ -103,6 +103,10 @@ def main():
     return output,Image.fromarray(raw),{'renderSeconds':time.perf_counter()-before,'lipSourceRatio':self.lip_baseline,'lipTargetRatio':target,'learnedDeltaL2':float(torch.linalg.vector_norm(learned).item()),'baselineDeltaSubtracted':True}
   with contextlib.redirect_stdout(sys.stderr):
    renderer=SpeakingRenderer(args.source_root,args.source_receipt,args.models_root,args.models_receipt,image,landmarks,args.source_sha256,args.device,args.threads);renderer.initialize_lips()
+  debug_override=args.peak_ratio is not None;derived_peak=photo_lip_peak(renderer.lip_baseline)
+  args.peak_ratio=derived_peak if args.peak_ratio is None else args.peak_ratio
+  if not math.isfinite(args.peak_ratio) or not renderer.lip_baseline<args.peak_ratio<=MAX_LIP_RATIO:raise ValueError('Invalid photo-derived or debug lip peak')
+  e['lipCalibration']={'method':'source-photo-relative-v1','source':'single-photo-mediapipe-pixel-gap','sourceLipRatio':renderer.lip_baseline,'derivedPeakTargetRatio':derived_peak,'peakTargetRatio':args.peak_ratio,'cap':PHOTO_PEAK_CAP,'delta':PHOTO_PEAK_DELTA,'debugOverride':debug_override,'inputScalarIsActualOutputGap':False}
   e['preparation']=renderer.provenance();anchor.save(out/'neutral-anchor.png')
   if args.phase=='calibrate':
    candidates=[('base-anchor',None),('neural-neutral',renderer.lip_baseline),('ratio-004',.04),('ratio-007',.07),('ratio-010',.10),('ratio-013',.13),('ratio-016',.16),('ratio-019',.19)]

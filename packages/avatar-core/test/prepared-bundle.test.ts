@@ -341,14 +341,14 @@ test('source preparation does neutral pose and missing-background completion in 
   const original = repair.png.slice(), originalMetadata = structuredClone(repair.metadata);
   const exported = new Map(extractPreparedZip(buildAssetWorkpack(repair, decode)).map(file => [file.name, file.bytes]));
   const instructions = new TextDecoder().decode(exported.get('instructions.txt'));
-  assert.match(instructions, /同一次交付完成同一人物、中性閉嘴、較遠的 16:9 普通筆電鏡頭構圖與完整自然房間背景/);
+  assert.match(instructions, /同一次交付完成同一人物、中性閉嘴、自然的 16:9 普通筆電鏡頭構圖與完整自然房間背景/);
   assert.match(instructions, /透明、去背、白底、純色或缺少可辨認場景時/);
   assert.match(instructions, /根據人物原有光線、陰影、色溫、角度與機位/);
   assert.match(instructions, /為此人一次補成可信、固定、清楚的普通居家室內背景/);
   assert.match(instructions, /不要共用套版背景/);
   assert.match(instructions, /不要人像景深、bokeh、背景虛化/);
   assert.match(instructions, /保存這張成品持續使用/);
-  assert.match(instructions, /已有真實房間時保留/);
+  assert.match(instructions, /已有完整室內場景時，保留現有合理空間、家具配置與人物構圖/);
   assert.match(instructions, /不要要求使用者找背景、手動合成或另開第二輪處理/);
   assert.match(instructions, /不要猜造身份或任意選人/);
   assert.deepEqual(exported.get('source.png'), original); assert.deepEqual(repair.metadata, originalMetadata);
@@ -419,11 +419,16 @@ test('simple repair instructions allow a PNG directly and keep JSON as a tool-ma
 });
 
 
-test('camera repair requests a roomier lower 16:9 scene while leaving original source metadata unchanged',()=>{
+test('camera repair uses ordinary laptop framing without a private reference pose specification',()=>{
  const before=JSON.stringify(source.metadata),prompt=assetInstructions(source.metadata,'photo-repair');
- assert.match(prompt,/鏡頭拉遠/);assert.match(prompt,/22–26%/);assert.match(prompt,/39–46%/);assert.match(prompt,/56–62%/);assert.match(prompt,/55–65%/);assert.match(prompt,/15–25%/);
- assert.match(prompt,/人物偏下/);assert.match(prompt,/大量可辨認的房間/);assert.match(prompt,/不要人像景深、bokeh、背景虛化/);assert.match(prompt,/保留普通房間的不均勻光線與真實皮膚質感/);
- assert.match(prompt,/原生固定解析度.*原生 PNG/);assert.match(prompt,/人物更小且偏下/);assert.match(prompt,/程式轉為 16:9 後仍不近拍/);
+ assert.match(prompt,/普通筆電內建固定焦鏡頭、略廣角/);assert.match(prompt,/坐在螢幕前的上半身與房間/);
+ assert.match(prompt,/頭頂上方的自然留白、肩膀與胸前/);assert.match(prompt,/人物不要填滿畫面/);
+ assert.match(prompt,/不指定固定的臉部位置、大小百分比或坐姿/);
+ assert.doesNotMatch(prompt,/22–26%|39–46%|56–62%|55–65%|15–25%|人物偏下|人物更小且偏下/);
+ assert.match(prompt,/不是所有人的人物比例、頭部位置、坐姿或光線規格/);
+ assert.match(prompt,/不要人像景深、bokeh、背景虛化/);assert.match(prompt,/保留同一人的五官、自然膚色與真實皮膚質感/);assert.match(prompt,/人物與背景應共用同一主要光源方向、色溫、曝光與白平衡/);assert.match(prompt,/不鎖死原圖的打光方式/);
+ assert.match(prompt,/明亮原照可保持明亮/);assert.match(prompt,/不需模仿參考影片的暗房/);
+ assert.match(prompt,/原生固定解析度.*原生 PNG/);assert.match(prompt,/程式轉為 16:9 後仍不近拍或裁頭/);
  assert.match(prompt,/source.canonical 永遠描述原始 source.png/);assert.equal(JSON.stringify(source.metadata),before);assert.deepEqual(preparedManifestTemplate(source.metadata,'photo-repair').source,source.metadata);
  assert.match(prompt,/一張完整不透明 PNG.*由程式自動關聯至目前原圖/);assert.match(prompt,/無須另製 result.json 或 ZIP/);assert.match(prompt,/不要要求使用者手動縮放、裁切、對齊或編輯 JSON/);
 });
@@ -436,5 +441,7 @@ test('background defaults are tidy everyday rooms and never inherit clutter from
  assert.match(prompt,/不把其居家陳設、紙箱、雜物或倉庫感當作背景風格範本/);
  assert.match(prompt,/真實感來自一致的機位、透視、光線與成像，不靠凌亂/);
  assert.match(prompt,/不要共用套版背景/);
+ assert.match(prompt,/不是樣品屋、室內設計雜誌、旅宿廣告或網紅攝影棚/);
+ assert.match(prompt,/乾淨不等於精心布景/);
  assert.match(prompt,/普通筆電內建固定焦鏡頭、略廣角/);
 });

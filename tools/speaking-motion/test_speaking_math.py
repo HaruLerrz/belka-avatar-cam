@@ -1,5 +1,5 @@
 import unittest
-from speaking_math import controls,FRAME_COUNT,MAX_LIP_RATIO,calm_idle_controls,calm_blink_schedule,CALM_IDLE_FRAME_COUNT
+from speaking_math import controls,FRAME_COUNT,MAX_LIP_RATIO,calm_idle_controls,calm_blink_schedule,CALM_IDLE_FRAME_COUNT,photo_lip_peak
 
 class SpeakingMathTest(unittest.TestCase):
  def test_neutral_endpoints_and_bounded_non_smiling_pulses(self):
@@ -22,4 +22,17 @@ class SpeakingMathTest(unittest.TestCase):
   self.assertTrue(all(all(r[k]==0 for k in ('pitchDegrees','yawDegrees','rollDegrees','eyeballX','eyeballY','bodyMotion','smile')) for r in rows))
   a,b=calm_blink_schedule('1'*64);self.assertGreater(abs((b-a)-(192-(b-a))),10)
   self.assertNotEqual(calm_blink_schedule('1'*64),calm_blink_schedule('2'*64))
+ def test_photo_only_budget_uses_own_baseline_with_cap_and_delta(self):
+  for baseline in (0.,.0118178,.0482217,.079,.08):
+   expected=min(.10,baseline+.04);self.assertEqual(photo_lip_peak(baseline),expected)
+   rows=[controls(i,'1'*64,baseline) for i in range(FRAME_COUNT)]
+   self.assertTrue(all(baseline<=r['lipTargetRatio']<=expected for r in rows))
+   self.assertEqual(rows[0]['lipTargetRatio'],baseline);self.assertEqual(rows[-1]['lipTargetRatio'],baseline)
+  for invalid in (-.01,.081,float('nan'),float('inf')):
+   with self.assertRaises(ValueError):photo_lip_peak(invalid)
+ def test_debug_override_is_explicit_and_does_not_change_default(self):
+  normal=[controls(i,'1'*64,.02) for i in range(FRAME_COUNT)]
+  debug=[controls(i,'1'*64,.02,.18) for i in range(FRAME_COUNT)]
+  self.assertLessEqual(max(r['lipTargetRatio'] for r in normal),.06)
+  self.assertGreater(max(r['lipTargetRatio'] for r in debug),.1)
 if __name__=='__main__':unittest.main()
