@@ -12,7 +12,7 @@ class MacPackageTests(unittest.TestCase):
  def plan(self,arch='arm64'):
   root=self.temp();electron=root/'tiny-electron.zip';header=b'\xcf\xfa\xed\xfe'+struct.pack('<I',0x0100000C if arch=='arm64' else 0x01000007)+bytes(48)
   with zipfile.ZipFile(electron,'w') as z:z.writestr('original-macho',header)
-  entries=[m.Entry(B+'Contents/MacOS/Electron',len(header),0o100755,electron_member='original-macho'),m.Entry(B+'Contents/Frameworks/Versions/A/file',3,data=b'abc'),m.Entry(B+'Contents/Frameworks/Versions/Current',1,0o120755,data=b'A'),m.Entry('Candidate/belka-portable.json',len(b'{"schemaVersion":1,"kind":"belka-portable","dataDirectory":"data"}'),data=b'{"schemaVersion":1,"kind":"belka-portable","dataDirectory":"data"}')]
+  entries=[m.Entry(B+'Contents/MacOS/Electron',len(header),0o100755,electron_member='original-macho'),m.Entry(B+'Contents/Frameworks/Versions/A/file',3,data=b'abc'),m.Entry(B+'Contents/Frameworks/Versions/Current',1,0o120755,data=b'A'),m.Entry('Candidate/BelkaAvatarCam/belka-portable.json',len(b'{"schemaVersion":1,"kind":"belka-portable","dataDirectory":"data"}'),data=b'{"schemaVersion":1,"kind":"belka-portable","dataDirectory":"data"}')]
   return root,{'electron':electron,'electronSha256':m.sha256(electron),'entries':entries}
  def test_unsafe_names_rejected(self):
   for s in ['../x','/x','x/../y','a//b','a\\b','a:x','a\x00b','a/./b']:
@@ -26,7 +26,7 @@ class MacPackageTests(unittest.TestCase):
    with self.subTest(target=target),self.assertRaises(ValueError):m.resolve_link(n,target,names,links)
  def test_tiny_zip_preserves_exec_mode_links_marker_and_all_entry_sha(self):
   root,p=self.plan();data=io.BytesIO();sink=m.Sink(100000,data);rows=m.stream(p,sink,STAMP);f=root/'result.zip';f.write_bytes(data.getvalue());r=m.verify(f,rows,B,'darwin-arm64');self.assertEqual(r['symlinkCount'],1);self.assertEqual(r['macOSExecution'],'NOT_RUN');self.assertEqual(r['Webex'],'NOT_RUN')
-  with zipfile.ZipFile(f) as z:self.assertEqual(json.loads(z.read('Candidate/belka-portable.json'))['dataDirectory'],'data');self.assertTrue((z.getinfo(B+'Contents/MacOS/Electron').external_attr>>16)&0o111)
+  with zipfile.ZipFile(f) as z:self.assertEqual(json.loads(z.read('Candidate/BelkaAvatarCam/belka-portable.json'))['dataDirectory'],'data');self.assertNotIn('Candidate/belka-portable.json',z.namelist());self.assertTrue((z.getinfo(B+'Contents/MacOS/Electron').external_attr>>16)&0o111)
  def test_wrong_architecture_is_not_hidden_by_structure_pass(self):
   root,p=self.plan('x64');data=io.BytesIO();rows=m.stream(p,m.Sink(100000,data),STAMP);f=root/'wrong.zip';f.write_bytes(data.getvalue())
   with self.assertRaises(ValueError):m.verify(f,rows,B,'darwin-arm64')
@@ -43,4 +43,10 @@ class MacPackageTests(unittest.TestCase):
   self.assertEqual(data.getvalue(),b'ab');self.assertEqual(s.count,2)
  def test_dry_and_real_nonseekable_zip_size_hash_are_identical(self):
   _root,p=self.plan();dry=m.Sink(100000);rows=m.stream(p,dry,STAMP);data=io.BytesIO();real=m.Sink(100000,data);actual=m.stream(p,real,STAMP);self.assertEqual(rows,actual);self.assertEqual(dry.count,real.count)
+ def test_old_parent_marker_layout_is_rejected(self):
+  root,p=self.plan();p['entries'][-1].name='Candidate/belka-portable.json';data=io.BytesIO();rows=m.stream(p,m.Sink(100000,data),STAMP);f=root/'old-layout.zip';f.write_bytes(data.getvalue())
+  with self.assertRaisesRegex(ValueError,'Finder install destination'):m.verify(f,rows,B,'darwin-arm64')
+ def test_candidate_cannot_embed_user_data(self):
+  root,p=self.plan();p['entries'].append(m.Entry('Candidate/BelkaAvatarCam/data/private.txt',7,data=b'fixture'));data=io.BytesIO();rows=m.stream(p,m.Sink(100000,data),STAMP);f=root/'data.zip';f.write_bytes(data.getvalue())
+  with self.assertRaisesRegex(ValueError,'user data'):m.verify(f,rows,B,'darwin-arm64')
 if __name__=='__main__':unittest.main()

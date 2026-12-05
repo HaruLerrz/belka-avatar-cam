@@ -10,7 +10,7 @@
 
 - Mac CPU 元件與鏡頭 helper 共用一份 CPython 3.11／NumPy 1.26.4；macOS wheel 與架構固定，19 個 wheel、5 個模型於本人明確操作後下載。
 - app-bound helper 以 `-I -B -u -X utf8` 啟動，驗證 sibling `frame_protocol.py` 的 SHA，再加入可信模組路徑。模擬測試不開啟相機或 NumPy。
-- 完整 App 外層標記要求同層 `data`。缺 marker／App Translocation／唯讀或未知磁碟時停止，不靜默回退 App Support。
+- ZIP 外層 App 為待安裝項目，旁邊 `BelkaAvatarCam/` 已含標記。本人透過 Finder 將 App 本身拖入目的資料夾，再使用同層 `data`。缺 marker／唯讀或未知磁碟時停止，不靜默回退 App Support；不使用未受支援的 Translocation 偵測／原始路徑反推。
 - 封裝逐 SHA 核對共用快取與小型資產，兩次相同 streaming ZIP 先測量再輸出，保留每條 mode／symlink／bytes／SHA 收據；每架構壓縮包硬上限 200,000,000 bytes。
 
 ## 3. 開發者命令

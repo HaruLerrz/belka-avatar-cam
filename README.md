@@ -1,10 +1,10 @@
 # belka-avatar-cam
 
-用本人照片製作小幅人物動態，再透過 Belka 虛擬鏡頭交給 Webex。平常用鍵盤控制點頭與左右注視，基本流程不開啟實體攝影機或麥克風，也不要求安裝 OBS。
+用本人照片製作小幅人物動態，再透過虛擬鏡頭交給 Webex。平常用鍵盤控制點頭與左右注視，Belka 日常播放不開啟實體攝影機或麥克風。Windows 使用自有鏡頭、不需 OBS；隔離 Mac 候選路線需要一次官方 OBS host 設定，之後可關閉 OBS。
 
 ## 1. 先看這裡
 
-目前候選版本為 **0.1.0-dev.6，Windows 11 x64 安裝版**：可選安裝位置，程式、模型、照片與設定都放在同一資料夾，主程式不需反安裝器。系統鏡頭另由小型管理程式提供安裝／修復與移除；該系統流程仍待真實 Windows 移除驗收。**目前沒有可交付 Mac 安裝包**。
+目前候選版本為 **0.1.0-dev.6，Windows 11 x64 安裝版**：可選安裝位置，程式、模型、照片與設定都放在同一資料夾，主程式不需反安裝器。系統鏡頭另由小型管理程式提供安裝／修復與移除；該系統流程仍待真實 Windows 移除驗收。隔離分支新增 [Mac OBS-extension 候選說明](docs/macos-obs-candidate.zh-TW.md)，尚未完成 Mac 啟動、模型生成或 Webex 真機驗收，**不是已驗證的 Mac 正式交付版**。
 
 一般使用者請看 [Windows dev.6 使用指南](docs/windows-dev6-guide.zh-TW.md)；建置與證據見 [dev.6 驗證紀錄](docs/verification-dev6.md)。安裝與照片準備都由介面完成，不需要自行安裝 Python、Node.js、處理命令列或編輯 JSON。
 
@@ -41,7 +41,7 @@ MB／GB 採十進位計算。GPU 加速依賴包含 CUDA 函式庫，首次下�
 
 照片、生成素材與人物快取在本機處理。程式不會自動上傳照片；只有你主動把附件傳給外部 AI 時，該平台才會收到你傳送的資料。程式內「資料位置與移除」顯示實際資料夾，關閉後可整包搬移。完成準備後，可使用「備份與還原」保存本人圖片與動態，日常播放可離線進行；Webex 會議本身仍需網路。
 
-Windows 原生鏡頭曾完成系統接收端及 Webex 個人預覽的歷史檢查，詳見 [原生驗證紀錄](docs/verification-native-2026-12-04.md)。這些紀錄不代表 dev.6 新安裝包、完整本人照片流程或自然度已完成驗收。Mac 尚需真機建置、簽章、公證及測試；Windows 10 與 Windows ARM 亦未列入本版交付範圍。
+Windows 原生鏡頭曾完成系統接收端及 Webex 個人預覽的歷史檢查，詳見 [原生驗證紀錄](docs/verification-native-2026-12-04.md)。這些紀錄不代表 dev.6 新安裝包、完整本人照片流程或自然度已完成驗收。Mac 候選改用官方預編譯 OBS Camera Extension 與 pyvirtualcam，不必編譯自有 camera producer；Belka App 仍未簽章或公證，Gatekeeper、Finder、CPU 生成與 Webex 都待真機。Windows 10 與 Windows ARM 亦未列入本版交付範圍。
 
 ## 5. 開發與建置
 
