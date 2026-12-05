@@ -122,6 +122,9 @@
       "items": {
         "$ref": "#/$defs/clip"
       }
+    },
+    "composition": {
+      "$ref": "#/$defs/nativeComposition"
     }
   },
   "$defs": {
@@ -130,6 +133,16 @@
       "pattern": "^[0-9a-f]{64}$"
     },
     "clip": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/legacyClip"
+        },
+        {
+          "$ref": "#/$defs/nativeClip"
+        }
+      ]
+    },
+    "legacyClip": {
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -184,6 +197,197 @@
           "maximum": 256
         }
       }
+    },
+    "nativeClip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "file",
+        "sha256",
+        "frame_count",
+        "fps",
+        "columns",
+        "rows",
+        "region",
+        "neutral_frame_sha256"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "idle",
+            "nod",
+            "look-left",
+            "look-right",
+            "speaking"
+          ]
+        },
+        "file": {
+          "enum": [
+            "idle.png",
+            "nod.png",
+            "look-left.png",
+            "look-right.png",
+            "speaking.png"
+          ]
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "frame_count": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 240
+        },
+        "fps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        },
+        "region": {
+          "$ref": "#/$defs/region"
+        },
+        "neutral_frame_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1279
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 719
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1280
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 720
+        }
+      }
+    },
+    "nativeComposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "neutral",
+        "direction_semantics"
+      ],
+      "properties": {
+        "mode": {
+          "const": "native-patches-v1"
+        },
+        "direction_semantics": {
+          "const": "subject-relative"
+        },
+        "neutral": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file",
+            "sha256"
+          ],
+          "properties": {
+            "file": {
+              "const": "neutral.png"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            }
+          }
+        }
+      }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "type": "object",
+        "properties": {
+          "composition": {}
+        },
+        "required": [
+          "composition"
+        ]
+      },
+      "then": {
+        "properties": {
+          "frame": {
+            "type": "object",
+            "properties": {
+              "width": {
+                "const": 1280
+              },
+              "height": {
+                "const": 720
+              }
+            }
+          },
+          "preparation": {
+            "type": "object",
+            "properties": {
+              "recipe_version": {
+                "const": "lp-native-camera-v4"
+              }
+            }
+          },
+          "clips": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/nativeClip"
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "preparation": {
+            "type": "object",
+            "properties": {
+              "recipe_version": {
+                "not": {
+                  "const": "lp-native-camera-v4"
+                }
+              }
+            }
+          },
+          "clips": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/legacyClip"
+            }
+          }
+        }
+      }
+    }
+  ]
 }
