@@ -27,7 +27,7 @@ test('Mac inspection is passive and missing official host does not trigger a dow
 });
 
 test('registration plus missing verified runtime is never presented as device-open or first-frame success',async()=>{
- const f=fixture();try{f.setStatus({obsDetected:true,cameraRegistration:'registered'});let state=await f.controller.inspect();assert.equal(state.state,'component-missing');f.setRuntime(true);state=await f.controller.inspect();assert.equal(state.state,'ready');assert.match(state.message,/可以嘗試/);assert.match(state.message,/尚未開啟鏡頭/);for(const key of ['helperReady','deviceOpened','firstFrame','consumerVerified'])assert.equal(state.details[key],false);assert(!f.actions.some(action=>['download','host','installer'].includes(action)));}finally{f.controller.dispose();}
+ const f=fixture();try{f.setStatus({obsDetected:true,cameraRegistration:'registered'});let state=await f.controller.inspect();assert.equal(state.state,'component-missing');f.setRuntime(true);state=await f.controller.inspect();assert.equal(state.state,'ready');assert.match(state.message,/前置設定已備妥/);assert.match(state.message,/個人預覽確認/);assert.doesNotMatch(state.message,/已開啟鏡頭|已送出/);for(const key of ['helperReady','deviceOpened','firstFrame','consumerVerified'])assert.equal(state.details[key],false);assert(!f.actions.some(action=>['download','host','installer'].includes(action)));}finally{f.controller.dispose();}
 });
 
 test('approval and unreadable registration stay distinct; old macOS never invokes the installer',async()=>{

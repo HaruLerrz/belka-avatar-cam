@@ -181,15 +181,15 @@
     <p class="muted">本 Mac 候選版尚未公證，Gatekeeper 可能阻止開啟；程式不會繞過系統安全設定。官方 OBS 的簽章會另行核對。</p>
     <div id="mac-obs-download" class="mac-obs-download" hidden><label for="mac-obs-meter">官方 OBS 安裝檔下載</label><progress id="mac-obs-meter" max="1"></progress><p id="mac-obs-download-detail" class="muted"></p></div>
     <div class="button-row"><button id="mac-open-settings">開啟系統設定</button><button id="mac-cancel-setup" hidden>取消 OBS 下載</button></div>
-    <ul id="mac-camera-evidence" class="mac-camera-evidence" aria-label="本機輸出與接收端驗證狀態" aria-live="polite"></ul>
   </div>
+  <p id="setup-status" role="status" aria-live="polite">正在檢查 Belka 鏡頭元件…</p>
   <div class="button-row"><button id="launch-setup" disabled>安裝鏡頭元件</button><button id="check-setup">重新檢查</button></div>
   <p id="mac-host-caution" class="muted" hidden>開啟 OBS 會沿用它既有的場景與來源，可能啟動實體攝影機或麥克風；請本人先確認或停用那些來源。Belka 不會自動開啟 OBS、修改它的設定或替你關閉既有程序。</p>
-  <p id="setup-status" role="status" aria-live="polite">正在檢查 Belka 鏡頭元件…</p>
-  <p class="muted">Webex 組織政策可能限制可選用的鏡頭。</p>
+  <p class="muted">開始輸出後，仍請本人在 Webex 個人預覽確認畫面；組織或網站政策可能限制鏡頭。</p>
 </details>
 <details class="panel">
   <summary>診斷資訊</summary>
+  <div id="mac-camera-details" hidden><h3>Mac 本機輸出檢查</h3><ul id="mac-camera-evidence" class="mac-camera-evidence" aria-label="本機輸出與接收端驗證狀態" aria-live="polite"></ul></div>
   <pre id="diagnostics">正在檢查…</pre>
   <ul id="warnings"></ul>
   <p class="muted">「正在輸出」代表本機送幀成功。請在 Webex 個人預覽確認收到畫面。</p>
