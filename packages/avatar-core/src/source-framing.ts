@@ -1,6 +1,7 @@
-/** Geometric framing gate only; passing is not a judgement of camera realism or identity. */
+/** Broad geometric framing gate only; a person's reference pose is not a universal camera specification.
+ * Passing does not establish camera realism or identity. */
 export const SOURCE_FRAMING_VERSION='source-framing-1' as const;
-export const DEFAULT_SOURCE_FRAMING_POLICY=Object.freeze({maxFaceHeightRatio:.56,maxFaceWidthRatio:.30,minFaceCenterY:.52});
+export const DEFAULT_SOURCE_FRAMING_POLICY=Object.freeze({maxFaceHeightRatio:.56,maxFaceWidthRatio:.30,minFaceCenterY:.30});
 export interface FramingLandmark {readonly x:number;readonly y:number}
 export interface SourceFramingPolicy {readonly maxFaceHeightRatio?:number;readonly maxFaceWidthRatio?:number;readonly minFaceCenterY?:number}
 export interface SourceFramingInput {readonly width:number;readonly height:number;readonly landmarks:readonly FramingLandmark[];readonly policy?:SourceFramingPolicy}
@@ -31,6 +32,6 @@ export function assessSourceFraming(input:SourceFramingInput):SourceFramingAsses
  const outputFaceHeightRatio=fh/cropH,outputFaceWidthRatio=fw/cropW,reasons:('too-close'|'cropped-face'|'face-too-high')[]=[];
  if(outputFaceHeightRatio>maxH||outputFaceWidthRatio>maxW)reasons.push('too-close');
  if(x<0||y<0||right>width||bottom>height)reasons.push('cropped-face');
- const faceCenter={x:(x+fw*.5-viewport.x)/cropW,y:(y+fh*.5-viewport.y)/cropH};if(faceCenter.y<minY)reasons.push('face-too-high');
+ const faceCenter={x:(x+fw*.5-viewport.x)/cropW,y:(y+fh*.5-viewport.y)/cropH};if(faceCenter.y<minY-1e-12)reasons.push('face-too-high'); // Ignore arithmetic roundoff exactly at the placement boundary.
  return{version:SOURCE_FRAMING_VERSION,requiresRepair:reasons.length>0,reasons,predictedViewport:viewport,faceCenter,metrics:{sourceAspectRatio:width/height,sourceFaceHeightRatio:fh/height,sourceFaceWidthRatio:fw/width,outputFaceHeightRatio,outputFaceWidthRatio,viewport,face:{x,y,width:fw,height:fh}}};
 }

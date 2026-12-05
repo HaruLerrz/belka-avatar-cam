@@ -8,7 +8,7 @@ import; the five old core files are also checked before importing `HumanRenderer
 The learned LivePortrait lip retargeter changes 3D implicit keypoints, followed
 by neural warp/decode and the same photographic paste-back as the base bank.
 There is no 2D mouth stretching, microphone capture, phoneme recognition or
-audio synchronization. Speaking v2 uses a small, portrait-specific uneven mouth
+audio synchronization. Speaking v3 uses a small, portrait-specific uneven mouth
 cadence with **zero automatic head, body or gaze controls**. Smile,
 eyebrow and wink controls remain zero. Both ends and every padding cell are exact
 RGBA copies of the base bank's shared closed-mouth anchor.
@@ -39,10 +39,18 @@ JSONL emits `progress`, `complete` or `failed`. `complete` contains `atlasPath`,
 cleanup. Do not read the worker's atomic evidence JSON while it is running on
 Windows; monitor stdout and read evidence after child exit.
 
+Normal speaking uses only its own closed-mouth photo baseline: the default
+input target peak is `min(0.10, sourceLipRatio + 0.04)`. It does not use a personal
+video, recording, speech timing or lighting-specific profile. The evidence
+`lipCalibration` records the method, single-photo source, source baseline,
+derived/resolved peak, cap, delta and whether a debug override was supplied.
+These are retargeter input conditions, **not measured output mouth gaps** or a
+claim that the model has reconstructed the person's real teeth.
+
 Developer-only `--phase calibrate` produces a small ratio comparison contact
 sheet. `--proof-preview` also saves frame PNGs and an animated GIF. Neither is
-needed in the normal app flow. The default target ratio ceiling `.18` was
-visually checked on the public neutral source; MediaPipe's scalar lip-gap ratio
+needed in the normal app flow. `--peak-ratio` is retained only as an explicit
+debug override and is never passed by the app runner. MediaPipe's scalar lip-gap ratio
 is an empirical adapter, not a claim that its points are the upstream 203-point
 landmarks. Other photos still require visual review of the generated result.
 
