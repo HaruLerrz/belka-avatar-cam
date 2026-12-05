@@ -264,7 +264,8 @@ async function refreshComponentStorage():Promise<void>{
  }catch(error){componentStorageInfo=undefined;element('component-storage').hidden=false;element('component-storage-status').textContent=message(error);}setButtons();
 }
 function componentReleaseButtons():void{
- const info=componentStorageInfo,busy=componentsReleasing||preparing||componentsInstalling||accelerationChanging||repairBusy;
+ const info=componentStorageInfo,kept=currentDocument?.kind==='clips'&&hasCurrentCameraMotion(currentDocument.motionBundle)&&hasCurrentNeutralAnalysis(currentDocument),busy=!kept||componentsReleasing||preparing||componentsInstalling||accelerationChanging||repairBusy;
+ element('component-release-note').textContent=kept?'人物與目前播放會保留。':'先完成目前照片的人物動態，再釋放製作元件。';
  element<HTMLButtonElement>('release-unused-components').disabled=busy||!accelerationInfo||!info?.items.some(item=>item.removable&&item.bytes>0&&item.mode!==accelerationInfo?.selection);
  element<HTMLButtonElement>('release-all-components').disabled=busy||!info?.items.some(item=>item.removable&&item.bytes>0);
 }
