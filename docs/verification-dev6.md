@@ -1,53 +1,69 @@
-# dev.6 驗證紀錄（2026-12-05）
+# dev.6 2e3eb728dbb6 驗證基準（已撤交付）
 
-本次範圍為 Windows 安裝用語、CPU/NVIDIA GPU 選擇、按鈕旁的單一進度，以及可理解的安裝失敗與取消。Mac 安裝版、Windows 原生鏡頭安裝／移除／重新啟動與 Webex 不在本輪自動驗證範圍。
+**本頁記錄已完成技術檢查的 2e3eb728dbb6 基準。使用者指出生成牙齒不自然，這份候選已移出 release，正在依新的真實說話參考修正；不是目前可交付版本。** Windows／Mac 正式版尚未完成。此輪已修照片可見性、三步 AI 整理、安裝與 GPU／CPU 選擇、ETA、版本識別、安靜待機與手動說話。程式測試及作者本機檢視不代表使用者已接受自然度，也不代表新版 Webex 接收端已驗收。
 
-## 安裝失敗與回報
+## 同一份交付來源
 
-使用者截圖中的舊版只顯示安裝未完成；舊 Node 包裝器確實丟棄 Python `failed.code/message`，且沒有持久紀錄，因此無法從該截圖精確還原原始失敗原因。只讀查看發現本次重試會沿用已完成下載，並由 SymPy、OpenCV 繼續前進到人像模型。64 KB 官方 OpenCV Range 測試得到 HTTP 206 與正確範圍；這不證明歷史網路從未中斷，也不把未完成檔案當作根因證據。未停止或修改使用者正在執行的程式及資料。
+- 版本 `0.1.0-dev.6`；標題雜湊 `2e3eb728dbb6`。
+- Production commit `ac72760aee8609fe0148f6f6223b641e43f074ff`；完整 source fingerprint `2e3eb728dbb63ba1fd914cde2e827756da88bba0d55b88cf141547f8339686b9`。
+- Renderer SHA256 `f26a594d30d3a2cd2bc6ee920e88ab3d78a48e12caf17e5d757f58c22c82e7e9`；原生標題、頁面標題、版本 badge 與封裝收據一致。
+- 完整 Setup **197,012,771 bytes**，SHA256 `9c2ba157d82ea176aa14ed23deb8c14a9e62f783f7d6fb4fc9cc6398ba474ea5`；323 個 payload 項目，展開 **438,145,692 bytes**。
 
-新版把最後階段、原始原因、分類及有界 stderr 寫入 `data/logs/component-installation-*.json`，主要介面顯示人話的原因與下一步。明確暫時網路或逾時只自動重試一次；完整校驗過的下載可重用。明確拒絕續傳時僅可重置這份 manifest 的該一個一般 partial 檔；不刪未知或私人檔案。校驗、權限與空間錯誤不冒充網路錯誤自動重跑。
+## 照片、構圖及安靜待機
 
-安裝前偏好寫入與安裝後 CUDA probe 共用同一次操作的取消訊號，僅停止該次擁有的程序。CUDA probe 的路徑／目錄準備錯誤改為可理解提示，技術原因留診斷。GPU 5.84 GB 的實際進度有獨立上限，不沿用 CPU 5 GiB 限制。
+普通照片先顯示，再本機分析。依神經 worker 真正的 16:9 crop 計算人物佔比及位置；太近、偏上、裁臉時，保留原圖並進入同一個三步 AI 工作流。AI 指令一次處理同一身份、中性閉嘴、人物較遠偏下、完整且固定的普通室內場景；一般只需回傳一張不透明 PNG，無須 JSON、ZIP、改檔名或手動找背景。沒有共用隨機背景。
 
-## 介面與設計
+本機 jaw score 低不代表嘴巴閉合。照片階段另使用與固定 worker 相同的 pixel-distance 嘴縫／眼睛門檻，避免進入耗時推論後才發現來源不能用。偵測器錯誤或損毀座標仍屬技術錯誤，不推給使用者重新生成照片。
 
-使用同一個進度元件，移到目前操作的區域。元件安裝在上方按鈕旁，製作人物時在原人物卡；階段、百分比、計數、已等候時間與取消同組。原始 wheel 名稱只在收合診斷。無可計數的啟動階段使用不定進度。模式切換期間鎖定相關操作。
+新 `lp-neutral-speaking-v2` 替換待機：16 秒、193 格中 187 格逐 RGBA 與中性錨點相同，僅兩次短眨眼共六格使用三個真神經眼皮狀態。固定眼區以外像素不變；頭、身體、視線、嘴型與笑容不自動改動。手動說話只小幅改嘴形，不附帶擺頭；5 開始／停止，4 或其他動作也停止，無麥克風或音訊同步。舊 speaking v1 不會跳過待機更新；相同 PNG SHA 與尺寸可沿用三個手動動作。外部 PNG 經 canvas 重編碼後 SHA 不同時會保守重新準備，不聲稱所有相同視覺照片都能免算。
 
-沿用本對話已實讀的 awesome-design-md／Raycast 層級、awesome-design-systems／Apple及Fluent 真實進度與錯誤回饋，以及 open-design 狀態覆蓋與繁體中文排版；具體規則見 `DESIGN.md`。
+同一個完整場景先在 320×180 做輕度 luma softening、半尺寸 chroma、微量灰階 grain，再放大輸出；不造景深、晃動背景或統一壓暗。Seed 與共用內容時間決定 grain，最高 4 Hz；同時刻的 preview／output 像素相同，無反覆累積模糊。來源構圖仍須先正確，濾鏡不能補出照片不存在的房間或透視。
 
-## 固定依賴與體積
+## 安裝、裝置及容量
 
-CPU installer 與 manifest 維持原始 SHA，五個人物 worker 不改。GPU 使用分開的 PyTorch 2.0.1+cu118 CPython 3.11 環境；GPU 清單與小入口隨主程式，共用資產只列一次，不包大型 runtime 或模型。全新 CPU 下載 789,711,373 bytes、安裝後 1,395,437,567 bytes、安裝時預留 2,189,343,244 bytes。全新 GPU 下載 3,284,885,731 bytes、安裝後 5,838,967,820 bytes、安裝時預留 9,128,047,855 bytes，介面在操作前揭露；已核對的共通內容可重用。
+對外用語統一為安裝；可選資料夾，程式旁 `data` 跟隨搬移。內部 portable marker 保持相容。相容 NVIDIA 建議 GPU；AMD／Intel 顯示實際卡名並明說本版採較慢 CPU，不冒充支援該卡加速。混合內顯／獨顯不會漏掉 NVIDIA。安裝前列出所選方式的下載量與空間，按鈕旁只有一組進度、主要 ETA、次要已用時間及取消。原始 wheel 名稱留診斷。成功、失敗、取消及重查會同步清除舊安裝訊息。
 
-## 本機驗證
+CPU 的原 installer、manifest 及五個既有 neural workers SHA 保持不變。GPU 使用分離的 PyTorch 2.0.1+cu118／CPython 3.11 runtime，主程式只包小清單及入口，不包大型模型。
 
-| 檢查 | 結果與證據 |
+| 全新首次元件 | 下載 bytes | 安裝後 bytes | 安裝時預留 bytes |
+| --- | ---: | ---: | ---: |
+| CPU | 789,711,373 | 1,395,437,567 | 2,189,343,244 |
+| NVIDIA GPU | 3,284,885,731 | 5,838,967,820 | 9,128,047,855 |
+
+這是現成模型推論，不訓練使用者照片。沒有程式代付的 API、伺服器或 CI。工作流仍為手動且 job `if:false`，本輪沒有 dispatch、merge 或啟動付費服務。
+
+## 程式及實際渲染檢查
+
+| 檢查 | 結果與實際範圍 |
 | --- | --- |
-| Node 全套／TypeScript | 174/174 PASS、tsc PASS；`artifacts/local/acceleration-proof/20261205T040028Z/full-node-tests.log` |
-| 安裝與加速 focused | 37/37 PASS，包括逾時有限重試、兩個取消窗口、GPU 5.84 GB 進度與路徑錯誤提示 |
-| Python 安裝器 | 23/23 PASS（CPU 及 CUDA 小型受控 fixture） |
-| 封裝單元 | 8/8 PASS；首次依賴與模型不打入主程式 |
-| 實際 main/preload/renderer 啟動 | 16/16 PASS；`artifacts/local/desktop-start-proof/2026-12-05T04-02-01-822Z/evidence.json` |
-| 介面 | 65/65 PASS；`artifacts/local/renderer-import-ui-proof/2026-12-05T03-57-46-219Z/evidence.json`；GPU 下載與推論為 mock |
-| SFX 小型交易／版面 | 30/30 PASS；`artifacts/local/bootstrap-installer-proof/20261205T033315Z/evidence.json` |
-| SFX 全量工具守衛 | 5/5 PASS；`artifacts/local/bootstrap-full-package-proof/20261205T033329Z-3d2e0e23/evidence.json` |
-| 原生管理程式 | 25 小型交易＋11 ACL 檢查，未操作真實系統安裝或移除；`artifacts/local/native-windows/installer-build/20261205-033130-557e18f9/` |
+| TypeScript、build | PASS；同一 source fingerprint |
+| Node | 232/232；包含 framing、神經幾何 preflight、安裝狀態、shortcut、cancel、strict bundle、sensor |
+| Python 動作／輸出契約 | 10/10；無模型或裝置 |
+| Build fingerprint | 3/3；跨位置、production 變更、換行及檔案排序 |
+| 真 main/preload/renderer | 17/17；隱藏隔離 profile 的原照／AI 工作包交接，未開輸出 |
+| 真 renderer 介面＋mock bridge | 97/97；framing 三步、ETA、錯誤重試／取消、AMD 提示、talk、第五鍵、舊素材更新 |
+| 真 GPU base＋v2 | 同 runtime 實算；公開 bank 及私人合格寬景 source 都通過七檔 strict import，無重新下載模型 |
+| Sensor browser canvas | 4/4；Node 與 Chromium 同 pixels、時基、無累積處理；本機 median 2.7 ms/p95 4.6 ms，不保證低階機同效能 |
+| 真 renderer 寬景整合 | 432/432；真 MediaPipe source gate、DOM/5/4、4/8 FPS、同秒 raw／processed、output firstdraw、preview/output seed+epoch、一次 native320 處理及640放大 |
+| 完整 Setup 解包 | 323 項逐 SHA；無 GUI、捷徑或系統登記 |
+| 真封裝 App 啟動／搬移／副本隔離 | 44/44；測試 App 及資料已在無程序／無未知檔／雙 SHA 後清理 |
 
-實際 main 測試使用隔離資料，先核對真實硬體建議，再明確選既有 CPU 以驗照片和 AI 附件交接，不安裝大型元件、不操作實體鏡頭／麥克風／Webex；已重用原私人附件，不重複生成或上傳。初次工具失敗與修正後紀錄均保留：原工具只等一次頁面、未展開設定區，以及舊文案判斷，皆已依真實介面修正。
+97 項介面測試的下載、硬體選項與橋接回報屬受控 mock；不等同真安裝或 OS 全域鍵。最後錄鍵只驗 DOM focus/blur handler 模擬，不把離屏環境的 focus 當實際鍵盤接受證據。
 
-最終 renderer SHA256 `213d0f2bb4ce0863be37d6a479a290a9ccc3166fdd72011df0f9011f24a4c3fb`；之後 main 邊界修正重建的 renderer 相同，65項介面證據仍適用。三張畫面共491,098 bytes，已實際檢視，隔離 profile 已清。
+真 CUDA 推論使用本機 RTX 2080 Super Max-Q；一般公開 base196 約109秒。私人寬景單張來源的 base196 約83.3秒，後續 calm／speaking 約31.3秒，均為暖機／本機數字，非通用 ETA。新版 CPU v2 未另做一次完整大型重算；前版 v1 49格曾在真 CPU 完成約622秒，不能直接拿來宣稱 v2 全平台效能。
 
-完整安裝檔、真 CUDA 安裝與完整 196 張動態結果仍待同次交付驗證後補入；不以 mock 或小型張量成功宣稱完整人物動態通過。
+## 本機證據與隱私
 
-## 同次追加：ETA、顯卡廠牌、版本與狀態一致性
+證據只在 ignored `artifacts/local`；公開程式庫不含來源照片、私人人臉點、影片、權重或生成圖集。
 
-使用者追加後，進度主時間改為目前階段的 ETA；已用時間移到較小的次要行。實測進度不足時不虛造秒數。ETA七項與AMD/Intel/NVIDIA廠牌辨識整合後全套186/186 PASS，記錄 `artifacts/local/acceleration-proof/eta-vendor-186/full-suite-result.json`；此為程式測試結果，不是完整GPU推論證據。新版介面73/73 PASS（`renderer-import-ui-proof/2026-12-05T04-15-59-964Z`），其後又依使用者要求加入建置標題及安裝訊息一致性，最終版會另行核對。
+- `calm-import-proof/root-final-node-tests.log`：232 項整合結果；先前 fixture 失敗保留。
+- `calm-service-proof/2026-12-05T05-34-10-679Z`：公開真 v2 coordinator／strict import。
+- `renderer-import-ui-proof/2026-12-05T05-46-36-403Z`：97項及三張已實看公開素材截圖，合計450,569 bytes；私人 positive 只文字/hash/rect。
+- `desktop-start-proof/2026-12-05T05-39-11-417Z`：真主程式17項。
+- `bootstrap-full-package-proof/20261205T054218Z-f254d8ab`、`packaged-start-proof/2026-12-05T05-42-43-575Z`：同一完整包與44項；清理收據保留。
 
-標題與頁面上方同時顯示版本及12碼production source fingerprint。`dist/build-info.json`記錄完整fingerprint和建置時Git revision，主程式及封裝收據都帶同一identity；不是用會因時間/檔名改變的安裝檔SHA冒充source版本。source未commit的程式變更也會改hash，docs/tests及單純HEAD變動不會混成runtime版號。Native title會阻止HTML把版號撤回。
+私人真鏡頭影片只在本機分析，取一個確實通過原 worker 閉嘴／睜眼幾何的單張影格測試。沒有訓練、上傳、包入安裝包或當共用 motion driver。最後寬景影片是這張真實鏡頭 still 的新渲染；**不是沙龍照已經由 AI 拓寬的證據**。舊 raw-atlas 492項證據保留為歷史；本輪432項另外核對 sensor 後輸出，不混算同一版驗收。
 
-同一個元件狀態在成功、失敗、取消與重查時同步清除或更新照片區舊訊息；失敗後再成功，不再上方完成、下方尚未完成。取消後不會自動重啟GPU probe，保留完成內容，由下一次明確操作接續。
+## 尚未涵蓋
 
-被這次追加要求取代的04:03候選已保留完整extract/40項搬移及獨立副本證據，兩個大檔393,640,378 bytes逐SHA移除，未當成最終交付。正式最後包仍待本次新版所有檢查完成後列入。
-
-建置標題與狀態同步整合後，完整Node測試188/188 PASS（`artifacts/local/acceleration-proof/final-build-identity-20261205T042548Z/full-node-tests.log`），另外production fingerprint／native title共5項微測試通過。完整最終UI、真main與最後安裝檔會以帶build identity的同一版核對。
+Mac 仍無可安裝交付包；沒有新增 Apple Developer 或付費 CI。新版系統鏡頭安裝／移除／重啟、原生會議接收端及 Webex 沒有自動操作，遵守使用者限制。Windows 既有鏡頭曾由使用者確認可收到舊測試像，不能據此宣稱這輪自然度或 Mac 已完成。候選尚未數位簽章。

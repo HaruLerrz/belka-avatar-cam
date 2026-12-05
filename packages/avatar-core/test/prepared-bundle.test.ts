@@ -427,3 +427,14 @@ test('camera repair requests a roomier lower 16:9 scene while leaving original s
  assert.match(prompt,/source.canonical 永遠描述原始 source.png/);assert.equal(JSON.stringify(source.metadata),before);assert.deepEqual(preparedManifestTemplate(source.metadata,'photo-repair').source,source.metadata);
  assert.match(prompt,/一張完整不透明 PNG.*由程式自動關聯至目前原圖/);assert.match(prompt,/無須另製 result.json 或 ZIP/);assert.match(prompt,/不要要求使用者手動縮放、裁切、對齊或編輯 JSON/);
 });
+
+
+test('background defaults are tidy everyday rooms and never inherit clutter from a private camera reference',()=>{
+ const prompt=assetInstructions(source.metadata,'photo-repair');
+ assert.match(prompt,/背景以使用者指定的空間與整潔程度為優先/);
+ assert.match(prompt,/未指定時，預設整潔、日常、簡單而有人居住的室內空間/);
+ assert.match(prompt,/不把其居家陳設、紙箱、雜物或倉庫感當作背景風格範本/);
+ assert.match(prompt,/真實感來自一致的機位、透視、光線與成像，不靠凌亂/);
+ assert.match(prompt,/不要共用套版背景/);
+ assert.match(prompt,/普通筆電內建固定焦鏡頭、略廣角/);
+});
