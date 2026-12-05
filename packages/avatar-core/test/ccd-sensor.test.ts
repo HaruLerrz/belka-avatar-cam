@@ -97,3 +97,49 @@ test('camera candidates retain no-history determinism, opaque pixels and exact o
   }
   for(const value of [{spatialGrain:'yes'}, {fixedPatternFraction:.26}, {saturation:.89}, {preset:'camera',lumaStd:3.51}, {preset:'camera-strong',shadowChromaBoost:1.1}])assert.throws(()=>new CcdSensor(value as any));
 });
+
+
+test('legacy camera and camera-strong retain exact pre-ISP bytes', () => {
+  const expected = {camera: '841c855ddc7d67df101339997e1ff90e8e6554e996853bead42410ed9fa02d8f', 'camera-strong': '101105ab86504eb008b1364681ed29498b5b8628be6e8485ae0cc3011a28ce87'};
+  for (const preset of ['camera', 'camera-strong'] as const) assert.equal(hash(new CcdSensor({width: W, height: H, seed: 7794, preset}).process(solid(128), .5)), expected[preset]);
+});
+test('webcam genuinely limits fine scene detail and chroma without shifting an edge', () => {
+  const input = solid(0);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) input.set((x + y) % 2 ? [220,220,220,255] : [32,32,32,255], (y * W + x) * 4);
+  const sensor = new CcdSensor({width: W, height: H, preset: 'webcam', lumaStd: 0, shadowLumaBoost: 0, chromaStd: 0, shadowChromaBoost: 0});
+  const out = sensor.process(input, 1); let mean = 0, variance = 0;
+  for (let i = 0; i < out.length; i += 4) {mean += out[i]!; variance += (out[i]! - 126) ** 2;}
+  assert.ok(Math.sqrt(variance / (W * H)) < 2); assert.ok(Math.abs(mean / (W * H) - 126) < 1);
+  assert.equal(sensor.lastDiagnostics.resampling, 'effective-half'); assert.equal(sensor.lastDiagnostics.effectiveWidth, W / 2); assert.equal(sensor.lastDiagnostics.chromaWidth, W / 4);
+  const edge = solid(48); for (let y = 0; y < H; y++) for (let x = W / 2; x < W; x++) edge.set([192,192,192,255], (y * W + x) * 4);
+  const e = sensor.process(edge, 1); const row = H / 2;
+  assert.ok(e[(row * W + W / 2 - 1) * 4]! < 120); assert.ok(e[(row * W + W / 2) * 4]! > 120);
+  assert.ok(e[(row * W + W / 2 - 3) * 4]! < 52); assert.ok(e[(row * W + W / 2 + 2) * 4]! > 188);
+});
+test('webcam noise has bounded content ticks, no history and identical shared-time view pixels', () => {
+  const a = new CcdSensor({width: W, height: H, preset: 'webcam', seed: 917}), b = new CcdSensor({width: W, height: H, preset: 'webcam', seed: 917}), input = solid(96), before = input.slice();
+  const first = hash(a.process(input, 2.125)); for (let i = 0; i < 25; i++) b.process(solid(32), i / 16);
+  assert.equal(hash(b.process(input, 2.125)), first); assert.equal(hash(a.process(input, 2.249)), first); assert.notEqual(hash(a.process(input, 2.25)), first);
+  for (let i = 0; i < 16; i++) assert.equal(hash(a.process(input, i / 4)), hash(b.process(input, i * 2 / 8)));
+  assert.deepEqual(input, before); assert.throws(() => a.process(a.process(input, 2), 3), /original scene/);
+  assert.equal(hash(a.process(input, 2.125)), first); assert.equal(a.lastDiagnostics.temporalHistory, false);
+});
+test('webcam preserves ordinary exposure/neutral balance, bounds highlights and shadow chroma', () => {
+  const sensor = new CcdSensor({width: W, height: H, preset: 'webcam', seed: 773});
+  for (const level of [32,96,128,192]) {
+    const out = sensor.process(solid(level), .5), sums = [0,0,0];
+    for (let i = 0; i < out.length; i += 4) for (let c = 0; c < 3; c++) sums[c]! += out[i + c]!;
+    for (const sum of sums) assert.ok(Math.abs(sum / (W * H) - level) < .45);
+  }
+  const high = sensor.process(solid(255), .5); assert.ok(high[0]! >= 237 && high[0]! <= 244);
+  const chroma = (level: number) => {const out = sensor.process(solid(level), 1); let sum = 0; for (let i = 0; i < out.length; i += 4) sum += (out[i]! - out[i + 2]!) ** 2; return Math.sqrt(sum / (W * H));};
+  assert.ok(chroma(24) > chroma(192)); assert.ok(chroma(24) < 5);
+  assert.ok(sensor.process(solid(0), .5).every((v,i) => i % 4 !== 3 || v === 255));
+});
+test('webcam handles odd/single-pixel dimensions without invalid pixels or input mutation', () => {
+  for (const [width,height] of [[1,1],[3,5],[127,95]]) {
+    const input = new Uint8ClampedArray(width! * height! * 4); for (let i = 0; i < input.length; i += 4) input.set([112,128,144,255], i);
+    const before = input.slice(), sensor = new CcdSensor({width: width!, height: height!, preset: 'webcam'}), out = sensor.process(input, 2);
+    assert.equal(out.length, input.length); assert.deepEqual(input, before); for (let i = 0; i < out.length; i += 4) {assert.ok(out[i]! > 95); assert.ok(out[i + 2]! > 128); assert.equal(out[i + 3],255);}
+  }
+});
