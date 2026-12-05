@@ -5,16 +5,16 @@
   "buildIdentity": {
     "schemaVersion": 1,
     "version": "0.1.0-dev.6",
-    "buildHash": "ffdded0a1ca1",
-    "sourceFingerprint": "ffdded0a1ca1797edc7de6df0d996568e82676b5f0ba816797e26330f8f27d2d",
-    "sourceRevision": "f58378815872789892c8ee4df2c5ebb7bdb42e02",
+    "buildHash": "46f88690713e",
+    "sourceFingerprint": "46f88690713e09d28b0983488dfe73fc6488b3d5e950174954470fe1002c69dd",
+    "sourceRevision": "b105d62171c81c6d21aecfdb53891e10b8eb6fb8",
     "productionFiles": 82
   },
-  "rendererSha256": "77d6ea9b5a8f95f11896e9be918e5a3c66e09089d941ecbeda9329d5a21b3ea6",
-  "file": "Belka-Avatar-Cam-0.1.0-dev.6-ffdded0a1ca1-win32-x64-Setup.exe",
-  "bytes": 197038887,
-  "sha256": "1f31a0071153821c9731ce1d2575bec70b68a869b62f0fb9b20b4dbeea7f3e2a",
-  "appExpandedBytes": 438188305,
+  "rendererSha256": "75a52a9ed105de3bef1041953a3c94a04f3afa0f4d69aa99ea73382ca9b7894e",
+  "file": "Belka-Avatar-Cam-0.1.0-dev.6-46f88690713e-win32-x64-Setup.exe",
+  "bytes": 197047866,
+  "sha256": "b01954fa1583518d34c6c8653c59736ad0bc4e9187adba4cfa89ad121f5fa060",
+  "appExpandedBytes": 438198493,
   "checks": {
     "node": 241,
     "pythonMotionContract": 12,
@@ -23,7 +23,8 @@
     "rendererUiMockBridge": 98,
     "actualRendererAiPhotoSensor": 977,
     "fullPayloadItems": 323,
-    "packagedStartMoveIsolation": 44
+    "packagedStartMoveIsolation": 44,
+    "assetReferenceExportMockElectron": 8
   },
   "privateMediaIncluded": false,
   "modelsIncluded": false,
@@ -52,5 +53,6 @@
   "candidateDigitallySigned": false,
   "releasePolicy": "One complete Windows Setup and small metadata; intermediate ZIP retired; no models/runtime included",
   "receiptNote": "Build-time Setup receipt retains historical cache staging policy; this local delivery record supersedes its storage location",
-  "evidence": "docs/verification-dev6.md"
+  "evidence": "docs/verification-dev6.md",
+  "aiReferenceExport": "Ordinary photo-repair exports the exact source PNG directly; advanced eyelid workpack remains ZIP; no unpacking needed for ordinary AI reference"
 }
