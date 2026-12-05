@@ -113,3 +113,46 @@ test('manual and talk wait for the same release endpoint, latest intent wins, an
 test('a fresh held aim suspends speech and natural eye/pose cells; stale snapshots cannot undo a newer intent',()=>{const p=lookPlayer();p.trigger('talk',0);p.sample(1);assert(p.isSpeaking);const snapshot=createAimTransition(null,{seq:5,held:true,to:{x:0,y:0},atSeconds:1});assert(p.applyAim(snapshot));assert(!p.isSpeaking);for(const at of [1,8,16,40]){const f=p.sample(at);assert.equal(f.clipId,'look-control');assert.equal(f.frameIndex,0);assert.equal(f.phase,'aim');}assert.equal(p.applyAim(snapshot),false);assert.equal(p.applyAim({...snapshot,seq:4}),false);p.trigger('neutral',41);assert.equal(p.applyAim({...snapshot,seq:6,atSeconds:40}),false);assert.throws(()=>p.applyAim({...snapshot,to:{x:NaN,y:0}}));});
 test('independent preview/output histories, FPS changes and late snapshot hydration share the same aim cells',()=>{const a=lookPlayer(4),b=lookPlayer(8);let state:AimTransition|null=null;for(let i=0;i<50;i++){const at=i/25;state=createAimTransition(state,{held:true,to:{x:Math.sin(i*.14),y:Math.cos(i*.14)},atSeconds:at});a.applyAim(state);b.applyAim(state);a.sample(at);if(i%3===0)b.sample(at);assert.deepEqual(a.sample(at+.01),b.sample(at+.01));}a.setOutputFps(6);b.setOutputFps(6);const late=lookPlayer(6);late.applyAim(JSON.parse(JSON.stringify(state)));for(const at of [2,2.1,3,10])assert.deepEqual(a.sample(at),late.sample(at));a.reset(20);assert(!a.isAiming&&!a.isSpeaking);assert(a.applyAim(createAimTransition(null,{held:true,to:{x:.5,y:-1},atSeconds:20,seq:0})));assert.equal(a.sample(21).frameIndex,4);});
 test('malformed look-control metadata/layout is rejected while the original five required clips remain mandatory',()=>{const malformed=lookManifest();(malformed.clips[5] as any).columns=2;(malformed.clips[5] as any).rows=8;assert.throws(()=>createClipPlayer({manifest:malformed}),/metadata/);const wrongGrid=lookManifest();(wrongGrid as any).look_control={...LOOK_CONTROL_GRID,x:[-1,0,1]};assert.throws(()=>createClipPlayer({manifest:wrongGrid}),/metadata/);const missing=lookManifest();(missing as any).clips=missing.clips.filter(c=>c.id!=='speaking');assert.throws(()=>createClipPlayer({manifest:missing}),/Missing/);});
+
+
+const nativeV3Player=(fps=6,version:'lp-speaking-motion-v3'|'lp-speaking-shapes-v2'='lp-speaking-motion-v3')=>{const m=nativeManifest();return createClipPlayer({manifest:{...m,preparation:{...m.preparation,speaking_version:version}}},{seed:44,outputFps:fps});};
+const exactV3Closed=new Set([0,20,21,22,23,24,44,45,46,47,48]);
+
+test('native v3 speech completes visible phrases within a second and preserves a quarter-second closed interval',()=>{
+ const p=nativeV3Player();p.trigger('talk',0);
+ assert.equal(p.sample(.25).frameIndex,9);assert.equal(p.sample(.5).frameIndex,18);
+ for(const t of [.55,.6,.7,.799]){const f=p.sample(t);assert.equal(f.phase,'speaking');assert.equal(f.frameIndex,20);}
+ assert.equal(p.sample(.8).frameIndex,0);assert.equal(p.sample(1.05).frameIndex,9);assert.equal(p.sample(1.6).frameIndex,0);
+ const legacy=nativeV3Player(6,'lp-speaking-shapes-v2');legacy.trigger('talk',0);assert.equal(legacy.sample(1).frameIndex,12);assert.equal(legacy.sample(2).frameIndex,24);
+});
+
+test('native v3 speech retains a visible closed sample at4/6/8FPS for shifted draw phases',()=>{
+ for(const fps of [4,6,8])for(let phase=0;phase<=40;phase++){
+  const p=nativeV3Player(fps);p.trigger('talk',0);const closed=new Set<number>();
+  for(let tick=0;tick<fps*9;tick++){const t=phase/(40*fps)+tick/fps,f=p.sample(t);if(exactV3Closed.has(f.frameIndex))closed.add(Math.floor((t+1e-9)/.8));}
+  for(let cycle=1;cycle<10;cycle++)assert(closed.has(cycle),'no closed frame at '+fps+'FPS / draw phase '+phase+' / cycle '+cycle);
+ }
+});
+
+test('stopping native v3 during an exact closed cell never reopens the mouth',()=>{
+ for(const action of ['talk','neutral','nod'] as const){
+  const p=nativeV3Player();p.trigger('talk',0);let at=0;
+  for(let step=1;step<=40;step++){const t=step/20;if(p.sample(t).frameIndex===20){at=t;break;}}
+  assert(at>0);p.trigger(action,at);assert.equal(p.isSpeaking,false);
+  const stopped=p.sample(at);assert.equal(stopped.clipId,action==='nod'?'nod':'idle');assert.equal(stopped.frameIndex,0);assert.notEqual(stopped.phase,'returning');
+  if(action!=='nod')for(const dt of [.025,.1,.2]){const f=p.sample(at+dt);assert.equal(f.clipId,'idle');assert.equal(f.frameIndex,0);}
+ }
+});
+
+test('native v3 open-mouth cancellation reaches neutral within350ms and does not queue speech',()=>{
+ for(let index=1;index<20;index++){
+  const p=nativeV3Player();p.trigger('talk',0);const at=index*.55/20;assert.equal(p.sample(at).frameIndex,index);p.trigger('neutral',at);assert.equal(p.isSpeaking,false);
+  const end=p.sample(at+.35);assert.equal(end.clipId,'idle');assert.equal(end.frameIndex,0);assert.equal(end.phase,'idle');assert.equal(p.sample(5).phase,'idle');
+ }
+});
+
+test('paced native v3 is determined by shared physical time, including late consumers and skipped frames',()=>{
+ const a=nativeV3Player(4),b=nativeV3Player(8);a.trigger('talk',0);b.trigger('talk',0);
+ for(let tick=0;tick<160;tick++){const t=tick/8,expected=b.sample(t);if(tick%2===0)assert.deepEqual(a.sample(t),expected);}
+ const late=nativeV3Player(6);late.trigger('talk',0);assert.deepEqual(late.sample(20),b.sample(20));late.reset(30);assert.equal(late.isSpeaking,false);late.trigger('talk',30);assert.equal(late.sample(30.6).frameIndex,20);
+});

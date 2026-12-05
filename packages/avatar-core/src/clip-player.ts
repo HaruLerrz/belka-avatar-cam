@@ -29,6 +29,15 @@ type State=
  |{phase:'speaking';clipId:'speaking';startSeconds:number}
  |{phase:'aim';transition:AimTransition;pendingAction:ActionClip|null}
  |{phase:'returning';clipId:MotionClipId;startSeconds:number;durationSeconds:number;fromFrame:number;toFrame:number;pendingAction:ActionClip|null};
+// The v3 atlas contains two identical 24-cell opening/closing phrases. Authoring
+// at12FPS is storage timing, not a reason to hold one vowel for two seconds.
+// Keep a visible closed interval even when an output consumer only draws at4FPS.
+const V3_SPEECH_CYCLE_SECONDS=.8,V3_SPEECH_MOTION_SECONDS=.55;
+const V3_SPEECH_CLOSED_FRAMES=[0,20,21,22,23,24,44,45,46,47,48] as const;
+function v3SpeechFrame(elapsed:number):number {
+ const cycle=Math.floor((elapsed+1e-9)/V3_SPEECH_CYCLE_SECONDS),phase=Math.max(0,elapsed-cycle*V3_SPEECH_CYCLE_SECONDS);
+ return phase+1e-9>=V3_SPEECH_MOTION_SECONDS?20:Math.min(19,Math.floor(phase/V3_SPEECH_MOTION_SECONDS*20+1e-9));
+}
 const finiteTime=(value:number):number=>{
  if(!Number.isFinite(value)||value<0)throw new RangeError('Clip time must be finite, monotonic seconds.');
  return value;
@@ -39,14 +48,14 @@ export class ClipPlayer {
  private readonly width:number;
  private readonly height:number;
  private readonly returnSeconds:number;
- private blinkEnabled:boolean;private readonly nativePatches:boolean;private readonly idleSeed:number;private naturalIdle:NaturalIdle;private idleEpochSeconds:number;
+ private blinkEnabled:boolean;private readonly nativePatches:boolean;private readonly nativeSpeakingV3:boolean;private readonly idleSeed:number;private naturalIdle:NaturalIdle;private idleEpochSeconds:number;
  private state:State;
  private lastSampleSeconds:number;
  private lastEventSeconds=-Infinity;private aimSnapshot:AimTransition|null=null;private lastAimSeq=-1;private readonly lookControlAvailable:boolean;private readonly cameraGazeAvailable:boolean;private eyesFollowHead:boolean;
  constructor(bundle:Pick<MotionBundle,'manifest'>,options:ClipPlayerOptions={}){
   const {manifest}=bundle;
   if(manifest.kind!=='belka-motion-bundle'||manifest.schema_version!=='1.0.0')throw new Error('Unsupported motion bundle.');
-  this.width=manifest.frame.width;this.height=manifest.frame.height;this.nativePatches=manifest.composition?.mode==='native-patches-v1';if(manifest.composition&&!this.nativePatches)throw new Error('Unsupported native composition.');if(this.nativePatches&&(this.width!==1280||this.height!==720||manifest.preparation.recipe_version!=='lp-native-camera-v5'||manifest.composition?.direction_semantics!=='subject-relative'))throw new Error('Unsupported native camera recipe.');this.idleSeed=options.seed??1;this.blinkEnabled=options.blinkEnabled??true;this.naturalIdle=new NaturalIdle({seed:this.idleSeed,outputFps:options.outputFps??6,blinkEnabled:this.blinkEnabled});
+  this.width=manifest.frame.width;this.height=manifest.frame.height;this.nativePatches=manifest.composition?.mode==='native-patches-v1';this.nativeSpeakingV3=this.nativePatches&&manifest.preparation.speaking_version==='lp-speaking-motion-v3';if(manifest.composition&&!this.nativePatches)throw new Error('Unsupported native composition.');if(this.nativePatches&&(this.width!==1280||this.height!==720||manifest.preparation.recipe_version!=='lp-native-camera-v5'||manifest.composition?.direction_semantics!=='subject-relative'))throw new Error('Unsupported native camera recipe.');this.idleSeed=options.seed??1;this.blinkEnabled=options.blinkEnabled??true;this.naturalIdle=new NaturalIdle({seed:this.idleSeed,outputFps:options.outputFps??6,blinkEnabled:this.blinkEnabled});
   if(!Number.isInteger(this.width)||!Number.isInteger(this.height)||this.width<=0||this.height<=0)throw new Error('Invalid frame dimensions.');
   const ids:readonly MotionClipId[]=MOTION_CLIP_IDS;
   for(const clip of manifest.clips){
@@ -120,9 +129,14 @@ export class ClipPlayer {
   // Eight idle states are a lookup table, never a trajectory to reverse through poses/blinks.
   if(this.nativePatches&&current.phase==='idle'){this.state=this.begin(pending,at);return true;}
   const clip=this.clips.get(current.clipId)!,last=clip.frame_count-1;
-  const target=current.frameIndex<=last-current.frameIndex?0:last;
+  let target=current.frameIndex<=last-current.frameIndex?0:last;
+  const v3Speech=this.nativeSpeakingV3&&current.clipId==='speaking';
+  // Closed v3 cells are exact neutral anchors too. Stopping on one must never
+  // reverse through an open mouth before becoming idle or starting a new action.
+  if(v3Speech)for(const candidate of V3_SPEECH_CLOSED_FRAMES)if(Math.abs(candidate-current.frameIndex)<Math.abs(target-current.frameIndex))target=candidate;
   const distance=Math.abs(target-current.frameIndex);
-  const duration=Math.min(this.returnSeconds,distance/clip.fps);
+  const fps=v3Speech?20/V3_SPEECH_MOTION_SECONDS:clip.fps;
+  const duration=Math.min(this.returnSeconds,distance/fps);
   if(duration===0){this.state=this.begin(pending,at);return true;}
   this.state={phase:'returning',clipId:current.clipId,startSeconds:at,durationSeconds:duration,fromFrame:current.frameIndex,toFrame:target,pendingAction:pending};
   return true;
@@ -151,8 +165,9 @@ export class ClipPlayer {
    index=Math.round(state.fromFrame+(state.toFrame-state.fromFrame)*progress);
   }else{
    const elapsed=Math.max(0,at-state.startSeconds),frame=Math.floor(elapsed*clip.fps+1e-9);
-   // The final atlas cell duplicates frame zero and is not an additional idle-loop tick.
-   index=state.phase==='idle'||state.phase==='speaking'?frame%(clip.frame_count-1):Math.min(clip.frame_count-1,frame);
+   // Only native v3 uses paced speech; legacy/native-v2 authored timing stays intact.
+   // Physical elapsed time keeps independent views and low-FPS consumers in sync.
+   index=state.phase==='speaking'&&this.nativeSpeakingV3?v3SpeechFrame(elapsed):state.phase==='idle'||state.phase==='speaking'?frame%(clip.frame_count-1):Math.min(clip.frame_count-1,frame);
   }
   const region=this.nativePatches?(clip as typeof clip&{region:{x:number;y:number;width:number;height:number}}).region:undefined,width=region?.width??this.width,height=region?.height??this.height;
   const eyeClip=state.phase==='aim'&&clipId==='look-control'&&this.cameraGazeAvailable&&!this.eyesFollowHead?this.clips.get('look-camera'):undefined,eye=eyeClip?.region;
