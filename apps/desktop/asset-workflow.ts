@@ -102,19 +102,21 @@ export function registerAssetWorkflow(options: AssetWorkflowOptions): () => void
   ipcMain.handle('assets:copy-instructions', async event => {
     trusted(event);
     await clipboard.writeText(instructionsFor(sourceSnapshot()));
-    return '已複製提示詞；請一併附上工作包中的 source.png。';
+    return '已複製指令；請再儲存參考照片，將照片一起附給 AI。';
   });
   ipcMain.handle('assets:export', async event => {
     const window = trusted(event);
     const source = sourceSnapshot();
+    const photoReference = source.goal === 'photo-repair';
     const result = await dialog.showSaveDialog(window, {
-      title: '匯出 AI 素材工作包',
-      defaultPath: `belka-avatar-workpack-${Date.now()}.zip`,
-      filters: [{ name: 'AI 素材工作包', extensions: ['zip'] }],
+      title: photoReference ? '儲存給 AI 的參考照片' : '匯出 AI 素材工作包',
+      defaultPath: photoReference ? 'source.png' : `belka-avatar-workpack-${Date.now()}.zip`,
+      filters: [{ name: photoReference ? '參考照片 PNG' : 'AI 素材工作包', extensions: [photoReference ? 'png' : 'zip'] }],
     });
     if (result.canceled || !result.filePath) return null;
-    // Freeze the selected source throughout the dialog; old packages remain bound to that exact source.
-    const bytes = buildAssetWorkpack(source, decodeImage);
+    stillCurrent(source);
+    // Ordinary photo preparation needs a directly attachable image, never an archive.
+    const bytes = photoReference ? source.png : buildAssetWorkpack(source, decodeImage);
     await (options.writeExport ?? writeFile)(result.filePath, bytes);
     return basename(result.filePath);
   });
