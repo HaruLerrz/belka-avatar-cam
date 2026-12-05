@@ -155,4 +155,39 @@ class NativeMotionTests(unittest.TestCase):
   with tempfile.TemporaryDirectory(prefix='belka-speaking-atlas-')as directory:
    out=pathlib.Path(directory);clip,decoded=w.pack_clip(out,'speaking',frames,12,neutral,m);self.assertEqual((clip['frame_count'],clip['fps'],clip['columns'],clip['rows']),(49,12,7,7));atlas=Image.open(out/'speaking.png');anchor=w.crop_region(neutral,clip['region']);self.assertEqual(decoded,49*4*4*4)
    self.assertEqual(atlas.crop((0,0,4,4)).tobytes(),anchor.tobytes());self.assertEqual(atlas.crop((24,24,28,28)).tobytes(),anchor.tobytes());self.assertEqual(clip['neutral_frame_sha256'],w.rgba_hash(anchor))
+ def test_camera_gaze_keeps_identical_head_controls_and_removes_only_added_eye_direction(self):
+  self.assertEqual(m.LOOK_GAZE_VERSION,'lp-look-camera-v1')
+  for i in range(16):
+   follow=m.look_control_controls(i);camera=m.look_camera_controls(i)
+   self.assertEqual(camera['eyeballX'],0.);self.assertEqual(camera['eyeballY'],0.)
+   for key in follow:
+    if key not in ('eyeballX','eyeballY'):self.assertEqual(camera[key],follow[key])
+  for i in (-1,16,True):
+   with self.assertRaises(ValueError):m.look_camera_controls(i)
+ def test_camera_base_head_atlas_is_sha_region_opaque_and_neutral_endpoint_bound(self):
+  with tempfile.TemporaryDirectory(prefix='belka-camera-base-')as directory:
+   root=pathlib.Path(directory).resolve();neutral=Image.new('RGBA',(1280,720),(80,90,100,255));region=[500,200,200,160];atlas=Image.new('RGBA',(800,640),(80,90,100,255));file=root/'head.png';atlas.save(file)
+   head,r=w.load_base_look(root,file,hashlib.sha256(file.read_bytes()).hexdigest(),region,neutral);self.assertEqual(r,{'x':500,'y':200,'width':200,'height':160});self.assertEqual(w.reconstruct_head(head,r,6,neutral).tobytes(),neutral.tobytes())
+   with self.assertRaisesRegex(ValueError,'SHA'):w.load_base_look(root,file,'0'*64,region,neutral)
+   with self.assertRaisesRegex(ValueError,'outside native'):w.validate_head_region([1200,0,200,100])
+   for bad in ([0,0,True,10],[0,0,0,10],[0,0,10]):
+    with self.assertRaises(ValueError):w.validate_head_region(bad)
+   atlas.putpixel((0,0),(10,20,30,255));atlas.save(file)
+   with self.assertRaisesRegex(ValueError,'endpoints'):w.load_base_look(root,file,hashlib.sha256(file.read_bytes()).hexdigest(),region,neutral)
+   atlas.putpixel((0,0),(80,90,100,255));atlas.putpixel((300,100),(80,90,100,0));atlas.save(file)
+   with self.assertRaisesRegex(ValueError,'opaque'):w.load_base_look(root,file,hashlib.sha256(file.read_bytes()).hexdigest(),region,neutral)
+ def test_eye_region_caps_refuse_fullface_and_outside_head_before_allocating_atlas(self):
+  eyes=Image.new('L',(1280,720));eyes.paste(255,(500,200,650,230));head={'x':400,'y':0,'width':500,'height':470};r=w.eye_overlay_region(eyes,head,m);self.assertEqual(r,{'x':500,'y':200,'width':150,'height':30});self.assertLess(r['width']*r['height']*16*4,4*1024*1024)
+  with self.assertRaisesRegex(ValueError,'inside'):w.eye_overlay_region(eyes,{'x':500,'y':200,'width':100,'height':100},m)
+  eyes.paste(255,(300,200,800,230))
+  with self.assertRaisesRegex(ValueError,'budget'):w.eye_overlay_region(eyes,head,m)
+ def test_eye_overlay_atlas_encodes_only_eyes_even_when_base_head_moves_elsewhere(self):
+  neutral=Image.new('RGBA',(24,16),(80,90,100,255));frames=[neutral]
+  for i in range(1,15):
+   head=neutral.copy();head.paste((i,11,22,255),(0,0,24,4));eyes=head.copy();eyes.paste((30,i,40,255),(8,6,12,10));frames.append(eyes)
+  frames.append(neutral);region={'x':8,'y':6,'width':4,'height':4}
+  with tempfile.TemporaryDirectory(prefix='belka-camera-atlas-')as directory:
+   out=pathlib.Path(directory);clip,decoded=w.pack_clip(out,'look-camera',frames,12,neutral,m,region_override=region);self.assertEqual((clip['columns'],clip['rows']),(4,4));self.assertEqual(decoded,16*4*4*4);atlas=Image.open(out/'look-camera.png');self.assertEqual(atlas.size,(16,16));self.assertEqual(clip['region'],region)
+   self.assertEqual(atlas.crop((0,0,4,4)).tobytes(),w.crop_region(neutral,region).tobytes());self.assertEqual(atlas.crop((12,12,16,16)).tobytes(),w.crop_region(neutral,region).tobytes())
+   with self.assertRaisesRegex(ValueError,'only'):w.pack_clip(out,'look-control',frames,12,neutral,m,region_override=region)
 if __name__=='__main__':unittest.main()
