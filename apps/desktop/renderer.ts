@@ -1,6 +1,8 @@
 import {createClipPlayer,type ClipPlayer} from '../../packages/avatar-core/src/clip-player.js';
 import type {MotionBundle} from '../../packages/avatar-core/src/motion-bundle.js';
 import {createMeshAvatar,type MeshAvatar} from 'mesh-avatar';
+import {ProgressEta} from './progress-eta.js';
+import {formatBuildTitle} from './build-identity.js';
 import {cameraSelectionGuidance} from './camera-guidance.js';
 import {shortcutLabel,normalizeShortcutAccelerator,acceleratorFromKeyboardEvent} from './shortcut-labels.js';
 import {preparePhoto,inspectPhotoExpression,SourcePhotoNeedsPreparationError} from '../../packages/avatar-core/src/photo-preparation.js';
@@ -13,14 +15,15 @@ const blob=(bytes:Uint8Array,type='image/png'):Blob=>new Blob([new Uint8Array(by
 const png=async(canvas:HTMLCanvasElement):Promise<Uint8Array>=>new Uint8Array(await(await new Promise<Blob>((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('無法整理圖片。')),'image/png'))).arrayBuffer());
 const image=async(url:string):Promise<HTMLImageElement>=>new Promise((resolve,reject)=>{const value=new Image();value.onload=()=>resolve(value);value.onerror=()=>reject(new Error('圖片讀取失敗，請重新準備素材。'));value.src=url;});
 const message=(error:unknown):string=>{const value=error instanceof Error?error.message:String(error);return value.includes('Error: ')?value.slice(value.lastIndexOf('Error: ')+7):value;};
+const progressEta=new ProgressEta();
 let progressTicker:ReturnType<typeof setInterval>|undefined;let progressStarted=0,progressLastUpdate=0,progressTitle='',progressDetail='';let progressArea:'photo'|'components'|'motion'='photo';
 function beginProgress(title:string,area:'photo'|'components'|'motion'='photo'):void{
- if(progressTicker)clearInterval(progressTicker);progressArea=area;const panel=element('preparation-progress');element(area==='components'?'component-progress-slot':area==='motion'?'motion-progress-slot':'photo-progress-slot').append(panel);
+ if(progressTicker)clearInterval(progressTicker);progressEta.reset();progressEta.update({phase:title},performance.now());progressArea=area;const panel=element('preparation-progress');element(area==='components'?'component-progress-slot':area==='motion'?'motion-progress-slot':'photo-progress-slot').append(panel);
  element('local-preparation').classList.toggle('is-working',area==='motion'&&(preparing||componentsInstalling));progressStarted=progressLastUpdate=performance.now();progressTitle=title;progressDetail='';panel.hidden=false;element<HTMLProgressElement>('preparation-meter').removeAttribute('value');element('progress-percent').textContent='';renderProgress();progressTicker=setInterval(renderProgress,1000);
  requestAnimationFrame(()=>{const rect=panel.getBoundingClientRect();if(rect.top<0||rect.bottom>innerHeight)panel.scrollIntoView({block:'nearest',behavior:'instant'});});
 }
-function renderProgress():void{element('progress-title').textContent=progressTitle;const elapsed=Math.max(0,Math.floor((performance.now()-progressStarted)/1000));const wait=Math.floor((performance.now()-progressLastUpdate)/1000);element('progress-detail').textContent='已等候 '+(elapsed<60?elapsed+' 秒':Math.floor(elapsed/60)+' 分 '+elapsed%60+' 秒')+(progressDetail?' · '+progressDetail:'')+(wait>=15?' · 這一步比預期久，尚未回報新進度；可以繼續等候或取消。':'');}
-function updateProgress(title:string,completed?:number,total?:number,detail=''):void{progressTitle=title;progressDetail=detail;progressLastUpdate=performance.now();const meter=element<HTMLProgressElement>('preparation-meter');if(typeof completed==='number'&&typeof total==='number'&&Number.isFinite(completed)&&Number.isFinite(total)&&total>0){meter.max=total;meter.value=Math.max(0,Math.min(total,completed));element('progress-percent').textContent=Math.round(meter.value/total*100)+'%';meter.setAttribute('aria-valuetext',detail||String(Math.round(completed/total*100))+'%');}else{element('progress-percent').textContent='處理中';meter.removeAttribute('value');meter.setAttribute('aria-valuetext','正在處理，目前尚無可計算的百分比');}renderProgress();}
+function renderProgress():void{element('progress-title').textContent=progressTitle;const elapsed=Math.max(0,Math.floor((performance.now()-progressStarted)/1000));const wait=Math.floor((performance.now()-progressLastUpdate)/1000);element('progress-eta').textContent=progressEta.text(performance.now());element('progress-detail').textContent=(progressDetail?progressDetail+' · ':'')+'已用 '+(elapsed<60?elapsed+' 秒':Math.floor(elapsed/60)+' 分 '+elapsed%60+' 秒')+(wait>=15?' · 尚未收到新進度，可以繼續等候或取消。':'');}
+function updateProgress(title:string,completed?:number,total?:number,detail='',eta?:{phase:string;seconds?:number|undefined;trackRate?:boolean|undefined}):void{progressTitle=title;progressDetail=detail;progressLastUpdate=performance.now();progressEta.update({phase:eta?.phase??title,completed,total,estimatedSeconds:eta?.seconds,trackRate:eta?.trackRate},progressLastUpdate);const meter=element<HTMLProgressElement>('preparation-meter');if(typeof completed==='number'&&typeof total==='number'&&Number.isFinite(completed)&&Number.isFinite(total)&&total>0){meter.max=total;meter.value=Math.max(0,Math.min(total,completed));element('progress-percent').textContent=Math.round(meter.value/total*100)+'%';meter.setAttribute('aria-valuetext',detail||String(Math.round(completed/total*100))+'%');}else{element('progress-percent').textContent='處理中';meter.removeAttribute('value');meter.setAttribute('aria-valuetext','正在處理，目前尚無可計算的百分比');}renderProgress();}
 function endProgress():void{if(progressTicker)clearInterval(progressTicker);progressTicker=undefined;element('preparation-progress').hidden=true;}
 let clipEpoch=0;
 let offset=0;const now=():number=>performance.now()/1000+offset;
@@ -29,6 +32,7 @@ let currentDocument:AvatarDocument|null=null,currentSource:HTMLCanvasElement|nul
 let setupCanInstall=false,setupCanManage=false,repairBusy=false,aiInstructionsReady=false,shortcutPlatform='win32';
 let accelerationChanging=false;
 let accelerationInfo:import('./shared.js').AccelerationSnapshot|undefined;
+let componentWorkflowPending=false;
 let componentsInstalling=false,componentsReady=false,componentPlan:import('./component-installation.js').ComponentPlan|undefined;
 let shortcutMapping=restoreShortcutMapping(null);
 let preparing=false,preparationFinalizing=false,hasSource=false,preparationToken=0,outputState:OutputStatus['state']='stopped',paused=false,frameRate:number=PRESETS[DEFAULT_OUTPUT_SETTINGS.quality].fps;
@@ -190,12 +194,16 @@ const humanBytes=(bytes:number):string=>bytes>=1e9?(bytes/1e9).toFixed(2)+' GB':
 function deviceLabel():string{return accelerationInfo?.selection==='cuda'?(accelerationInfo.deviceName||'NVIDIA 顯示卡')+'（GPU 加速）':'CPU（較慢）';}
 function showAcceleration(info:import('./shared.js').AccelerationSnapshot):void{
  accelerationInfo=info;const select=element<HTMLSelectElement>('acceleration-mode');select.value=info.selection;
- const gpu=select.querySelector<HTMLOptionElement>('option[value="cuda"]');if(gpu){gpu.disabled=!info.cudaAvailable||!info.plans.cuda;gpu.textContent=info.deviceName?'顯示卡加速 · '+info.deviceName:'顯示卡加速（未偵測到相容裝置）';}
+ const gpu=select.querySelector<HTMLOptionElement>('option[value="cuda"]');if(gpu){gpu.disabled=!info.cudaAvailable||!info.plans.cuda;gpu.textContent=info.cudaAvailable?'NVIDIA 顯示卡加速 · '+info.deviceName:'NVIDIA 顯示卡加速（此電腦無相容裝置）';}
  element('acceleration-status').textContent=info.reason;
- const plan=info.plans[info.selection];element('motion-device-note').textContent='運算裝置：'+deviceLabel()+'。'+(info.selection==='cpu'?'這條路徑可能需要數十分鐘；完成後沿用結果。':'元件安裝完成後，會使用顯示卡製作動態。')+(plan?' 全新安裝下載約 '+humanBytes(plan.downloadBytes)+'，安裝後約 '+humanBytes(plan.expandedBytes)+'，安裝時預留 '+humanBytes(plan.peakDiskBytes)+'；已驗證的元件會沿用。':'')+' 這是模型推論，不會訓練你的照片。';
+ const plan=info.plans[info.selection];element('motion-device-note').textContent='運算裝置：'+deviceLabel()+'。'+(info.selection==='cpu'?info.reason+' 完成後可沿用結果。':'元件安裝完成後，會使用顯示卡製作動態。')+(plan?' 全新安裝下載約 '+humanBytes(plan.downloadBytes)+'，安裝後約 '+humanBytes(plan.expandedBytes)+'，安裝時預留 '+humanBytes(plan.peakDiskBytes)+'；已驗證的元件會沿用。':'')+' 這是模型推論，不會訓練你的照片。';
+}
+function reflectReadyComponentWorkflow():void{
+ componentWorkflowPending=false;element('motion-install-status').textContent='';const reason=element('photo-workflow-step').dataset.preparationReason;
+ const next=pendingMotion?'元件已備妥，接著可製作人物動態。':!element('photo-repair-card').hidden?'元件已備妥。照片仍需 AI 整理，請依下方 3 步繼續。':currentDocument?'元件已備妥。確認預覽後就能開始輸出。':!currentSource?'元件已備妥。下一步：選擇一張照片。':'元件已備妥，請依照片的準備提示繼續。';workflowStep(next,reason);
 }
 function showComponentSnapshot(snapshot:import('./shared.js').ComponentSnapshot):void{
- componentsReady=snapshot.ready;componentPlan=snapshot.plan;
+ componentsReady=snapshot.ready;componentPlan=snapshot.plan;if(snapshot.ready&&componentWorkflowPending)reflectReadyComponentWorkflow();
  element('component-summary').textContent=snapshot.ready?'運算元件已備妥 · '+deviceLabel():'安裝運算元件 · '+deviceLabel();
  element('component-plan').textContent='全新安裝下載約 '+humanBytes(snapshot.plan.downloadBytes)+'；安裝後約 '+humanBytes(snapshot.plan.expandedBytes)+'，安裝時請預留至少 '+humanBytes(snapshot.plan.peakDiskBytes)+'。已驗證的可重用內容會沿用。';
  element('component-status').textContent=snapshot.ready?'已備妥，可直接製作；日常播放不需要重新下載。':snapshot.reason||'確認上面的下載量與運算方式後，再按「安裝運算元件」。';
@@ -214,14 +222,13 @@ function installationStage(progress:import('./component-installation.js').Compon
 }
 let componentInstallToken=0;
 async function installLocalComponents(area:'components'|'motion'='components'):Promise<boolean>{
- if(componentsInstalling||preparing||accelerationChanging)return false;if(area==='motion')element('motion-install-status').textContent='';if(!componentPlan){await refreshComponents();if(!componentPlan){element('component-status').textContent='尚未取得下載清單，請按「重新檢查」，確認大小後再安裝。';return false;}}const token=++componentInstallToken;componentsInstalling=true;setButtons();beginProgress('準備安裝運算元件',area);element('component-status').hidden=true;if(area==='components')element<HTMLDetailsElement>('component-setup').open=true;
+ if(componentsInstalling||preparing||accelerationChanging)return false;element('motion-install-status').textContent='';if(!componentPlan){await refreshComponents();if(!componentPlan){element('component-status').textContent='尚未取得下載清單，請按「重新檢查」，確認大小後再安裝。';return false;}}const token=++componentInstallToken;componentsInstalling=true;componentWorkflowPending=true;workflowStep('正在安裝運算元件，進度在你操作的按鈕旁。',element('photo-workflow-step').dataset.preparationReason);setButtons();beginProgress('準備安裝運算元件',area);element('component-status').hidden=true;if(area==='components')element<HTMLDetailsElement>('component-setup').open=true;
  try{
   showComponentSnapshot(await window.belka.installComponents(accelerationInfo?.selection??'cpu'));
-  if(token!==componentInstallToken){if(area==='motion')element('motion-install-status').textContent='已取消接續製作，安裝好的元件會保留。';element('component-status').textContent='元件已保留，已取消接續製作人物動態。';workflowStep('已取消。照片與已安裝元件保留，準備好時再按「製作人物動態」。');return false;}
-  element('component-status').textContent='安裝完成。之後會重用這份元件。';return true;
+  if(token!==componentInstallToken){componentWorkflowPending=true;if(area==='motion')element('motion-install-status').textContent='已取消接續製作，安裝好的元件會保留。';element('component-status').textContent='元件已保留，已取消接續製作人物動態。';workflowStep('已取消。照片與已安裝元件保留，準備好時再按「製作人物動態」。',element('photo-workflow-step').dataset.preparationReason);return false;}
+  element('component-status').textContent='安裝完成。之後會重用這份元件。';reflectReadyComponentWorkflow();return true;
  }catch(error){
-  if(token!==componentInstallToken)await refreshComponents();
-  element('component-status').textContent=message(error);if(area==='motion')element('motion-install-status').textContent=message(error);workflowStep(componentsReady?'已取消接續製作，元件已保留；準備好時再按「製作人物動態」。':'元件安裝尚未完成，可以重試；照片仍保留。');return false;
+  componentWorkflowPending=true;const cancelled=token!==componentInstallToken;const note=cancelled?'已取消這次設定，完成部分已保留；準備好時可重新檢查或繼續安裝。':message(error);element('component-status').textContent=note;if(area==='motion')element('motion-install-status').textContent=note;workflowStep(cancelled?'已取消設定，照片與完成部分保留。下一步可重新檢查或繼續安裝。':componentsReady?'元件已備妥，接續作業未完成；請依錯誤提示重試。':'元件安裝尚未完成，可以重試；照片仍保留。',element('photo-workflow-step').dataset.preparationReason);return false;
  }
  finally{componentsInstalling=false;element('component-status').hidden=false;setButtons();}
 }
@@ -301,16 +308,15 @@ async function start():Promise<void>{
   const byteProgress=['bootstrap-download','download','install','verify','validating','bootstrap-extraction','ready'].includes(progress.phase)&&typeof progress.completedBytes==='number'&&typeof progress.totalBytes==='number';
   const fileProgress=typeof progress.completedFiles==='number'&&typeof progress.totalFiles==='number';
   const detail=byteProgress?humanBytes(progress.completedBytes!)+'／'+humanBytes(progress.totalBytes!):fileProgress?progress.completedFiles+'／'+progress.totalFiles+' 個檔案':'';
-  updateProgress(installationStage(progress),byteProgress?progress.completedBytes:fileProgress?progress.completedFiles:undefined,byteProgress?progress.totalBytes:fileProgress?progress.totalFiles:undefined,detail);
+  updateProgress(installationStage(progress),byteProgress?progress.completedBytes:fileProgress?progress.completedFiles:undefined,byteProgress?progress.totalBytes:fileProgress?progress.totalFiles:undefined,detail,{phase:progress.phase,trackRate:(byteProgress||fileProgress)&&!/^沿用|已找到/.test(progress.message)});
   updateDiagnostics({operation:'component-installation',device:deviceLabel(),technicalProgress:progress});
  }});
  window.belka.onMotionProgress(progress=>{if(preparing){
   const completed=typeof progress.completed==='number'?progress.completed:undefined,total=typeof progress.total==='number'?progress.total:undefined;
   const count=completed!==undefined&&total!==undefined?completed+'／'+total+' 張畫面':'';
-  const remaining=typeof progress.estimatedRemainingSeconds==='number'?'預估剩餘 '+(progress.estimatedRemainingSeconds<60?Math.ceil(progress.estimatedRemainingSeconds)+' 秒':Math.ceil(progress.estimatedRemainingSeconds/60)+' 分鐘'):'';
-  const title=progress.stage==='initializing'?'載入運算元件與人像模型':progress.stage==='source-cache'?'整理照片特徵':progress.stage==='validating'?'檢查並儲存人物動態':'製作人物動態';updateProgress(title,completed,total,[count,remaining].filter(Boolean).join(' · '));
+  const title=progress.stage==='initializing'?'載入運算元件與人像模型':progress.stage==='source-cache'?'整理照片特徵':progress.stage==='validating'?'檢查並儲存人物動態':'製作人物動態';updateProgress(title,completed,total,count,{phase:progress.stage??'rendering',seconds:progress.estimatedRemainingSeconds,trackRate:false});
  }});
- const env=await window.belka.environment();workflowStep('第一步：按「選擇照片」，正面、側面或去背照都可以先選。');shortcutPlatform=env.platform;element('platform').textContent=(env.platform==='win32'?'Windows':env.platform==='darwin'?'macOS':env.platform)+' · '+env.arch;
+ const env=await window.belka.environment();const buildHash=/^[a-f0-9]{12}$/.test(env.buildHash)?env.buildHash:'建置資訊未備妥';document.title=formatBuildTitle({version:env.appVersion,buildHash});element('build-version').textContent=env.appVersion+' · '+buildHash;workflowStep('第一步：按「選擇照片」，正面、側面或去背照都可以先選。');shortcutPlatform=env.platform;element('platform').textContent=(env.platform==='win32'?'Windows':env.platform==='darwin'?'macOS':env.platform)+' · '+env.arch;
  void refreshComponents();
  updateDiagnostics(env);if(!env.modelsReady)element('preparation').textContent='本機照片分析元件尚未備妥，請使用完整安裝包。';
  let saved:unknown=null;try{saved=JSON.parse(localStorage.getItem('shortcuts')??'null');}catch{localStorage.removeItem('shortcuts');}

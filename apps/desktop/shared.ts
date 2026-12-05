@@ -60,7 +60,7 @@ export interface MotionPreparationInput {landmarks:readonly Readonly<{x:number;y
 
 export interface SelectedPhoto {name:string;bytes:Uint8Array}
 export interface GeneratedInputs {originalSource?:SourceMetadata;portrait?:Uint8Array;person?:Uint8Array;background?:Uint8Array;closedEyes?:Uint8Array;sourceLabel:string;warnings:string[]}
-export interface Environment {platform:string;arch:string;appVersion:string;electronVersion:string;modelsReady:boolean;helperReady:boolean;cameraBackend:'native-mf'|'native-cmio'|'simulated'|null}
+export interface Environment {platform:string;arch:string;appVersion:string;buildHash:string;sourceFingerprint:string;sourceRevision:string|null;electronVersion:string;modelsReady:boolean;helperReady:boolean;cameraBackend:'native-mf'|'native-cmio'|'simulated'|null}
 export interface OutputStatus {state:'stopped'|'starting'|'sending'|'stopping'|'error';message:string;details?:unknown}
 export type SetupSnapshot=import('./camera-backend.js').CameraSetupSnapshot;
 export interface StorageLocation {portable:boolean;dataPath:string;appFolder:string;storagePaths?:{userData:string;sessionData:string;logs:string;crashDumps:string}}

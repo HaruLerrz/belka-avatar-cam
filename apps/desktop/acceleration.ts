@@ -4,7 +4,9 @@ import path from 'node:path';
 import {randomUUID} from 'node:crypto';
 export type AccelerationMode='cuda'|'cpu';
 export interface NvidiaDevice {name:string;driverVersion:string;memoryMiB:number;computeCapability:[number,number]}
-export interface NvidiaDetection {available:boolean;deviceName:string|null;devices:NvidiaDevice[];reason:string}
+export interface GpuAdapter {name:string;vendor:'nvidia'|'amd'|'intel'|'unknown';pnpDeviceId:string;manufacturer:string}
+export interface GpuInventory {available:boolean;adapters:GpuAdapter[]}
+export interface NvidiaDetection {available:boolean;deviceName:string|null;devices:NvidiaDevice[];reason:string;inventory?:GpuAdapter[]}
 export interface CudaProbe {available:true;deviceName:string;torchVersion:string;torchCudaBuild:string;cudaDeviceCount:number;capability:[number,number];cudaTensorProbe:'PASS'}
 export const NVIDIA_SMI_PATHS=Object.freeze(['C:\\Windows\\System32\\nvidia-smi.exe','C:\\Program Files\\NVIDIA Corporation\\NVSMI\\nvidia-smi.exe']);
 export class AccelerationError extends Error {constructor(readonly code:'invalid-selection'|'unsafe-tool'|'cuda-unavailable'|'busy'|'cancelled'|'preference',message:string,readonly details?:{cause:string;stage:string}){super(message);this.name='AccelerationError';}}
@@ -16,6 +18,23 @@ interface RunOptions {timeout:number;maxBuffer:number;windowsHide:true;env?:Node
 type Runner=(executable:string,args:readonly string[],options:RunOptions)=>Promise<string>;
 const run:Runner=(executable,args,options)=>new Promise((resolve,reject)=>{execFile(executable,[...args],{...options,encoding:'utf8'},(error,stdout)=>error?reject(error):resolve(stdout));});
 const protectedPs='C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe';
+export function parseWindowsGpuInventory(stdout:string):GpuAdapter[]{
+ if(Buffer.byteLength(stdout)>32768)throw new Error('Oversized GPU inventory');const parsed:unknown=JSON.parse(stdout),rows=Array.isArray(parsed)?parsed:parsed&&typeof parsed==='object'?[parsed]:[];if(rows.length>16)throw new Error('Too many GPU adapters');
+ const text=(value:unknown,max:number)=>typeof value==='string'?value.replace(/[\u0000-\u001f\u007f]/g,' ').slice(0,max):'';
+ return rows.map(value=>{if(!value||typeof value!=='object'||Array.isArray(value))throw new Error('Invalid GPU inventory');const row=value as Record<string,unknown>,name=text(row.Name,200)||'未識別的顯示卡',pnpDeviceId=text(row.PNPDeviceID,500),manufacturer=text(row.AdapterCompatibility,200),hint=name+' '+manufacturer;
+  const vendor:GpuAdapter['vendor']=/VEN_10DE(?:&|$)/i.test(pnpDeviceId)?'nvidia':/VEN_1002(?:&|$)/i.test(pnpDeviceId)?'amd':/VEN_8086(?:&|$)/i.test(pnpDeviceId)?'intel':/NVIDIA/i.test(hint)?'nvidia':/AMD|Advanced Micro Devices|ATI|Radeon/i.test(hint)?'amd':/Intel/i.test(hint)?'intel':'unknown';return{name,vendor,pnpDeviceId,manufacturer};});
+}
+export async function detectWindowsGpuInventory(input:{platform?:NodeJS.Platform;run?:Runner}={}):Promise<GpuInventory>{
+ if((input.platform??process.platform)!=='win32')return{available:false,adapters:[]};
+ const script=`$ErrorActionPreference='Stop'; [Console]::OutputEncoding=New-Object Text.UTF8Encoding($false); Import-Module 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\Modules\\CimCmdlets\\CimCmdlets.psd1' -ErrorAction Stop; $rows=@(Get-CimInstance -ClassName Win32_VideoController | Select-Object -Property Name,PNPDeviceID,AdapterCompatibility); ConvertTo-Json -InputObject $rows -Depth 3 -Compress`;
+ try{return{available:true,adapters:parseWindowsGpuInventory(await(input.run??run)(protectedPs,['-NoProfile','-NonInteractive','-Command',script],{timeout:5000,maxBuffer:32768,windowsHide:true}))};}catch{return{available:false,adapters:[]};}
+}
+function inventoryFallback(inventory:GpuInventory):{deviceName:string|null;reason:string}{
+ const names=[...new Set(inventory.adapters.map(item=>item.name))],deviceName=names.length?names.join(' / ').slice(0,600):null,vendors=new Set(inventory.adapters.map(item=>item.vendor));
+ const summary=deviceName?'偵測到 '+deviceName+'。':'顯示卡清單尚無法完整辨識。';
+ const reason=vendors.has('nvidia')?'NVIDIA 驅動工具未能通過安全與相容性檢查，尚不能啟用 CUDA。':vendors.has('amd')&&vendors.has('intel')?'目前版本尚未提供 AMD 或 Intel GPU 加速。':vendors.has('amd')?'目前版本尚未提供 AMD GPU 加速。':vendors.has('intel')?'目前版本尚未提供 Intel GPU 加速。':'顯示卡廠牌或驅動目前無法確認，這一版尚不能驗證其 GPU 加速。';
+ return{deviceName,reason:summary+reason+' 不會下載不適用的 CUDA 元件；可明確使用 CPU，製作可能需要數十分鐘。'};
+}
 /** Only these two OS/Admin protected NVIDIA locations are considered. PATH and environment overrides are ignored. */
 export async function protectedNvidiaExecutable(executable:string,runner:Runner=run):Promise<boolean>{
  if(!NVIDIA_SMI_PATHS.includes(executable))return false;
@@ -36,10 +55,11 @@ export function supportedNvidiaDevice(device:NvidiaDevice):{supported:boolean;re
  const driver=device.driverVersion.split('.').map(Number);if(driver[0]!<522||driver[0]===522&&(driver[1]??0)<6)return{supported:false,reason:'NVIDIA 驅動版本不足以使用此版 CUDA 11.8；請自行更新官方驅動後重試，或明確選 CPU。'};
  return{supported:true,reason:'偵測到 '+device.name+'，建議安裝 NVIDIA GPU 元件；通過真正 CUDA 檢查後才開始製作。'};
 }
-export async function detectNvidiaAcceleration(input:{platform?:NodeJS.Platform;verify?:(executable:string)=>Promise<boolean>;run?:Runner}={}):Promise<NvidiaDetection>{
+export async function detectNvidiaAcceleration(input:{platform?:NodeJS.Platform;inventory?:()=>Promise<GpuInventory>;verify?:(executable:string)=>Promise<boolean>;run?:Runner}={}):Promise<NvidiaDetection>{
  if((input.platform??process.platform)!=='win32')return{available:false,deviceName:null,devices:[],reason:'這一版的 NVIDIA GPU 元件目前提供 Windows x64；此平台可選 CPU。'};
- for(const executable of NVIDIA_SMI_PATHS){if(!await(input.verify??protectedNvidiaExecutable)(executable))continue;try{const devices=parseNvidiaDevices(await(input.run??run)(executable,['--query-gpu=name,driver_version,memory.total,compute_cap','--format=csv,noheader,nounits'],{timeout:4000,maxBuffer:16384,windowsHide:true}));if(devices.length){const support=supportedNvidiaDevice(devices[0]!);return{available:support.supported,deviceName:devices[0]!.name,devices,reason:support.reason};}}catch{/* An untrusted, unavailable or malformed tool never selects CUDA. */}}
- return{available:false,deviceName:null,devices:[],reason:'未能從安全的 NVIDIA 驅動工具確認可用顯卡。可明確選 CPU；每張照片可能需要數十分鐘。'};
+ const inventory=await(input.inventory??(()=>detectWindowsGpuInventory({platform:input.platform??process.platform})))();
+ for(const executable of NVIDIA_SMI_PATHS){if(!await(input.verify??protectedNvidiaExecutable)(executable))continue;try{const devices=parseNvidiaDevices(await(input.run??run)(executable,['--query-gpu=name,driver_version,memory.total,compute_cap','--format=csv,noheader,nounits'],{timeout:4000,maxBuffer:16384,windowsHide:true}));if(devices.length){const support=supportedNvidiaDevice(devices[0]!);return{available:support.supported,deviceName:support.supported?devices[0]!.name:inventoryFallback(inventory).deviceName??devices[0]!.name,devices,reason:support.reason+(!support.supported&&devices.length>1?' 此版本不會自動改用另一張 NVIDIA 卡，請明確使用 CPU。':''),inventory:inventory.adapters};}}catch{/* An untrusted, unavailable or malformed tool never selects CUDA. */}}
+ return{available:false,...inventoryFallback(inventory),devices:[],inventory:inventory.adapters};
 }
 async function safeProbePath(filename:string):Promise<void>{const parent=path.dirname(filename);if(parent!==filename)await safeProbePath(parent);try{if((await lstat(filename)).isSymbolicLink())throw new Error('Reparse CUDA probe path');}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;}}
 const cudaProbeCode=`import json,torch\nr={'protocolVersion':1,'torchVersion':str(torch.__version__),'torchCudaBuild':torch.version.cuda,'cudaAvailable':bool(torch.cuda.is_available()),'cudaDeviceCount':torch.cuda.device_count()}\nif r['cudaAvailable'] and r['cudaDeviceCount']>0:\n r['deviceName']=torch.cuda.get_device_name(0);r['capability']=list(torch.cuda.get_device_capability(0));x=torch.tensor([1.0,2.0],device='cuda');r['cudaTensorProbe']='PASS' if x.sum().item()==3.0 else 'FAIL';torch.cuda.synchronize()\nprint(json.dumps(r,separators=(',',':')))\n`;

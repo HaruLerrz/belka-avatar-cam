@@ -39,3 +39,15 @@ CPU installer 與 manifest 維持原始 SHA，五個人物 worker 不改。GPU �
 最終 renderer SHA256 `213d0f2bb4ce0863be37d6a479a290a9ccc3166fdd72011df0f9011f24a4c3fb`；之後 main 邊界修正重建的 renderer 相同，65項介面證據仍適用。三張畫面共491,098 bytes，已實際檢視，隔離 profile 已清。
 
 完整安裝檔、真 CUDA 安裝與完整 196 張動態結果仍待同次交付驗證後補入；不以 mock 或小型張量成功宣稱完整人物動態通過。
+
+## 同次追加：ETA、顯卡廠牌、版本與狀態一致性
+
+使用者追加後，進度主時間改為目前階段的 ETA；已用時間移到較小的次要行。實測進度不足時不虛造秒數。ETA七項與AMD/Intel/NVIDIA廠牌辨識整合後全套186/186 PASS，記錄 `artifacts/local/acceleration-proof/eta-vendor-186/full-suite-result.json`；此為程式測試結果，不是完整GPU推論證據。新版介面73/73 PASS（`renderer-import-ui-proof/2026-12-05T04-15-59-964Z`），其後又依使用者要求加入建置標題及安裝訊息一致性，最終版會另行核對。
+
+標題與頁面上方同時顯示版本及12碼production source fingerprint。`dist/build-info.json`記錄完整fingerprint和建置時Git revision，主程式及封裝收據都帶同一identity；不是用會因時間/檔名改變的安裝檔SHA冒充source版本。source未commit的程式變更也會改hash，docs/tests及單純HEAD變動不會混成runtime版號。Native title會阻止HTML把版號撤回。
+
+同一個元件狀態在成功、失敗、取消與重查時同步清除或更新照片區舊訊息；失敗後再成功，不再上方完成、下方尚未完成。取消後不會自動重啟GPU probe，保留完成內容，由下一次明確操作接續。
+
+被這次追加要求取代的04:03候選已保留完整extract/40項搬移及獨立副本證據，兩個大檔393,640,378 bytes逐SHA移除，未當成最終交付。正式最後包仍待本次新版所有檢查完成後列入。
+
+建置標題與狀態同步整合後，完整Node測試188/188 PASS（`artifacts/local/acceleration-proof/final-build-identity-20261205T042548Z/full-node-tests.log`），另外production fingerprint／native title共5項微測試通過。完整最終UI、真main與最後安裝檔會以帶build identity的同一版核對。
