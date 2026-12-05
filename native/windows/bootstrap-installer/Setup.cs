@@ -512,10 +512,73 @@ namespace BelkaAvatarCam.BootstrapSetup {
             }
         }
     }
+    // Keep real disabled semantics; the default Windows theme does not supply readable
+    // disabled text on our dark surface. Keyboard, AutoCheck and accessibility remain native.
+    internal sealed class DarkCheckBox : CheckBox {
+        internal static readonly Color DisabledTextColor = Color.FromArgb(174, 178, 181);
+        internal Color CurrentTextColor { get { return Enabled ? ForeColor : DisabledTextColor; } }
+        private int GlyphSize { get { return Math.Max(14, (int)Math.Round(Font.Height * .8)); } }
+        internal Rectangle TextBounds {
+            get { int glyph = GlyphSize, gap = 7; return RightToLeft == RightToLeft.Yes ? new Rectangle(Padding.Left, Padding.Top, Math.Max(1, ClientSize.Width - glyph - gap - Padding.Horizontal), ClientSize.Height - Padding.Vertical) : new Rectangle(Padding.Left + glyph + gap, Padding.Top, Math.Max(1, ClientSize.Width - glyph - gap - Padding.Horizontal), ClientSize.Height - Padding.Vertical); }
+        }
+        internal DarkCheckBox() {
+            SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true);
+            UseVisualStyleBackColor = false; BackColor = Color.FromArgb(13, 13, 13); ForeColor = Color.FromArgb(244, 244, 246); AccessibleRole = AccessibleRole.CheckButton;
+        }
+        public override Size GetPreferredSize(Size proposedSize) {
+            Size original = base.GetPreferredSize(proposedSize), text = TextRenderer.MeasureText(Text ?? "", Font, Size.Empty, TextFormatFlags.SingleLine | TextFormatFlags.NoPadding);
+            return new Size(Math.Max(original.Width, text.Width + GlyphSize + 7 + Padding.Horizontal), Math.Max(original.Height, Math.Max(GlyphSize, text.Height) + Padding.Vertical + 2));
+        }
+        protected override void OnEnabledChanged(EventArgs e) { base.OnEnabledChanged(e); Invalidate(); }
+        protected override void OnCheckStateChanged(EventArgs e) { base.OnCheckStateChanged(e); Invalidate(); }
+        protected override void OnPaint(PaintEventArgs e) {
+            e.Graphics.Clear(BackColor); int size = GlyphSize, left = RightToLeft == RightToLeft.Yes ? ClientSize.Width - Padding.Right - size : Padding.Left;
+            var glyph = new Rectangle(left, Math.Max(Padding.Top, (ClientSize.Height - size) / 2), size - 1, size - 1);
+            using (var fill = new SolidBrush(Color.FromArgb(24, 27, 28))) e.Graphics.FillRectangle(fill, glyph);
+            using (var pen = new Pen(Enabled ? Color.FromArgb(185, 191, 194) : Color.FromArgb(126, 132, 136))) e.Graphics.DrawRectangle(pen, glyph);
+            if (CheckState != CheckState.Unchecked) using (var pen = new Pen(CurrentTextColor, Math.Max(2, Font.Height / 9f))) {
+                if (CheckState == CheckState.Indeterminate) e.Graphics.DrawLine(pen, glyph.Left + size * .2f, glyph.Top + size * .5f, glyph.Left + size * .75f, glyph.Top + size * .5f);
+                else e.Graphics.DrawLines(pen, new[] { new PointF(glyph.Left + size * .18f, glyph.Top + size * .48f), new PointF(glyph.Left + size * .42f, glyph.Top + size * .72f), new PointF(glyph.Left + size * .8f, glyph.Top + size * .22f) });
+            }
+            TextFormatFlags flags = TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding;
+            if (!UseMnemonic) flags |= TextFormatFlags.NoPrefix; else if (!ShowKeyboardCues) flags |= TextFormatFlags.HidePrefix;
+            if (RightToLeft == RightToLeft.Yes) flags |= TextFormatFlags.Right | TextFormatFlags.RightToLeft;
+            TextRenderer.DrawText(e.Graphics, Text, Font, TextBounds, CurrentTextColor, flags);
+            if (Enabled && Focused && ShowFocusCues) ControlPaint.DrawFocusRectangle(e.Graphics, TextBounds, CurrentTextColor, BackColor);
+        }
+    }
+    internal sealed class DarkButton : Button {
+        private bool hovered, pressed, defaultButton;
+        internal Color CurrentTextColor { get { return Enabled ? ForeColor : DarkCheckBox.DisabledTextColor; } }
+        internal DarkButton() {
+            SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true);
+            FlatStyle = FlatStyle.Flat; FlatAppearance.BorderSize = 0; UseVisualStyleBackColor = false; BackColor = Color.FromArgb(23, 25, 25); ForeColor = Color.FromArgb(244, 244, 246); AccessibleRole = AccessibleRole.PushButton;
+        }
+        public override void NotifyDefault(bool value) { base.NotifyDefault(value); defaultButton = value; Invalidate(); }
+        protected override void OnEnabledChanged(EventArgs e) { base.OnEnabledChanged(e); hovered = pressed = false; Invalidate(); }
+        protected override void OnMouseEnter(EventArgs e) { base.OnMouseEnter(e); hovered = true; Invalidate(); }
+        protected override void OnMouseLeave(EventArgs e) { base.OnMouseLeave(e); hovered = pressed = false; Invalidate(); }
+        protected override void OnMouseDown(MouseEventArgs e) { base.OnMouseDown(e); if (Enabled && e.Button == MouseButtons.Left) pressed = true; Invalidate(); }
+        protected override void OnMouseUp(MouseEventArgs e) { base.OnMouseUp(e); pressed = false; Invalidate(); }
+        protected override void OnKeyDown(KeyEventArgs e) { if (Enabled && e.KeyCode == Keys.Space) pressed = true; base.OnKeyDown(e); Invalidate(); }
+        protected override void OnKeyUp(KeyEventArgs e) { base.OnKeyUp(e); pressed = false; Invalidate(); }
+        protected override void OnPaint(PaintEventArgs e) {
+            bool primary = BackColor.GetBrightness() > .7f;
+            Color background = !Enabled ? Color.FromArgb(31, 33, 34) : pressed ? (primary ? Color.FromArgb(218, 218, 220) : Color.FromArgb(42, 46, 46)) : hovered ? (primary ? Color.FromArgb(238, 238, 240) : Color.FromArgb(38, 42, 42)) : BackColor;
+            e.Graphics.Clear(background); using (var pen = new Pen(Enabled ? (primary ? BackColor : Color.FromArgb(83, 87, 88)) : Color.FromArgb(71, 76, 79))) e.Graphics.DrawRectangle(pen, 0, 0, Math.Max(0, ClientSize.Width - 1), Math.Max(0, ClientSize.Height - 1));
+            if (Enabled && defaultButton) using (var pen = new Pen(primary ? Color.FromArgb(83, 87, 88) : Color.FromArgb(174, 178, 181))) e.Graphics.DrawRectangle(pen, 2, 2, Math.Max(0, ClientSize.Width - 5), Math.Max(0, ClientSize.Height - 5));
+            var text = new Rectangle(5, 3, Math.Max(1, ClientSize.Width - 10), Math.Max(1, ClientSize.Height - 6));
+            TextFormatFlags flags = TextFormatFlags.SingleLine | TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding;
+            if (!UseMnemonic) flags |= TextFormatFlags.NoPrefix; else if (!ShowKeyboardCues) flags |= TextFormatFlags.HidePrefix;
+            if (RightToLeft == RightToLeft.Yes) flags |= TextFormatFlags.RightToLeft;
+            TextRenderer.DrawText(e.Graphics, Text, Font, text, CurrentTextColor, flags);
+            if (Enabled && Focused && ShowFocusCues) ControlPaint.DrawFocusRectangle(e.Graphics, Rectangle.Inflate(ClientRectangle, -4, -4), CurrentTextColor, background);
+        }
+    }
     internal sealed class Ui : Form {
         private readonly Bundle bundle; private string target;
-        private readonly Button install = new Button(), cancel = new Button(), browse = new Button(); private readonly Label status = new Label();
-        private readonly ProgressBar meter = new ProgressBar(); private readonly CheckBox launch = new CheckBox(), createShortcuts = new CheckBox(); private readonly TextBox details = new TextBox(), destination = new TextBox();
+        private readonly Button install = new DarkButton(), cancel = new DarkButton(), browse = new DarkButton(); private readonly Label status = new Label();
+        private readonly ProgressBar meter = new ProgressBar(); private readonly CheckBox launch = new DarkCheckBox(), createShortcuts = new DarkCheckBox(); private readonly TextBox details = new TextBox(), destination = new TextBox();
         private readonly System.Windows.Forms.Timer watchdog = new System.Windows.Forms.Timer();
         private CancellationTokenSource cancellation; private bool busy, installed, committing; private DateTime lastProgress, lastUiProgress; private string currentPhaseMessage;
         internal static string Bytes(long value) { return value < 1000000 ? value.ToString(CultureInfo.InvariantCulture) + " B" : value < 1000000000 ? (value / 1000000.0).ToString("0.0", CultureInfo.InvariantCulture) + " MB" : (value / 1000000000.0).ToString("0.00", CultureInfo.InvariantCulture) + " GB"; }
@@ -523,7 +586,7 @@ namespace BelkaAvatarCam.BootstrapSetup {
             this.bundle = bundle;
             string downloads; try { downloads = Native.Downloads(); } catch { downloads = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory); }
             destination.Text = String.IsNullOrWhiteSpace(downloads) ? "" : Path.Combine(downloads, "BelkaAvatarCam");
-            Text = "安裝 Belka Avatar Cam"; ClientSize = new Size(680, 720); MinimumSize = new Size(640, 600); StartPosition = FormStartPosition.CenterScreen;
+            Text = "安裝 Belka Avatar Cam · 安裝介面 1"; ClientSize = new Size(680, 720); MinimumSize = new Size(640, 600); StartPosition = FormStartPosition.CenterScreen;
             Font = new Font("Microsoft JhengHei UI", 10); BackColor = Color.FromArgb(13, 13, 13); ForeColor = Color.FromArgb(244, 244, 246); AutoScaleDimensions = new SizeF(96, 96); AutoScaleMode = AutoScaleMode.Dpi;
             var outer = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(24), ColumnCount = 1, RowCount = 5 };
             outer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100)); outer.RowStyles.Add(new RowStyle(SizeType.Percent, 100)); outer.RowStyles.Add(new RowStyle(SizeType.AutoSize)); outer.RowStyles.Add(new RowStyle(SizeType.AutoSize)); outer.RowStyles.Add(new RowStyle(SizeType.AutoSize)); outer.RowStyles.Add(new RowStyle(SizeType.AutoSize));
@@ -543,11 +606,11 @@ namespace BelkaAvatarCam.BootstrapSetup {
             status.Name = "install-stage"; status.Text = "按「安裝」將程式安裝到你選的資料夾。升級時會保留原有 data。"; status.AutoSize = true; status.MaximumSize = new Size(610, 0); status.Margin = new Padding(0, 0, 0, 12);
             meter.Name = "install-meter"; meter.Dock = DockStyle.Top; meter.Height = 20; meter.Margin = new Padding(0, 0, 0, 12); meter.Visible = false;
             details.Name = "install-progress-detail"; details.ReadOnly = true; details.Multiline = true; details.Height = 48; details.Dock = DockStyle.Top; details.BackColor = BackColor; details.ForeColor = Color.FromArgb(205, 205, 205); details.BorderStyle = BorderStyle.None; details.TabStop = false; details.Visible = false;
-            launch.Text = "完成後開啟 Belka Avatar Cam"; launch.AutoSize = true; launch.Checked = true; launch.Margin = new Padding(0, 16, 0, 16);
+            launch.Name = "launch-after-install"; launch.Text = "完成後開啟 Belka Avatar Cam"; launch.AutoSize = true; launch.Checked = true; launch.Margin = new Padding(0, 16, 0, 16);
             createShortcuts.Name = "create-shortcuts"; createShortcuts.Text = "建立桌面與開始功能表捷徑（選用）"; createShortcuts.AutoSize = true; createShortcuts.Checked = false; createShortcuts.Margin = new Padding(0, 12, 0, 0);
             var buttons = new FlowLayoutPanel { AutoSize = true, FlowDirection = FlowDirection.LeftToRight, Dock = DockStyle.Top };
             install.Name = "install-action"; install.Text = "安裝(&I)"; install.Size = new Size(180, 42); install.BackColor = Color.White; install.ForeColor = Color.Black; install.UseVisualStyleBackColor = false;
-            cancel.Text = "取消(&C)"; cancel.Size = new Size(120, 42); buttons.Controls.Add(install); buttons.Controls.Add(cancel);
+            cancel.Name = "cancel-action"; cancel.Text = "取消(&C)"; cancel.Size = new Size(120, 42); buttons.Controls.Add(install); buttons.Controls.Add(cancel);
             foreach (Control control in new Control[] { title, summary, storage, location, destinationRow, cameraNote }) layout.Controls.Add(control);
             var progressPanel = new TableLayoutPanel { Name = "install-progress", AutoSize = true, Dock = DockStyle.Top, ColumnCount = 1, RowCount = 3, Margin = new Padding(0, 12, 0, 12) };
             progressPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
@@ -587,7 +650,7 @@ namespace BelkaAvatarCam.BootstrapSetup {
         }
         private async Task BeginInstallation() {
             try { target = Policy.Destination(destination.Text); destination.Text = target; } catch (Exception error) { status.Text = error.Message; destination.Focus(); return; }
-            bool shortcuts = createShortcuts.Checked; destination.Enabled = false; browse.Enabled = false; createShortcuts.Enabled = false;
+            bool shortcuts = createShortcuts.Checked; destination.ReadOnly = true; browse.Enabled = false; createShortcuts.Enabled = false;
             busy = true; committing = false; install.Enabled = false; cancel.Text = "取消(&C)"; cancellation = new CancellationTokenSource(); details.Visible = true; details.Clear(); lastProgress = DateTime.MinValue; lastUiProgress = DateTime.UtcNow;
             currentPhaseMessage = "正在檢查目的位置與既有程式"; status.Text = currentPhaseMessage; meter.Visible = true; meter.Style = ProgressBarStyle.Marquee;
             try {
@@ -597,7 +660,7 @@ namespace BelkaAvatarCam.BootstrapSetup {
                 installed = true; status.Text = outcome; details.Text = "目的資料夾：" + target; meter.Style = ProgressBarStyle.Continuous; meter.Value = 100; launch.Enabled = true; install.Text = launch.Checked ? "完成並開啟(&F)" : "完成(&F)";
             } catch (OperationCanceledException) { status.Text = "安裝已取消，原有程式與個人 data 保持原樣。可以再次按「安裝」。"; meter.Style = ProgressBarStyle.Continuous; meter.Value = 0; }
             catch (Exception error) { var failure = error as SetupFailure; status.Text = failure == null ? "安裝未完成，原有檔案已保留。請關閉程式並重試。" : failure.Message; details.Text = failure == null ? error.GetType().Name + ": " + error.Message : "錯誤代碼：" + failure.Code; meter.Style = ProgressBarStyle.Continuous; meter.Value = 0; }
-            finally { busy = false; cancellation.Dispose(); cancellation = null; install.Enabled = true; cancel.Enabled = true; destination.Enabled = !installed; browse.Enabled = !installed; createShortcuts.Enabled = !installed; cancel.Text = installed ? "關閉(&C)" : "取消(&C)"; install.Focus(); }
+            finally { busy = false; cancellation.Dispose(); cancellation = null; install.Enabled = true; cancel.Enabled = true; destination.ReadOnly = installed; browse.Enabled = !installed; createShortcuts.Enabled = !installed; cancel.Text = installed ? "關閉(&C)" : "取消(&C)"; install.Focus(); }
         }
         private void Finish() { if (launch.Checked) { try { Policy.NoReparse(target); Process.Start(new ProcessStartInfo(Policy.Under(target, bundle.Manifest.executable)) { WorkingDirectory = target, UseShellExecute = true }); } catch { status.Text = "程式已安裝，請從目的資料夾開啟 Belka Avatar Cam.exe。"; return; } } Close(); }
     }
