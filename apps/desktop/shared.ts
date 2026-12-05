@@ -25,12 +25,15 @@ export type Quality='economy'|'standard'|'clear';
 export const DEFAULT_QUALITY:Quality='clear';
 export const MIN_OUTPUT_FPS=4,MAX_OUTPUT_FPS=24;
 export const PRESETS={economy:{width:320,height:180,fps:6,min:4,max:8},standard:{width:640,height:360,fps:8,min:6,max:11},clear:{width:1280,height:720,fps:6,min:4,max:8}} as const;
-export interface OutputSettings {quality:Quality;bufferMs:0|100|200;fpsMin:number;fpsMax:number}
-export const DEFAULT_OUTPUT_SETTINGS:Readonly<OutputSettings>=Object.freeze({quality:DEFAULT_QUALITY,bufferMs:0,fpsMin:PRESETS[DEFAULT_QUALITY].min,fpsMax:PRESETS[DEFAULT_QUALITY].max});
+export type CameraTexture='off'|'standard'|'strong';
+export interface OutputSettings {quality:Quality;bufferMs:0|100|200;fpsMin:number;fpsMax:number;cameraTexture?:CameraTexture;blinkEnabled?:boolean}
+export const DEFAULT_OUTPUT_SETTINGS:Readonly<OutputSettings>=Object.freeze({quality:DEFAULT_QUALITY,bufferMs:0,cameraTexture:'standard',blinkEnabled:true,fpsMin:PRESETS[DEFAULT_QUALITY].min,fpsMax:PRESETS[DEFAULT_QUALITY].max});
 export function validateOutputSettings(value:OutputSettings):OutputSettings{
  if(!value||!Object.hasOwn(PRESETS,value.quality)||![0,100,200].includes(value.bufferMs))throw new Error('請選擇有效的畫質與影像緩衝。');
  if(!Number.isInteger(value.fpsMin)||!Number.isInteger(value.fpsMax)||value.fpsMin<MIN_OUTPUT_FPS||value.fpsMax>MAX_OUTPUT_FPS||value.fpsMin>value.fpsMax)throw new Error('更新率範圍須介於 4–24 FPS，且下限不可超過上限。');
- return {quality:value.quality,bufferMs:value.bufferMs,fpsMin:value.fpsMin,fpsMax:value.fpsMax};
+ if(value.cameraTexture!==undefined&&!['off','standard','strong'].includes(value.cameraTexture))throw new Error('請選擇關閉、標準或明顯的鏡頭質感。');
+ if(value.blinkEnabled!==undefined&&typeof value.blinkEnabled!=='boolean')throw new Error('眨眼設定無效。');
+ return {quality:value.quality,bufferMs:value.bufferMs,fpsMin:value.fpsMin,fpsMax:value.fpsMax,cameraTexture:value.cameraTexture??'standard',blinkEnabled:value.blinkEnabled??true};
 }
 /** A stable pre-output preview rate within the user's range; output chooses independently on each start. */
 export function previewConfiguration(value:OutputSettings):{width:number;height:number;fps:number}{
@@ -67,10 +70,13 @@ export interface Environment {platform:string;arch:string;appVersion:string;buil
 export interface OutputStatus {state:'stopped'|'starting'|'sending'|'stopping'|'error';message:string;details?:unknown}
 export type SetupSnapshot=import('./camera-backend.js').CameraSetupSnapshot;
 export interface StorageLocation {portable:boolean;dataPath:string;appFolder:string;storagePaths?:{userData:string;sessionData:string;logs:string;crashDumps:string}}
-export type AccelerationMode='cpu'|'cuda';
-export interface AccelerationSnapshot {deviceName:string|null;selection:AccelerationMode;recommended:AccelerationMode;cudaAvailable:boolean;reason:string;plans:{cpu:import('./component-installation.js').ComponentPlan;cuda?:import('./component-installation.js').ComponentPlan};ready:boolean}
+export type AccelerationMode='light'|'cpu'|'cuda';
+export interface AccelerationSnapshot {deviceName:string|null;selection:AccelerationMode;recommended:AccelerationMode;cudaAvailable:boolean;reason:string;plans:{cpu:import('./component-installation.js').ComponentPlan;cuda?:import('./component-installation.js').ComponentPlan;light?:import('./component-installation.js').ComponentPlan};ready:boolean}
 export interface ComponentSnapshot {ready:boolean;plan:import('./component-installation.js').ComponentPlan;reason?:string}
+export interface ComponentStorageSnapshot {supported:boolean;totalBytes:number;items:readonly {mode:'cpu'|'cuda';bytes:number;logicalBytes?:number;removable:boolean;reason?:string}[]}
+export interface ComponentStorageProgress {phase:'checking'|'removing';completedBytes:number;totalBytes:number}
 export interface BelkaBridge {
+ componentStorage():Promise<ComponentStorageSnapshot>;releaseComponents(target:'unused'|'all'):Promise<{removedBytes:number}>;onComponentStorageProgress(listener:(progress:ComponentStorageProgress)=>void):()=>void;
  storageLocation():Promise<StorageLocation>;openStorageFolder(target:'app'|'data'):Promise<void>;manageCamera():Promise<SetupSnapshot>;
  accelerationStatus():Promise<AccelerationSnapshot>;setAcceleration(mode:AccelerationMode):Promise<AccelerationSnapshot>;
  componentStatus():Promise<ComponentSnapshot>;installComponents(mode:AccelerationMode):Promise<ComponentSnapshot>;cancelComponents():Promise<void>;onComponentProgress(listener:(progress:import('./component-installation.js').ComponentProgress)=>void):()=>void;

@@ -15,3 +15,7 @@ tools/speaking-motion/*.py text eol=lf
 helpers/virtualcam/virtualcam_helper.py text eol=lf
 helpers/virtualcam/frame_protocol.py text eol=lf
 tools/runtime-bootstrap/mac-assets/** -text
+
+# App-bound lightweight renderer and catalog must preserve their pinned bytes.
+tools/light-motion/*.py text eol=lf
+tools/light-motion/component-manifest-*.json text eol=lf

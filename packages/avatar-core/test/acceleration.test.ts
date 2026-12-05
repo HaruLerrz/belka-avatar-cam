@@ -10,7 +10,7 @@ async function fixture(){const root=await mkdtemp(path.join(tmpdir(),'belka-acce
 async function cleanup(root:string):Promise<void>{const part=path.relative(tmpdir(),root);assert(part&&!part.startsWith('..')&&!path.isAbsolute(part)&&path.basename(root).startsWith('belka-acceleration-test-'));await rm(root,{recursive:true,force:true});}
 const rejectsCuda=(error:unknown)=>error instanceof AccelerationError&&error.code==='cuda-unavailable'&&error.message.includes('沒有切回 CPU');
 
-test('compute mode requires an explicit exact CPU or CUDA enum',()=>{assert.equal(accelerationMode('cpu'),'cpu');assert.equal(accelerationMode('cuda'),'cuda');for(const value of [undefined,null,'auto','CUDA','',{},['cuda']])assert.throws(()=>accelerationMode(value),error=>error instanceof AccelerationError&&error.code==='invalid-selection');});
+test('compute mode requires an explicit exact light, CPU or CUDA enum',()=>{assert.equal(accelerationMode('light'),'light');assert.equal(accelerationMode('cpu'),'cpu');assert.equal(accelerationMode('cuda'),'cuda');for(const value of [undefined,null,'auto','CUDA','',{},['cuda']])assert.throws(()=>accelerationMode(value),error=>error instanceof AccelerationError&&error.code==='invalid-selection');});
 
 test('active install, motion, output, startup, selection and closing independently block switching',()=>{const idle={closing:false,selectionBusy:false,installBusy:false,motionBusy:false,starting:false,outputActive:false};assert.doesNotThrow(()=>assertAccelerationIdle(idle));for(const name of Object.keys(idle))assert.throws(()=>assertAccelerationIdle({...idle,[name]:true}),error=>error instanceof AccelerationError&&error.code==='busy');});
 
@@ -93,4 +93,10 @@ test('an inventoried NVIDIA card with an unsafe SMI is not reported as absent or
 test('an unsupported default NVIDIA card does not turn AMD or a different NVIDIA card into an unverified CUDA selection',async()=>{
  const adapters=parseWindowsGpuInventory(JSON.stringify([{Name:'AMD Radeon',PNPDeviceID:'PCI\\VEN_1002&DEV_1234',AdapterCompatibility:'AMD'},{Name:'NVIDIA RTX 5090',PNPDeviceID:'PCI\\VEN_10DE&DEV_4321',AdapterCompatibility:'NVIDIA'}]));
  const result=await detectNvidiaAcceleration({platform:'win32',inventory:async()=>({available:true,adapters}),verify:async()=>true,run:async()=>('NVIDIA RTX 5090, 596.49, 32768, 12.0\n'+rtx)});assert.equal(result.available,false);assert(result.deviceName?.includes('AMD Radeon'));assert(result.reason.includes('sm120'));assert(result.reason.includes('CPU'));assert(result.reason.includes('不會自動改用另一張'));
+});
+
+
+test('light selection persists and can later be changed back without treating it as an unknown preference',async t=>{
+ const f=await fixture();t.after(()=>cleanup(f.root));const logs=path.join(f.root,'logs'),file=path.join(f.root,'acceleration-selection.json');
+ for(const mode of ['cpu','light','cuda','light'] as const){await persistAccelerationPreference(f.root,mode,{diagnosticsRoot:logs});assert.deepEqual(JSON.parse(await readFile(file,'utf8')),{schemaVersion:1,mode});}
 });

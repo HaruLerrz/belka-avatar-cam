@@ -2,7 +2,7 @@ import {execFile} from 'node:child_process';
 import {lstat,mkdir,readFile,rename,unlink,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
-export type AccelerationMode='cuda'|'cpu';
+export type AccelerationMode='light'|'cuda'|'cpu';
 export interface NvidiaDevice {name:string;driverVersion:string;memoryMiB:number;computeCapability:[number,number]}
 export interface GpuAdapter {name:string;vendor:'nvidia'|'amd'|'intel'|'unknown';pnpDeviceId:string;manufacturer:string}
 export interface GpuInventory {available:boolean;adapters:GpuAdapter[]}
@@ -10,7 +10,7 @@ export interface NvidiaDetection {available:boolean;deviceName:string|null;devic
 export interface CudaProbe {available:true;deviceName:string;torchVersion:string;torchCudaBuild:string;cudaDeviceCount:number;capability:[number,number];cudaTensorProbe:'PASS'}
 export const NVIDIA_SMI_PATHS=Object.freeze(['C:\\Windows\\System32\\nvidia-smi.exe','C:\\Program Files\\NVIDIA Corporation\\NVSMI\\nvidia-smi.exe']);
 export class AccelerationError extends Error {constructor(readonly code:'invalid-selection'|'unsafe-tool'|'cuda-unavailable'|'busy'|'cancelled'|'preference',message:string,readonly details?:{cause:string;stage:string}){super(message);this.name='AccelerationError';}}
-export function accelerationMode(value:unknown):AccelerationMode {if(value==='cuda'||value==='cpu')return value;throw new AccelerationError('invalid-selection','請明確選擇 NVIDIA GPU 或 CPU。');}
+export function accelerationMode(value:unknown):AccelerationMode {if(value==='light'||value==='cuda'||value==='cpu')return value;throw new AccelerationError('invalid-selection','請選擇輕量、原版 NVIDIA GPU 或原版 CPU。');}
 export function assertAccelerationIdle(state:{closing:boolean;selectionBusy:boolean;installBusy:boolean;motionBusy:boolean;starting:boolean;outputActive:boolean}):void{if(Object.values(state).some(Boolean))throw new AccelerationError('busy','請先停止輸出或目前的安裝／動態製作，再切換運算方式。');}
 export function ensureAccelerationNotCancelled(signal:AbortSignal):void{if(signal.aborted)throw new AccelerationError('cancelled','元件設定或 GPU 檢查已取消，已保留完成部分。');}
 export async function runAccelerationInstallation<T>(signal:AbortSignal,select:()=>Promise<void>,install:(signal:AbortSignal)=>Promise<T>):Promise<T>{ensureAccelerationNotCancelled(signal);await select();ensureAccelerationNotCancelled(signal);const result=await install(signal);ensureAccelerationNotCancelled(signal);return result;}
@@ -67,7 +67,7 @@ export async function persistAccelerationPreference(dataRoot:string,mode:Acceler
  const preference=path.join(dataRoot,'acceleration-selection.json'),temporary=preference+'.'+randomUUID()+'.tmp';let ownsTemporary=false;
  try{
   if(!path.isAbsolute(dataRoot)||!path.isAbsolute(input.diagnosticsRoot))throw new Error('Invalid preference root');await safeProbePath(dataRoot);
-  try{const entry=await lstat(preference);if(!entry.isFile()||entry.isSymbolicLink()||entry.size>1024)throw new Error('Unknown preference entry preserved');const old=JSON.parse(await readFile(preference,'utf8'));if(old.schemaVersion!==1||Object.keys(old).sort().join(',')!=='mode,schemaVersion'||!['cpu','cuda'].includes(old.mode))throw new Error('Unknown preference contents preserved');}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;}
+  try{const entry=await lstat(preference);if(!entry.isFile()||entry.isSymbolicLink()||entry.size>1024)throw new Error('Unknown preference entry preserved');const old=JSON.parse(await readFile(preference,'utf8'));if(old.schemaVersion!==1||Object.keys(old).sort().join(',')!=='mode,schemaVersion'||!['light','cpu','cuda'].includes(old.mode))throw new Error('Unknown preference contents preserved');}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;}
   await(input.write??(async(filename,content)=>{await writeFile(filename,content,{flag:'wx'});}))(temporary,JSON.stringify({schemaVersion:1,mode})+'\n');ownsTemporary=true;await rename(temporary,preference);ownsTemporary=false;
  }catch(error){
   const cause=String(error instanceof Error?error.stack??error.message:error).replace(/[\u0000-\u001f]/g,' ').slice(0,12000);

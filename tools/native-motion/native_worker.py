@@ -4,7 +4,8 @@ import argparse,contextlib,datetime,hashlib,json,math,os,re,shutil,stat,sys,time
 from pathlib import Path
 sys.dont_write_bytecode=True
 MODULE_ROOT=Path(os.path.abspath(__file__)).parent
-NATIVE_MATH_SHA256='96b84453872e8136fa5b0ec7ec459641c22ec215c17243ea5ae89572c5eb12ef'
+LIGHT_RENDERER_SHA256='0e80c0787b48c4680b0a65b7776793c1566aa8b04a422b4f3795dee821adb325'
+NATIVE_MATH_SHA256='e73ae3c19fefdd644f0493aca561b6fad9787faec0f6460ce5a815e651ca60a9'
 CORE_PINS={'bank.py':'9e45cabd0597f1f0eaf183b5a8bfcf13ce1fde0d44c95da79815d77ed56cc098','bank_math.py':'b54192edc1a00f9c0e0870804df7436e7ad99bcf6de5e210f131cafc7ba94d27','neutral_math.py':'5c1c140fbcd4e0e56cf7eafe584abfc10dc54377eeaafd37d08f75a435ad8adc','proof.py':'a92bb09fed64eda98c2d7c47ffa516c506c4fdca9254483263110c1e70eba781','render_core.py':'6bc77b62a33642fbf9a7ce4b3764b9e102570977e99ac6aab62588a818384001'}
 
 def normal(path):
@@ -118,7 +119,7 @@ def contact(out,items):
 def main():
  ap=argparse.ArgumentParser(description=__doc__)
  for key in ('core-root','source-root','source-receipt','models-root','models-receipt','input-root','image','landmarks','output-root','output'):ap.add_argument('--'+key,type=Path,required=True)
- ap.add_argument('--source-id',required=True);ap.add_argument('--source-sha256',required=True);ap.add_argument('--device',choices=('cpu','cuda'),required=True)
+ ap.add_argument('--source-id',required=True);ap.add_argument('--source-sha256',required=True);ap.add_argument('--device',choices=('cpu','cuda','directml'),required=True);ap.add_argument('--engine',choices=('torch','onnx'),default='torch');ap.add_argument('--device-id',default='auto')
  ap.add_argument('--threads',type=int,default=4);ap.add_argument('--phase',choices=('proof','calibrate','blink-calibrate','generate'),default='generate');ap.add_argument('--neutral-anchor',choices=('source','neural'),default='neural')
  args=ap.parse_args();out=None;e=None;started=time.perf_counter()
  try:
@@ -178,7 +179,17 @@ def main():
     full=self.paste_back(raw,self.inverse,self.original,self.mask_orig);output=self.native_from_full(full);self.render_calls+=1
     return output,Image.fromarray(raw),{'renderSeconds':time.perf_counter()-before,'rawNeuralSize':[512,512],'nativeFromOriginalPasteBack':True,'resized320Used':False,'lipTargetRatio':lip_target}
   with contextlib.redirect_stdout(sys.stderr):
-   renderer=NativeRenderer(normal(args.source_root),normal(args.source_receipt),normal(args.models_root),normal(args.models_receipt),image,landmarks,args.source_sha256,args.device,args.threads);renderer.initialize_lips()
+   if args.engine=='onnx':
+    light_root=normal(MODULE_ROOT.parent/'light-motion')
+    if sha(normal(light_root/'light_renderer.py'))!=LIGHT_RENDERER_SHA256:raise ValueError('Fixed light renderer SHA differs')
+    sys.path.insert(0,str(light_root));from light_renderer import LightRenderer
+    if args.device_id!='auto' and (not args.device_id.isdigit() or not 0<=int(args.device_id)<=15):raise ValueError('Invalid bounded light device index')
+    renderer=LightRenderer(normal(args.source_root),normal(args.source_receipt),normal(args.models_root),normal(args.models_receipt),image,landmarks,args.source_sha256,args.device,args.threads,device_id=None if args.device_id=='auto' else int(args.device_id),core_root=core)
+   else:
+    if args.device=='directml':raise ValueError('DirectML requires the lightweight engine')
+    renderer=NativeRenderer(normal(args.source_root),normal(args.source_receipt),normal(args.models_root),normal(args.models_receipt),image,landmarks,args.source_sha256,args.device,args.threads)
+   renderer.initialize_lips()
+  if args.engine=='onnx':emit('progress',stage='light-device',message='輕量製作使用 '+str(getattr(renderer,'device_label',renderer.device))+('。'+renderer.fallback_reason if getattr(renderer,'fallback_reason',None) else ''),progress=.01)
   original=renderer.native_from_full(renderer.original)
   with contextlib.redirect_stdout(sys.stderr):neural_neutral,neutral_raw,details=renderer.native(limits.zero())
   neutral=select_neutral_anchor(original,neural_neutral,args.neutral_anchor)
@@ -186,6 +197,7 @@ def main():
   eyes,mouth,regions=local_masks(renderer);eyes.save(out/'eye-mask.png');mouth.save(out/'mouth-mask.png')
   e.update(maskRegions=regions,fullNeutralRgbaSha256=rgba_hash(neutral),sourceAnchorRgbaSha256=rgba_hash(original),neuralNeutralRgbaSha256=rgba_hash(neural_neutral),sourceCanonicalSize=list(renderer.source.size),nativePipeline='raw512 -> original-size paste_back -> original viewport1280x720; no320 intermediate',mouthPolicy={'sourceLipRatio':renderer.lip_baseline,'peakTargetRatio':limits.photo_lip_peak(renderer.lip_baseline),'cap':limits.PHOTO_PEAK_CAP,'delta':limits.PHOTO_PEAK_DELTA,'noAutomaticHeadEyeBlink':True,'manualTeethTextureOrPainting':False,'neuralAppearanceRequiresReview':True})
   def render(p,kind,lip_target=None):
+   if lip_target is not None:validate_lip_target(p,renderer.lip_baseline,lip_target,limits.photo_lip_peak(renderer.lip_baseline),args.phase=='calibrate')
    with contextlib.redirect_stdout(sys.stderr):frame,raw,diag=renderer.native(p,lip_target)
    if kind=='eye':frame=composite_local(frame,neutral,eyes)
    elif kind=='mouth':frame=composite_local(frame,neutral,mouth)
@@ -245,7 +257,7 @@ def main():
      p=limits.idle_controls(i) if name=='idle' else limits.speaking_controls(i,args.source_sha256,renderer.lip_baseline) if name=='speaking' else limits.action_controls(name,i)
      if i in (0,count-1):frame=neutral.copy()
      else:
-      kind='eye' if name=='idle' and i in (1,2) else 'mouth' if name=='speaking' else 'head'
+      kind='eye' if name=='idle' and i in (1,2,5,6) else 'mouth' if name=='speaking' else 'head'
       frame,_=render(p,kind,p['lipTargetRatio'] if name=='speaking' else None)
      source_changes|=np.any(np.asarray(frame)!=original_pixels,axis=2)
      frames.append(frame);curve.append(p);completed+=1
@@ -266,7 +278,7 @@ def main():
    ys,xs=np.nonzero(source_changes);source_bbox=[int(xs.min()),int(ys.min()),int(xs.max())+1,int(ys.max())+1] if len(xs) else None
    e['sourcePixelPreservation']={'actualUnionChangedBBox':source_bbox,'changedPixelCount':int(np.count_nonzero(source_changes)),'totalPixelCount':1280*720,'allPixelsOutsideBBoxExactOriginal':True,'meaning':'Measured union across neutral and every generated frame; bounds include source-to-neural reconstruction. Not a semantic background detector.'}
    e.update(status='generated-awaiting-visual-review',decodedRGBABytes=decoded,package={'path':str(pack),'bytes':pack.stat().st_size,'sha256':sha(pack),'members':names},clips=clips,neutralEndpointsAndPaddingVerified=True)
-  e.update(totalProcessSeconds=time.perf_counter()-started,finishedUtc=datetime.datetime.now(datetime.timezone.utc).isoformat(),preparation=renderer.provenance(),workerInputs=[{'name':f,'sha256':sha(MODULE_ROOT/f)} for f in ('native_worker.py','native_math.py')]);write_json(out/'evidence.json',e)
+  e.update(totalProcessSeconds=time.perf_counter()-started,finishedUtc=datetime.datetime.now(datetime.timezone.utc).isoformat(),preparation=renderer.provenance(),workerInputs=[{'name':f,'sha256':sha(MODULE_ROOT/f)} for f in ('native_worker.py','native_math.py')]+([{'name':'../light-motion/light_renderer.py','sha256':sha(MODULE_ROOT.parent/'light-motion'/'light_renderer.py')}] if args.engine=='onnx' else []));write_json(out/'evidence.json',e)
   emit('complete',packPath=str(out/'motion.zip') if args.phase=='generate' else None,evidencePath=str(out/'evidence.json'),sourceId=args.source_id,sourceSha256=args.source_sha256,manifestPath=str(out/'motion.json') if args.phase=='generate' else None);return 0
  except BaseException as error:
   if out is not None and e is not None:e.update(status='failed',error={'type':type(error).__name__,'message':str(error),'traceback':traceback.format_exc()});write_json(out/'evidence.json',e)

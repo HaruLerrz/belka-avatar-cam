@@ -16,6 +16,8 @@ await mkdir('dist/speaking-motion',{recursive:true});
 for(const name of ['speaking_worker.py','speaking_math.py'])await copyFile('tools/speaking-motion/'+name,'dist/speaking-motion/'+name);
 await mkdir('dist/native-motion',{recursive:true});
 for(const name of ['native_worker.py','native_math.py'])await copyFile('tools/native-motion/'+name,'dist/native-motion/'+name);
+await mkdir('dist/light-motion',{recursive:true});
+for(const name of ['light_renderer.py','component-manifest-win32-x64.json'])await copyFile('tools/light-motion/'+name,'dist/light-motion/'+name);
 const after=await createBuildMetadata(projectRoot,buildInfo.sourceRevision);if(after.sourceFingerprint!==buildInfo.sourceFingerprint)throw new Error('Production sources changed while building; save files and rebuild.');
 await writeFile('dist/build-info.json',JSON.stringify(buildInfo,null,2)+'\n');
 console.log('Built desktop '+buildInfo.version+' 繚 '+buildInfo.buildHash+'; main, isolated preload, renderer, local WASM and build-info.json.');
