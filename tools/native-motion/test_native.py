@@ -1,11 +1,17 @@
 """Meaningful tiny native recipe/patch/safety checks; never instantiate a model."""
-import hashlib,importlib.util,json,pathlib,subprocess,sys,tempfile,unittest
+import contextlib,hashlib,importlib.util,io,json,pathlib,subprocess,sys,tempfile,unittest
 HERE=pathlib.Path(__file__).resolve().parent;REPO=HERE.parents[1]
 sys.path.insert(0,str(HERE))
 import native_math as m
 import native_worker as w
 from PIL import Image
 class NativeMotionTests(unittest.TestCase):
+ def test_progress_wire_survives_legacy_windows_stdout_encoding(self):
+  expected='輕量製作使用 相容顯示卡（NVIDIA GeForce RTX 2080 Super with Max-Q Design）／顯示器™ 🖥'
+  buffer=io.BytesIO();stream=io.TextIOWrapper(buffer,encoding='cp950',errors='strict')
+  with contextlib.redirect_stdout(stream):w.emit('progress',stage='light-device',message=expected,progress=.01)
+  stream.flush();wire=buffer.getvalue();self.assertTrue(all(b<128 for b in wire));self.assertEqual(json.loads(wire.decode('utf-8'))['message'],expected)
+  self.assertNotIn('\ufffd',wire.decode('utf-8'));stream.detach()
  def test_look_grid_has_fourteen_real_noncenter_states_and_two_exact_anchors(self):
   self.assertEqual((m.LOOK_CONTROL_FRAMES,m.LOOK_CONTROL_FPS),(16,12));self.assertEqual(m.look_control_controls(0),m.zero());self.assertEqual(m.look_control_controls(15),m.zero())
   points=m.LOOK_CONTROL_POINTS[1:15];self.assertEqual(len(set(points)),14);self.assertNotIn((0.,0.),points)
