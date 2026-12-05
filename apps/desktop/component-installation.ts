@@ -1,14 +1,18 @@
 import type { ChildProcess, SpawnOptions } from 'node:child_process';
 
 export interface ComponentPlan {
-  runtimeId: string; target: 'win32-x64'; manifestSha256: string;
+  runtimeId: string; target: 'win32-x64' | 'darwin-arm64' | 'darwin-x64'; manifestSha256: string;
   downloadBytes: number; expandedBytes: number; peakDiskBytes: number; sources: string[];
   /** This is a one-time local CPU preparation component; the application ZIP size is separate. */
   ready: boolean; reusedDeveloperRuntime: boolean;
+  /** Optional honest disclosure when target-OS expansion has not yet been measured. */
+  expandedBytesIsUpperBound?: boolean; peakIsUpperBound?: boolean; diskEstimateBasis?: string;
 }
 export interface ComponentRuntimePaths {
   root: string; pythonPath: string; scriptPath: string; sourceRoot: string; sourceReceipt: string;
   modelsRoot: string; modelsReceipt: string;
+  /** Optional shared-runtime camera helper; no second Python installation. */
+  cameraHelperPath?: string;
 }
 export interface ComponentProgress {
   phase: string; message: string; completedBytes?: number; totalBytes?: number;

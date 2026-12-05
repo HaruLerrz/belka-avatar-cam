@@ -1,0 +1,713 @@
+{
+  "schemaVersion": 1,
+  "schemaKind": "belka-macos-component-manifest-v1",
+  "runtimeId": "belka-cpu-camera-darwin-x64-v1",
+  "target": "darwin-x64",
+  "arch": "x64",
+  "minimumSystemVersion": "13.0",
+  "pythonRelative": "python/bin/python3.11",
+  "sitePackagesRelative": "python/lib/python3.11/site-packages",
+  "python": {
+    "name": "cpython-3.11.18+20261201-x86_64-apple-darwin-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.11.18%2B20261201-x86_64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "bfd91068a368367026203f9a78b7992328bc573cc71f9177c551bcc7c7803939",
+    "size": 26931142
+  },
+  "wheels": [
+    {
+      "package": "torch",
+      "version": "2.2.2",
+      "name": "torch-2.2.2-cp311-none-macosx_10_9_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/3f/14/e105b8ef6d324e789c1589e95cb0ab63f3e07c2216d68b1178b7c21b7d2a/torch-2.2.2-cp311-none-macosx_10_9_x86_64.whl",
+      "sha256": "95b9b44f3bcebd8b6cd8d37ec802048c872d9c567ba52c894bba90863a439059",
+      "size": 150796474
+    },
+    {
+      "package": "numpy",
+      "version": "1.26.4",
+      "name": "numpy-1.26.4-cp311-cp311-macosx_10_9_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/11/57/baae43d14fe163fa0e4c47f307b6b2511ab8d7d30177c491960504252053/numpy-1.26.4-cp311-cp311-macosx_10_9_x86_64.whl",
+      "sha256": "4c66707fabe114439db9068ee468c26bbdf909cac0fb58686a42a24de1760c71",
+      "size": 20630554
+    },
+    {
+      "package": "scipy",
+      "version": "1.14.1",
+      "name": "scipy-1.14.1-cp311-cp311-macosx_10_13_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/b2/ab/070ccfabe870d9f105b04aee1e2860520460ef7ca0213172abfe871463b9/scipy-1.14.1-cp311-cp311-macosx_10_13_x86_64.whl",
+      "sha256": "2da0469a4ef0ecd3693761acbdc20f2fdeafb69e6819cc081308cc978153c675",
+      "size": 39076999
+    },
+    {
+      "package": "opencv-python-headless",
+      "version": "4.10.0.84",
+      "name": "opencv_python_headless-4.10.0.84-cp37-abi3-macosx_12_0_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/c0/7b/b4c67f5dad7a9a61c47f7a39e4050e8a4628bd64b3c3daaeb755d759f928/opencv_python_headless-4.10.0.84-cp37-abi3-macosx_12_0_x86_64.whl",
+      "sha256": "5ae454ebac0eb0a0b932e3406370aaf4212e6a3fdb5038cc86c7aea15a6851da",
+      "size": 56475470
+    },
+    {
+      "package": "pillow",
+      "version": "13.0.0",
+      "name": "pillow-13.0.0-cp311-cp311-macosx_10_10_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/6c/d7/af6af1b8cc55e07cb0489d5b0950bf5a9bb1461eeba825700b6d8d0e26ea/pillow-13.0.0-cp311-cp311-macosx_10_10_x86_64.whl",
+      "sha256": "6f38f3f885a09cafc93fd667b1173a92f379e43785d635e7983c893f0da319fb",
+      "size": 5592324
+    },
+    {
+      "package": "PyYAML",
+      "version": "6.0.2",
+      "name": "PyYAML-6.0.2-cp311-cp311-macosx_10_9_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/f8/aa/7af4e81f7acba21a4c6be026da38fd2b872ca46226673c89a758ebdc4fd2/PyYAML-6.0.2-cp311-cp311-macosx_10_9_x86_64.whl",
+      "sha256": "cc1c1159b3d456576af7a3e4d1ba7e6924cb39de8f67111c735f6fc832082774",
+      "size": 184612
+    },
+    {
+      "package": "markupsafe",
+      "version": "3.0.4",
+      "name": "markupsafe-3.0.4-cp311-cp311-macosx_10_9_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/32/55/18dbb4778b30ada5ce071608503cc3edc9e14e13d868c17a6d178fc30f7a/markupsafe-3.0.4-cp311-cp311-macosx_10_9_x86_64.whl",
+      "sha256": "9e25feb9e330b63edb0278a0acdf85e50d0cb0fbf49c3084abbe4e24ae195346",
+      "size": 11520
+    },
+    {
+      "package": "rich",
+      "version": "13.9.2",
+      "name": "rich-13.9.2-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/67/91/5474b84e505a6ccc295b2d322d90ff6aa0746745717839ee0c5fb4fdcceb/rich-13.9.2-py3-none-any.whl",
+      "sha256": "8c82a3d3f8dcfe9e734771313e606b39d8247bb6b826e196f4914b333b743cf1",
+      "size": 242117
+    },
+    {
+      "package": "filelock",
+      "version": "4.3.2",
+      "name": "filelock-4.3.2-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/d7/4f/6429bb372197194e65bb33885cd112c7008c2b9cf7496285874aa274e506/filelock-4.3.2-py3-none-any.whl",
+      "sha256": "02a8801bc6b2a80921bf3d7895c63084d53bae2a3c86783adce5ae2b89a1825b",
+      "size": 244905
+    },
+    {
+      "package": "typing-extensions",
+      "version": "4.16.0",
+      "name": "typing_extensions-4.16.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "size": 45571
+    },
+    {
+      "package": "sympy",
+      "version": "1.12.1",
+      "name": "sympy-1.12.1-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/61/53/e18c8c97d0b2724d85c9830477e3ebea3acf1dcdc6deb344d5d9c93a9946/sympy-1.12.1-py3-none-any.whl",
+      "sha256": "9b2cbc7f1a640289430e13d2a56f02f867a1da0190f2f99d8968c2f74da0e515",
+      "size": 5743129
+    },
+    {
+      "package": "networkx",
+      "version": "3.5",
+      "name": "networkx-3.5-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/eb/8d/776adee7bbf76365fdd7f2552710282c79a4ead5d2a46408c9043a2b70ba/networkx-3.5-py3-none-any.whl",
+      "sha256": "0030d386a9a06dee3565298b4a734b68589749a544acbb6c412dc9e2489ec6ec",
+      "size": 2034406
+    },
+    {
+      "package": "jinja2",
+      "version": "3.1.6",
+      "name": "jinja2-3.1.6-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl",
+      "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+      "size": 134899
+    },
+    {
+      "package": "fsspec",
+      "version": "2026.9.0",
+      "name": "fsspec-2026.9.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl",
+      "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f",
+      "size": 221738
+    },
+    {
+      "package": "mpmath",
+      "version": "1.3.0",
+      "name": "mpmath-1.3.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl",
+      "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+      "size": 536198
+    },
+    {
+      "package": "markdown-it-py",
+      "version": "4.3.0",
+      "name": "markdown_it_py-4.3.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/c9/31/5f0ac2f1a1c67423c995c731a11cd4ad05d081a2be969d74f868bdb9cc70/markdown_it_py-4.3.0-py3-none-any.whl",
+      "sha256": "7aa1511a46c39138de78d9eba92ce47e63124d8003fc98b3a351909e04239efa",
+      "size": 96951
+    },
+    {
+      "package": "pygments",
+      "version": "2.21.0",
+      "name": "pygments-2.21.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl",
+      "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+      "size": 1250147
+    },
+    {
+      "package": "mdurl",
+      "version": "0.1.2",
+      "name": "mdurl-0.1.2-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl",
+      "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+      "size": 9979
+    },
+    {
+      "package": "pyvirtualcam",
+      "version": "0.15.0",
+      "name": "pyvirtualcam-0.15.0-cp311-cp311-macosx_10_9_x86_64.whl",
+      "size": 622552,
+      "sha256": "15398592c2cd1fd5907580b97e4c9784f21d5d0eae294513b7ac6adb50809b4b",
+      "url": "https://files.pythonhosted.org/packages/25/91/b9b48c08953d6f910efcd2beac76218aa037c95a849b8826171224bcd235/pyvirtualcam-0.15.0-cp311-cp311-macosx_10_9_x86_64.whl"
+    }
+  ],
+  "models": [
+    {
+      "name": "appearance_feature_extractor.pth",
+      "targetPath": "models/liveportrait/base_models/appearance_feature_extractor.pth",
+      "size": 3387959,
+      "sha256": "5279bb8654293dbdf327030b397f107237dd9212fb11dd75b83dfb635211ceb5",
+      "url": "https://huggingface.co/KlingTeam/LivePortrait/resolve/82a4fa6735ca58432b6ce39301b4b9ee066dea47/liveportrait/base_models/appearance_feature_extractor.pth?download=true"
+    },
+    {
+      "name": "motion_extractor.pth",
+      "targetPath": "models/liveportrait/base_models/motion_extractor.pth",
+      "size": 112545506,
+      "sha256": "251e6a94ad667a1d0c69526d292677165110ef7f0cf0f6d199f0e414e8aa0ca5",
+      "url": "https://huggingface.co/KlingTeam/LivePortrait/resolve/82a4fa6735ca58432b6ce39301b4b9ee066dea47/liveportrait/base_models/motion_extractor.pth?download=true"
+    },
+    {
+      "name": "warping_module.pth",
+      "targetPath": "models/liveportrait/base_models/warping_module.pth",
+      "size": 182180086,
+      "sha256": "2f61a6f265fe344f14132364859a78bdbbc2068577170693da57fb96d636e282",
+      "url": "https://huggingface.co/KlingTeam/LivePortrait/resolve/82a4fa6735ca58432b6ce39301b4b9ee066dea47/liveportrait/base_models/warping_module.pth?download=true"
+    },
+    {
+      "name": "spade_generator.pth",
+      "targetPath": "models/liveportrait/base_models/spade_generator.pth",
+      "size": 221813590,
+      "sha256": "4780afc7909a9f84e24c01d73b31a555ef651521a1fe3b2429bd04534d992aee",
+      "url": "https://huggingface.co/KlingTeam/LivePortrait/resolve/82a4fa6735ca58432b6ce39301b4b9ee066dea47/liveportrait/base_models/spade_generator.pth?download=true"
+    },
+    {
+      "name": "stitching_retargeting_module.pth",
+      "targetPath": "models/liveportrait/retargeting_models/stitching_retargeting_module.pth",
+      "size": 2393098,
+      "sha256": "3652d5a3f95099141a56986aaddec92fadf0a73c87a20fac9a2c07c32b28b611",
+      "url": "https://huggingface.co/KlingTeam/LivePortrait/resolve/82a4fa6735ca58432b6ce39301b4b9ee066dea47/liveportrait/retargeting_models/stitching_retargeting_module.pth?download=true"
+    }
+  ],
+  "bundledFiles": [
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/LICENSE",
+      "bundlePath": "assets/source/LICENSE",
+      "targetPath": "source/LICENSE",
+      "size": 1417,
+      "sha256": "75fcad03ad21369e9eeb369b97b73fc0bba7f7f3243d0a661f968bd1478207bb",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/readme.md",
+      "bundlePath": "assets/source/readme.md",
+      "targetPath": "source/readme.md",
+      "size": 21614,
+      "sha256": "ba9144f3a57c4acdeae3e51cdaf379b41c32ffe27ec7ff4b279265995ad01878",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/requirements.txt",
+      "bundlePath": "assets/source/requirements.txt",
+      "targetPath": "source/requirements.txt",
+      "size": 71,
+      "sha256": "ae4d841084f815e219adfd26031599e698a2c0ae26bcd24355e6ac37d314c4b2",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/requirements_base.txt",
+      "bundlePath": "assets/source/requirements_base.txt",
+      "targetPath": "source/requirements_base.txt",
+      "size": 295,
+      "sha256": "4b44c8e6436d46beb9f176c5281f79a683d908e2200d94c1edcfe3c444943566",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/requirements_macOS.txt",
+      "bundlePath": "assets/source/requirements_macOS.txt",
+      "targetPath": "source/requirements_macOS.txt",
+      "size": 160,
+      "sha256": "70355dc73e37ef1b7aa5126fa984c5bb540b3a2a19eb8640e0a800c71d543439",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/src/config/__init__.py",
+      "bundlePath": "assets/source/src/config/__init__.py",
+      "targetPath": "source/src/config/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/src/config/argument_config.py",
+      "bundlePath": "assets/source/src/config/argument_config.py",
+      "targetPath": "source/src/config/argument_config.py",
+      "size": 4969,
+      "sha256": "d3b536c8c9d365a9351afa28f04945eff368ace197b0f1b22b2f37b9ec07b80a",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/src/config/base_config.py",
+      "bundlePath": "assets/source/src/config/base_config.py",
+      "targetPath": "source/src/config/base_config.py",
+      "size": 802,
+      "sha256": "7a6e7f0a8fdc39182cdb29624dd294ad8b79191bb8e08d2d628d11903de4295c",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/src/config/crop_config.py",
+      "bundlePath": "assets/source/src/config/crop_config.py",
+      "targetPath": "source/src/config/crop_config.py",
+      "size": 1703,
+      "sha256": "b3feb965eaa0dceb13981709b0baa3474b31f2ffbb4b573e841b668ca6c6fb50",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/src/config/inference_config.py",
+      "bundlePath": "assets/source/src/config/inference_config.py",
+      "targetPath": "source/src/config/inference_config.py",
+      "size": 4433,
+      "sha256": "ac4e6eaa6cc00569cf23dbb7d831e4a991ed77225f96f9ae9041f78afc711315",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/src/config/models.yaml",
+      "bundlePath": "assets/source/src/config/models.yaml",
+      "targetPath": "source/src/config/models.yaml",
+      "size": 1235,
+      "sha256": "da135e5d5104441675411caba2ededdf26606bfa8a511a2504018d2d149512c4",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/src/live_portrait_wrapper.py",
+      "bundlePath": "assets/source/src/live_portrait_wrapper.py",
+      "targetPath": "source/src/live_portrait_wrapper.py",
+      "size": 16270,
+      "sha256": "d6eb64875ad76a7067758a995d6ba9d664dc374f63bccf3aedfe47c134607542",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/src/modules/__init__.py",
+      "bundlePath": "assets/source/src/modules/__init__.py",
+      "targetPath": "source/src/modules/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/src/modules/appearance_feature_extractor.py",
+      "bundlePath": "assets/source/src/modules/appearance_feature_extractor.py",
+      "targetPath": "source/src/modules/appearance_feature_extractor.py",
+      "size": 1974,
+      "sha256": "106131d0f20036d9418167911c63eddfd901552c9942d8c55c92afc6e41bc7c1",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/src/modules/convnextv2.py",
+      "bundlePath": "assets/source/src/modules/convnextv2.py",
+      "targetPath": "source/src/modules/convnextv2.py",
+      "size": 5126,
+      "sha256": "477a1c0005d6d126ed29dee8cba387a7993050f67d0ac88a80381ac7a879c4c3",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/src/modules/dense_motion.py",
+      "bundlePath": "assets/source/src/modules/dense_motion.py",
+      "targetPath": "source/src/modules/dense_motion.py",
+      "size": 5547,
+      "sha256": "941cef6bf200a600c0e58e0a8e119eecfb1224e02b1fdc80e871817db28f427f",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/src/modules/motion_extractor.py",
+      "bundlePath": "assets/source/src/modules/motion_extractor.py",
+      "targetPath": "source/src/modules/motion_extractor.py",
+      "size": 1083,
+      "sha256": "9c2397ce43c81bd38377dfb539765bb51f3999c58b72c61309724a5fc0fb66a0",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/src/modules/spade_generator.py",
+      "bundlePath": "assets/source/src/modules/spade_generator.py",
+      "targetPath": "source/src/modules/spade_generator.py",
+      "size": 2659,
+      "sha256": "2c8efda8979a0eb3f68c6fa0e1185e4360b42319c078d5420b5bb72255d7785a",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/src/modules/stitching_retargeting_network.py",
+      "bundlePath": "assets/source/src/modules/stitching_retargeting_network.py",
+      "targetPath": "source/src/modules/stitching_retargeting_network.py",
+      "size": 1501,
+      "sha256": "6c6c3f4114b66e4682181651e6e334385418eca6d278812e67f71cc380243106",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/src/modules/util.py",
+      "bundlePath": "assets/source/src/modules/util.py",
+      "targetPath": "source/src/modules/util.py",
+      "size": 15937,
+      "sha256": "15c209b3951ff7b739fb5b7c518711005dffb298e4afc2fbdeb49b528f9a177f",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/src/modules/warping_network.py",
+      "bundlePath": "assets/source/src/modules/warping_network.py",
+      "targetPath": "source/src/modules/warping_network.py",
+      "size": 2846,
+      "sha256": "0ed1c96263c58e0be8cae8a921a83ed777bcf561e67f060c5b1364e2b00b1f3f",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/src/utils/__init__.py",
+      "bundlePath": "assets/source/src/utils/__init__.py",
+      "targetPath": "source/src/utils/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/src/utils/camera.py",
+      "bundlePath": "assets/source/src/utils/camera.py",
+      "targetPath": "source/src/utils/camera.py",
+      "size": 1809,
+      "sha256": "8f8f5c31d688c8a67b0497430fe0fa96b1d268fa446b9fd495cb923dc55eb003",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/src/utils/crop.py",
+      "bundlePath": "assets/source/src/utils/crop.py",
+      "targetPath": "source/src/utils/crop.py",
+      "size": 13758,
+      "sha256": "253379a34b7747fc6a8d8ec9bfdbdb15364354ed031b2181a4c8a4dce604b9e8",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/src/utils/helper.py",
+      "bundlePath": "assets/source/src/utils/helper.py",
+      "targetPath": "source/src/utils/helper.py",
+      "size": 6189,
+      "sha256": "711d0fe1ee8c52544ebd6e905050f68cf3a57f020331992f1ab0ff1ee77b418f",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/src/utils/io.py",
+      "bundlePath": "assets/source/src/utils/io.py",
+      "targetPath": "source/src/utils/io.py",
+      "size": 3195,
+      "sha256": "889b1780c2901c7f690c26c6e2866ee9476587c9ca4dcfb2239456f07b389487",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/src/utils/resources/lip_array.pkl",
+      "bundlePath": "assets/source/src/utils/resources/lip_array.pkl",
+      "targetPath": "source/src/utils/resources/lip_array.pkl",
+      "size": 658,
+      "sha256": "2d61aab1cc37a2741f4774fe9963b2db2566e063f798b1d28d791dd119352738",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/src/utils/resources/mask_template.png",
+      "bundlePath": "assets/source/src/utils/resources/mask_template.png",
+      "targetPath": "source/src/utils/resources/mask_template.png",
+      "size": 3470,
+      "sha256": "4c53e64a07ae3056af2b38548ae5b6cceb04d5c3e6514c7a8d2c3aff9da1ee76",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/src/utils/retargeting_utils.py",
+      "bundlePath": "assets/source/src/utils/retargeting_utils.py",
+      "targetPath": "source/src/utils/retargeting_utils.py",
+      "size": 991,
+      "sha256": "7fc23200a586880496182def6ba5ffbbac489533784fded807ad1a47dd44661d",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/src/utils/rprint.py",
+      "bundlePath": "assets/source/src/utils/rprint.py",
+      "targetPath": "source/src/utils/rprint.py",
+      "size": 248,
+      "sha256": "8697fd45b0bd42535eb0c93b5c68472c654f93704ab2f858e95d2bef0b106ece",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/src/utils/timer.py",
+      "bundlePath": "assets/source/src/utils/timer.py",
+      "targetPath": "source/src/utils/timer.py",
+      "size": 606,
+      "sha256": "cd3730a33be825f81ccb3dd14e9c60a71614e185a9f78211ecf6aa6e83aad88f",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/src/utils/viz.py",
+      "bundlePath": "assets/source/src/utils/viz.py",
+      "targetPath": "source/src/utils/viz.py",
+      "size": 524,
+      "sha256": "7ff26f1fe817739daf9ba2fe80fad70616e7d33775061ed484876370f7d841cf",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "tools/runtime-bootstrap/mac-assets/source-receipt.json",
+      "bundlePath": "assets/source-receipt.json",
+      "targetPath": "source-receipt.json",
+      "size": 12483,
+      "sha256": "02d90ffea660248089a6a87d24456b0ec52f024d9886162d147ede68c491a968",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "tools/runtime-bootstrap/mac-assets/models-receipt.json",
+      "bundlePath": "assets/models-receipt.json",
+      "targetPath": "models-receipt.json",
+      "size": 2214,
+      "sha256": "5188352d3b91ecb7d269579fbf80c0922d94e92290e193b48fc7423b02d7f828",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "tools/offline-neutral-motion/bank.py",
+      "bundlePath": "assets/tools/bank.py",
+      "targetPath": "tools/bank.py",
+      "size": 10621,
+      "sha256": "9e45cabd0597f1f0eaf183b5a8bfcf13ce1fde0d44c95da79815d77ed56cc098",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "tools/offline-neutral-motion/proof.py",
+      "bundlePath": "assets/tools/proof.py",
+      "targetPath": "tools/proof.py",
+      "size": 19529,
+      "sha256": "a92bb09fed64eda98c2d7c47ffa516c506c4fdca9254483263110c1e70eba781",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "tools/offline-neutral-motion/bank_math.py",
+      "bundlePath": "assets/tools/bank_math.py",
+      "targetPath": "tools/bank_math.py",
+      "size": 1673,
+      "sha256": "b54192edc1a00f9c0e0870804df7436e7ad99bcf6de5e210f131cafc7ba94d27",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "tools/offline-neutral-motion/neutral_math.py",
+      "bundlePath": "assets/tools/neutral_math.py",
+      "targetPath": "tools/neutral_math.py",
+      "size": 6351,
+      "sha256": "5c1c140fbcd4e0e56cf7eafe584abfc10dc54377eeaafd37d08f75a435ad8adc",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "tools/offline-neutral-motion/render_core.py",
+      "bundlePath": "assets/tools/render_core.py",
+      "targetPath": "tools/render_core.py",
+      "size": 8796,
+      "sha256": "6bc77b62a33642fbf9a7ce4b3764b9e102570977e99ac6aab62588a818384001",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "tools/speaking-motion/speaking_worker.py",
+      "bundlePath": "assets/tools/speaking_worker.py",
+      "targetPath": "tools/speaking_worker.py",
+      "size": 18496,
+      "sha256": "ce4580ecc294f860e3051327a4a9cba8de089d9de6a421ecab3e46e539a6b032",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "tools/speaking-motion/speaking_math.py",
+      "bundlePath": "assets/tools/speaking_math.py",
+      "targetPath": "tools/speaking_math.py",
+      "size": 3240,
+      "sha256": "41d7449041a17c61f756e09ddaf6856da970d6ffb32a6debf6679befab92f6ff",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "helpers/virtualcam/virtualcam_helper.py",
+      "bundlePath": "assets/tools/virtualcam_helper.py",
+      "targetPath": "tools/virtualcam_helper.py",
+      "size": 11559,
+      "sha256": "c726ff07fdbc4476b75527d064ad38d1e01b860c4a99eb6dd8b24da268c92ab0",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "helpers/virtualcam/frame_protocol.py",
+      "bundlePath": "assets/tools/frame_protocol.py",
+      "targetPath": "tools/frame_protocol.py",
+      "size": 9428,
+      "sha256": "2867915193dc881a4c13719bb2e0ed3b772977883c1bf0501c411fde3e4557a6",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/source/LICENSE",
+      "bundlePath": "assets/licenses/LivePortrait-MIT.txt",
+      "targetPath": "licenses/LivePortrait-MIT.txt",
+      "size": 1417,
+      "sha256": "75fcad03ad21369e9eeb369b97b73fc0bba7f7f3243d0a661f968bd1478207bb",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "tools/runtime-bootstrap/mac-assets/MAC-ARTIFACT-PINS.json",
+      "bundlePath": "assets/licenses/MAC-ARTIFACT-PINS.json",
+      "targetPath": "licenses/MAC-ARTIFACT-PINS.json",
+      "size": 35296,
+      "sha256": "b2b6212624a439b957dbaa7c8f0bd4204e4e1e16cedd73a43e508cc6bbab1a16",
+      "phase": "install",
+      "mode": 420
+    },
+    {
+      "input": "local-data/motion-runtime/win32-x64/licenses/MODEL-CARD.md",
+      "bundlePath": "assets/licenses/MODEL-CARD.md",
+      "targetPath": "licenses/MODEL-CARD.md",
+      "size": 12619,
+      "sha256": "7b87dad3b06451aa0dd701d647556da0fa6b6b03fc93e1c7090c506b457bd9dd",
+      "phase": "install",
+      "mode": 420
+    }
+  ],
+  "installer": {
+    "input": "tools/runtime-bootstrap/installer-macos.py",
+    "bundlePath": "installer-macos.py",
+    "size": 21800,
+    "sha256": "b05a3098bd77111032c8c9d45ccd2ad4a72965066980170b9f8e98eaa1cbbfed"
+  },
+  "installerDependencies": [
+    {
+      "input": "tools/runtime-bootstrap/mac_archive.py",
+      "bundlePath": "mac_archive.py",
+      "size": 6935,
+      "sha256": "40c190e7656a2e80b01a6cbfcede293ae9daf38004d8e53290ad213dfa1d70d6"
+    }
+  ],
+  "requiredPaths": [
+    "python/bin/python3.11",
+    "python/lib/python3.11/site-packages/torch/lib/libtorch_cpu.dylib",
+    "python/lib/python3.11/site-packages/numpy/__init__.py",
+    "python/lib/python3.11/site-packages/pyvirtualcam/__init__.py",
+    "source/src/live_portrait_wrapper.py",
+    "source/src/config/models.yaml",
+    "source-receipt.json",
+    "models-receipt.json",
+    "tools/bank.py",
+    "tools/proof.py",
+    "tools/bank_math.py",
+    "tools/neutral_math.py",
+    "tools/render_core.py",
+    "tools/speaking_worker.py",
+    "tools/speaking_math.py",
+    "tools/virtualcam_helper.py",
+    "tools/frame_protocol.py",
+    "models/liveportrait/base_models/appearance_feature_extractor.pth",
+    "models/liveportrait/base_models/motion_extractor.pth",
+    "models/liveportrait/base_models/warping_module.pth",
+    "models/liveportrait/base_models/spade_generator.pth",
+    "models/liveportrait/retargeting_models/stitching_retargeting_module.pth"
+  ],
+  "expectedEnvironment": {
+    "python": "3.11.18",
+    "torch": "2.2.2",
+    "numpy": "1.26.4",
+    "pyvirtualcam": "0.15.0",
+    "device": "cpu"
+  },
+  "sizes": {
+    "downloadBytes": 833201926,
+    "expandedBytes": 3221225472,
+    "peakDiskBytes": 4129924870,
+    "expandedBytesIsUpperBound": true,
+    "peakIsUpperBound": true,
+    "diskEstimateBasis": "conservative3GiB runtime limit + all pinned downloads + receipts +64MiB temporary reserve; not measured Mac expansion",
+    "bundledBytes": 303547
+  },
+  "limits": {
+    "bootstrapExpandedBytes": 69775845,
+    "bootstrapEntries": 50000,
+    "maximumRuntimeBytes": 3221225472,
+    "maximumRuntimeFiles": 50000,
+    "maximumReceiptBytes": 8388608
+  },
+  "bootstrapInventory": {
+    "expandedBytes": 69775845,
+    "entries": 2074,
+    "regularFiles": 2064,
+    "symlinks": 10,
+    "pythonBytes": 17808048,
+    "pythonSha256": "0fd643e35c88ec4c84ffdc0b49d0e0860feeb5531655ebb3439465e1ef8802cd",
+    "pythonMinimumMacOS": [
+      10,
+      15,
+      0
+    ]
+  },
+  "sourceCatalogSha256": "28d8bb750d153f456527b40a3499eb26c6d37da906f6ecf20dcec9f5b2656d04",
+  "cameraProfile": {
+    "backend": "obs-cmioextension",
+    "sharedPython": true,
+    "numpy": "1.26.4",
+    "opensCameraDuringInstall": false
+  },
+  "acceptance": {
+    "hardware": "NOT_RUN; no Mac host used to generate this manifest",
+    "quickStartup": "required during installation, CPU tensor + exact package imports only",
+    "full196Frames": "NOT_RUN",
+    "speakingV3": "NOT_RUN",
+    "cameraDevice": "NOT_RUN",
+    "Webex": "NOT_RUN",
+    "MPS": "NOT_RUN"
+  }
+}
