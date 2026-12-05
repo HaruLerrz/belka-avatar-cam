@@ -252,6 +252,12 @@ def build_plan(timestamp):
     app = json.loads(repo_file('package.json').read_text(encoding='utf-8'))
     if app.get('name') != 'belka-avatar-cam' or app.get('version') != VERSION or app.get('main') != 'dist/main.cjs' or app.get('private') is not True:
         raise ValueError('Only the explicitly labelled Windows dev.6 bootstrap app may be packaged')
+    build_info_file = repo_file('dist/build-info.json')
+    if build_info_file.stat().st_size > 16384:
+        raise ValueError('Excessive build identity')
+    build_identity = json.loads(build_info_file.read_text(encoding='utf-8'))
+    if build_identity.get('schemaVersion') != 1 or build_identity.get('version') != VERSION or not re.fullmatch(r'[0-9a-f]{64}', str(build_identity.get('sourceFingerprint', ''))) or build_identity.get('buildHash') != build_identity['sourceFingerprint'][:12] or build_identity.get('sourceRevision') is not None and not re.fullmatch(r'[0-9a-f]{40}', str(build_identity['sourceRevision'])):
+        raise ValueError('Invalid build identity; rebuild the desktop app')
     policy = load_budget()
     native_folder, native_names, native, native_manifest_sha = validate_native()
     bootstrap, bootstrap_file, bootstrap_files = bootstrap_inputs()
@@ -356,12 +362,12 @@ def build_plan(timestamp):
     add(base + 'START-HERE.txt', data=readme.encode('utf-8'))
     inputs = {'schemaVersion': 1, 'kind': 'windows-bootstrap-app', 'version': VERSION, 'target': TARGET,
         'electron': MANIFEST['targets'][TARGET]['electron'], 'native': native, 'models': MODELS,
-        'bootstrapManifestSha256': bootstrap_manifest_sha, 'firstUseDownloadBytes': sizes['totalDownloadBytes'],
+        'buildIdentity': build_identity, 'bootstrapManifestSha256': bootstrap_manifest_sha, 'firstUseDownloadBytes': sizes['totalDownloadBytes'],
         'runtimePlans': {'cpu': sizes, 'cuda': cuda_bootstrap['sizes']}, 'cudaManifestSha256': cuda_files[0][2],
         'embeddedPythonRuntime': False, 'embeddedNeuralModels': False, 'playbackRequiresPython': False}
     add(resources + 'BOOTSTRAP-PACKAGE-INPUTS.json', data=(json.dumps(inputs, ensure_ascii=False, indent=2) + '\n').encode())
     return {'entries': entries, 'electron': electron, 'electronSha256': MANIFEST['targets'][TARGET]['electron']['sha256'], 'base': base, 'resources': resources,
-        'source': {'baseRevision': revision, 'workingChanges': status, 'sourceSnapshotSha256': hashlib.sha256(source).hexdigest()},
+        'buildIdentity': build_identity, 'source': {'baseRevision': revision, 'workingChanges': status, 'sourceSnapshotSha256': hashlib.sha256(source).hexdigest()},
         'bootstrap': {'manifestSha256': bootstrap_manifest_sha, 'sizes': sizes, 'cuda': {'manifestSha256': cuda_files[0][2], 'sizes': cuda_bootstrap['sizes']}}, 'native': native, 'policy': policy}
 
 def stream_plan(plan, sink, timestamp):
@@ -461,7 +467,7 @@ def package(check_only=False):
         checks = verify_archive(pending, rows, plan['base'])
         receipt = {'schemaVersion': 1, 'kind': 'windows-bootstrap-app', 'file': final.name, 'version': VERSION,
             'target': TARGET, 'createdUtc': stamp, 'bytes': pending.stat().st_size, 'sha256': sha256(pending),
-            'budget': budget, **plan['source'], 'bootstrap': plan['bootstrap'], 'nativeInputs': plan['native'],
+            'budget': budget, 'buildIdentity': plan['buildIdentity'], **plan['source'], 'bootstrap': plan['bootstrap'], 'nativeInputs': plan['native'],
             'structuralChecks': checks, 'files': rows, 'signedByProject': False,
             'firstUseInstall': 'not-tested', 'realOSConsumer': 'not-tested', 'Webex': 'not-tested',
             'deliveryState': 'review-candidate', 'productExecuted': False, 'applicationStaged': False}

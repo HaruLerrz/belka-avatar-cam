@@ -52,3 +52,7 @@ h1,h2{letter-spacing:0;line-height:1.4}
 .acceleration-settings{display:grid;grid-template-columns:auto minmax(160px,300px);align-items:center;gap:8px 16px;margin:12px 0}.acceleration-settings p{grid-column:1/-1;margin:0}.progress-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px}.progress-heading strong{font-weight:600}.progress-heading span{font-variant-numeric:tabular-nums;white-space:nowrap}.preparation-progress progress{height:18px;display:block;margin:10px 0}.progress-actions{display:flex;gap:8px;margin-top:12px}.local-preparation.is-working>#prepare-motion,.local-preparation.is-working>p:not(#motion-device-note){display:none}.local-preparation .progress-slot{scroll-margin-block:24px}.progress-slot:empty{display:none}@media(max-width:650px){.acceleration-settings{grid-template-columns:1fr}.acceleration-settings p{grid-column:1}.progress-heading{align-items:flex-start}}
 
 #motion-install-status:empty{display:none}#motion-install-status{color:#f1d2a1}.local-preparation.is-working>#motion-install-status{display:block}
+
+.preparation-progress .progress-eta{font-size:16px;font-weight:600;color:#f4f4f6;margin:8px 0 4px}.preparation-progress #progress-detail{font-size:13px;color:#a8aaac}
+
+.build-badges{display:flex;flex-direction:column;gap:8px;align-items:flex-end}.build-badges .badge{font-variant-numeric:tabular-nums}@media(max-width:650px){.build-badges{align-items:flex-start}}

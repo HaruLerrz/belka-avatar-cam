@@ -1,5 +1,7 @@
 import { build } from 'esbuild';
-import { mkdir, copyFile, cp } from 'node:fs/promises';
+import { mkdir, copyFile, cp, writeFile } from 'node:fs/promises';
+import { createBuildMetadata } from './build-fingerprint.mjs';
+const projectRoot=process.cwd(),buildInfo=await createBuildMetadata(projectRoot);
 await mkdir('dist/renderer', { recursive: true });
 await build({ entryPoints: ['apps/desktop/main.ts'], outfile: 'dist/main.cjs', bundle: true, platform: 'node', format: 'cjs', external: ['electron'], sourcemap: true });
 await build({ entryPoints: ['apps/desktop/preload.ts'], outfile: 'dist/preload.cjs', bundle: true, platform: 'node', format: 'cjs', external: ['electron'], sourcemap: true });
@@ -7,4 +9,6 @@ await build({ entryPoints: ['apps/desktop/renderer.ts'], outfile: 'dist/renderer
 await copyFile('apps/desktop/index.html', 'dist/renderer/index.html');
 await copyFile('apps/desktop/style.css', 'dist/renderer/style.css');
 await cp('node_modules/@mediapipe/tasks-vision/wasm', 'dist/renderer/wasm', { recursive: true });
-console.log('Built desktop main, isolated preload, renderer and local WASM.');
+const after=await createBuildMetadata(projectRoot,buildInfo.sourceRevision);if(after.sourceFingerprint!==buildInfo.sourceFingerprint)throw new Error('Production sources changed while building; save files and rebuild.');
+await writeFile('dist/build-info.json',JSON.stringify(buildInfo,null,2)+'\n');
+console.log('Built desktop '+buildInfo.version+' · '+buildInfo.buildHash+'; main, isolated preload, renderer, local WASM and build-info.json.');

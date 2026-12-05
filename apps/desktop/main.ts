@@ -12,6 +12,7 @@ import { normalizeShortcutAccelerator,shortcutLabel } from './shortcut-labels.js
 import { registerAssetWorkflow } from './asset-workflow.js';
 import { registerNativeSetup } from './native-setup.js';
 import { configureDesktopStorage,storageFolderFor } from './portable-storage.js';
+import { formatBuildTitle,validateBuildIdentity,lockBuildTitle } from './build-identity.js';
 import { accelerationMode,assertAccelerationIdle,ensureAccelerationNotCancelled,runAccelerationInstallation,persistAccelerationPreference,detectNvidiaAcceleration,probeCudaRuntime,type AccelerationMode,type NvidiaDetection,type CudaProbe } from './acceleration.js';
 import { nativeFilesPresent } from './camera-backend.js';
 import { VirtualcamSupervisor } from './virtualcam-supervisor.js';
@@ -241,6 +242,7 @@ async function startOutput(requested:OutputSettings):Promise<void>{
 }
 app.whenReady().then(async()=>{
  if(!ownsApplicationInstance)return;
+ const buildBytes=await readFile(path.join(root,'dist','build-info.json'));if(buildBytes.length>4096)throw new Error('Build identity file is invalid');const buildIdentity=validateBuildIdentity(JSON.parse(buildBytes.toString()),app.getVersion());
  protocol.handle('belka',async request=>{
    const url=new URL(request.url);if(url.hostname!=='app'||request.method!=='GET')return new Response('Forbidden',{status:403});
    let relative:string;try{relative=decodeURIComponent(url.pathname);}catch{return new Response('Invalid path',{status:400});}
@@ -266,7 +268,7 @@ app.whenReady().then(async()=>{
  ipcMain.handle('components:install',async(event,value:unknown)=>{
   fromMain(event);const mode=accelerationMode(value);canSelectAcceleration();const service=componentInstallations[mode];if(!service)throw new Error(mode==='cuda'?'GPU 元件清單尚未包含在這個版本中。':'此平台尚未提供本機 AI 元件。');
   const operation={controller:new AbortController(),service};componentOperation=operation;componentInstallBusy=true;
-  try{const paths=await runAccelerationInstallation(operation.controller.signal,()=>selectAcceleration(mode),async signal=>{const paths=await service.install({signal,onProgress:(progress:ComponentProgress)=>{if(!closing&&!mainWindow?.isDestroyed())mainWindow?.webContents.send('components:progress',progress);}});if(mode==='cuda')await verifiedCuda(paths,signal);return paths;});ensureAccelerationNotCancelled(operation.controller.signal);configureMotionRuntime(paths,mode);const snapshot=await componentSnapshot(true);ensureAccelerationNotCancelled(operation.controller.signal);return snapshot;}
+  try{const paths=await runAccelerationInstallation(operation.controller.signal,()=>selectAcceleration(mode),async signal=>{const paths=await service.install({signal,onProgress:(progress:ComponentProgress)=>{if(!closing&&!mainWindow?.isDestroyed())mainWindow?.webContents.send('components:progress',progress);}});ensureAccelerationNotCancelled(signal);if(mode==='cuda'){mainWindow?.webContents.send('components:progress',{phase:'gpu-probe',message:'正在檢查 NVIDIA GPU 運算是否可用'});await verifiedCuda(paths,signal);}return paths;});ensureAccelerationNotCancelled(operation.controller.signal);configureMotionRuntime(paths,mode);const snapshot=await componentSnapshot(true);ensureAccelerationNotCancelled(operation.controller.signal);return snapshot;}
   finally{if(componentOperation===operation)componentOperation=undefined;componentInstallBusy=false;}
  });
  ipcMain.handle('components:cancel',async event=>{fromMain(event);const operation=componentOperation;operation?.controller.abort();if(!operation)cudaProbeCache?.controller?.abort();await(operation?.service??componentInstallation)?.cancel();});
@@ -278,7 +280,7 @@ app.whenReady().then(async()=>{
  }});
  nativeSetup=registerNativeSetup({getWindow:()=>mainWindow,canChange:()=>!starting&&!outputWindow,locations:{platform:process.platform,arch:process.arch,packaged:app.isPackaged,root,resourcesPath:process.resourcesPath,...(process.env.ProgramFiles?{programFiles:process.env.ProgramFiles}:{})}});
  ipcMain.handle('clock',event=>{if(event.sender!==mainWindow?.webContents&&event.sender!==outputWindow?.webContents)throw new Error('無效來源');return Number(process.hrtime.bigint()/1000n)/1e6;});
- ipcMain.handle('environment',event=>{fromMain(event);return {platform:process.platform,arch:process.arch,appVersion:app.getVersion(),electronVersion:process.versions.electron,modelsReady:existsSync(path.join(modelRoot,'face_landmarker.task'))&&existsSync(path.join(modelRoot,'selfie_multiclass_256x256.tflite')),helperReady:!app.isPackaged&&(process.env.BELKA_SIMULATE==='1'||process.env.BELKA_CAMERA_BACKEND==='obs')?existsSync(pythonPath)&&existsSync(helperPath):nativeFilesPresent(nativeSetup?.command()??null),cameraBackend:!app.isPackaged&&process.env.BELKA_SIMULATE==='1'?'simulated':nativeSetup?.command()?.backend??null};});
+ ipcMain.handle('environment',event=>{fromMain(event);return {platform:process.platform,arch:process.arch,appVersion:app.getVersion(),buildHash:buildIdentity.buildHash,sourceFingerprint:buildIdentity.sourceFingerprint,sourceRevision:buildIdentity.sourceRevision,electronVersion:process.versions.electron,modelsReady:existsSync(path.join(modelRoot,'face_landmarker.task'))&&existsSync(path.join(modelRoot,'selfie_multiclass_256x256.tflite')),helperReady:!app.isPackaged&&(process.env.BELKA_SIMULATE==='1'||process.env.BELKA_CAMERA_BACKEND==='obs')?existsSync(pythonPath)&&existsSync(helperPath):nativeFilesPresent(nativeSetup?.command()??null),cameraBackend:!app.isPackaged&&process.env.BELKA_SIMULATE==='1'?'simulated':nativeSetup?.command()?.backend??null};});
  ipcMain.handle('avatar:restore',event=>{fromMain(event);return avatar;});
  ipcMain.handle('photo:mark-repair',(event,required:unknown,expectedSourceHash:unknown)=>{fromMain(event);if(typeof required!=='boolean'||!canonicalSource||expectedSourceHash!==canonicalSource.metadata.source_sha256)throw new Error('請先選擇照片。');canonicalSource={...canonicalSource,goal:required||avatar?.kind==='clips'?'photo-repair':'eyelids',needsRepair:required};if(required)avatar=null;});
  ipcMain.handle('photo:select',async event=>{
@@ -338,8 +340,8 @@ app.whenReady().then(async()=>{
    }
    return failures;
  });
- mainWindow=new BrowserWindow({width:1100,height:850,minWidth:540,minHeight:480,show:process.env.BELKA_SMOKE!=='1',title:'Belka Avatar Cam',backgroundColor:'#07080A',webPreferences:{preload:path.join(root,'dist','preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,backgroundThrottling:false}});
- secureWindow(mainWindow);mainWindow.on('closed',()=>{mainWindow=null;app.quit();});
+ mainWindow=new BrowserWindow({width:1100,height:850,minWidth:540,minHeight:480,show:process.env.BELKA_SMOKE!=='1',title:formatBuildTitle(buildIdentity),backgroundColor:'#07080A',webPreferences:{preload:path.join(root,'dist','preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,backgroundThrottling:false}});
+ lockBuildTitle(mainWindow,buildIdentity);secureWindow(mainWindow);mainWindow.on('closed',()=>{mainWindow=null;app.quit();});
  await mainWindow.loadURL('belka://app/');
  if(process.env.BELKA_SMOKE==='1')console.log('BELKA_APP_READY');
 }).catch(error=>{console.error(error);app.exit(1);});

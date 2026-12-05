@@ -16,12 +16,12 @@
     <h1>從一張照片開始。</h1>
     <p class="muted">選照片，依畫面指引完成準備，再開鏡頭。</p>
   </div>
-  <span id="platform" class="badge">正在檢查環境</span>
+  <div class="build-badges"><span id="platform" class="badge">正在檢查環境</span><span id="build-version" class="badge">正在讀取版本</span></div>
 </header>
 <details class="panel" id="component-setup">
   <summary id="component-summary">第一次製作動態需要的本機 AI 元件</summary>
   <p id="component-plan">正在計算下載量與所需空間…</p>
-  <div class="acceleration-settings"><label for="acceleration-mode">人物動態的運算方式</label><select id="acceleration-mode" disabled><option value="cuda">顯示卡加速</option><option value="cpu">CPU（較慢）</option></select><p id="acceleration-status" class="muted">正在檢查可用的加速裝置…</p></div>
+  <div class="acceleration-settings"><label for="acceleration-mode">人物動態的運算方式</label><select id="acceleration-mode" disabled><option value="cuda">NVIDIA 顯示卡加速</option><option value="cpu">CPU（較慢）</option></select><p id="acceleration-status" class="muted">正在檢查可用的加速裝置…</p></div>
   <p class="muted">使用現成模型，不會訓練你的照片。這裡列出目前選擇的元件、下載量與空間需求，確認後才開始安裝。</p>
   <div id="component-progress-slot" class="progress-slot"></div>
   <div class="button-row"><button id="install-components" disabled>下載並安裝本機 AI 元件</button><button id="check-components">重新檢查</button></div>
@@ -58,7 +58,7 @@
    <div id="preparation-progress" class="preparation-progress" role="status" aria-live="polite" hidden>
     <div class="progress-heading"><strong id="progress-title">正在處理</strong><span id="progress-percent"></span></div>
     <progress id="preparation-meter" max="100" aria-label="目前處理進度"></progress>
-    <p id="progress-detail" class="muted"></p>
+    <p id="progress-eta" class="progress-eta">正在估算剩餘時間</p><p id="progress-detail" class="muted"></p>
     <div class="progress-actions"><button id="cancel-components" hidden>取消安裝</button><button id="cancel-preparation" hidden>取消準備</button></div>
    </div>
   </div>
