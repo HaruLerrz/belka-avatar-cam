@@ -5,8 +5,8 @@ import {BUNDLE_LIMITS,extractPreparedZip,validateWorkflowSource,type NamedBytes}
 import type {SourceMetadata} from './asset-plan.js';
 
 export {motionBundleSchema};
-import {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,hasCurrentCameraMotion,hasLookControl,LOOK_CONTROL_VERSION,type LookControlMetadata,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
-export {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,BASE_MOTION_CLIP_IDS,hasSpeaking,hasLookControl,LOOK_CONTROL_VERSION,LOOK_CONTROL_GRID,type LookControlMetadata,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
+import {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,hasCurrentCameraMotion,hasCurrentSpeaking,hasLookControl,LOOK_CONTROL_VERSION,SPEAKING_VERSION,type LookControlMetadata,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
+export {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,BASE_MOTION_CLIP_IDS,hasSpeaking,hasLookControl,hasCurrentSpeaking,LOOK_CONTROL_VERSION,SPEAKING_VERSION,LOOK_CONTROL_GRID,type LookControlMetadata,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
 type ClipValues<T>=Record<RequiredMotionClipId,T>&Partial<Record<'speaking'|'look-control',T>>;
 export interface MotionRegion {readonly x:number;readonly y:number;readonly width:number;readonly height:number}
 export interface MotionNativeComposition {
@@ -24,7 +24,7 @@ export interface MotionManifest {
  readonly frame:{readonly width:number;readonly height:number};readonly neutral_frame_sha256:string;
  readonly composition?:MotionNativeComposition;
  readonly look_control?:LookControlMetadata;
- readonly preparation:{readonly engine:'LivePortrait';readonly source_revision:string;readonly model_manifest_sha256:string;readonly recipe_version:string;readonly look_control_version?:typeof LOOK_CONTROL_VERSION};
+ readonly preparation:{readonly engine:'LivePortrait';readonly source_revision:string;readonly model_manifest_sha256:string;readonly recipe_version:string;readonly look_control_version?:typeof LOOK_CONTROL_VERSION;readonly speaking_version?:typeof SPEAKING_VERSION};
  readonly clips:readonly MotionClipManifest[];
 }
 export interface DecodedMotionPng {readonly width:number;readonly height:number;readonly rgba:Uint8Array}
@@ -90,6 +90,7 @@ export function importMotionBundle(input:readonly NamedBytes[],options:MotionBun
  const native=manifest.composition;
  const hasLookMetadata=manifest.look_control!==undefined||manifest.preparation.look_control_version!==undefined||manifest.clips.some(c=>c.id==='look-control');
  if(hasLookMetadata&&!hasLookControl({manifest}))fail('視線控制必須完整包含原生 v5、固定控制格、版本及第六段 16 格圖集。');
+ if(manifest.preparation.speaking_version!==undefined&&!hasCurrentSpeaking({manifest}))fail('新版說話動態必須包含原生 v5 與完整 49 格、12 fps、7×7 圖集。');
  const expectedFiles=new Set(['motion.json','source.png',...(native?[native.neutral.file]:[]),...manifest.clips.map(clip=>clip.file)]);
  if(files.size!==expectedFiles.size||[...expectedFiles].some(name=>!files.has(name)))fail('動態包不完整或圖集檔案與 manifest 不符。');
  if(manifest.frame.width*9!==manifest.frame.height*16)fail('動態影格尺寸須為支援的 16:9 畫質。');
@@ -196,5 +197,48 @@ export function attachLookControlBundle(base:MotionBundle,input:readonly NamedBy
  const manifest:MotionManifest={...m,preparation:{...m.preparation,look_control_version:LOOK_CONTROL_VERSION},look_control:addon.look_control,clips:[...m.clips,addon.clip]};
  const merged=motionBundleFiles(base).filter(file=>file.name!=='motion.json');
  merged.push({name:'motion.json',bytes:new TextEncoder().encode(JSON.stringify(manifest))},{name:'look-control.png',bytes:atlas});
+ return importMotionBundle(merged,{decodePng,expectedSource:m.source});
+}
+
+/** A speech update replaces one mouth-region atlas and retains every unrelated PNG byte. */
+export interface SpeakingAddonManifest {
+ readonly schema_version:'1.0.0';readonly kind:'belka-speaking-addon';readonly source:SourceMetadata;
+ readonly frame:{readonly width:1280;readonly height:720};readonly neutral_frame_sha256:string;
+ readonly preparation:Pick<MotionManifest['preparation'],'engine'|'source_revision'|'model_manifest_sha256'>&{readonly recipe_version:'lp-native-camera-v5';readonly speaking_version:typeof SPEAKING_VERSION};
+ readonly clip:MotionClipManifest;
+}
+const validateSpeakingAddon=new Ajv2020({strict:true,allErrors:true,ownProperties:true}).compile<SpeakingAddonManifest>({
+ $schema:motionBundleSchema.$schema,type:'object',additionalProperties:false,
+ required:['schema_version','kind','source','frame','neutral_frame_sha256','preparation','clip'],
+ $defs:motionBundleSchema.$defs,
+ properties:{schema_version:{const:'1.0.0'},kind:{const:'belka-speaking-addon'},source:motionBundleSchema.properties.source,
+  frame:{type:'object',additionalProperties:false,required:['width','height'],properties:{width:{const:1280},height:{const:720}}},
+  neutral_frame_sha256:{$ref:'#/$defs/sha256'},
+  preparation:{type:'object',additionalProperties:false,required:['engine','source_revision','model_manifest_sha256','recipe_version','speaking_version'],properties:{
+   engine:motionBundleSchema.properties.preparation.properties.engine,source_revision:motionBundleSchema.properties.preparation.properties.source_revision,
+   model_manifest_sha256:motionBundleSchema.properties.preparation.properties.model_manifest_sha256,recipe_version:{const:'lp-native-camera-v5'},speaking_version:{const:SPEAKING_VERSION},
+  }},
+  clip:{allOf:[{$ref:'#/$defs/nativeClip'},{type:'object',properties:{id:{const:'speaking'},file:{const:'speaking.png'},frame_count:{const:49},fps:{const:12},columns:{const:7},rows:{const:7}}}]},
+ },
+});
+/** Exactly two source/neutral-bound files. Final strict import keeps all encoded,
+ * decoded, opaque-pixel and endpoint limits, including an existing look-control atlas.
+ * Existing v5 banks stay playable without this optional speech revision.
+ */
+export function attachSpeakingBundle(base:MotionBundle,input:readonly NamedBytes[],decodePng:MotionBundleImportOptions['decodePng']):MotionBundle {
+ if(!hasCurrentCameraMotion(base)||!base.neutral||!base.manifest.composition)fail('請先準備完整的原生 v5 人物，再更新說話動態。');
+ if(!Array.isArray(input)||input.length!==2)fail('說話附加包必須恰含 speaking.json 與 speaking.png。');
+ const files=new Map<string,Uint8Array>();let total=0;
+ for(const file of input){if(!file||!['speaking.json','speaking.png'].includes(file.name)||files.has(file.name)||!(file.bytes instanceof Uint8Array)||!file.bytes.byteLength||file.bytes.byteLength>(file.name.endsWith('.json')?BUNDLE_LIMITS.jsonBytes:BUNDLE_LIMITS.fileBytes))fail('說話附加檔案的名稱、數量或大小不符。');total+=file.bytes.byteLength;files.set(file.name,file.bytes);}
+ if(total>BUNDLE_LIMITS.compressedBytes)fail('說話附加包超過 32 MB 上限。');
+ let value:unknown;try{value=JSON.parse(textDecoder.decode(files.get('speaking.json')!));}catch{return fail('speaking.json 無法解析。');}
+ if(!validateSpeakingAddon(value))fail('說話附加 manifest 格式不符：'+(validateSpeakingAddon.errors?.[0]?.instancePath||'/'));
+ const addon=value as SpeakingAddonManifest,m=base.manifest;
+ if(!sameSource(addon.source,m.source)||addon.frame.width!==m.frame.width||addon.frame.height!==m.frame.height||addon.neutral_frame_sha256!==m.neutral_frame_sha256)fail('說話附加包屬於其他照片或不同的完整中性錨點。');
+ for(const key of ['engine','source_revision','model_manifest_sha256','recipe_version'] as const)if(addon.preparation[key]!==m.preparation[key])fail('說話附加包與目前人物的模型、來源或製作版本不符。');
+ const atlas=files.get('speaking.png')!;if(createHash('sha256').update(atlas).digest('hex')!==addon.clip.sha256)fail('說話圖集的檔案雜湊不符。');
+ const manifest:MotionManifest={...m,preparation:{...m.preparation,speaking_version:SPEAKING_VERSION},clips:m.clips.map(clip=>clip.id==='speaking'?addon.clip:clip)};
+ const merged=motionBundleFiles(base).filter(file=>file.name!=='motion.json'&&file.name!=='speaking.png');
+ merged.push({name:'motion.json',bytes:new TextEncoder().encode(JSON.stringify(manifest))},{name:'speaking.png',bytes:atlas});
  return importMotionBundle(merged,{decodePng,expectedSource:m.source});
 }
