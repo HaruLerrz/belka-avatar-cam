@@ -1,0 +1,243 @@
+{
+  "revision": "9b294b3d0536135442ea73cb01e6cb3ca7029dd3",
+  "upstreamUrl": "https://github.com/KlingAIResearch/LivePortrait",
+  "legacyOfficialUrl": "https://github.com/KwaiVGI/LivePortrait",
+  "sourceRoot": "source",
+  "metadataUrl": "https://api.github.com/repos/KlingAIResearch/LivePortrait/git/trees/9b294b3d0536135442ea73cb01e6cb3ca7029dd3?recursive=1",
+  "metadataSHA256": "5a7ff1e463927e6b88f37acdf6db7d28482b605c4cd221fa8c229df928e19418",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "75fcad03ad21369e9eeb369b97b73fc0bba7f7f3243d0a661f968bd1478207bb",
+      "bytes": 1417,
+      "gitBlobSHA1": "8450f81af95aef497dd4064cdc481c54278df66b",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/LICENSE"
+    },
+    {
+      "path": "readme.md",
+      "sha256": "ba9144f3a57c4acdeae3e51cdaf379b41c32ffe27ec7ff4b279265995ad01878",
+      "bytes": 21614,
+      "gitBlobSHA1": "436a2aae0d0d3f5afd3c3f44c45f5724f5c3985b",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/readme.md"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "ae4d841084f815e219adfd26031599e698a2c0ae26bcd24355e6ac37d314c4b2",
+      "bytes": 71,
+      "gitBlobSHA1": "6f8d4b89ca6f79a1de8666818d302cf9d124dd3e",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/requirements.txt"
+    },
+    {
+      "path": "requirements_base.txt",
+      "sha256": "4b44c8e6436d46beb9f176c5281f79a683d908e2200d94c1edcfe3c444943566",
+      "bytes": 295,
+      "gitBlobSHA1": "0e9a1240db66c966c3e679cdf0840f060b6dcab9",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/requirements_base.txt"
+    },
+    {
+      "path": "requirements_macOS.txt",
+      "sha256": "70355dc73e37ef1b7aa5126fa984c5bb540b3a2a19eb8640e0a800c71d543439",
+      "bytes": 160,
+      "gitBlobSHA1": "d4fa46b883beda03423ca40f598639a572614b41",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/requirements_macOS.txt"
+    },
+    {
+      "path": "src/config/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "gitBlobSHA1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/src/config/__init__.py"
+    },
+    {
+      "path": "src/config/argument_config.py",
+      "sha256": "d3b536c8c9d365a9351afa28f04945eff368ace197b0f1b22b2f37b9ec07b80a",
+      "bytes": 4969,
+      "gitBlobSHA1": "055f5f83e49225e0ce9f702b5d3851e4da19e6b0",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/src/config/argument_config.py"
+    },
+    {
+      "path": "src/config/base_config.py",
+      "sha256": "7a6e7f0a8fdc39182cdb29624dd294ad8b79191bb8e08d2d628d11903de4295c",
+      "bytes": 802,
+      "gitBlobSHA1": "216b8be50aecc8af4b9d1d2a9401e034dd7769e4",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/src/config/base_config.py"
+    },
+    {
+      "path": "src/config/crop_config.py",
+      "sha256": "b3feb965eaa0dceb13981709b0baa3474b31f2ffbb4b573e841b668ca6c6fb50",
+      "bytes": 1703,
+      "gitBlobSHA1": "eaf6cc2020088a2c512a965d45a17f570c442d7f",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/src/config/crop_config.py"
+    },
+    {
+      "path": "src/config/inference_config.py",
+      "sha256": "ac4e6eaa6cc00569cf23dbb7d831e4a991ed77225f96f9ae9041f78afc711315",
+      "bytes": 4433,
+      "gitBlobSHA1": "2d9f365b97ccf541b23e5c65d9b606f2420dcf77",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/src/config/inference_config.py"
+    },
+    {
+      "path": "src/config/models.yaml",
+      "sha256": "da135e5d5104441675411caba2ededdf26606bfa8a511a2504018d2d149512c4",
+      "bytes": 1235,
+      "gitBlobSHA1": "131d1c65025c31e37af9239e211ea14454128a2e",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/src/config/models.yaml"
+    },
+    {
+      "path": "src/live_portrait_wrapper.py",
+      "sha256": "d6eb64875ad76a7067758a995d6ba9d664dc374f63bccf3aedfe47c134607542",
+      "bytes": 16270,
+      "gitBlobSHA1": "af95812b5ea8c567b2780fe5723767d7f335c572",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/src/live_portrait_wrapper.py"
+    },
+    {
+      "path": "src/modules/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "gitBlobSHA1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/src/modules/__init__.py"
+    },
+    {
+      "path": "src/modules/appearance_feature_extractor.py",
+      "sha256": "106131d0f20036d9418167911c63eddfd901552c9942d8c55c92afc6e41bc7c1",
+      "bytes": 1974,
+      "gitBlobSHA1": "8d89e4f18a2fbe58447f52ab4c5e3f2011a4ec80",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/src/modules/appearance_feature_extractor.py"
+    },
+    {
+      "path": "src/modules/convnextv2.py",
+      "sha256": "477a1c0005d6d126ed29dee8cba387a7993050f67d0ac88a80381ac7a879c4c3",
+      "bytes": 5126,
+      "gitBlobSHA1": "83ea12662b607854915df8c7abb160b588d330b1",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/src/modules/convnextv2.py"
+    },
+    {
+      "path": "src/modules/dense_motion.py",
+      "sha256": "941cef6bf200a600c0e58e0a8e119eecfb1224e02b1fdc80e871817db28f427f",
+      "bytes": 5547,
+      "gitBlobSHA1": "c1a7f9a5a1b5463c4a1ddcee2bf36dcd34735706",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/src/modules/dense_motion.py"
+    },
+    {
+      "path": "src/modules/motion_extractor.py",
+      "sha256": "9c2397ce43c81bd38377dfb539765bb51f3999c58b72c61309724a5fc0fb66a0",
+      "bytes": 1083,
+      "gitBlobSHA1": "b2982e53c52d9ec1e0bec0453cc05edb51a15d23",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/src/modules/motion_extractor.py"
+    },
+    {
+      "path": "src/modules/spade_generator.py",
+      "sha256": "2c8efda8979a0eb3f68c6fa0e1185e4360b42319c078d5420b5bb72255d7785a",
+      "bytes": 2659,
+      "gitBlobSHA1": "147a9aed0c7707fe6ae3d59ce1a30154ef75afcc",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/src/modules/spade_generator.py"
+    },
+    {
+      "path": "src/modules/stitching_retargeting_network.py",
+      "sha256": "6c6c3f4114b66e4682181651e6e334385418eca6d278812e67f71cc380243106",
+      "bytes": 1501,
+      "gitBlobSHA1": "5f50b7cf5a21cd71c70a7bbaaa4b6b68b4762ea3",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/src/modules/stitching_retargeting_network.py"
+    },
+    {
+      "path": "src/modules/util.py",
+      "sha256": "15c209b3951ff7b739fb5b7c518711005dffb298e4afc2fbdeb49b528f9a177f",
+      "bytes": 15937,
+      "gitBlobSHA1": "dc6b925ff4d93dbb89d0d1e593bee15c888c39ee",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/src/modules/util.py"
+    },
+    {
+      "path": "src/modules/warping_network.py",
+      "sha256": "0ed1c96263c58e0be8cae8a921a83ed777bcf561e67f060c5b1364e2b00b1f3f",
+      "bytes": 2846,
+      "gitBlobSHA1": "9191a197055a954272ee8ed86c5e34f3f33f9ad5",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/src/modules/warping_network.py"
+    },
+    {
+      "path": "src/utils/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "gitBlobSHA1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/src/utils/__init__.py"
+    },
+    {
+      "path": "src/utils/camera.py",
+      "sha256": "8f8f5c31d688c8a67b0497430fe0fa96b1d268fa446b9fd495cb923dc55eb003",
+      "bytes": 1809,
+      "gitBlobSHA1": "a3dd942697e1f00a96dc3efc75b883d98b52e525",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/src/utils/camera.py"
+    },
+    {
+      "path": "src/utils/crop.py",
+      "sha256": "253379a34b7747fc6a8d8ec9bfdbdb15364354ed031b2181a4c8a4dce604b9e8",
+      "bytes": 13758,
+      "gitBlobSHA1": "fd8b8a47fda1d8ae8909ff24558c96d04cdfde16",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/src/utils/crop.py"
+    },
+    {
+      "path": "src/utils/helper.py",
+      "sha256": "711d0fe1ee8c52544ebd6e905050f68cf3a57f020331992f1ab0ff1ee77b418f",
+      "bytes": 6189,
+      "gitBlobSHA1": "dda9a690a56a1306c250a7080892e478e19e6805",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/src/utils/helper.py"
+    },
+    {
+      "path": "src/utils/io.py",
+      "sha256": "889b1780c2901c7f690c26c6e2866ee9476587c9ca4dcfb2239456f07b389487",
+      "bytes": 3195,
+      "gitBlobSHA1": "9e4bc69536fdc7c668821eec5ec069c8e3154527",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/src/utils/io.py"
+    },
+    {
+      "path": "src/utils/resources/lip_array.pkl",
+      "sha256": "2d61aab1cc37a2741f4774fe9963b2db2566e063f798b1d28d791dd119352738",
+      "bytes": 658,
+      "gitBlobSHA1": "61fe803f2326624d775674a72e1318f57577d5b1",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/src/utils/resources/lip_array.pkl"
+    },
+    {
+      "path": "src/utils/resources/mask_template.png",
+      "sha256": "4c53e64a07ae3056af2b38548ae5b6cceb04d5c3e6514c7a8d2c3aff9da1ee76",
+      "bytes": 3470,
+      "gitBlobSHA1": "bca6ca5977ba820d0d2c05b3793c6231cc82e715",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/src/utils/resources/mask_template.png"
+    },
+    {
+      "path": "src/utils/retargeting_utils.py",
+      "sha256": "7fc23200a586880496182def6ba5ffbbac489533784fded807ad1a47dd44661d",
+      "bytes": 991,
+      "gitBlobSHA1": "ae2e5f52effe8107503586c9f5a24f39dfdbbbcf",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/src/utils/retargeting_utils.py"
+    },
+    {
+      "path": "src/utils/rprint.py",
+      "sha256": "8697fd45b0bd42535eb0c93b5c68472c654f93704ab2f858e95d2bef0b106ece",
+      "bytes": 248,
+      "gitBlobSHA1": "c43a42f9855bbb019725e6c2b6c6c50e6fa4d0c5",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/src/utils/rprint.py"
+    },
+    {
+      "path": "src/utils/timer.py",
+      "sha256": "cd3730a33be825f81ccb3dd14e9c60a71614e185a9f78211ecf6aa6e83aad88f",
+      "bytes": 606,
+      "gitBlobSHA1": "3570fa45d3ff36376471b82a5b3c02efe46eed98",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/src/utils/timer.py"
+    },
+    {
+      "path": "src/utils/viz.py",
+      "sha256": "7ff26f1fe817739daf9ba2fe80fad70616e7d33775061ed484876370f7d841cf",
+      "bytes": 524,
+      "gitBlobSHA1": "59443cbf207f3395bee241f63c7acb95b9402530",
+      "url": "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/src/utils/viz.py"
+    }
+  ],
+  "bytes": 121090,
+  "license": "MIT; see exact included LICENSE",
+  "excluded": [
+    "InsightFace dependency/models",
+    "XPose/animals",
+    "Gradio",
+    "example images/videos",
+    "full source archive"
+  ]
+}
