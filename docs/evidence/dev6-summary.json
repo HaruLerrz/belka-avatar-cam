@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "status": "superseded-baseline-speaking-quality-rejected",
+  "version": "0.1.0-dev.6",
+  "buildIdentity": {
+    "schemaVersion": 1,
+    "version": "0.1.0-dev.6",
+    "buildHash": "2e3eb728dbb6",
+    "sourceFingerprint": "2e3eb728dbb63ba1fd914cde2e827756da88bba0d55b88cf141547f8339686b9",
+    "sourceRevision": "ac72760aee8609fe0148f6f6223b641e43f074ff",
+    "productionFiles": 82
+  },
+  "rendererSha256": "f26a594d30d3a2cd2bc6ee920e88ab3d78a48e12caf17e5d757f58c22c82e7e9",
+  "file": "Belka-Avatar-Cam-0.1.0-dev.6-2e3eb728dbb6-win32-x64-Setup.exe",
+  "bytes": 197012771,
+  "sha256": "9c2ba157d82ea176aa14ed23deb8c14a9e62f783f7d6fb4fc9cc6398ba474ea5",
+  "appExpandedBytes": 438145692,
+  "checks": {
+    "node": 232,
+    "pythonMotionContract": 10,
+    "buildFingerprint": 3,
+    "actualMainPhotoHandoff": 17,
+    "rendererUiMockBridge": 97,
+    "sensorActualBrowser": 4,
+    "actualRendererSensor": 432,
+    "fullPayloadItems": 323,
+    "packagedStartMoveIsolation": 44
+  },
+  "privateMediaIncluded": false,
+  "modelsIncluded": false,
+  "paidServicesStarted": false,
+  "macInstallable": false,
+  "naturalnessUserAccepted": false,
+  "webexRetested": false,
+  "dataDirectory": "data",
+  "cpu": {
+    "downloadBytes": 789711373,
+    "expandedBytes": 1395437567,
+    "peakDiskBytes": 2189343244
+  },
+  "cuda": {
+    "downloadBytes": 3284885731,
+    "expandedBytes": 5838967820,
+    "peakDiskBytes": 9128047855
+  },
+  "sourceReframing": "Guided external AI single PNG; geometric preflight does not certify image realism",
+  "sameSourceReuse": "Exact PNG bytes SHA and dimensions; visual equality after PNG re-encoding alone is not sufficient",
+  "withdrawnFromRelease": true,
+  "reason": "User rejected generated teeth; new tidy-background instruction and real-speaking calibration in progress"
+}
