@@ -1,7 +1,7 @@
 const {contextBridge,ipcRenderer}=require('electron');
 const data=ipcRenderer.sendSync('native-proof:init');
 let time=data.clockSeconds??data.epoch;
-const calls=[],listeners={action:[],epoch:[],status:[],motion:[],setup:[],components:[],storage:[]};
+const calls=[],listeners={action:[],epoch:[],status:[],motion:[],setup:[],components:[],storage:[],aim:[],controller:[]};
 const log=(name,details)=>calls.push({name,time,...details});
 const listen=(kind,fn)=>{listeners[kind].push(fn);return()=>{listeners[kind]=listeners[kind].filter(x=>x!==fn);};};
 const forbidden=name=>async()=>{log(name,{forbidden:true});throw new Error('Offline fixture forbids '+name);};
@@ -9,7 +9,10 @@ const setup={state:'unsupported',backend:null,cameraName:'OFFLINE FIXTURE',messa
 const fixtureCpuPlan={runtimeId:'offline-fixture',target:'win32-x64',manifestSha256:'0'.repeat(64),downloadBytes:789711373,expandedBytes:1395437567,peakDiskBytes:2189343244,sources:[],ready:true,reusedDeveloperRuntime:false};
 let selectedMode='cpu';const acceleration=()=>({deviceName:null,selection:selectedMode,recommended:'light',cudaAvailable:false,reason:'OFFLINE MOCK: engine controls only; no runtime or model execution.',plans:{cpu:fixtureCpuPlan,light:data.lightPlan},ready:selectedMode==='light'?lightAvailable:componentsAvailable});
 let componentsAvailable=true,lightAvailable=true,pendingRelease,pendingInstall,pendingMotion;const runtimeBytes={cpu:1395437567,cuda:5839310265};
+let remoteAim=data.initialAim??null,speakingSince=data.speakingSince??null,lastAction=data.lastAction??null,controlRevision=0;
+const controlState=()=>({revision:controlRevision,session:null,aim:remoteAim,speakingSince,lastAction,motionEpoch:data.epoch,ready:true,lookControl:Boolean(data.lookControl),busy:false,pinned:true,visible:false,output:'stopped',shortcutLabel:'Ctrl + Alt + 0',shortcutAvailable:false,buildHash:data.buildIdentity.buildHash});
 const bridge={
+ controllerState:async()=>controlState(),onAim:fn=>listen('aim',fn),onControllerState:fn=>listen('controller',fn),onLookControlRequest:fn=>listen('motion',fn),openController:forbidden('openController'),prepareLookControl:forbidden('prepareLookControl'),
  accelerationStatus:async()=>{log('accelerationStatus',{mocked:true});return acceleration();},setAcceleration:async mode=>{if(!['cpu','light'].includes(mode))throw new Error('Offline fixture supports only explicit ready CPU/light mocks');selectedMode=mode;log('setAcceleration',{mode,mocked:true});return acceleration();},
  storageLocation:async()=>({portable:true,appFolder:'D:\\BelkaAvatarCam',dataPath:'D:\\BelkaAvatarCam\\data'}),openStorageFolder:forbidden('openStorageFolder'),manageCamera:forbidden('manageCamera'),
  componentStatus:async()=>({ready:selectedMode==='light'?lightAvailable:componentsAvailable,plan:selectedMode==='light'?data.lightPlan:fixtureCpuPlan}),installComponents:async mode=>{if(!data.settingsOnly||mode!=='light')return forbidden('installComponents')();log('installComponents',{mocked:true,mode});return new Promise(resolve=>{pendingInstall={resolve};});},cancelComponents:forbidden('cancelComponents'),onComponentProgress:fn=>listen('components',fn),
@@ -25,15 +28,16 @@ const bridge={
  onMotionEpoch:fn=>{const off=listen('epoch',fn);fn(data.epoch,data.speakingSince??null);return off;},onOutputStatus:fn=>listen('status',fn),
  configureShortcuts:async mapping=>{log('configureShortcuts',{mapping,osRegistration:false});return[];},
  setupStatus:async()=>{log('setupStatus',{mocked:true});return setup;},launchSetup:forbidden('launchSetup'),onSetupProgress:fn=>listen('setup',fn),
- getOutputDocument:async()=>{log('getOutputDocument');return{document:data.document,settings:{quality:data.outputQuality??'clear',bufferMs:0,fpsMin:4,fpsMax:8,cameraTexture:data.cameraTexture??'standard',blinkEnabled:data.blinkEnabled??true},fps:data.outputFps??8,motionEpoch:data.epoch,speakingSince:data.speakingSince??null};},
+ getOutputDocument:async()=>{log('getOutputDocument');return{document:data.document,settings:{quality:data.outputQuality??'clear',bufferMs:0,fpsMin:4,fpsMax:8,cameraTexture:data.cameraTexture??'standard',blinkEnabled:data.blinkEnabled??true},fps:data.outputFps??8,motionEpoch:data.epoch,speakingSince,aim:remoteAim};},
  outputReady:()=>log('outputReady'),outputError:message=>log('outputError',{message}),
  getAssetInstructions:async()=>{log('getAssetInstructions',{mocked:true});return data.instructions;},reportAssetIssue:forbidden('reportAssetIssue'),copyInstructions:async()=>log('copyInstructions',{clipboardWritten:false,mocked:true}),exportWorkPackage:async()=>{log('exportWorkPackage',{fileWritten:false,mocked:true});return 'source.png';},importWorkPackage:forbidden('importWorkPackage'),importAssetFiles:forbidden('importAssetFiles')
 };
 contextBridge.exposeInMainWorld('belka',bridge);
 contextBridge.exposeInMainWorld('__fixtureBridge',{
  info:()=>({epoch:data.epoch,clockSeconds:data.clockSeconds??data.epoch,atlasHashes:data.atlasHashes,sourceMode:data.sourceMode,sourceSha256:data.document.source.source_sha256}),setTime:t=>{time=t;},emitStatus:value=>{for(const fn of listeners.status)fn(value);},
- emitEpoch:(t,speakingSince=null)=>{time=t;for(const fn of listeners.epoch)fn(t,speakingSince);log('epoch',{at:t});},
- emitAction:name=>{for(const fn of listeners.action)fn(name,time);log('bridgeAction',{action:name});},
+ emitEpoch:(t,since=null)=>{time=t;data.epoch=t;speakingSince=since;lastAction=null;controlRevision++;for(const fn of listeners.epoch)fn(t,speakingSince);log('epoch',{at:t});},
+ emitAim:aim=>{remoteAim=aim;lastAction=null;speakingSince=null;controlRevision++;for(const fn of listeners.aim)fn(aim);for(const fn of listeners.controller)fn(controlState());log('remoteAim',{aim});},
+ emitAction:name=>{speakingSince=name==='talk'?(speakingSince===null?time:null):null;lastAction={name,atSeconds:time};controlRevision++;for(const fn of listeners.action)fn(name,time);log('bridgeAction',{action:name});},
  finishRelease:()=>{if(!pendingRelease)throw Error('No mocked release');const {target,resolve}=pendingRelease;pendingRelease=null;let removedBytes=runtimeBytes.cuda;runtimeBytes.cuda=0;if(target==='all'){removedBytes+=runtimeBytes.cpu;runtimeBytes.cpu=0;componentsAvailable=false;}for(const fn of listeners.storage)fn({phase:'removing',completedBytes:removedBytes,totalBytes:removedBytes});resolve({removedBytes});return {removedBytes,filesRemoved:false};},
  setLightReady:value=>{if(!data.settingsOnly||typeof value!=='boolean')throw Error('Mock readiness flag only');lightAvailable=value;},emitComponent:value=>{if(!pendingInstall)throw Error('No mocked install');for(const fn of listeners.components)fn(value);},finishInstall:()=>{if(!pendingInstall)throw Error('No mocked install');const current=pendingInstall;pendingInstall=null;lightAvailable=true;current.resolve({ready:true,plan:data.lightPlan});},emitMotion:value=>{if(!pendingMotion)throw Error('No mocked motion');for(const fn of listeners.motion)fn(value);},
  state:()=>({pendingInstall:Boolean(pendingInstall),pendingMotion:Boolean(pendingMotion),runtimeBytes:{...runtimeBytes},sourceMode:data.sourceMode,sourceSha256:data.document.source.source_sha256,calls:[...calls],listenerCounts:Object.fromEntries(Object.entries(listeners).map(([k,v])=>[k,v.length]))})
