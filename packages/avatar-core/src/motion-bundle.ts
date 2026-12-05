@@ -5,8 +5,8 @@ import {BUNDLE_LIMITS,extractPreparedZip,validateWorkflowSource,type NamedBytes}
 import type {SourceMetadata} from './asset-plan.js';
 
 export {motionBundleSchema};
-import {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,hasCurrentCameraMotion,hasCurrentSpeaking,hasLookControl,hasCameraGaze,hasBodyLean,BODY_LEAN_VERSION,BODY_LEAN_DECODED_BYTES,LOOK_CONTROL_VERSION,LOOK_CAMERA_VERSION,SPEAKING_VERSION,type LookControlMetadata,type LookCameraMetadata,type BodyLeanMetadata,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
-export {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,BASE_MOTION_CLIP_IDS,hasSpeaking,hasLookControl,hasCurrentSpeaking,hasCameraGaze,hasBodyLean,BODY_LEAN_VERSION,BODY_LEAN_DECODED_BYTES,LOOK_CONTROL_VERSION,LOOK_CAMERA_VERSION,SPEAKING_VERSION,LOOK_CONTROL_GRID,type LookControlMetadata,type LookCameraMetadata,type BodyLeanMetadata,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
+import {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,hasCurrentCameraMotion,hasCurrentSpeaking,hasLookControl,hasCameraGaze,hasBodyLean,BODY_LEAN_VERSION,BODY_LEAN_DECODED_BYTES,LOOK_CONTROL_VERSION,LOOK_CAMERA_VERSION,SPEAKING_VERSION,LEGACY_SPEAKING_VERSION,type LookControlMetadata,type LookCameraMetadata,type BodyLeanMetadata,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
+export {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,BASE_MOTION_CLIP_IDS,hasSpeaking,hasLookControl,hasCurrentSpeaking,hasCameraGaze,hasBodyLean,BODY_LEAN_VERSION,BODY_LEAN_DECODED_BYTES,LOOK_CONTROL_VERSION,LOOK_CAMERA_VERSION,SPEAKING_VERSION,LEGACY_SPEAKING_VERSION,LOOK_CONTROL_GRID,type LookControlMetadata,type LookCameraMetadata,type BodyLeanMetadata,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
 type ClipValues<T>=Record<RequiredMotionClipId,T>&Partial<Record<'speaking'|'look-control'|'look-camera',T>>;
 export interface MotionRegion {readonly x:number;readonly y:number;readonly width:number;readonly height:number}
 export interface MotionNativeComposition {
@@ -26,7 +26,7 @@ export interface MotionManifest {
  readonly look_control?:LookControlMetadata;
  readonly look_camera?:LookCameraMetadata;
  readonly body_lean?:BodyLeanMetadata;
- readonly preparation:{readonly engine:'LivePortrait';readonly source_revision:string;readonly model_manifest_sha256:string;readonly recipe_version:string;readonly look_control_version?:typeof LOOK_CONTROL_VERSION;readonly speaking_version?:typeof SPEAKING_VERSION;readonly look_gaze_version?:typeof LOOK_CAMERA_VERSION};
+ readonly preparation:{readonly engine:'LivePortrait';readonly source_revision:string;readonly model_manifest_sha256:string;readonly recipe_version:string;readonly look_control_version?:typeof LOOK_CONTROL_VERSION;readonly speaking_version?:typeof SPEAKING_VERSION|typeof LEGACY_SPEAKING_VERSION;readonly look_gaze_version?:typeof LOOK_CAMERA_VERSION};
  readonly clips:readonly MotionClipManifest[];
 }
 export interface DecodedMotionPng {readonly width:number;readonly height:number;readonly rgba:Uint8Array}
@@ -95,7 +95,7 @@ export function importMotionBundle(input:readonly NamedBytes[],options:MotionBun
  if(hasLookMetadata&&!hasLookControl({manifest}))fail('視線控制必須完整包含原生 v5、固定控制格、版本及第六段 16 格圖集。');
  const hasGazeMetadata=manifest.look_camera!==undefined||manifest.preparation.look_gaze_version!==undefined||manifest.clips.some(c=>c.id==='look-camera');
  if(hasGazeMetadata&&!hasCameraGaze({manifest}))fail('看鏡頭眼神必須綁定同一原生 v5 頭部圖集、版本、固定 16 格與小型眼區。');
- if(manifest.preparation.speaking_version!==undefined&&!hasCurrentSpeaking({manifest}))fail('新版說話動態必須包含原生 v5 與完整 49 格、12 fps、7×7 圖集。');
+ if(manifest.preparation.speaking_version!==undefined&&!hasCurrentCameraMotion({manifest}))fail('新版說話動態必須包含原生 v5 與完整 49 格、12 fps、7×7 圖集。');
  if(manifest.body_lean!==undefined&&!hasBodyLean({manifest}))fail('身體微動資料必須綁定同一原生 v5 中性影格與固定 320×180 素材。');
  const expectedFiles=new Set(['motion.json','source.png',...(native?[native.neutral.file]:[]),...(manifest.body_lean?[manifest.body_lean.background.file,manifest.body_lean.mask.file]:[]),...manifest.clips.map(clip=>clip.file)]);
  if(files.size!==expectedFiles.size||[...expectedFiles].some(name=>!files.has(name)))fail('動態包不完整或圖集檔案與 manifest 不符。');
