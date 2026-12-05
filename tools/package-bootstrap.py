@@ -297,7 +297,7 @@ def build_plan(timestamp):
     add(base + 'belka-portable.json', data=(json.dumps({'schemaVersion': 1, 'kind': 'belka-portable', 'dataDirectory': 'data'}, separators=(',', ':')) + '\n').encode())
     add(resources + 'app/package.json', data=(json.dumps({key: app[key] for key in ('name', 'version', 'description', 'main', 'private')}, ensure_ascii=False, indent=2) + '\n').encode())
     dist = normal_path(ROOT / 'dist')
-    required = {'main.cjs', 'preload.cjs', 'renderer/renderer.js', 'renderer/index.html', 'renderer/style.css'}
+    required = {'main.cjs', 'preload.cjs', 'renderer/renderer.js', 'renderer/index.html', 'renderer/style.css', 'native-motion/native_worker.py', 'native-motion/native_math.py'}
     actual_dist = set()
     pending = [dist]
     while pending:

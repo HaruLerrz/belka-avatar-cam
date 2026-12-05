@@ -14,6 +14,7 @@ import argparse, json, os, pathlib, time, zipfile
 p=argparse.ArgumentParser()
 for key in ['source-root','source-receipt','models-root','models-receipt','input-root','image','landmarks','source-id','source-sha256','output-root','output','device','threads']:
  p.add_argument('--'+key,required=True)
+p.add_argument('--core-root',required=False)
 a=p.parse_args()
 source=pathlib.Path(a.image); input_root=pathlib.Path(a.input_root)
 assert source.parent==input_root and pathlib.Path(a.landmarks).parent==input_root
@@ -28,7 +29,10 @@ if mode=='failed': print(json.dumps({'event':'failed','code':'fixture','message'
 out=pathlib.Path(a.output);out.mkdir()
 pack=out/'motion.zip'
 with zipfile.ZipFile(pack,'w',zipfile.ZIP_DEFLATED) as archive:
- for i in range(5 if mode=='five' else 6): archive.writestr(str(i)+'.json','fixture data')
+ names=['motion.json','source.png','neutral.png','idle.png','nod.png','look-left.png','look-right.png','speaking.png'] if mode.startswith('native') else [str(i)+'.json' for i in range(5 if mode=='five' else 6)]
+ if mode=='native-wrong-name': names[-1]='unexpected.png'
+ if a.core_root: assert pathlib.Path(a.core_root).is_absolute()
+ for name in names: archive.writestr(name,'fixture data')
 if mode=='escape': pack=source
 print(json.dumps({'event':'complete','packPath':str(pack.resolve()),'sourceId':a.source_id,'sourceSha256':('b'*64 if mode=='wrong-source' else a.source_sha256)}),flush=True)
 `;
@@ -102,4 +106,24 @@ test('ordinary preparation retains the returned pack and removes its private per
   else await assert.rejects(worker.prepare(input()),(error:unknown)=>error instanceof MotionPreparationError&&error.code==='worker-failed');
   assert.deepEqual(await readdir(config.workRoot),[]);assert.deepEqual(new Uint8Array(await readFile(original)),new Uint8Array(png));
  }
+});
+
+
+test('native generator receives a fixed separate core root and returns only the complete eight-file package',async t=>{
+ for(const mode of ['native-success','native-wrong-name']){
+  const {root,config}=await setup(mode);t.after(()=>remove(root));
+  await writeFile(join(root,'native_math.py'),'fixture math, no real inference');
+  const worker=createMotionPreparation({...config,nativeCamera:true,coreRoot:root,device:'cpu'});
+  assert.deepEqual(await worker.available(),{available:true});
+  if(mode==='native-success'){const result=await worker.prepare(input());assert.equal(result.length,1);assert.equal(Buffer.from(result[0]!.bytes).readUInt16LE(result[0]!.bytes.length-14),8);}
+  else await assert.rejects(worker.prepare(input()),(error:unknown)=>error instanceof MotionPreparationError&&error.code==='invalid-output');
+ }
+});
+
+test('native generation refuses unspecified acceleration and missing app-bound math before launching',async t=>{
+ const {root,config}=await setup('native-success');t.after(()=>remove(root));
+ assert.throws(()=>createMotionPreparation({...config,nativeCamera:true,device:'cpu'}));
+ assert.throws(()=>createMotionPreparation({...config,nativeCamera:true,coreRoot:root,device:'auto'}));
+ const worker=createMotionPreparation({...config,nativeCamera:true,coreRoot:root,device:'cuda'});
+ assert.equal((await worker.available()).available,false);await assert.rejects(readdir(config.workRoot));
 });

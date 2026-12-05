@@ -178,7 +178,7 @@ def make_plan(target,shared,timestamp):
     destination=base+'BelkaAvatarCam/'
     add(destination+'belka-portable.json',data=b'{"schemaVersion":1,"kind":"belka-portable","dataDirectory":"data"}\n')
     add(resources+'app/package.json',data=(json.dumps({k:app[k] for k in ('name','version','description','main','private')},ensure_ascii=False,indent=2)+'\n').encode())
-    dist=normal(ROOT/'dist');required={'main.cjs','preload.cjs','renderer/renderer.js','renderer/index.html','renderer/style.css','speaking-motion/speaking_worker.py','speaking-motion/speaking_math.py'};actual=set();stack=[dist]
+    dist=normal(ROOT/'dist');required={'main.cjs','preload.cjs','renderer/renderer.js','renderer/index.html','renderer/style.css', 'native-motion/native_worker.py', 'native-motion/native_math.py','speaking-motion/speaking_worker.py','speaking-motion/speaking_math.py'};actual=set();stack=[dist]
     while stack:
         for file in sorted(stack.pop().iterdir()):
             file=normal(file)
@@ -262,7 +262,7 @@ def package(target,shared,check_only):
     print(json.dumps({'status':'DRY-PASS','target':target,'zipBytes':counter.count,'expandedBytes':sum(r['bytes'] for r in rows),'symlinkCount':len(plan['links']),'firstUse':plan['inputs']['runtimeSizes'],'downloadsPerformed':0}))
     if check_only:return
     release=ROOT/'release';release.mkdir(exist_ok=True);normal(release)
-    current=sum(p.stat().st_size for p in release.iterdir() if p.is_file())
+    current=release_usage(release)
     if current+counter.count+2*1024*1024>RELEASE_LIMIT:raise ValueError('Mac worktree release exceeds 1.2 GB')
     label='macOS-Apple-arm64' if target=='darwin-arm64' else 'macOS-Intel-x64'
     name=f'belka-avatar-cam-{plan["inputs"]["version"]}-{plan["inputs"]["buildIdentity"]["buildHash"]}-{label}-candidate.zip';final=release/name;partial=final.with_suffix('.zip.partial')
@@ -274,6 +274,18 @@ def package(target,shared,check_only):
     receipt={**plan['inputs'],'file':name,'bytes':final.stat().st_size,'sha256':sha256(final),'createdUtc':stamp,'files':rows,'structuralChecks':checks,'sourceRevision':plan['sourceRevision'],'sourceSnapshotSha256':plan['sourceSnapshotSha256'],'gatekeeperActivationAndMLAcceptance':'PENDING real Mac verification; candidate is not a validated Mac release'}
     final.with_suffix('.receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({'status':'CANDIDATE-PACKAGED-NOT-MAC-VALIDATED','file':str(final),'bytes':receipt['bytes'],'sha256':receipt['sha256']}))
+
+def release_usage(release):
+    """Count all platform subfolders; a prior package is not invisible after being organized."""
+    total=0;stack=[normal(release)]
+    while stack:
+        folder=stack.pop()
+        for item in folder.iterdir():
+            item=normal(item)
+            if item.is_dir():stack.append(item)
+            elif item.is_file():total+=item.stat().st_size
+            else:raise ValueError('Unknown release storage entry')
+    return total
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--target',required=True,choices=['darwin-arm64','darwin-x64']);ap.add_argument('--shared-root',type=Path,required=True);ap.add_argument('--check-inputs',action='store_true');args=ap.parse_args();package(args.target,normal(args.shared_root),args.check_inputs)
