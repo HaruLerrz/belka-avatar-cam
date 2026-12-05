@@ -119,7 +119,7 @@ def main():
  ap=argparse.ArgumentParser(description=__doc__)
  for key in ('core-root','source-root','source-receipt','models-root','models-receipt','input-root','image','landmarks','output-root','output'):ap.add_argument('--'+key,type=Path,required=True)
  ap.add_argument('--source-id',required=True);ap.add_argument('--source-sha256',required=True);ap.add_argument('--device',choices=('cpu','cuda'),required=True)
- ap.add_argument('--threads',type=int,default=4);ap.add_argument('--phase',choices=('proof','calibrate','generate'),default='generate');ap.add_argument('--neutral-anchor',choices=('source','neural'),default='neural')
+ ap.add_argument('--threads',type=int,default=4);ap.add_argument('--phase',choices=('proof','calibrate','blink-calibrate','generate'),default='generate');ap.add_argument('--neutral-anchor',choices=('source','neural'),default='neural')
  args=ap.parse_args();out=None;e=None;started=time.perf_counter()
  try:
   limits=load_math()
@@ -190,7 +190,21 @@ def main():
    if kind=='eye':frame=composite_local(frame,neutral,eyes)
    elif kind=='mouth':frame=composite_local(frame,neutral,mouth)
    e['frames'].append(dict(kind=kind,control=p,**diag));return frame,raw
-  if args.phase=='calibrate':
+  if args.phase=='blink-calibrate':
+   # Four bounded eye-only calls; normal authored states, mouth policy and recipe are untouched.
+   from PIL import ImageDraw
+   closures=(.25,.7,.85,1.);items=[('SOURCE original',original),('NEURAL neutral',neural_neutral)];candidates=[]
+   boxes=regions['eyeRegions'];eye_box=(max(0,min(b[0] for b in boxes)-12),max(0,min(b[1] for b in boxes)-12),min(1280,max(b[2] for b in boxes)+12),min(720,max(b[3] for b in boxes)+12))
+   for i,closure in enumerate(closures):
+    p=limits.zero();p['eyeClosure']=closure;frame,raw=render(p,'eye');name='blink-'+str(round(closure*1000)).zfill(3)+'.png';frame.save(out/name);items.append(('closure '+str(closure),frame))
+    candidates.append({'closureInputScalar':closure,'file':name,'pngSha256':sha(out/name),'rgbaSha256':rgba_hash(frame),'outsideEyeMaskPixelsChanged':0})
+    emit('progress',stage='blink-calibrating',message='正在比較少量眼皮狀態與短眨眼…',progress=.10+.85*(i+1)/len(closures),total=len(closures),completed=i+1)
+   ew,eh=eye_box[2]-eye_box[0],eye_box[3]-eye_box[1];sheet=Image.new('RGB',(ew*len(items),eh+24),'#171919');draw=ImageDraw.Draw(sheet)
+   for i,(label,frame) in enumerate(items):draw.text((i*ew+4,4),label,fill='white');sheet.paste(frame.convert('RGB').crop(eye_box),(i*ew,24))
+   sheet.save(out/'blink-eye-contact-native.png');contact(out,items)
+   e.update(status='blink-calibration-generated-awaiting-sequence-review',blinkCalibration={'debugOnly':True,'normalPhotoPolicyUnchanged':True,'normalRecipeUnchanged':True,'inputScalarIsMeasuredOutputGap':False,'closures':list(closures),'eyeBox':list(eye_box),'eyeContactScale':1,'candidates':candidates,'temporalPolicyProposal':{'closingSeconds':.07,'reopeningSeconds':.18,'independentOfOutputFps':True,'lowFpsMayMissBlink':True,'catchUpOrStretchedClosedTick':False}})
+   write_json(out/'blink-calibration.json',e['blinkCalibration'])
+  elif args.phase=='calibrate':
    # Debug-only bounded targets. Normal photo policy/recipe remains unchanged.
    from PIL import ImageDraw,ImageFilter
    sx,sy,cw,ch=renderer.geometry['outputViewport']
