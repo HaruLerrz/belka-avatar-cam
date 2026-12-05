@@ -26,6 +26,7 @@ export interface CameraSetupSnapshot {
   cameraName: string;
   message: string;
   canInstall: boolean;
+  canManage?: boolean;
   details?: Record<string, unknown>;
 }
 const run = promisify(execFile);

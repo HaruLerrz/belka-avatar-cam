@@ -41,6 +41,8 @@ export function registerNativeSetup(options: NativeSetupOptions): { inspect: () 
     if (!nativeFilesPresent(camera)) return emit({ state: 'component-missing', backend: camera.backend, cameraName: camera.cameraName, message: '這個版本缺少 Belka 鏡頭元件，請使用包含原生鏡頭元件的完整安裝包。', canInstall: false });
     if (camera.backend === 'native-mf') {
       const result = await inspectWindowsCamera(camera);
+      const managerFolder = options.locations.packaged ? path.join(options.locations.resourcesPath, 'native-windows') : path.join(options.locations.root, 'artifacts', 'local', 'native-windows', 'bin');
+      if(result.state!=='unsupported'){try{await verifiedCameraInstaller(managerFolder);result.canManage=true;}catch{result.canManage=false;}}
       if (result.state === 'ready') windowsInstallerLaunchedAt = undefined;
       if (result.state === 'not-installed' && windowsInstallerLaunchedAt !== undefined) {
         let running = performance.now() - windowsInstallerLaunchedAt < 1500;
@@ -51,7 +53,7 @@ export function registerNativeSetup(options: NativeSetupOptions): { inspect: () 
             running = stdout.split('\n').some(line => /^"BelkaAvatarCamCameraSetup\.exe",/i.test(line.trim()));
           } catch { /* The installer's protected single-owner lock remains authoritative. */ }
         }
-        if (running) return emit({ ...result, state: 'installing', canInstall: false, message: 'Belka 鏡頭安裝程式仍在執行。完成後請按「重新檢查」。' });
+        if (running) return emit({ ...result, state: 'installing', canInstall: false, canManage:false, message: 'Belka 鏡頭管理程式仍在執行。完成後請按「重新檢查」。' });
         windowsInstallerLaunchedAt = undefined;
       }
       if (result.state === 'not-installed') {
@@ -90,7 +92,7 @@ export function registerNativeSetup(options: NativeSetupOptions): { inspect: () 
       const result = await shell.openPath(installer);
       if (result) throw new Error('Windows 無法開啟鏡頭安裝程式：'+result);
       windowsInstallerLaunchedAt = performance.now();
-      return emit({ ...current, state: 'installing', canInstall: false, message: 'Belka 鏡頭安裝程式已開啟。完成 Windows 授權與安裝後，請按「重新檢查」。' });
+      return emit({ ...current, state: 'installing', canInstall: false, message: 'Belka 鏡頭管理程式已開啟。選擇安裝／修復並完成 Windows 授權後，請按「重新檢查」。' });
     }
     activationPending = true;
     emit({ ...current, state: 'installing', canInstall: false, message: '正在向 macOS 申請啟用 Belka 鏡頭元件…' });
@@ -111,11 +113,25 @@ export function registerNativeSetup(options: NativeSetupOptions): { inspect: () 
       return snapshot;
     } catch (error) { activationPending = false; throw new Error('無法啟用 Belka 鏡頭元件：'+errorMessage(error)); }
   };
+  const manageWindows = async ():Promise<CameraSetupSnapshot> => {
+    if(options.locations.platform!=='win32')throw new Error('此按鈕用於 Windows 鏡頭元件；請使用這個平台的系統設定。');
+    if(!options.canChange())throw new Error('請先停止鏡頭輸出，再管理或移除鏡頭元件。');
+    const current=await inspect();
+    if(current.state==='installing')return current;
+    if(!current.canManage)throw new Error('本機沒有可用的鏡頭管理程式，請重新取得完整綠色版。');
+    const folder=options.locations.packaged?path.join(options.locations.resourcesPath,'native-windows'):path.join(options.locations.root,'artifacts','local','native-windows','bin');
+    const manager=await verifiedCameraInstaller(folder);
+    if(!options.canChange())throw new Error('請先停止鏡頭輸出，再管理或移除鏡頭元件。');
+    const error=await shell.openPath(manager);if(error)throw new Error('Windows 無法開啟鏡頭管理程式：'+error);
+    windowsInstallerLaunchedAt=performance.now();
+    return emit({...current,state:'installing',canInstall:false,canManage:false,message:'鏡頭管理視窗已開啟。選擇安裝／修復或移除，完成後按「重新檢查」。'});
+  };
+  ipcMain.handle('setup:manage',event=>{trusted(event);if(!activationLaunch)activationLaunch=manageWindows().finally(()=>{activationLaunch=undefined;});return activationLaunch;});
   ipcMain.handle('setup:activate', event => {
     trusted(event);
     if (!activationLaunch) activationLaunch = activate().finally(() => { activationLaunch = undefined; });
     return activationLaunch;
   });
-  app.on('will-quit', () => { ipcMain.removeHandler('setup:status'); ipcMain.removeHandler('setup:activate'); });
+  app.on('will-quit', () => { ipcMain.removeHandler('setup:status'); ipcMain.removeHandler('setup:activate');ipcMain.removeHandler('setup:manage'); });
   return { inspect, command };
 }

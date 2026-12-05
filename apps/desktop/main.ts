@@ -2,7 +2,7 @@ import {zipSync} from 'fflate';
 import {createComponentInstallation,type ComponentPlan,type ComponentProgress,type ComponentRuntimePaths,type ComponentInstallation} from './component-installation.js';
 import {createMotionPreparation} from './motion-preparation.js';
 import {importMotionBundle,type MotionBundle} from '../../packages/avatar-core/src/motion-bundle.js';
-import { app, BrowserWindow, ipcMain, protocol, net, dialog, nativeImage, globalShortcut, powerSaveBlocker } from 'electron';
+import { app, BrowserWindow, ipcMain, protocol, net, dialog, nativeImage, globalShortcut, powerSaveBlocker, shell } from 'electron';
 import { readFile, writeFile, mkdir, access, stat, rename } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
@@ -11,12 +11,14 @@ import { createHash, randomInt, randomUUID } from 'node:crypto';
 import { normalizeShortcutAccelerator,shortcutLabel } from './shortcut-labels.js';
 import { registerAssetWorkflow } from './asset-workflow.js';
 import { registerNativeSetup } from './native-setup.js';
+import { configureDesktopStorage,storageFolderFor } from './portable-storage.js';
 import { nativeFilesPresent } from './camera-backend.js';
 import { VirtualcamSupervisor } from './virtualcam-supervisor.js';
 import { ACTIONS, PRESETS, DEFAULT_OUTPUT_SETTINGS, validateOutputSettings, hasCurrentShortcutKeys, hasCurrentNeutralAnalysis, isSourceMetadata, avatarSourcePng, type MeshAvatarDocument, type ClipAvatarDocument, type MotionPreparationInput, type Action, type AvatarDocument, type OutputSettings, type OutputStatus } from './shared.js';
 
 protocol.registerSchemesAsPrivileged([{ scheme:'belka', privileges:{ standard:true, secure:true, supportFetchAPI:true, corsEnabled:true, stream:true } }]);
-if (process.env.BELKA_TEST_USER_DATA) app.setPath('userData', path.resolve(process.env.BELKA_TEST_USER_DATA));
+// Electron requires sessionData before ready and userData before the instance lock.
+const storageLocation=(()=>{try{return configureDesktopStorage(app,{platform:process.platform,packaged:app.isPackaged,exePath:app.getPath('exe'),...(process.env.BELKA_TEST_USER_DATA?{testUserData:process.env.BELKA_TEST_USER_DATA}:{})});}catch(error){dialog.showErrorBox('無法開啟 Belka Avatar Cam',error instanceof Error?error.message:'無法使用程式資料夾，請把完整程式移到本機可寫入的位置。');app.exit(1);throw error;}})();
 const ownsApplicationInstance=app.requestSingleInstanceLock();if(!ownsApplicationInstance)app.quit();
 app.on('second-instance',()=>{if(process.env.BELKA_SMOKE!=='1'&&mainWindow&&!mainWindow.isDestroyed()){if(mainWindow.isMinimized())mainWindow.restore();mainWindow.focus();}});
 let mainWindow:BrowserWindow|null=null, outputWindow:BrowserWindow|null=null;
@@ -215,6 +217,8 @@ app.whenReady().then(async()=>{
   componentInstallation=createComponentInstallation({componentsRoot:path.join(app.getPath('userData'),'components'),manifestPath:path.join(bootstrapRoot,'runtime-manifest-win32-x64.json'),installerPath:path.join(bootstrapRoot,'installer.py'),bundledRoot:bootstrapRoot,...(!app.isPackaged?{developerRuntimeRoot:path.join(root,'local-data','motion-runtime','win32-x64')}:{})});
   try{const status=await componentInstallation.installedReady();if(status.ready&&status.paths)configureMotionRuntime(status.paths);}catch(error){console.error('Component startup check:',error instanceof Error?error.message:String(error));}
  }
+ ipcMain.handle('storage:location',event=>{fromMain(event);return {...storageLocation,storagePaths:{userData:app.getPath('userData'),sessionData:app.getPath('sessionData'),logs:app.getPath('logs'),crashDumps:app.getPath('crashDumps')}};});
+ ipcMain.handle('storage:open-folder',async(event,target:unknown)=>{fromMain(event);const folder=storageFolderFor(storageLocation,target),error=await shell.openPath(folder);if(error)throw new Error('無法開啟這個資料夾，請確認資料夾仍在原本的位置。');});
  ipcMain.handle('components:status',async event=>{fromMain(event);return componentSnapshot();});
  ipcMain.handle('components:install',async event=>{
   fromMain(event);if(!componentInstallation)throw new Error('此平台尚未提供本機 AI 元件。');if(componentInstallBusy||motionPreparationBusy||starting||outputWindow)throw new Error('請先停止輸出，再安裝本機 AI 元件。');

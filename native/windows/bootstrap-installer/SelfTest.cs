@@ -45,6 +45,11 @@ namespace BelkaAvatarCam.BootstrapSetup {
             Case("duplicate case-insensitive path rejected", () => Reject("duplicate", "entry_count"));
             Case("forged central-directory count rejected before entry allocation", () => Reject("bad-central", "entry_count"));
             Case("local and central header name mismatch rejected", () => Reject("bad-local-name", "zip_header"));
+            Case("portable marker schema is fixed and packaged private data is rejected", () => {
+                Reject("invalid-marker", "portable_marker");
+                try { using (Bundle bundle = Bundle.Open(Path.Combine(Root, "private-payload.exe"))) { } throw new Exception("Accepted private data payload"); }
+                catch (SetupFailure error) { Assert(error.Code == "private_payload", "Wrong private payload refusal"); }
+            });
             Case("payload SHA mismatch rejected", () => Reject("bad-hash", "payload_hash"));
             Case("entry SHA mismatch rejected and staging removed", () => {
                 string target = Path.Combine(Root, "bad-entry-output");
@@ -140,6 +145,89 @@ namespace BelkaAvatarCam.BootstrapSetup {
                     }
                     Assert(!form.Visible, "The fixture must remain hidden");
                     Assert(new FileInfo(Path.Combine(Root, "installer-fixture.png")).Length <= 500000, "Screenshot exceeds its bound");
+                }
+            });
+            Case("portable destination is selectable, defaults to Downloads, and shortcuts are opt-in", () => {
+                using (Bundle bundle = Bundle.Open(Path.Combine(Root, "good.exe"))) using (var form = new Ui(bundle)) {
+                    var input = (TextBox)form.Controls.Find("destination", true)[0]; var browse = (Button)form.Controls.Find("browse-destination", true)[0]; var shortcuts = (CheckBox)form.Controls.Find("create-shortcuts", true)[0];
+                    Assert(input.Text == Path.Combine(Native.Downloads(), "BelkaAvatarCam"), "Default destination must use the Downloads known folder");
+                    Assert(input.Enabled && !input.ReadOnly && browse.Enabled, "Destination cannot be selected"); Assert(!shortcuts.Checked, "Shortcuts must default off");
+                    input.Text = Path.Combine(Root, "chosen"); Assert(Policy.Destination(input.Text) == Policy.Full(input.Text), "Selected path was not preserved");
+                    foreach (string value in new[] { "relative-folder", "C:", "C:\\", "\\\\server\\share\\app" }) { try { Policy.Destination(value); throw new Exception("Accepted unsafe destination"); } catch (SetupFailure) { } }
+                }
+            });
+            Case("selected empty folders extract successfully and activation rollback restores an empty folder", () => {
+                using (Bundle bundle = Bundle.Open(Path.Combine(Root, "good.exe"))) {
+                    string target = Path.Combine(Root, "selected-empty"); Directory.CreateDirectory(target); Installation.Install(bundle, target, CancellationToken.None, null, false, null); Installation.Existing(target, CancellationToken.None);
+                    string rollback = Path.Combine(Root, "empty-rollback"); Directory.CreateDirectory(rollback);
+                    try { Installation.Install(bundle, rollback, CancellationToken.None, null, false, point => { if (point == "after-empty-removed") throw new IOException("Empty folder rollback"); }); throw new Exception("Expected interruption"); }
+                    catch (IOException error) { Assert(error.Message == "Empty folder rollback", "Wrong empty folder interruption"); }
+                    Assert(Directory.Exists(rollback) && Directory.GetFileSystemEntries(rollback).Length == 0, "Original empty folder was not restored");
+                }
+            });
+            Case("a file added to the selected empty folder before activation is preserved and extraction refuses", () => {
+                string target = Path.Combine(Root, "empty-changed"); Directory.CreateDirectory(target); bool added = false;
+                using (Bundle bundle = Bundle.Open(Path.Combine(Root, "good.exe"))) {
+                    try { Installation.Install(bundle, target, CancellationToken.None, value => { if (!added && value.Phase == "extract") { File.WriteAllText(Path.Combine(target, "new-private.txt"), "keep newly added data"); added = true; } }, false, null); throw new Exception("Accepted changed destination"); }
+                    catch (SetupFailure error) { Assert(error.Code == "unknown_file", "Wrong changed empty folder refusal"); }
+                    Assert(File.ReadAllText(Path.Combine(target, "new-private.txt")) == "keep newly added data", "New private file was deleted"); Assert(Directory.GetFileSystemEntries(target).Length == 1, "Wrote app payload into changed destination");
+                }
+            });
+            Case("portable upgrade moves opaque personal data intact without following nested links", () => {
+                string target = Path.Combine(Root, "pd");
+                using (Bundle bundle = Bundle.Open(Path.Combine(Root, "good.exe"))) {
+                    Installation.Install(bundle, target, CancellationToken.None, null, false, null); string data = Path.Combine(target, "data"); Directory.CreateDirectory(data); File.WriteAllText(Path.Combine(data, "private.txt"), "personal photo and model fixture");
+                    Directory.Move(Path.Combine(Root, "private-data-link"), Path.Combine(data, "nested-link"));
+                    Installation.Existing(target, CancellationToken.None); // Nested junction must stay opaque.
+                    Installation.Install(bundle, target, CancellationToken.None, null, false, null); Installation.Existing(target, CancellationToken.None);
+                    Assert(File.ReadAllText(Path.Combine(data, "private.txt")) == "personal photo and model fixture", "Private data was not preserved");
+                    Assert((Native.GetFileAttributes(Path.Combine(data, "nested-link")) & 0x400) != 0, "Nested private junction was not moved intact");
+                    Assert(File.ReadAllText(Path.Combine(Root, "junction-outside", "keep.txt")) == "outside stays untouched", "Traversed private junction");
+                }
+            });
+            Case("portable cancellation and activation rollback preserve personal data", () => {
+                foreach (string phase in new[] { "extract", "after-data-moved", "after-new-moved", "cancel-data-moved" }) {
+                    string target = Path.Combine(Root, "p" + Array.IndexOf(new[] { "extract", "after-data-moved", "after-new-moved", "cancel-data-moved" }, phase));
+                    using (Bundle bundle = Bundle.Open(Path.Combine(Root, "good.exe"))) using (var cancel = new CancellationTokenSource()) {
+                        Installation.Install(bundle, target, CancellationToken.None, null, false, null); Directory.CreateDirectory(Path.Combine(target, "data")); File.WriteAllText(Path.Combine(target, "data", "keep.txt"), "private content stays");
+                        try {
+                            Installation.Install(bundle, target, cancel.Token, value => { if (phase == "extract" && value.Phase == "extract") cancel.Cancel(); }, false, point => {
+                                if (point == phase) throw new IOException("Injected portable rollback"); if (phase == "cancel-data-moved" && point == "after-data-moved") cancel.Cancel();
+                            }); throw new Exception("Expected portable interruption");
+                        } catch (OperationCanceledException) { Assert(phase == "extract" || phase == "cancel-data-moved", "Wrong cancellation"); }
+                        catch (IOException error) { Assert(error.Message == "Injected portable rollback", "Unexpected I/O error"); }
+                        Assert(File.ReadAllText(Path.Combine(target, "data", "keep.txt")) == "private content stays", "Private data lost during interruption"); Installation.Existing(target, CancellationToken.None);
+                    }
+                }
+                Assert(Directory.GetDirectories(Root, Policy.StagePrefix + "*").Length == 0 && Directory.GetDirectories(Root, Policy.BackupPrefix + "*").Length == 0, "Completed rollback left a version tree");
+            });
+            Case("legacy without data upgrades, while legacy private folders and unknown root files are preserved by refusal", () => {
+                using (Bundle legacy = Bundle.Open(Path.Combine(Root, "legacy.exe"))) using (Bundle portable = Bundle.Open(Path.Combine(Root, "good.exe"))) {
+                    string target = Path.Combine(Root, "legacy"); Installation.Install(legacy, target, CancellationToken.None, null, false, null); Installation.Install(portable, target, CancellationToken.None, null, false, null); Assert(Installation.Existing(target, CancellationToken.None).version == Policy.CurrentVersion, "Legacy upgrade did not complete");
+                    string unknown = Path.Combine(Root, "legacy-data"); Installation.Install(legacy, unknown, CancellationToken.None, null, false, null); Directory.CreateDirectory(Path.Combine(unknown, "data")); File.WriteAllText(Path.Combine(unknown, "data", "keep.txt"), "unowned private data");
+                    try { Installation.Install(portable, unknown, CancellationToken.None, null, false, null); throw new Exception("Accepted legacy data without marker"); } catch (SetupFailure error) { Assert(error.Code == "unknown_file", "Wrong legacy private refusal"); }
+                    Assert(File.ReadAllText(Path.Combine(unknown, "data", "keep.txt")) == "unowned private data", "Legacy private data changed");
+                    string privateRoot = Path.Combine(Root, "unknown-pd"); Installation.Install(portable, privateRoot, CancellationToken.None, null, false, null); Directory.CreateDirectory(Path.Combine(privateRoot, "data")); File.WriteAllText(Path.Combine(privateRoot, "data", "keep.txt"), "private"); File.WriteAllText(Path.Combine(privateRoot, "notes.txt"), "unknown root note");
+                    try { Installation.Install(portable, privateRoot, CancellationToken.None, null, false, null); throw new Exception("Accepted unknown root file"); } catch (SetupFailure error) { Assert(error.Code == "unknown_file", "Wrong unknown root refusal"); }
+                    Assert(File.ReadAllText(Path.Combine(privateRoot, "notes.txt")) == "unknown root note", "Unknown root file changed");
+                }
+            });
+            Case("a reparse data root is refused and its external target is not touched", () => {
+                string target = Path.Combine(Root, "linked-data"); using (Bundle bundle = Bundle.Open(Path.Combine(Root, "good.exe"))) {
+                    Installation.Install(bundle, target, CancellationToken.None, null, false, null); Directory.Move(Path.Combine(Root, "private-root-link"), Path.Combine(target, "data"));
+                    try { Installation.Install(bundle, target, CancellationToken.None, null, false, null); throw new Exception("Accepted linked data root"); } catch (SetupFailure error) { Assert(error.Code == "reparse_path", "Wrong linked root refusal"); }
+                    Assert(File.ReadAllText(Path.Combine(Root, "junction-outside", "keep.txt")) == "outside stays untouched", "External data changed");
+                }
+            });
+            Case("blocked private data rollback retains both trees and reports their locations", () => {
+                string target = Path.Combine(Root, "blocked-data"), staged = null, backup = null;
+                using (Bundle bundle = Bundle.Open(Path.Combine(Root, "good.exe"))) {
+                    Installation.Install(bundle, target, CancellationToken.None, null, false, null); Directory.CreateDirectory(Path.Combine(target, "data")); File.WriteAllText(Path.Combine(target, "data", "original.txt"), "keep original private data");
+                    try { Installation.Install(bundle, target, CancellationToken.None, null, false, point => {
+                        if (point != "after-data-moved") return; staged = Directory.GetDirectories(Root, Policy.StagePrefix + "*")[0]; backup = Directory.GetDirectories(Root, Policy.BackupPrefix + "*")[0]; Directory.CreateDirectory(Path.Combine(backup, "data")); File.WriteAllText(Path.Combine(backup, "data", "new.txt"), "preserve new unknown data too"); throw new IOException("Blocked private rollback");
+                    }); throw new Exception("Expected preserved rollback refusal"); }
+                    catch (SetupFailure error) { Assert(error.Code == "private_data_preserved" && error.Message.Contains(staged) && error.Message.Contains(backup), "Missing private data locations"); }
+                    Assert(File.ReadAllText(Path.Combine(staged, "data", "original.txt")) == "keep original private data", "Original private data deleted"); Assert(File.ReadAllText(Path.Combine(backup, "data", "new.txt")) == "preserve new unknown data too", "New private data deleted");
                 }
             });
             int failed = 0; foreach (object row in Results) { var text = Policy.Json.Serialize(row); if (text.Contains("\"status\":\"failed\"")) failed++; }

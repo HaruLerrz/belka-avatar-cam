@@ -4,9 +4,9 @@
 
 ## 1. 先看這裡
 
-目前候選版本為 **0.1.0-dev.4，適用 Windows 11 x64**。主程式獨立安裝檔實測 **195.03 MB**，已完成完整安裝與實際封裝程式啟動；本機 CPU 元件於首次使用從介面下載。完整 CPU 真人動態製作已通過，新版 Webex 尚未實測。**目前沒有可交給 Mac 同學使用的安裝包**。
+目前候選版本為 **0.1.0-dev.5，Windows 11 x64 綠色版**：可選解壓縮位置，程式、模型、照片與設定都放在同一資料夾，主程式不需反安裝器。系統鏡頭另由小型管理程式提供安裝／修復與移除；該系統流程仍待真實 Windows 移除驗收。**目前沒有可交付 Mac 安裝包**。
 
-一般使用者請看 [Windows dev.4 使用指南](docs/windows-dev4-guide.zh-TW.md)；建置與證據見 [dev.4 驗證紀錄](docs/verification-dev4-bootstrap.md)。安裝與照片準備都由介面完成，不需要自行安裝 Python、Node.js、處理命令列或編輯 JSON。
+一般使用者請看 [Windows dev.5 綠色版使用指南](docs/windows-dev5-portable-guide.zh-TW.md)；建置與證據見 [dev.4 驗證紀錄](docs/verification-dev4-bootstrap.md)。安裝與照片準備都由介面完成，不需要自行安裝 Python、Node.js、處理命令列或編輯 JSON。
 
 ## 2. 從照片到 Webex
 
@@ -36,7 +36,7 @@ MB／GB 採十進位計算。主程式加首次元件下載合計仍可能接近
 
 ## 4. 資料與平台
 
-照片、生成素材與人物快取在本機處理。程式不會自動上傳照片；只有你主動把附件傳給外部 AI 時，該平台才會收到你傳送的資料。完成準備後，可使用「備份與還原」保存本人圖片與動態，日常播放可離線進行；Webex 會議本身仍需網路。
+照片、生成素材與人物快取在本機處理。程式不會自動上傳照片；只有你主動把附件傳給外部 AI 時，該平台才會收到你傳送的資料。程式內「資料位置與移除」顯示實際資料夾，關閉後可整包搬移。完成準備後，可使用「備份與還原」保存本人圖片與動態，日常播放可離線進行；Webex 會議本身仍需網路。
 
 Windows 原生鏡頭曾完成系統接收端及 Webex 個人預覽的歷史檢查，詳見 [原生驗證紀錄](docs/verification-native-2026-12-04.md)。這些紀錄不代表 dev.4 新安裝包、完整本人照片流程或自然度已完成驗收。Mac 尚需真機建置、簽章、公證及測試；Windows 10 與 Windows ARM 亦未列入本版交付範圍。
 
@@ -65,7 +65,7 @@ node tools/package-bootstrap.mjs
 
 | 文件 | 用途 |
 | --- | --- |
-| [Windows dev.4 使用指南](docs/windows-dev4-guide.zh-TW.md) | 給一般同學的安裝、照片、AI 三步與日常操作 |
+| [Windows dev.5 綠色版使用指南](docs/windows-dev5-portable-guide.zh-TW.md) | 給一般同學的安裝、照片、AI 三步與日常操作 |
 | [產品規格](docs/product-spec.md) | 需求與品質限制 |
 | [架構](docs/architecture.md) | 動畫核心及平台輸出 |
 | [設計規範](DESIGN.md) | 介面及鍵盤規則 |

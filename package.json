@@ -1,6 +1,6 @@
 {
   "name": "belka-avatar-cam",
-  "version": "0.1.0-dev.4",
+  "version": "0.1.0-dev.5",
   "private": true,
   "type": "module",
   "description": "本機照片 avatar 與虛擬鏡頭桌面工具",

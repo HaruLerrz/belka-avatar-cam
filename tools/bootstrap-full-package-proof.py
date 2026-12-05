@@ -63,7 +63,7 @@ def compile_runner(folder):
     manifest = folder / 'runner.manifest'
     manifest.write_text('''<?xml version="1.0" encoding="utf-8"?>
 <assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
-<assemblyIdentity version="0.1.0.4" name="BelkaAvatarCam.FullPackageProof"/>
+<assemblyIdentity version="0.1.0.5" name="BelkaAvatarCam.FullPackageProof"/>
 <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3"><security><requestedPrivileges><requestedExecutionLevel level="asInvoker" uiAccess="false"/></requestedPrivileges></security></trustInfo>
 <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1"><application><supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}"/></application></compatibility>
 </assembly>''', encoding='utf-8')
@@ -129,7 +129,7 @@ def selftest():
     runner, compiled = compile_runner(work)
     build = helper()
     payload = work / 'tiny.zip'
-    rows = [('Belka Avatar Cam.exe', b'MZ never executed tiny fixture\n'), ('resources/fixture.txt', b'no full application here\n')]
+    rows = [('Belka Avatar Cam.exe', b'MZ never executed tiny fixture\n'), ('resources/fixture.txt', b'no full application here\n'), ('belka-portable.json', build.PORTABLE_MARKER)]
     with zipfile.ZipFile(payload, 'x', compression=zipfile.ZIP_DEFLATED) as output:
         for name, data in rows:
             info = zipfile.ZipInfo(build.PREFIX + name)
@@ -137,7 +137,7 @@ def selftest():
             info.external_attr = 0o100644 << 16
             with output.open(info, 'w', force_zip64=True) as target:
                 target.write(data)
-    manifest = {'schemaVersion': 1, 'kind': 'belka-bootstrap-setup-v1', 'version': '0.1.0-dev.4', 'target': 'win32-x64', 'rootPrefix': build.PREFIX, 'executable': 'Belka Avatar Cam.exe',
+    manifest = {'schemaVersion': 1, 'kind': 'belka-bootstrap-setup-v1', 'version': build.VERSION, 'target': 'win32-x64', 'rootPrefix': build.PREFIX, 'executable': 'Belka Avatar Cam.exe',
         'payloadBytes': payload.stat().st_size, 'payloadSha256': sha(payload), 'expandedBytes': sum(len(data) for _, data in rows), **build.FIRST_USE,
         'files': [{'path': name, 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()} for name, data in rows]}
     setup = work / 'tiny-format-fixture.exe'

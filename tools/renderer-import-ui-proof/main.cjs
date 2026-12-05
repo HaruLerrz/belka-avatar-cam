@@ -74,6 +74,14 @@ async function main(){
  await win.loadURL(origin+'/');await waitFor('Boolean(window.__uiFixture)&&document.querySelectorAll("#shortcut-settings input").length===4');
  check('Fixture remains hidden',!win.isVisible());
  const initial=await snap('initial');await screenshot('ui-blank.png');
+ await waitFor('document.getElementById("storage-summary").textContent.includes("綠色版")');
+ const storage=await js('({summary:document.getElementById("storage-summary").textContent,app:document.getElementById("app-folder").textContent,data:document.getElementById("data-folder").textContent,appEnabled:!document.getElementById("open-app-folder").disabled,dataEnabled:!document.getElementById("open-data-folder").disabled,managerDisabled:document.getElementById("manage-camera").disabled})');
+ check('Portable storage UI names the actual app and data folders',storage.summary.includes('綠色版')&&storage.app.endsWith('BelkaAvatarCam')&&storage.data.endsWith('data')&&storage.appEnabled&&storage.dataEnabled,storage);
+ await js('document.getElementById("storage-settings").open=true;document.getElementById("open-app-folder").click();document.getElementById("open-data-folder").click();document.getElementById("storage-settings").open=false;');
+ const storageCalls=(await js('window.__uiFixtureBridge.state()')).calls;
+ check('Folder buttons send only the two fixed targets to the mocked bridge',storageCalls.filter(call=>call.name==='openStorageFolder').map(call=>call.target).sort().join(',')==='app,data');
+ check('Offline fixture never opens a real camera manager',storage.managerDisabled&&!storageCalls.some(call=>['manageCamera','launchSetup'].includes(call.name)));
+
  check('Main photo row contains no backup controls or old sidebar',!initial.photoRowContainsBackup&&!initial.sidebarVisible);
  check('Backup controls are tucked into a closed advanced section',initial.backup.open===false&&initial.backup.import?.visible===false&&initial.backup.export?.visible===false);
  check('Initial output and AI actions are unavailable until a source is prepared',initial.output?.disabled===true&&!initial.repairCard?.visible&&initial.instructions?.readOnly===true);

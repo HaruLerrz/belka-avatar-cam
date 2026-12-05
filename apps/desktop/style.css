@@ -46,3 +46,5 @@ h1,h2{letter-spacing:0;line-height:1.4}
 .ai-prompt-details{margin:12px 0}.ai-prompt-details>summary{font-size:13px;color:#cdcdcd}
 .ai-prompt-details textarea{font-size:12px;line-height:1.7;min-height:160px}.workflow-status{line-height:1.75}
 @media(max-width:900px){.photo-workspace{display:block}.photo-workspace>.repair-card{max-width:none;margin-top:16px}.photo-preview-column .preview{max-width:720px}}
+
+.storage-paths{display:grid;grid-template-columns:minmax(120px,max-content) minmax(0,1fr);gap:8px 16px;margin:16px 0}.storage-paths dt{color:var(--muted,#9c9c9d)}.storage-paths dd{margin:0;overflow-wrap:anywhere;font-family:inherit}.storage-panel .button-row{flex-wrap:wrap}@media(max-width:700px){.storage-paths{grid-template-columns:1fr;gap:4px}.storage-paths dd{margin-bottom:8px}}

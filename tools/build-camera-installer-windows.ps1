@@ -60,15 +60,22 @@ namespace BelkaAvatarCam.CameraSetup {
 [IO.File]::WriteAllText($taskGenerated,$taskGeneratedText,[Text.UTF8Encoding]::new($false))
 $taskExe=Join-Path $taskBuild 'BelkaAvatarCamCameraSetup.exe'
 $taskVerify=Join-Path $taskBuild 'BelkaAvatarCamCameraSetup.Verify.exe'
+$taskLifecycle=Join-Path $taskBuild 'BelkaAvatarCamCameraSetup.LifecycleTest.exe'
 function Invoke-BelkaCsc([string]$Name,[string[]]$Arguments){
  $taskRsp=Join-Path $taskBuild ($Name+'.rsp')
  [IO.File]::WriteAllText($taskRsp,($Arguments-join[Environment]::NewLine),[Text.UTF8Encoding]::new($true))
  & $taskCompiler "@$taskRsp" 2>&1 | Tee-Object -FilePath (Join-Path $taskBuild ($Name+'.log'))
  if($LASTEXITCODE-ne 0){throw "C# build failed: $Name (logs preserved at $taskBuild)"}
 }
-$taskCommon=@('/nologo','/platform:x64','/optimize+','/checked+','/langversion:5','/codepage:65001','/reference:System.dll','/reference:System.Core.dll','/reference:System.Drawing.dll','/reference:System.Windows.Forms.dll','/reference:System.Web.Extensions.dll',('"'+(Join-Path $taskSource 'CameraSetup.cs')+'"'),('"'+$taskGenerated+'"'),('/resource:"'+$taskPayloadBroker+'",BelkaAvatarCam.Embedded.Broker'),('/resource:"'+$taskPayloadDll+'",BelkaAvatarCam.Embedded.Source'))
+$taskCommon=@('/nologo','/platform:x64','/optimize+','/checked+','/langversion:5','/codepage:65001','/reference:System.dll','/reference:System.Core.dll','/reference:System.Drawing.dll','/reference:System.Windows.Forms.dll','/reference:System.Web.Extensions.dll',('"'+(Join-Path $taskSource 'CameraSetup.cs')+'"'),('"'+(Join-Path $taskSource 'Lifecycle.cs')+'"'),('"'+(Join-Path $taskSource 'LifecycleSelfTest.cs')+'"'),('"'+$taskGenerated+'"'),('/resource:"'+$taskPayloadBroker+'",BelkaAvatarCam.Embedded.Broker'),('/resource:"'+$taskPayloadDll+'",BelkaAvatarCam.Embedded.Source'))
 Invoke-BelkaCsc 'installer' (@('/target:winexe',('/out:"'+$taskExe+'"'),('/win32manifest:"'+(Join-Path $taskSource 'require-admin.manifest')+'"'))+$taskCommon)
 Invoke-BelkaCsc 'verify' (@('/target:exe','/define:VERIFY_ONLY',('/out:"'+$taskVerify+'"'),('/win32manifest:"'+(Join-Path $taskSource 'verify-as-invoker.manifest')+'"'))+$taskCommon)
+Invoke-BelkaCsc 'lifecycle-test' (@('/target:exe','/define:VERIFY_ONLY,LIFECYCLE_TEST',('/out:"'+$taskLifecycle+'"'),('/win32manifest:"'+(Join-Path $taskSource 'verify-as-invoker.manifest')+'"'))+$taskCommon)
+$taskLifecycleText=& $taskLifecycle --self-test 2> (Join-Path $taskBuild 'lifecycle-stderr.log')
+if($LASTEXITCODE-ne 0){throw "Non-mutating lifecycle tests failed; see $taskBuild"}
+$taskLifecycleText|Set-Content -LiteralPath (Join-Path $taskBuild 'lifecycle-result.json') -Encoding utf8
+$taskLifecycleResult=($taskLifecycleText-join[Environment]::NewLine)|ConvertFrom-Json
+if($taskLifecycleResult.status-ne 'PASS'-or$taskLifecycleResult.realRegistration-or$taskLifecycleResult.realFileWrites-or$taskLifecycleResult.realProcesses-or$taskLifecycleResult.realRebootScheduling-or$taskLifecycleResult.guiShown){throw 'Unsafe lifecycle test receipt'}
 Assert-BelkaX64 $taskExe $false
 Assert-BelkaX64 $taskVerify $false
 $taskWindowsPowerShell=Join-Path $taskWindows 'System32\WindowsPowerShell\v1.0\powershell.exe'
@@ -92,8 +99,8 @@ $taskManifest=[ordered]@{
  protocolVersion=1;installerName='BelkaAvatarCamCameraSetup.exe';installerSha256=Get-BelkaHash $taskExe;installerBytes=(Get-Item -LiteralPath $taskExe).Length;
  brokerName='BelkaAvatarCamBroker.exe';brokerSha256=$taskBrokerHash;brokerBytes=$taskBrokerBytes;
  sourceName='BelkaAvatarCamSource.dll';sourceSha256=$taskDllHash;sourceBytes=$taskDllBytes;
- platform='win32';architecture='x64';version='0.1.0-dev.2';installRoot='%ProgramFiles%\BelkaAvatarCam\native';
- buildProvenance=[ordered]@{builtAtUtc=[DateTime]::UtcNow.ToString('o');sourceCommit=$taskCommit;compiler=$taskCompiler;compilerVersion=(Get-Item -LiteralPath $taskCompiler).VersionInfo.FileVersion;compilerSha256=Get-BelkaHash $taskCompiler;sourceFiles=$taskInputHashes;buildDirectory=$taskBuild;verifierResult=$taskVerified;staticAudit=$taskStatic;buildScriptSha256=Get-BelkaHash $PSCommandPath;installerExecuted=$false;uacInvoked=$false;registrationPerformed=$false;authenticode='unsigned; package manifest pins bytes'}
+ platform='win32';architecture='x64';version='0.1.0-dev.5';installRoot='%ProgramFiles%\BelkaAvatarCam\native';
+ buildProvenance=[ordered]@{builtAtUtc=[DateTime]::UtcNow.ToString('o');sourceCommit=$taskCommit;compiler=$taskCompiler;compilerVersion=(Get-Item -LiteralPath $taskCompiler).VersionInfo.FileVersion;compilerSha256=Get-BelkaHash $taskCompiler;sourceFiles=$taskInputHashes;buildDirectory=$taskBuild;verifierResult=$taskVerified;lifecycleMockResult=$taskLifecycleResult;staticAudit=$taskStatic;buildScriptSha256=Get-BelkaHash $PSCommandPath;installerExecuted=$false;uacInvoked=$false;registrationPerformed=$false;authenticode='unsigned; package manifest pins bytes'}
 }
 $taskManifestPath=Join-Path $taskBuild 'camera-installer-manifest.json'
 [IO.File]::WriteAllText($taskManifestPath,($taskManifest|ConvertTo-Json -Depth 12)+[Environment]::NewLine,[Text.UTF8Encoding]::new($false))

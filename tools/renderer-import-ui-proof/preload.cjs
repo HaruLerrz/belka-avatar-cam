@@ -9,6 +9,7 @@ const forbidden=name=>async()=>{log(name,{forbidden:true});throw new Error('Offl
 const setup={state:'unsupported',backend:null,cameraName:'OFFLINE UI FIXTURE',message:'Offline UI fixture: camera unavailable',canInstall:false};
 const readySnapshot=()=>({ready:data.componentsReady,plan:{...data.componentPlan,ready:data.componentsReady},reason:'Offline fixture; component status is mocked'});
 const api={
+ storageLocation:async()=>({portable:true,appFolder:'D:\\BelkaAvatarCam',dataPath:'D:\\BelkaAvatarCam\\data'}),openStorageFolder:async target=>{log('openStorageFolder',{target,mocked:true});},manageCamera:forbidden('manageCamera'),
  componentStatus:async()=>{log('componentStatus',{mocked:true,networkUsed:false,ready:data.componentsReady});return readySnapshot();},
  installComponents:async()=>{log('installComponents',{mocked:true,pending:true,downloadExecuted:false});if(componentJob)throw new Error('Fixture component job already pending');return new Promise((resolve,reject)=>{componentJob={resolve,reject};});},
  cancelComponents:async()=>{log('cancelComponents',{mocked:true,returnedReady:componentCancelOutcome==='ready'});if(componentJob){const job=componentJob;componentJob=undefined;if(componentCancelOutcome==='ready'){data.componentsReady=true;job.resolve(readySnapshot());}else job.reject(new Error('受控測試：元件下載已取消，沒有下載實際檔案。'));}},

@@ -25,6 +25,15 @@
   <div class="button-row"><button id="install-components" disabled>下載並安裝本機 AI 元件</button><button id="cancel-components" hidden>取消安裝</button><button id="check-components">重新檢查</button></div>
   <p id="component-status" role="status" aria-live="polite">正在檢查這台電腦的元件…</p>
 </details>
+<details class="panel storage-panel" id="storage-settings">
+  <summary id="storage-summary">資料位置與移除</summary>
+  <p id="storage-description" class="muted">正在確認程式與資料位置…</p>
+  <dl class="storage-paths"><dt>程式資料夾</dt><dd id="app-folder"></dd><dt>模型、照片與設定</dt><dd id="data-folder"></dd></dl>
+  <div class="button-row"><button id="open-app-folder" disabled>開啟程式資料夾</button><button id="open-data-folder" disabled>開啟資料資料夾</button></div>
+  <p class="muted">不再使用時，先用下方按鈕移除 Windows 的鏡頭元件，再關閉程式、刪除整個綠色版資料夾。程式內的照片與模型也會一起刪除。</p>
+  <div class="button-row"><button id="manage-camera" disabled>管理／移除系統鏡頭</button></div>
+  <p id="storage-status" role="status" aria-live="polite"></p>
+</details>
 <ol class="workflow-path" aria-label="使用步驟">
   <li><span class="step-number" aria-hidden="true">1</span>選一張照片</li>
   <li><span class="step-number" aria-hidden="true">2</span>需要時交給 AI 協助</li>

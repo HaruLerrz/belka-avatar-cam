@@ -9,6 +9,7 @@ import {build} from 'esbuild';
 import {unzipSync} from 'fflate';
 import {assertReleaseBudget} from './release-budget.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+if(process.argv[2]==='--check'){console.log(JSON.stringify({status:'PASS-source-check',execute:false,testUserDataOverride:true,debugPortCandidates:['profile/DevToolsActivePort','profile/session/DevToolsActivePort'],storageAssertions:['portable=false','dataPath=test profile','four actual Electron paths under profile']}));process.exit(0);}
 const photo=process.argv[2];if(!photo||!path.isAbsolute(photo))throw new Error('An explicit provided local photo path is required');
 const sha=data=>crypto.createHash('sha256').update(data).digest('hex');
 const stamp=new Date().toISOString().replace(/[:.]/g,'-'),out=path.join(root,'artifacts/local/desktop-start-proof',stamp),profile=path.join(root,'.cache','desktop-start-proof-'+crypto.randomBytes(5).toString('hex'));
@@ -23,12 +24,17 @@ child.stdout.on('data',data=>{stdout=(stdout+data).slice(-64000);});child.stderr
 let browser,page;
 try{
  const deadline=Date.now()+45000;let port;
- while(Date.now()<deadline&&!exited){try{const fields=(await fsp.readFile(path.join(profile,'DevToolsActivePort'),'utf8')).split('\n');if(/^\d+$/.test(fields[0])){port=Number(fields[0]);break;}}catch{}await new Promise(resolve=>setTimeout(resolve,100));}
+ while(Date.now()<deadline&&!exited){for(const candidate of [path.join(profile,'DevToolsActivePort'),path.join(profile,'session','DevToolsActivePort')]){try{const fields=(await fsp.readFile(candidate,'utf8')).split('\n');if(/^\d+$/.test(fields[0])){port=Number(fields[0]);evidence.devToolsPortFile=candidate;break;}}catch{}}if(port)break;await new Promise(resolve=>setTimeout(resolve,100));}
  check('Owned hidden product exposes only ephemeral local debug endpoint',Number.isInteger(port)&&port>0&&port<65536,{pid:child.pid,port});
  const {chromium}=await import(pathToFileURL('C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1203-760-0_26.1203.760.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/playwright/index.mjs'));
  browser=await chromium.connectOverCDP('http://127.0.0.1:'+port);page=browser.contexts()[0].pages().find(p=>p.url().startsWith('belka://app/'));
  if(!page){await new Promise(resolve=>setTimeout(resolve,1000));page=browser.contexts()[0].pages().find(p=>p.url().startsWith('belka://app/'));}
  check('Actual product page uses secure local application origin',page&&page.url()==='belka://app/');
+ const storage=await page.evaluate(()=>window.belka.storageLocation());
+ const samePath=(left,right)=>typeof left==='string'&&path.resolve(left).toLowerCase()===path.resolve(right).toLowerCase();
+ check('Explicit test override isolates real storage instead of using portable or AppData defaults',storage.portable===false&&samePath(storage.dataPath,profile),storage);
+ check('All four actual Electron paths are isolated under the test profile',Object.entries({userData:profile,sessionData:path.join(profile,'session'),logs:path.join(profile,'logs'),crashDumps:path.join(profile,'crashDumps')}).every(([name,value])=>samePath(storage.storagePaths?.[name],value)),storage.storagePaths);
+ evidence.storage=storage;
  page.on('pageerror',error=>evidence.errors.push(String(error.message)));
  page.on('request',request=>evidence.requests.push({url:request.url(),method:request.method()}));
  await page.waitForFunction(()=>document.getElementById('component-summary').textContent.includes('已備好'),null,{timeout:45000});

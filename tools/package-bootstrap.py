@@ -1,4 +1,4 @@
-"""Windows dev.4 bootstrap package: cached inputs, streamed ZIP, no embedded CPU runtime.
+"""Windows dev.5 bootstrap package: cached inputs, streamed ZIP, no embedded CPU runtime.
 
 A dry compression pass measures the exact archive before any ZIP is written.
 The app remains below its delivery budget; first-use public downloads are disclosed
@@ -23,7 +23,7 @@ sys.dont_write_bytecode = True
 from package import ROOT, RELEASE, CACHE, MANIFEST, MODELS, native_architecture, safe_name, sha256, source_snapshot, zip_info
 
 TARGET = 'win32-x64'
-VERSION = '0.1.0-dev.4'
+VERSION = '0.1.0-dev.5'
 BOOTSTRAP_MANIFEST = ROOT / 'tools/runtime-bootstrap/runtime-manifest-win32-x64.json'
 RECEIPT_RESERVE = 2 * 1024 * 1024
 CHUNK = 1024 * 1024
@@ -220,7 +220,7 @@ def bootstrap_inputs():
 def build_plan(timestamp):
     app = json.loads(repo_file('package.json').read_text(encoding='utf-8'))
     if app.get('name') != 'belka-avatar-cam' or app.get('version') != VERSION or app.get('main') != 'dist/main.cjs' or app.get('private') is not True:
-        raise ValueError('Only the explicitly labelled Windows dev.4 bootstrap app may be packaged')
+        raise ValueError('Only the explicitly labelled Windows dev.5 bootstrap app may be packaged')
     policy = load_budget()
     native_folder, native_names, native, native_manifest_sha = validate_native()
     bootstrap, bootstrap_file, bootstrap_files = bootstrap_inputs()
@@ -255,6 +255,7 @@ def build_plan(timestamp):
                 raise ValueError('Windows Electron cache contains a special/link entry')
             add(base + ('Belka Avatar Cam.exe' if info.filename == 'electron.exe' else info.filename),
                 electron_member=info.filename, mode=mode or 0o100644, size=info.file_size)
+    add(base + 'belka-portable.json', data=(json.dumps({'schemaVersion': 1, 'kind': 'belka-portable', 'dataDirectory': 'data'}, separators=(',', ':')) + '\n').encode())
     add(resources + 'app/package.json', data=(json.dumps({key: app[key] for key in ('name', 'version', 'description', 'main', 'private')}, ensure_ascii=False, indent=2) + '\n').encode())
     dist = normal_path(ROOT / 'dist')
     required = {'main.cjs', 'preload.cjs', 'renderer/renderer.js', 'renderer/index.html', 'renderer/style.css'}
@@ -304,8 +305,8 @@ def build_plan(timestamp):
             if file.is_file() and file.name.lower().startswith(('license', 'licence', 'copying', 'notice')):
                 add(resources + 'licenses/npm/' + file.relative_to(modules).as_posix(), file=file)
     sizes = bootstrap['sizes']
-    readme = ('Belka Avatar Cam Windows dev.4 首次設定版\n\n'
-        '1. 使用安裝檔時，雙擊 Setup.exe 依畫面安裝；若使用 ZIP，解壓縮整個資料夾後開啟 Belka Avatar Cam.exe。\n'
+    readme = ('Belka Avatar Cam Windows dev.5 綠色版\n\n'
+        '1. 雙擊綠色版自解壓檔，選擇目的資料夾並按「解壓縮」；若使用 ZIP，解壓縮整個資料夾後開啟 Belka Avatar Cam.exe。\n'
         '2. 第一次準備本人照片時，程式會說明下載與磁碟需求；由你按下同意後下載公開的 CPU 備料元件與模型。\n'
         '3. 按介面指引準備照片；需要 AI 時，複製指令、儲存附件，再匯入 AI 結果。\n'
         '4. 首次安裝 Belka 鏡頭元件後，開始輸出，在 Webex 選擇名稱以 Belka Avatar Cam 開頭的鏡頭。\n\n'
@@ -315,6 +316,8 @@ def build_plan(timestamp):
         '照片處理使用已訓練模型進行推論，不是在你的電腦上訓練模型。CPU 準備可能需要數十分鐘，依電腦與照片而異；介面顯示進度並可取消。\n'
         '下載與備料完成後，一般播放不載入 Python/PyTorch，可沿用已準備的人物素材。\n'
         '日常操作不必另外安裝 OBS、Python 或 Node.js；不啟動實體鏡頭或麥克風。\n'
+        '模型、照片與設定放在程式旁 data/，關閉程式後可整包搬移或刪除，沒有主程式反安裝器。\n'
+        '系統鏡頭元件需另外管理；在程式內按「管理／移除系統鏡頭」，或從 Windows 已安裝的應用程式移除 Belka 虛擬鏡頭元件。\n'
         '這是 Windows 11 x64 候選版，尚未由專案數位簽章；實際 Windows/Webex 驗收狀態見交付收據。Mac 可安裝版仍待完成。\n')
     add(base + 'START-HERE.txt', data=readme.encode('utf-8'))
     inputs = {'schemaVersion': 1, 'kind': 'windows-bootstrap-app', 'version': VERSION, 'target': TARGET,

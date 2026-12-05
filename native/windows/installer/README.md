@@ -1,6 +1,6 @@
 # Windows camera component installer
 
-Builds the x64 .NET Framework GUI installer for the Windows 11 native camera component.
+Builds the x64 .NET Framework camera manager for the Windows 11 native camera component.
 It embeds only BelkaAvatarCamBroker.exe and BelkaAvatarCamSource.dll production files;
 the test DLL and native smoke executables are excluded.
 
@@ -40,7 +40,7 @@ running the target entry point, CLR startup or DllMain.
 
 ## Installation boundary
 
-Opening camera setup from the app requests Windows UAC approval. The only
+Opening camera management from the app requests Windows UAC approval. The GUI waits for an explicit Install/Repair or Remove choice; it never installs from Shown. Removal has a separate confirmation with Cancel as the default. The only
 destination is the x64 ProgramFiles known folder plus BelkaAvatarCam\native.
 Environment variables and caller-supplied paths cannot change the destination.
 
@@ -57,7 +57,7 @@ uses FileShare.None and validates existing ownership, DACL, canonical path,
 reparse points and hardlinks. It is held through placement and broker registration,
 preventing concurrent setup processes from replacing/registering together.
 
-Only the two fixed own filenames can be replaced. Existing protected files must
+Only fixed own filenames may be replaced. The two embedded native files are joined by a protected manager copy and a bounded ownership receipt; the package hash still binds the manager itself. Unknown filenames are never recursively deleted. Existing protected files must
 allow exclusive read/write opening, otherwise the GUI asks the user to stop Belka
 output, close meeting applications and retry. New bytes are securely staged,
 flushed and hashed. Previous files remain in a protected previous-* directory.
@@ -88,3 +88,44 @@ Primary references:
 - https://learn.microsoft.com/en-us/windows/win32/sbscs/application-manifests
 - https://learn.microsoft.com/en-us/windows/win32/secauthz/well-known-sids
 - https://learn.microsoft.com/en-us/windows/win32/fileio/reparse-points
+
+## dev.5 management and removal lifecycle
+
+The manager persists its verified own executable as BelkaAvatarCamCameraSetup.exe
+in the fixed protected native directory. camera-ownership.json binds exactly the
+broker, DLL and manager filenames, lengths and SHA-256 values. A component-only
+HKLM64 Uninstall entry named BelkaAvatarCamCamera displays "Belka 虛擬鏡頭元件"
+and points to this protected manager, never the portable application directory.
+Only its exact known values are accepted; foreign values/subkeys are preserved
+by refusal. The main portable application does not receive an ARP entry here.
+
+Removal validates all protected parents, ownership, the exact own CLSID/COM
+shape, the bounded receipt and every existing known file. It checks broker/DLL
+exclusive access before changing registration. It invokes only the verified
+protected broker with --uninstall, requires the exact successful receipt and
+checks registration is absent before deleting known payloads. It never kills
+meeting applications or traverses unknown directories/backups. Missing own files
+after a partial cleanup are tolerated only when COM registration is absent.
+The original dev.4 no-receipt baseline is accepted only through the embedded
+broker/DLL sizes and SHA-256 values; it does not require a preliminary repair.
+
+After payload cleanup, Windows MoveFileEx with DELAY_UNTIL_REBOOT is limited to
+the fixed verified pending marker, ownership receipt, zero-length protected lock
+and manager. The manager is scheduled last. An owned ARP entry is restored if
+scheduling fails, and a pending-reboot marker blocks installation/repair into
+paths awaiting deletion. The GUI explicitly requests a manual Windows restart
+for final management-file cleanup. It does not restart the system or execute
+a helper from user-writable Temp. Empty/unknown directories may remain.
+
+Lifecycle.cs contains the production ownership checks and an I/O-free removal
+transaction. LifecycleSelfTest.cs is compiled ONLY into a separate asInvoker
+test executable. Its 25 cases cover transaction ordering, refusal/preservation,
+worker failure, partial cleanup/retry, ARP recovery, actual receipt-policy
+negatives and the pinned legacy baseline. The production-only native registry,
+file deletion and reboot-scheduling host is absent from both the readonly
+verifier and test executable. Tests do not register/remove a camera, write the
+real filesystem/registry, launch processes, schedule a reboot or show a GUI.
+
+Local compilation, embedded resource binding, safe verifier and lifecycle mock
+tests have passed. Production GUI, actual install/remove/ARP behavior, occupied
+DLL handling and post-restart cleanup have NOT been run in this change.

@@ -52,8 +52,8 @@ namespace BelkaAvatarCam.BootstrapSetup {
                     if (actualSha != args[4]) throw new SetupFailure("setup_sha", "Whole Setup.exe SHA256 does not match the explicit trusted value.");
                     using (Bundle bundle = Bundle.Open(setup)) {
                         PackageManifest manifest = bundle.Manifest;
-                        if (manifest.version != "0.1.0-dev.4" || manifest.target != "win32-x64" || manifest.expandedBytes + ReserveBytes >= NewDataCap)
-                            throw new SetupFailure("proof_budget", "Proof accepts only dev.4 Windows x64 with new payload plus reserve strictly below 1 GB.");
+                        if (manifest.version != Policy.CurrentVersion || manifest.target != "win32-x64" || manifest.expandedBytes + ReserveBytes >= NewDataCap)
+                            throw new SetupFailure("proof_budget", "Proof accepts only dev.5 portable Windows x64 with new payload plus reserve strictly below 1 GB.");
                         long newDataUpperBound = manifest.expandedBytes + ReserveBytes;
                         if (new DriveInfo(Path.GetPathRoot(root)).AvailableFreeSpace < newDataUpperBound) throw new SetupFailure("proof_disk", "Insufficient free disk space for the bounded proof payload.");
                         string target = Policy.Under(root, "app"); string outcome = null;

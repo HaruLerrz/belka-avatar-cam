@@ -73,3 +73,7 @@ awesome-design-systems 已讀 catalog，並查閱 Apple HIG Keyboards／Accessib
 - awesome-design-md：技能、catalog、Raycast 分析的色彩角色、字體與表面層級。
 - awesome-design-systems：技能與 catalog 的 Apple／Fluent 項目；[Fluent Progress bar](https://fluent2.microsoft.design/components/web/react/core/progressbar/usage)、[Apple Progress indicators](https://developer.apple.com/design/human-interface-guidelines/progress-indicators.md)，採真實可量化進度、固定位置、狀態文字與取消操作，未引入其框架。
 - open-design：技能、catalog、Raycast DESIGN／tokens、frontend-design，以及 state-coverage、laws-of-ux、typography-hierarchy、typography。採空白／載入／失敗／可用／邊界狀態、保留輸入、一次一個主要操作與繁中 1.75 內文行高、零負字距。這是工具介面，原型範本及行銷 hero 不適用。
+
+## 7. dev.5 綠色版位置與移除
+
+沿用本對話已讀三份技能與 Raycast／Fluent／Apple／open-design 參照。資料位置選擇使用系統熟悉的路徑欄位與瀏覽，不新增自製檔案瀏覽器；捷徑預設不勾，一個主要「解壓縮」動作。實際完整路徑可讀、可複製，繁中說明不與操作爭搶層級。程式內將位置與移除放在收合區，長路徑可換行；模型與照片跟隨程式，Windows 鏡頭例外明確說明。這次不需要新品牌、外部字型或框架。

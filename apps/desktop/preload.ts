@@ -2,6 +2,7 @@ import {contextBridge,ipcRenderer} from 'electron';
 import type {Action,AvatarDocument,BelkaBridge,OutputSettings,OutputStatus,SetupSnapshot} from './shared.js';
 const listen=<T>(channel:string,listener:(value:T)=>void):(()=>void)=>{const handler=(_event:Electron.IpcRendererEvent,value:T):void=>listener(value);ipcRenderer.on(channel,handler);return()=>ipcRenderer.removeListener(channel,handler);};
 const api:BelkaBridge={
+ storageLocation:()=>ipcRenderer.invoke('storage:location'),openStorageFolder:target=>ipcRenderer.invoke('storage:open-folder',target),manageCamera:()=>ipcRenderer.invoke('setup:manage'),
  componentStatus:()=>ipcRenderer.invoke('components:status'),installComponents:()=>ipcRenderer.invoke('components:install'),cancelComponents:()=>ipcRenderer.invoke('components:cancel'),onComponentProgress:listener=>listen('components:progress',listener),
  environment:()=>ipcRenderer.invoke('environment'),clock:()=>ipcRenderer.invoke('clock'),restoreAvatar:()=>ipcRenderer.invoke('avatar:restore'),
  prepareMotion:input=>ipcRenderer.invoke('motion:prepare',input),cancelMotion:()=>ipcRenderer.invoke('motion:cancel'),onMotionProgress:listener=>listen('motion:progress',listener),importMotionPackage:()=>ipcRenderer.invoke('motion:import'),exportMotionPackage:()=>ipcRenderer.invoke('motion:export'),

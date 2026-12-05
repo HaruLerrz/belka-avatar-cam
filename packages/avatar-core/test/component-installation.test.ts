@@ -3,7 +3,7 @@ import { EventEmitter } from 'node:events';
 import { PassThrough } from 'node:stream';
 import { createHash } from 'node:crypto';
 import { watch } from 'node:fs';
-import { mkdtemp, mkdir, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, readdir, rename, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, dirname, isAbsolute, join, relative } from 'node:path';
 import { gzipSync } from 'node:zlib';
@@ -55,6 +55,25 @@ test('small mocked install reveals exact plan, publishes only complete runtime, 
  const f=await fixture();t.after(()=>cleanup(f.root));const service=createComponentInstallation(f.config),plan=await service.plan();assert.equal(plan.downloadBytes,f.manifest.sizes.downloadBytes);assert.equal(plan.expandedBytes,2048);assert.equal(plan.peakDiskBytes,100000);assert.equal(plan.sources.length,6);assert.equal((await service.installedReady()).ready,false);
  const phases:string[]=[];const paths=await service.install({onProgress:value=>phases.push(value.phase)});assert.equal(paths.modelsReceipt,join(paths.root,'models-receipt.json'));assert(paths.root.startsWith(join(f.components,'runtime-')));assert.equal((await service.installedReady()).origin,'installed');assert(phases.includes('bootstrap-validation')&&phases.includes('fixture-running')&&phases.includes('ready'));assert.deepEqual(f.counts(),{downloads:1,spawned:1});
  assert.equal((await service.install()).root,paths.root);assert.deepEqual(f.counts(),{downloads:1,spawned:1});await rm(join(paths.root,'models/liveportrait/base_models/motion_extractor.pth'));assert.equal((await service.installedReady()).ready,false);assert.equal((await service.install()).root,paths.root);assert.equal((await service.installedReady()).ready,true);assert.deepEqual(f.counts(),{downloads:2,spawned:2});
+});
+
+test('installed CPU components survive moving their entire folder and reuse every model without another download or worker',async t=>{
+ const f=await fixture();t.after(()=>cleanup(f.root));const service=createComponentInstallation(f.config),original=await service.install();
+ assert(f.children.length>0&&f.children.every(child=>child.closed),'all installer workers must be closed before the move');
+ const before=f.counts(),pointer=await readFile(join(f.components,'CURRENT.json')),movedComponents=join(f.root,'moved-components');
+ const destination=relative(f.root,movedComponents);assert(destination==='moved-components'&&!isAbsolute(destination)&&!destination.startsWith('..'),'move stays inside this exact fixture');
+ await rename(f.components,movedComponents);
+ const relocated=createComponentInstallation({...f.config,componentsRoot:movedComponents}),status=await relocated.installedReady();
+ assert.equal(status.ready,true);assert.equal(status.origin,'installed');assert(status.paths);
+ const reused=await relocated.install();assert.deepEqual(reused,status.paths);assert.equal(reused.root,join(movedComponents,basename(original.root)));
+ for(const [name,value]of Object.entries(reused)){
+  assert.equal(value,join(movedComponents,relative(f.components,original[name as keyof typeof original]!)),name+' must be derived from the new root');
+  const within=relative(movedComponents,value);assert(within&&!within.startsWith('..')&&!isAbsolute(within),name+' must stay inside moved components');
+ }
+ assert.deepEqual(await readFile(join(movedComponents,'CURRENT.json')),pointer,'the relative current pointer needs no rewrite');
+ const models=[...f.payload].filter(([name])=>name.endsWith('.pth'));assert.equal(models.length,5);
+ for(const[name,bytes]of models)assert.deepEqual(await readFile(join(reused.root,name)),bytes,'model fixture bytes survived: '+name);
+ assert.equal((await relocated.installedReady()).ready,true);assert.deepEqual(f.counts(),before,'relocation must add zero downloads and zero worker spawns');assert.deepEqual(before,{downloads:1,spawned:1});
 });
 
 test('factory and status tolerate a missing packaged manifest without starting any worker',async t=>{
