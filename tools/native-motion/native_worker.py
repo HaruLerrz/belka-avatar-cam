@@ -1,0 +1,237 @@
+"""Native720p patch-atlas worker. No camera/UI/network/download or base-bank dependency."""
+from __future__ import annotations
+import argparse,contextlib,datetime,hashlib,json,math,os,re,shutil,stat,sys,time,traceback,zipfile
+from pathlib import Path
+sys.dont_write_bytecode=True
+MODULE_ROOT=Path(os.path.abspath(__file__)).parent
+NATIVE_MATH_SHA256='96b84453872e8136fa5b0ec7ec459641c22ec215c17243ea5ae89572c5eb12ef'
+CORE_PINS={'bank.py':'9e45cabd0597f1f0eaf183b5a8bfcf13ce1fde0d44c95da79815d77ed56cc098','bank_math.py':'b54192edc1a00f9c0e0870804df7436e7ad99bcf6de5e210f131cafc7ba94d27','neutral_math.py':'5c1c140fbcd4e0e56cf7eafe584abfc10dc54377eeaafd37d08f75a435ad8adc','proof.py':'a92bb09fed64eda98c2d7c47ffa516c506c4fdca9254483263110c1e70eba781','render_core.py':'6bc77b62a33642fbf9a7ce4b3764b9e102570977e99ac6aab62588a818384001'}
+
+def normal(path):
+ p=Path(os.path.abspath(path))
+ for q in [*reversed(p.parents),p]:
+  try:s=q.lstat()
+  except FileNotFoundError:continue
+  if stat.S_ISLNK(s.st_mode) or getattr(s,'st_file_attributes',0)&0x400:raise ValueError('Reparse path refused')
+ return p
+
+def within(root,path):
+ root,path=normal(root),normal(path)
+ if path==root or not path.is_relative_to(root):raise ValueError('Path must stay within owned root')
+ return path
+
+def sha(file):
+ h=hashlib.sha256()
+ with Path(file).open('rb') as f:
+  while b:=f.read(1024*1024):h.update(b)
+ return h.hexdigest()
+
+def emit(event,**values):print(json.dumps(dict(event=event,**values),ensure_ascii=False,allow_nan=False),flush=True)
+def write_json(path,value):
+ pending=path.with_name(path.name+'.pending');pending.write_text(json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf8');os.replace(pending,path)
+def rgba_hash(image):return hashlib.sha256(image.convert('RGBA').tobytes()).hexdigest()
+
+def validate_source_binding(source_id,source_sha256):
+ if not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}',source_id) or not re.fullmatch(r'[0-9a-f]{64}',source_sha256):raise ValueError('Invalid bound native source identifier')
+
+def load_math():
+ file=normal(MODULE_ROOT/'native_math.py')
+ if sha(file)!=NATIVE_MATH_SHA256:raise ValueError('Fixed native math SHA differs')
+ sys.path.insert(0,str(MODULE_ROOT));import native_math
+ return native_math
+
+def select_neutral_anchor(source,neural,mode='neural'):
+ if source.size!=neural.size:raise ValueError('Native anchor dimensions differ')
+ if mode not in ('source','neural'):raise ValueError('Unknown native anchor')
+ return neural if mode=='neural' else source
+
+def changed_region(neutral,frames):
+ import numpy as np
+ base=np.asarray(neutral.convert('RGBA'));changed=np.zeros(base.shape[:2],dtype=bool)
+ for frame in frames:
+  if frame.size!=neutral.size:raise ValueError('Native frame dimensions differ')
+  changed|=np.any(np.asarray(frame.convert('RGBA'))!=base,axis=2)
+ ys,xs=np.nonzero(changed)
+ if not len(xs):raise ValueError('Native clip has no actual changed pixels')
+ # Even bounds avoid row/pixel ambiguity in downstream native pipelines.
+ x0=int(xs.min())//2*2;y0=int(ys.min())//2*2
+ x1=min(neutral.width,(int(xs.max())+2)//2*2);y1=min(neutral.height,(int(ys.max())+2)//2*2)
+ return dict(x=x0,y=y0,width=x1-x0,height=y1-y0)
+
+def crop_region(image,region):
+ x,y,w,h=(region[k] for k in ('x','y','width','height'))
+ return image.crop((x,y,x+w,y+h)).convert('RGBA')
+
+def pack_clip(out,name,frames,fps,neutral,limits):
+ from PIL import Image
+ if rgba_hash(frames[0])!=rgba_hash(neutral) or rgba_hash(frames[-1])!=rgba_hash(neutral):raise ValueError('Native clip endpoints must be exact neutral')
+ region=changed_region(neutral,frames);anchor=crop_region(neutral,region);count=len(frames)
+ columns=min(count,max(1,math.ceil(math.sqrt(count))));rows=math.ceil(count/columns)
+ aw,ah=columns*region['width'],rows*region['height'];decoded=aw*ah*4
+ if max(aw,ah)>16384 or aw*ah>limits.ATLAS_PIXELS_LIMIT:raise ValueError('Native atlas pixel bound exceeded')
+ atlas=Image.new('RGBA',(aw,ah))
+ for i in range(columns*rows):atlas.paste(crop_region(frames[i],region) if i<count else anchor,((i%columns)*region['width'],(i//columns)*region['height']))
+ digest=rgba_hash(anchor)
+ for i in [0,*range(count-1,columns*rows)]:
+  x=(i%columns)*region['width'];y=(i//columns)*region['height']
+  if rgba_hash(atlas.crop((x,y,x+region['width'],y+region['height'])))!=digest:raise ValueError('Native endpoint/padding crop differs')
+ file=out/(name+'.png');atlas.save(file)
+ if file.stat().st_size>limits.PNG_BYTES_LIMIT:raise ValueError('Native encoded PNG byte bound exceeded')
+ return {'id':name,'file':file.name,'sha256':sha(file),'frame_count':count,'fps':fps,'columns':columns,'rows':rows,'region':region,'neutral_frame_sha256':digest},decoded
+
+def local_masks(renderer):
+ from PIL import Image,ImageDraw,ImageFilter
+ sx,sy,cw,ch=renderer.geometry['outputViewport']
+ def point(index):
+  x,y=renderer.points[index];return ((x-sx)*1280/cw,(y-sy)*720/ch)
+ eyes=Image.new('L',(1280,720));draw=ImageDraw.Draw(eyes);boxes=[]
+ for a,b,t,d in ((33,133,159,145),(263,362,386,374)):
+  left,right,top,bottom=map(point,(a,b,t,d));w=math.dist(left,right);cx=(left[0]+right[0])/2;cy=(top[1]+bottom[1])/2
+  box=(max(0,int(cx-w*.78)),max(0,int(cy-w*.33)),min(1280,int(cx+w*.78)+1),min(720,int(cy+w*.33)+1))
+  if box[2]-box[0]<12 or box[3]-box[1]<8:raise ValueError('Native eye ROI too small')
+  draw.ellipse(box,fill=255);boxes.append(list(box))
+ eyes=eyes.filter(ImageFilter.GaussianBlur(1.6))
+ l,r,u,d=map(point,(61,291,13,14));w=math.dist(l,r);cx=(l[0]+r[0])/2;cy=(u[1]+d[1])/2
+ box=(max(0,int(cx-w*.90)),max(0,int(cy-w*.36)),min(1280,int(cx+w*.90)+1),min(720,int(cy+w*.76)+1))
+ if box[2]-box[0]<20 or box[3]-box[1]<12:raise ValueError('Native mouth ROI too small')
+ mouth=Image.new('L',(1280,720));ImageDraw.Draw(mouth).ellipse(box,fill=255);mouth=mouth.filter(ImageFilter.GaussianBlur(2.))
+ return eyes,mouth,{'eyeRegions':boxes,'mouthLowerFaceRegion':list(box),'eyeFeatherSigma':1.6,'mouthFeatherSigma':2.}
+
+def composite_local(neural,neutral,mask):
+ from PIL import Image
+ import numpy as np
+ result=Image.composite(neural,neutral,mask).convert('RGBA')
+ a,b,w=np.asarray(result),np.asarray(neutral),np.asarray(mask)
+ if np.any(a[w==0]!=b[w==0]):raise ValueError('Local neural patch changed outside mask')
+ return result
+
+def contact(out,items):
+ from PIL import Image,ImageDraw
+ cols=3;rows=math.ceil(len(items)/cols);sheet=Image.new('RGB',(cols*640,rows*386),'#171919');draw=ImageDraw.Draw(sheet)
+ for i,(label,frame) in enumerate(items):
+  x=(i%cols)*640;y=(i//cols)*386;draw.text((x+8,y+6),label,fill='white');sheet.paste(frame.convert('RGB').resize((640,360),Image.Resampling.LANCZOS),(x,y+26))
+ sheet.save(out/'proof-contact.png')
+
+def main():
+ ap=argparse.ArgumentParser(description=__doc__)
+ for key in ('core-root','source-root','source-receipt','models-root','models-receipt','input-root','image','landmarks','output-root','output'):ap.add_argument('--'+key,type=Path,required=True)
+ ap.add_argument('--source-id',required=True);ap.add_argument('--source-sha256',required=True);ap.add_argument('--device',choices=('cpu','cuda'),required=True)
+ ap.add_argument('--threads',type=int,default=4);ap.add_argument('--phase',choices=('proof','generate'),default='generate');ap.add_argument('--neutral-anchor',choices=('source','neural'),default='neural')
+ args=ap.parse_args();out=None;e=None;started=time.perf_counter()
+ try:
+  limits=load_math()
+  validate_source_binding(args.source_id,args.source_sha256)
+  if not 1<=args.threads<=16:raise ValueError('Invalid native thread count')
+  core=normal(args.core_root)
+  for name,digest in CORE_PINS.items():
+   if sha(normal(core/name))!=digest:raise ValueError('Verified runtime core changed: '+name)
+  image,landmarks=within(args.input_root,args.image),within(args.input_root,args.landmarks)
+  if image.stat().st_size>20*1024*1024 or landmarks.stat().st_size>512*1024:raise ValueError('Native input byte bound exceeded')
+  if sha(image)!=args.source_sha256:raise ValueError('Native source SHA differs')
+  out=within(args.output_root,args.output)
+  if out.exists():raise ValueError('Fresh native output directory required')
+  out.mkdir(parents=True,exist_ok=False)
+  e={'schemaVersion':1,'status':'running','phase':args.phase,'recipeVersion':limits.RECIPE_VERSION,'pid':os.getpid(),'sourceId':args.source_id,'sourceSha256':args.source_sha256,'startedUtc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'neutralAnchor':args.neutral_anchor,'actions':{'GUIOpened':False,'cameraOpened':False,'microphoneOpened':False,'networkUsed':False,'runtimeModified':False,'baseBankUsed':False},'corePins':CORE_PINS,'frames':[],'qualityAcceptance':'PENDING human review; model appearance/teeth are not guaranteed by format checks'}
+  write_json(out/'evidence.json',e)
+  # Deny sockets before model/source imports. No child processes or download helpers exist here.
+  def audit(event,values):
+   if event=='socket.connect':raise RuntimeError('Native worker refuses network connections')
+  sys.addaudithook(audit)
+  sys.path.insert(0,str(core));from render_core import HumanRenderer
+  from PIL import Image
+  emit('progress',stage='initializing',message='正在準備原生720p照片特徵…',progress=0.)
+  class NativeRenderer(HumanRenderer):
+   def initialize_lips(self):
+    self.lip_baseline=float(self.ratios['lipGapRatio'])
+    with self.torch.inference_mode():
+     ratio=self.torch.tensor([[self.lip_baseline,self.lip_baseline]],dtype=self.torch.float32,device=self.wrapper.device)
+     self.neutral_lip_delta=self.wrapper.retarget_lip(self.source_kp,ratio)
+   def native_from_full(self,full):
+    sx,sy,cw,ch=self.geometry['outputViewport']
+    if tuple(full.shape[:2])==(720,1280) and [sx,sy,cw,ch]==[0,0,1280,720]:return Image.fromarray(full).convert('RGBA')
+    return Image.fromarray(full).transform((1280,720),Image.Transform.EXTENT,(sx,sy,sx+cw,sy+ch),resample=Image.Resampling.BICUBIC).convert('RGBA')
+   def native(self,p,lip_target=None):
+    if any(p.get(k,0)!=0 for k in ('smile','wink','eyebrow')):raise ValueError('Native expression control forbidden')
+    torch,info=self.torch,self.info;before=time.perf_counter()
+    with torch.inference_mode():
+     rotation=self.rotation(info['pitch']+p.get('pitchDegrees',0),info['yaw']+p.get('yawDegrees',0),info['roll']+p.get('rollDegrees',0))
+     delta=info['exp'].clone();gx,gy=p.get('eyeballX',0),p.get('eyeballY',0)
+     if abs(gx)>14 or gy!=0:raise ValueError('Native gaze control exceeds bound')
+     delta[0,11,0]+=gx*(.0007 if gx>0 else .001);delta[0,15,0]+=gx*(.001 if gx>0 else .0007)
+     driven=info['scale'][...,None]*(info['kp']@rotation+delta)+info['t'][:,None,:]
+     closure=float(p.get('eyeClosure',0))
+     if not 0<=closure<=1:raise ValueError('Native eye closure exceeds bound')
+     if closure>0:
+      left,right=self.ratios['eyeRatios'];target=self.ratios['targetOpenEyeRatio']*(1-closure)
+      ratio=torch.tensor([[left,right,target]],dtype=torch.float32,device=self.wrapper.device);driven=driven+self.wrapper.retarget_eye(self.source_kp,ratio)
+     if lip_target is not None:
+      if any(p.get(k,0)!=0 for k in ('pitchDegrees','yawDegrees','rollDegrees','eyeballX','eyeballY','eyeClosure')) or not self.lip_baseline<=lip_target<=limits.photo_lip_peak(self.lip_baseline):raise ValueError('Native speaking must be local, neutral and photo bounded')
+      ratio=torch.tensor([[self.lip_baseline,lip_target]],dtype=torch.float32,device=self.wrapper.device)
+      driven=driven+self.wrapper.retarget_lip(self.source_kp,ratio)-self.neutral_lip_delta
+     driven=self.wrapper.stitching(self.source_kp,driven)
+     raw=self.wrapper.parse_output(self.wrapper.warp_decode(self.feature,self.source_kp,driven)['out'])[0]
+    if self.device=='cuda':torch.cuda.synchronize()
+    if raw.shape!=(512,512,3) or float(raw.mean())<3:raise ValueError('Invalid native raw512 result')
+    full=self.paste_back(raw,self.inverse,self.original,self.mask_orig);output=self.native_from_full(full);self.render_calls+=1
+    return output,Image.fromarray(raw),{'renderSeconds':time.perf_counter()-before,'rawNeuralSize':[512,512],'nativeFromOriginalPasteBack':True,'resized320Used':False,'lipTargetRatio':lip_target}
+  with contextlib.redirect_stdout(sys.stderr):
+   renderer=NativeRenderer(normal(args.source_root),normal(args.source_receipt),normal(args.models_root),normal(args.models_receipt),image,landmarks,args.source_sha256,args.device,args.threads);renderer.initialize_lips()
+  original=renderer.native_from_full(renderer.original)
+  with contextlib.redirect_stdout(sys.stderr):neural_neutral,neutral_raw,details=renderer.native(limits.zero())
+  neutral=select_neutral_anchor(original,neural_neutral,args.neutral_anchor)
+  original.save(out/'source-anchor-1280.png');neural_neutral.save(out/'neural-neutral-1280.png');neutral_raw.save(out/'neutral-raw512.png');neutral.save(out/'neutral.png')
+  eyes,mouth,regions=local_masks(renderer);eyes.save(out/'eye-mask.png');mouth.save(out/'mouth-mask.png')
+  e.update(maskRegions=regions,fullNeutralRgbaSha256=rgba_hash(neutral),sourceAnchorRgbaSha256=rgba_hash(original),neuralNeutralRgbaSha256=rgba_hash(neural_neutral),sourceCanonicalSize=list(renderer.source.size),nativePipeline='raw512 -> original-size paste_back -> original viewport1280x720; no320 intermediate',mouthPolicy={'sourceLipRatio':renderer.lip_baseline,'peakTargetRatio':limits.photo_lip_peak(renderer.lip_baseline),'cap':limits.PHOTO_PEAK_CAP,'delta':limits.PHOTO_PEAK_DELTA,'noAutomaticHeadEyeBlink':True,'manualTeethTextureOrPainting':False,'neuralAppearanceRequiresReview':True})
+  def render(p,kind,lip_target=None):
+   with contextlib.redirect_stdout(sys.stderr):frame,raw,diag=renderer.native(p,lip_target)
+   if kind=='eye':frame=composite_local(frame,neutral,eyes)
+   elif kind=='mouth':frame=composite_local(frame,neutral,mouth)
+   e['frames'].append(dict(kind=kind,control=p,**diag));return frame,raw
+  if args.phase=='proof':
+   items=[('SOURCE anchor original1280',original),('NEURAL neutral1280',neural_neutral)];specs=[]
+   for name,control,kind in [('subject-left-peak',limits.action_controls('look-left',8),'head'),('subject-right-peak',limits.action_controls('look-right',8),'head'),('nod-peak',limits.action_controls('nod',8),'head'),('eye-closed',limits.idle_controls(1),'eye'),('eye-half-0531',limits.idle_controls(2),'eye'),('small-pose-a',limits.idle_controls(3),'head'),('small-pose-b',limits.idle_controls(4),'head')]:specs.append((name,control,kind,None))
+   baseline=renderer.lip_baseline;peak=limits.photo_lip_peak(baseline)
+   for name,target in [('mouth-mid',baseline+(peak-baseline)*.5),('mouth-peak',peak)]:specs.append((name,limits.zero(),'mouth',target))
+   for i,(name,p,kind,target) in enumerate(specs):
+    frame,raw=render(p,kind,target);frame.save(out/(name+'.png'));raw.save(out/(name+'-raw512.png'));items.append((name,frame));e['frames'][-1]['file']=name+'.png'
+    emit('progress',stage='proof',message='正在檢查原生方向、眼皮與局部嘴型…',progress=.10+.85*(i+1)/len(specs),frame=i,total=len(specs),completed=i+1)
+   contact(out,items);e['status']='proof-generated-awaiting-visual-review'
+  else:
+   decoded=renderer.source.width*renderer.source.height*4+1280*720*4;clips=[];curves={}
+   import numpy as np
+   original_pixels=np.asarray(original);source_changes=np.any(np.asarray(neutral)!=original_pixels,axis=2)
+   clip_specs=[('idle',limits.IDLE_FRAMES,limits.IDLE_FPS),('nod',limits.ACTION_FRAMES,limits.ACTION_FPS),('look-left',limits.ACTION_FRAMES,limits.ACTION_FPS),('look-right',limits.ACTION_FRAMES,limits.ACTION_FPS),('speaking',limits.SPEAKING_FRAMES,limits.SPEAKING_FPS)]
+   total=sum(count for _,count,_ in clip_specs);completed=0
+   for name,count,fps in clip_specs:
+    frames=[];curve=[]
+    for i in range(count):
+     p=limits.idle_controls(i) if name=='idle' else limits.speaking_controls(i,args.source_sha256,renderer.lip_baseline) if name=='speaking' else limits.action_controls(name,i)
+     if i in (0,count-1):frame=neutral.copy()
+     else:
+      kind='eye' if name=='idle' and i in (1,2) else 'mouth' if name=='speaking' else 'head'
+      frame,_=render(p,kind,p['lipTargetRatio'] if name=='speaking' else None)
+     source_changes|=np.any(np.asarray(frame)!=original_pixels,axis=2)
+     frames.append(frame);curve.append(p);completed+=1
+     emit('progress',stage='rendering',message='正在製作原生720p局部動態…',progress=.05+.85*completed/total,clip=name,frame=i,total=total,completed=completed)
+    clip,clip_decoded=pack_clip(out,name,frames,fps,neutral,limits);decoded+=clip_decoded
+    if decoded>limits.DECODED_LIMIT:raise ValueError('Native complete decoded budget exceeds96MiB')
+    clips.append(clip);curves[name]=curve
+   shutil.copyfile(image,out/'source.png')
+   from neutral_math import SOURCE_REVISION
+   manifest={'schema_version':'1.0.0','kind':'belka-motion-bundle','source':{'source_id':args.source_id,'source_sha256':args.source_sha256,'canonical':{'width':renderer.source.width,'height':renderer.source.height}},'frame':{'width':1280,'height':720},'neutral_frame_sha256':rgba_hash(neutral),'composition':{'mode':'native-patches-v1','neutral':{'file':'neutral.png','sha256':sha(out/'neutral.png')},'direction_semantics':'subject-relative'},'preparation':{'engine':'LivePortrait','source_revision':SOURCE_REVISION,'model_manifest_sha256':renderer.model_manifest_sha256,'recipe_version':limits.RECIPE_VERSION},'clips':clips}
+   write_json(out/'motion.json',manifest);write_json(out/'controls.json',curves)
+   names=['motion.json','source.png','neutral.png','idle.png','nod.png','look-left.png','look-right.png','speaking.png'];pack=out/'motion.zip'
+   with zipfile.ZipFile(pack,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+    for name in names:z.write(out/name,name)
+   if pack.stat().st_size>32*1024*1024:raise ValueError('Native ZIP encoded byte bound exceeded')
+   with zipfile.ZipFile(pack) as z:
+    if set(z.namelist())!=set(names) or len(z.namelist())!=8 or z.testzip() is not None:raise ValueError('Native ZIP contents invalid')
+   ys,xs=np.nonzero(source_changes);source_bbox=[int(xs.min()),int(ys.min()),int(xs.max())+1,int(ys.max())+1] if len(xs) else None
+   e['sourcePixelPreservation']={'actualUnionChangedBBox':source_bbox,'changedPixelCount':int(np.count_nonzero(source_changes)),'totalPixelCount':1280*720,'allPixelsOutsideBBoxExactOriginal':True,'meaning':'Measured union across neutral and every generated frame; bounds include source-to-neural reconstruction. Not a semantic background detector.'}
+   e.update(status='generated-awaiting-visual-review',decodedRGBABytes=decoded,package={'path':str(pack),'bytes':pack.stat().st_size,'sha256':sha(pack),'members':names},clips=clips,neutralEndpointsAndPaddingVerified=True)
+  e.update(totalProcessSeconds=time.perf_counter()-started,finishedUtc=datetime.datetime.now(datetime.timezone.utc).isoformat(),preparation=renderer.provenance(),workerInputs=[{'name':f,'sha256':sha(MODULE_ROOT/f)} for f in ('native_worker.py','native_math.py')]);write_json(out/'evidence.json',e)
+  emit('complete',packPath=str(out/'motion.zip') if args.phase=='generate' else None,evidencePath=str(out/'evidence.json'),sourceId=args.source_id,sourceSha256=args.source_sha256,manifestPath=str(out/'motion.json') if args.phase=='generate' else None);return 0
+ except BaseException as error:
+  if out is not None and e is not None:e.update(status='failed',error={'type':type(error).__name__,'message':str(error),'traceback':traceback.format_exc()});write_json(out/'evidence.json',e)
+  print(traceback.format_exc(),file=sys.stderr);emit('failed',code=type(error).__name__,message=str(error));return 1
+if __name__=='__main__':raise SystemExit(main())
