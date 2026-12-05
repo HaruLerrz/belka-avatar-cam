@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "recordedUtc": "2026-12-05T00:13:17.027627+00:00",
+  "applicationSourceCommit": "d049a55b4b8a0130fbfe90c061388a8f59b4b667",
+  "setup": {
+    "file": "Belka-Avatar-Cam-0.1.0-dev.4-20261204T235424Z-win32-x64-Setup.exe",
+    "bytes": 195029214,
+    "sha256": "af4115e8df5b0741137525172db164aec7d673dbfc2aa9b92b89c7782dfa73f0",
+    "signed": false,
+    "appExpandedBytes": 433223455
+  },
+  "firstUse": {
+    "downloadBytes": 789711373,
+    "installedPayloadBytes": 1395437567,
+    "peakDiskUpperBoundBytes": 2189343244,
+    "manifestSha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+    "training": false,
+    "requiresNvidia": false,
+    "paidApi": false
+  },
+  "verification": {
+    "nodeTests": {
+      "pass": 139,
+      "fail": 0,
+      "skip": 0
+    },
+    "uiMockBoundary": {
+      "pass": 42,
+      "fail": 0
+    },
+    "actualSourcePhotoProduct": {
+      "pass": 12,
+      "fail": 0
+    },
+    "actualPackagedColdStart": {
+      "pass": 7,
+      "fail": 0
+    },
+    "actualSfxInstallFiles": 317,
+    "sfxFixtures": {
+      "pass": 20,
+      "fail": 0
+    },
+    "cpuBank": {
+      "frames": 196,
+      "clips": 4,
+      "device": "cpu",
+      "processSeconds": 1393.804803299994,
+      "peakWorkingSetBytes": 1768951808,
+      "zipBytes": 8529630,
+      "zipSha256": "72caa587c2ee0ec1d6ccb972abea0181be8c3d6d4d0c356a09f45b1f922a4fcd"
+    },
+    "actualRenderer": {
+      "pass": 280,
+      "fail": 0,
+      "rates": [
+        4,
+        8
+      ],
+      "softwareDecoded": true,
+      "maxRgbDifferenceVsAcceptedB": 2
+    },
+    "networkFull790MBRedownloadTested": false,
+    "publicUrlMetadataEntries": 24,
+    "newWebex": false,
+    "newOsCameraConsumer": false,
+    "macPackage": false
+  },
+  "cleanup": {
+    "retiredStageRuntimeAndZipBytes": 4160447017,
+    "retiredFiles": 25232,
+    "retiredEmptyDirectories": 2916,
+    "additionalFullproofAndBadSetupBytes": 628301734,
+    "finalIntermediateZipRemovedBytes": 194932678,
+    "firstIntermediateZipRemovedBytes": 194931691,
+    "releaseBytes": 195032201,
+    "releaseFiles": [
+      {
+        "name": "Belka-Avatar-Cam-0.1.0-dev.4-20261204T235424Z-win32-x64-Setup.exe",
+        "bytes": 195029214
+      },
+      {
+        "name": "Belka-Avatar-Cam-0.1.0-dev.4-20261204T235424Z-win32-x64-Setup.exe.sha256",
+        "bytes": 133
+      },
+      {
+        "name": "Belka-Avatar-Cam-0.1.0-dev.4-20261204T235424Z-win32-x64-Setup.receipt.json",
+        "bytes": 1881
+      },
+      {
+        "name": "開始使用.txt",
+        "bytes": 973
+      }
+    ],
+    "privateWorkpackIncluded": false,
+    "metadataArchived": true,
+    "originalRuntimeAndModelCachePreserved": true
+  },
+  "cloudReleasePublished": false,
+  "ciDispatched": false,
+  "pullRequestDraft": true,
+  "rawLocalEvidence": "See docs/verification-dev4-bootstrap.md for per-layer evidence and limitations"
+}
