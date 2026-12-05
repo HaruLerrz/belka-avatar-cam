@@ -117,7 +117,10 @@
           "const": "lp-look-control-v1"
         },
         "speaking_version": {
-          "const": "lp-speaking-shapes-v2"
+          "enum": [
+            "lp-speaking-shapes-v2",
+            "lp-speaking-motion-v3"
+          ]
         },
         "look_gaze_version": {
           "const": "lp-look-camera-v1"

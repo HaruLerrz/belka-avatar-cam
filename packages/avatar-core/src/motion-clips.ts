@@ -5,7 +5,8 @@ export const MOTION_CLIP_IDS=[...BASE_MOTION_CLIP_IDS,'look-control','look-camer
 export type RequiredMotionClipId=typeof REQUIRED_MOTION_CLIP_IDS[number];
 export type MotionClipId=typeof MOTION_CLIP_IDS[number];
 export function hasSpeaking(bundle:{readonly manifest:{readonly clips:readonly {readonly id:string}[]}}):boolean{return bundle.manifest.clips.some(clip=>clip.id==='speaking');}
-export const SPEAKING_VERSION='lp-speaking-shapes-v2' as const;
+export const LEGACY_SPEAKING_VERSION='lp-speaking-shapes-v2' as const;
+export const SPEAKING_VERSION='lp-speaking-motion-v3' as const;
 export const LOOK_CONTROL_VERSION='lp-look-control-v1' as const;
 export const LOOK_CAMERA_VERSION='lp-look-camera-v1' as const;
 export const BODY_LEAN_VERSION='body-lean-v1' as const;
@@ -61,13 +62,13 @@ function bodyMetadata(m:CameraMotionLike['manifest']):boolean {
 }
 /** Bounded local 2D person-layer assets, never proof of hidden anatomy or scene recovery. */
 export function hasBodyLean(bundle:CameraMotionLike):boolean{return hasCurrentCameraMotion(bundle)&&bodyMetadata(bundle.manifest);}
-function currentSpeakingShape(m:CameraMotionLike['manifest']):boolean {const clips=m.clips.filter(c=>c.id==='speaking'),c=clips[0];return m.preparation.speaking_version===SPEAKING_VERSION&&clips.length===1&&Boolean(c&&c.frame_count===49&&c.fps===12&&c.columns===7&&c.rows===7&&regionHash(c));}
+function speakingShape(m:CameraMotionLike['manifest'],currentOnly=false):boolean {const clips=m.clips.filter(c=>c.id==='speaking'),c=clips[0];return (m.preparation.speaking_version===SPEAKING_VERSION||!currentOnly&&m.preparation.speaking_version===LEGACY_SPEAKING_VERSION)&&clips.length===1&&Boolean(c&&c.frame_count===49&&c.fps===12&&c.columns===7&&c.rows===7&&regionHash(c));}
 /** Only identifies the optional photo-relative speech shape revision; never claims lip sync or realism. */
-export function hasCurrentSpeaking(bundle:CameraMotionLike):boolean{return hasCurrentCameraMotion(bundle)&&currentSpeakingShape(bundle.manifest);}
+export function hasCurrentSpeaking(bundle:CameraMotionLike):boolean{return hasCurrentCameraMotion(bundle)&&speakingShape(bundle.manifest,true);}
 export function hasCurrentCameraMotion(bundle:CameraMotionLike):boolean {
  const m=bundle.manifest;if(!nativeV5(m)||![5,6,7].includes(m.clips.length))return false;
  if(m.body_lean!==undefined&&!bodyMetadata(m))return false;
- if(m.preparation.speaking_version!==undefined&&!currentSpeakingShape(m))return false;
+ if(m.preparation.speaking_version!==undefined&&!speakingShape(m))return false;
  if(m.clips.length>=6?!hasLookControl(bundle):m.preparation.look_control_version!==undefined||m.look_control!==undefined)return false;
  const gaze=m.preparation.look_gaze_version!==undefined||m.look_camera!==undefined||m.clips.some(c=>c.id==='look-camera');
  if(gaze?!hasCameraGaze(bundle):m.clips.length===7)return false;

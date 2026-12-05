@@ -2,7 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {zipSync,strToU8} from 'fflate';
 import {attachSpeakingBundle,attachLookControlBundle,importMotionBundle,motionBundleFiles,MotionBundleError,MOTION_BUNDLE_LIMITS} from '../src/motion-bundle.js';
-import {hasCurrentCameraMotion,hasCurrentSpeaking,hasLookControl,SPEAKING_VERSION} from '../src/motion-clips.js';
+import {createClipPlayer} from '../src/clip-player.js';
+import {attachLookCameraBundle} from '../src/motion-bundle.js';
+import {lookCameraFixture} from './motion-look-camera-fixtures.js';
+import {hasCurrentCameraMotion,hasCurrentSpeaking,hasLookControl,SPEAKING_VERSION,LEGACY_SPEAKING_VERSION} from '../src/motion-clips.js';
 import {speakingAddonFixture} from './motion-speaking-fixtures.js';
 import {cropPixels} from './motion-native-fixtures.js';
 import {hash} from './motion-bundle-fixtures.js';
@@ -50,3 +53,10 @@ test('replacement still revalidates unrelated base PNG bytes and rejects a legac
  const f=speakingAddonFixture();f.base.atlases.idle.png[40]=f.base.atlases.idle.png[40]!^1;assert.throws(()=>attachSpeakingBundle(f.base,f.files(),f.decode),/雜湊|鎖定|PNG/);
  const old=speakingAddonFixture();(old.base.manifest.preparation as any).recipe_version='lp-native-camera-v4';assert.throws(()=>attachSpeakingBundle(old.base,old.files(),old.decode),/原生 v5/);
 });
+test('full v2 speech banks restore and play while only the known v3 revision is current',()=>{
+ const f=speakingAddonFixture(true),fresh=attachSpeakingBundle(f.base,f.files(),f.decode),files=motionBundleFiles(fresh),oldManifest=structuredClone(fresh.manifest);(oldManifest.preparation as any).speaking_version=LEGACY_SPEAKING_VERSION;files[0]={name:'motion.json',bytes:strToU8(JSON.stringify(oldManifest))};const old=importMotionBundle(files,{decodePng:f.decode});
+ assert.equal(SPEAKING_VERSION,'lp-speaking-motion-v3');assert.equal(LEGACY_SPEAKING_VERSION,'lp-speaking-shapes-v2');assert(hasCurrentCameraMotion(old)&&!hasCurrentSpeaking(old)&&hasLookControl(old));assert(hasCurrentCameraMotion(fresh)&&hasCurrentSpeaking(fresh));
+ const player=createClipPlayer(old);assert(player.hasSpeaking);assert(player.trigger('talk',0));assert.equal(player.sample(.5).clipId,'speaking');assert.deepEqual(importMotionBundle(motionBundleFiles(old),{decodePng:f.decode}),old);
+ const eyes=lookCameraFixture(),oldWithEyes=attachLookCameraBundle(old,eyes.addonFiles(),f.decode),upgraded=attachSpeakingBundle(oldWithEyes,f.files(),f.decode);assert(hasCurrentCameraMotion(oldWithEyes)&&!hasCurrentSpeaking(oldWithEyes));assert(hasCurrentSpeaking(upgraded));assert.deepEqual(upgraded.atlases['look-camera']!.png,oldWithEyes.atlases['look-camera']!.png);assert.deepEqual(upgraded.atlases['look-control']!.png,oldWithEyes.atlases['look-control']!.png);
+});
+test('old v2 shape addon cannot be mistaken for new v3 motion while its full bank remains supported',()=>{const f=speakingAddonFixture();(f.addon.preparation as any).speaking_version=LEGACY_SPEAKING_VERSION;let calls=0;assert.throws(()=>attachSpeakingBundle(f.base,f.files(),p=>{calls++;return f.decode(p);}),MotionBundleError);assert.equal(calls,0);});
