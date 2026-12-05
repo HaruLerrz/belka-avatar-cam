@@ -76,3 +76,12 @@ def look_control_controls(index):
 
 def look_control_grid():
  return {'x':list(LOOK_CONTROL_X),'y':list(LOOK_CONTROL_Y),'frame_indices':[[1,2,3,4,5],[6,7,0,8,9],[10,11,12,13,14]]}
+
+LOOK_GAZE_VERSION='lp-look-camera-v1'
+LOOK_CAMERA_MAX_WIDTH,LOOK_CAMERA_MAX_HEIGHT=384,160
+LOOK_CAMERA_MAX_AREA=65536
+LOOK_CAMERA_MAX_DECODED=4*1024*1024
+
+def look_camera_controls(index):
+ p=look_control_controls(index);p['eyeballX']=0.;p['eyeballY']=0.
+ return p
