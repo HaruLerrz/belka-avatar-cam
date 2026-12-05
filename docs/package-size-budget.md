@@ -4,7 +4,7 @@
 
 2026-12-05 使用者已明確選擇：主程式盡量控制在 20–200 MB，首次使用時再由同一介面說明並下載公開依賴與現成模型。本版採 200,000,000 bytes 的安裝檔硬上限，release 目錄總量硬上限 1,200,000,000 bytes；不再產生含整套 ML runtime 的一般使用者大包。這是已實作的交付策略，不將拆包描述成總下載消失。
 
-目前完整主程式 ZIP 的實際計數預檢約 194.9 MB，尚待最終安裝檔核對。首次 AI 元件另下載 **789,711,373 bytes**；安裝 payload **1,395,437,567 bytes**，下載加展開尖峰上界 **2,189,343,244 bytes**，主程式與個人素材另計。單一 Windows Setup 在這個預算內提供完整主程式與桌面／開始功能表入口，不依賴被刪除的舊版資料夾。
+最終主程式 ZIP 實際為 194,932,678 bytes；獨立 Setup 為 **195,029,214 bytes**，已通過完整實裝與封裝程式啟動核對。首次 AI 元件另下載 **789,711,373 bytes**；安裝 payload **1,395,437,567 bytes**，下載加展開尖峰上界 **2,189,343,244 bytes**，主程式與個人素材另計。單一 Windows Setup 在這個預算內提供完整主程式與桌面／開始功能表入口，不依賴被刪除的舊版資料夾。
 
 公開來源為固定版本的 CPython、18 個 CPU wheels 與五個 LivePortrait 模型，逐檔大小與 SHA-256 固定。程式不連自建付費服務，不帶私人 token，不要求同學裝 Python／NVIDIA 或提供 API 金鑰。介面先列大小與用途，由使用者按下按鈕後才下載並製作動態；元件與人物結果會重用。下載、展開、驗證及載入檢查分階段回報，可取消與重試。
 
@@ -113,6 +113,8 @@ Windows x64 固定安裝清單位於 `tools/runtime-bootstrap/runtime-manifest-w
 - 證據：`.cache/ri-proof-4b8f21c6/evidence-retry-3/evidence.json`。
 - Node 下載呼叫與 Python 外連 attempt 均為 0；全部原始 cache／bundle 來源後驗 SHA 不變。
 - 實際新資料邏輯合計約 1.404 GB，含 cluster／metadata 的新增配置上界約 1.453 GB，低於該次 1.6 GB 暫存預算；hardlink 邏輯量另列，未當作新增實體。
-- 第二次 install 重用耗時 32 ms，沒有新增 spawn；成功 runtime 保留供完整 CPU 動態驗證，尚未執行清除。
+- 第二次 install 重用耗時 32 ms，沒有新增 spawn；成功後曾保留 runtime 供完整 CPU 動態驗證；驗證通過後，該新增測試副本已按清單移除，原 runtime 保留。
 
 上述 E2E 證明安裝與重用，沒有代替全新網路下載實測、完整 196 格 CPU 備料、人像自然度、真 App／Webex 或 Mac 驗收。新 Node 專用啟動 deadline 與取消修正另有小型測試，並以已發布 runtime 完成 0 spawn／0 download 重用核對：`artifacts/local/runtime-bootstrap-proof/node-final-reuse-20261204T233638306Z/evidence.json`。
+
+最新完整 CPU 196 格已在 1,393.80 秒完成，實際使用 CPU；新的 195.03 MB Setup 完整實裝與 packaged app 啟動通過，詳見 [dev.4 驗證紀錄](verification-dev4-bootstrap.md)。上述歷史「尚未」敘述保留其當時邊界，不取代本版紀錄。
