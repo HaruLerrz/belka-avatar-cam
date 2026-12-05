@@ -38,3 +38,9 @@ Tiny checks (no models):
     python -I -B -X utf8 tools/native-motion/test_native.py
 
 `export-landmarks.mjs` is a separate, hidden, local-only proof utility currently pinned to the reviewed b74 source. It uses existing MediaPipe/WASM files and returns genuine478 points; it never enters a product or a camera. `--check` starts no browser.
+
+## Bounded mouth calibration (debug only)
+
+`--phase calibrate` renders the same neutral plus only four targets .07/.10/.13/.16 (five neural calls total). Normal `generate` still enforces its source-photo policy; the debug gate alone permits targets up to .20. It does not produce a bank/ZIP, select a new normal policy, or change a recipe automatically. Each raw result is saved as raw512 and native720, then compared with both the current local mouth mask and a wider mouth/lowerface mask. No teeth are painted, removed or classified.
+
+For a completed calibration, `inspect-mouth.py --calibration <folder> --bank <exact-current-bank> --landmarks <this-photo-478.json>` reconstructs the current bank's actual authored peak and makes native face/mouth contacts without inference. The source SHA must match. `measure-mouth.mjs --calibration <folder> --bank <same-bank>` measures at most16 already generated PNGs with the existing local MediaPipe model in a hidden, local-only browser; it never opens a camera/audio or downloads. Then run the inspector again with `--report` for actual pixel gap13-14 divided by width61-291, using width-1/height-1 coordinates. Measured output ratios are distinguished from input targets. The model's oral/teeth appearance still needs human review; a gap number is not a realism score.

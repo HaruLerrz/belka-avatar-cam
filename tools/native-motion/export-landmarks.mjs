@@ -5,13 +5,15 @@ import {spawn} from 'node:child_process';
 import path from 'node:path';
 import electron from 'electron';
 const root=path.resolve('.'),args=process.argv.slice(2),get=(key)=>{const i=args.indexOf('--'+key);if(i<0||!args[i+1])throw new Error('Missing '+key);return args[i+1];};
-const expected='b74b634590d0ea000d80d2df36e0389c2eb4eaa5077cdec29f121137945cf1a5';
+const reviewedSources=new Set(['b74b634590d0ea000d80d2df36e0389c2eb4eaa5077cdec29f121137945cf1a5','d5ee54e669cc066cccce3dbbfcefc041e4449fe859c8b05bf1cfb45888c14392']);
+const expected=args.includes('--source-sha256')?get('source-sha256'):'b74b634590d0ea000d80d2df36e0389c2eb4eaa5077cdec29f121137945cf1a5';
+if(!reviewedSources.has(expected))throw new Error('Only an explicitly reviewed canonical source may be analyzed');
 if(args.includes('--check')){console.log('Native landmark extractor syntax/entrypoint ready; no browser started');process.exit(0);}
 const image=path.resolve(get('image')),folder=path.resolve(get('output'));
 const allowed=path.join(root,'artifacts','local','native-motion-proof');
 if(path.relative(allowed,folder).startsWith('..')||folder===allowed)throw new Error('Landmark output must stay in a fresh native-motion-proof child');
 for(const file of [image,folder]){let current=path.parse(file).root;for(const part of file.slice(current.length).split(path.sep)){current=path.join(current,part);try{const s=await lstat(current);if(s.isSymbolicLink())throw new Error('Link refused');}catch(e){if(e.code!=='ENOENT')throw e;}}}
-const bytes=await readFile(image);if(createHash('sha256').update(bytes).digest('hex')!==expected)throw new Error('Only exact reviewed b74 canonical may be analyzed');
+const bytes=await readFile(image);if(createHash('sha256').update(bytes).digest('hex')!==expected)throw new Error('Reviewed canonical source SHA differs');
 await mkdir(folder,{recursive:false});
 const runner=`import {FaceLandmarker,FilesetResolver} from '@mediapipe/tasks-vision';
 window.analyzeNativeSource=async()=>{const bitmap=await createImageBitmap(await(await fetch('/source.png')).blob());if(bitmap.width!==1280||bitmap.height!==720)throw new Error('Canonical dimensions differ');const c=document.createElement('canvas');c.width=1280;c.height=720;c.getContext('2d').drawImage(bitmap,0,0);bitmap.close();const v=await FilesetResolver.forVisionTasks('/wasm');const detector=await FaceLandmarker.createFromOptions(v,{baseOptions:{modelAssetPath:'/face.task',delegate:'CPU'},runningMode:'IMAGE',numFaces:2,minFaceDetectionConfidence:.6,minFacePresenceConfidence:.6,outputFaceBlendshapes:true,outputFacialTransformationMatrixes:true});let r;try{r=detector.detect(c);}finally{detector.close();}if(r.faceLandmarks.length!==1||r.faceLandmarks[0].length!==478)throw new Error('Need exactly478 real points');return {width:1280,height:720,source_sha256:'${expected}',landmarks:r.faceLandmarks[0],blendshapes:Object.fromEntries((r.faceBlendshapes?.[0]?.categories??[]).map(x=>[x.categoryName,x.score])),facialTransformationMatrix:r.facialTransformationMatrixes?.[0]??null,model:'existing MediaPipe FaceLandmarker CPU; no generated or substituted landmarks',physicalCameraOpened:false,microphoneOpened:false};};`;

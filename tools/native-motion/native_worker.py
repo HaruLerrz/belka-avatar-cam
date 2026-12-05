@@ -34,6 +34,9 @@ def rgba_hash(image):return hashlib.sha256(image.convert('RGBA').tobytes()).hexd
 def validate_source_binding(source_id,source_sha256):
  if not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}',source_id) or not re.fullmatch(r'[0-9a-f]{64}',source_sha256):raise ValueError('Invalid bound native source identifier')
 
+def validate_lip_target(control,baseline,target,normal_peak,calibration=False):
+ if any(control.get(k,0)!=0 for k in ('pitchDegrees','yawDegrees','rollDegrees','eyeballX','eyeballY','eyeClosure','smile','wink','eyebrow')) or not math.isfinite(target) or not baseline<=target<=(.20 if calibration else normal_peak):raise ValueError('Native speaking must be local, neutral and photo bounded')
+
 def load_math():
  file=normal(MODULE_ROOT/'native_math.py')
  if sha(file)!=NATIVE_MATH_SHA256:raise ValueError('Fixed native math SHA differs')
@@ -116,7 +119,7 @@ def main():
  ap=argparse.ArgumentParser(description=__doc__)
  for key in ('core-root','source-root','source-receipt','models-root','models-receipt','input-root','image','landmarks','output-root','output'):ap.add_argument('--'+key,type=Path,required=True)
  ap.add_argument('--source-id',required=True);ap.add_argument('--source-sha256',required=True);ap.add_argument('--device',choices=('cpu','cuda'),required=True)
- ap.add_argument('--threads',type=int,default=4);ap.add_argument('--phase',choices=('proof','generate'),default='generate');ap.add_argument('--neutral-anchor',choices=('source','neural'),default='neural')
+ ap.add_argument('--threads',type=int,default=4);ap.add_argument('--phase',choices=('proof','calibrate','generate'),default='generate');ap.add_argument('--neutral-anchor',choices=('source','neural'),default='neural')
  args=ap.parse_args();out=None;e=None;started=time.perf_counter()
  try:
   limits=load_math()
@@ -165,7 +168,7 @@ def main():
       left,right=self.ratios['eyeRatios'];target=self.ratios['targetOpenEyeRatio']*(1-closure)
       ratio=torch.tensor([[left,right,target]],dtype=torch.float32,device=self.wrapper.device);driven=driven+self.wrapper.retarget_eye(self.source_kp,ratio)
      if lip_target is not None:
-      if any(p.get(k,0)!=0 for k in ('pitchDegrees','yawDegrees','rollDegrees','eyeballX','eyeballY','eyeClosure')) or not self.lip_baseline<=lip_target<=limits.photo_lip_peak(self.lip_baseline):raise ValueError('Native speaking must be local, neutral and photo bounded')
+      validate_lip_target(p,self.lip_baseline,lip_target,limits.photo_lip_peak(self.lip_baseline),args.phase=='calibrate')
       ratio=torch.tensor([[self.lip_baseline,lip_target]],dtype=torch.float32,device=self.wrapper.device)
       driven=driven+self.wrapper.retarget_lip(self.source_kp,ratio)-self.neutral_lip_delta
      driven=self.wrapper.stitching(self.source_kp,driven)
@@ -187,7 +190,27 @@ def main():
    if kind=='eye':frame=composite_local(frame,neutral,eyes)
    elif kind=='mouth':frame=composite_local(frame,neutral,mouth)
    e['frames'].append(dict(kind=kind,control=p,**diag));return frame,raw
-  if args.phase=='proof':
+  if args.phase=='calibrate':
+   # Debug-only bounded targets. Normal photo policy/recipe remains unchanged.
+   from PIL import ImageDraw,ImageFilter
+   sx,sy,cw,ch=renderer.geometry['outputViewport']
+   def native_point(index):
+    x,y=renderer.points[index];return ((x-sx)*1280/cw,(y-sy)*720/ch)
+   left,right,upper,lower,chin=map(native_point,(61,291,13,14,152));mw=math.dist(left,right);cx=(left[0]+right[0])/2;cy=(upper[1]+lower[1])/2
+   broad_box=(max(0,int(cx-mw*1.25)),max(0,int(cy-mw*.52)),min(1280,int(cx+mw*1.25)+1),min(720,int(max(chin[1]+mw*.12,cy+mw*1.35))+1))
+   broad=Image.new('L',(1280,720));ImageDraw.Draw(broad).ellipse(broad_box,fill=255);broad=broad.filter(ImageFilter.GaussianBlur(3.));broad.save(out/'mouth-mask-wide.png')
+   masks={'current':mouth,'wide':broad};targets=(.07,.10,.13,.16);candidates=[]
+   for i,target in enumerate(targets):
+    with contextlib.redirect_stdout(sys.stderr):neural,raw,diag=renderer.native(limits.zero(),target)
+    name='target-'+str(round(target*1000)).zfill(3);raw.save(out/(name+'-raw512.png'));neural.save(out/(name+'-unmasked720.png'))
+    variants={}
+    for mask_name,mask in masks.items():
+     frame=composite_local(neural,neutral,mask);file=out/(name+'-'+mask_name+'720.png');frame.save(file);variants[mask_name]={'file':file.name,'pngSha256':sha(file),'rgbaSha256':rgba_hash(frame),'outsideMaskPixelsChanged':0}
+    candidates.append({'targetInputRatio':target,'raw512':name+'-raw512.png','unmasked720':name+'-unmasked720.png','variants':variants,**diag})
+    emit('progress',stage='calibrating',message='正在比較少量實際嘴型與下唇範圍…',progress=.10+.85*(i+1)/len(targets),total=len(targets),completed=i+1)
+   e.update(status='calibration-generated-awaiting-visual-review',calibration={'debugOnly':True,'normalPhotoPolicyUnchanged':True,'inputScalarIsMeasuredOutputGap':False,'targets':list(targets),'wideMaskBox':list(broad_box),'wideMaskFeatherSigma':3.,'candidates':candidates,'sourceMouthPoints':{'left':left,'right':right,'upper':upper,'lower':lower,'chin':chin}})
+   write_json(out/'calibration.json',e['calibration'])
+  elif args.phase=='proof':
    items=[('SOURCE anchor original1280',original),('NEURAL neutral1280',neural_neutral)];specs=[]
    for name,control,kind in [('subject-left-peak',limits.action_controls('look-left',8),'head'),('subject-right-peak',limits.action_controls('look-right',8),'head'),('nod-peak',limits.action_controls('nod',8),'head'),('eye-closed',limits.idle_controls(1),'eye'),('eye-half-0531',limits.idle_controls(2),'eye'),('small-pose-a',limits.idle_controls(3),'head'),('small-pose-b',limits.idle_controls(4),'head')]:specs.append((name,control,kind,None))
    baseline=renderer.lip_baseline;peak=limits.photo_lip_peak(baseline)

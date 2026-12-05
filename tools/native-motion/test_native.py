@@ -54,6 +54,14 @@ class NativeMotionTests(unittest.TestCase):
   with tempfile.TemporaryDirectory(prefix='belka-native-bound-') as directory:
    with self.assertRaisesRegex(ValueError,'atlas pixel bound'):w.pack_clip(pathlib.Path(directory),'nod',[neutral,changed,neutral],8,neutral,SimpleNamespace(ATLAS_PIXELS_LIMIT=1,PNG_BYTES_LIMIT=32*1024*1024))
    self.assertEqual(list(pathlib.Path(directory).iterdir()),[])
+ def test_calibration_larger_target_never_relaxes_normal_generation(self):
+  control=m.zero();w.validate_lip_target(control,.004,.044,.044)
+  with self.assertRaises(ValueError):w.validate_lip_target(control,.004,.13,.044)
+  w.validate_lip_target(control,.004,.13,.044,calibration=True)
+  for target in (.201,float('nan'),-.01):
+   with self.assertRaises(ValueError):w.validate_lip_target(control,.004,target,.044,calibration=True)
+  control['eyeClosure']=.1
+  with self.assertRaises(ValueError):w.validate_lip_target(control,.004,.13,.044,calibration=True)
  def test_source_id_and_sha_follow_bundle_schema_before_models(self):
   w.validate_source_binding('photo-valid_01.test','a'*64)
   for invalid in ('photo:invalid','../photo','x'*129,''):
