@@ -16,6 +16,7 @@ export interface ClipPlayerOptions {
  readonly idleEpochSeconds?:number;
  readonly seed?:number;
  readonly outputFps?:number;
+ readonly blinkEnabled?:boolean;
  /** Reverse/finish the current segment to its nearest exact neutral endpoint before the latest intent. */
  readonly returnToNeutralMs?:number;
 }
@@ -34,21 +35,21 @@ export class ClipPlayer {
  private readonly width:number;
  private readonly height:number;
  private readonly returnSeconds:number;
- private readonly nativePatches:boolean;private readonly idleSeed:number;private naturalIdle:NaturalIdle;private idleEpochSeconds:number;
+ private blinkEnabled:boolean;private readonly nativePatches:boolean;private readonly idleSeed:number;private naturalIdle:NaturalIdle;private idleEpochSeconds:number;
  private state:State;
  private lastSampleSeconds:number;
  private lastEventSeconds=-Infinity;
  constructor(bundle:Pick<MotionBundle,'manifest'>,options:ClipPlayerOptions={}){
   const {manifest}=bundle;
   if(manifest.kind!=='belka-motion-bundle'||manifest.schema_version!=='1.0.0')throw new Error('Unsupported motion bundle.');
-  this.width=manifest.frame.width;this.height=manifest.frame.height;this.nativePatches=manifest.composition?.mode==='native-patches-v1';if(manifest.composition&&!this.nativePatches)throw new Error('Unsupported native composition.');if(this.nativePatches&&(this.width!==1280||this.height!==720||manifest.preparation.recipe_version!=='lp-native-camera-v4'||manifest.composition?.direction_semantics!=='subject-relative'))throw new Error('Unsupported native camera recipe.');this.idleSeed=options.seed??1;this.naturalIdle=new NaturalIdle({seed:this.idleSeed,outputFps:options.outputFps??6});
+  this.width=manifest.frame.width;this.height=manifest.frame.height;this.nativePatches=manifest.composition?.mode==='native-patches-v1';if(manifest.composition&&!this.nativePatches)throw new Error('Unsupported native composition.');if(this.nativePatches&&(this.width!==1280||this.height!==720||manifest.preparation.recipe_version!=='lp-native-camera-v5'||manifest.composition?.direction_semantics!=='subject-relative'))throw new Error('Unsupported native camera recipe.');this.idleSeed=options.seed??1;this.blinkEnabled=options.blinkEnabled??true;this.naturalIdle=new NaturalIdle({seed:this.idleSeed,outputFps:options.outputFps??6,blinkEnabled:this.blinkEnabled});
   if(!Number.isInteger(this.width)||!Number.isInteger(this.height)||this.width<=0||this.height<=0)throw new Error('Invalid frame dimensions.');
   const ids:readonly MotionClipId[]=MOTION_CLIP_IDS;
   for(const clip of manifest.clips){
    if(!ids.includes(clip.id)||this.clips.has(clip.id)||!Number.isInteger(clip.frame_count)||clip.frame_count<3||clip.frame_count>240
     ||!Number.isInteger(clip.fps)||clip.fps<1||clip.fps>30||!Number.isInteger(clip.columns)||clip.columns<1
     ||!Number.isInteger(clip.rows)||clip.rows<1||clip.frame_count>clip.columns*clip.rows)throw new Error('Invalid clip timing or layout.');
-   if(this.nativePatches){const region=(clip as typeof clip&{region?:{x:number;y:number;width:number;height:number}}).region;if(!region||Object.values(region).some(value=>!Number.isInteger(value))||region.x<0||region.y<0||region.width<1||region.height<1||region.x+region.width>this.width||region.y+region.height>this.height)throw new Error('Invalid native patch region.');if(clip.id==='idle'&&clip.frame_count!==6)throw new Error('Native idle requires six authored states.');const expected=clip.id==='idle'?[6,12]:clip.id==='speaking'?[49,12]:[17,8];if(clip.frame_count!==expected[0]||clip.fps!==expected[1])throw new Error('Invalid native camera clip recipe.');}
+   if(this.nativePatches){const region=(clip as typeof clip&{region?:{x:number;y:number;width:number;height:number}}).region;if(!region||Object.values(region).some(value=>!Number.isInteger(value))||region.x<0||region.y<0||region.width<1||region.height<1||region.x+region.width>this.width||region.y+region.height>this.height)throw new Error('Invalid native patch region.');if(clip.id==='idle'&&clip.frame_count!==8)throw new Error('Native idle requires eight authored states.');const expected=clip.id==='idle'?[8,12]:clip.id==='speaking'?[49,12]:[17,8];if(clip.frame_count!==expected[0]||clip.fps!==expected[1])throw new Error('Invalid native camera clip recipe.');}
    this.clips.set(clip.id,clip);
   }
   if((this.nativePatches?MOTION_CLIP_IDS:REQUIRED_MOTION_CLIP_IDS).some(id=>!this.clips.has(id)))throw new Error('Missing motion clip.');
@@ -67,8 +68,9 @@ export class ClipPlayer {
  reset(atSeconds=0):void{
   const at=finiteTime(atSeconds);this.idleEpochSeconds=at;this.state={phase:'idle',startSeconds:at};this.lastSampleSeconds=at;this.lastEventSeconds=-Infinity;
  }
- /** Both views use the current producer rate to choose exactly one closed output tick. */
- setOutputFps(fps:number):void{this.naturalIdle=new NaturalIdle({seed:this.idleSeed,outputFps:fps});}
+ /** Both views sample the same physical-time event at the current producer rate; missed peaks stay missed. */
+ setOutputFps(fps:number):void{this.naturalIdle=new NaturalIdle({seed:this.idleSeed,outputFps:fps,blinkEnabled:this.blinkEnabled});}
+ setBlinkEnabled(enabled:boolean):void{this.naturalIdle=new NaturalIdle({seed:this.idleSeed,outputFps:this.naturalIdle.outputFps,blinkEnabled:enabled});this.blinkEnabled=enabled;}
  /** Latest pending intent replaces its predecessor. There is never an accumulated action queue. */
  trigger(action:ClipAction,atSeconds:number):boolean{
   finiteTime(atSeconds);
@@ -81,7 +83,7 @@ export class ClipPlayer {
    this.state.pendingAction=pending;
    return true;
   }
-  // Six idle states are a lookup table, never a trajectory to reverse through poses/blinks.
+  // Eight idle states are a lookup table, never a trajectory to reverse through poses/blinks.
   if(this.nativePatches&&current.phase==='idle'){this.state=this.begin(pending,at);return true;}
   const clip=this.clips.get(current.clipId)!,last=clip.frame_count-1;
   const target=current.frameIndex<=last-current.frameIndex?0:last;

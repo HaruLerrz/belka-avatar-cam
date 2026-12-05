@@ -63,3 +63,5 @@ h1,h2{letter-spacing:0;line-height:1.4}
 
 /* Mirror only the local preview; no pixel transform enters camera output. */
 #preview.preview-mirrored{transform:scaleX(-1)}body.output #preview{transform:none}
+
+.component-storage{border-top:1px solid var(--border);margin-top:18px;padding-top:14px}.component-storage h3{font-size:15px;font-weight:600;color:#f4f4f6;margin:0 0 6px}.component-storage .button-row{margin-top:10px}#component-storage-status:empty{display:none}
