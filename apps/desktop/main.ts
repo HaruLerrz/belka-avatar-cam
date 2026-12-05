@@ -1,6 +1,9 @@
 import {zipSync} from 'fflate';
 import {createComponentInstallation,type ComponentPlan,type ComponentProgress,type ComponentRuntimePaths,type ComponentInstallation} from './component-installation.js';
 import {createMotionPreparation} from './motion-preparation.js';
+import {createSpeakingPreparation} from './speaking-preparation.js';
+import {hasSpeaking} from '../../packages/avatar-core/src/motion-clips.js';
+import {reusableSpeakingBase} from './speaking-base.js';
 import {importMotionBundle,type MotionBundle} from '../../packages/avatar-core/src/motion-bundle.js';
 import { app, BrowserWindow, ipcMain, protocol, net, dialog, nativeImage, globalShortcut, powerSaveBlocker, shell } from 'electron';
 import { readFile, writeFile, mkdir, access, stat, lstat, rename, unlink } from 'node:fs/promises';
@@ -27,14 +30,14 @@ let mainWindow:BrowserWindow|null=null, outputWindow:BrowserWindow|null=null;
 let avatar:AvatarDocument|null=null, outputSettings:OutputSettings={...DEFAULT_OUTPUT_SETTINGS};
 let selectedFps:number=PRESETS[DEFAULT_OUTPUT_SETTINGS.quality].fps, generation=0, cancelReady:(()=>void)|undefined, stopPromise:Promise<void>|undefined;
 let canonicalSource:{png:Uint8Array;metadata:AvatarDocument['source'];goal?:'eyelids'|'photo-repair';needsRepair?:boolean}|null=null;
-let motionPreparation:ReturnType<typeof createMotionPreparation>|undefined;
+let motionPreparation:ReturnType<typeof createMotionPreparation>|undefined;let speakingPreparation:ReturnType<typeof createSpeakingPreparation>|undefined;let motionOperation:AbortController|undefined;
 let componentInstallation:ComponentInstallation|undefined,componentInstallBusy=false,motionPreparationBusy=false,configuredRuntimeRoot='',configuredDevice:AccelerationMode='cpu';
 const componentInstallations:Partial<Record<AccelerationMode,ComponentInstallation>>={};
 let selectedAcceleration:AccelerationMode='cpu',selectionBusy=false,selectionExplicit=false;
 let componentOperation:{controller:AbortController;service:ComponentInstallation}|undefined;
 let nvidia:NvidiaDetection={available:false,deviceName:null,devices:[],reason:'尚未檢查 NVIDIA GPU。'};
 let cudaProbeCache:{root:string;promise:Promise<CudaProbe>;controller?:AbortController}|undefined;
-function configureMotionRuntime(paths:ComponentRuntimePaths,device:AccelerationMode):void{if(motionPreparation&&configuredRuntimeRoot===paths.root&&configuredDevice===device)return;if(motionPreparationBusy)throw new Error('人物動態製作中，暫時不能更換元件。');configuredRuntimeRoot=paths.root;configuredDevice=device;motionPreparation=createMotionPreparation({pythonPath:paths.pythonPath,scriptPath:paths.scriptPath,sourceRoot:paths.sourceRoot,sourceReceipt:paths.sourceReceipt,modelsRoot:paths.modelsRoot,modelsReceipt:paths.modelsReceipt,workRoot:path.join(app.getPath('userData'),'motion-jobs'),device});}
+function configureMotionRuntime(paths:ComponentRuntimePaths,device:AccelerationMode):void{if(motionPreparation&&configuredRuntimeRoot===paths.root&&configuredDevice===device)return;if(motionPreparationBusy)throw new Error('人物動態製作中，暫時不能更換元件。');configuredRuntimeRoot=paths.root;configuredDevice=device;motionPreparation=createMotionPreparation({pythonPath:paths.pythonPath,scriptPath:paths.scriptPath,sourceRoot:paths.sourceRoot,sourceReceipt:paths.sourceReceipt,modelsRoot:paths.modelsRoot,modelsReceipt:paths.modelsReceipt,workRoot:path.join(app.getPath('userData'),'motion-jobs'),device});speakingPreparation=createSpeakingPreparation({pythonPath:paths.pythonPath,scriptPath:path.join(root,'dist','speaking-motion','speaking_worker.py'),coreRoot:path.dirname(paths.scriptPath),sourceRoot:paths.sourceRoot,sourceReceipt:paths.sourceReceipt,modelsRoot:paths.modelsRoot,modelsReceipt:paths.modelsReceipt,workRoot:path.join(app.getPath('userData'),'speaking-jobs'),device});}
 async function verifiedCuda(paths:ComponentRuntimePaths,signal?:AbortSignal):Promise<CudaProbe>{
  const input={expectedCudaBuild:'11.8',tempRoot:path.join(app.getPath('userData'),'motion-jobs','cuda-probe-temp'),diagnosticsRoot:app.getPath('logs')};
  if(signal){try{const result=await probeCudaRuntime(paths.pythonPath,{...input,signal});ensureAccelerationNotCancelled(signal);cudaProbeCache={root:paths.root,promise:Promise.resolve(result)};return result;}catch(error){if(cudaProbeCache?.root===paths.root)cudaProbeCache=undefined;throw error;}}
@@ -59,10 +62,10 @@ async function accelerationSnapshot():Promise<AccelerationSnapshot>{
  if(selectedAcceleration==='cpu')reason=(selectionExplicit?'已明確選擇 CPU。':'目前建議使用 CPU。')+' 每張照片可能需要數十分鐘。'+(nvidia.available?' NVIDIA GPU 可另行選擇。':nvidia.reason)+(ready?' CPU 元件已備妥。':' '+reason);
  return{deviceName:nvidia.deviceName,selection:selectedAcceleration,recommended:nvidia.available?'cuda':'cpu',cudaAvailable:nvidia.available,reason,plans,ready};
 }
-function canSelectAcceleration():void{assertAccelerationIdle({closing,selectionBusy,installBusy:componentInstallBusy,motionBusy:motionPreparationBusy,starting,outputActive:Boolean(outputWindow)});}
+function canSelectAcceleration():void{assertAccelerationIdle({closing,selectionBusy,installBusy:componentInstallBusy,motionBusy:motionPreparationBusy||Boolean(motionOperation),starting,outputActive:Boolean(outputWindow)});}
 async function selectAcceleration(mode:AccelerationMode):Promise<void>{
  if(mode==='cuda'&&!nvidia.available)throw new Error(nvidia.reason);await persistAccelerationPreference(app.getPath('userData'),mode,{diagnosticsRoot:app.getPath('logs')});
- selectedAcceleration=mode;selectionExplicit=true;componentInstallation=componentInstallations[mode];motionPreparation=undefined;configuredRuntimeRoot='';cudaProbeCache?.controller?.abort();cudaProbeCache=undefined;
+ selectedAcceleration=mode;selectionExplicit=true;componentInstallation=componentInstallations[mode];motionPreparation=undefined;speakingPreparation=undefined;configuredRuntimeRoot='';cudaProbeCache?.controller?.abort();cudaProbeCache=undefined;
 }
 async function initializeAcceleration(bootstrapRoot:string):Promise<void>{
  if(process.platform!=='win32'||process.arch!=='x64')return;
@@ -81,7 +84,7 @@ const pendingFileWrites=new Set<Promise<void>>();
 let canonicalGeneration=0;
 let manifestWrites:Promise<void>=Promise.resolve();
 let latestPersistence:Promise<void>=Promise.resolve();
-let motionEpoch=0;
+let motionEpoch=0,speakingSince:number|null=null;
 let outputStatus:OutputStatus={state:'stopped',message:'尚未開始輸出'};
 const root=app.getAppPath();
 const modelRoot=app.isPackaged?path.join(process.resourcesPath,'models'):path.join(root,'local-data','models');
@@ -100,7 +103,8 @@ const fromMain=(event:Electron.IpcMainInvokeEvent|Electron.IpcMainEvent):void=>{
 const status=(value:OutputStatus):void=>{outputStatus=value;mainWindow?.webContents.send('output:status',value);};
 const action=(name:unknown):void=>{
  if(typeof name!=='string'||!actionSet.has(name)||starting||outputStatus.state==='stopping')return;
- const event={action:name,atSeconds:Number(process.hrtime.bigint()/1000n)/1e6};
+ if(name==='talk'&&(avatar?.kind!=='clips'||!hasSpeaking(avatar.motionBundle))){status({...outputStatus,message:'這份人物還沒有說話動態，請停止輸出後按「補上說話動態」。'});return;}
+ const event={action:name,atSeconds:Number(process.hrtime.bigint()/1000n)/1e6};speakingSince=name==='talk'?(speakingSince===null?event.atSeconds:null):null;
  mainWindow?.webContents.send('action',event);outputWindow?.webContents.send('action',event);
 };
 async function saveUserFile(destination:string,data:Uint8Array):Promise<void>{
@@ -117,7 +121,7 @@ const decodeMotionPng=(png:Uint8Array):{width:number;height:number;rgba:Uint8Arr
 };
 const motionFiles=(bundle:MotionBundle):{name:string;bytes:Uint8Array}[]=>[
  {name:'motion.json',bytes:new TextEncoder().encode(JSON.stringify(bundle.manifest))},{name:'source.png',bytes:bundle.sourcePng},
- ...Object.entries(bundle.atlases).map(([id,atlas])=>({name:id+'.png',bytes:atlas.png}))
+ ...Object.entries(bundle.atlases).flatMap(([id,atlas])=>atlas?[{name:id+'.png',bytes:atlas.png}]:[])
 ];
 const validateDocument=(value:AvatarDocument):AvatarDocument=>{
  if(!value||typeof value!=='object'||typeof value.sourceLabel!=='string'||value.sourceLabel.length>256||!Number.isInteger(value.seed))throw new Error('人物資料無效，請重新準備照片。');
@@ -150,8 +154,8 @@ async function restoreAvatar():Promise<AvatarDocument|null>{
   const meta=JSON.parse(raw.toString());
   if(meta.kind==='clips'){
    if(typeof meta.bundleFolder!=='string'||!/^motion-[a-f0-9-]{36}$/.test(meta.bundleFolder))return null;
-   const files=[];for(const name of ['motion.json','source.png','idle.png','nod.png','look-left.png','look-right.png']){
-    const file=path.join(folder,meta.bundleFolder,name);if((await stat(file)).size>32*1024*1024)return null;files.push({name,bytes:new Uint8Array(await readFile(file))});
+   const files=[];for(const name of ['motion.json','source.png','idle.png','nod.png','look-left.png','look-right.png','speaking.png']){
+    const file=path.join(folder,meta.bundleFolder,name);try{if((await stat(file)).size>32*1024*1024)return null;files.push({name,bytes:new Uint8Array(await readFile(file))});}catch(error){if(name==='speaking.png'&&(error as NodeJS.ErrnoException).code==='ENOENT')continue;throw error;}
    }
    const motionBundle=importMotionBundle(files,{decodePng:decodeMotionPng,expectedSource:meta.source});
    return validateDocument({kind:'clips',motionBundle,source:meta.source,sourceLabel:meta.sourceLabel,warnings:meta.warnings,seed:meta.seed,neutralAnalysis:meta.neutralAnalysis,...(meta.derivedFrom?{derivedFrom:meta.derivedFrom}:{})});
@@ -183,7 +187,7 @@ async function startOutput(requested:OutputSettings):Promise<void>{
  if(!avatar)throw new Error('請先選擇照片，完成預覽。');
  if(avatar.kind!=='clips')throw new Error('這份舊素材需要重新準備人物動態，請重新選擇照片。');
  if(!hasCurrentNeutralAnalysis(avatar)||canonicalSource?.needsRepair===true||canonicalSource?.metadata.source_sha256!==avatar.source.source_sha256)throw new Error('照片仍待本機中性表情檢查或主要人像修復，請先完成照片準備。');
- const settings=validateOutputSettings(requested);motionEpoch=Number(process.hrtime.bigint()/1000n)/1e6;mainWindow?.webContents.send('motion:epoch',motionEpoch);
+ const settings=validateOutputSettings(requested);motionEpoch=Number(process.hrtime.bigint()/1000n)/1e6;speakingSince=speakingSince===null?null:motionEpoch;mainWindow?.webContents.send('motion:epoch',{atSeconds:motionEpoch,speakingSince});
  const simulate=!app.isPackaged&&process.env.BELKA_SIMULATE==='1';
  const legacy=!app.isPackaged&&process.env.BELKA_CAMERA_BACKEND==='obs';
  let nativeCommand=nativeSetup?.command();
@@ -299,15 +303,23 @@ app.whenReady().then(async()=>{
    canonicalSource={png:new Uint8Array(data),metadata:{source_id:'photo-'+hash.slice(0,16),source_sha256:hash,canonical:{width:size.width,height:size.height}}};
    return {hash,width:size.width,height:size.height};
  });
- ipcMain.handle('motion:cancel',async event=>{fromMain(event);canonicalGeneration++;await motionPreparation?.cancel();});
+ ipcMain.handle('motion:cancel',async event=>{fromMain(event);canonicalGeneration++;motionOperation?.abort();cudaProbeCache?.controller?.abort();await Promise.allSettled([motionPreparation?.cancel(),speakingPreparation?.cancel()]);});
  ipcMain.handle('motion:prepare',async(event,input:MotionPreparationInput)=>{
-  fromMain(event);if(selectionBusy||componentInstallBusy||outputWindow||starting)throw new Error('請先停止鏡頭輸出或切換運算方式，再準備動態。');const readiness=await componentSnapshot();if(!readiness.ready)throw new Error(readiness.reason??'請先完成目前選定的運算元件。');
-  const source=canonicalSource;if(!source||source.needsRepair===true||input?.sourceSha256!==source.metadata.source_sha256||input.sourceId!==source.metadata.source_id)throw new Error('照片已更新或仍需修復，請完成目前照片的準備。');
-  if(!motionPreparation)throw new Error('動態準備元件尚未備妥。');
-  if(motionPreparationBusy)throw new Error('目前已在製作人物動態。');const owner=motionPreparation;motionPreparationBusy=true;
-  try{const files=await owner.prepare({png:source.png,landmarks:input.landmarks,sourceId:input.sourceId,sourceSha256:input.sourceSha256,onProgress:progress=>mainWindow?.webContents.send('motion:progress',progress)});
-  if(canonicalSource?.metadata.source_sha256!==source.metadata.source_sha256)throw new Error('照片已更新，未套用上一張照片的動態。');
-  return importMotionBundle(files,{decodePng:decodeMotionPng,expectedSource:source.metadata});}finally{motionPreparationBusy=false;}
+  fromMain(event);if(selectionBusy||componentInstallBusy||outputWindow||starting)throw new Error('請先停止鏡頭輸出或切換運算方式，再準備動態。');if(motionPreparationBusy||motionOperation)throw new Error('目前已在製作人物動態。');
+  const operation=new AbortController(),sourceGeneration=canonicalGeneration;motionOperation=operation;
+  try{
+   const readiness=await componentSnapshot();if(operation.signal.aborted||canonicalGeneration!==sourceGeneration)throw new Error('動態準備已取消，照片與既有素材保留。');if(!readiness.ready)throw new Error(readiness.reason??'請先完成目前選定的運算元件。');
+   const source=canonicalSource;if(!source||source.needsRepair===true||input?.sourceSha256!==source.metadata.source_sha256||input.sourceId!==source.metadata.source_id)throw new Error('照片已更新或仍需修復，請完成目前照片的準備。');
+   if(!motionPreparation||!speakingPreparation)throw new Error('動態程式尚未備妥，請使用完整新版。');const owner=motionPreparation,speaker=speakingPreparation;motionPreparationBusy=true;
+   const keep=reusableSpeakingBase(avatar?.kind==='clips'?avatar.motionBundle:undefined,source.metadata);
+   const files=keep?motionFiles(keep):await owner.prepare({png:source.png,landmarks:input.landmarks,sourceId:input.sourceId,sourceSha256:input.sourceSha256,signal:operation.signal,onProgress:progress=>mainWindow?.webContents.send('motion:progress',progress)});
+   if(operation.signal.aborted||canonicalGeneration!==sourceGeneration)throw new Error('動態準備已取消，照片與既有素材保留。');
+   const base=importMotionBundle(files,{decodePng:decodeMotionPng,expectedSource:source.metadata});
+   if(hasSpeaking(base))return base;
+   const expanded=await speaker.prepare({base,landmarks:input.landmarks,signal:operation.signal,onProgress:progress=>mainWindow?.webContents.send('motion:progress',{...progress,stage:'speaking-'+progress.stage,clip:'speaking'})});
+   if(operation.signal.aborted||canonicalGeneration!==sourceGeneration||canonicalSource?.metadata.source_sha256!==source.metadata.source_sha256)throw new Error('照片已更新或作業已取消，未套用過期動態。');
+   return importMotionBundle(expanded,{decodePng:decodeMotionPng,expectedSource:source.metadata});
+  }finally{if(motionOperation===operation)motionOperation=undefined;motionPreparationBusy=false;}
  });
  ipcMain.handle('motion:export',async event=>{
   fromMain(event);const document=avatar;if(document?.kind!=='clips')throw new Error('請先完成照片動態準備。');
@@ -320,18 +332,18 @@ app.whenReady().then(async()=>{
   const selected=await dialog.showOpenDialog(mainWindow!,{title:'匯入已準備的動態包',properties:['openFile'],filters:[{name:'Belka 動態工作包',extensions:['zip']}]});const file=selected.filePaths[0];if(selected.canceled||!file)return null;
   if((await stat(file)).size>96*1024*1024)throw new Error('動態工作包超過 96 MB，請重新匯出。');
   const bundle=importMotionBundle([{name:'motion.zip',bytes:new Uint8Array(await readFile(file))}],{decodePng:decodeMotionPng});
-  canonicalGeneration++;avatar=null;canonicalSource={png:bundle.sourcePng,metadata:bundle.manifest.source,goal:'photo-repair',needsRepair:false};return bundle;
+  canonicalGeneration++;speakingSince=null;avatar=null;canonicalSource={png:bundle.sourcePng,metadata:bundle.manifest.source,goal:'photo-repair',needsRepair:false};return bundle;
  });
- ipcMain.handle('avatar:set',async(event,document:AvatarDocument)=>{fromMain(event);if(componentInstallBusy||outputWindow||starting)throw new Error('請先停止輸出，再更換照片。');if(document.kind!=='clips')throw new Error('舊版素材需要重新準備動態，無法直接套用。');if(canonicalSource&&canonicalSource.metadata.source_sha256!==document.source.source_sha256)throw new Error('照片已更新，請等候目前照片完成準備。');if(!hasCurrentNeutralAnalysis(document))throw new Error('照片尚未完成目前版本的中性表情檢查，請重新分析。');avatar=validateDocument(document);const original=avatarSourcePng(avatar);if(original)canonicalSource={png:original,metadata:avatar.source,goal:avatar.kind==='clips'?'photo-repair':'eyelids',needsRepair:false};const persistence=persistAvatar(avatar);latestPersistence=persistence;await persistence;});
+ ipcMain.handle('avatar:set',async(event,document:AvatarDocument)=>{fromMain(event);if(componentInstallBusy||outputWindow||starting)throw new Error('請先停止輸出，再更換照片。');if(document.kind!=='clips')throw new Error('舊版素材需要重新準備動態，無法直接套用。');if(canonicalSource&&canonicalSource.metadata.source_sha256!==document.source.source_sha256)throw new Error('照片已更新，請等候目前照片完成準備。');if(!hasCurrentNeutralAnalysis(document))throw new Error('照片尚未完成目前版本的中性表情檢查，請重新分析。');avatar=validateDocument(document);speakingSince=null;const original=avatarSourcePng(avatar);if(original)canonicalSource={png:original,metadata:avatar.source,goal:avatar.kind==='clips'?'photo-repair':'eyelids',needsRepair:false};const persistence=persistAvatar(avatar);latestPersistence=persistence;await persistence;});
  ipcMain.handle('output:start',async(event,settings:OutputSettings)=>{fromMain(event);await startOutput(settings);});
  ipcMain.handle('output:stop',async event=>{fromMain(event);await stopOutput();});
- ipcMain.handle('output:document',event=>{if(event.sender!==outputWindow?.webContents||!avatar)throw new Error('沒有已準備的人物');return {document:avatar,settings:outputSettings,fps:selectedFps,motionEpoch};});
+ ipcMain.handle('output:document',event=>{if(event.sender!==outputWindow?.webContents||!avatar)throw new Error('沒有已準備的人物');return {document:avatar,settings:outputSettings,fps:selectedFps,motionEpoch,speakingSince};});
  ipcMain.on('action',(event,name:unknown)=>{try{fromMain(event);action(name);}catch{/* Ignore untrusted messages. */}});
  ipcMain.handle('shortcuts',(event,mapping:Record<Action,string>|null)=>{
    fromMain(event);globalShortcut.unregisterAll();if(mapping===null)return [];
-   if(!hasCurrentShortcutKeys(mapping))throw new Error('請為四個動作填入快捷鍵。');
+   if(!hasCurrentShortcutKeys(mapping))throw new Error('請為五個動作填入快捷鍵。');
    const failures:string[]=[],registered=new Set<string>();
-   const actionLabels:Record<Action,string>={nod:'點頭','look-left':'看左邊','look-right':'看右邊',neutral:'回到待機'};
+   const actionLabels:Record<Action,string>={nod:'點頭','look-left':'看左邊','look-right':'看右邊',neutral:'回到待機',talk:'說話／停止說話'};
    for(const name of ACTIONS){
      const accelerator=normalizeShortcutAccelerator(mapping[name],process.platform),label=actionLabels[name];
      if(!accelerator){failures.push(label+'：請點選欄位，再按下包含 Ctrl、Command 或 Alt 的組合鍵');continue;}
@@ -347,5 +359,5 @@ app.whenReady().then(async()=>{
 }).catch(error=>{console.error(error);app.exit(1);});
 app.on('before-quit',event=>{
  globalShortcut.unregisterAll();if(quitReady)return;event.preventDefault();if(closing)return;closing=true;
- componentOperation?.controller.abort();cudaProbeCache?.controller?.abort();void Promise.allSettled([stopOutput(),motionPreparation?.cancel(),(componentOperation?.service??componentInstallation)?.cancel(),latestPersistence,manifestWrites,...pendingFileWrites]).finally(()=>{quitReady=true;app.quit();});
+ componentOperation?.controller.abort();cudaProbeCache?.controller?.abort();motionOperation?.abort();void Promise.allSettled([stopOutput(),motionPreparation?.cancel(),speakingPreparation?.cancel(),(componentOperation?.service??componentInstallation)?.cancel(),latestPersistence,manifestWrites,...pendingFileWrites]).finally(()=>{quitReady=true;app.quit();});
 });

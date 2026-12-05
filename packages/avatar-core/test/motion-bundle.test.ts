@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {zipSync,strToU8} from 'fflate';
-import {importMotionBundle,MotionBundleError} from '../src/motion-bundle.js';
+import {importMotionBundle,MotionBundleError,hasSpeaking} from '../src/motion-bundle.js';
 import {fixture,hash,opaque} from './motion-bundle-fixtures.js';
 
 test('six-file and ZIP imports verify canonical bytes, opaque frame hashes, padding and return plain copies',()=>{
@@ -70,4 +70,41 @@ test('manifest frame hash is RGBA order and no source or asset mutation leaks ou
  const expected=hash(opaque(320,180));assert.equal(bundle.manifest.neutral_frame_sha256,expected);
  f.source.canonical.width=99;f.images['idle.png']![0]=0;
  assert.equal(bundle.manifest.source.canonical.width,2);assert.equal(bundle.atlases.idle.png[0],137);
+});
+
+
+test('optional speaking imports as exactly seven flat files or ZIP while legacy six-file banks stay unchanged',()=>{
+ const legacy=fixture(),old=importMotionBundle(legacy.files(),{decodePng:legacy.decode});
+ assert.equal(hasSpeaking(old),false);assert.equal(old.atlases.speaking,undefined);assert.equal(old.stats.distinctFrames.speaking,undefined);
+ const f=fixture({speaking:true});
+ for(const input of [f.files(),[{name:'speaking-bank.zip',bytes:zipSync(Object.fromEntries(f.files().map(x=>[x.name,x.bytes])))}]]){
+  const bundle=importMotionBundle(input,{decodePng:f.decode,expectedSource:f.source});
+  assert.equal(hasSpeaking(bundle),true);assert.equal(bundle.manifest.clips.length,5);assert.equal(bundle.stats.distinctFrames.speaking,2);
+  assert.equal(bundle.atlases.speaking!.width,640);assert.equal(bundle.stats.decodedBytes,16+5*640*360*4);
+  assert.deepEqual(structuredClone(bundle),bundle);assert.notEqual(bundle.atlases.speaking!.png,f.images['speaking.png']);
+ }
+});
+
+test('optional speaking cannot smuggle sidecars, undeclared atlases, missing files or unsafe ZIP paths',()=>{
+ const f=fixture({speaking:true});
+ assert.throws(()=>importMotionBundle(f.files().filter(x=>x.name!=='speaking.png'),{decodePng:f.decode}),/不完整/);
+ assert.throws(()=>importMotionBundle(f.files().filter(x=>x.name!=='motion.json'),{decodePng:f.decode}),MotionBundleError);
+ const old=fixture();assert.throws(()=>importMotionBundle([...old.files(),f.files().find(x=>x.name==='speaking.png')!],{decodePng:f.decode}),/manifest/);
+ assert.throws(()=>importMotionBundle([...f.files(),{name:'speaking.json',bytes:strToU8('{}')}],{decodePng:f.decode}),/只能包含/);
+ assert.throws(()=>importMotionBundle([{name:'speaking.zip',bytes:zipSync({...Object.fromEntries(f.files().map(x=>[x.name,x.bytes])),'../speaking.png':f.images['speaking.png']!})}],{decodePng:f.decode}),MotionBundleError);
+ const duplicate=fixture({speaking:true});(duplicate.manifest.clips[4] as {id:string}).id='idle';
+ assert.throws(()=>importMotionBundle(duplicate.files(),{decodePng:duplicate.decode}),/重複|動作不符/);
+});
+
+test('speaking must retain opaque real motion, matching SHA and the same neutral endpoints and padding',()=>{
+ for(const index of [0,2,3]){
+  const f=fixture({speaking:true});f.replaceImage('speaking',pixels=>{pixels[(Math.floor(index/2)*180*640+(index%2)*320)*4]=1;});
+  assert.throws(()=>importMotionBundle(f.files(),{decodePng:f.decode}),/中性錨點/);
+ }
+ const transparent=fixture({speaking:true});transparent.replaceImage('speaking',pixels=>{pixels[(320+2)*4+3]=0;});
+ assert.throws(()=>importMotionBundle(transparent.files(),{decodePng:transparent.decode}),/不透明/);
+ const still=fixture({speaking:true});still.replaceImage('speaking',pixels=>pixels.set(opaque(640,360)));
+ assert.throws(()=>importMotionBundle(still.files(),{decodePng:still.decode}),/完全相同/);
+ const hashMismatch=fixture({speaking:true});(hashMismatch.manifest.clips[4] as {sha256:string}).sha256='0'.repeat(64);
+ assert.throws(()=>importMotionBundle(hashMismatch.files(),{decodePng:hashMismatch.decode}),/鎖定資訊|雜湊/);
 });

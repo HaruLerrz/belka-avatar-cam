@@ -105,3 +105,21 @@ test('function and navigation recording works while Escape always remains UI can
   assert.equal(acceleratorFromKeyboardEvent(key({ key: 'Escape', code: 'Escape' }), 'win32'), null);
   assert.equal(acceleratorFromKeyboardEvent(key({ key: 'Esc', code: '' }), 'win32'), null);
 });
+
+
+test('adding manual talk preserves four custom keys and supplies its portable fifth default', () => {
+  const previous = { nod: 'Control+Q', 'look-left': 'Alt+W', 'look-right': 'Control+Shift+E', neutral: 'Control+R' };
+  const restored = restoreShortcutMapping(previous);
+  for (const [name, accelerator] of Object.entries(previous)) assert.equal(restored[name as keyof typeof restored], accelerator);
+  assert.equal(restored.talk, 'CommandOrControl+Alt+5');
+  assert.equal(shortcutLabel(restored.talk, 'win32'), 'Ctrl + Alt + 5');
+  assert.equal(shortcutLabel(restored.talk, 'darwin'), '⌘ + ⌥ + 5');
+});
+
+test('the fifth talk shortcut records physical Windows and Mac modifier intent', () => {
+  assert.equal(acceleratorFromKeyboardEvent(key({ key: '5', code: 'Digit5' }), 'win32'), 'Control+Alt+5');
+  assert.equal(acceleratorFromKeyboardEvent(key({ key: '5', code: 'Digit5', ctrlKey: false, metaKey: true }), 'darwin'), 'Command+Alt+5');
+  const explicit = restoreShortcutMapping({ talk: 'Control+Shift+T' });
+  assert.equal(explicit.talk, 'Control+Shift+T');
+  assert.equal(shortcutLabel(explicit.talk, 'darwin'), '⌃ + ⇧ + T');
+});

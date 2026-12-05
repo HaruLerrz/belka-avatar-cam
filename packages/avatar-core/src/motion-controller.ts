@@ -1,4 +1,4 @@
-export const MOTION_ACTIONS = ['nod', 'look-left', 'look-right', 'neutral'] as const;
+export const MOTION_ACTIONS = ['nod', 'look-left', 'look-right', 'neutral', 'talk'] as const;
 export type MotionAction = typeof MOTION_ACTIONS[number];
 const motionActions = new Set<string>(MOTION_ACTIONS);
 const smooth = (x: number): number => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
@@ -13,6 +13,8 @@ export class MotionController {
  constructor(readonly seed = 7391) {}
  trigger(name: MotionAction, nowSeconds: number): boolean {
    if (!motionActions.has(name) || !Number.isFinite(nowSeconds) || nowSeconds < 0) return false;
+   // The mesh fallback has no authored speech pixels; never pretend it can speak.
+   if (name === 'talk') return false;
    if (name !== 'neutral' && nowSeconds - this.lastTrigger < 0.12) return false;
    if (name === 'neutral') { this.cancel = { at: nowSeconds, from: this.offset(nowSeconds) }; this.action = undefined; }
    else { this.action = { name, at: nowSeconds }; this.cancel = undefined; }

@@ -5,8 +5,9 @@ import {BUNDLE_LIMITS,extractPreparedZip,validateWorkflowSource,type NamedBytes}
 import type {SourceMetadata} from './asset-plan.js';
 
 export {motionBundleSchema};
-export const MOTION_CLIP_IDS=['idle','nod','look-left','look-right'] as const;
-export type MotionClipId=typeof MOTION_CLIP_IDS[number];
+import {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
+export {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,hasSpeaking,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
+type ClipValues<T>=Record<RequiredMotionClipId,T>&Partial<Record<'speaking',T>>;
 export interface MotionClipManifest {
  readonly id:MotionClipId;readonly file:string;readonly sha256:string;
  /** Includes an exact duplicate of the shared neutral anchor at both endpoints. */
@@ -21,8 +22,8 @@ export interface MotionManifest {
 export interface DecodedMotionPng {readonly width:number;readonly height:number;readonly rgba:Uint8Array}
 export interface MotionBundle {
  readonly manifest:MotionManifest;readonly sourcePng:Uint8Array;
- readonly atlases:Record<MotionClipId,{readonly png:Uint8Array;readonly width:number;readonly height:number}>;
- readonly stats:{readonly decodedBytes:number;readonly distinctFrames:Record<MotionClipId,number>};
+ readonly atlases:ClipValues<{readonly png:Uint8Array;readonly width:number;readonly height:number}>;
+ readonly stats:{readonly decodedBytes:number;readonly distinctFrames:ClipValues<number>};
  readonly warnings:readonly string[];
 }
 export interface MotionBundleImportOptions {
@@ -44,20 +45,20 @@ function frameHash(image:DecodedMotionPng,index:number,columns:number,width:numb
  return digest.digest('hex');
 }
 function flatFiles(input:readonly NamedBytes[]):Map<string,Uint8Array>{
- if(!Array.isArray(input)||input.length<1||input.length>BUNDLE_LIMITS.files)fail('請提供動態 ZIP 或完整的六個工作包檔案。');
+ if(!Array.isArray(input)||input.length<1||input.length>BUNDLE_LIMITS.files)fail('請提供動態 ZIP 或完整的六個／七個工作包檔案。');
  const first=input[0];
  const files=input.length===1&&first&&typeof first.name==='string'&&first.name.toLowerCase().endsWith('.zip')
   ?extractPreparedZip(first.bytes):input;
  const result=new Map<string,Uint8Array>();let expanded=0;
  for(const file of files){
   if(!file||typeof file.name!=='string'||!['motion.json','source.png',...MOTION_CLIP_IDS.map(id=>id+'.png')].includes(file.name)
-   ||!(file.bytes instanceof Uint8Array)||file.bytes.byteLength===0)fail('動態包只能包含 motion.json、source.png 與四張具名 PNG 圖集；不接受路徑、網址、命令或其他檔案。');
+   ||!(file.bytes instanceof Uint8Array)||file.bytes.byteLength===0)fail('動態包只能包含 motion.json、source.png、四張必要動作圖集與選用的 speaking.png；不接受路徑、網址、命令或其他檔案。');
   if(result.has(file.name))fail('動態包包含重複檔名。');
   expanded+=file.bytes.byteLength;
   if(file.bytes.byteLength>BUNDLE_LIMITS.fileBytes||expanded>BUNDLE_LIMITS.expandedBytes)fail('動態包超過每檔 32 MB 或總計 96 MB 上限。');
   result.set(file.name,file.bytes);
  }
- if(result.size!==6)fail('動態包不完整，請提供 motion.json、source.png 與 idle／nod／look-left／look-right PNG。');
+ if(result.size!==6&&result.size!==7)fail('動態包不完整，請提供 motion.json、source.png 與 idle／nod／look-left／look-right PNG；說話包另含 speaking.png。');
  return result;
 }
 /** Strict import only. Passing proves bytes/layout/anchors, never neutral appearance or animation quality. */
@@ -65,11 +66,13 @@ export function importMotionBundle(input:readonly NamedBytes[],options:MotionBun
  if(typeof options?.decodePng!=='function')fail('缺少本機 PNG 解碼器。');
  let files:Map<string,Uint8Array>;
  try{files=flatFiles(input);}catch(error){if(error instanceof MotionBundleError)throw error;return fail(error instanceof Error?error.message:'ZIP 無法完整解開。');}
- const json=files.get('motion.json')!;
+ const json=files.get('motion.json')??fail('動態包不完整，缺少 motion.json。');
  if(json.byteLength>BUNDLE_LIMITS.jsonBytes)fail('動態 manifest 超過 256 KB。');
  let value:unknown;try{value=JSON.parse(textDecoder.decode(json));}catch{return fail('motion.json 無法解析。');}
  if(!validate(value))fail('動態 manifest 格式不符：'+(validate.errors?.[0]?.instancePath||'/')+' '+(validate.errors?.[0]?.message||''));
  const manifest=value as MotionManifest;
+ const expectedFiles=new Set(['motion.json','source.png',...manifest.clips.map(clip=>clip.file)]);
+ if(files.size!==expectedFiles.size||[...expectedFiles].some(name=>!files.has(name)))fail('動態包不完整或圖集檔案與 manifest 不符。');
  if(manifest.frame.width*9!==manifest.frame.height*16)fail('動態影格尺寸須為支援的 16:9 畫質。');
  if(options.expectedSource&&!sameSource(manifest.source,options.expectedSource))fail('動態工作包屬於其他照片或舊的來源。');
  const byId=new Map<MotionClipId,MotionClipManifest>();let decodedBytes=manifest.source.canonical.width*manifest.source.canonical.height*4;
@@ -81,7 +84,7 @@ export function importMotionBundle(input:readonly NamedBytes[],options:MotionBun
   if(width>16384||height>16384||width*height>BUNDLE_LIMITS.imagePixels)fail('動態圖集解碼尺寸超過安全上限。');
   decodedBytes+=width*height*4;byId.set(clip.id,clip);
  }
- if(MOTION_CLIP_IDS.some(id=>!byId.has(id)))fail('動態包缺少必要動作。');
+ if(REQUIRED_MOTION_CLIP_IDS.some(id=>!byId.has(id)))fail('動態包缺少必要動作。');
  if(decodedBytes>MOTION_BUNDLE_LIMITS.decodedBytes)fail('動態包實際解碼預算超過 96 MB。');
  const decode=(png:Uint8Array,metadata:SourceMetadata):DecodedMotionPng=>{
   let decoded:DecodedMotionPng|undefined;
@@ -94,9 +97,10 @@ export function importMotionBundle(input:readonly NamedBytes[],options:MotionBun
   return decoded!;
  };
  const sourcePng=files.get('source.png')!;decode(sourcePng,manifest.source);
- const atlases={} as MotionBundle['atlases'],distinctFrames={} as Record<MotionClipId,number>;
+ const atlases={} as MotionBundle['atlases'],distinctFrames={} as ClipValues<number>;
  for(const id of MOTION_CLIP_IDS){
-  const clip=byId.get(id)!,png=files.get(clip.file)!,width=clip.columns*manifest.frame.width,height=clip.rows*manifest.frame.height;
+  const clip=byId.get(id);if(!clip)continue;
+  const png=files.get(clip.file)!,width=clip.columns*manifest.frame.width,height=clip.rows*manifest.frame.height;
   const decoded=decode(png,{source_id:'motion-atlas-'+id,source_sha256:clip.sha256,canonical:{width,height}});
   for(let i=3;i<decoded.rgba.length;i+=4)if(decoded.rgba[i]!==255)fail('動態圖集必須是不透明的完整影格，不能有透明缺口。');
   const unique=new Set<string>();

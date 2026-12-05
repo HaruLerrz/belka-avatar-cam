@@ -20,7 +20,7 @@
    while((textNode=walker.nextNode())){const parent=textNode.parentElement,text=textNode.textContent.trim();if(text&&parent)texts.push({text,visible:visible(parent),diagnostic:Boolean(parent.closest('#diagnostics'))});}
    const rawPattern=/torch[^\s]*\.whl/i;
    return{
-    documentTitle:document.title,buildBadge:info('build-version'),
+    documentTitle:document.title,buildBadge:info('build-version'),speaking:{button:info('talk-action'),label:info('talk-label'),status:info('speaking-status'),pressed:document.getElementById('talk-action')?.getAttribute('aria-pressed'),active:document.getElementById('talk-action')?.classList.contains('is-active'),shortcut:info('shortcut-talk'),shortcutCount:document.querySelectorAll('#shortcut-settings input').length},
     acceleration:{mode:info('acceleration-mode'),status:info('acceleration-status'),note:info('motion-device-note'),changeMode:info('change-acceleration'),options:[...document.querySelectorAll('#acceleration-mode option')].map(option=>({value:option.value,text:option.textContent,disabled:option.disabled,selected:option.selected}))},
     diagnostic:info('diagnostics'),rawTechnicalOutsideDiagnostics:texts.filter(row=>!row.diagnostic&&rawPattern.test(row.text)).slice(0,5),visibleRawTechnical:texts.filter(row=>row.visible&&rawPattern.test(row.text)).slice(0,5),
     canvas:{width:canvas.width,height:canvas.height,opaquePixels:opaque,nonblackPixels:nonblack,pixelCount:pixels.length/4,quantizedColors:colors.size,rgbaSha256:[...new Uint8Array(digest)].map(v=>v.toString(16).padStart(2,'0')).join('')},

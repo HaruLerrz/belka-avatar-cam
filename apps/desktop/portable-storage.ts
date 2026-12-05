@@ -18,7 +18,7 @@ export class PortableStorageError extends Error {
  }
 }
 const markerName='belka-portable.json';
-const fixedDirectories=['session','logs','crashDumps','canonical','prepared-avatar','components','motion-jobs'] as const;
+const fixedDirectories=['session','logs','crashDumps','canonical','prepared-avatar','components','motion-jobs','speaking-jobs'] as const;
 function info(value:string):Stats|null {try{return lstatSync(value);}catch(error){if((error as NodeJS.ErrnoException).code==='ENOENT')return null;throw error;}}
 function existingAncestors(value:string):string[]{
  const current=path.resolve(value),parent=path.dirname(current),chain=parent===current?[]:existingAncestors(parent),entry=info(current);

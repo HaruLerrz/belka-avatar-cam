@@ -56,3 +56,5 @@ h1,h2{letter-spacing:0;line-height:1.4}
 .preparation-progress .progress-eta{font-size:16px;font-weight:600;color:#f4f4f6;margin:8px 0 4px}.preparation-progress #progress-detail{font-size:13px;color:#a8aaac}
 
 .build-badges{display:flex;flex-direction:column;gap:8px;align-items:flex-end}.build-badges .badge{font-variant-numeric:tabular-nums}@media(max-width:650px){.build-badges{align-items:flex-start}}
+
+#talk-action.is-active{border-color:#a7dcff;background:#18303c}#speaking-status{line-height:1.7}

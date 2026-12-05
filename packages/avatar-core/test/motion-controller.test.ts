@@ -43,3 +43,9 @@ test('all remaining actions keep mouth and smile offsets zero throughout playbac
  }
  // Source-photo expressions remain a separate visual/material requirement.
 });
+
+
+test('mesh fallback never pretends talk has authored speech or opens the mouth',()=>{
+ const c=new MotionController(9),idle=new MotionController(9);assert.equal(c.trigger('talk',0),false);
+ assert.deepEqual(c.sample(1),idle.sample(1));assert.equal(c.sample(2).mouthOpen,0);
+});

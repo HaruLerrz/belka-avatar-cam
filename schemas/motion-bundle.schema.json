@@ -118,7 +118,7 @@
     "clips": {
       "type": "array",
       "minItems": 4,
-      "maxItems": 4,
+      "maxItems": 5,
       "items": {
         "$ref": "#/$defs/clip"
       }
@@ -147,7 +147,8 @@
             "idle",
             "nod",
             "look-left",
-            "look-right"
+            "look-right",
+            "speaking"
           ]
         },
         "file": {
@@ -155,7 +156,8 @@
             "idle.png",
             "nod.png",
             "look-left.png",
-            "look-right.png"
+            "look-right.png",
+            "speaking.png"
           ]
         },
         "sha256": {

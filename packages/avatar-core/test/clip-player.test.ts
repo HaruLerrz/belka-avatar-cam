@@ -61,3 +61,33 @@ test('nonfinite/backward time, obsolete actions and invalid layouts fail explici
  assert.throws(()=>createClipPlayer({manifest:manifest()},{returnToNeutralMs:1001}),/0–1000/);
  const broken=manifest();(broken.clips[0] as {fps:number}).fps=0;assert.throws(()=>createClipPlayer({manifest:broken}),/timing/);
 });
+
+
+const speakingPlayer=()=>{const m=manifest();return createClipPlayer({manifest:{...m,clips:[...m.clips,{id:'speaking',file:'speaking.png',sha256:'f'.repeat(64),frame_count:49,fps:12,columns:8,rows:7}]}});};
+
+test('manual talk toggles authored speaking loop; legacy banks reject it without changing idle or pretending speech',()=>{
+ const old=player();assert.equal(old.hasSpeaking,false);assert.equal(old.isSpeaking,false);assert.equal(old.trigger('talk',0),false);assert.equal(old.sample(1).clipId,'idle');
+ const p=speakingPlayer();assert.equal(p.hasSpeaking,true);assert.equal(p.trigger('talk',0),true);assert.equal(p.isSpeaking,true);
+ assert.equal(p.sample(1).clipId,'speaking');assert.equal(p.sample(1).frameIndex,12);assert.equal(p.sample(4).frameIndex,0);assert.equal(p.sample(9).frameIndex,12);
+ assert.equal(p.trigger('talk',9),true);assert.equal(p.isSpeaking,false);assert.equal(p.sample(9.1).phase,'returning');
+ const stopped=p.sample(9.35);assert.equal(stopped.clipId,'idle');assert.equal(stopped.frameIndex,0);assert.equal(stopped.phase,'idle');
+ p.trigger('talk',10);assert.equal(p.isSpeaking,true);p.reset(20);assert.equal(p.isSpeaking,false);assert.equal(p.sample(20).frameIndex,0);
+});
+
+test('4 and 8 FPS histories choose identical mouth cells at equal elapsed times across multiple speaking loops',()=>{
+ const low=speakingPlayer(),high=speakingPlayer();low.trigger('talk',0);high.trigger('talk',0);
+ for(let tick=0;tick<=96;tick++){const t=tick/8,actual=high.sample(t);if(tick%2===0)assert.deepEqual(low.sample(t),actual);}
+ assert.equal(low.isSpeaking,true);assert.equal(high.isSpeaking,true);assert.equal(low.sample(12).frameIndex,0);
+ low.trigger('talk',12);high.trigger('talk',12);assert.deepEqual(low.sample(12),high.sample(12));assert.equal(low.sample(12).clipId,'idle');
+});
+
+test('neutral and other actions terminate speaking through an exact shared anchor with no queued restart',()=>{
+ for(const action of ['neutral','nod','look-left','look-right'] as const){
+  const p=speakingPlayer();p.trigger('talk',0);p.sample(1);p.trigger(action,1);assert.equal(p.isSpeaking,false);
+  const anchored=p.sample(1.35);assert.equal(anchored.frameIndex,0);assert.equal(anchored.clipId,action==='neutral'?'idle':action);
+  assert.equal(p.sample(10).clipId,'idle');assert.equal(p.isSpeaking,false);
+ }
+ const p=speakingPlayer();p.sample(.5);p.trigger('talk',.5);assert.equal(p.isSpeaking,true);assert.equal(p.sample(.6).pendingAction,'speaking');
+ p.trigger('talk',.65);assert.equal(p.isSpeaking,false);assert.equal(p.sample(.85).clipId,'idle');
+ p.trigger('talk',1);assert.equal(p.isSpeaking,true);p.trigger('neutral',1.01);assert.equal(p.isSpeaking,false);assert.equal(p.sample(1.36).clipId,'idle');
+});
