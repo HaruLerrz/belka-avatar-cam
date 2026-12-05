@@ -22,7 +22,7 @@ export interface NativeCameraCommand {
 }
 export interface CameraSetupSnapshot {
   state: 'checking' | 'component-missing' | 'not-installed' | 'ready' | 'installing' | 'waiting-user-approval' | 'restart-required' | 'error' | 'unsupported';
-  backend: NativeCameraBackend | null;
+  backend: NativeCameraBackend | 'obs-cmioextension' | null;
   cameraName: string;
   message: string;
   canInstall: boolean;

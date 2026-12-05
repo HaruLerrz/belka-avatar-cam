@@ -32,7 +32,7 @@
   <p id="storage-description" class="muted">正在確認程式與資料位置…</p>
   <dl class="storage-paths"><dt>程式資料夾</dt><dd id="app-folder"></dd><dt>模型、照片與設定</dt><dd id="data-folder"></dd></dl>
   <div class="button-row"><button id="open-app-folder" disabled>開啟程式資料夾</button><button id="open-data-folder" disabled>開啟資料資料夾</button></div>
-  <p class="muted">不再使用時，先用下方按鈕移除 Windows 的鏡頭元件，再關閉程式、刪除整個程式資料夾。程式內的照片與模型也會一起刪除。</p>
+  <p id="camera-removal-note" class="muted">不再使用時，先用下方按鈕移除 Windows 的鏡頭元件，再關閉程式、刪除整個程式資料夾。程式內的照片與模型也會一起刪除。</p>
   <div class="button-row"><button id="manage-camera" disabled>管理／移除系統鏡頭</button></div>
   <p id="storage-status" role="status" aria-live="polite"></p>
 </details>
@@ -167,8 +167,22 @@
 </details>
 <details class="panel" id="setup">
   <summary>第一次設定與鏡頭問題</summary>
-  <ol><li>按下方按鈕，安裝或啟用 Belka 鏡頭元件。</li><li>依 Windows／macOS 的系統提示完成授權，再按「重新檢查」。</li><li>開始輸出後，在 Webex 的攝影機設定選擇名稱以「Belka Avatar Cam」開頭的鏡頭。</li></ol>
-  <p class="muted">首次安裝或啟用需要你在系統提示中允許。完成後即可在會議軟體中選擇這個鏡頭。</p>
+  <div id="native-setup-guide"><ol><li>按下方按鈕，安裝或啟用 Belka 鏡頭元件。</li><li>依 Windows 的系統提示完成授權，再按「重新檢查」。</li><li>開始輸出後，在 Webex 的攝影機設定選擇名稱以「Belka Avatar Cam」開頭的鏡頭。</li></ol><p class="muted">首次安裝或啟用需要你在系統提示中允許。完成後即可在會議軟體中選擇這個鏡頭。</p></div>
+  <div id="mac-setup-guide" hidden>
+    <h2>Mac 第一次設定：官方 OBS 鏡頭</h2>
+    <p>這個 Mac 版本借用官方 OBS 的相機延伸功能。第一次需要本人開啟一次 OBS 與允許系統提示；日常由 Belka 傳送照片動態，不需保持 OBS 開著。</p>
+    <ol class="mac-setup-steps">
+      <li><strong>安裝官方 OBS。</strong>按下方下載按鈕，核對完成後開啟安裝映像，將 OBS 拖入「應用程式」。</li>
+      <li><strong>開啟一次 OBS。</strong>按 <span lang="en">Start Virtual Camera</span>，再按 <span lang="en">Stop Virtual Camera</span>，最後由你關閉 OBS；不需新增場景。若跳出系統阻擋提示，先完成下一步，再重開 OBS 完成開始／停止。</li>
+      <li><strong>由本人允許相機延伸功能。</strong><span id="mac-approval-location">macOS 13／14：隱私權與安全性 → 安全性；macOS 15 起：一般 → 登入項目與延伸功能 → 相機延伸功能，允許 OBS。</span>程式不會代你按允許。</li>
+      <li><strong>回來按「重新檢查」。</strong>前置設定完成後，按「開始輸出」，再到 Webex 選 <span lang="en">OBS Virtual Camera</span> 並確認個人預覽。</li>
+    </ol>
+    <p class="muted">首次開啟 OBS 會沿用它原有的設定，可能啟動其中的實體攝影機或麥克風來源；請本人先確認或停用那些來源。Belka 日常照片輸出不需要實體鏡頭或麥克風，也不會替你關閉既有 OBS 程序。</p>
+    <p class="muted">本 Mac 候選版尚未公證，Gatekeeper 可能阻止開啟；程式不會繞過系統安全設定。官方 OBS 的簽章會另行核對。</p>
+    <div id="mac-obs-download" class="mac-obs-download" hidden><label for="mac-obs-meter">官方 OBS 安裝檔下載</label><progress id="mac-obs-meter" max="1"></progress><p id="mac-obs-download-detail" class="muted"></p></div>
+    <div class="button-row"><button id="mac-open-obs" hidden>開啟官方 OBS</button><button id="mac-open-settings">開啟系統設定</button><button id="mac-cancel-setup" hidden>取消 OBS 下載</button></div>
+    <ul id="mac-camera-evidence" class="mac-camera-evidence" aria-label="本機輸出與接收端驗證狀態" aria-live="polite"></ul>
+  </div>
   <div class="button-row"><button id="launch-setup" disabled>安裝鏡頭元件</button><button id="check-setup">重新檢查</button></div>
   <p id="setup-status" role="status" aria-live="polite">正在檢查 Belka 鏡頭元件…</p>
   <p class="muted">Webex 組織政策可能限制可選用的鏡頭。</p>

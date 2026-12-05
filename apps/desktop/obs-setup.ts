@@ -1,5 +1,5 @@
 import { app, ipcMain, shell, type BrowserWindow, type IpcMainInvokeEvent } from 'electron';
-import { createHash } from 'node:crypto';
+import { createHash,randomUUID } from 'node:crypto';
 import { createReadStream, existsSync } from 'node:fs';
 import { lstat, mkdir, open, rename, rm } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
@@ -34,9 +34,12 @@ export interface OBSSetupSnapshot {
   readonly message: string;
   readonly diagnostic?: string;
 }
-export interface OBSSetupOptions { getWindow: () => BrowserWindow | null | undefined }
+export interface OBSSetupOptions { getWindow: () => BrowserWindow | null | undefined; registerIPC?:boolean; canChange?:()=>boolean; onProgress?:(snapshot:OBSSetupSnapshot)=>void }
+export interface OBSInstallerService { inspect():Promise<OBSSetupSnapshot>;download():Promise<OBSSetupSnapshot>;launch():Promise<OBSSetupSnapshot>;cancel():Promise<void>;dispose():void }
 const runFile = promisify(execFile);
 const detail = (error: unknown): string => (error instanceof Error ? error.message : String(error)).slice(0, 2000);
+
+async function noReparsePath(filename:string,missing=false):Promise<void>{const parent=path.dirname(filename);if(parent!==filename)await noReparsePath(parent,missing);try{if((await lstat(filename)).isSymbolicLink())throw new Error('設定下載路徑不可使用替代連結，請改用正常的資料位置。');}catch(error){if(!missing||(error as NodeJS.ErrnoException).code!=='ENOENT')throw error;}}
 
 async function digestFile(filename: string): Promise<string> {
   const hash = createHash('sha256');
@@ -92,7 +95,8 @@ async function verifyPublisher(filename: string): Promise<OBSSetupSignature> {
 }
 
 /** Register after app.whenReady(). Native actions accept no renderer-provided URL or filename. */
-export function registerOBSSetup({ getWindow }: OBSSetupOptions): { dispose: () => void } {
+export function registerOBSSetup(options:OBSSetupOptions):OBSInstallerService {
+  const {getWindow}=options;
   const installer = OBS_INSTALLERS[`${process.platform}-${process.arch}`];
   const folder = path.join(app.getPath('userData'), 'setup-downloads', `obs-${OBS_VERSION}`);
   const destination = installer ? path.join(folder, installer.name) : '';
@@ -113,11 +117,12 @@ export function registerOBSSetup({ getWindow }: OBSSetupOptions): { dispose: () 
   const publish = (value: Partial<OBSSetupSnapshot>): OBSSetupSnapshot => {
     snapshot = { ...snapshot, ...value };
     const win = getWindow();
-    if (!disposed && win && !win.isDestroyed() && !win.webContents.isDestroyed()) win.webContents.send('setup:progress', snapshot);
+    if(!disposed){if(options.onProgress)options.onProgress(snapshot);else if(win&&!win.isDestroyed()&&!win.webContents.isDestroyed())win.webContents.send('setup:progress',snapshot);}
     return snapshot;
   };
   const verifyFile = async (): Promise<OBSSetupSignature | null> => {
     if (!installer) return null;
+    await noReparsePath(destination,true);
     let file;
     try { file = await lstat(destination); } catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null; throw error; }
     if (!file.isFile() || file.isSymbolicLink() || file.size !== installer.size) return null;
@@ -147,8 +152,8 @@ export function registerOBSSetup({ getWindow }: OBSSetupOptions): { dispose: () 
     if (!installer) throw new Error('此平台尚無對應的 OBS 安裝檔。');
     const signature = await verifyFile();
     if (signature) return publish({ state: 'ready', signature, receivedBytes: installer.size, message: 'OBS 官方安裝檔已核對完成，可開啟安裝程式。' });
-    await mkdir(folder, { recursive: true });
-    const pending = destination + '.partial';
+    await noReparsePath(folder,true);await mkdir(folder, { recursive: true });await noReparsePath(folder);
+    const pending = destination + '.partial-'+randomUUID();let ownsPending=false;
     controller = new AbortController();
     const timer = setTimeout(() => controller?.abort(new Error('下載逾時，請檢查網路後重試。')), 10 * 60 * 1000);
     try {
@@ -158,7 +163,7 @@ export function registerOBSSetup({ getWindow }: OBSSetupOptions): { dispose: () 
       if (!response.ok || !response.body || finalURL.protocol !== 'https:' || (finalURL.hostname !== 'github.com' && !finalURL.hostname.endsWith('.githubusercontent.com'))) throw new Error(`官方下載失敗：HTTP ${response.status}`);
       const length = response.headers.get('content-length');
       if (length !== null && Number(length) !== installer.size) throw new Error('安裝檔大小與官方固定版本不符。');
-      const file = await open(pending, 'w', 0o600);
+      await noReparsePath(pending,true);const file = await open(pending, 'wx', 0o600);ownsPending=true;
       const hash = createHash('sha256'); let received = 0, lastProgressAt = 0;
       try {
         for await (const chunk of response.body) {
@@ -175,32 +180,35 @@ export function registerOBSSetup({ getWindow }: OBSSetupOptions): { dispose: () 
       if (received !== installer.size || hash.digest('hex') !== installer.sha256) throw new Error('安裝檔完整性檢查失敗，請重新下載。');
       publish({ state: 'verifying', receivedBytes: received, message: '正在核對 OBS 官方數位簽章…' });
       const publisher = await verifyPublisher(pending);
+      if(controller.signal.aborted)throw new Error('下載已取消。');
       // Preserve an existing rejected cache for diagnosis instead of treating it as a verified installer.
       if (existsSync(destination)) await rename(destination, `${destination}.rejected-${Date.now()}`);
-      await rename(pending, destination);
+      await rename(pending, destination);ownsPending=false;
       const finished = await lstat(destination); cachedFingerprint = `${finished.size}:${finished.mtimeMs}`;
       return publish({ state: 'ready', signature: publisher, message: 'OBS 官方安裝檔與發行者已核對完成，可開啟安裝程式。' });
-    } finally { clearTimeout(timer); controller?.abort(); controller = undefined; await rm(pending, { force: true }); }
+    } finally { clearTimeout(timer); controller?.abort(); controller = undefined;if(ownsPending){await noReparsePath(pending,true);await rm(pending,{force:true});} }
   };
   const download = (): Promise<OBSSetupSnapshot> => {
+    if(options.canChange?.()===false)return Promise.reject(new Error('請先停止鏡頭輸出，再下載或開啟設定。'));
     active ??= performDownload().catch(error => {
       publish({ state: 'error', signature: null, message: '下載或驗證失敗，請按重試；仍無法完成時可查看診斷資訊。', diagnostic: detail(error) });
       throw error;
     }).finally(() => { active = undefined; });
     return active;
   };
-  ipcMain.handle('setup:status', async event => { fromMain(event); return getStatus(); });
-  ipcMain.handle('setup:download', async event => { fromMain(event); return download(); });
-  ipcMain.handle('setup:launch', async event => {
-    fromMain(event);
-    if (active) throw new Error('請先等候安裝檔下載與驗證完成。');
-    const signature = await verifyFile();
-    if (!signature) throw new Error('請先下載並驗證 OBS 官方安裝檔。');
-    const result = await shell.openPath(destination);
-    if (result) { publish({ state: 'error', message: '無法開啟安裝程式，請重試或查看診斷資訊。', diagnostic: result }); throw new Error(result); }
-    return publish({ state: 'installer-opened', signature, message: process.platform === 'darwin' ? '已開啟官方磁碟映像，請將 OBS 拖入應用程式，完成後回來重新檢查。' : '已開啟官方 OBS 安裝程式，請由本人完成安裝與系統授權，再回來重新檢查。' });
-  });
+  const launch=async():Promise<OBSSetupSnapshot>=>{
+    if(options.canChange?.()===false)throw new Error('請先停止鏡頭輸出，再開啟安裝程式。');
+    if(active)throw new Error('請先等候安裝檔下載與驗證完成。');
+    const signature=await verifyFile();if(!signature)throw new Error('請先下載並驗證 OBS 官方安裝檔。');
+    const result=await shell.openPath(destination);if(result){publish({state:'error',message:'無法開啟安裝程式，請重試或查看診斷資訊。',diagnostic:result});throw new Error('無法開啟 OBS 官方安裝程式，請重試。');}
+    return publish({state:'installer-opened',signature,message:process.platform==='darwin'?'已開啟官方磁碟映像，請將 OBS 拖入應用程式，完成後回來重新檢查。':'已開啟官方 OBS 安裝程式，請由本人完成安裝與系統授權，再回來重新檢查。'});
+  };
+  if(options.registerIPC!==false){
+    ipcMain.handle('setup:status',async event=>{fromMain(event);return getStatus();});
+    ipcMain.handle('setup:download',async event=>{fromMain(event);return download();});
+    ipcMain.handle('setup:launch',async event=>{fromMain(event);return launch();});
+  }
   const abort = (): void => { controller?.abort(new Error('程式正在關閉，下載已取消。')); };
   app.on('before-quit', abort);
-  return { dispose: () => { disposed = true; abort(); app.removeListener('before-quit', abort); for (const channel of ['setup:status', 'setup:download', 'setup:launch']) ipcMain.removeHandler(channel); } };
+  return {inspect:getStatus,download,launch,cancel:async()=>{abort();await active?.catch(()=>{});},dispose:()=>{disposed=true;abort();app.removeListener('before-quit',abort);if(options.registerIPC!==false)for(const channel of ['setup:status','setup:download','setup:launch'])ipcMain.removeHandler(channel);}};
 }
