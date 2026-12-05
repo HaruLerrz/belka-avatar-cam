@@ -25,10 +25,11 @@ interface SupervisorOptions {
   receiptTimeoutMs?: number;
   stopTimeoutMs?: number;
 }
-/** Legacy development backend; retained for the recorded OBS prototype. */
+/** Python OBS producer; packaged macOS uses isolated mode, old development prototype remains compatible. */
 export interface VirtualcamOptions extends SupervisorOptions {
   pythonPath: string;
   helperPath: string;
+  isolatedPython?: boolean;
 }
 export type NativeCameraBackend = 'native-mf' | 'native-cmio';
 /** Trusted main-process command. No renderer-supplied executable or arguments. */
@@ -125,7 +126,7 @@ export class VirtualcamSupervisor {
   constructor(options: VirtualcamOptions | NativeVirtualcamOptions) {
     const legacy = 'pythonPath' in options;
     const executablePath = legacy ? options.pythonPath : options.executablePath;
-    const prefixArguments = legacy ? ['-u', options.helperPath] : [...(options.prefixArguments ?? [])];
+    const prefixArguments = legacy ? (options.isolatedPython?['-I','-B','-u','-X','utf8',options.helperPath]:['-u', options.helperPath]) : [...(options.prefixArguments ?? [])];
     const requiredFiles = legacy ? [executablePath, options.helperPath] : [executablePath];
     if (requiredFiles.some(file => !isAbsolute(file))) throw new Error('鏡頭執行元件必須使用完整路徑。');
     if (prefixArguments.length > 16 || prefixArguments.some(arg => typeof arg !== 'string' || arg.length > 4096 || /[\x00-\x1f]/.test(arg))) {

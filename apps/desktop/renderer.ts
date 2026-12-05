@@ -1,3 +1,4 @@
+import {isMacOBSGuideState,macCameraApprovalLocation,macOBSPrimaryLabel,emptyMacCameraEvidence,nextMacCameraEvidence,type MacOBSGuideState} from './mac-obs-guide.js';
 import {createClipPlayer,hasSpeaking,type ClipPlayer} from '../../packages/avatar-core/src/clip-player.js';
 import {WebcamSensor} from '../../packages/avatar-core/src/webcam-sensor.js';
 import {hasCurrentCameraMotion} from '../../packages/avatar-core/src/motion-clips.js';
@@ -38,6 +39,8 @@ let componentWorkflowPending=false;
 let componentsInstalling=false,componentsReady=false,componentPlan:import('./component-installation.js').ComponentPlan|undefined;
 let shortcutMapping=restoreShortcutMapping(null);
 let preparing=false,preparationFinalizing=false,hasSource=false,preparationToken=0,outputState:OutputStatus['state']='stopped',paused=false,frameRate:number=PRESETS[DEFAULT_OUTPUT_SETTINGS.quality].fps;
+let macPlatform=false,macGuideShown=false;let macGuideState:MacOBSGuideState|undefined;let macCameraEvidence=emptyMacCameraEvidence();
+function renderMacCameraEvidence():void{if(!macPlatform)return;const list=element('mac-camera-evidence');list.replaceChildren();for(const text of ['本機輸出程序：'+(macCameraEvidence.helperReady?'已回報就緒':'尚未驗證'),'鏡頭裝置：'+(macCameraEvidence.deviceOpened?'已回報開啟':'尚未開啟驗證'),'第一幀：'+(macCameraEvidence.firstFrame?'已回報送出':'尚未送出驗證'),'Webex／會議接收端：仍待本人在個人預覽確認']){const item=document.createElement('li');item.textContent=text;list.append(item);}}
 let pendingMotion:{input:{landmarks:Readonly<{x:number;y:number;z:number}>[];sourceSha256:string;sourceId:string};name:string;assessment:import('../../packages/avatar-core/src/source-expression.js').SourceExpressionAssessment;warnings:string[];derivedFrom?:SourceMetadata}|undefined;
 let clipPlayer:ClipPlayer|undefined,clipImages:Record<string,HTMLImageElement>={};
 let engine:MeshAvatar|undefined,timer:ReturnType<typeof setInterval>|undefined,motion:MotionController|undefined,releaseUrls:(()=>void)|undefined;
@@ -163,7 +166,8 @@ function performAction(name:Action):void{if(name==='talk'&&!speakingAvailable())
 function setButtons():void{
  const ready=Boolean(currentDocument&&hasCurrentNeutralAnalysis(currentDocument))&&!preparing;
  element<HTMLButtonElement>('manage-camera').disabled=!setupCanManage||preparing||componentsInstalling||!['stopped','error'].includes(outputState);
- element<HTMLButtonElement>('launch-setup').disabled=!setupCanInstall||!['stopped','error'].includes(outputState);
+ element<HTMLButtonElement>('launch-setup').disabled=!setupCanInstall||preparing||componentsInstalling||!['stopped','error'].includes(outputState);
+ for(const id of ['mac-open-settings'])element<HTMLButtonElement>(id).disabled=!macGuideState?.supportedOS||macGuideState.busy||preparing||componentsInstalling||!['stopped','error'].includes(outputState);
  element<HTMLButtonElement>('export-motion').disabled=preparing||currentDocument?.kind!=='clips';
  element<HTMLButtonElement>('import-motion').disabled=preparing||componentsInstalling||repairBusy||!['stopped','error'].includes(outputState);
  element<HTMLButtonElement>('select-photo').disabled=preparing||componentsInstalling||repairBusy||!['stopped','error'].includes(outputState);
@@ -174,7 +178,7 @@ function setButtons():void{
  element<HTMLButtonElement>('change-acceleration').disabled=!accelerationInfo||accelerationChanging||preparing||componentsInstalling||!['stopped','error'].includes(outputState);
  element<HTMLButtonElement>('install-components').disabled=accelerationChanging||componentsReady||preparing||componentsInstalling||!componentPlan||!['stopped','error'].includes(outputState);element('cancel-components').hidden=!componentsInstalling;
  element<HTMLButtonElement>('prepare-motion').disabled=accelerationChanging||!pendingMotion||(!componentsReady&&!componentPlan)||preparing||componentsInstalling||repairBusy||!['stopped','error'].includes(outputState);
- element<HTMLButtonElement>('output').disabled=preparing||componentsInstalling||(!ready&&!['starting','sending'].includes(outputState))||outputState==='stopping';
+ element<HTMLButtonElement>('output').disabled=preparing||componentsInstalling||(!ready&&!['starting','sending'].includes(outputState))||outputState==='stopping'||macPlatform&&macGuideState?.busy===true;
  element<HTMLButtonElement>('pause-preview').disabled=!ready;
  for(const button of document.querySelectorAll<HTMLButtonElement>('[data-action]'))button.disabled=!ready||componentsInstalling||['starting','stopping'].includes(outputState)||(button.dataset.action==='talk'&&!speakingAvailable()&&!['stopped','error'].includes(outputState));updateSpeakingControls();
  for(const id of ['copy-instructions','export-package','import-package','prepare-repair'])element<HTMLButtonElement>(id).disabled=!hasSource||!aiInstructionsReady||preparing||componentsInstalling||repairBusy||!['stopped','error'].includes(outputState);
@@ -210,7 +214,7 @@ function showAcceleration(info:import('./shared.js').AccelerationSnapshot):void{
  accelerationInfo=info;const select=element<HTMLSelectElement>('acceleration-mode');select.value=info.selection;
  const gpu=select.querySelector<HTMLOptionElement>('option[value="cuda"]');if(gpu){gpu.disabled=!info.cudaAvailable||!info.plans.cuda;gpu.textContent=info.cudaAvailable?'NVIDIA 顯示卡加速 · '+info.deviceName:'NVIDIA 顯示卡加速（此電腦無相容裝置）';}
  element('acceleration-status').textContent=info.reason;
- const plan=info.plans[info.selection];element('motion-device-note').textContent='運算裝置：'+deviceLabel()+'。'+(info.selection==='cpu'?info.reason+' 完成後可沿用結果。':'元件安裝完成後，會使用顯示卡製作動態。')+(plan?' 全新安裝下載約 '+humanBytes(plan.downloadBytes)+'，安裝後約 '+humanBytes(plan.expandedBytes)+'，安裝時預留 '+humanBytes(plan.peakDiskBytes)+'；已驗證的元件會沿用。':'')+' 這是模型推論，不會訓練你的照片。';
+ const plan=info.plans[info.selection];element('motion-device-note').textContent='運算裝置：'+deviceLabel()+'。'+(info.selection==='cpu'?info.reason+' 完成後可沿用結果。':'元件安裝完成後，會使用顯示卡製作動態。')+(plan?' 全新安裝下載約 '+humanBytes(plan.downloadBytes)+'，'+(plan.expandedBytesIsUpperBound?'安裝資料保守上限 ':'安裝後約 ')+humanBytes(plan.expandedBytes)+'，'+(plan.peakIsUpperBound?'安裝過程預留上限 ':'安裝時預留 ')+humanBytes(plan.peakDiskBytes)+(plan.peakIsUpperBound?'（含下載與展開）':'')+'；已驗證的元件會沿用。':'')+' 這是模型推論，不會訓練你的照片。';
 }
 function reflectReadyComponentWorkflow():void{
  componentWorkflowPending=false;element('motion-install-status').textContent='';const reason=element('photo-workflow-step').dataset.preparationReason;
@@ -219,7 +223,7 @@ function reflectReadyComponentWorkflow():void{
 function showComponentSnapshot(snapshot:import('./shared.js').ComponentSnapshot):void{
  componentsReady=snapshot.ready;componentPlan=snapshot.plan;if(snapshot.ready&&componentWorkflowPending)reflectReadyComponentWorkflow();
  element('component-summary').textContent=snapshot.ready?'運算元件已備妥 · '+deviceLabel():'安裝運算元件 · '+deviceLabel();
- element('component-plan').textContent='全新安裝下載約 '+humanBytes(snapshot.plan.downloadBytes)+'；安裝後約 '+humanBytes(snapshot.plan.expandedBytes)+'，安裝時請預留至少 '+humanBytes(snapshot.plan.peakDiskBytes)+'。已驗證的可重用內容會沿用。';
+ element('component-plan').textContent='全新安裝下載約 '+humanBytes(snapshot.plan.downloadBytes)+'；'+(snapshot.plan.expandedBytesIsUpperBound?'安裝資料保守上限 ':'安裝後約 ')+humanBytes(snapshot.plan.expandedBytes)+'，'+(snapshot.plan.peakIsUpperBound?'安裝過程預留上限 ':'安裝時請預留至少 ')+humanBytes(snapshot.plan.peakDiskBytes)+(snapshot.plan.peakIsUpperBound?'（含下載與展開）':'')+'。已驗證的可重用內容會沿用。';
  element('component-status').textContent=snapshot.ready?'已備妥，可直接製作；日常播放不需要重新下載。':snapshot.reason||'確認上面的下載量與運算方式後，再按「安裝運算元件」。';
  element('install-components').textContent='安裝運算元件（約 '+humanBytes(snapshot.plan.downloadBytes)+'）';
  element('prepare-motion').textContent=snapshot.ready?'使用'+deviceLabel()+'製作動態':'安裝並使用'+deviceLabel()+'製作（約 '+humanBytes(snapshot.plan.downloadBytes)+'）';setButtons();
@@ -281,6 +285,7 @@ async function useMotionBundle(bundle:MotionBundle,label:string):Promise<void>{
 async function selectPhoto():Promise<void>{try{const selected=await window.belka.selectPhoto();if(selected)await prepareSource(await canonicalCanvas(selected.bytes),selected.name);}catch(error){element('preparation').textContent=message(error);}}
 function settings():OutputSettings{return {quality:element<HTMLSelectElement>('quality').value as Quality,bufferMs:Number(element<HTMLSelectElement>('buffer').value) as 0|100|200,fpsMin:Number(element<HTMLInputElement>('fps-min').value),fpsMax:Number(element<HTMLInputElement>('fps-max').value)};}
 function onOutputStatus(status:OutputStatus):void{
+ if(macPlatform){macCameraEvidence=nextMacCameraEvidence(macCameraEvidence,status);renderMacCameraEvidence();}
  outputState=status.state;element('output-status').textContent=status.message;element<HTMLButtonElement>('output').textContent=['starting','sending'].includes(status.state)?'停止輸出':status.state==='stopping'?'正在停止…':'開始輸出';
  const details=status.details as Record<string,unknown>|undefined;
  if(typeof details?.targetFps==='number'){const changed=frameRate!==details.targetFps;frameRate=details.targetFps;if((engine||clipPlayer)&&changed)schedule();updatePreviewLabel();}
@@ -331,7 +336,7 @@ async function start():Promise<void>{
   const count=completed!==undefined&&total!==undefined?completed+'／'+total+' 張畫面':'';
   const title=progress.stage?.startsWith('speaking-')?(progress.stage==='speaking-initializing'?'載入說話嘴型模型（2/2）':progress.stage==='speaking-validating'?'檢查說話嘴型與中性銜接（2/2）':'製作說話嘴型（2/2）'):progress.stage==='initializing'?'載入運算元件與人像模型':progress.stage==='source-cache'?'整理照片特徵':progress.stage==='validating'?'檢查並儲存人物動態':'製作人物動態（1/2）';updateProgress(title,completed,total,count,{phase:progress.stage??'rendering',seconds:progress.estimatedRemainingSeconds,trackRate:progress.stage?.startsWith('speaking-')&&progress.estimatedRemainingSeconds===undefined});
  }});
- const env=await window.belka.environment();const buildHash=/^[a-f0-9]{12}$/.test(env.buildHash)?env.buildHash:'建置資訊未備妥';document.title=formatBuildTitle({version:env.appVersion,buildHash});element('build-version').textContent=env.appVersion+' · '+buildHash;workflowStep('第一步：按「選擇照片」，正面、側面或去背照都可以先選。');shortcutPlatform=env.platform;element('platform').textContent=(env.platform==='win32'?'Windows':env.platform==='darwin'?'macOS':env.platform)+' · '+env.arch;
+ const env=await window.belka.environment();const buildHash=/^[a-f0-9]{12}$/.test(env.buildHash)?env.buildHash:'建置資訊未備妥';document.title=formatBuildTitle({version:env.appVersion,buildHash});element('build-version').textContent=env.appVersion+' · '+buildHash;workflowStep('第一步：按「選擇照片」，正面、側面或去背照都可以先選。');shortcutPlatform=env.platform;macPlatform=env.platform==='darwin';if(macPlatform){element('mac-setup-guide').hidden=false;element('mac-camera-details').hidden=false;element('native-setup-guide').hidden=true;element('manage-camera').hidden=true;element('camera-removal-note').textContent='Mac 系統鏡頭由官方 OBS 提供。刪除 Belka 不會移除 OBS 的鏡頭延伸功能；需要移除時請依 OBS 官方方式處理。Belka 的照片與模型仍依上方資料位置保存。';element('webex-note').textContent=cameraSelectionGuidance('obs-cmioextension');renderMacCameraEvidence();}element('platform').textContent=(env.platform==='win32'?'Windows':env.platform==='darwin'?'macOS':env.platform)+' · '+env.arch;
  void refreshComponents();
  updateDiagnostics(env);if(!env.modelsReady)element('preparation').textContent='本機照片分析元件尚未備妥，請使用完整安裝包。';
  let saved:unknown=null;try{saved=JSON.parse(localStorage.getItem('shortcuts')??'null');}catch{localStorage.removeItem('shortcuts');}
@@ -368,7 +373,8 @@ async function start():Promise<void>{
  function showSetup(snapshot:Awaited<ReturnType<typeof window.belka.setupStatus>>):void{
    element('setup-status').textContent=snapshot.message;
    setupCanInstall=snapshot.canInstall;setupCanManage=snapshot.canManage===true;setButtons();
-   element<HTMLButtonElement>('launch-setup').textContent=snapshot.backend==='native-cmio'?'啟用鏡頭元件':'安裝鏡頭元件';
+   const guide=snapshot.details?.macOBS;if(snapshot.backend==='obs-cmioextension'&&isMacOBSGuideState(guide)){macGuideState=guide;macPlatform=true;element('mac-setup-guide').hidden=false;element('native-setup-guide').hidden=true;element('mac-approval-location').textContent=macCameraApprovalLocation(guide.osVersion);element<HTMLButtonElement>('launch-setup').textContent=macOBSPrimaryLabel(guide);element('mac-host-caution').hidden=!guide.supportedHost||guide.cameraRegistration==='approval-required';const downloading=guide.busy&&['downloading','verifying'].includes(guide.installerState);element('mac-obs-download').hidden=!downloading;element('mac-cancel-setup').hidden=!downloading;const meter=element<HTMLProgressElement>('mac-obs-meter');if(guide.installerState==='downloading'&&guide.totalBytes>0){meter.max=guide.totalBytes;meter.value=Math.min(guide.receivedBytes,guide.totalBytes);}else meter.removeAttribute('value');element('mac-obs-download-detail').textContent=guide.installerState==='verifying'?'下載完成，正在核對官方簽章；尚未安裝。':Math.ceil(guide.receivedBytes/1e6)+' MB／'+Math.ceil(guide.totalBytes/1e6)+' MB';if(!macGuideShown&&snapshot.state!=='ready'){element<HTMLDetailsElement>('setup').open=true;macGuideShown=true;}renderMacCameraEvidence();}else element<HTMLButtonElement>('launch-setup').textContent=snapshot.backend==='native-cmio'?'啟用鏡頭元件':'安裝鏡頭元件';
+   setButtons();
    element('webex-note').textContent=cameraSelectionGuidance(snapshot.backend);
  }
  window.belka.onSetupProgress(showSetup);void window.belka.setupStatus().then(showSetup).catch(error=>{element('setup-status').textContent=message(error);});
@@ -381,6 +387,8 @@ async function start():Promise<void>{
  }).catch(error=>{element('storage-description').textContent=message(error);});
  for(const [id,target] of [['open-app-folder','app'],['open-data-folder','data']] as const)element(id).addEventListener('click',()=>void window.belka.openStorageFolder(target).catch(error=>{element('storage-status').textContent=message(error);}));
  element('manage-camera').addEventListener('click',()=>void window.belka.manageCamera().then(showSetup).catch(error=>{element('storage-status').textContent=message(error);}));
+ element('mac-open-settings').addEventListener('click',()=>void window.belka.openCameraSettings().then(showSetup).catch(error=>{element('setup-status').textContent=message(error);}));
+ element('mac-cancel-setup').addEventListener('click',()=>{element<HTMLButtonElement>('mac-cancel-setup').disabled=true;element('setup-status').textContent='正在取消 OBS 下載，照片與素材保留。';void window.belka.cancelCameraSetup().then(showSetup).catch(error=>{element('setup-status').textContent=message(error);}).finally(()=>{element<HTMLButtonElement>('mac-cancel-setup').disabled=false;});});
  element('launch-setup').addEventListener('click',()=>void window.belka.launchSetup().then(showSetup).catch(error=>{element('setup-status').textContent=message(error);}));
  element('copy-instructions').addEventListener('click',()=>void window.belka.copyInstructions().then(()=>{highlightAiAction('export-package',true);element('asset-status').textContent='第 1 步完成：指令已複製。接著按「儲存 AI 附件」，將照片附件上傳自己的 AI，貼上指令。';}).catch(error=>{element('asset-status').textContent=message(error);}));
  element('export-package').addEventListener('click',()=>void window.belka.exportWorkPackage().then(name=>{if(name){highlightAiAction('import-package',true);element('asset-status').textContent='第 2 步完成，參考照片已儲存：'+name+'。將這張照片附給自己的 AI，完成後按「匯入 AI 結果」。';}}).catch(error=>{element('asset-status').textContent=message(error);}));

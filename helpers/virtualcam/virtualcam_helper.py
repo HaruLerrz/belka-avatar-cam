@@ -16,6 +16,17 @@ import threading
 import time
 import uuid
 
+# Isolated production Python omits the script directory. Bind the only sibling
+# module before adding this trusted directory; no PYTHONPATH/current-directory imports.
+import hashlib
+from pathlib import Path
+_protocol_path = Path(__file__).absolute().with_name('frame_protocol.py')
+_protocol_info = _protocol_path.lstat()
+if _protocol_path.is_symlink() or not _protocol_path.is_file() or _protocol_info.st_size > 65536:
+    raise RuntimeError('Untrusted virtual-camera protocol module')
+if hashlib.sha256(_protocol_path.read_bytes()).hexdigest() != '2867915193dc881a4c13719bb2e0ed3b772977883c1bf0501c411fde3e4557a6':
+    raise RuntimeError('Virtual-camera protocol module SHA-256 mismatch')
+sys.path.insert(0, str(_protocol_path.parent))
 from frame_protocol import Frame, FrameDecoder, LatestFrameQueue, ProtocolError, Stop, geometry, session_id
 
 

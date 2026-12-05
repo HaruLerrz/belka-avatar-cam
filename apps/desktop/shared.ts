@@ -81,7 +81,7 @@ export interface BelkaBridge {
  action(action:Action):void;onAction(listener:(action:Action,atSeconds:number)=>void):()=>void;
  onMotionEpoch(listener:(atSeconds:number,speakingSince?:number|null)=>void):()=>void;
  onOutputStatus(listener:(status:OutputStatus)=>void):()=>void;configureShortcuts(mapping:Record<Action,string>|null):Promise<string[]>;
- setupStatus():Promise<SetupSnapshot>;launchSetup():Promise<SetupSnapshot>;onSetupProgress(listener:(snapshot:SetupSnapshot)=>void):()=>void;getOutputDocument():Promise<{document:AvatarDocument;settings:OutputSettings;fps:number;motionEpoch:number;speakingSince:number|null}>;
+ setupStatus():Promise<SetupSnapshot>;launchSetup():Promise<SetupSnapshot>;openOBSHost():Promise<SetupSnapshot>;openCameraSettings():Promise<SetupSnapshot>;cancelCameraSetup():Promise<SetupSnapshot>;onSetupProgress(listener:(snapshot:SetupSnapshot)=>void):()=>void;getOutputDocument():Promise<{document:AvatarDocument;settings:OutputSettings;fps:number;motionEpoch:number;speakingSince:number|null}>;
  outputReady():void;outputError(message:string):void;
  reportAssetIssue(issue:'generated-alignment'|'closed-eyes-not-closed'):Promise<string>;getAssetInstructions():Promise<string>;copyInstructions():Promise<void>;exportWorkPackage():Promise<string|null>;importWorkPackage():Promise<GeneratedInputs|null>;
  importAssetFiles(files:readonly{name:string;bytes:Uint8Array}[]):Promise<GeneratedInputs>;
