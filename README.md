@@ -26,7 +26,7 @@
 
 | 項目 | dev.6 的安排 |
 | --- | --- |
-| Windows 主程式 | 197,784,691 bytes（約198MB） |
+| Windows 主程式 | 197,789,299 bytes（約198MB） |
 | Mac 主程式 | Apple Silicon 159,914,669 bytes；Intel 164,370,363 bytes |
 | Windows 輕量元件包／安裝後 | **381,790,103 bytes／580,705,648 bytes**（約382MB／581MB），另提供ZIP，由程式安裝，不用解壓縮 |
 | Windows 原版 CPU 全新安裝下載 | **789,711,373 bytes，約 790 MB** |
