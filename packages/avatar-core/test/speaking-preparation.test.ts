@@ -33,13 +33,16 @@ def png(w,h):
  return b'\x89PNG\r\n\x1a\n'+struct.pack('>I',13)+body+struct.pack('>I',zlib.crc32(body)&0xffffffff)
 out=pathlib.Path(a.output);out.mkdir();(out/'speaking.png').write_bytes(png(2560,1260));(out/'neutral-anchor.png').write_bytes(png(320,180))
 clip={'id':'speaking','file':'speaking.png','sha256':sha(out/'speaking.png'),'frame_count':49,'fps':12,'columns':8,'rows':7}
-addon={'schema_version':'1.0.0','kind':'belka-speaking-addon','source':m['source'],'frame':m['frame'],'neutral_frame_sha256':m['neutral_frame_sha256'],'base_motion_manifest_sha256':sha(bank/'motion.json'),'preparation':dict(m['preparation'],recipe_version='lp-neutral-speaking-v1'),'clip':clip,'control':{'action':'talk','mode':'manual-toggle','audio_synchronized':False}}
-controls=[{'frame':i,'lipTargetRatio':.1,'pitchDegrees':0,'yawDegrees':0,'rollDegrees':0,'smile':0,'wink':0,'eyebrow':0,'audioSynchronized':False} for i in range(49)]
+addon={'schema_version':'1.0.0','kind':'belka-speaking-addon','source':m['source'],'frame':m['frame'],'neutral_frame_sha256':m['neutral_frame_sha256'],'base_motion_manifest_sha256':sha(bank/'motion.json'),'preparation':dict(m['preparation'],recipe_version='lp-neutral-speaking-v2'),'clip':clip,'control':{'action':'talk','mode':'manual-toggle','audio_synchronized':False}}
+controls=[{'frame':i,'lipTargetRatio':.1,'pitchDegrees':0,'yawDegrees':0,'rollDegrees':0,'eyeballX':0,'eyeballY':0,'bodyMotion':0,'eyeClosure':0,'smile':0,'wink':0,'eyebrow':0,'audioSynchronized':False} for i in range(49)]
 snapshot=out/'runner-snapshot';snapshot.mkdir();app=[]
 for name in ('speaking_worker.py','speaking_math.py'):
  data=(root/name).read_bytes();(snapshot/name).write_bytes(data);app.append({'name':name,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
 core={name:sha(pathlib.Path(a.core_root)/name) for name in ('bank.py','bank_math.py','neutral_math.py','proof.py','render_core.py')}
-e={'schemaVersion':1,'status':'generated-awaiting-visual-review','phase':'generate','recipeVersion':'lp-neutral-speaking-v1','sourceId':a.source_id,'sourceSha256':a.source_sha256,'baseManifestSha256':sha(bank/'motion.json'),'neutralFrameSha256':m['neutral_frame_sha256'],'clip':clip,'frames':[dict(frame=i,sharedBaseAnchor=i in (0,48)) for i in range(49)],'distinctFrames':12,'neutralEndpointsAndPaddingVerified':True,'corePins':core,'appBoundInputs':app,'preparation':{'upstream':{'revision':m['preparation']['source_revision']},'modelManifestSha256':m['preparation']['model_manifest_sha256'],'source':{'sha256':a.source_sha256,'size':[m['source']['canonical']['width'],m['source']['canonical']['height']]},'environment':{'requestedDevice':a.device,'actualDevice':a.device}},'actions':{k:False for k in ('GUIOpened','cameraOpened','microphoneOpened','networkUsed','audioSynchronized','runtimeModified')}}
+e={'schemaVersion':1,'status':'generated-awaiting-visual-review','phase':'generate','recipeVersion':'lp-neutral-speaking-v2','sourceId':a.source_id,'sourceSha256':a.source_sha256,'baseManifestSha256':sha(bank/'motion.json'),'neutralFrameSha256':m['neutral_frame_sha256'],'clip':clip,'frames':[dict(frame=i,control=controls[i],sharedBaseAnchor=i in (0,48)) for i in range(49)],'distinctFrames':12,'neutralEndpointsAndPaddingVerified':True,'corePins':core,'appBoundInputs':app,'preparation':{'upstream':{'revision':m['preparation']['source_revision']},'modelManifestSha256':m['preparation']['model_manifest_sha256'],'source':{'sha256':a.source_sha256,'size':[m['source']['canonical']['width'],m['source']['canonical']['height']]},'environment':{'requestedDevice':a.device,'actualDevice':a.device}},'actions':{k:False for k in ('GUIOpened','cameraOpened','microphoneOpened','networkUsed','audioSynchronized','runtimeModified')}}
+(out/'idle.png').write_bytes(png(2560,4500));idle_clip={'id':'idle','file':'idle.png','sha256':sha(out/'idle.png'),'frame_count':193,'fps':12,'columns':8,'rows':25};schedule=[50,139]
+calm={'schema_version':'1.0.0','kind':'belka-calm-idle-addon','source':m['source'],'frame':m['frame'],'neutral_frame_sha256':m['neutral_frame_sha256'],'base_motion_manifest_sha256':sha(bank/'motion.json'),'preparation':dict(m['preparation'],recipe_version='lp-calm-idle-v1'),'clip':idle_clip,'control':{'action':'idle','mode':'still-with-sparse-blinks','automatic_head_motion':False,'automatic_gaze':False,'automatic_body_motion':False,'neural_eye_states':3},'blink_schedule_frames':schedule}
+e['calmIdle']={'recipeVersion':'lp-calm-idle-v1','clip':idle_clip,'nonNeutralFrames':[{'frame':start+i,'eyeClosure':closure} for start in schedule for i,closure in enumerate((.25,1,.55))],'anchorCopyFrames':187,'neuralEyeRenderCalls':3,'eyeOnlyFrames':[{'closure':closure,'rgbaSha256':str(i+1)*64,'neuralRenderSeconds':.1} for i,closure in enumerate((.25,1,.55))],'eyeRegions':[[120,60,140,70],[170,60,190,70]],'eyeMaskRawSha256':'d'*64,'outsideEyeMaskBitIdentical':True,'allHeadBodyGazeControlsZero':True,'blinkScheduleFrames':schedule}
 if mode=='wrong-source':addon['source']=dict(m['source'],source_sha256='b'*64)
 if mode=='wrong-neutral':addon['neutral_frame_sha256']='b'*64
 if mode=='wrong-base':addon['base_motion_manifest_sha256']='b'*64
@@ -48,6 +51,11 @@ if mode=='wrong-grid':clip['rows']=8
 if mode=='wrong-preparation':addon['preparation']['source_revision']='b'*40
 if mode=='wrong-device':e['preparation']['environment']['actualDevice']='cuda' if a.device=='cpu' else 'cpu'
 if mode=='bad-snapshot':(snapshot/'speaking_math.py').write_text('changed snapshot')
+if mode=='wrong-idle':idle_clip['sha256']='b'*64
+if mode=='calm-head':calm['control']['automatic_head_motion']=True
+if mode=='calm-blink':
+ schedule[1]=146;e['calmIdle']['nonNeutralFrames']=[{'frame':start+i,'eyeClosure':closure} for start in schedule for i,closure in enumerate((.25,1,.55))]
+if mode=='speaking-head':controls[7]['pitchDegrees']=.1
 if mode=='oversize':addon['extra']='x'*70000
 if mode=='unknown':(out/'private-note.txt').write_text('private fixture must be preserved')
 if mode=='unknown-input':(bank/'private-note.txt').write_text('private input fixture must be preserved')
@@ -55,8 +63,8 @@ if mode=='hardlink':
  (out/'speaking.png').unlink();os.link(root/'private.png',out/'speaking.png')
 if mode=='reordered':
  addon=dict(reversed(list(addon.items())));addon['source']=dict(reversed(list(addon['source'].items())));addon['preparation']=dict(reversed(list(addon['preparation'].items())))
-(out/'speaking.json').write_text(json.dumps(addon));(out/'evidence.json').write_text(json.dumps(e));(out/'controls.json').write_text(json.dumps(controls))
-emit(event='complete',atlasPath=str((root/'private.png') if mode=='escape' else out/'speaking.png'),manifestPath=str(out/'speaking.json'),evidencePath=str(out/'evidence.json'),sourceId=a.source_id,sourceSha256=('b'*64 if mode=='completion-source' else a.source_sha256),neutralFrameSha256=m['neutral_frame_sha256'])
+(out/'calm_idle.json').write_text(json.dumps(calm));(out/'speaking.json').write_text(json.dumps(addon));(out/'evidence.json').write_text(json.dumps(e));(out/'controls.json').write_text(json.dumps(controls))
+emit(event='complete',atlasPath=str((root/'private.png') if mode=='escape' else out/'speaking.png'),manifestPath=str(out/'speaking.json'),idleAtlasPath=str(out/'idle.png'),idleManifestPath=str(out/'calm_idle.json'),evidencePath=str(out/'evidence.json'),sourceId=a.source_id,sourceSha256=('b'*64 if mode=='completion-source' else a.source_sha256),neutralFrameSha256=m['neutral_frame_sha256'])
 if mode=='after-complete':emit(event='progress',stage='rendering',message='late',progress=1.)
 `;
 async function setup(mode='success'){
@@ -71,10 +79,10 @@ async function setup(mode='success'){
 }
 async function remove(root:string){const rel=relative(tmpdir(),root);assert(rel&&!isAbsolute(rel)&&!rel.startsWith('..'));assert.match(rel,/^belka-speaking-test-[A-Za-z0-9]+$/);assert(!(await lstat(root)).isSymbolicLink());await rm(root,{recursive:true,force:true});}
 async function jobs(root:string){return(await readdir(join(root,'jobs'),{withFileTypes:true})).filter(r=>r.isDirectory()).map(r=>r.name);}
-test('stdlib-only isolated child validates provenance and merges seven files, preserving the five base PNG bytes',async t=>{
+test('stdlib-only isolated child validates provenance and merges seven files, preserving source and three manual-action PNG bytes while replacing calm idle',async t=>{
  const f=await setup();t.after(()=>remove(f.root));const service=createSpeakingPreparation(f.config),progress:any[]=[];const result=await service.prepare({...f.input,onProgress:p=>progress.push(p)});assert.equal(result.length,7);
- assert.deepEqual(result.map(f=>f.name).sort(),['idle.png','look-left.png','look-right.png','motion.json','nod.png','source.png','speaking.png']);const m=JSON.parse(new TextDecoder().decode(result.find(f=>f.name==='motion.json')!.bytes));assert.deepEqual(m.clips.slice(0,4),f.input.base.manifest.clips);assert.deepEqual(m.preparation,f.input.base.manifest.preparation);assert.equal(m.clips[4].id,'speaking');
- assert.deepEqual(result.find(f=>f.name==='source.png')!.bytes,f.input.base.sourcePng);for(const id of ['idle','nod','look-left','look-right'] as const)assert.deepEqual(result.find(f=>f.name===id+'.png')!.bytes,f.input.base.atlases[id].png);
+ assert.deepEqual(result.map(f=>f.name).sort(),['idle.png','look-left.png','look-right.png','motion.json','nod.png','source.png','speaking.png']);const m=JSON.parse(new TextDecoder().decode(result.find(f=>f.name==='motion.json')!.bytes));assert.deepEqual(m.clips.filter((clip:any)=>!['idle','speaking'].includes(clip.id)),f.input.base.manifest.clips.filter(clip=>clip.id!=='idle'));assert.deepEqual(m.preparation,{...f.input.base.manifest.preparation,recipe_version:'lp-neutral-speaking-v2'});assert.equal(m.clips[4].id,'speaking');assert.equal(m.clips.find((clip:any)=>clip.id==='idle').frame_count,193);assert.equal(m.clips.find((clip:any)=>clip.id==='idle').rows,25);assert.notEqual(sha(result.find(file=>file.name==='idle.png')!.bytes),f.input.base.manifest.clips.find(clip=>clip.id==='idle')!.sha256);
+ assert.deepEqual(result.find(f=>f.name==='source.png')!.bytes,f.input.base.sourcePng);for(const id of ['nod','look-left','look-right'] as const)assert.deepEqual(result.find(f=>f.name===id+'.png')!.bytes,f.input.base.atlases[id].png);
  assert.equal(progress[0].completed,10);assert.equal(progress[0].estimatedRemainingSeconds,5);assert.equal(progress[0].clip,'speaking');assert(!progress[0].message.includes('private'));assert.deepEqual(await jobs(f.root),[]);const c=JSON.parse(await readFile(join(f.root,'capture.json'),'utf8'));assert.equal(c.isolated,1);assert.equal(c.sourceSha256,f.input.base.manifest.source.source_sha256);assert.equal(c.baseNames.length,6);
 });
 test('semantic JSON order is accepted and caller mutation cannot change the snapped job',async t=>{
@@ -91,7 +99,7 @@ test('abort and timeout stop the owned worker without returning a partial addon'
  for(const mode of ['abort','timeout']){const f=await setup('sleep');t.after(()=>remove(f.root));const c=new AbortController(),service=createSpeakingPreparation({...f.config,timeoutMs:mode==='timeout'?200:5000});let started!:()=>void;const signal=new Promise<void>(yes=>{started=yes;});const promise=service.prepare({...f.input,signal:c.signal,onProgress:()=>started()});const rejected=assert.rejects(promise,e=>e instanceof SpeakingPreparationError&&e.code===(mode==='abort'?'cancelled':'timeout'));if(mode==='abort'){await signal;c.abort();}await rejected;assert.deepEqual(await jobs(f.root),[]);}
 });
 test('hostile completion, source, neutral, base, atlas, grid, preparation, device and snapshot data are rejected',async t=>{
- for(const mode of ['completion-source','wrong-source','wrong-neutral','wrong-base','wrong-atlas','wrong-grid','wrong-preparation','wrong-device','bad-snapshot','escape','after-complete']){const f=await setup(mode);t.after(()=>remove(f.root));await assert.rejects(createSpeakingPreparation(f.config).prepare(f.input),e=>e instanceof SpeakingPreparationError&&e.code==='invalid-output');assert.deepEqual(new Uint8Array(await readFile(join(f.root,'private.png'))),png(2560,1260));}
+ for(const mode of ['completion-source','wrong-source','wrong-neutral','wrong-base','wrong-atlas','wrong-grid','wrong-preparation','wrong-device','bad-snapshot','wrong-idle','calm-head','calm-blink','speaking-head','escape','after-complete']){const f=await setup(mode);t.after(()=>remove(f.root));await assert.rejects(createSpeakingPreparation(f.config).prepare(f.input),e=>e instanceof SpeakingPreparationError&&e.code==='invalid-output');assert.deepEqual(new Uint8Array(await readFile(join(f.root,'private.png'))),png(2560,1260));}
 });
 test('oversized protocol or sidecar and hardlinked output cannot return or remove the original',async t=>{
  for(const mode of ['oversize','flood','hardlink']){const f=await setup(mode);t.after(()=>remove(f.root));await assert.rejects(createSpeakingPreparation(f.config).prepare(f.input),e=>e instanceof SpeakingPreparationError&&e.code==='invalid-output');assert.deepEqual(new Uint8Array(await readFile(join(f.root,'private.png'))),png(2560,1260));}

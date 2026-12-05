@@ -1,4 +1,6 @@
 import {createClipPlayer,hasSpeaking,type ClipPlayer} from '../../packages/avatar-core/src/clip-player.js';
+import {WebcamSensor} from '../../packages/avatar-core/src/webcam-sensor.js';
+import {hasCurrentCameraMotion} from '../../packages/avatar-core/src/motion-clips.js';
 import type {MotionBundle} from '../../packages/avatar-core/src/motion-bundle.js';
 import {createMeshAvatar,type MeshAvatar} from 'mesh-avatar';
 import {ProgressEta} from './progress-eta.js';
@@ -40,14 +42,21 @@ let pendingMotion:{input:{landmarks:Readonly<{x:number;y:number;z:number}>[];sou
 let clipPlayer:ClipPlayer|undefined,clipImages:Record<string,HTMLImageElement>={};
 let engine:MeshAvatar|undefined,timer:ReturnType<typeof setInterval>|undefined,motion:MotionController|undefined,releaseUrls:(()=>void)|undefined;
 const stage=element<HTMLCanvasElement>('preview'),stageContext=context(stage);
+const sensorCanvas=document.createElement('canvas');sensorCanvas.width=320;sensorCanvas.height=180;
+const sensorContext=sensorCanvas.getContext('2d',{willReadFrequently:true})!;
+const sensorPixels=new ImageData(320,180);let webcamSensor:WebcamSensor|undefined;
 const runtimeCanvas=document.createElement('canvas');runtimeCanvas.className='runtime-canvas';runtimeCanvas.setAttribute('aria-hidden','true');document.body.append(runtimeCanvas);
 const cutout=document.createElement('canvas'),cut=context(cutout);
 let lastTick=now(),sourceImage:HTMLImageElement|undefined,maskImage:HTMLImageElement|undefined,closedPatch:HTMLCanvasElement|undefined;
 const labels:Record<Action,string>={nod:'點頭','look-left':'看左邊','look-right':'看右邊',neutral:'回到待機',talk:'說話／停止說話'};
-function dispose():void{if(timer)clearInterval(timer);timer=undefined;engine?.destroy();engine=undefined;motion=undefined;clipPlayer=undefined;clipImages={};releaseUrls?.();releaseUrls=undefined;sourceImage=undefined;maskImage=undefined;closedPatch=undefined;}
+function dispose():void{if(timer)clearInterval(timer);timer=undefined;engine?.destroy();engine=undefined;motion=undefined;clipPlayer=undefined;clipImages={};webcamSensor=undefined;releaseUrls?.();releaseUrls=undefined;sourceImage=undefined;maskImage=undefined;closedPatch=undefined;}
 function draw():void{
  if(paused)return;
- if(clipPlayer){const frame=clipPlayer.sample(now()),atlas=clipImages[frame.clipId];if(!atlas)return;const r=frame.sourceRect;stageContext.globalCompositeOperation='source-over';stageContext.drawImage(atlas,r.x,r.y,r.width,r.height,0,0,stage.width,stage.height);return;}
+ if(clipPlayer&&webcamSensor){const t=now(),frame=clipPlayer.sample(t),atlas=clipImages[frame.clipId];if(!atlas)return;const r=frame.sourceRect;
+  sensorContext.globalCompositeOperation='source-over';sensorContext.fillStyle='#101111';sensorContext.fillRect(0,0,320,180);sensorContext.drawImage(atlas,r.x,r.y,r.width,r.height,0,0,320,180);
+  sensorPixels.data.set(webcamSensor.process(sensorContext.getImageData(0,0,320,180).data,Math.max(0,t-clipEpoch)));sensorContext.putImageData(sensorPixels,0,0);
+  if(stage.width===320&&stage.height===180)stageContext.putImageData(sensorPixels,0,0);
+  else{stageContext.globalCompositeOperation='source-over';stageContext.imageSmoothingEnabled=true;stageContext.imageSmoothingQuality='low';stageContext.drawImage(sensorCanvas,0,0,stage.width,stage.height);}return;}
  if(!engine||!motion||!sourceImage||!maskImage||paused||currentDocument?.kind==='clips')return;
  const t=now(),parameters=motion.sample(t,currentDocument?.blinkEnabled??true);
  engine.setParameters(parameters,1);engine.advance(Math.min(0.25,Math.max(0.001,t-lastTick)),60);lastTick=t;
@@ -77,6 +86,7 @@ async function mount(documentData:AvatarDocument,width:number,height:number,fps:
   const urls:Record<string,string>={};for(const[id,atlas]of Object.entries(documentData.motionBundle.atlases))if(atlas)urls[id]=URL.createObjectURL(blob(atlas.png));
   releaseUrls=()=>{for(const url of Object.values(urls))URL.revokeObjectURL(url);};
   clipImages=Object.fromEntries(await Promise.all(Object.entries(urls).map(async([id,url])=>[id,await image(url)])));
+  webcamSensor=new WebcamSensor({seed:documentData.seed});
   clipPlayer=createClipPlayer(documentData.motionBundle,{idleEpochSeconds:clipEpoch});if(typeof initialSpeakingSince==='number'&&clipPlayer.hasSpeaking)clipPlayer.trigger('talk',initialSpeakingSince);paused=false;updatePreviewLabel();schedule();return;
  }
  motion=new MotionController(documentData.seed);
@@ -126,7 +136,7 @@ async function showPreparationFailure(error:unknown,sourceHash:string,token:numb
   element('photo-repair-card').hidden=false;highlightAiAction('copy-instructions');element('retry-preparation').hidden=true;
   element('preparation').textContent='照片已收到。接下來依下方 3 步，讓 AI 準備可用的人像與背景。';
   workflowStep('下一步：複製指令、儲存附件交給自己的 AI，再把生成圖片帶回這裡。',error.reason);
-  element('repair-reason').textContent=error.reason==='transparent-background'?'這是去背人像，程式會把補背景、人物姿態與表情一起整理成一份 AI 指令。你不需要另找背景或自行合成。':'這張照片先交給 AI 整理成人物素材；姿態、表情與需要的背景會一次處理。照下方 3 步操作即可。';
+  element('repair-reason').textContent=error.reason==='framing'?'這張照片比較像近拍人像。程式會把拍攝距離、人物位置、表情與房間背景一起整理成一份 AI 指令；照下方 3 步取得一張完整圖片即可。':error.reason==='transparent-background'?'這是去背人像，程式會把補背景、人物姿態與表情一起整理成一份 AI 指令。你不需要另找背景或自行合成。':'這張照片先交給 AI 整理成人物素材；姿態、表情與需要的背景會一次處理。照下方 3 步操作即可。';
   element('copy-instructions').textContent='1. 複製 AI 指令';showWarnings([reason]);
   try{await window.belka.markPhotoNeedsRepair(true,sourceHash);if(token!==preparationToken)return;const instructions=await window.belka.getAssetInstructions();if(token!==preparationToken)return;element<HTMLTextAreaElement>('ai-instructions').value=instructions;aiInstructionsReady=Boolean(instructions.trim());}
   catch(issue){if(token===preparationToken){element('repair-status').textContent='指令尚未準備好，請按「重新準備」。';element('retry-preparation').hidden=false;showWarnings([reason,message(issue)]);}}
@@ -186,7 +196,7 @@ async function prepareSource(canvas:HTMLCanvasElement,name:string,extraWarnings:
  try{
   const canonical=await png(canvas),cached=await window.belka.saveCanonical(canonical);analyzedSourceHash=cached.hash;if(token!==preparationToken)return false;hasSource=true;
   if(hasTransparentBackground(canvas))throw new SourcePhotoNeedsPreparationError('transparent-background','來源為透明去背照片，需要同次準備完整人物與固定背景。');
-  prepared=await preparePhoto(canvas,{faceModelUrl:'/models/face_landmarker.task',segmentationModelUrl:'/models/selfie_multiclass_256x256.tflite',wasmRoot:'/wasm',onProgress:stage=>{if(token===preparationToken){element('preparation').textContent=stage;updateProgress(stage);}}});
+  prepared=await preparePhoto(canvas,{faceModelUrl:'/models/face_landmarker.task',segmentationModelUrl:'/models/selfie_multiclass_256x256.tflite',wasmRoot:'/wasm',webcamFraming:true,onProgress:stage=>{if(token===preparationToken){element('preparation').textContent=stage;updateProgress(stage);}}});
   if(token!==preparationToken)return false;
   pendingMotion={input:{landmarks:prepared.landmarks.map(point=>({x:point.x,y:point.y,z:point.z})),sourceSha256:cached.hash,sourceId:'photo-'+cached.hash.slice(0,16)},name,assessment:prepared.expression,warnings:[...extraWarnings],...(derivedFrom?{derivedFrom}:{})};
   element('preparation').textContent='照片已整理好。接著按「製作人物動態」，完成後就能預覽。';
@@ -252,7 +262,7 @@ async function startMotionPreparation():Promise<void>{
   beginPreviewCommit();await window.belka.setAvatar(documentData);if(token!==preparationToken)return;
   const selected=previewConfiguration(settings());await mount(documentData,selected.width,selected.height,selected.fps);if(token!==preparationToken)return;pendingMotion=undefined;
   element('preparation').textContent='準備好了。先看看預覽、試按動作，滿意後按「開始輸出」。';workflowStep('最後一步：確認預覽，按「開始輸出」。');
-  element('quality-note').textContent='先試說話、點頭、左右視線及回到待機，確認人物表情與動作後再開始。';element('pause-preview').textContent='暫停預覽';showWarnings(documentData.warnings);
+  element('quality-note').textContent='待機不會自動擺頭；需要時再按說話、點頭或左右視線。先確認人物距離、表情與背景，再開始輸出。';element('pause-preview').textContent='暫停預覽';showWarnings(documentData.warnings);
   await applyShortcuts().catch(error=>{element('shortcut-status').textContent=message(error);});
  }catch(error){element('motion-install-status').textContent=message(error);await showPreparationFailure(error,pending.input.sourceSha256,token);}
  finally{if(token===preparationToken){preparationFinalizing=false;preparing=false;setButtons();}}
@@ -260,10 +270,11 @@ async function startMotionPreparation():Promise<void>{
 async function useMotionBundle(bundle:MotionBundle,label:string):Promise<void>{
  const token=++preparationToken;preparing=true;dispose();currentDocument=null;pendingMotion=undefined;hasSource=false;currentSource=null;setButtons();beginProgress('正在讀取人物備份');
  try{const source=await canonicalCanvas(bundle.sourcePng);if(token!==preparationToken)return;showOriginalPhoto(source,label);hasSource=true;if(hasTransparentBackground(source))throw new SourcePhotoNeedsPreparationError('transparent-background','來源需要完整固定背景。');element('preparation').textContent='正在檢查動態包的來源照片…';
-  const assessment=await inspectPhotoExpression(source,{faceModelUrl:'/models/face_landmarker.task',wasmRoot:'/wasm'});if(token!==preparationToken)return;
+  const assessment=await inspectPhotoExpression(source,{faceModelUrl:'/models/face_landmarker.task',wasmRoot:'/wasm',webcamFraming:true});if(token!==preparationToken)return;
+  if(!hasCurrentCameraMotion(bundle)){await prepareSource(source,label,['這份舊素材需要更新安靜待機與嘴型。原照片及可重用動作保留；請按製作人物動態。']);return;}
   const documentData:ClipAvatarDocument={kind:'clips',motionBundle:bundle,source:bundle.manifest.source,sourceLabel:label,seed:crypto.getRandomValues(new Uint32Array(1))[0]!,neutralAnalysis:{source_sha256:bundle.manifest.source.source_sha256,assessment},warnings:[...bundle.warnings]};
   beginPreviewCommit();await window.belka.setAvatar(documentData);if(token!==preparationToken)return;const selected=previewConfiguration(settings());await mount(documentData,selected.width,selected.height,selected.fps);if(token!==preparationToken)return;
-  element('photo-name').textContent=label;element('empty-state').hidden=true;element('preview-label').hidden=false;element('preparation').textContent='人物備份已還原，請確認預覽後開始。';workflowStep('最後一步：確認預覽，按「開始輸出」。');element('quality-note').textContent='先試說話、點頭、左右視線及回到待機，確認人物表情與動作後再開始。';showWarnings(documentData.warnings);await applyShortcuts().catch(error=>{element('shortcut-status').textContent=message(error);});
+  element('photo-name').textContent=label;element('empty-state').hidden=true;element('preview-label').hidden=false;element('preparation').textContent='人物備份已還原，請確認預覽後開始。';workflowStep('最後一步：確認預覽，按「開始輸出」。');element('quality-note').textContent='待機不會自動擺頭；需要時再按說話、點頭或左右視線。先確認人物距離、表情與背景，再開始輸出。';showWarnings(documentData.warnings);await applyShortcuts().catch(error=>{element('shortcut-status').textContent=message(error);});
  }catch(error){await showPreparationFailure(error,bundle.manifest.source.source_sha256,token);}
  finally{if(token===preparationToken){preparationFinalizing=false;preparing=false;setButtons();}}
 }

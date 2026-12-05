@@ -4,13 +4,13 @@ import argparse,contextlib,datetime,hashlib,json,math,os,stat,sys,time,traceback
 from pathlib import Path
 sys.dont_write_bytecode=True
 MODULE_ROOT=Path(os.path.abspath(__file__)).parent
-MATH_SHA256='8469fa425fb265cb9fb73b294f6c5ad1139fe22991c423c5ed79aa8232e745a9'
+MATH_SHA256='6e4982cc6cf37840308818768c27007e98c5f8d956766606cd67bb5708687621'
 for module_part in [*reversed(MODULE_ROOT.parents),MODULE_ROOT,MODULE_ROOT/'speaking_math.py']:
  module_stat=module_part.lstat()
  if stat.S_ISLNK(module_stat.st_mode) or getattr(module_stat,'st_file_attributes',0)&0x400:raise RuntimeError('Reparse addon module refused')
 if hashlib.sha256((MODULE_ROOT/'speaking_math.py').read_bytes()).hexdigest()!=MATH_SHA256:raise RuntimeError('Fixed speaking math SHA differs')
 sys.path.insert(0,str(MODULE_ROOT))
-from speaking_math import controls,FPS,FRAME_COUNT,RECIPE_VERSION,MAX_LIP_RATIO
+from speaking_math import controls,FPS,FRAME_COUNT,RECIPE_VERSION,MAX_LIP_RATIO,calm_idle_controls,calm_blink_schedule,CALM_IDLE_FRAME_COUNT,CALM_IDLE_RECIPE_VERSION,CALM_EYE_CLOSURES
 sys.dont_write_bytecode=True
 
 CORE_PINS={'bank.py':'9e45cabd0597f1f0eaf183b5a8bfcf13ce1fde0d44c95da79815d77ed56cc098','bank_math.py':'b54192edc1a00f9c0e0870804df7436e7ad99bcf6de5e210f131cafc7ba94d27','neutral_math.py':'5c1c140fbcd4e0e56cf7eafe584abfc10dc54377eeaafd37d08f75a435ad8adc','proof.py':'a92bb09fed64eda98c2d7c47ffa516c506c4fdca9254483263110c1e70eba781','render_core.py':'6bc77b62a33642fbf9a7ce4b3764b9e102570977e99ac6aab62588a818384001'}
@@ -47,7 +47,7 @@ def main():
    file=normal(core/name)
    if not file.is_file() or sha(file)!=pin:raise ValueError('Verified runtime core changed: '+name)
   sys.path.insert(0,str(core));from render_core import HumanRenderer
-  from PIL import Image,ImageDraw
+  from PIL import Image,ImageDraw,ImageFilter
   image,landmarks=within(args.input_root,args.image),within(args.input_root,args.landmarks)
   base=normal(args.base_bank);manifest_file=normal(base/'motion.json')
   if manifest_file.stat().st_size>256*1024:raise ValueError('Base manifest too large')
@@ -80,10 +80,10 @@ def main():
    def speaking(self,p):
     if any(p.get(k,0)!=0 for k in ('smile','wink','eyebrow')):raise ValueError('Smiling/extra expression controls prohibited')
     target=float(p['lipTargetRatio'])
-    if not 0<=target<=MAX_LIP_RATIO or any(abs(p.get(k,0))>1.2 for k in ('pitchDegrees','yawDegrees','rollDegrees')):raise ValueError('Speaking control exceeds calibrated bounds')
+    if not 0<=target<=MAX_LIP_RATIO or any(p.get(k,0)!=0 for k in ('pitchDegrees','yawDegrees','rollDegrees','eyeballX','eyeballY','bodyMotion')):raise ValueError('Automatic speaking head/body/gaze motion is prohibited')
     torch,np,Image=self.torch,self.np,self.Image;info=self.info;before=time.perf_counter()
     with torch.inference_mode():
-     rotation=self.rotation(info['pitch']+p.get('pitchDegrees',0),info['yaw']+p.get('yawDegrees',0),info['roll']+p.get('rollDegrees',0))
+     rotation=self.rotation(info['pitch'],info['yaw'],info['roll'])
      driven=info['scale'][...,None]*(info['kp']@rotation+info['exp'].clone())+info['t'][:,None,:]
      ratio=torch.tensor([[self.lip_baseline,target]],dtype=torch.float32,device=self.wrapper.device)
      learned=self.wrapper.retarget_lip(self.source_kp,ratio)-self.neutral_lip_delta
@@ -139,8 +139,38 @@ def main():
    clip={'id':'speaking','file':'speaking.png','sha256':sha(out/'speaking.png'),'frame_count':FRAME_COUNT,'fps':FPS,'columns':columns,'rows':rows}
    addon={'schema_version':'1.0.0','kind':'belka-speaking-addon','source':source,'frame':manifest['frame'],'neutral_frame_sha256':manifest['neutral_frame_sha256'],'base_motion_manifest_sha256':sha(manifest_file),'preparation':dict(manifest['preparation'],recipe_version=RECIPE_VERSION),'clip':clip,'control':{'action':'talk','mode':'manual-toggle','audio_synchronized':False}}
    write_json(out/'speaking.json',addon);e.update(status='generated-awaiting-visual-review',clip=clip,distinctFrames=len(distinct),neutralEndpointsAndPaddingVerified=True,peakTargetRatio=args.peak_ratio)
+   # Keep the subject, shoulders and room bit-identical to the neutral anchor.
+   # Only neural-generated eyelids are composited; no photo pixels are stretched.
+   eye_mask=Image.new('L',(320,180),0);mask_draw=ImageDraw.Draw(eye_mask);eye_regions=[];sx,sy,cw,ch=renderer.geometry['outputViewport']
+   for outer,inner,upper,lower in ((33,133,159,145),(263,362,386,374)):
+    points=[((renderer.points[j][0]-sx)*320/cw,(renderer.points[j][1]-sy)*180/ch) for j in (outer,inner,upper,lower)]
+    width=abs(points[0][0]-points[1][0]);cx=(points[0][0]+points[1][0])/2;cy=(points[2][1]+points[3][1])/2
+    box=(max(0,int(cx-width*.8)),max(0,int(cy-max(3.,width*.32))),min(320,int(cx+width*.8)+1),min(180,int(cy+max(3.,width*.32))+1))
+    if box[2]-box[0]<6 or box[3]-box[1]<4:raise ValueError('Eye-only calm region too small')
+    mask_draw.rectangle(box,fill=255);eye_regions.append(list(box))
+   eye_mask=eye_mask.filter(ImageFilter.GaussianBlur(.8));eye_cache={0.:anchor};eye_evidence=[]
+   for index,closure in enumerate(CALM_EYE_CLOSURES):
+    p=calm_idle_controls(0,args.source_sha256);p['eyeClosure']=closure
+    with contextlib.redirect_stdout(sys.stderr):neural,raw,details=renderer.render(p)
+    stable=Image.composite(neural,anchor,eye_mask);eye_cache[closure]=stable
+    if any(a!=b for a,b,w in zip(stable.tobytes(),anchor.tobytes(),[value for mask_value in eye_mask.tobytes() for value in [mask_value]*4]) if w==0):raise ValueError('Calm blink changed pixels outside neural eye mask')
+    eye_evidence.append({'closure':closure,'rgbaSha256':rgba_hash(stable),'neuralRenderSeconds':details['renderSeconds']})
+    emit('progress',stage='calm-idle',message='正在補上安靜待機；只製作少量眼皮影格，沒有晃頭或掃視…',progress=.91+.02*(index+1),total=3,completed=index+1)
+   calm_rows=math.ceil(CALM_IDLE_FRAME_COUNT/8);calm_atlas=Image.new('RGBA',(2560,calm_rows*180));non_neutral=[]
+   for i in range(8*calm_rows):
+    p=calm_idle_controls(i,args.source_sha256) if i<CALM_IDLE_FRAME_COUNT else {'eyeClosure':0.}
+    frame=eye_cache[p['eyeClosure']];calm_atlas.paste(frame,((i%8)*320,(i//8)*180))
+    if p['eyeClosure']>0:non_neutral.append({'frame':i,'eyeClosure':p['eyeClosure']})
+    elif rgba_hash(frame)!=manifest['neutral_frame_sha256']:raise ValueError('Calm neutral cell changed anchor')
+   calm_atlas.save(out/'idle.png');calm_clip={'id':'idle','file':'idle.png','sha256':sha(out/'idle.png'),'frame_count':CALM_IDLE_FRAME_COUNT,'fps':FPS,'columns':8,'rows':calm_rows}
+   calm={'schema_version':'1.0.0','kind':'belka-calm-idle-addon','source':source,'frame':manifest['frame'],'neutral_frame_sha256':manifest['neutral_frame_sha256'],'base_motion_manifest_sha256':sha(manifest_file),'preparation':dict(manifest['preparation'],recipe_version=CALM_IDLE_RECIPE_VERSION),'clip':calm_clip,'control':{'action':'idle','mode':'still-with-sparse-blinks','automatic_head_motion':False,'automatic_gaze':False,'automatic_body_motion':False,'neural_eye_states':3},'blink_schedule_frames':list(calm_blink_schedule(args.source_sha256))}
+   write_json(out/'calm_idle.json',calm)
+   e['calmIdle']={'recipeVersion':CALM_IDLE_RECIPE_VERSION,'clip':calm_clip,'nonNeutralFrames':non_neutral,'anchorCopyFrames':CALM_IDLE_FRAME_COUNT-len(non_neutral),'neuralEyeRenderCalls':3,'eyeOnlyFrames':eye_evidence,'eyeRegions':eye_regions,'eyeMaskRawSha256':hashlib.sha256(eye_mask.tobytes()).hexdigest(),'outsideEyeMaskBitIdentical':True,'allHeadBodyGazeControlsZero':True,'blinkScheduleFrames':calm['blink_schedule_frames']}
+   if args.proof_preview:
+    eye_mask.save(out/'calm-eye-mask.png');calm_frames=[eye_cache[calm_idle_controls(i,args.source_sha256)['eyeClosure']] for i in range(CALM_IDLE_FRAME_COUNT)]
+    calm_frames[0].convert('RGB').save(out/'calm-preview.gif',save_all=True,append_images=[f.convert('RGB') for f in calm_frames[1:]],duration=1000/FPS,loop=0,optimize=True)
   e.update(totalProcessSeconds=time.perf_counter()-started,preparation=renderer.provenance(),finishedUtc=datetime.datetime.now(datetime.timezone.utc).isoformat());write_json(out/'evidence.json',e)
-  emit('complete',atlasPath=str(out/'speaking.png') if args.phase=='generate' else None,manifestPath=str(out/'speaking.json') if args.phase=='generate' else None,evidencePath=str(out/'evidence.json'),sourceId=args.source_id,sourceSha256=args.source_sha256,neutralFrameSha256=manifest['neutral_frame_sha256']);return 0
+  emit('complete',atlasPath=str(out/'speaking.png') if args.phase=='generate' else None,manifestPath=str(out/'speaking.json') if args.phase=='generate' else None,idleAtlasPath=str(out/'idle.png') if args.phase=='generate' else None,idleManifestPath=str(out/'calm_idle.json') if args.phase=='generate' else None,evidencePath=str(out/'evidence.json'),sourceId=args.source_id,sourceSha256=args.source_sha256,neutralFrameSha256=manifest['neutral_frame_sha256']);return 0
  except BaseException as error:
   if out is not None and e is not None:e.update(status='failed',error={'type':type(error).__name__,'message':str(error),'traceback':traceback.format_exc()});write_json(out/'evidence.json',e)
   print(traceback.format_exc(),file=sys.stderr);emit('failed',code=type(error).__name__,message=str(error));return 1

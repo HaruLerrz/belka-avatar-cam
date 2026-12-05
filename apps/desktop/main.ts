@@ -3,7 +3,8 @@ import {createComponentInstallation,type ComponentPlan,type ComponentProgress,ty
 import {createMotionPreparation} from './motion-preparation.js';
 import {createSpeakingPreparation} from './speaking-preparation.js';
 import {hasSpeaking} from '../../packages/avatar-core/src/motion-clips.js';
-import {reusableSpeakingBase} from './speaking-base.js';
+import {reusableSpeakingBase,requiredMotionBase} from './speaking-base.js';
+import {hasCurrentCameraMotion} from '../../packages/avatar-core/src/motion-clips.js';
 import {importMotionBundle,type MotionBundle} from '../../packages/avatar-core/src/motion-bundle.js';
 import { app, BrowserWindow, ipcMain, protocol, net, dialog, nativeImage, globalShortcut, powerSaveBlocker, shell } from 'electron';
 import { readFile, writeFile, mkdir, access, stat, lstat, rename, unlink } from 'node:fs/promises';
@@ -27,6 +28,7 @@ const storageLocation=(()=>{try{return configureDesktopStorage(app,{platform:pro
 const ownsApplicationInstance=app.requestSingleInstanceLock();if(!ownsApplicationInstance)app.quit();
 app.on('second-instance',()=>{if(process.env.BELKA_SMOKE!=='1'&&mainWindow&&!mainWindow.isDestroyed()){if(mainWindow.isMinimized())mainWindow.restore();mainWindow.focus();}});
 let mainWindow:BrowserWindow|null=null, outputWindow:BrowserWindow|null=null;
+let motionReuseCandidate:MotionBundle|undefined;
 let avatar:AvatarDocument|null=null, outputSettings:OutputSettings={...DEFAULT_OUTPUT_SETTINGS};
 let selectedFps:number=PRESETS[DEFAULT_OUTPUT_SETTINGS.quality].fps, generation=0, cancelReady:(()=>void)|undefined, stopPromise:Promise<void>|undefined;
 let canonicalSource:{png:Uint8Array;metadata:AvatarDocument['source'];goal?:'eyelids'|'photo-repair';needsRepair?:boolean}|null=null;
@@ -186,6 +188,7 @@ async function startOutput(requested:OutputSettings):Promise<void>{
  if(starting||outputWindow)throw new Error('鏡頭正在處理上一個操作，請稍候。');
  if(!avatar)throw new Error('請先選擇照片，完成預覽。');
  if(avatar.kind!=='clips')throw new Error('這份舊素材需要重新準備人物動態，請重新選擇照片。');
+ if(avatar.kind!=='clips'||!hasCurrentCameraMotion(avatar.motionBundle))throw new Error('這份素材需要更新安靜待機，請按製作人物動態。');
  if(!hasCurrentNeutralAnalysis(avatar)||canonicalSource?.needsRepair===true||canonicalSource?.metadata.source_sha256!==avatar.source.source_sha256)throw new Error('照片仍待本機中性表情檢查或主要人像修復，請先完成照片準備。');
  const settings=validateOutputSettings(requested);motionEpoch=Number(process.hrtime.bigint()/1000n)/1e6;speakingSince=speakingSince===null?null:motionEpoch;mainWindow?.webContents.send('motion:epoch',{atSeconds:motionEpoch,speakingSince});
  const simulate=!app.isPackaged&&process.env.BELKA_SIMULATE==='1';
@@ -286,9 +289,9 @@ app.whenReady().then(async()=>{
  ipcMain.handle('clock',event=>{if(event.sender!==mainWindow?.webContents&&event.sender!==outputWindow?.webContents)throw new Error('無效來源');return Number(process.hrtime.bigint()/1000n)/1e6;});
  ipcMain.handle('environment',event=>{fromMain(event);return {platform:process.platform,arch:process.arch,appVersion:app.getVersion(),buildHash:buildIdentity.buildHash,sourceFingerprint:buildIdentity.sourceFingerprint,sourceRevision:buildIdentity.sourceRevision,electronVersion:process.versions.electron,modelsReady:existsSync(path.join(modelRoot,'face_landmarker.task'))&&existsSync(path.join(modelRoot,'selfie_multiclass_256x256.tflite')),helperReady:!app.isPackaged&&(process.env.BELKA_SIMULATE==='1'||process.env.BELKA_CAMERA_BACKEND==='obs')?existsSync(pythonPath)&&existsSync(helperPath):nativeFilesPresent(nativeSetup?.command()??null),cameraBackend:!app.isPackaged&&process.env.BELKA_SIMULATE==='1'?'simulated':nativeSetup?.command()?.backend??null};});
  ipcMain.handle('avatar:restore',event=>{fromMain(event);return avatar;});
- ipcMain.handle('photo:mark-repair',(event,required:unknown,expectedSourceHash:unknown)=>{fromMain(event);if(typeof required!=='boolean'||!canonicalSource||expectedSourceHash!==canonicalSource.metadata.source_sha256)throw new Error('請先選擇照片。');canonicalSource={...canonicalSource,goal:required||avatar?.kind==='clips'?'photo-repair':'eyelids',needsRepair:required};if(required)avatar=null;});
+ ipcMain.handle('photo:mark-repair',(event,required:unknown,expectedSourceHash:unknown)=>{fromMain(event);if(typeof required!=='boolean'||!canonicalSource||expectedSourceHash!==canonicalSource.metadata.source_sha256)throw new Error('請先選擇照片。');canonicalSource={...canonicalSource,goal:required||avatar?.kind==='clips'?'photo-repair':'eyelids',needsRepair:required};if(required){avatar=null;motionReuseCandidate=undefined;}});
  ipcMain.handle('photo:select',async event=>{
-   fromMain(event);const result=(!app.isPackaged&&process.env.BELKA_TEST_PHOTO)?{canceled:false,filePaths:[path.resolve(process.env.BELKA_TEST_PHOTO)]}:await dialog.showOpenDialog(mainWindow!,{title:'選擇一張清楚的單人頭肩照片',properties:['openFile'],filters:[{name:'照片',extensions:['png','jpg','jpeg','webp']}]});
+   fromMain(event);const result=(!app.isPackaged&&process.env.BELKA_TEST_PHOTO)?{canceled:false,filePaths:[path.resolve(process.env.BELKA_TEST_PHOTO)]}:await dialog.showOpenDialog(mainWindow!,{title:'選擇一張自己的照片',properties:['openFile'],filters:[{name:'照片',extensions:['png','jpg','jpeg','webp']}]});
    const file=result.filePaths[0];if(result.canceled||!file)return null;
    if((await stat(file)).size>15*1024*1024)throw new Error('照片超過 15 MB，請先縮小後重試。');
    const content=await readFile(file);bytes(content,15*1024*1024);const image=nativeImage.createFromBuffer(content),size=image.getSize();
@@ -311,11 +314,11 @@ app.whenReady().then(async()=>{
    const readiness=await componentSnapshot();if(operation.signal.aborted||canonicalGeneration!==sourceGeneration)throw new Error('動態準備已取消，照片與既有素材保留。');if(!readiness.ready)throw new Error(readiness.reason??'請先完成目前選定的運算元件。');
    const source=canonicalSource;if(!source||source.needsRepair===true||input?.sourceSha256!==source.metadata.source_sha256||input.sourceId!==source.metadata.source_id)throw new Error('照片已更新或仍需修復，請完成目前照片的準備。');
    if(!motionPreparation||!speakingPreparation)throw new Error('動態程式尚未備妥，請使用完整新版。');const owner=motionPreparation,speaker=speakingPreparation;motionPreparationBusy=true;
-   const keep=reusableSpeakingBase(avatar?.kind==='clips'?avatar.motionBundle:undefined,source.metadata);
-   const files=keep?motionFiles(keep):await owner.prepare({png:source.png,landmarks:input.landmarks,sourceId:input.sourceId,sourceSha256:input.sourceSha256,signal:operation.signal,onProgress:progress=>mainWindow?.webContents.send('motion:progress',progress)});
+   const keep=reusableSpeakingBase(avatar?.kind==='clips'?avatar.motionBundle:motionReuseCandidate,source.metadata);
+   if(keep&&hasCurrentCameraMotion(keep))return keep;
+   const files=keep?motionFiles(requiredMotionBase(keep)):await owner.prepare({png:source.png,landmarks:input.landmarks,sourceId:input.sourceId,sourceSha256:input.sourceSha256,signal:operation.signal,onProgress:progress=>mainWindow?.webContents.send('motion:progress',progress)});
    if(operation.signal.aborted||canonicalGeneration!==sourceGeneration)throw new Error('動態準備已取消，照片與既有素材保留。');
    const base=importMotionBundle(files,{decodePng:decodeMotionPng,expectedSource:source.metadata});
-   if(hasSpeaking(base))return base;
    const expanded=await speaker.prepare({base,landmarks:input.landmarks,signal:operation.signal,onProgress:progress=>mainWindow?.webContents.send('motion:progress',{...progress,stage:'speaking-'+progress.stage,clip:'speaking'})});
    if(operation.signal.aborted||canonicalGeneration!==sourceGeneration||canonicalSource?.metadata.source_sha256!==source.metadata.source_sha256)throw new Error('照片已更新或作業已取消，未套用過期動態。');
    return importMotionBundle(expanded,{decodePng:decodeMotionPng,expectedSource:source.metadata});
@@ -332,9 +335,9 @@ app.whenReady().then(async()=>{
   const selected=await dialog.showOpenDialog(mainWindow!,{title:'匯入已準備的動態包',properties:['openFile'],filters:[{name:'Belka 動態工作包',extensions:['zip']}]});const file=selected.filePaths[0];if(selected.canceled||!file)return null;
   if((await stat(file)).size>96*1024*1024)throw new Error('動態工作包超過 96 MB，請重新匯出。');
   const bundle=importMotionBundle([{name:'motion.zip',bytes:new Uint8Array(await readFile(file))}],{decodePng:decodeMotionPng});
-  canonicalGeneration++;speakingSince=null;avatar=null;canonicalSource={png:bundle.sourcePng,metadata:bundle.manifest.source,goal:'photo-repair',needsRepair:false};return bundle;
+  canonicalGeneration++;speakingSince=null;avatar=null;motionReuseCandidate=bundle;canonicalSource={png:bundle.sourcePng,metadata:bundle.manifest.source,goal:'photo-repair',needsRepair:false};return bundle;
  });
- ipcMain.handle('avatar:set',async(event,document:AvatarDocument)=>{fromMain(event);if(componentInstallBusy||outputWindow||starting)throw new Error('請先停止輸出，再更換照片。');if(document.kind!=='clips')throw new Error('舊版素材需要重新準備動態，無法直接套用。');if(canonicalSource&&canonicalSource.metadata.source_sha256!==document.source.source_sha256)throw new Error('照片已更新，請等候目前照片完成準備。');if(!hasCurrentNeutralAnalysis(document))throw new Error('照片尚未完成目前版本的中性表情檢查，請重新分析。');avatar=validateDocument(document);speakingSince=null;const original=avatarSourcePng(avatar);if(original)canonicalSource={png:original,metadata:avatar.source,goal:avatar.kind==='clips'?'photo-repair':'eyelids',needsRepair:false};const persistence=persistAvatar(avatar);latestPersistence=persistence;await persistence;});
+ ipcMain.handle('avatar:set',async(event,document:AvatarDocument)=>{fromMain(event);if(componentInstallBusy||outputWindow||starting)throw new Error('請先停止輸出，再更換照片。');if(document.kind!=='clips')throw new Error('舊版素材需要重新準備動態，無法直接套用。');if(canonicalSource&&canonicalSource.metadata.source_sha256!==document.source.source_sha256)throw new Error('照片已更新，請等候目前照片完成準備。');if(!hasCurrentNeutralAnalysis(document))throw new Error('照片尚未完成目前版本的中性表情檢查，請重新分析。');avatar=validateDocument(document);motionReuseCandidate=undefined;speakingSince=null;const original=avatarSourcePng(avatar);if(original)canonicalSource={png:original,metadata:avatar.source,goal:avatar.kind==='clips'?'photo-repair':'eyelids',needsRepair:false};const persistence=persistAvatar(avatar);latestPersistence=persistence;await persistence;});
  ipcMain.handle('output:start',async(event,settings:OutputSettings)=>{fromMain(event);await startOutput(settings);});
  ipcMain.handle('output:stop',async event=>{fromMain(event);await stopOutput();});
  ipcMain.handle('output:document',event=>{if(event.sender!==outputWindow?.webContents||!avatar)throw new Error('沒有已準備的人物');return {document:avatar,settings:outputSettings,fps:selectedFps,motionEpoch,speakingSince};});

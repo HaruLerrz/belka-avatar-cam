@@ -295,11 +295,13 @@ test('photo-repair prompt and template request a usable portrait while preservin
   assert.deepEqual(template.source, source.metadata);
   assert.deepEqual(template.assets, [{ slot_id: 'portrait', file: 'portrait.png' }]);
   const instructions = assetInstructions(source.metadata, 'photo-repair');
-  assert.match(instructions, /單人、正面或接近正面的頭肩照片/);
+  assert.match(instructions, /單人、正面或接近正面的普通筆電鏡頭畫面/);
   assert.match(instructions, /雙眼自然睜開且可見/);
   assert.match(instructions, /嘴巴自然閉合/);
   assert.match(instructions, /允許修正姿態、頭部朝向、構圖/);
-  assert.match(instructions, /2×2/);
+  assert.match(instructions, /1280×720/);
+  assert.match(instructions, /16:9 橫向完整畫面/);
+  assert.doesNotMatch(instructions, /請盡量沿用 2×2|或相同長寬比的完整畫布/);
   assert.match(instructions, /不要自行計算或猜測 SHA-256/);
   assert.match(instructions, /不能只交閉眼圖/);
   assert.doesNotMatch(instructions, /不得裁切、縮放|保留同一人物的外觀、原姿態/);
@@ -326,7 +328,7 @@ test('photo-repair workpack and correction instructions retain the selected goal
   const template = JSON.parse(new TextDecoder().decode(exported.get('result.template.json'))) as PreparedManifest;
   assert.deepEqual(template.assets, [{ slot_id: 'portrait', file: 'portrait.png' }]);
   assert.deepEqual(template.source, source.metadata);
-  assert.match(new TextDecoder().decode(exported.get('instructions.txt')), /人像修復助理/);
+  assert.match(new TextDecoder().decode(exported.get('instructions.txt')), /來源整理助理/);
   const retry = assetCorrectionInstructions(source.metadata, '只提供閉眼圖無法修復原照片。', 'photo-repair');
   assert.ok(retry.startsWith(assetInstructions(source.metadata, 'photo-repair')));
   assert.match(retry, /匯入修正請求/);
@@ -339,15 +341,15 @@ test('source preparation does neutral pose and missing-background completion in 
   const original = repair.png.slice(), originalMetadata = structuredClone(repair.metadata);
   const exported = new Map(extractPreparedZip(buildAssetWorkpack(repair, decode)).map(file => [file.name, file.bytes]));
   const instructions = new TextDecoder().decode(exported.get('instructions.txt'));
-  assert.match(instructions, /同一次交付完成同人正面、中性閉嘴與完整自然背景/);
-  assert.match(instructions, /透明、去背、純色或沒有可辨認場景時/);
-  assert.match(instructions, /依當前人像可觀察的光線方向.*色溫.*拍攝角度/);
-  assert.match(instructions, /專屬生成簡單可信的固定居家室內背景/);
-  assert.match(instructions, /不使用共用套版背景/);
-  assert.match(instructions, /不合理景深/);
-  assert.match(instructions, /保存這張成品並持續使用同一設定/);
-  assert.match(instructions, /已有真實背景時保留/);
-  assert.match(instructions, /不要要求使用者先找背景、手動合成/);
+  assert.match(instructions, /同一次交付完成同一人物、中性閉嘴、較遠的 16:9 普通筆電鏡頭構圖與完整自然房間背景/);
+  assert.match(instructions, /透明、去背、白底、純色或缺少可辨認場景時/);
+  assert.match(instructions, /根據人物原有光線、陰影、色溫、角度與機位/);
+  assert.match(instructions, /為此人一次補成可信、固定、清楚的普通居家室內背景/);
+  assert.match(instructions, /不要共用套版背景/);
+  assert.match(instructions, /不要人像景深、bokeh、背景虛化/);
+  assert.match(instructions, /保存這張成品持續使用/);
+  assert.match(instructions, /已有真實房間時保留/);
+  assert.match(instructions, /不要要求使用者找背景、手動合成或另開第二輪處理/);
   assert.match(instructions, /不要猜造身份或任意選人/);
   assert.deepEqual(exported.get('source.png'), original); assert.deepEqual(repair.metadata, originalMetadata);
   const template = JSON.parse(new TextDecoder().decode(exported.get('result.template.json'))) as PreparedManifest;
@@ -414,4 +416,14 @@ test('simple repair instructions allow a PNG directly and keep JSON as a tool-ma
   const workpack = new Map(extractPreparedZip(buildAssetWorkpack(repair, decode)).map(file => [file.name, file.bytes]));
   assert.match(new TextDecoder().decode(workpack.get('README.txt')), /直接回傳一張完整不透明 PNG 即可/);
   assert.deepEqual(JSON.parse(new TextDecoder().decode(workpack.get('result.template.json'))).source, source.metadata);
+});
+
+
+test('camera repair requests a roomier lower 16:9 scene while leaving original source metadata unchanged',()=>{
+ const before=JSON.stringify(source.metadata),prompt=assetInstructions(source.metadata,'photo-repair');
+ assert.match(prompt,/鏡頭拉遠/);assert.match(prompt,/22–26%/);assert.match(prompt,/39–46%/);assert.match(prompt,/56–62%/);assert.match(prompt,/55–65%/);assert.match(prompt,/15–25%/);
+ assert.match(prompt,/人物偏下/);assert.match(prompt,/大量可辨認的房間/);assert.match(prompt,/不要人像景深、bokeh、背景虛化/);assert.match(prompt,/保留普通房間的不均勻光線與真實皮膚質感/);
+ assert.match(prompt,/原生固定解析度.*原生 PNG/);assert.match(prompt,/人物更小且偏下/);assert.match(prompt,/程式轉為 16:9 後仍不近拍/);
+ assert.match(prompt,/source.canonical 永遠描述原始 source.png/);assert.equal(JSON.stringify(source.metadata),before);assert.deepEqual(preparedManifestTemplate(source.metadata,'photo-repair').source,source.metadata);
+ assert.match(prompt,/一張完整不透明 PNG.*由程式自動關聯至目前原圖/);assert.match(prompt,/無須另製 result.json 或 ZIP/);assert.match(prompt,/不要要求使用者手動縮放、裁切、對齊或編輯 JSON/);
 });
