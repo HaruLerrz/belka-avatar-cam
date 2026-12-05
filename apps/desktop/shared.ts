@@ -22,9 +22,9 @@ export function restoreShortcutMapping(value:unknown):Record<Action,string>{
  return defaults;
 }
 export type Quality='economy'|'standard'|'clear';
-export const DEFAULT_QUALITY:Quality='economy';
+export const DEFAULT_QUALITY:Quality='clear';
 export const MIN_OUTPUT_FPS=4,MAX_OUTPUT_FPS=24;
-export const PRESETS={economy:{width:320,height:180,fps:6,min:4,max:8},standard:{width:640,height:360,fps:8,min:6,max:11},clear:{width:1280,height:720,fps:13,min:10,max:16}} as const;
+export const PRESETS={economy:{width:320,height:180,fps:6,min:4,max:8},standard:{width:640,height:360,fps:8,min:6,max:11},clear:{width:1280,height:720,fps:6,min:4,max:8}} as const;
 export interface OutputSettings {quality:Quality;bufferMs:0|100|200;fpsMin:number;fpsMax:number}
 export const DEFAULT_OUTPUT_SETTINGS:Readonly<OutputSettings>=Object.freeze({quality:DEFAULT_QUALITY,bufferMs:0,fpsMin:PRESETS[DEFAULT_QUALITY].min,fpsMax:PRESETS[DEFAULT_QUALITY].max});
 export function validateOutputSettings(value:OutputSettings):OutputSettings{

@@ -1,11 +1,10 @@
 import {zipSync} from 'fflate';
 import {createComponentInstallation,type ComponentPlan,type ComponentProgress,type ComponentRuntimePaths,type ComponentInstallation} from './component-installation.js';
+import {normalizeSelectedPhoto,MAX_PHOTO_INPUT_BYTES} from './photo-input.js';
 import {createMotionPreparation} from './motion-preparation.js';
-import {createSpeakingPreparation} from './speaking-preparation.js';
 import {hasSpeaking} from '../../packages/avatar-core/src/motion-clips.js';
-import {reusableSpeakingBase,requiredMotionBase} from './speaking-base.js';
 import {hasCurrentCameraMotion} from '../../packages/avatar-core/src/motion-clips.js';
-import {importMotionBundle,type MotionBundle} from '../../packages/avatar-core/src/motion-bundle.js';
+import {importMotionBundle,motionBundleFiles,type MotionBundle} from '../../packages/avatar-core/src/motion-bundle.js';
 import { app, BrowserWindow, ipcMain, protocol, net, dialog, nativeImage, globalShortcut, powerSaveBlocker, shell } from 'electron';
 import { readFile, writeFile, mkdir, access, stat, lstat, rename, unlink } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -36,14 +35,19 @@ let motionReuseCandidate:MotionBundle|undefined;
 let avatar:AvatarDocument|null=null, outputSettings:OutputSettings={...DEFAULT_OUTPUT_SETTINGS};
 let selectedFps:number=PRESETS[DEFAULT_OUTPUT_SETTINGS.quality].fps, generation=0, cancelReady:(()=>void)|undefined, stopPromise:Promise<void>|undefined;
 let canonicalSource:{png:Uint8Array;metadata:AvatarDocument['source'];goal?:'eyelids'|'photo-repair';needsRepair?:boolean}|null=null;
-let motionPreparation:ReturnType<typeof createMotionPreparation>|undefined;let speakingPreparation:ReturnType<typeof createSpeakingPreparation>|undefined;let motionOperation:AbortController|undefined;
+let motionPreparation:ReturnType<typeof createMotionPreparation>|undefined;let motionOperation:AbortController|undefined;
 let componentInstallation:ComponentInstallation|undefined,componentInstallBusy=false,motionPreparationBusy=false,configuredRuntimeRoot='',configuredDevice:AccelerationMode='cpu';
 const componentInstallations:Partial<Record<AccelerationMode,ComponentInstallation>>={};
 let selectedAcceleration:AccelerationMode='cpu',selectionBusy=false,selectionExplicit=false;
 let componentOperation:{controller:AbortController;service:ComponentInstallation}|undefined;
 let nvidia:NvidiaDetection={available:false,deviceName:null,devices:[],reason:'尚未檢查 NVIDIA GPU。'};
 let cudaProbeCache:{root:string;promise:Promise<CudaProbe>;controller?:AbortController}|undefined;
-function configureMotionRuntime(paths:ComponentRuntimePaths,device:AccelerationMode):void{if(motionPreparation&&configuredRuntimeRoot===paths.root&&configuredDevice===device)return;if(motionPreparationBusy)throw new Error('人物動態製作中，暫時不能更換元件。');configuredRuntimeRoot=paths.root;configuredDevice=device;motionPreparation=createMotionPreparation({pythonPath:paths.pythonPath,scriptPath:paths.scriptPath,sourceRoot:paths.sourceRoot,sourceReceipt:paths.sourceReceipt,modelsRoot:paths.modelsRoot,modelsReceipt:paths.modelsReceipt,workRoot:path.join(app.getPath('userData'),'motion-jobs'),device});speakingPreparation=createSpeakingPreparation({pythonPath:paths.pythonPath,scriptPath:path.join(root,'dist','speaking-motion','speaking_worker.py'),coreRoot:path.dirname(paths.scriptPath),sourceRoot:paths.sourceRoot,sourceReceipt:paths.sourceReceipt,modelsRoot:paths.modelsRoot,modelsReceipt:paths.modelsReceipt,workRoot:path.join(app.getPath('userData'),'speaking-jobs'),device});}
+function configureMotionRuntime(paths:ComponentRuntimePaths,device:AccelerationMode):void{
+ if(motionPreparation&&configuredRuntimeRoot===paths.root&&configuredDevice===device)return;
+ if(motionPreparationBusy)throw new Error('人物動態製作中，暫時不能更換元件。');
+ configuredRuntimeRoot=paths.root;configuredDevice=device;
+ motionPreparation=createMotionPreparation({pythonPath:paths.pythonPath,scriptPath:path.join(root,'dist','native-motion','native_worker.py'),coreRoot:path.dirname(paths.scriptPath),nativeCamera:true,sourceRoot:paths.sourceRoot,sourceReceipt:paths.sourceReceipt,modelsRoot:paths.modelsRoot,modelsReceipt:paths.modelsReceipt,workRoot:path.join(app.getPath('userData'),'motion-jobs'),device});
+}
 async function verifiedCuda(paths:ComponentRuntimePaths,signal?:AbortSignal):Promise<CudaProbe>{
  const input={expectedCudaBuild:'11.8',tempRoot:path.join(app.getPath('userData'),'motion-jobs','cuda-probe-temp'),diagnosticsRoot:app.getPath('logs')};
  if(signal){try{const result=await probeCudaRuntime(paths.pythonPath,{...input,signal});ensureAccelerationNotCancelled(signal);cudaProbeCache={root:paths.root,promise:Promise.resolve(result)};return result;}catch(error){if(cudaProbeCache?.root===paths.root)cudaProbeCache=undefined;throw error;}}
@@ -71,7 +75,7 @@ async function accelerationSnapshot():Promise<AccelerationSnapshot>{
 function canSelectAcceleration():void{assertAccelerationIdle({closing,selectionBusy,installBusy:componentInstallBusy,motionBusy:motionPreparationBusy||Boolean(motionOperation),starting,outputActive:Boolean(outputWindow)});}
 async function selectAcceleration(mode:AccelerationMode):Promise<void>{
  if(mode==='cuda'&&!nvidia.available)throw new Error(nvidia.reason);await persistAccelerationPreference(app.getPath('userData'),mode,{diagnosticsRoot:app.getPath('logs')});
- selectedAcceleration=mode;selectionExplicit=true;componentInstallation=componentInstallations[mode];motionPreparation=undefined;speakingPreparation=undefined;configuredRuntimeRoot='';cudaProbeCache?.controller?.abort();cudaProbeCache=undefined;
+ selectedAcceleration=mode;selectionExplicit=true;componentInstallation=componentInstallations[mode];motionPreparation=undefined;configuredRuntimeRoot='';cudaProbeCache?.controller?.abort();cudaProbeCache=undefined;
 }
 async function initializeAcceleration(bootstrapRoot:string):Promise<void>{
  if(process.platform==='darwin'&&['arm64','x64'].includes(process.arch)){
@@ -145,10 +149,7 @@ const decodeMotionPng=(png:Uint8Array):{width:number;height:number;rgba:Uint8Arr
  const rgba=new Uint8Array(bgra);for(let i=0;i<rgba.length;i+=4){const red=rgba[i+2]!;rgba[i+2]=rgba[i]!;rgba[i]=red;}
  return {width,height,rgba};
 };
-const motionFiles=(bundle:MotionBundle):{name:string;bytes:Uint8Array}[]=>[
- {name:'motion.json',bytes:new TextEncoder().encode(JSON.stringify(bundle.manifest))},{name:'source.png',bytes:bundle.sourcePng},
- ...Object.entries(bundle.atlases).flatMap(([id,atlas])=>atlas?[{name:id+'.png',bytes:atlas.png}]:[])
-];
+const motionFiles=motionBundleFiles;
 const validateDocument=(value:AvatarDocument):AvatarDocument=>{
  if(!value||typeof value!=='object'||typeof value.sourceLabel!=='string'||value.sourceLabel.length>256||!Number.isInteger(value.seed))throw new Error('人物資料無效，請重新準備照片。');
  if(!Array.isArray(value.warnings)||value.warnings.length>16||value.warnings.some(x=>typeof x!=='string'||x.length>1000))throw new Error('素材提示無效。');
@@ -180,8 +181,8 @@ async function restoreAvatar():Promise<AvatarDocument|null>{
   const meta=JSON.parse(raw.toString());
   if(meta.kind==='clips'){
    if(typeof meta.bundleFolder!=='string'||!/^motion-[a-f0-9-]{36}$/.test(meta.bundleFolder))return null;
-   const files=[];for(const name of ['motion.json','source.png','idle.png','nod.png','look-left.png','look-right.png','speaking.png']){
-    const file=path.join(folder,meta.bundleFolder,name);try{if((await stat(file)).size>32*1024*1024)return null;files.push({name,bytes:new Uint8Array(await readFile(file))});}catch(error){if(name==='speaking.png'&&(error as NodeJS.ErrnoException).code==='ENOENT')continue;throw error;}
+   const files=[];for(const name of ['motion.json','source.png','idle.png','nod.png','look-left.png','look-right.png','speaking.png','neutral.png']){
+    const file=path.join(folder,meta.bundleFolder,name);try{if((await stat(file)).size>32*1024*1024)return null;files.push({name,bytes:new Uint8Array(await readFile(file))});}catch(error){if(['speaking.png','neutral.png'].includes(name)&&(error as NodeJS.ErrnoException).code==='ENOENT')continue;throw error;}
    }
    const motionBundle=importMotionBundle(files,{decodePng:decodeMotionPng,expectedSource:meta.source});
    return validateDocument({kind:'clips',motionBundle,source:meta.source,sourceLabel:meta.sourceLabel,warnings:meta.warnings,seed:meta.seed,neutralAnalysis:meta.neutralAnalysis,...(meta.derivedFrom?{derivedFrom:meta.derivedFrom}:{})});
@@ -319,10 +320,9 @@ app.whenReady().then(async()=>{
  ipcMain.handle('photo:select',async event=>{
    fromMain(event);const result=(!app.isPackaged&&process.env.BELKA_TEST_PHOTO)?{canceled:false,filePaths:[path.resolve(process.env.BELKA_TEST_PHOTO)]}:await dialog.showOpenDialog(mainWindow!,{title:'選擇一張自己的照片',properties:['openFile'],filters:[{name:'照片',extensions:['png','jpg','jpeg','webp']}]});
    const file=result.filePaths[0];if(result.canceled||!file)return null;
-   if((await stat(file)).size>15*1024*1024)throw new Error('照片超過 15 MB，請先縮小後重試。');
-   const content=await readFile(file);bytes(content,15*1024*1024);const image=nativeImage.createFromBuffer(content),size=image.getSize();
-   if(image.isEmpty()||size.width<128||size.height<128||size.width*size.height>40000000)throw new Error('請選擇至少 128 像素、四千萬像素以內的清楚照片。');
-   return {name:path.basename(file),bytes:new Uint8Array(content)};
+   if((await stat(file)).size>MAX_PHOTO_INPUT_BYTES)throw new Error('這張照片超過 64 MB 的讀取上限，請改選一般照片檔。');
+   const content=await readFile(file);bytes(content,MAX_PHOTO_INPUT_BYTES);
+   return {name:path.basename(file),bytes:normalizeSelectedPhoto(content,nativeImage.createFromBuffer(content))};
  });
  ipcMain.handle('photo:cache',async(event,value:unknown)=>{
    fromMain(event);const requestGeneration=++canonicalGeneration;const data=bytes(value,20*1024*1024),image=nativeImage.createFromBuffer(Buffer.from(data)),size=image.getSize();
@@ -332,22 +332,21 @@ app.whenReady().then(async()=>{
    canonicalSource={png:new Uint8Array(data),metadata:{source_id:'photo-'+hash.slice(0,16),source_sha256:hash,canonical:{width:size.width,height:size.height}}};
    return {hash,width:size.width,height:size.height};
  });
- ipcMain.handle('motion:cancel',async event=>{fromMain(event);canonicalGeneration++;motionOperation?.abort();cudaProbeCache?.controller?.abort();await Promise.allSettled([motionPreparation?.cancel(),speakingPreparation?.cancel()]);});
+ ipcMain.handle('motion:cancel',async event=>{fromMain(event);canonicalGeneration++;motionOperation?.abort();cudaProbeCache?.controller?.abort();await motionPreparation?.cancel();});
  ipcMain.handle('motion:prepare',async(event,input:MotionPreparationInput)=>{
   fromMain(event);if(selectionBusy||componentInstallBusy||outputWindow||starting)throw new Error('請先停止鏡頭輸出或切換運算方式，再準備動態。');if(motionPreparationBusy||motionOperation)throw new Error('目前已在製作人物動態。');
   const operation=new AbortController(),sourceGeneration=canonicalGeneration;motionOperation=operation;
   try{
    const readiness=await componentSnapshot();if(operation.signal.aborted||canonicalGeneration!==sourceGeneration)throw new Error('動態準備已取消，照片與既有素材保留。');if(!readiness.ready)throw new Error(readiness.reason??'請先完成目前選定的運算元件。');
    const source=canonicalSource;if(!source||source.needsRepair===true||input?.sourceSha256!==source.metadata.source_sha256||input.sourceId!==source.metadata.source_id)throw new Error('照片已更新或仍需修復，請完成目前照片的準備。');
-   if(!motionPreparation||!speakingPreparation)throw new Error('動態程式尚未備妥，請使用完整新版。');const owner=motionPreparation,speaker=speakingPreparation;motionPreparationBusy=true;
-   const keep=reusableSpeakingBase(avatar?.kind==='clips'?avatar.motionBundle:motionReuseCandidate,source.metadata);
-   if(keep&&hasCurrentCameraMotion(keep))return keep;
-   const files=keep?motionFiles(requiredMotionBase(keep)):await owner.prepare({png:source.png,landmarks:input.landmarks,sourceId:input.sourceId,sourceSha256:input.sourceSha256,signal:operation.signal,onProgress:progress=>mainWindow?.webContents.send('motion:progress',progress)});
-   if(operation.signal.aborted||canonicalGeneration!==sourceGeneration)throw new Error('動態準備已取消，照片與既有素材保留。');
-   const base=importMotionBundle(files,{decodePng:decodeMotionPng,expectedSource:source.metadata});
-   const expanded=await speaker.prepare({base,landmarks:input.landmarks,signal:operation.signal,onProgress:progress=>mainWindow?.webContents.send('motion:progress',{...progress,stage:'speaking-'+progress.stage,clip:'speaking'})});
+   if(!motionPreparation)throw new Error('動態程式尚未備妥，請使用完整新版。');const owner=motionPreparation;motionPreparationBusy=true;
+   const keep=avatar?.kind==='clips'?avatar.motionBundle:motionReuseCandidate;
+   if(keep&&keep.manifest.source.source_sha256===source.metadata.source_sha256&&keep.manifest.source.source_id===source.metadata.source_id&&hasCurrentCameraMotion(keep))return keep;
+   const files=await owner.prepare({png:source.png,landmarks:input.landmarks,sourceId:input.sourceId,sourceSha256:input.sourceSha256,signal:operation.signal,onProgress:progress=>mainWindow?.webContents.send('motion:progress',progress)});
    if(operation.signal.aborted||canonicalGeneration!==sourceGeneration||canonicalSource?.metadata.source_sha256!==source.metadata.source_sha256)throw new Error('照片已更新或作業已取消，未套用過期動態。');
-   return importMotionBundle(expanded,{decodePng:decodeMotionPng,expectedSource:source.metadata});
+   const bundle=importMotionBundle(files,{decodePng:decodeMotionPng,expectedSource:source.metadata});
+   if(!hasCurrentCameraMotion(bundle))throw new Error('本機動態版本不完整，請重新製作。');
+   return bundle;
   }finally{if(motionOperation===operation)motionOperation=undefined;motionPreparationBusy=false;}
  });
  ipcMain.handle('motion:export',async event=>{
@@ -388,5 +387,5 @@ app.whenReady().then(async()=>{
 }).catch(error=>{console.error(error);app.exit(1);});
 app.on('before-quit',event=>{
  globalShortcut.unregisterAll();if(quitReady)return;event.preventDefault();if(closing)return;closing=true;
- componentOperation?.controller.abort();cudaProbeCache?.controller?.abort();motionOperation?.abort();void Promise.allSettled([stopOutput(),motionPreparation?.cancel(),speakingPreparation?.cancel(),(componentOperation?.service??componentInstallation)?.cancel(),latestPersistence,manifestWrites,...pendingFileWrites]).finally(()=>{quitReady=true;app.quit();});
+ componentOperation?.controller.abort();cudaProbeCache?.controller?.abort();motionOperation?.abort();void Promise.allSettled([stopOutput(),motionPreparation?.cancel(),(componentOperation?.service??componentInstallation)?.cancel(),latestPersistence,manifestWrites,...pendingFileWrites]).finally(()=>{quitReady=true;app.quit();});
 });

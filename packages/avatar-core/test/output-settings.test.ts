@@ -4,12 +4,12 @@ import {
   DEFAULT_OUTPUT_SETTINGS, PRESETS, previewConfiguration, validateOutputSettings, type OutputSettings,
 } from '../../../apps/desktop/shared.js';
 
-test('default output uses 320x180 with an independently selectable 4–8 FPS range', () => {
-  assert.equal(DEFAULT_OUTPUT_SETTINGS.quality, 'economy');
+test('default output preserves 1280x720 detail with an independently selectable 4–8 FPS range', () => {
+  assert.equal(DEFAULT_OUTPUT_SETTINGS.quality, 'clear');
   assert.equal(DEFAULT_OUTPUT_SETTINGS.fpsMin, 4);
   assert.equal(DEFAULT_OUTPUT_SETTINGS.fpsMax, 8);
   const preview = previewConfiguration({ ...DEFAULT_OUTPUT_SETTINGS });
-  assert.deepEqual([preview.width, preview.height], [320, 180]);
+  assert.deepEqual([preview.width, preview.height], [1280, 720]);
   assert(preview.fps >= 4 && preview.fps <= 8);
   assert.notEqual(DEFAULT_OUTPUT_SETTINGS.fpsMin, DEFAULT_OUTPUT_SETTINGS.fpsMax);
 });
@@ -23,7 +23,7 @@ test('all presets have preview rates inside their low-FPS range', () => {
   }
   assert.deepEqual([PRESETS.economy.min, PRESETS.economy.max], [4, 8]);
   assert.deepEqual([PRESETS.standard.min, PRESETS.standard.max], [6, 11]);
-  assert.deepEqual([PRESETS.clear.min, PRESETS.clear.max], [10, 16]);
+  assert.deepEqual([PRESETS.clear.min, PRESETS.clear.max], [4, 8]);
 });
 
 test('advanced range accepts 4–24 and clamps preview without changing dimensions', () => {

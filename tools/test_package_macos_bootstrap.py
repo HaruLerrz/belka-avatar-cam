@@ -49,4 +49,11 @@ class MacPackageTests(unittest.TestCase):
  def test_candidate_cannot_embed_user_data(self):
   root,p=self.plan();p['entries'].append(m.Entry('Candidate/BelkaAvatarCam/data/private.txt',7,data=b'fixture'));data=io.BytesIO();rows=m.stream(p,m.Sink(100000,data),STAMP);f=root/'data.zip';f.write_bytes(data.getvalue())
   with self.assertRaisesRegex(ValueError,'user data'):m.verify(f,rows,B,'darwin-arm64')
+class ReleaseBudgetTests(unittest.TestCase):
+ def test_platform_subfolders_count_toward_shared_release_limit(self):
+  with tempfile.TemporaryDirectory() as temp:
+   root=Path(temp);(root/'Windows').mkdir();(root/'macOS').mkdir()
+   (root/'Windows'/'candidate.exe').write_bytes(b'1'*7);(root/'macOS'/'candidate.zip').write_bytes(b'2'*11);(root/'guide.txt').write_bytes(b'3'*3)
+   self.assertEqual(m.release_usage(root),21)
+
 if __name__=='__main__':unittest.main()

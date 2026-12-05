@@ -10,6 +10,8 @@ export interface MotionPreparationConfig {
   pythonPath: string; scriptPath: string; sourceRoot: string; sourceReceipt: string;
   modelsRoot: string; workRoot: string; modelsReceipt?: string;
   device?: 'auto' | 'cpu' | 'cuda'; timeoutMs?: number;
+  /** App-bound native patch generator; fixed core remains in the installed runtime. */
+  nativeCamera?: boolean; coreRoot?: string;
   /** Development fixtures only. Normal users retain the finished avatar, not per-frame work folders. */
   keepJobFiles?: boolean;
 }
@@ -73,16 +75,18 @@ function inputSnapshot(input: MotionPreparationInput): { png: Uint8Array; width:
   return { png, width, height, landmarks, sourceId: input.sourceId, sourceSha256: input.sourceSha256 };
 }
 /** Bound archive metadata without inflating assets. The motion-bundle parser validates actual entries afterwards. */
-function inspectSixFileZip(bytes: Uint8Array): void {
+function inspectWorkerZip(bytes: Uint8Array, nativeCamera=false): void {
+  const count=nativeCamera?8:6;
+  const expected=nativeCamera?new Set(['motion.json','source.png','neutral.png','idle.png','nod.png','look-left.png','look-right.png','speaking.png']):undefined;
   const b = Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength), end = b.length - 22;
-  const bad = (): never => { throw new MotionPreparationError('invalid-output', '本機備料結果不是完整的六檔動作包，請重新準備。'); };
+  const bad = (): never => { throw new MotionPreparationError('invalid-output', '本機備料結果不完整，請重新製作人物動態。'); };
   if (end < 0 || b.length > MAX_ZIP || b.readUInt32LE(end) !== 0x06054b50 || b.readUInt16LE(end + 20) !== 0
-    || b.readUInt16LE(end + 4) !== 0 || b.readUInt16LE(end + 6) !== 0 || b.readUInt16LE(end + 8) !== 6 || b.readUInt16LE(end + 10) !== 6) bad();
+    || b.readUInt16LE(end + 4) !== 0 || b.readUInt16LE(end + 6) !== 0 || b.readUInt16LE(end + 8) !== count || b.readUInt16LE(end + 10) !== count) bad();
   const centralSize = b.readUInt32LE(end + 12), centralOffset = b.readUInt32LE(end + 16);
   if (centralOffset + centralSize !== end) bad();
   let offset = centralOffset, unpacked = 0;
   const names = new Set<string>(), ranges: [number,number][] = [];
-  for (let index = 0; index < 6; index++) {
+  for (let index = 0; index < count; index++) {
     if (offset + 46 > end || b.readUInt32LE(offset) !== 0x02014b50) bad();
     const flags = b.readUInt16LE(offset + 8), method = b.readUInt16LE(offset + 10);
     const packed = b.readUInt32LE(offset + 20), size = b.readUInt32LE(offset + 24), local = b.readUInt32LE(offset + 42);
@@ -92,7 +96,8 @@ function inspectSixFileZip(bytes: Uint8Array): void {
     if (b.subarray(offset + 46, offset + 46 + nameSize).some(byte => byte > 127)) bad();
     const name = b.toString('ascii', offset + 46, offset + 46 + nameSize);
     if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(name) || name.includes('..') || names.has(name.toLowerCase())) bad();
-    names.add(name.toLowerCase()); unpacked += size; if (unpacked > MAX_ZIP) bad();
+    if(expected&&!expected.has(name))bad();
+    names.add(name.toLowerCase()); unpacked += size; if (unpacked > MAX_ZIP || nativeCamera&&size>32*1024*1024) bad();
     if (local + 30 > centralOffset || b.readUInt32LE(local) !== 0x04034b50 || b.readUInt16LE(local + 6) !== flags || b.readUInt16LE(local + 8) !== method) bad();
     const localName = b.readUInt16LE(local + 26), localExtra = b.readUInt16LE(local + 28), dataStart = local + 30 + localName + localExtra;
     if (localName !== nameSize || dataStart + packed > centralOffset
@@ -115,10 +120,14 @@ export function createMotionPreparation(config: MotionPreparationConfig): Motion
     modelsRoot: config.modelsRoot, modelsReceipt: config.modelsReceipt ?? join(dirname(config.modelsRoot), 'models-receipt.json'), workRoot: config.workRoot };
   if (Object.values(paths).some(value => typeof value !== 'string' || !isAbsolute(value) || /[\u0000-\u001f]/.test(value)))
     throw new Error('本機備料元件必須使用主程序固定的完整路徑。');
+  const coreRoot=config.coreRoot??dirname(paths.scriptPath);
+  if(!isAbsolute(coreRoot)||/[\u0000-\u001f]/.test(coreRoot))throw new Error('本機模型核心路徑無效。');
+  if(config.nativeCamera&&(!config.coreRoot||!['cpu','cuda'].includes(config.device??'')))throw new Error('720p 動態必須使用已確認的本機運算元件。');
   const timeoutMs = config.timeoutMs ?? MAX_DURATION, device = config.device ?? 'auto';
   if (!Number.isInteger(timeoutMs) || timeoutMs < 100 || timeoutMs > MAX_DURATION || !['auto','cpu','cuda'].includes(device)) throw new Error('本機備料設定無效。');
   const required = [paths.pythonPath, paths.scriptPath, paths.sourceReceipt, paths.modelsReceipt,
-    ...['bank_math.py','neutral_math.py','proof.py','render_core.py'].map(file => join(dirname(paths.scriptPath), file)),
+    ...['bank_math.py','neutral_math.py','proof.py','render_core.py'].map(file => join(coreRoot, file)),
+    ...(config.nativeCamera?[join(coreRoot,'bank.py'),join(dirname(paths.scriptPath),'native_math.py')]:[]),
     join(paths.sourceRoot, 'src', 'live_portrait_wrapper.py'), join(paths.sourceRoot, 'src', 'config', 'models.yaml'),
     ...MODEL_FILES.map(file => join(paths.modelsRoot, file))];
   let current: Job | undefined;
@@ -168,7 +177,7 @@ export function createMotionPreparation(config: MotionPreparationConfig): Motion
         check(job);
         const env: NodeJS.ProcessEnv = { ...process.env, PYTHONNOUSERSITE: '1', PYTHONUTF8: '1', PYTHONUNBUFFERED: '1', PYTHONDONTWRITEBYTECODE: '1', MPLBACKEND: 'Agg' };
         for (const key of ['PYTHONPATH','PYTHONHOME','PYTHONSTARTUP','PYTHONINSPECT','PYTHONBREAKPOINT']) delete env[key];
-        const child = spawn(paths.pythonPath, ['-u', paths.scriptPath, '--source-root', paths.sourceRoot, '--source-receipt', paths.sourceReceipt,
+        const child = spawn(paths.pythonPath, ['-u', paths.scriptPath, ...(config.nativeCamera?['--core-root',coreRoot]:[]), '--source-root', paths.sourceRoot, '--source-receipt', paths.sourceReceipt,
           '--models-root', paths.modelsRoot, '--models-receipt', paths.modelsReceipt, '--input-root', inputRoot, '--image', join(inputRoot, 'source.png'),
           '--landmarks', join(inputRoot, 'landmarks.json'), '--source-id', snapshot.sourceId, '--source-sha256', snapshot.sourceSha256,
           '--output-root', folder, '--output', outputRoot, '--device', device, '--threads', '4'],
@@ -228,7 +237,7 @@ export function createMotionPreparation(config: MotionPreparationConfig): Motion
         if (!outputInfo.isDirectory() || outputInfo.isSymbolicLink() || (await realpath(outputRoot)) !== resolve(outputRoot) || !inside(folder, outputRoot) || !completed) throw new MotionPreparationError('invalid-output', '本機動作包位置不正確，請重新準備。');
         const packPath = completed.packPath, packInfo = await lstat(packPath), actual = await realpath(packPath);
         if (!inside(outputRoot, actual) || actual !== resolve(packPath) || packInfo.isSymbolicLink() || !packInfo.isFile() || packInfo.size < 22 || packInfo.size > MAX_ZIP) throw new MotionPreparationError('invalid-output', '本機動作包位置或大小不正確，請重新準備。');
-        const bytes = new Uint8Array(await readFile(actual)); check(job); inspectSixFileZip(bytes);
+        const bytes = new Uint8Array(await readFile(actual)); check(job); inspectWorkerZip(bytes,config.nativeCamera);
         return [{ name: 'motion.zip', bytes }];
       } catch (error) {
         if (error instanceof MotionPreparationError) throw error;
