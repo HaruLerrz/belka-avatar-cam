@@ -7,3 +7,6 @@ tools/motion-runtime-artifacts.json text eol=crlf
 tools/runtime-bootstrap/*.py text eol=lf
 tools/runtime-bootstrap/runtime-manifest-*.json text eol=lf
 tools/runtime-bootstrap/assets/** -text
+
+# App-bound speaking addon integrity pins must remain byte-identical.
+tools/speaking-motion/*.py text eol=lf

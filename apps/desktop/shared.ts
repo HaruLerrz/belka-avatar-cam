@@ -16,6 +16,9 @@ export function restoreShortcutMapping(value:unknown):Record<Action,string>{
  const stored=value as Record<string,unknown>,legacy=['nod','smile','look-left','look-right','neutral'];
  if(legacy.every((name,index)=>stored[name]===prefix+(index+1)))return defaults;
  for(const name of ACTIONS){const accelerator=stored[name];if(typeof accelerator==='string'&&accelerator.trim()&&accelerator.length<=80)defaults[name]=accelerator;}
+ const key=(value:string)=>value.toLowerCase().replace(/\s/g,'').replace(/commandorcontrol|command|control|ctrl|cmd/g,'primary').replace(/option/g,'alt');
+ const used=new Set(ACTIONS.filter(name=>name!=='talk').map(name=>key(defaults[name])));
+ if(used.has(key(defaults.talk))){const candidates=[prefix+'5',prefix+'6','CommandOrControl+Alt+Shift+5','CommandOrControl+Alt+Shift+6',prefix+'7',prefix+'8',prefix+'9'];defaults.talk=candidates.find(value=>!used.has(key(value)))!;}
  return defaults;
 }
 export type Quality='economy'|'standard'|'clear';
@@ -76,9 +79,9 @@ export interface BelkaBridge {
  selectPhoto():Promise<SelectedPhoto|null>;markPhotoNeedsRepair(required:boolean,sourceSha256:string):Promise<void>;saveCanonical(bytes:Uint8Array):Promise<{hash:string;width:number;height:number}>;
  setAvatar(document:AvatarDocument):Promise<void>;startOutput(settings:OutputSettings):Promise<void>;stopOutput():Promise<void>;
  action(action:Action):void;onAction(listener:(action:Action,atSeconds:number)=>void):()=>void;
- onMotionEpoch(listener:(atSeconds:number)=>void):()=>void;
+ onMotionEpoch(listener:(atSeconds:number,speakingSince?:number|null)=>void):()=>void;
  onOutputStatus(listener:(status:OutputStatus)=>void):()=>void;configureShortcuts(mapping:Record<Action,string>|null):Promise<string[]>;
- setupStatus():Promise<SetupSnapshot>;launchSetup():Promise<SetupSnapshot>;onSetupProgress(listener:(snapshot:SetupSnapshot)=>void):()=>void;getOutputDocument():Promise<{document:AvatarDocument;settings:OutputSettings;fps:number;motionEpoch:number}>;
+ setupStatus():Promise<SetupSnapshot>;launchSetup():Promise<SetupSnapshot>;onSetupProgress(listener:(snapshot:SetupSnapshot)=>void):()=>void;getOutputDocument():Promise<{document:AvatarDocument;settings:OutputSettings;fps:number;motionEpoch:number;speakingSince:number|null}>;
  outputReady():void;outputError(message:string):void;
  reportAssetIssue(issue:'generated-alignment'|'closed-eyes-not-closed'):Promise<string>;getAssetInstructions():Promise<string>;copyInstructions():Promise<void>;exportWorkPackage():Promise<string|null>;importWorkPackage():Promise<GeneratedInputs|null>;
  importAssetFiles(files:readonly{name:string;bytes:Uint8Array}[]):Promise<GeneratedInputs>;

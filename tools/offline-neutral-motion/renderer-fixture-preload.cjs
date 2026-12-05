@@ -1,6 +1,6 @@
 const {contextBridge,ipcRenderer}=require('electron');
 const data=ipcRenderer.sendSync('fixture:init');
-let time=data.epoch;
+let time=data.clockSeconds??data.epoch;
 const calls=[],listeners={action:[],epoch:[],status:[],motion:[],setup:[],components:[]};
 const log=(name,details)=>calls.push({name,time,...details});
 const listen=(kind,fn)=>{listeners[kind].push(fn);return()=>{listeners[kind]=listeners[kind].filter(x=>x!==fn);};};
@@ -20,17 +20,17 @@ const bridge={
  startOutput:async settings=>{log('startOutput',{settings,mocked:true});for(const fn of listeners.status)fn({state:'sending',message:'MOCK ONLY',details:{targetFps:settings.fpsMin}});},
  stopOutput:async()=>{log('stopOutput',{mocked:true});for(const fn of listeners.status)fn({state:'stopped',message:'MOCK ONLY'});},
  action:name=>{log('action',{action:name});for(const fn of listeners.action)fn(name,time);},onAction:fn=>listen('action',fn),
- onMotionEpoch:fn=>{const off=listen('epoch',fn);fn(data.epoch);return off;},onOutputStatus:fn=>listen('status',fn),
+ onMotionEpoch:fn=>{const off=listen('epoch',fn);fn(data.epoch,data.speakingSince??null);return off;},onOutputStatus:fn=>listen('status',fn),
  configureShortcuts:async mapping=>{log('configureShortcuts',{mapping,osRegistration:false});return[];},
  setupStatus:async()=>{log('setupStatus',{mocked:true});return setup;},launchSetup:forbidden('launchSetup'),onSetupProgress:fn=>listen('setup',fn),
- getOutputDocument:async()=>{log('getOutputDocument');return{document:data.document,settings:{quality:'economy',bufferMs:0,fpsMin:4,fpsMax:8},fps:8,motionEpoch:data.epoch};},
+ getOutputDocument:async()=>{log('getOutputDocument');return{document:data.document,settings:{quality:'economy',bufferMs:0,fpsMin:4,fpsMax:8},fps:8,motionEpoch:data.epoch,speakingSince:data.speakingSince??null};},
  outputReady:()=>log('outputReady'),outputError:message=>log('outputError',{message}),
  reportAssetIssue:forbidden('reportAssetIssue'),copyInstructions:forbidden('copyInstructions'),exportWorkPackage:forbidden('exportWorkPackage'),importWorkPackage:forbidden('importWorkPackage'),importAssetFiles:forbidden('importAssetFiles')
 };
 contextBridge.exposeInMainWorld('belka',bridge);
 contextBridge.exposeInMainWorld('__fixtureBridge',{
- info:()=>({epoch:data.epoch,atlasHashes:data.atlasHashes}),setTime:t=>{time=t;},
- emitEpoch:t=>{time=t;for(const fn of listeners.epoch)fn(t);log('epoch',{at:t});},
+ info:()=>({epoch:data.epoch,clockSeconds:data.clockSeconds??data.epoch,atlasHashes:data.atlasHashes}),setTime:t=>{time=t;},
+ emitEpoch:(t,speakingSince=null)=>{time=t;for(const fn of listeners.epoch)fn(t,speakingSince);log('epoch',{at:t});},
  emitAction:name=>{for(const fn of listeners.action)fn(name,time);log('bridgeAction',{action:name});},
  state:()=>({calls:[...calls],listenerCounts:Object.fromEntries(Object.entries(listeners).map(([k,v])=>[k,v.length]))})
 });

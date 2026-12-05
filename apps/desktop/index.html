@@ -128,14 +128,16 @@
   <button id="output" class="primary" disabled>開始輸出</button>
 </section>
 <section class="panel">
-  <h2>用這四個按鍵控制動作</h2>
+  <h2>動作與說話嘴型</h2>
   <div id="actions" class="actions">
     <button data-action="nod" disabled>點頭 <kbd>1</kbd></button>
     <button data-action="look-left" disabled>看左邊 <kbd>2</kbd></button>
     <button data-action="look-right" disabled>看右邊 <kbd>3</kbd></button>
     <button data-action="neutral" disabled>回到待機 <kbd>4</kbd></button>
+    <button id="talk-action" data-action="talk" aria-pressed="false" disabled><span id="talk-label">開始說話</span> <kbd>5</kbd></button>
   </div>
-  <p class="muted">在這個視窗按 1–4 即可操作；切到會議視窗後，使用下方「在其他視窗中操作」的組合鍵。</p>
+  <p id="speaking-status" class="muted" role="status">說話嘴型採手動切換，沒有聲音同步；再按一次或按 4 可停止。</p>
+  <p class="muted">在這個視窗按 1–5 即可操作；切到會議視窗後，使用下方「在其他視窗中操作」的組合鍵。</p>
 </section>
 <details class="panel" id="backup-restore">
   <summary>備份與還原</summary>

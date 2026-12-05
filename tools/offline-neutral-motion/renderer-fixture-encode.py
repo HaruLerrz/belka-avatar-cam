@@ -20,7 +20,7 @@ def main():
  if not ffmpeg or not ffprobe:raise RuntimeError('Existing ffmpeg/ffprobe required; no download')
  receipt={'schemaVersion':1,'status':'running','kind':'actual-hidden-renderer-software-previews','createdAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'rendererEvidenceSha256':digest(out/'evidence.json'),'notOsCameraEvidence':True,'notRealtimeThroughputBenchmark':True,'notNaturalnessAcceptance':True,'softwareOnly':True,'videos':[]}
  for item in evidence['videos']:
-  folder=out/('software-%dfps'%item['fps']);video=folder/('actual-renderer-%dfps.webm'%item['fps'])
+  folder=out/item.get('outputDirectory','software-%dfps'%item['fps']);video=folder/('actual-renderer-%dfps.webm'%item['fps'])
   command=[ffmpeg,'-hide_banner','-loglevel','error','-nostdin','-n','-hwaccel','none','-framerate',str(item['fps']),'-i',str(folder/'frames/frame-%03d.png'),'-frames:v',str(item['frames']),'-an','-c:v','libvpx-vp9','-threads','2','-crf','18','-b:v','0','-pix_fmt','yuv420p',str(video)]
   result=run(command);(folder/'ffmpeg-stderr.txt').write_text(result.stderr,encoding='utf-8')
   probe=json.loads(run([ffprobe,'-v','error','-count_frames','-select_streams','v:0','-show_entries','stream=width,height,nb_read_frames,r_frame_rate:format=duration','-of','json',str(video)]).stdout)
