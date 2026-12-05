@@ -4,11 +4,13 @@ const fs=require('node:fs/promises'),path=require('node:path'),http=require('nod
 const root=path.resolve(__dirname,'../..');
 const out=path.resolve(process.argv[2]??'');
 const bank=path.resolve(process.argv[3]??'');
-const allowed=path.join(root,'artifacts','local','neutral-motion-proof');
-if(!out.startsWith(allowed+path.sep)||!bank.startsWith(allowed+path.sep))throw new Error('Fixture paths must stay inside ignored neutral-motion proof artifacts');
+const allowed=path.join(root,'artifacts','local','neutral-motion-proof'),privateRoot=path.join(root,'artifacts','local','real-webcam-reference','20261205');
+const privateMode=process.argv.includes('--private-webcam'),proofRoot=path.dirname(out);
+if(privateMode){if(path.dirname(proofRoot)!==privateRoot||!/^private-renderer-sensor-[0-9TZ-]+-[a-f0-9]{8}$/.test(path.basename(proofRoot))||path.basename(out)!=='renderer'||bank!==path.join(proofRoot,'bank'))throw new Error('Exact private owned proof layout required');}
+else if(!out.startsWith(allowed+path.sep)||!bank.startsWith(allowed+path.sep))throw new Error('Fixture paths must stay inside ignored neutral-motion proof artifacts');
 if(require('node:fs').existsSync(out))throw new Error('Refuse to overwrite an existing fixture artifact');
 app.disableHardwareAcceleration();
-app.setPath('userData',path.join(out,'profile'));
+app.setPath('userData',path.join(out,'profile'));app.setPath('sessionData',path.join(out,'profile','session'));app.setPath('logs',path.join(out,'logs'));app.setPath('crashDumps',path.join(out,'crash'));
 const hash=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 const evidence={schemaVersion:1,status:'running',kind:'isolated-built-renderer-fixture',startedAt:new Date().toISOString(),root,outputDirectory:out,bankDirectory:bank,
  boundaries:{productMainLoaded:false,productPreloadLoaded:false,productAppLaunched:false,visibleWindows:false,desktopInput:false,physicalCameraOpened:false,virtualCameraOpened:false,microphoneOpened:false,webexOpened:false,nativeOutputAPIs:'mock-only',hardwareAcceleration:false,clock:'deterministic monotonic fixture seconds, not a throughput benchmark'},
@@ -16,26 +18,29 @@ const evidence={schemaVersion:1,status:'running',kind:'isolated-built-renderer-f
 const windows=new Set();let server;
 function check(name,condition,details={}){evidence.checks.push({name,passed:Boolean(condition),...details});assert(condition,name);}
 function rgba(image){const bytes=image.toBitmap(),result=Buffer.alloc(bytes.length);for(let i=0;i<bytes.length;i+=4){result[i]=bytes[i+2];result[i+1]=bytes[i+1];result[i+2]=bytes[i];result[i+3]=bytes[i+3];}return result;}
-const clipData={};
-function expected(clip,index){const d=clipData[clip],{columns}=d.manifest,w=320,h=180,sx=(index%columns)*w,sy=Math.floor(index/columns)*h,cell=Buffer.alloc(w*h*4);
+const clipData={};let sensorReference,committedAnalysis;let committedSeed=1;
+const sensorMode=process.argv.includes('--sensor-output-only');
+function rawExpected(clip,index){const d=clipData[clip],{columns}=d.manifest,w=320,h=180,sx=(index%columns)*w,sy=Math.floor(index/columns)*h,cell=Buffer.alloc(w*h*4);
  for(let y=0;y<h;y++)d.rgba.copy(cell,y*w*4,((sy+y)*d.width+sx)*4,((sy+y)*d.width+sx+w)*4);
- return{rgbaSha256:hash(cell),rect:[sx,sy,w,h,0,0,w,h]};}
+ return{rgbaSha256:hash(cell),rect:[sx,sy,w,h,0,0,w,h],cell};}
+function expected(clip,index,time=0,epoch=0){const raw=rawExpected(clip,index);if(!sensorReference)return raw;const processed=Buffer.from(sensorReference.process(raw.cell,Math.max(0,time-epoch)));return{rgbaSha256:hash(processed),rawRgbaSha256:raw.rgbaSha256,rect:raw.rect,cell:processed,diagnostics:sensorReference.lastDiagnostics};}
 async function js(win,code){return win.webContents.executeJavaScript(code);}
 async function snapshot(win,png=false){return js(win,`window.__fixture.snapshot(${png})`);}
 async function sample(win,time,clip,index,{save,label,group}={}){
- await js(win,`window.__fixture.tick(${time})`);const s=await snapshot(win,Boolean(save)),want=expected(clip,index);
- check(label??`${win.__label} ${clip}[${index}] at ${time}`,s.rgbaSha256===want.rgbaSha256&&s.lastDraw?.clipId===clip&&JSON.stringify(s.lastDraw.args)===JSON.stringify(want.rect),{...(group?{group}:{}),actualRgbaSha256:s.rgbaSha256,expectedRgbaSha256:want.rgbaSha256,sourceRect:s.lastDraw?.args,expectedSourceRect:want.rect});
+ await js(win,`window.__fixture.tick(${time})`);const s=await snapshot(win,Boolean(save)),want=expected(clip,index,time,win.__epoch??100);
+ check(label??`${win.__label} ${clip}[${index}] at ${time}`,s.rgbaSha256===want.rgbaSha256&&(!sensorMode||s.lastDraw?.rawRgbaSha256===want.rawRgbaSha256&&s.lastDraw.operation.startsWith('filtered-native'))&&s.lastDraw?.clipId===clip&&JSON.stringify(s.lastDraw.args)===JSON.stringify(want.rect),{...(group?{group}:{}),actualRgbaSha256:s.rgbaSha256,expectedRgbaSha256:want.rgbaSha256,...(sensorMode?{rawRgbaSha256:s.lastDraw?.rawRgbaSha256,expectedRawRgbaSha256:want.rawRgbaSha256,sensorTimeBucket:want.diagnostics.timeBucket,processing:s.lastDraw?.operation}:{}),sourceRect:s.lastDraw?.args,expectedSourceRect:want.rect});
  const record={window:win.__label,time,clip,index,width:s.width,height:s.height,rgbaSha256:s.rgbaSha256,sourceRect:s.lastDraw.args};evidence.samples.push(record);
  if(save){await fs.mkdir(path.dirname(save),{recursive:true});await fs.writeFile(save,Buffer.from(s.png.split(',')[1],'base64'));record.file=path.relative(out,save);record.pngSha256=hash(await fs.readFile(save));}
  return s;
 }
-async function epoch(win,time,speakingSince=null){await js(win,`window.__fixture.epoch(${time},${speakingSince})`);}
+async function epoch(win,time,speakingSince=null){win.__epoch=time;await js(win,`window.__fixture.epoch(${time},${speakingSince})`);}
 async function setFps(win,fps,group){await js(win,`(()=>{document.getElementById('fps-min').value='${fps}';document.getElementById('fps-max').value='${fps}';document.getElementById('fps-min').dispatchEvent(new Event('change',{bubbles:true}));})()`);const s=await snapshot(win);check(`Preview ${fps} FPS timer configured`,s.timers.length===1&&Math.abs(s.timers[0]-1000/fps)<1e-7,{...(group?{group}:{}),intervalsMs:s.timers});}
 async function waitFor(win,condition,seconds=45){const deadline=Date.now()+seconds*1000;while(Date.now()<deadline){if(await js(win,condition))return;await new Promise(resolve=>setTimeout(resolve,40));}throw new Error('Renderer did not become ready: '+await js(win,'document.getElementById("preparation").textContent'));}
 async function main(){
  await fs.mkdir(out,{recursive:true});await fs.mkdir(path.join(out,'built-renderer'));
  const manifest=JSON.parse(await fs.readFile(path.join(bank,'motion.json'),'utf8'));
  const source=await fs.readFile(path.join(bank,'source.png'));
+ if(privateMode&&hash(source)!=='429d78126caf58b0042b613795ce0b6df31371e1412f33623910004439663ccd')throw new Error('Private source is not the exact authorized webcam still');
  const identityBytes=await fs.readFile(path.join(root,'dist','build-info.json'));
  const buildIdentity=JSON.parse(identityBytes.toString('utf8'));
  if(buildIdentity.version!==JSON.parse(await fs.readFile(path.join(root,'package.json'),'utf8')).version||!/^[a-f0-9]{12}$/.test(buildIdentity.buildHash)||buildIdentity.sourceFingerprint.slice(0,12)!==buildIdentity.buildHash)throw new Error('Expected the actual frozen build identity');
@@ -43,35 +48,37 @@ async function main(){
  const strictModule=path.join(out,'strict-import.cjs');
  await require(path.join(root,'node_modules','esbuild')).build({entryPoints:[path.join(root,'packages/avatar-core/src/motion-bundle.ts')],outfile:strictModule,bundle:true,platform:'node',format:'cjs',packages:'external',logLevel:'silent'});
  const {importMotionBundle}=require(strictModule);
+ if(sensorMode){const referenceModule=path.join(out,'sensor-reference.cjs');await require(path.join(root,'node_modules/esbuild')).build({entryPoints:[path.join(root,'packages/avatar-core/src/webcam-sensor.ts')],outfile:referenceModule,bundle:true,platform:'node',format:'cjs',logLevel:'silent'});const {WebcamSensor}=require(referenceModule);sensorReference=new WebcamSensor({seed:1});evidence.sensorReference={sourceSha256:hash(await fs.readFile(path.join(root,'packages/avatar-core/src/webcam-sensor.ts'))),moduleSha256:hash(await fs.readFile(referenceModule)),options:sensorReference.options};evidence.boundaries.photoEligibility=privateMode?'Actual private webcam still preview will run local framing/expression gate; not public distribution':'NOT_CHECKED output-only public close-up playback, not the ordinary photo workflow';}
  const speaking=manifest.clips.some(clip=>clip.id==='speaking');
  const strictNames=['motion.json','source.png','idle.png','nod.png','look-left.png','look-right.png',...(speaking?['speaking.png']:[])];
  const strictFiles=[];for(const name of strictNames)strictFiles.push({name,bytes:new Uint8Array(await fs.readFile(path.join(bank,name)))});
  const strictBundle=importMotionBundle(strictFiles,{expectedSource:manifest.source,decodePng:bytes=>{const image=nativeImage.createFromBuffer(Buffer.from(bytes)),size=image.getSize();return{...size,rgba:new Uint8Array(rgba(image))};}});
  evidence.strictImport={status:'PASS',kind:'actual production importMotionBundle with decoded RGBA8',coreSourceSha256:hash(await fs.readFile(path.join(root,'packages/avatar-core/src/motion-bundle.ts'))),compiledSha256:hash(await fs.readFile(strictModule)),files:strictFiles.map(f=>({name:f.name,bytes:f.bytes.byteLength,sha256:hash(f.bytes)})),stats:strictBundle.stats,warnings:strictBundle.warnings};
  check('Actual canonical source bytes match manifest',hash(source)===manifest.source.source_sha256);
- check('Short-B recipe selected',manifest.preparation.recipe_version==='lp-neutral-bank-v2b',{recipe:manifest.preparation.recipe_version});
+ check('Short-B recipe selected',['lp-neutral-bank-v2b','lp-neutral-speaking-v2'].includes(manifest.preparation.recipe_version),{recipe:manifest.preparation.recipe_version});
  const atlases={},atlasHashes={};let decodedBytes=manifest.source.canonical.width*manifest.source.canonical.height*4;
  for(const clip of manifest.clips){const bytes=await fs.readFile(path.join(bank,clip.file)),image=nativeImage.createFromBuffer(bytes),size=image.getSize();
   check(`Actual ${clip.id} PNG bytes and grid dimensions`,hash(bytes)===clip.sha256&&size.width===clip.columns*320&&size.height===clip.rows*180,{...(clip.id==='speaking'?{group:'speaking'}:{}),sha256:hash(bytes),width:size.width,height:size.height});
   clipData[clip.id]={manifest:clip,width:size.width,rgba:rgba(image)};atlases[clip.id]={png:new Uint8Array(bytes),width:size.width,height:size.height};atlasHashes[clip.id]=clip.sha256;decodedBytes+=size.width*size.height*4;
  }
- const distinctFrames=Object.fromEntries(manifest.clips.map(c=>[c.id,new Set(Array.from({length:c.frame_count},(_,i)=>expected(c.id,i).rgbaSha256)).size]));
+ const distinctFrames=Object.fromEntries(manifest.clips.map(c=>[c.id,new Set(Array.from({length:c.frame_count},(_,i)=>rawExpected(c.id,i).rgbaSha256)).size]));
  const bundle={...strictBundle,warnings:[...strictBundle.warnings,'Offline renderer fixture; integrated visual acceptance is separate.']};
- const document={kind:'clips',motionBundle:bundle,source:manifest.source,sourceLabel:'Pexels 8499301 public neutral renderer fixture',seed:1,neutralAnalysis:{source_sha256:manifest.source.source_sha256,assessment:{policyVersion:1,smileLeft:.00779,smileRight:.00491,jawOpen:.000168,requiresRepair:false,reasons:[]}},warnings:bundle.warnings};
+ const document={kind:'clips',motionBundle:bundle,source:manifest.source,sourceLabel:privateMode?'PRIVATE local actual webcam still; not AI-reframed public portrait':'Pexels 8499301 public neutral renderer fixture',seed:1,neutralAnalysis:{source_sha256:manifest.source.source_sha256,assessment:{policyVersion:1,smileLeft:.00779,smileRight:.00491,jawOpen:.000168,requiresRepair:false,reasons:[]}},warnings:bundle.warnings};
  const files={};for(const name of ['index.html','renderer.js','style.css']){const src=path.join(root,'dist','renderer',name),bytes=await fs.readFile(src);files['/'+name]=bytes;await fs.writeFile(path.join(out,'built-renderer',name),bytes);evidence.build.push({file:path.relative(root,src),bytes:bytes.length,sha256:hash(bytes)});}
  const bootstrap=await fs.readFile(path.join(__dirname,'renderer-fixture-bootstrap.js'));
  const html=files['/index.html'].toString('utf8').replace('<script type="module" src="/renderer.js">','<script src="/fixture-bootstrap.js"></script><script type="module" src="/renderer.js">');
  files['/']=Buffer.from(html);files['/fixture-bootstrap.js']=bootstrap;
- evidence.fixtureInputs=[];for(const name of ['renderer-fixture-main.cjs','renderer-fixture-preload.cjs','renderer-fixture-bootstrap.js','renderer-fixture-speaking.cjs']){const bytes=await fs.readFile(path.join(__dirname,name));await fs.writeFile(path.join(out,name),bytes);evidence.fixtureInputs.push({name,sha256:hash(bytes)});}
+ evidence.fixtureInputs=[];for(const name of ['renderer-fixture-main.cjs','renderer-fixture-preload.cjs','renderer-fixture-bootstrap.js','renderer-fixture-speaking.cjs','renderer-fixture-camera-look.cjs']){const bytes=await fs.readFile(path.join(__dirname,name));await fs.writeFile(path.join(out,name),bytes);evidence.fixtureInputs.push({name,sha256:hash(bytes)});}
  server=http.createServer(async(req,res)=>{try{const name=new URL(req.url,'http://localhost').pathname;evidence.networkRequests.push(name);let bytes=files[name],type=name.endsWith('.js')?'text/javascript':name.endsWith('.css')?'text/css':'text/html';
   if(!bytes&&name==='/models/face_landmarker.task'){bytes=await fs.readFile(path.join(root,'local-data/models/face_landmarker.task'));type='application/octet-stream';}
   if(!bytes&&/^\/wasm\/[\w.-]+$/.test(name)){bytes=await fs.readFile(path.join(root,'node_modules/@mediapipe/tasks-vision/wasm',path.basename(name)));type=name.endsWith('.wasm')?'application/wasm':'text/javascript';}
   if(!bytes){res.writeHead(404).end();return;}res.setHeader('Content-Type',type);res.end(bytes);
  }catch(error){res.writeHead(500).end(String(error));}});
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const origin='http://127.0.0.1:'+server.address().port;
- ipcMain.on('fixture:init',(event)=>{if(![...windows].some(w=>w.webContents.id===event.sender.id))throw new Error('Unexpected fixture IPC sender');const owner=[...windows].find(w=>w.webContents.id===event.sender.id);event.returnValue={document,epoch:100,atlasHashes,buildIdentity,...owner.__fixtureInit};});
+ ipcMain.on('fixture:commit-avatar',(event,info)=>{if(![...windows].some(w=>w.webContents.id===event.sender.id)||!Number.isSafeInteger(info?.seed)||info.seed<0||info.seed>0xffffffff||info.sourceSha256!==manifest.source.source_sha256)throw new Error('Untrusted fixture avatar commit');committedSeed=info.seed;committedAnalysis=info.neutralAnalysis;if(sensorReference){sensorReference=new sensorReference.constructor({seed:committedSeed});evidence.sensorReference.options=sensorReference.options;}evidence.committedAvatar={seed:committedSeed,sourceSha256:info.sourceSha256,neutralAnalysis:committedAnalysis};event.returnValue={accepted:true};});
+ ipcMain.on('fixture:init',(event)=>{if(![...windows].some(w=>w.webContents.id===event.sender.id))throw new Error('Unexpected fixture IPC sender');const owner=[...windows].find(w=>w.webContents.id===event.sender.id);event.returnValue={document:{...document,seed:committedSeed,...(committedAnalysis?{neutralAnalysis:committedAnalysis}:{})},epoch:100,atlasHashes,buildIdentity,...owner.__fixtureInit};});
  async function create(label,query='',initial={}){
-  const win=new BrowserWindow({show:false,width:1100,height:900,webPreferences:{preload:path.join(__dirname,'renderer-fixture-preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,backgroundThrottling:false,partition:'fixture-'+label+'-'+Date.now()}});windows.add(win);win.__label=label;win.__fixtureInit=initial;
+  const win=new BrowserWindow({show:false,width:1100,height:900,webPreferences:{preload:path.join(__dirname,'renderer-fixture-preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,backgroundThrottling:false,partition:'fixture-'+label+'-'+Date.now()}});windows.add(win);win.__label=label;win.__fixtureInit=initial;win.__epoch=initial.epoch??100;
   const record={label,visible:win.isVisible(),productMain:false};evidence.windows.push(record);
   const session=win.webContents.session;session.setPermissionRequestHandler((_,permission,callback)=>{evidence.permissionAttempts.push({label,permission});callback(false);});session.setPermissionCheckHandler((_,permission)=>{evidence.permissionAttempts.push({label,permission,check:true});return false;});
   session.webRequest.onBeforeRequest((details,callback)=>{const allowed=details.url.startsWith(origin+'/')||details.url.startsWith('blob:'+origin+'/')||details.url.startsWith('data:');if(!allowed)evidence.blockedRequests.push({label,url:details.url,cancelled:true,category:details.url.startsWith('http://local.adguard.org/')?'system-AdGuard-injection':'unexpected-external-request'});callback({cancel:!allowed});});
@@ -79,6 +86,7 @@ async function main(){
   win.webContents.on('console-message',(_event,...args)=>{const details=args[0];if(typeof details==='object'?details.level==='error':details>=3)evidence.consoleErrors.push({label,args});});
   await win.loadURL(origin+'/'+query);return win;
  }
+ if(sensorMode){await require('./renderer-fixture-camera-look.cjs')({create,js,sample,epoch,snapshot,expected,rawExpected,out,fs,path,check,evidence,waitFor,manifest,privateMode});evidence.buildAfter=[];for(const file of evidence.build){const bytes=await fs.readFile(path.join(root,file.file));evidence.buildAfter.push({file:file.file,sha256:hash(bytes),sameAsSnapshot:hash(bytes)===file.sha256});}evidence.status='passed';evidence.finishedAt=new Date().toISOString();evidence.checkSummary={sensor:evidence.checks.length};return;}
  const preview=await create('preview');
  await waitFor(preview,'Boolean(window.__fixture)&&document.querySelectorAll("[data-action]:not(:disabled)").length>=4');
  check('Real renderer restores clip source and performs local neutral analysis',(await js(preview,'window.__fixtureBridge.state()')).calls.some(c=>c.name==='setAvatar'&&c.kind==='clips'&&c.neutralAnalysis?.assessment.requiresRepair===false));

@@ -16,14 +16,14 @@ const bridge={
  clock:async()=>time,restoreAvatar:async()=>{log('restoreAvatar');return data.document;},
  prepareMotion:forbidden('prepareMotion'),cancelMotion:forbidden('cancelMotion'),onMotionProgress:fn=>listen('motion',fn),importMotionPackage:forbidden('importMotionPackage'),
  exportMotionPackage:async()=>{log('exportMotionPackage',{mocked:true});return null;},selectPhoto:forbidden('selectPhoto'),markPhotoNeedsRepair:forbidden('markPhotoNeedsRepair'),saveCanonical:forbidden('saveCanonical'),
- setAvatar:async doc=>{log('setAvatar',{kind:doc.kind,sourceSha256:doc.source.source_sha256,neutralAnalysis:doc.neutralAnalysis});},
+ setAvatar:async doc=>{log('setAvatar',{kind:doc.kind,seed:doc.seed,sourceSha256:doc.source.source_sha256,neutralAnalysis:doc.neutralAnalysis});ipcRenderer.sendSync('fixture:commit-avatar',{seed:doc.seed,sourceSha256:doc.source.source_sha256,neutralAnalysis:doc.neutralAnalysis});},
  startOutput:async settings=>{log('startOutput',{settings,mocked:true});for(const fn of listeners.status)fn({state:'sending',message:'MOCK ONLY',details:{targetFps:settings.fpsMin}});},
  stopOutput:async()=>{log('stopOutput',{mocked:true});for(const fn of listeners.status)fn({state:'stopped',message:'MOCK ONLY'});},
  action:name=>{log('action',{action:name});for(const fn of listeners.action)fn(name,time);},onAction:fn=>listen('action',fn),
  onMotionEpoch:fn=>{const off=listen('epoch',fn);fn(data.epoch,data.speakingSince??null);return off;},onOutputStatus:fn=>listen('status',fn),
  configureShortcuts:async mapping=>{log('configureShortcuts',{mapping,osRegistration:false});return[];},
  setupStatus:async()=>{log('setupStatus',{mocked:true});return setup;},launchSetup:forbidden('launchSetup'),onSetupProgress:fn=>listen('setup',fn),
- getOutputDocument:async()=>{log('getOutputDocument');return{document:data.document,settings:{quality:'economy',bufferMs:0,fpsMin:4,fpsMax:8},fps:8,motionEpoch:data.epoch,speakingSince:data.speakingSince??null};},
+ getOutputDocument:async()=>{log('getOutputDocument');return{document:data.document,settings:{quality:data.outputQuality??'economy',bufferMs:0,fpsMin:4,fpsMax:8},fps:data.outputFps??8,motionEpoch:data.epoch,speakingSince:data.speakingSince??null};},
  outputReady:()=>log('outputReady'),outputError:message=>log('outputError',{message}),
  reportAssetIssue:forbidden('reportAssetIssue'),copyInstructions:forbidden('copyInstructions'),exportWorkPackage:forbidden('exportWorkPackage'),importWorkPackage:forbidden('importWorkPackage'),importAssetFiles:forbidden('importAssetFiles')
 };
