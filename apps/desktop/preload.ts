@@ -2,6 +2,7 @@ import {contextBridge,ipcRenderer} from 'electron';
 import type {Action,AvatarDocument,BelkaBridge,OutputSettings,OutputStatus,SetupSnapshot} from './shared.js';
 const listen=<T>(channel:string,listener:(value:T)=>void):(()=>void)=>{const handler=(_event:Electron.IpcRendererEvent,value:T):void=>listener(value);ipcRenderer.on(channel,handler);return()=>ipcRenderer.removeListener(channel,handler);};
 const api:BelkaBridge={
+ openController:()=>ipcRenderer.invoke('controller:open'),controllerState:()=>ipcRenderer.invoke('controller:state'),onAim:listener=>listen('controller:aim',listener),onControllerState:listener=>listen('controller:state',listener),onLookControlRequest:listener=>listen('look-control:request',listener),prepareLookControl:input=>ipcRenderer.invoke('motion:look-control',input),
  componentStorage:()=>ipcRenderer.invoke('components:storage'),releaseComponents:target=>ipcRenderer.invoke('components:release',target),onComponentStorageProgress:listener=>listen('components:storage-progress',listener),
  storageLocation:()=>ipcRenderer.invoke('storage:location'),openStorageFolder:target=>ipcRenderer.invoke('storage:open-folder',target),manageCamera:()=>ipcRenderer.invoke('setup:manage'),
  accelerationStatus:()=>ipcRenderer.invoke('acceleration:status'),setAcceleration:mode=>ipcRenderer.invoke('acceleration:select',mode),

@@ -44,8 +44,8 @@ test('advanced range accepts 4–24 and clamps preview without changing dimensio
 
 
 test('camera texture and blinking have explicit defaults and reject unsupported settings',()=>{
- const defaults=validateOutputSettings({quality:'clear',bufferMs:0,fpsMin:4,fpsMax:8});assert.equal(defaults.cameraTexture,'standard');assert.equal(defaults.blinkEnabled,true);
- for(const cameraTexture of ['off','standard','strong'] as const)assert.equal(validateOutputSettings({...defaults,cameraTexture,blinkEnabled:false}).cameraTexture,cameraTexture);
+ const defaults=validateOutputSettings({quality:'clear',bufferMs:0,fpsMin:4,fpsMax:8});assert.equal(defaults.cameraTexture,'webcam');assert.equal(defaults.blinkEnabled,true);
+ for(const cameraTexture of ['off','standard','strong','webcam'] as const)assert.equal(validateOutputSettings({...defaults,cameraTexture,blinkEnabled:false}).cameraTexture,cameraTexture);
  assert.throws(()=>validateOutputSettings({...defaults,cameraTexture:'vhs'} as unknown as OutputSettings));
  assert.throws(()=>validateOutputSettings({...defaults,blinkEnabled:'yes'} as unknown as OutputSettings));
 });
