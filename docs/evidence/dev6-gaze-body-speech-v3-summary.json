@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "kind": "dev6-gaze-body-speech-v3-verification",
+  "createdUtc": "2026-12-05T16:45:55.489827+00:00",
+  "build": {
+    "schemaVersion": 1,
+    "version": "0.1.0-dev.6",
+    "buildHash": "337be04c60b3",
+    "sourceFingerprint": "337be04c60b3aa54c5519a972bbbf9c974f62e1123a2bba35eba64d640517391",
+    "sourceRevision": "63653cca5967a50638cc71791aea2813b701b7d6",
+    "productionFiles": 112
+  },
+  "productionHashes": {
+    "main.cjs": "7b7e698a7ab3de8291e8aeb7cc3dad27908508c10a6c2fa3fbbbb04c13baa3da",
+    "preload.cjs": "96e635578a5460c9ec446461e6d784686fd308b54d773777b4da34c150b02e2f",
+    "controller-preload.cjs": "af7361b1fe044105d999dd690bf41dc773de52b37c2a98314810ad0c28cd1c3d",
+    "renderer/renderer.js": "2b8a13dc018b075d3d9279e633ef47049176b9adeb49d676d106135cd1c357f9",
+    "renderer/controller.js": "0ec7a6573c8120bec2dff1fd76c78a045aac943212cd5f73867908f2a47d5002",
+    "renderer/controller.html": "e87db6d39c06e03fd94bc327984a21fa493d427e1b451e047824878f8e403a61",
+    "renderer/controller.css": "2caf07139abfe5fcec4e70e317b31cd71f3ee1809490b11e4af651a056aaebba",
+    "native-motion/native_worker.py": "0b76a7a02766f509eff5bf1c281775e1be83555e6393eab62a5bc5092110c6bc",
+    "native-motion/native_math.py": "36e33bd1cf2130a341061cc46ebfeb8b3fc3a73083faec146a39f04bc49d9923",
+    "native-motion/speech-motion-v3.json": "c85fae03ae1fb6c0e3adaf48061c422317c942b89218c24305b3b98fd34bd51d",
+    "light-motion/light_renderer.py": "876aa04268a30df229d80cad1b566d367c35ba133b2c68eb72d5599f65938538"
+  },
+  "verification": {
+    "typescript": "PASS-final-source",
+    "node": {
+      "passed": 434,
+      "failed": 0,
+      "skipped": 0,
+      "buildHash": "8051a8aa238f",
+      "scope": "Shared core unchanged; final one-line controller fix tested separately"
+    },
+    "nativePython": 27,
+    "lightPython": 13,
+    "packagingPython": 20,
+    "controllerActualBuilt": {
+      "passed": 31,
+      "failed": 0,
+      "buildHash": "337be04c60b3"
+    },
+    "headBodyRegression": {
+      "passed": 8,
+      "cases": 4,
+      "beforeBuild": "8051a8aa238f",
+      "before": "FAIL-reproduced",
+      "afterBuild": "337be04c60b3",
+      "after": "PASS"
+    },
+    "actualRenderer": {
+      "passed": 796,
+      "samples": 156,
+      "proofBuild": "8051a8aa238f",
+      "sameFinalRendererBytes": true,
+      "rendererSha256": "2b8a13dc018b075d3d9279e633ef47049176b9adeb49d676d106135cd1c357f9",
+      "fps": [
+        4,
+        6,
+        8
+      ],
+      "visibleMouthShapes": [
+        7,
+        10,
+        14
+      ],
+      "fullAtlasMouthShapes": 20,
+      "testBridge": "mock",
+      "hardware": "Intel UHD D3D11",
+      "actualWebex": false
+    },
+    "trueTwelveFileImport": {
+      "passed": 9,
+      "decodedBytes": 93260736,
+      "decodedCapBytes": 100663296,
+      "zipBytes": 23705951,
+      "zipCapBytes": 33554432
+    }
+  },
+  "speechTemplate": {
+    "bytes": 6543,
+    "sha256": "c85fae03ae1fb6c0e3adaf48061c422317c942b89218c24305b3b98fd34bd51d",
+    "version": "lp-speaking-motion-v3",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Wikimedia.webm",
+    "license": "CC0-1.0",
+    "author": "OJjnr",
+    "shippedVideoOrAudio": false,
+    "userVideoRequired": false
+  },
+  "packages": [
+    {
+      "file": "Belka-Avatar-Cam-0.1.0-dev.6-337be04c60b3-win32-x64-Setup.exe",
+      "bytes": 198061368,
+      "sha256": "06701334b4d7ad4f1773f536e1ea38f16113501a90ec47b1c0336c936f132fa5",
+      "target": "win32-x64",
+      "kind": "desktop-setup"
+    },
+    {
+      "file": "belka-avatar-cam-0.1.0-dev.6-337be04c60b3-macOS-Apple-arm64-candidate.zip",
+      "bytes": 160184455,
+      "sha256": "b8583b6beab42c72492df2c19df0a0fdbbd5533be67bdbde1ac73aa8c0b8b4f4",
+      "target": "darwin-arm64",
+      "kind": "desktop-candidate"
+    },
+    {
+      "file": "belka-avatar-cam-0.1.0-dev.6-337be04c60b3-macOS-Intel-x64-candidate.zip",
+      "bytes": 164640124,
+      "sha256": "f3f6dc1bb6d135b29b4ccc1fc35c2bffde9b2d1c9c089173ab45bbe77b8609cf",
+      "target": "darwin-x64",
+      "kind": "desktop-candidate"
+    },
+    {
+      "file": "Belka-Light-win32-x64-onnx-v1-8d95d0d36c26.zip",
+      "bytes": 381790103,
+      "sha256": "2fb27d701b634da979dc174d97f6a1b5f7ab5a9718770e581f0f7812028fb338",
+      "target": "win32-x64",
+      "kind": "optional-light-components",
+      "expandedBytes": 580705648,
+      "peakDiskBytes": 1029604615
+    }
+  ],
+  "releaseCleanup": {
+    "removedPackageBytes": 720509264,
+    "lightUnchanged": true,
+    "binaryCount": 4,
+    "peakUpperBoundBytes": 1106909673
+  },
+  "windowsFreshMainAndLightDownloadBytes": 579851471,
+  "actions": {
+    "applicationExecuted": false,
+    "installed": false,
+    "GUIOpened": false,
+    "cameraOpened": false,
+    "WebexOpened": false,
+    "modelOrRuntimeCopied": false,
+    "LightCopied": false,
+    "networkUsed": false,
+    "CIUsed": false
+  },
+  "limitations": [
+    "No product-main, OS-key, camera, mic or Webex acceptance in this round",
+    "Mac unsigned and unnotarized; startup, CPU generation and Webex need hardware",
+    "Body lean is bounded 2D, background edge estimates may be imperfect",
+    "No audio sync or guaranteed naturalness; teeth/eyes remain model reconstruction"
+  ],
+  "releaseBytesAfterMetadata": 904919525
+}

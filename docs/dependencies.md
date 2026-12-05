@@ -93,3 +93,10 @@ Mac 新路線使用官方 OBS33.0.3 Camera Extension，保留其官方身份及�
 兩個架構各自固定 CPython3.11.18 與19個 wheels，其中包含 NumPy1.26.4、pyvirtualcam0.15.0；Apple Silicon 的 CPU Torch2.7.1、Intel 的 CPU Torch2.2.2。完整官方 URL、大小、SHA、原生平台及來源證據見 `tools/runtime-bootstrap/runtime-manifest-darwin-{arm64,x64}.json` 與 `mac-assets/MAC-ARTIFACT-PINS.json`，保留各 wheel 的 LICENSE／dist-info 與模型條件，不概括成單一授權。
 
 實際安裝會保留相對路徑收據，先匯入固定函式庫及檢查 CPU 張量；這個快速 ready 不表示196格＋v3推論、鏡頭裝置或 Webex 已成功。兩個真 CPython tar 已唯讀驗完整性及解析；沒有在 Windows 執行 Mac binary，也未為此重新下載完整 runtime。
+
+
+## 通用說話動作 v3
+
+`speech-motion-v3.json` 為 6,543 bytes 的嘴部相對運動資料，來源為 OJjnr 自作並以 CC0-1.0 提供的 [Wikimedia.webm](https://commons.wikimedia.org/wiki/File:Wikimedia.webm)。只取前 0–1.5015 秒的 37 個姿勢，透過上述固定 LivePortrait motion 模型擷取官方 lip-only 索引 6、12、14、17、19、20；只保留 18 維相對表情差、六位小數、gain 0.65。來源、原影片 SHA、模型 revision／manifest／motion graph SHA 及取樣參數均保存在 JSON。
+
+App 不攜帶該影片、音訊或人物影像，也不使用使用者提供的影片作出貨動作。套用時保留目前照片的身份、姿態與非嘴部區域；這是本機模型推論，沒有訓練、錄音或語音同步。正式模型及相依套件授權仍依上方各項分別處理。
