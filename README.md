@@ -2,7 +2,7 @@
 
 用本人照片製作小幅人物動態，再透過虛擬鏡頭交給 Webex。可用鍵盤與可選置頂的小控制窗調整小幅注視、點頭及說話，Belka 日常播放不開啟實體攝影機或麥克風。Windows 使用自有鏡頭、不需 OBS；Mac 候選路線需要一次官方 OBS host 設定，之後可關閉 OBS。
 
-本輪改用真正透明的人物＋獨立固定房間處理小幅身體微傾，並縮小說話幅度、保留較快節奏。184fa51de134 的連續錄影仍有髮絲與椅背穿幫，舊估計遮罩的身體動作已停用；既有人物的頭部、眼睛與說話仍可沿用。需要身體微傾時，按「準備穩定身體」，依同一介面把指令＋PNG參考照片交給自己的 AI，再一起匯入兩張PNG或ZIP，不需要JSON。新素材改變來源時需重新製作一次動態，已安裝模型可沿用。版本身份及實際大小以隨附 delivery.json 為準。
+本輪 **0f8f810bab82** 改用真正透明的人物＋獨立固定房間處理小幅身體微傾，並縮小說話幅度、保留較快節奏。184fa51de134 的連續錄影仍有髮絲與椅背穿幫，舊估計遮罩的身體動作已停用；既有人物的頭部、眼睛與說話仍可沿用。需要身體微傾時，按「準備穩定身體」，依同一介面把指令＋PNG參考照片交給自己的 AI，再一起匯入兩張PNG或ZIP，不需要JSON。新素材改變來源時需重新製作一次動態，已安裝模型可沿用。版本身份及實際大小以隨附 delivery.json 為準。
 
 ## 1. 先看這裡
 
@@ -49,7 +49,7 @@ MB／GB 採十進位計算。每份主程式硬上限200MB，依平台只拿一�
 
 Windows 原生鏡頭曾完成系統接收端及 Webex 個人預覽的歷史檢查，詳見 [原生驗證紀錄](docs/verification-native-2026-12-04.md)。這些紀錄不代表 dev.6 新安裝包、完整本人照片流程或自然度已完成驗收。Mac 候選改用官方預編譯 OBS Camera Extension 與 pyvirtualcam，不必編譯自有 camera producer；Belka App 仍未簽章或公證，Gatekeeper、Finder、CPU 生成與 Webex 都待真機。Windows 10 與 Windows ARM 亦未列入本版交付範圍。
 
-本輪三平台 build 身份、SHA 及驗證範圍見 [身體合成與說話節奏返修紀錄](docs/verification-body-speech-repair.md)；前輪成像紀錄保留在 [控制與成像返修紀錄](docs/verification-puppet-webcam.md)；Mac先前路線與限制見[Mac紀錄](docs/verification-macos-candidate.md)。只下載自己平台那一份，首次大型元件另由程式揭露及安裝。
+本輪三平台 build 身份、SHA 及驗證範圍見 [真圖層與小幅說話返修紀錄](docs/verification-foreground-layers.md)；前輪成像紀錄保留在 [控制與成像返修紀錄](docs/verification-puppet-webcam.md)；Mac先前路線與限制見[Mac紀錄](docs/verification-macos-candidate.md)。只下載自己平台那一份，首次大型元件另由程式揭露及安裝。
 
 ## 5. 開發與建置
 
