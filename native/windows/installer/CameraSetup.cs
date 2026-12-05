@@ -21,8 +21,8 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("Belka Avatar Cam Camera Setup")]
 [assembly: AssemblyProduct("Belka Avatar Cam")]
-[assembly: AssemblyVersion("0.1.0.2")]
-[assembly: AssemblyFileVersion("0.1.0.2")]
+[assembly: AssemblyVersion("0.1.0.5")]
+[assembly: AssemblyFileVersion("0.1.0.5")]
 
 namespace BelkaAvatarCam.CameraSetup {
     internal static class Constants {
@@ -167,6 +167,13 @@ namespace BelkaAvatarCam.CameraSetup {
             directories.Add(ProtectedHandle.Open(ProgramFiles, true));
             Ensure(AppRoot); Ensure(NativeRoot);
         }
+        internal bool OpenExisting() {
+            directories.Add(ProtectedHandle.Open(ProgramFiles, true));
+            if (!Native.Attributes(AppRoot).HasValue) return false;
+            directories.Add(ProtectedHandle.Open(AppRoot, true));
+            if (!Native.Attributes(NativeRoot).HasValue) return false;
+            directories.Add(ProtectedHandle.Open(NativeRoot, true)); return true;
+        }
         internal void Ensure(string path) {
             uint? attributes = Native.Attributes(path);
             if (!attributes.HasValue) Directory.CreateDirectory(path, SecurityPolicy.NewDirectory());
@@ -203,6 +210,7 @@ namespace BelkaAvatarCam.CameraSetup {
             using (InstallPlan plan = new InstallPlan()) {
                 progress("正在檢查固定安裝位置與元件完整性…"); plan.Prepare();
                 using (FileStream installationLock = InstallationLock.Acquire(plan.NativeRoot)) {
+                CameraManagement.BeforeInstall(plan.NativeRoot);
                 string brokerPath = Path.Combine(plan.NativeRoot, Constants.Broker), sourcePath = Path.Combine(plan.NativeRoot, Constants.Source);
                 foreach (string file in new string[] { brokerPath, sourcePath }) {
                     if (!Native.Attributes(file).HasValue) continue;
@@ -229,6 +237,8 @@ namespace BelkaAvatarCam.CameraSetup {
                     catch (Exception rollback) { throw new SetupFailure("restore_failed", "元件放置未完成，且舊版還原需要管理員協助。已保留備份：" + backup + "\r\n" + rollback.Message); }
                     throw new SetupFailure("placement_failed", "元件無法替換，原有檔案已還原。請關閉會議程式後重試。\r\n" + placement.Message);
                 }
+                progress("正在保存鏡頭管理與 Windows 移除入口…");
+                CameraManagement.Persist(plan.NativeRoot);
                 progress("正在向 Windows 登記 Belka 鏡頭元件…");
                 using (ProtectedHandle brokerLock = ProtectedHandle.Open(brokerPath, false)) using (ProtectedHandle sourceLock = ProtectedHandle.Open(sourcePath, false)) {
                     Payloads.VerifyFile(brokerPath, PayloadManifest.BrokerBytes, PayloadManifest.BrokerSha256); Payloads.VerifyFile(sourcePath, PayloadManifest.SourceBytes, PayloadManifest.SourceSha256);
@@ -260,23 +270,61 @@ namespace BelkaAvatarCam.CameraSetup {
         }
     }
     internal sealed class SetupForm : Form {
-        private readonly Label status = new Label(); private readonly TextBox details = new TextBox(); private readonly Button close = new Button(); private readonly ProgressBar progress = new ProgressBar(); private bool busy = true;
+        private readonly Label status = new Label(); private readonly TextBox details = new TextBox();
+        private readonly Button install = new Button(), remove = new Button(), close = new Button();
+        private readonly ProgressBar progress = new ProgressBar(); private bool busy;
         internal int Result = 2;
         internal SetupForm() {
-            Text = "Belka Avatar Cam 鏡頭元件設定"; ClientSize = new Size(650, 380); FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = false; MinimizeBox = false; StartPosition = FormStartPosition.CenterScreen; AutoScaleMode = AutoScaleMode.Dpi; Font = new Font("Microsoft JhengHei UI", 10F); BackColor = Color.FromArgb(13, 13, 13); ForeColor = Color.White;
-            status.SetBounds(24, 24, 600, 70); status.Text = "正在檢查並設定本機鏡頭元件…";
-            progress.SetBounds(24, 104, 600, 18); progress.Style = ProgressBarStyle.Marquee;
-            details.SetBounds(24, 140, 600, 165); details.Multiline = true; details.ReadOnly = true; details.ScrollBars = ScrollBars.Vertical; details.BackColor = Color.FromArgb(25, 25, 25); details.ForeColor = Color.White; details.Text = "固定位置：Program Files\\BelkaAvatarCam\\native\r\n只放置 Belka 的 broker 與來源 DLL；需要 Windows 管理員核准。";
-            close.SetBounds(504, 324, 120, 36); close.Text = "關閉"; close.Enabled = false; close.Click += delegate { Close(); };
-            Controls.AddRange(new Control[] { status, progress, details, close }); AcceptButton = close;
+            Text = "Belka 虛擬鏡頭元件管理"; ClientSize = new Size(690, 450); FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false; MinimizeBox = false; StartPosition = FormStartPosition.CenterScreen; AutoScaleMode = AutoScaleMode.Dpi;
+            Font = new Font("Microsoft JhengHei UI", 10F); BackColor = Color.FromArgb(13, 13, 13); ForeColor = Color.White;
+            status.SetBounds(24, 24, 640, 60); status.Text = "選擇安裝／修復，或只移除系統鏡頭元件。";
+            progress.SetBounds(24, 94, 640, 18); progress.Visible = false;
+            details.SetBounds(24, 130, 640, 210); details.Multiline = true; details.ReadOnly = true; details.ScrollBars = ScrollBars.Vertical;
+            details.BackColor = Color.FromArgb(25, 25, 25); details.ForeColor = Color.White;
+            details.Text = "主程式與個人照片可留在綠色資料夾。\r\n系統鏡頭另放 Program Files\\BelkaAvatarCam\\native，需要 Windows 管理員核准。\r\n\r\n移除鏡頭不會刪除人物、照片或本機 AI 元件。最後的小型管理程式清理可能需要重新啟動 Windows，程式不會自動重啟。";
+            install.SetBounds(24, 370, 200, 42); install.Text = "安裝／修復";
+            install.UseVisualStyleBackColor = false; install.BackColor = Color.White; install.ForeColor = Color.Black;
+            remove.SetBounds(240, 370, 200, 42); remove.Text = "移除鏡頭元件";
+            close.SetBounds(544, 370, 120, 42); close.Text = "關閉";
+            install.Click += delegate { Begin(false); }; remove.Click += delegate {
+                if (MessageBox.Show(this, "請先停止 Belka 輸出並關閉會議程式。\r\n\r\n只移除 Windows 的 Belka 虛擬鏡頭元件；個人照片、人物動態與 AI 元件會保留。\r\n可能需要重新啟動 Windows 才能完成最後清理。\r\n\r\n確定移除？", "移除 Belka 鏡頭元件", MessageBoxButtons.OKCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.OK) Begin(true);
+            };
+            close.Click += delegate { Close(); };
+            Controls.AddRange(new Control[] { status, progress, details, install, remove, close }); CancelButton = close;
             FormClosing += delegate(object sender, FormClosingEventArgs args) { if (busy) args.Cancel = true; };
-            Shown += delegate { BackgroundWorker worker = new BackgroundWorker(); worker.WorkerReportsProgress = true; worker.ProgressChanged += delegate(object sender, ProgressChangedEventArgs args) { status.Text = args.UserState as string; }; worker.DoWork += delegate(object sender, DoWorkEventArgs args) { args.Result = Installer.Run(delegate(string text) { worker.ReportProgress(0, text); }); }; worker.RunWorkerCompleted += delegate(object sender, RunWorkerCompletedEventArgs args) { busy = false; close.Enabled = true; progress.Style = ProgressBarStyle.Blocks; if (args.Error != null) { status.Text = "鏡頭元件設定未完成"; SetupFailure failure = args.Error as SetupFailure; details.Text = args.Error.Message + "\r\n\r\n診斷代碼：" + (failure == null ? args.Error.GetType().Name : failure.Code); } else { Result = 0; progress.Value = 100; status.Text = "鏡頭元件設定完成"; details.Text = args.Result as string; } close.Focus(); }; worker.RunWorkerAsync(); };
+        }
+        private void Begin(bool uninstall) {
+            if (busy) return; busy = true; install.Enabled = remove.Enabled = close.Enabled = false;
+            progress.Visible = true; progress.Style = ProgressBarStyle.Marquee;
+            status.Text = uninstall ? "正在檢查鏡頭移除條件…" : "正在檢查並設定鏡頭元件…";
+            BackgroundWorker worker = new BackgroundWorker(); worker.WorkerReportsProgress = true;
+            worker.ProgressChanged += delegate(object sender, ProgressChangedEventArgs args) { status.Text = args.UserState as string; };
+            worker.DoWork += delegate(object sender, DoWorkEventArgs args) {
+                Action<string> update = delegate(string text) { worker.ReportProgress(0, text); };
+                args.Result = uninstall ? CameraManagement.Remove(update) : Installer.Run(update);
+            };
+            worker.RunWorkerCompleted += delegate(object sender, RunWorkerCompletedEventArgs args) {
+                busy = false; install.Enabled = remove.Enabled = close.Enabled = true; progress.Style = ProgressBarStyle.Blocks;
+                if (args.Error != null) {
+                    Result = 2; status.Text = uninstall ? "鏡頭移除尚未完成" : "鏡頭設定尚未完成";
+                    SetupFailure failure = args.Error as SetupFailure;
+                    details.Text = args.Error.Message + "\r\n\r\n診斷代碼：" + (failure == null ? args.Error.GetType().Name : failure.Code);
+                } else {
+                    Result = 0; progress.Value = 100; status.Text = uninstall ? "鏡頭移除步驟完成，請查看下方說明" : "鏡頭元件設定完成";
+                    details.Text = args.Result as string;
+                }
+                worker.Dispose(); close.Focus();
+            };
+            worker.RunWorkerAsync();
         }
     }
 #endif
     internal static class Program {
         [STAThread] private static int Main(string[] args) {
-#if VERIFY_ONLY
+#if LIFECYCLE_TEST
+            return LifecycleSelfTest.Run(args);
+#elif VERIFY_ONLY
             try { if (args.Length != 1 || args[0] != "--verify-only") throw new Exception("Only --verify-only is supported by this non-installing verifier"); byte[] broker = Payloads.Read("BelkaAvatarCam.Embedded.Broker", PayloadManifest.BrokerBytes, PayloadManifest.BrokerSha256), source = Payloads.Read("BelkaAvatarCam.Embedded.Source", PayloadManifest.SourceBytes, PayloadManifest.SourceSha256); int tests = SecurityPolicy.MemoryTests(); using (InstallPlan plan = new InstallPlan()) { Console.WriteLine(Constants.Json.Serialize(new Dictionary<string, object> { { "protocolVersion", 1 }, { "mode", "verify-only-asInvoker" }, { "brokerSha256", Payloads.Hash(broker) }, { "sourceSha256", Payloads.Hash(source) }, { "brokerBytes", broker.Length }, { "sourceBytes", source.Length }, { "aclPolicyMemoryTests", tests }, { "plan", plan.ReadOnlyReport() }, { "mutated", false }, { "registrationInvoked", false } })); } return 0; } catch (Exception error) { Console.Error.WriteLine(Constants.Json.Serialize(new Dictionary<string, object> { { "mode", "verify-only-asInvoker" }, { "error", error.Message }, { "mutated", false }, { "registrationInvoked", false } })); return 2; }
 #else
             if (args.Length != 0) { MessageBox.Show("請從 Belka Avatar Cam 開啟鏡頭設定。安裝程式不接受自訂路徑或註冊指令。", "Belka Avatar Cam", MessageBoxButtons.OK, MessageBoxIcon.Information); return 2; }

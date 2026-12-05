@@ -63,8 +63,10 @@ export interface GeneratedInputs {originalSource?:SourceMetadata;portrait?:Uint8
 export interface Environment {platform:string;arch:string;appVersion:string;electronVersion:string;modelsReady:boolean;helperReady:boolean;cameraBackend:'native-mf'|'native-cmio'|'simulated'|null}
 export interface OutputStatus {state:'stopped'|'starting'|'sending'|'stopping'|'error';message:string;details?:unknown}
 export type SetupSnapshot=import('./camera-backend.js').CameraSetupSnapshot;
+export interface StorageLocation {portable:boolean;dataPath:string;appFolder:string;storagePaths?:{userData:string;sessionData:string;logs:string;crashDumps:string}}
 export interface ComponentSnapshot {ready:boolean;plan:import('./component-installation.js').ComponentPlan;reason?:string}
 export interface BelkaBridge {
+ storageLocation():Promise<StorageLocation>;openStorageFolder(target:'app'|'data'):Promise<void>;manageCamera():Promise<SetupSnapshot>;
  componentStatus():Promise<ComponentSnapshot>;installComponents():Promise<ComponentSnapshot>;cancelComponents():Promise<void>;onComponentProgress(listener:(progress:import('./component-installation.js').ComponentProgress)=>void):()=>void;
  environment():Promise<Environment>;clock():Promise<number>;restoreAvatar():Promise<AvatarDocument|null>;
  prepareMotion(input:MotionPreparationInput):Promise<MotionBundle>;cancelMotion():Promise<void>;onMotionProgress(listener:(progress:MotionProgress)=>void):()=>void;importMotionPackage():Promise<MotionBundle|null>;exportMotionPackage():Promise<string|null>;

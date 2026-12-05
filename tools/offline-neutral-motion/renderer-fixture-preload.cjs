@@ -1,12 +1,14 @@
 const {contextBridge,ipcRenderer}=require('electron');
 const data=ipcRenderer.sendSync('fixture:init');
 let time=data.epoch;
-const calls=[],listeners={action:[],epoch:[],status:[],motion:[],setup:[]};
+const calls=[],listeners={action:[],epoch:[],status:[],motion:[],setup:[],components:[]};
 const log=(name,details)=>calls.push({name,time,...details});
 const listen=(kind,fn)=>{listeners[kind].push(fn);return()=>{listeners[kind]=listeners[kind].filter(x=>x!==fn);};};
 const forbidden=name=>async()=>{log(name,{forbidden:true});throw new Error('Offline fixture forbids '+name);};
 const setup={state:'unsupported',backend:null,cameraName:'OFFLINE FIXTURE',message:'Offline renderer fixture: camera unavailable',canInstall:false};
 const bridge={
+ storageLocation:async()=>({portable:true,appFolder:'D:\\BelkaAvatarCam',dataPath:'D:\\BelkaAvatarCam\\data'}),openStorageFolder:forbidden('openStorageFolder'),manageCamera:forbidden('manageCamera'),
+ componentStatus:async()=>({ready:true,plan:{runtimeId:'offline-fixture',target:'win32-x64',manifestSha256:'0'.repeat(64),downloadBytes:789711373,expandedBytes:1395437567,peakDiskBytes:2189343244,sources:[],ready:true,reusedDeveloperRuntime:false}}),installComponents:forbidden('installComponents'),cancelComponents:forbidden('cancelComponents'),onComponentProgress:fn=>listen('components',fn),
  environment:async()=>({platform:process.platform,arch:process.arch,appVersion:'offline-renderer-fixture',electronVersion:process.versions.electron,modelsReady:true,helperReady:false,cameraBackend:null}),
  clock:async()=>time,restoreAvatar:async()=>{log('restoreAvatar');return data.document;},
  prepareMotion:forbidden('prepareMotion'),cancelMotion:forbidden('cancelMotion'),onMotionProgress:fn=>listen('motion',fn),importMotionPackage:forbidden('importMotionPackage'),

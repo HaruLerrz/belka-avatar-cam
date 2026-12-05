@@ -22,7 +22,7 @@ let clipEpoch=0;
 let offset=0;const now=():number=>performance.now()/1000+offset;
 async function calibrateClock():Promise<void>{let best=Infinity;for(let i=0;i<3;i++){const before=performance.now(),remote=await window.belka.clock(),after=performance.now();if(after-before<best){best=after-before;offset=remote-(before+after)/2000;}}}
 let currentDocument:AvatarDocument|null=null,currentSource:HTMLCanvasElement|null=null;
-let setupCanInstall=false,repairBusy=false,aiInstructionsReady=false,shortcutPlatform='win32';
+let setupCanInstall=false,setupCanManage=false,repairBusy=false,aiInstructionsReady=false,shortcutPlatform='win32';
 let componentsInstalling=false,componentsReady=false,componentPlan:import('./component-installation.js').ComponentPlan|undefined;
 let shortcutMapping=restoreShortcutMapping(null);
 let preparing=false,preparationFinalizing=false,hasSource=false,preparationToken=0,outputState:OutputStatus['state']='stopped',paused=false,frameRate:number=PRESETS[DEFAULT_OUTPUT_SETTINGS.quality].fps;
@@ -138,6 +138,7 @@ async function prepareRepairPackage():Promise<void>{
 }
 function setButtons():void{
  const ready=Boolean(currentDocument&&hasCurrentNeutralAnalysis(currentDocument))&&!preparing;
+ element<HTMLButtonElement>('manage-camera').disabled=!setupCanManage||preparing||componentsInstalling||!['stopped','error'].includes(outputState);
  element<HTMLButtonElement>('launch-setup').disabled=!setupCanInstall||!['stopped','error'].includes(outputState);
  element<HTMLButtonElement>('export-motion').disabled=preparing||currentDocument?.kind!=='clips';
  element<HTMLButtonElement>('import-motion').disabled=preparing||componentsInstalling||repairBusy||!['stopped','error'].includes(outputState);
@@ -318,12 +319,20 @@ async function start():Promise<void>{
 
  function showSetup(snapshot:Awaited<ReturnType<typeof window.belka.setupStatus>>):void{
    element('setup-status').textContent=snapshot.message;
-   setupCanInstall=snapshot.canInstall;setButtons();
+   setupCanInstall=snapshot.canInstall;setupCanManage=snapshot.canManage===true;setButtons();
    element<HTMLButtonElement>('launch-setup').textContent=snapshot.backend==='native-cmio'?'啟用鏡頭元件':'安裝鏡頭元件';
    element('webex-note').textContent=cameraSelectionGuidance(snapshot.backend);
  }
  window.belka.onSetupProgress(showSetup);void window.belka.setupStatus().then(showSetup).catch(error=>{element('setup-status').textContent=message(error);});
  element('check-setup').addEventListener('click',()=>void window.belka.setupStatus().then(showSetup).catch(error=>{element('setup-status').textContent=message(error);}));
+ void window.belka.storageLocation().then(location=>{
+  element('storage-summary').textContent=location.portable?'綠色版 · 資料位置與移除':'資料位置與移除';
+  element('storage-description').textContent=location.portable?'程式、AI 元件、照片與設定都在同一個綠色版資料夾。關閉程式後可整包搬移；不需要主程式反安裝器。':'這個版本的程式與資料分開儲存。下方列出實際位置；綠色版不會自動搬移或刪除舊版資料。';
+  element('app-folder').textContent=location.appFolder;element('data-folder').textContent=location.dataPath;
+  element<HTMLButtonElement>('open-app-folder').disabled=false;element<HTMLButtonElement>('open-data-folder').disabled=false;
+ }).catch(error=>{element('storage-description').textContent=message(error);});
+ for(const [id,target] of [['open-app-folder','app'],['open-data-folder','data']] as const)element(id).addEventListener('click',()=>void window.belka.openStorageFolder(target).catch(error=>{element('storage-status').textContent=message(error);}));
+ element('manage-camera').addEventListener('click',()=>void window.belka.manageCamera().then(showSetup).catch(error=>{element('storage-status').textContent=message(error);}));
  element('launch-setup').addEventListener('click',()=>void window.belka.launchSetup().then(showSetup).catch(error=>{element('setup-status').textContent=message(error);}));
  element('copy-instructions').addEventListener('click',()=>void window.belka.copyInstructions().then(()=>{highlightAiAction('export-package',true);element('asset-status').textContent='第 1 步完成：指令已複製。接著按「儲存 AI 附件」，將照片附件上傳自己的 AI，貼上指令。';}).catch(error=>{element('asset-status').textContent=message(error);}));
  element('export-package').addEventListener('click',()=>void window.belka.exportWorkPackage().then(name=>{if(name){highlightAiAction('import-package',true);element('asset-status').textContent='第 2 步完成，附件已儲存：'+name+'。將附件交給自己的 AI，完成後按「匯入 AI 結果」。';}}).catch(error=>{element('asset-status').textContent=message(error);}));

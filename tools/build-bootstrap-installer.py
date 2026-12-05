@@ -30,6 +30,8 @@ MAX_BYTES = 200_000_000
 MAX_MANIFEST = 1024 * 1024
 FIRST_USE = {'firstUseDownloadBytes': 789_711_373, 'firstUseExpandedBytes': 1_395_437_567, 'firstUsePeakDiskBytes': 2_189_343_244}
 PREFIX = 'Belka Avatar Cam-win32-x64/'
+VERSION = '0.1.0-dev.5'
+PORTABLE_MARKER = b'{"schemaVersion":1,"kind":"belka-portable","dataDirectory":"data"}\n'
 CHUNK = 1024 * 1024
 
 def digest(file):
@@ -76,7 +78,7 @@ def compile_stub(destination, *, selftest=False):
     with manifest.open('x', encoding='utf-8') as output:
         output.write('''<?xml version="1.0" encoding="utf-8"?>
 <assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
-<assemblyIdentity version="0.1.0.4" name="BelkaAvatarCam.BootstrapSetup"/>
+<assemblyIdentity version="0.1.0.5" name="BelkaAvatarCam.BootstrapSetup"/>
 <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3"><security><requestedPrivileges><requestedExecutionLevel level="asInvoker" uiAccess="false"/></requestedPrivileges></security></trustInfo>
 <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1"><application><supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}"/></application></compatibility>
 <application xmlns="urn:schemas-microsoft-com:asm.v3"><windowsSettings><dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true</dpiAware></windowsSettings></application>
@@ -98,8 +100,8 @@ def validate_payload(payload, receipt):
     normal_path(payload)
     if payload.stat().st_size > MAX_BYTES:
         raise ValueError('Payload exceeds the 200 MB delivery limit')
-    if receipt.get('schemaVersion') != 1 or receipt.get('kind') != 'windows-bootstrap-app' or receipt.get('target') != 'win32-x64' or receipt.get('version') != '0.1.0-dev.4' or receipt.get('file') != payload.name:
-        raise ValueError('Expected the verified Windows dev.4 bootstrap app receipt')
+    if receipt.get('schemaVersion') != 1 or receipt.get('kind') != 'windows-bootstrap-app' or receipt.get('target') != 'win32-x64' or receipt.get('version') != VERSION or receipt.get('file') != payload.name:
+        raise ValueError('Expected the verified Windows dev.5 portable bootstrap app receipt')
     if receipt.get('bytes') != payload.stat().st_size or receipt.get('sha256') != digest(payload):
         raise ValueError('Payload ZIP does not match its verified receipt')
     sizes = receipt.get('bootstrap', {}).get('sizes', {})
@@ -115,6 +117,8 @@ def validate_payload(payload, receipt):
         if not isinstance(name, str) or not name.startswith(PREFIX):
             raise ValueError('Unexpected payload root')
         name = relative(name[len(PREFIX):])
+        if name.casefold() == 'data' or name.casefold().startswith('data/'):
+            raise ValueError('Portable payload must never contain private data files')
         if name.casefold() in known or name.casefold() == '_belka-install.json' or type(row.get('bytes')) is not int or not 0 <= row['bytes'] <= 1_000_000_000 or not re.fullmatch('[a-f0-9]{64}', row.get('sha256', '')):
             raise ValueError('Invalid payload file inventory')
         mapped = {'path': name, 'bytes': row['bytes'], 'sha256': row['sha256']}
@@ -140,13 +144,22 @@ def validate_payload(payload, receipt):
             with archive.open(info) as source:
                 calculated = hashlib.sha256()
                 count = 0
+                marker_bytes = bytearray()
                 for chunk in iter(lambda: source.read(CHUNK), b''):
                     calculated.update(chunk)
                     count += len(chunk)
+                    if name == 'belka-portable.json':
+                        if count > 4096:
+                            raise ValueError('Portable marker exceeds its bound')
+                        marker_bytes.extend(chunk)
                 if count != row['bytes'] or calculated.hexdigest() != row['sha256']:
                     raise ValueError('ZIP file hash differs from receipt')
+                if name == 'belka-portable.json':
+                    marker_value = json.loads(marker_bytes)
+                    if not isinstance(marker_value, dict) or type(marker_value.get('schemaVersion')) is not int or marker_value != {'schemaVersion': 1, 'kind': 'belka-portable', 'dataDirectory': 'data'}:
+                        raise ValueError('Portable marker differs from its fixed schema')
     expanded = sum(row['bytes'] for row in files)
-    if not 0 < expanded <= 1_000_000_000 or 'belka avatar cam.exe' not in known:
+    if not 0 < expanded <= 1_000_000_000 or 'belka avatar cam.exe' not in known or 'belka-portable.json' not in known:
         raise ValueError('Payload expansion or entry point is invalid')
     return {'schemaVersion': 1, 'kind': 'belka-bootstrap-setup-v1', 'version': receipt['version'], 'target': 'win32-x64', 'rootPrefix': PREFIX,
         'executable': 'Belka Avatar Cam.exe', 'payloadBytes': payload.stat().st_size, 'payloadSha256': receipt['sha256'], 'expandedBytes': expanded, **FIRST_USE, 'files': files}
@@ -192,12 +205,13 @@ def selftest_package():
     (fixture / 'junction-outside').mkdir()
     (fixture / 'junction-outside/keep.txt').write_bytes(b'outside stays untouched')
     # A real same-fixture NTFS junction; hidden helper, no elevated privilege needed.
-    junction = "New-Item -ItemType Junction -Path '" + str(fixture / 'linked-target').replace("'", "''") + "' -Target '" + str(fixture / 'junction-outside').replace("'", "''") + "' -ErrorAction Stop | Out-Null"
-    subprocess.run(['powershell.exe', '-NoProfile', '-NonInteractive', '-Command', junction], check=True, capture_output=True, timeout=30, creationflags=0x08000000)
+    for link_name in ('linked-target', 'private-data-link', 'private-root-link'):
+        junction = "New-Item -ItemType Junction -Path '" + str(fixture / link_name).replace("'", "''") + "' -Target '" + str(fixture / 'junction-outside').replace("'", "''") + "' -ErrorAction Stop | Out-Null"
+        subprocess.run(['powershell.exe', '-NoProfile', '-NonInteractive', '-Command', junction], check=True, capture_output=True, timeout=30, creationflags=0x08000000)
     stub = fixture / 'stub.exe'
     compiled = compile_stub(stub, selftest=True)
-    contents = [('Belka Avatar Cam.exe', b'MZ tiny non-executable fixture\n'), ('resources/fixture.txt', b'tiny local fixture\n')]
-    def create(name, *, entries=None, mutate=None, manifest_entries=None):
+    contents = [('Belka Avatar Cam.exe', b'MZ tiny non-executable fixture\n'), ('resources/fixture.txt', b'tiny local fixture\n'), ('belka-portable.json', PORTABLE_MARKER)]
+    def create(name, *, entries=None, mutate=None, manifest_entries=None, version=VERSION):
         rows = entries if entries is not None else contents
         archive = fixture / (name + '.zip')
         class StreamingSink:
@@ -229,7 +243,7 @@ def selftest_package():
                 changed.seek(30)
                 changed.write(b'X')
         manifest_rows = [{'path': path, 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()} for path, data in (manifest_entries if manifest_entries is not None else contents)]
-        manifest = {'schemaVersion': 1, 'kind': 'belka-bootstrap-setup-v1', 'version': '0.1.0-dev.4', 'target': 'win32-x64', 'rootPrefix': PREFIX, 'executable': 'Belka Avatar Cam.exe',
+        manifest = {'schemaVersion': 1, 'kind': 'belka-bootstrap-setup-v1', 'version': version, 'target': 'win32-x64', 'rootPrefix': PREFIX, 'executable': 'Belka Avatar Cam.exe',
             'payloadBytes': archive.stat().st_size, 'payloadSha256': digest(archive), 'expandedBytes': sum(row['bytes'] for row in manifest_rows), **FIRST_USE, 'files': manifest_rows}
         if mutate:
             mutate(manifest)
@@ -237,9 +251,15 @@ def selftest_package():
         append_bundle(stub, archive, manifest, bundle)
         return bundle
     create('good')
+    legacy = [row for row in contents if row[0] != 'belka-portable.json']
+    create('legacy', entries=legacy, manifest_entries=legacy, version='0.1.0-dev.4')
+    private_payload = contents + [('data/private.txt', b'must never ship user data')]
+    create('private-payload', entries=private_payload, manifest_entries=private_payload)
+    invalid_marker = [row if row[0] != 'belka-portable.json' else (row[0], b'{"schemaVersion":1,"kind":"belka-portable","dataDirectory":"../outside"}') for row in contents]
+    create('invalid-marker', entries=invalid_marker, manifest_entries=invalid_marker)
     long_rows = contents + [('resources/runtime-bootstrap/assets/licenses/wheels/opencv-python-headless/c9025a9fcfa511d5-haarcascade_license_plate_rus_16stages.xml', b'tiny long-path license\n')]
     create('long-license', entries=long_rows, manifest_entries=long_rows)
-    create('traversal', entries=[contents[0], ('../outside.txt', contents[1][1])])
+    create('traversal', entries=[contents[0], ('../outside.txt', contents[1][1]), contents[2]])
     create('symlink')
     create('duplicate', entries=contents + [('BELKA AVATAR CAM.EXE', b'other')])
     create('bad-central')
@@ -263,7 +283,7 @@ def selftest_package():
     # Exercise the real winexe entry point in read-only mode, still with a 50-byte app fixture.
     production = fixture / 'production-stub.exe'
     production_compiled = compile_stub(production)
-    fake_receipt = {'schemaVersion': 1, 'kind': 'windows-bootstrap-app', 'version': '0.1.0-dev.4', 'target': 'win32-x64', 'file': 'good.zip',
+    fake_receipt = {'schemaVersion': 1, 'kind': 'windows-bootstrap-app', 'version': VERSION, 'target': 'win32-x64', 'file': 'good.zip',
         'bytes': (fixture / 'good.zip').stat().st_size, 'sha256': digest(fixture / 'good.zip'),
         'bootstrap': {'sizes': {'totalDownloadBytes': FIRST_USE['firstUseDownloadBytes'], 'expandedBytes': FIRST_USE['firstUseExpandedBytes'], 'peakDiskBytes': FIRST_USE['firstUsePeakDiskBytes']}},
         'files': [{'path': PREFIX + name, 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()} for name, data in contents]}
@@ -341,6 +361,7 @@ def main():
     partial.rename(destination)
     receipt = {'schemaVersion': 1, 'kind': 'windows-bootstrap-installer', 'file': destination.name, 'version': manifest['version'], 'target': 'win32-x64', 'createdUtc': dt.datetime.now(dt.timezone.utc).isoformat(),
         **measured, 'inputReceiptSha256': digest(receipt_file), 'compiler': compiled, 'verification': verification, 'signedByProject': False, 'productExecuted': False, 'guiOpened': False,
+        'portable': True, 'dataDirectory': 'data', 'defaultCreatesShortcuts': False, 'registersApplicationUninstaller': False,
         'applicationStaged': False, 'firstUseInstall': 'not-tested', 'realOSConsumer': 'not-tested', 'Webex': 'not-tested',
         'storagePolicy': 'Candidate remains in dedicated cache. Source ZIP is preserved; root must retire the intermediate ZIP before publishing EXE plus receipt under the release budget.'}
     with destination.with_suffix('.receipt.json').open('x', encoding='utf-8') as output:

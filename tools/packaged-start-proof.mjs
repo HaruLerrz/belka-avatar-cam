@@ -1,45 +1,109 @@
-/** Launch the exact unpacked production app hidden, with an isolated profile and no media/output requests. */
+/** Hidden dev.5 portable startup, real data relocation and independent hardlinked copies. No media/output/install calls. */
 import fs from 'node:fs/promises';
+import {createReadStream} from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import crypto from 'node:crypto';
-import {spawn} from 'node:child_process';
+import {spawn,execFile} from 'node:child_process';
 import {fileURLToPath,pathToFileURL} from 'node:url';
-const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),exe=process.argv[2];
-if(!exe||!path.isAbsolute(exe)||path.basename(exe)!=='Belka Avatar Cam.exe')throw new Error('Pass the exact full-package-proof app executable');
-const installRoot=path.dirname(exe),proofRoot=path.dirname(installRoot),temp=await fs.realpath(os.tmpdir());
-if(path.dirname(proofRoot)!==temp||!/^BelkaBootstrapFullProof-[a-f0-9]{32}$/.test(path.basename(proofRoot))||path.basename(installRoot)!=='app'||await fs.realpath(exe)!==path.resolve(exe))throw new Error('Expected the guarded full-package proof Temp app only');
-const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
-const stamp=new Date().toISOString().replace(/[:.]/g,'-'),profile=path.join(root,'.cache','packaged-start-proof-'+crypto.randomBytes(5).toString('hex')),out=path.join(root,'artifacts/local/packaged-start-proof',stamp);
-await fs.mkdir(out,{recursive:true});await fs.mkdir(profile);
-const evidence={status:'running',started:new Date().toISOString(),exe,exeSha256:sha(await fs.readFile(exe)),checks:[],requests:[],pageErrors:[],boundaries:{hidden:true,freshIsolatedProfile:true,packagedApp:true,componentDownload:false,motionInference:false,physicalCamera:false,virtualCamera:false,microphone:false,Webex:false,nativeProbe:'read-only existing registry/files/API-pointer probe only'},profile};
-function check(name,pass,details){evidence.checks.push({name,passed:!!pass,...(details?{details}:{})});if(!pass)throw new Error(name);}
-const env={...process.env,BELKA_SMOKE:'1',BELKA_TEST_USER_DATA:profile};delete env.ELECTRON_RUN_AS_NODE;delete env.BELKA_TEST_PHOTO;
-const child=spawn(exe,['--remote-debugging-port=0','--remote-debugging-address=127.0.0.1','--disable-gpu'],{cwd:installRoot,env,windowsHide:true,stdio:['ignore','pipe','pipe']});
-let exited=false,exitCode,stdout='',stderr='',browser,page;
-const finished=new Promise(resolve=>{child.once('exit',code=>{exited=true;exitCode=code;resolve(code);});child.once('error',error=>{exited=true;stderr+=error.message;resolve(-1);});});
-child.stdout.on('data',chunk=>{stdout=(stdout+chunk).slice(-64000);});child.stderr.on('data',chunk=>{stderr=(stderr+chunk).slice(-64000);});
-try{
- let port;const deadline=Date.now()+45000;while(Date.now()<deadline&&!exited){try{const text=await fs.readFile(path.join(profile,'DevToolsActivePort'),'utf8'),first=text.split('\n')[0];if(/^\d+$/.test(first)){port=Number(first);break;}}catch{}await new Promise(resolve=>setTimeout(resolve,100));}
- check('Owned packaged app opens an ephemeral loopback debug endpoint',port>0&&port<65536);
- const {chromium}=await import(pathToFileURL('C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1203-760-0_26.1203.760.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/playwright/index.mjs').href);
- browser=await chromium.connectOverCDP('http://127.0.0.1:'+port);page=browser.contexts()[0].pages().find(p=>p.url().startsWith('belka://app/'));
- if(!page){await new Promise(resolve=>setTimeout(resolve,1000));page=browser.contexts()[0].pages().find(p=>p.url().startsWith('belka://app/'));}
- check('Production packaged origin is loaded',page?.url()==='belka://app/');
- page.on('pageerror',error=>evidence.pageErrors.push(error.message));page.on('request',request=>evidence.requests.push(request.url()));
- await page.waitForFunction(()=>document.getElementById('component-summary').textContent.includes('790 MB')&&!document.getElementById('select-photo').disabled,null,{timeout:45000});
- const facts=await page.evaluate(async()=>({environment:await window.belka.environment(),components:await window.belka.componentStatus(),dom:{title:document.title,summary:document.getElementById('component-summary').textContent,plan:document.getElementById('component-plan').textContent,outputDisabled:document.getElementById('output').disabled,selectEnabled:!document.getElementById('select-photo').disabled,installEnabled:!document.getElementById('install-components').disabled,emptyVisible:!document.getElementById('empty-state').hidden}}));
- check('Exact packaged dev.4 starts with its bundled lightweight analysis models',facts.environment.appVersion==='0.1.0-dev.4'&&facts.environment.modelsReady&&facts.environment.platform==='win32'&&facts.environment.arch==='x64',facts.environment);
- check('Fresh package uses the on-demand component plan without developer reuse',!facts.components.ready&&!facts.components.plan.reusedDeveloperRuntime&&facts.components.plan.downloadBytes===789711373&&facts.components.plan.expandedBytes===1395437567,facts.components);
- check('Bundled plan matches the pinned production manifest',facts.components.plan.manifestSha256===sha(await fs.readFile(path.join(root,'tools/runtime-bootstrap/runtime-manifest-win32-x64.json'))));
- check('Fresh UI offers a photo and disclosed component installation while keeping output blocked',facts.dom.selectEnabled&&facts.dom.installEnabled&&facts.dom.outputDisabled&&facts.dom.emptyVisible,facts.dom);
- check('No page error or unexpected application request',evidence.pageErrors.length===0&&evidence.requests.every(url=>/^(belka:|blob:|data:|http:\/\/local\.adguard\.org\/)/.test(url)),{pageErrors:evidence.pageErrors,requests:evidence.requests});
- evidence.facts=facts;evidence.status='PASS';
-}catch(error){evidence.status='FAIL';evidence.error=String(error.stack??error);process.exitCode=1;}
-finally{
- try{if(page&&!page.isClosed())await page.close();}catch{}try{await browser?.close();}catch{}
- if(!exited)await Promise.race([finished,new Promise(resolve=>setTimeout(resolve,8000))]);if(!exited){child.kill();await Promise.race([finished,new Promise(resolve=>setTimeout(resolve,5000))]);}
- evidence.process={pid:child.pid,exited,exitCode,stdout,stderr};
- if(exited){const actual=await fs.realpath(profile);if(path.dirname(actual)!==path.join(root,'.cache')||!/^packaged-start-proof-[a-f0-9]{10}$/.test(path.basename(actual)))throw new Error('Unsafe profile cleanup root');let bytes=0,count=0;const stack=[actual];while(stack.length){const dir=stack.pop();if((await fs.lstat(dir)).isSymbolicLink())throw new Error('Reparse profile');for(const name of await fs.readdir(dir)){const item=path.join(dir,name),info=await fs.lstat(item);if(info.isSymbolicLink()||++count>20000)throw new Error('Unsafe profile entry');if(info.isDirectory())stack.push(item);else if(info.isFile()){bytes+=info.size;if(bytes>128*1024*1024)throw new Error('Profile bound exceeded');}else throw new Error('Unknown profile entry');}}await fs.rm(actual,{recursive:true,force:false,maxRetries:5,retryDelay:200});evidence.cleanup={profileRemoved:true,bytes,entries:count};}
- evidence.finished=new Date().toISOString();await fs.writeFile(path.join(out,'evidence.json'),JSON.stringify(evidence,null,2)+'\n');console.log(JSON.stringify({status:evidence.status,checks:evidence.checks.length,evidence:path.join(out,'evidence.json'),error:evidence.error}));
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),version='0.1.0-dev.5',argument=process.argv[2];
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms)),sha=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
+async function shaFile(filename){const hash=crypto.createHash('sha256');for await(const chunk of createReadStream(filename))hash.update(chunk);return hash.digest('hex');}
+const same=(left,right)=>typeof left==='string'&&typeof right==='string'&&path.resolve(left).toLowerCase()===path.resolve(right).toLowerCase();
+async function info(filename){try{return await fs.lstat(filename);}catch(error){if(error.code==='ENOENT')return null;throw error;}}
+async function noLinkAncestors(filename){const actual=path.resolve(filename),parent=path.dirname(actual);if(parent!==actual)await noLinkAncestors(parent);const value=await info(actual);if(value?.isSymbolicLink())throw new Error('Reparse/junction path refused: '+actual);return actual;}
+function relativeName(value){if(typeof value!=='string'||!value||value.includes('\\')||value.includes(':')||value.startsWith('/')||value.split('/').some(part=>!part||part==='.'||part==='..'))throw new Error('Unsafe app inventory name');return value;}
+async function windowsQuery(script,input){return await new Promise((resolve,reject)=>{const executable=path.join(process.env.SystemRoot??'C:\\Windows','System32/WindowsPowerShell/v1.0/powershell.exe');const child=execFile(executable,['-NoProfile','-NonInteractive','-Command',"$ErrorActionPreference='Stop'; [Console]::InputEncoding=New-Object Text.UTF8Encoding($false); [Console]::OutputEncoding=New-Object Text.UTF8Encoding($false); $request=ConvertFrom-Json ([Console]::In.ReadToEnd()); "+script],{windowsHide:true,timeout:15000,maxBuffer:65536,encoding:'utf8'},(error,stdout,stderr)=>{if(error){reject(new Error('Bounded Windows proof guard failed: '+stderr));return;}try{resolve(JSON.parse(stdout));}catch(error){reject(error);}});child.stdin.end(JSON.stringify(input));});}
+async function noNativeReparse(paths){if(process.platform!=='win32')throw new Error('Windows proof only');const result=await windowsQuery("$bad=$null; foreach($candidate in $request.paths){if(([IO.File]::GetAttributes([string]$candidate) -band [IO.FileAttributes]::ReparsePoint) -ne 0){$bad=[string]$candidate;break}}; @{reparsePath=$bad}|ConvertTo-Json -Compress",{paths});if(result.reparsePath)throw new Error('Windows reparse metadata refused: '+result.reparsePath);}
+async function assertNoAppProcesses(folders){const result=await windowsQuery("$rows=@(Get-CimInstance Win32_Process -Filter \"Name='Belka Avatar Cam.exe'\" | Where-Object {$candidate=$_;foreach($folder in $request.folders){if($candidate.ExecutablePath -and $candidate.ExecutablePath.StartsWith([string]$folder+'\\',[StringComparison]::OrdinalIgnoreCase)){return $true}};return $false} | Select-Object ProcessId,ExecutablePath); @{count=$rows.Count;processes=$rows}|ConvertTo-Json -Depth 4 -Compress",{folders});if(result.count!==0)throw new Error('A guarded app process is still using its files');return result;}
+if(argument==='--check'){
+ console.log(JSON.stringify({status:'PASS-source-check',version,execute:false,contract:{paths:['guard/app','guard/moved-app'],fullProofOwnerMarker:'exact regular no-reparse file <=1KB',testUserDataOverride:false,portableData:'exe-folder/data',debugPortCandidates:['data/DevToolsActivePort','data/session/DevToolsActivePort'],phases:['fresh','moved-preserved','independent-copy'],cleanupDataMaximumBytes:128*1024*1024}}));
+}else{
+ if(!argument||!path.isAbsolute(argument)||path.basename(argument)!=='Belka Avatar Cam.exe')throw new Error('Pass the explicit guarded full-package-proof app executable');
+ const initialExe=path.resolve(argument),initialFolder=path.dirname(initialExe),guard=path.dirname(initialFolder),temp=await fs.realpath(os.tmpdir());
+ if(!same(path.dirname(guard),temp)||!/^BelkaBootstrapFullProof-[a-f0-9]{32}$/.test(path.basename(guard))||!['app','moved-app'].includes(path.basename(initialFolder))||!same(await fs.realpath(initialExe),initialExe))throw new Error('Only the exact guarded Temp app or moved-app is allowed');
+ const movedFolder=path.join(guard,path.basename(initialFolder)==='app'?'moved-app':'app'),folders=[initialFolder,movedFolder],ownedData=new Set(),runs=[];
+ await noLinkAncestors(initialExe);
+ const guardMarker=path.join(guard,'FULL-PROOF-GUARD.txt');await noLinkAncestors(guardMarker);const guardMarkerInfo=await fs.lstat(guardMarker);
+ if(!guardMarkerInfo.isFile()||guardMarkerInfo.isSymbolicLink()||guardMarkerInfo.size>1024)throw new Error('Full-package-proof owner marker must be a small regular file');
+ await noNativeReparse([guardMarker]);if(await fs.readFile(guardMarker,'utf8')!=='Belka bootstrap full package proof v1\n')throw new Error('Exact full-package-proof owner marker is required');
+ if(await info(movedFolder))throw new Error('Destination app folder must be absent before this proof');
+ const initialData=path.join(initialFolder,'data');if(await info(initialData))throw new Error('Portable data must be absent before this proof; existing user data is never accepted');
+ const stamp=new Date().toISOString().replace(/[:.]/g,'-'),out=path.join(root,'artifacts/local/packaged-start-proof',stamp);await fs.mkdir(out,{recursive:true});
+ const evidence={schemaVersion:2,status:'running',started:new Date().toISOString(),version,initialExe,guard,checks:[],runs:[],requests:[],pageErrors:[],boundaries:{hidden:true,freshRealPortableData:true,testUserDataOverride:false,packagedApp:true,componentDownload:false,motionInference:false,physicalCamera:false,virtualCamera:false,microphone:false,Webex:false,Explorer:false,nativeGUI:false,appCopies:'guarded same-volume hardlinks excluding data; original release untouched'},cleanup:[]};
+ function check(name,passed,details){evidence.checks.push({name,passed:!!passed,...(details!==undefined?{details}:{})});if(!passed)throw new Error(name);}
+ const checkpoint=()=>fs.writeFile(path.join(out,'evidence.json'),JSON.stringify(evidence,null,2)+'\n');
+ const env={...process.env,BELKA_SMOKE:'1'};for(const key of ['ELECTRON_RUN_AS_NODE','BELKA_TEST_USER_DATA','BELKA_TEST_PHOTO'])delete env[key];
+ const storageKey='belka-portable-proof-'+crypto.randomBytes(8).toString('hex'),nonce=crypto.randomBytes(24).toString('hex'),copyNonce=crypto.randomBytes(24).toString('hex');
+ let chromium,inventory,cloneCreated=false;
+ async function snapshotApp(folder){
+  const receiptPath=path.join(folder,'_BELKA-INSTALL.json'),receiptBytes=await fs.readFile(receiptPath);if(receiptBytes.length>1048576)throw new Error('Oversized full-package install receipt');const receipt=JSON.parse(receiptBytes);
+  if(receipt.schemaVersion!==1||receipt.kind!=='belka-app-install-v1'||receipt.package?.version!==version||receipt.package.target!=='win32-x64'||!Array.isArray(receipt.package.files)||receipt.package.files.length<1||receipt.package.files.length>1000)throw new Error('Expected the exact installed dev.5 portable package');
+  const expected=new Map();for(const row of receipt.package.files){const rel=relativeName(row.path);if(expected.has(rel)||!Number.isSafeInteger(row.bytes)||row.bytes<0||!/^[a-f0-9]{64}$/.test(row.sha256))throw new Error('Invalid app manifest entry');expected.set(rel,{size:row.bytes,sha256:row.sha256});}expected.set('_BELKA-INSTALL.json',{size:receiptBytes.length,sha256:sha(receiptBytes)});
+  const marker=JSON.parse(await fs.readFile(path.join(folder,'belka-portable.json'),'utf8'));if(Object.keys(marker).sort().join(',')!=='dataDirectory,kind,schemaVersion'||marker.schemaVersion!==1||marker.kind!=='belka-portable'||marker.dataDirectory!=='data')throw new Error('Expected fixed portable marker');
+  const found=new Set(),directories=[],paths=[folder],stack=[folder];let bytes=0;
+  while(stack.length){const dir=stack.pop();for(const name of await fs.readdir(dir)){if(dir===folder&&name==='data')throw new Error('Fresh app unexpectedly contains data');const filename=path.join(dir,name),entry=await fs.lstat(filename),rel=path.relative(folder,filename).split(path.sep).join('/');paths.push(filename);if(entry.isSymbolicLink())throw new Error('App inventory has a reparse entry');if(entry.isDirectory()){directories.push(rel);stack.push(filename);}else if(entry.isFile()){const expectedFile=expected.get(rel);if(!expectedFile||entry.nlink!==1||entry.size!==expectedFile.size||await shaFile(filename)!==expectedFile.sha256)throw new Error('App file differs from verified install receipt: '+rel);found.add(rel);bytes+=entry.size;}else throw new Error('Unknown app entry');}}
+  if(found.size!==expected.size||bytes>1000000000)throw new Error('Incomplete or oversized full-package app');await noNativeReparse(paths);return{expected,directories,bytes,receiptSha256:sha(receiptBytes)};
+ }
+ async function launch(folder,label){
+  const data=path.join(folder,'data'),exe=path.join(folder,'Belka Avatar Cam.exe');await noLinkAncestors(exe);
+  // Only stale port files inside this proof's own portable data may be removed.
+  for(const candidate of [path.join(data,'DevToolsActivePort'),path.join(data,'session','DevToolsActivePort')]){const entry=await info(candidate);if(entry){if(!ownedData.has(data)||!entry.isFile()||entry.isSymbolicLink()||entry.size>4096)throw new Error('Unexpected debug port file');await noLinkAncestors(candidate);await fs.unlink(candidate);}}
+  if(!ownedData.has(data)){if(await info(data))throw new Error('Unexpected pre-existing portable data');ownedData.add(data);}
+  const child=spawn(exe,['--remote-debugging-port=0','--remote-debugging-address=127.0.0.1','--disable-gpu'],{cwd:folder,env,windowsHide:true,stdio:['ignore','pipe','pipe']});
+  const run={label,folder,data,exe,child,exited:false,stdout:'',stderr:'',record:{label,folder,data,exe,pid:child.pid}};runs.push(run);evidence.runs.push(run.record);
+  run.finished=new Promise(resolve=>{child.once('exit',code=>{run.exited=true;run.record.exitCode=code;resolve(code);});child.once('error',error=>{run.exited=true;run.stderr+=error.message;resolve(-1);});});child.stdout.on('data',chunk=>{run.stdout=(run.stdout+chunk).slice(-64000);});child.stderr.on('data',chunk=>{run.stderr=(run.stderr+chunk).slice(-64000);});
+  let port;const deadline=Date.now()+45000;while(Date.now()<deadline&&!run.exited){for(const candidate of [path.join(data,'DevToolsActivePort'),path.join(data,'session','DevToolsActivePort')]){try{const text=await fs.readFile(candidate,'utf8'),first=text.split('\n')[0];if(/^\d+$/.test(first)&&Number(first)>0&&Number(first)<65536){port=Number(first);run.record.devToolsPortFile=candidate;break;}}catch{}}if(port)break;await delay(100);}
+  check(label+': owned portable app exposes an ephemeral loopback endpoint',Number.isInteger(port)&&port>0&&port<65536);run.browser=await chromium.connectOverCDP('http://127.0.0.1:'+port);
+  let page;const pageDeadline=Date.now()+15000;while(Date.now()<pageDeadline&&!run.exited){page=run.browser.contexts()[0]?.pages().find(value=>value.url()==='belka://app/');if(page)break;await delay(100);}check(label+': production packaged origin loaded',page?.url()==='belka://app/');run.page=page;
+  page.on('pageerror',error=>evidence.pageErrors.push({label,message:error.message}));page.on('request',request=>evidence.requests.push({label,url:request.url()}));
+  await page.waitForFunction(()=>document.getElementById('component-summary').textContent.includes('790 MB')&&!document.getElementById('select-photo').disabled,null,{timeout:45000});
+  const facts=await page.evaluate(async()=>({environment:await window.belka.environment(),storage:await window.belka.storageLocation(),components:await window.belka.componentStatus(),dom:{title:document.title,summary:document.getElementById('component-summary').textContent,plan:document.getElementById('component-plan').textContent,outputDisabled:document.getElementById('output').disabled,selectEnabled:!document.getElementById('select-photo').disabled,installEnabled:!document.getElementById('install-components').disabled,emptyVisible:!document.getElementById('empty-state').hidden}}));run.record.facts=facts;
+  check(label+': packaged dev.5 uses bundled lightweight models',facts.environment.appVersion===version&&facts.environment.modelsReady&&facts.environment.platform==='win32'&&facts.environment.arch==='x64',facts.environment);
+  check(label+': true portable storage is derived from this executable',facts.storage.portable===true&&same(facts.storage.appFolder,folder)&&same(facts.storage.dataPath,data),facts.storage);
+  const expectedPaths={userData:data,sessionData:path.join(data,'session'),logs:path.join(data,'logs'),crashDumps:path.join(data,'crashDumps')};check(label+': all four actual Electron paths remain inside portable data',Object.entries(expectedPaths).every(([name,value])=>same(facts.storage.storagePaths?.[name],value)),facts.storage.storagePaths);
+  check(label+': on-demand 790 MB CPU plan has no developer reuse',!facts.components.ready&&!facts.components.plan.reusedDeveloperRuntime&&facts.components.plan.downloadBytes===789711373&&facts.components.plan.expandedBytes===1395437567,facts.components);
+  check(label+': bundled manifest remains pinned',facts.components.plan.manifestSha256===await shaFile(path.join(root,'tools/runtime-bootstrap/runtime-manifest-win32-x64.json')));
+  check(label+': fresh photo action available while camera output stays blocked',facts.dom.selectEnabled&&facts.dom.installEnabled&&facts.dom.outputDisabled&&facts.dom.emptyVisible,facts.dom);await checkpoint();return run;
+ }
+ async function closeRun(run,requireGraceful=false){
+  if(!run)return;try{if(run.page&&!run.page.isClosed())await run.page.close();}catch{}try{await run.browser?.close();}catch{}
+  if(!run.exited)await Promise.race([run.finished,delay(8000)]);if(!run.exited){run.record.killedOwnChild=true;run.child.kill();await Promise.race([run.finished,delay(5000)]);}
+  run.record.exited=run.exited;run.record.stdout=run.stdout;run.record.stderr=run.stderr;if(!run.exited)throw new Error('Owned app did not exit; files preserved');if(requireGraceful&&(run.record.killedOwnChild||run.record.exitCode!==0))throw new Error('Portable persistence requires a graceful app exit');
+ }
+ async function cloneWithoutData(){
+  if(await info(initialFolder))throw new Error('Original app path must be absent before creating the separate proof copy');await fs.mkdir(initialFolder);cloneCreated=true;
+  for(const rel of [...inventory.directories].sort((a,b)=>a.split('/').length-b.split('/').length))await fs.mkdir(path.join(initialFolder,...relativeName(rel).split('/')));
+  for(const rel of inventory.expected.keys()){const source=path.join(movedFolder,...relativeName(rel).split('/')),destination=path.join(initialFolder,...relativeName(rel).split('/'));await noLinkAncestors(source);await fs.link(source,destination);}
+  if(await info(path.join(initialFolder,'data')))throw new Error('Data was copied into independent app');evidence.independentCopy={folder:initialFolder,method:'same-guard NTFS hardlinks of immutable app files only',files:inventory.expected.size,logicalBytes:inventory.bytes,dataCopied:false};
+ }
+ async function scanOwnedData(data){
+  if(!ownedData.has(data)||!folders.some(folder=>same(data,path.join(folder,'data'))))throw new Error('Data cleanup outside exact owned set');const rootInfo=await info(data);if(!rootInfo)return{data,exists:false,bytes:0,entries:0};await noLinkAncestors(data);if(!rootInfo.isDirectory()||!same(await fs.realpath(data),data))throw new Error('Unsafe data cleanup root');
+  const files=[],directories=[],all=[data],stack=[data];let bytes=0,entries=0;
+  while(stack.length){const dir=stack.pop();for(const name of await fs.readdir(dir)){const filename=path.join(dir,name),entry=await fs.lstat(filename);if(entry.isSymbolicLink()||++entries>20000)throw new Error('Unsafe portable data entry; preserved');all.push(filename);if(entry.isDirectory()){directories.push(filename);stack.push(filename);}else if(entry.isFile()){bytes+=entry.size;if(bytes>=128*1024*1024)throw new Error('Portable data exceeds the proof cleanup bound; preserved');files.push({filename,size:entry.size,mtimeMs:entry.mtimeMs,ino:entry.ino});}else throw new Error('Unknown portable data entry; preserved');}}
+  await noNativeReparse(all);return{data,exists:true,files,directories,bytes,entries};
+ }
+ async function removeOwnedData(plan){
+  if(!plan.exists)return{data:plan.data,removed:false,reason:'never created'};
+  for(const item of plan.files){await noLinkAncestors(item.filename);const current=await fs.lstat(item.filename);if(!current.isFile()||current.size!==item.size||current.mtimeMs!==item.mtimeMs||current.ino!==item.ino)throw new Error('Portable data changed during cleanup; preserved');await fs.unlink(item.filename);}
+  for(const dirname of plan.directories.sort((a,b)=>b.split(path.sep).length-a.split(path.sep).length)){await noLinkAncestors(dirname);await fs.rmdir(dirname);}await noLinkAncestors(plan.data);await fs.rmdir(plan.data);return{data:plan.data,removed:true,bytes:plan.bytes,entries:plan.entries};
+ }
+ try{
+  check('No test user-data override enters the production process',!Object.hasOwn(env,'BELKA_TEST_USER_DATA'));await assertNoAppProcesses(folders);inventory=await snapshotApp(initialFolder);evidence.appInventory={files:inventory.expected.size,bytes:inventory.bytes,receiptSha256:inventory.receiptSha256};
+  ({chromium}=await import(pathToFileURL('C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1203-760-0_26.1203.760.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/playwright/index.mjs').href));
+  const first=await launch(initialFolder,'fresh');check('Fresh portable localStorage starts empty',await first.page.evaluate(key=>localStorage.getItem(key),storageKey)===null);await first.page.evaluate(({key,value})=>localStorage.setItem(key,value),{key:storageKey,value:nonce});await closeRun(first,true);await assertNoAppProcesses(folders);
+  await noLinkAncestors(initialFolder);if(await info(movedFolder))throw new Error('Relocation destination appeared');await fs.rename(initialFolder,movedFolder);ownedData.delete(initialData);ownedData.add(path.join(movedFolder,'data'));check('App and its real data move together without copying',!(await info(initialFolder))&&!!(await info(path.join(movedFolder,'data'))),{from:initialFolder,to:movedFolder,atomicRename:true});
+  const moved=await launch(movedFolder,'moved');check('Moved executable retains the nonce in its moved session',await moved.page.evaluate(key=>localStorage.getItem(key),storageKey)===nonce);
+  await cloneWithoutData();const separate=await launch(initialFolder,'independent-copy');check('Separate copy has a fresh session instead of sharing the moved data',await separate.page.evaluate(key=>localStorage.getItem(key),storageKey)===null);await separate.page.evaluate(({key,value})=>localStorage.setItem(key,value),{key:storageKey,value:copyNonce});
+  check('Both copies remain independently running with distinct storage',!moved.exited&&!separate.exited&&moved.child.pid!==separate.child.pid&&await moved.page.evaluate(key=>localStorage.getItem(key),storageKey)===nonce&&await separate.page.evaluate(key=>localStorage.getItem(key),storageKey)===copyNonce,{movedPid:moved.child.pid,separatePid:separate.child.pid});
+  await closeRun(separate,true);await closeRun(moved,true);await assertNoAppProcesses(folders);
+  for(const[rel,entry]of inventory.expected){const movedFile=path.join(movedFolder,...rel.split('/')),copyFile=path.join(initialFolder,...rel.split('/')),a=await fs.lstat(movedFile),b=await fs.lstat(copyFile);if(!a.isFile()||a.isSymbolicLink()||a.size!==entry.size||b.ino!==a.ino||b.size!==a.size||await shaFile(movedFile)!==entry.sha256)throw new Error('Immutable app file changed during the portable proof: '+rel);}
+  check('Both retained app copies still match the immutable installed payload',cloneCreated&&inventory.expected.size>0);
+  check('No page errors or unexpected observed application requests',evidence.pageErrors.length===0&&evidence.requests.every(item=>/^(belka:|blob:|data:|http:\/\/local\.adguard\.org\/)/.test(item.url)),{pageErrors:evidence.pageErrors,requests:evidence.requests});evidence.status='PASS';
+ }catch(error){evidence.status='FAIL';evidence.error=String(error.stack??error);process.exitCode=1;}
+ finally{
+  for(const run of [...runs].reverse()){try{await closeRun(run);}catch(error){evidence.shutdownError=String(error);evidence.status='FAIL';process.exitCode=1;}}
+  try{await assertNoAppProcesses(folders);const plans=[];for(const data of ownedData)plans.push(await scanOwnedData(data));const bytes=plans.reduce((sum,plan)=>sum+plan.bytes,0);if(bytes>=128*1024*1024)throw new Error('Combined owned portable data exceeds 128 MB; all data preserved');evidence.cleanupPreflight={bytes,paths:plans.map(plan=>plan.data),limitBytes:128*1024*1024};for(const plan of plans)evidence.cleanup.push(await removeOwnedData(plan));}catch(error){evidence.cleanupError=String(error.stack??error);evidence.status='FAIL';process.exitCode=1;}
+  evidence.retainedAppFolders=[];for(const folder of folders)if(await info(folder))evidence.retainedAppFolders.push(folder);evidence.finished=new Date().toISOString();await checkpoint();console.log(JSON.stringify({status:evidence.status,checks:evidence.checks.length,evidence:path.join(out,'evidence.json'),error:evidence.error,cleanupError:evidence.cleanupError,retainedAppFolders:evidence.retainedAppFolders}));
+ }
 }

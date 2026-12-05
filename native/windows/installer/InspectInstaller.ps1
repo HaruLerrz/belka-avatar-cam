@@ -59,7 +59,7 @@ $taskMainManifest=Assert-BelkaManifest $Installer 'requireAdministrator'
 $taskVerifyManifest=Assert-BelkaManifest $Verifier 'asInvoker'
 $taskMain=Get-BelkaResources $Installer
 $taskVerifier=Get-BelkaResources $Verifier
-foreach($taskType in @('Installer','SetupForm','InstallationLock')){
+foreach($taskType in @('Installer','SetupForm','InstallationLock','CameraManagement','CameraManagement+NativeRemovalHost','CameraRemovalTransaction','LifecycleSelfTest')){
  if($null -ne $taskVerifier.assembly.GetType('BelkaAvatarCam.CameraSetup.'+$taskType,$false)){throw "Noninstalling verifier contains forbidden type $taskType"}
 }
 if(@($taskVerifier.assembly.GetReferencedAssemblies() | Where-Object{$_.Name -eq 'System.Windows.Forms'}).Count -ne 0){throw 'Verifier unexpectedly references installer UI assembly'}
