@@ -6,6 +6,36 @@ import native_math as m
 import native_worker as w
 from PIL import Image
 class NativeMotionTests(unittest.TestCase):
+ def test_look_grid_has_fourteen_real_noncenter_states_and_two_exact_anchors(self):
+  self.assertEqual((m.LOOK_CONTROL_FRAMES,m.LOOK_CONTROL_FPS),(16,12));self.assertEqual(m.look_control_controls(0),m.zero());self.assertEqual(m.look_control_controls(15),m.zero())
+  points=m.LOOK_CONTROL_POINTS[1:15];self.assertEqual(len(set(points)),14);self.assertNotIn((0.,0.),points)
+  grid=m.look_control_grid()
+  for row,y in enumerate(grid['y']):
+   for column,x in enumerate(grid['x']):
+    i=grid['frame_indices'][row][column];self.assertEqual(m.LOOK_CONTROL_POINTS[i],(x,y));p=m.look_control_controls(i)
+    self.assertEqual(p['pitchDegrees'],y*2);self.assertEqual(p['yawDegrees'],x*3);self.assertEqual(p['eyeballX'],-x*14)
+    for key in ('eyeballY','eyeClosure','smile','wink','eyebrow','rollDegrees'):self.assertEqual(p[key],0.)
+  self.assertEqual(m.look_control_controls(7)['yawDegrees'],-1.5);self.assertEqual(m.look_control_controls(8)['yawDegrees'],1.5)
+  for i in (-1,16,True,1.5):
+   with self.assertRaises(ValueError):m.look_control_controls(i)
+ def test_base_neutral_is_native_opaque_hash_bound_and_inside_input_root(self):
+  with tempfile.TemporaryDirectory(prefix='belka-look-neutral-') as directory:
+   root=pathlib.Path(directory).resolve();self.assertEqual(root.parent,pathlib.Path(tempfile.gettempdir()).resolve());input_root=root/'input';input_root.mkdir();image=Image.new('RGBA',(1280,720),(11,22,33,255));file=input_root/'neutral.png';image.save(file);digest=w.rgba_hash(image)
+   self.assertEqual(w.load_base_neutral(input_root,file,digest).tobytes(),image.tobytes())
+   with self.assertRaisesRegex(ValueError,'RGBA binding'):w.load_base_neutral(input_root,file,'0'*64)
+   with self.assertRaisesRegex(ValueError,'within owned root'):w.load_base_neutral(input_root,root/'outside.png',digest)
+   image.putpixel((0,0),(11,22,33,0));image.save(file)
+   with self.assertRaisesRegex(ValueError,'RGBA binding'):w.load_base_neutral(input_root,file,w.rgba_hash(image))
+   Image.new('RGB',(320,180)).save(file)
+   with self.assertRaisesRegex(ValueError,'native1280x720'):w.load_base_neutral(input_root,file,digest)
+ def test_look_atlas_sixteen_cells_keep_original_neutral_and_exact_center_resources(self):
+  neutral=Image.new('RGBA',(20,12),(80,90,100,255));frames=[neutral]
+  for i in range(1,15):
+   frame=neutral.copy();frame.paste((i,20,30,255),(8,4,12,8));frames.append(frame)
+  frames.append(neutral)
+  with tempfile.TemporaryDirectory(prefix='belka-look-atlas-') as directory:
+   clip,decoded=w.pack_clip(pathlib.Path(directory),'look-control',frames,12,neutral,m);self.assertEqual((clip['frame_count'],clip['fps'],clip['columns'],clip['rows']),(16,12,4,4));self.assertEqual(decoded,4*4*4*4*4)
+   atlas=Image.open(pathlib.Path(directory)/'look-control.png');self.assertEqual(atlas.crop((0,0,4,4)).tobytes(),w.crop_region(neutral,clip['region']).tobytes());self.assertEqual(atlas.crop((12,12,16,16)).tobytes(),w.crop_region(neutral,clip['region']).tobytes());self.assertEqual(len({frame.tobytes() for frame in frames}),15)
  def test_default_neural_anchor_avoids_source_reconstruction_switch(self):
   source=Image.new('RGBA',(8,8),(10,20,30,255));neural=Image.new('RGBA',(8,8),(12,23,28,255))
   self.assertIs(w.select_neutral_anchor(source,neural),neural);self.assertIs(w.select_neutral_anchor(source,neural,'source'),source)

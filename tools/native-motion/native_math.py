@@ -50,3 +50,17 @@ def speaking_controls(index,source_sha256,baseline):
   if abs(x)<1:opening=max(opening,gain*.5*(1+math.cos(math.pi*x)))
  p=zero();p.update(frame=index,timeSeconds=t,lipTargetRatio=baseline+(peak-baseline)*opening,mouthOpening=opening,audioSynchronized=False)
  return p
+
+LOOK_CONTROL_VERSION='lp-look-control-v1'
+LOOK_CONTROL_FRAMES,LOOK_CONTROL_FPS=16,12
+LOOK_CONTROL_X=(-1.,-.5,0.,.5,1.)
+LOOK_CONTROL_Y=(-1.,0.,1.)
+LOOK_CONTROL_POINTS=((0.,0.),)+tuple((x,y) for y in LOOK_CONTROL_Y for x in LOOK_CONTROL_X if (x,y)!=(0.,0.))+((0.,0.),)
+
+def look_control_controls(index):
+ if type(index) is not int or not 0<=index<LOOK_CONTROL_FRAMES:raise ValueError('Invalid look-control resource index')
+ x,y=LOOK_CONTROL_POINTS[index];p=zero();p.update(yawDegrees=x*3.,pitchDegrees=y*2.,eyeballX=-x*14.)
+ return p
+
+def look_control_grid():
+ return {'x':list(LOOK_CONTROL_X),'y':list(LOOK_CONTROL_Y),'frame_indices':[[1,2,3,4,5],[6,7,0,8,9],[10,11,12,13,14]]}
