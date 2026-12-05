@@ -238,12 +238,13 @@ async function prepareSource(canvas:HTMLCanvasElement,name:string,extraWarnings:
  }catch(error){await showPreparationFailure(error,analyzedSourceHash,token);return false;}finally{prepared?.release();if(token===preparationToken){preparing=false;setButtons();}}
 }
 const humanBytes=(bytes:number):string=>bytes>=1e9?(bytes/1e9).toFixed(2)+' GB':Math.ceil(bytes/1e6)+' MB';
-function deviceLabel():string{return accelerationInfo?.selection==='cuda'?(accelerationInfo.deviceName||'NVIDIA 顯示卡')+'（GPU 加速）':'CPU（較慢）';}
+function deviceLabel():string{if(accelerationInfo?.selection==='light')return '輕量模式';return accelerationInfo?.selection==='cuda'?(accelerationInfo.deviceName||'NVIDIA 顯示卡')+'（GPU 加速）':'CPU（較慢）';}
 function showAcceleration(info:import('./shared.js').AccelerationSnapshot):void{
  accelerationInfo=info;const select=element<HTMLSelectElement>('acceleration-mode');select.value=info.selection;
- const gpu=select.querySelector<HTMLOptionElement>('option[value="cuda"]');if(gpu){gpu.disabled=!info.cudaAvailable||!info.plans.cuda;gpu.textContent=info.cudaAvailable?'NVIDIA 顯示卡加速 · '+info.deviceName:'NVIDIA 顯示卡加速（此電腦無相容裝置）';}
+ const light=select.querySelector<HTMLOptionElement>('option[value="light"]');if(light){light.hidden=!info.plans.light;light.disabled=!info.plans.light;}
+ const gpu=select.querySelector<HTMLOptionElement>('option[value="cuda"]');if(gpu){gpu.disabled=!info.cudaAvailable||!info.plans.cuda;gpu.textContent=info.cudaAvailable?'原版 · NVIDIA 加速 · '+info.deviceName:'原版 · NVIDIA 加速（此電腦無相容裝置）';}
  element('acceleration-status').textContent=info.reason;
- const plan=info.plans[info.selection];element('motion-device-note').textContent='運算裝置：'+deviceLabel()+'。'+(info.selection==='cpu'?info.reason+' 完成後可沿用結果。':'元件安裝完成後，會使用顯示卡製作動態。')+(plan?' 全新安裝下載約 '+humanBytes(plan.downloadBytes)+'，'+(plan.expandedBytesIsUpperBound?'安裝資料保守上限 ':'安裝後約 ')+humanBytes(plan.expandedBytes)+'，'+(plan.peakIsUpperBound?'安裝過程預留上限 ':'安裝時預留 ')+humanBytes(plan.peakDiskBytes)+(plan.peakIsUpperBound?'（含下載與展開）':'')+'；已驗證的元件會沿用。':'')+' 這是模型推論，不會訓練你的照片。';
+ const plan=info.plans[info.selection];if(info.selection==='light'){element('motion-device-note').textContent='輕量模式會自動選擇可用的顯示卡；實際使用裝置會顯示在製作進度。'+(plan?' 元件包約 '+humanBytes(plan.downloadBytes)+'，安裝後約 '+humanBytes(plan.expandedBytes)+'。':'')+' 不訓練照片，也沒有程式代付的 API 或雲端運算費。';return;}element('motion-device-note').textContent='運算裝置：'+deviceLabel()+'。'+(info.selection==='cpu'?info.reason+' 完成後可沿用結果。':'元件安裝完成後，會使用顯示卡製作動態。')+(plan?' 全新安裝下載約 '+humanBytes(plan.downloadBytes)+'，'+(plan.expandedBytesIsUpperBound?'安裝資料保守上限 ':'安裝後約 ')+humanBytes(plan.expandedBytes)+'，'+(plan.peakIsUpperBound?'安裝過程預留上限 ':'安裝時預留 ')+humanBytes(plan.peakDiskBytes)+(plan.peakIsUpperBound?'（含下載與展開）':'')+'；已驗證的元件會沿用。':'')+' 這是模型推論，不會訓練你的照片。';
 }
 function reflectReadyComponentWorkflow():void{
  componentWorkflowPending=false;element('motion-install-status').textContent='';const reason=element('photo-workflow-step').dataset.preparationReason;
@@ -252,15 +253,16 @@ function reflectReadyComponentWorkflow():void{
 function showComponentSnapshot(snapshot:import('./shared.js').ComponentSnapshot):void{
  componentsReady=snapshot.ready;componentPlan=snapshot.plan;if(snapshot.ready&&componentWorkflowPending)reflectReadyComponentWorkflow();
  element('component-summary').textContent=snapshot.ready?'運算元件已備妥 · '+deviceLabel():'安裝運算元件 · '+deviceLabel();
- element('component-plan').textContent='全新安裝下載約 '+humanBytes(snapshot.plan.downloadBytes)+'；'+(snapshot.plan.expandedBytesIsUpperBound?'安裝資料保守上限 ':'安裝後約 ')+humanBytes(snapshot.plan.expandedBytes)+'，'+(snapshot.plan.peakIsUpperBound?'安裝過程預留上限 ':'安裝時請預留至少 ')+humanBytes(snapshot.plan.peakDiskBytes)+(snapshot.plan.peakIsUpperBound?'（含下載與展開）':'')+'。已驗證的可重用內容會沿用。';
+ element('component-plan').textContent=(accelerationInfo?.selection==='light'?'另行提供的輕量元件包約 ':'全新安裝下載約 ')+humanBytes(snapshot.plan.downloadBytes)+'；'+(snapshot.plan.expandedBytesIsUpperBound?'安裝資料保守上限 ':'安裝後約 ')+humanBytes(snapshot.plan.expandedBytes)+'，'+(snapshot.plan.peakIsUpperBound?'安裝過程預留上限 ':'安裝時請預留至少 ')+humanBytes(snapshot.plan.peakDiskBytes)+(snapshot.plan.peakIsUpperBound?'（含下載與展開）':'')+'。已驗證的可重用內容會沿用。';
  element('component-status').textContent=snapshot.ready?'已備妥，可直接製作；日常播放不需要重新下載。':snapshot.reason||'確認上面的下載量與運算方式後，再按「安裝運算元件」。';
- element('install-components').textContent='安裝運算元件（約 '+humanBytes(snapshot.plan.downloadBytes)+'）';
+ element('install-components').textContent=(accelerationInfo?.selection==='light'?'安裝輕量元件包（約 ':'安裝運算元件（約 ')+humanBytes(snapshot.plan.downloadBytes)+'）';
+ if(accelerationInfo?.selection==='light'&&!snapshot.ready)element('component-status').textContent='按「安裝輕量元件包」。將一併提供的 Belka-Light ZIP 放在下載資料夾即可自動找到；若出現檔案視窗，選這個 ZIP，不用解壓縮。';
  element('prepare-motion').textContent=snapshot.ready?'使用'+deviceLabel()+'製作動態':'安裝並使用'+deviceLabel()+'製作（約 '+humanBytes(snapshot.plan.downloadBytes)+'）';setButtons();
 }
 async function refreshComponentStorage():Promise<void>{
  if(macPlatform||typeof window.belka.componentStorage!=='function'||typeof window.belka.releaseComponents!=='function'){element('component-storage').hidden=true;return;}
  try{componentStorageInfo=await window.belka.componentStorage();element('component-storage').hidden=!componentStorageInfo.supported;
-  element('component-storage-size').textContent=componentStorageInfo.items.map(item=>(item.mode==='cuda'?'顯示卡':'一般運算')+'元件 '+humanBytes(item.bytes)+(item.removable?'':'（'+(item.reason??'目前無法釋放')+'）')).join('；')||'目前沒有可釋放的製作元件。';
+  element('component-storage-size').textContent=componentStorageInfo.items.map(item=>(item.mode==='cuda'?'原版 NVIDIA':'原版 CPU')+'：'+(item.removable?'可釋放約 ':'檔案約 ')+humanBytes(item.bytes)+((item.logicalBytes??item.bytes)>item.bytes?'（檔案總量 '+humanBytes(item.logicalBytes!)+ '，部分與其他位置共用）':'')+(item.removable?'':'（'+(item.reason??'目前無法釋放')+'）')).join('；')||'目前沒有可釋放的製作元件。';
  }catch(error){componentStorageInfo=undefined;element('component-storage').hidden=false;element('component-storage-status').textContent=message(error);}setButtons();
 }
 function componentReleaseButtons():void{
@@ -272,13 +274,14 @@ function componentReleaseButtons():void{
 async function releaseComponentStorage(target:'unused'|'all'):Promise<void>{
  if(componentsReleasing||preparing||componentsInstalling||accelerationChanging||repairBusy)return;
  componentsReleasing=true;setButtons();element('component-storage-status').textContent='正在釋放製作元件；人物與目前播放保留。';
- try{const result=await window.belka.releaseComponents(target);element('component-storage-status').textContent='已釋放 '+humanBytes(result.removedBytes)+'。人物保留，下次製作時會再確認並下載所需元件。';if(target==='all')showComponentSnapshot(await window.belka.componentStatus());await refreshComponentStorage();}
+ try{const result=await window.belka.releaseComponents(target);element('component-storage-status').textContent='已釋放 '+humanBytes(result.removedBytes)+'。人物保留；輕量元件包也保留。下次使用原版製作會先確認所需下載。';if(target==='all')showComponentSnapshot(await window.belka.componentStatus());await refreshComponentStorage();}
  catch(error){element('component-storage-status').textContent=message(error);}
  finally{componentsReleasing=false;setButtons();}
 }
 async function refreshComponents():Promise<void>{try{showAcceleration(await window.belka.accelerationStatus());showComponentSnapshot(await window.belka.componentStatus());}catch(error){componentsReady=false;element('component-status').textContent=message(error);setButtons();}}
 function installationStage(progress:import('./component-installation.js').ComponentProgress):string{
  const phase=progress.phase,raw=progress.message;
+ if(phase==='selecting')return '選擇輕量元件包';if(phase==='checking-archive')return '檢查輕量元件包';if(phase==='extracting')return '安裝輕量運算元件';if(phase==='publishing')return '完成輕量元件設定';
  if(phase==='bootstrap-download')return '下載程式執行元件';
  if(phase==='download-retry')return '連線暫時中斷，正在自動重試下載';if(phase==='reuse')return '沿用已驗證的本機元件';
  if(phase==='download'){if(/torch/i.test(raw))return accelerationInfo?.selection==='cuda'?'下載顯示卡加速元件':'下載 CPU 運算元件';if(/\.pth|liveportrait/i.test(raw))return '下載人像模型';return '下載影像處理元件';}
@@ -373,16 +376,17 @@ async function start():Promise<void>{
  }
  window.belka.onOutputStatus(onOutputStatus);
  window.belka.onComponentProgress(progress=>{if(componentsInstalling){
-  const byteProgress=['bootstrap-download','download','install','verify','validating','bootstrap-extraction','ready'].includes(progress.phase)&&typeof progress.completedBytes==='number'&&typeof progress.totalBytes==='number';
+  const byteProgress=['bootstrap-download','download','install','verify','validating','bootstrap-extraction','checking-archive','extracting','publishing','ready'].includes(progress.phase)&&typeof progress.completedBytes==='number'&&typeof progress.totalBytes==='number';
   const fileProgress=typeof progress.completedFiles==='number'&&typeof progress.totalFiles==='number';
   const detail=byteProgress?humanBytes(progress.completedBytes!)+'／'+humanBytes(progress.totalBytes!):fileProgress?progress.completedFiles+'／'+progress.totalFiles+' 個檔案':'';
   updateProgress(installationStage(progress),byteProgress?progress.completedBytes:fileProgress?progress.completedFiles:undefined,byteProgress?progress.totalBytes:fileProgress?progress.totalFiles:undefined,detail,{phase:progress.phase,trackRate:(byteProgress||fileProgress)&&!/^沿用|已找到/.test(progress.message)});
   updateDiagnostics({operation:'component-installation',device:deviceLabel(),technicalProgress:progress});
  }});
  window.belka.onMotionProgress(progress=>{if(preparing){
+  if(progress.stage==='light-device'&&typeof progress.message==='string')element('motion-device-note').textContent=progress.message.replace(/[\u0000-\u001f\u007f]/g,' ').slice(0,800);
   const completed=typeof progress.completed==='number'?progress.completed:undefined,total=typeof progress.total==='number'?progress.total:undefined;
   const count=completed!==undefined&&total!==undefined?completed+'／'+total+' 張畫面':'';
-  const title=progress.stage?.startsWith('speaking-')?(progress.stage==='speaking-initializing'?'載入說話嘴型模型（2/2）':progress.stage==='speaking-validating'?'檢查說話嘴型與中性銜接（2/2）':'製作說話嘴型（2/2）'):progress.stage==='initializing'?'載入運算元件與人像模型':progress.stage==='source-cache'?'整理照片特徵':progress.stage==='validating'?'檢查並儲存人物動態':'製作人物動態';updateProgress(title,completed,total,count,{phase:progress.stage??'rendering',seconds:progress.estimatedRemainingSeconds,trackRate:(progress.stage==='rendering'||progress.stage?.startsWith('speaking-')===true)&&progress.estimatedRemainingSeconds===undefined&&completed!==undefined&&total!==undefined&&Number.isFinite(completed)&&Number.isFinite(total)&&completed>=0&&total>0&&completed<=total});
+  const title=progress.stage==='light-device'?'確認實際運算裝置':progress.stage?.startsWith('speaking-')?(progress.stage==='speaking-initializing'?'載入說話嘴型模型（2/2）':progress.stage==='speaking-validating'?'檢查說話嘴型與中性銜接（2/2）':'製作說話嘴型（2/2）'):progress.stage==='initializing'?'載入運算元件與人像模型':progress.stage==='source-cache'?'整理照片特徵':progress.stage==='validating'?'檢查並儲存人物動態':'製作人物動態';updateProgress(title,completed,total,count,{phase:progress.stage??'rendering',seconds:progress.estimatedRemainingSeconds,trackRate:(progress.stage==='rendering'||progress.stage?.startsWith('speaking-')===true)&&progress.estimatedRemainingSeconds===undefined&&completed!==undefined&&total!==undefined&&Number.isFinite(completed)&&Number.isFinite(total)&&completed>=0&&total>0&&completed<=total});
  }});
  const env=await window.belka.environment();const buildHash=/^[a-f0-9]{12}$/.test(env.buildHash)?env.buildHash:'建置資訊未備妥';document.title=formatBuildTitle({version:env.appVersion,buildHash});element('build-version').textContent=env.appVersion+' · '+buildHash;workflowStep('第一步：按「選擇照片」，正面、側面或去背照都可以先選。');shortcutPlatform=env.platform;macPlatform=env.platform==='darwin';if(macPlatform){element('mac-setup-guide').hidden=false;element('mac-camera-details').hidden=false;element('native-setup-guide').hidden=true;element('manage-camera').hidden=true;element('camera-removal-note').textContent='Mac 系統鏡頭由官方 OBS 提供。刪除 Belka 不會移除 OBS 的鏡頭延伸功能；需要移除時請依 OBS 官方方式處理。Belka 的照片與模型仍依上方資料位置保存。';element('webex-note').textContent=cameraSelectionGuidance('obs-cmioextension');renderMacCameraEvidence();}element('platform').textContent=(env.platform==='win32'?'Windows':env.platform==='darwin'?'macOS':env.platform)+' · '+env.arch;
  void refreshComponents();
@@ -398,7 +402,7 @@ async function start():Promise<void>{
  }
  window.addEventListener('blur',()=>{const active=document.activeElement;if(active instanceof HTMLInputElement&&active.id.startsWith('shortcut-'))active.blur();});
  element('check-components').addEventListener('click',()=>void refreshComponents());
- element('acceleration-mode').addEventListener('change',()=>{const mode=element<HTMLSelectElement>('acceleration-mode').value;if(accelerationChanging||(mode!=='cpu'&&mode!=='cuda'))return;accelerationChanging=true;setButtons();element('acceleration-status').textContent='正在切換運算方式…';void window.belka.setAcceleration(mode).then(info=>{showAcceleration(info);return window.belka.componentStatus();}).then(showComponentSnapshot).catch(error=>{element('acceleration-status').textContent=message(error);if(accelerationInfo)element<HTMLSelectElement>('acceleration-mode').value=accelerationInfo.selection;}).finally(()=>{accelerationChanging=false;setButtons();});});
+ element('acceleration-mode').addEventListener('change',()=>{const mode=element<HTMLSelectElement>('acceleration-mode').value;if(accelerationChanging||(mode!=='cpu'&&mode!=='cuda'&&mode!=='light'))return;accelerationChanging=true;setButtons();element('acceleration-status').textContent='正在切換運算方式…';void window.belka.setAcceleration(mode).then(info=>{showAcceleration(info);return window.belka.componentStatus();}).then(showComponentSnapshot).catch(error=>{element('acceleration-status').textContent=message(error);if(accelerationInfo)element<HTMLSelectElement>('acceleration-mode').value=accelerationInfo.selection;}).finally(()=>{accelerationChanging=false;setButtons();});});
  element('install-components').addEventListener('click',()=>void installLocalComponents());
  element('cancel-components').addEventListener('click',()=>{componentInstallToken++;updateProgress('正在取消安裝，已完成的下載會保留');element<HTMLButtonElement>('cancel-components').disabled=true;void window.belka.cancelComponents().catch(error=>{element('component-status').textContent=message(error);}).finally(()=>{element<HTMLButtonElement>('cancel-components').disabled=false;});});
  element('prepare-motion').addEventListener('click',()=>void startMotionPreparation());

@@ -356,7 +356,10 @@
             "type": "object",
             "properties": {
               "recipe_version": {
-                "const": "lp-native-camera-v4"
+                "enum": [
+                  "lp-native-camera-v4",
+                  "lp-native-camera-v5"
+                ]
               }
             }
           },
@@ -375,7 +378,10 @@
             "properties": {
               "recipe_version": {
                 "not": {
-                  "const": "lp-native-camera-v4"
+                  "enum": [
+                    "lp-native-camera-v4",
+                    "lp-native-camera-v5"
+                  ]
                 }
               }
             }

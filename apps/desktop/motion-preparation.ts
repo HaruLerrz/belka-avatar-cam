@@ -9,7 +9,7 @@ export interface MotionPreparationConfig {
   /** Trusted main-process paths only. Never accept these from renderer IPC. */
   pythonPath: string; scriptPath: string; sourceRoot: string; sourceReceipt: string;
   modelsRoot: string; workRoot: string; modelsReceipt?: string;
-  device?: 'auto' | 'cpu' | 'cuda'; timeoutMs?: number;
+  device?: 'auto' | 'cpu' | 'cuda' | 'directml'; engine?: 'torch'|'onnx'; timeoutMs?: number;
   /** App-bound native patch generator; fixed core remains in the installed runtime. */
   nativeCamera?: boolean; coreRoot?: string;
   /** Development fixtures only. Normal users retain the finished avatar, not per-frame work folders. */
@@ -122,14 +122,14 @@ export function createMotionPreparation(config: MotionPreparationConfig): Motion
     throw new Error('本機備料元件必須使用主程序固定的完整路徑。');
   const coreRoot=config.coreRoot??dirname(paths.scriptPath);
   if(!isAbsolute(coreRoot)||/[\u0000-\u001f]/.test(coreRoot))throw new Error('本機模型核心路徑無效。');
-  if(config.nativeCamera&&(!config.coreRoot||!['cpu','cuda'].includes(config.device??'')))throw new Error('720p 動態必須使用已確認的本機運算元件。');
+  if(config.nativeCamera&&(!config.coreRoot||!(config.engine==='onnx'?['cpu','directml']:['cpu','cuda']).includes(config.device??'')))throw new Error('720p 動態必須使用已確認的本機運算元件。');
   const timeoutMs = config.timeoutMs ?? MAX_DURATION, device = config.device ?? 'auto';
-  if (!Number.isInteger(timeoutMs) || timeoutMs < 100 || timeoutMs > MAX_DURATION || !['auto','cpu','cuda'].includes(device)) throw new Error('本機備料設定無效。');
+  if (!Number.isInteger(timeoutMs) || timeoutMs < 100 || timeoutMs > MAX_DURATION || !['auto','cpu','cuda','directml'].includes(device)) throw new Error('本機備料設定無效。');
   const required = [paths.pythonPath, paths.scriptPath, paths.sourceReceipt, paths.modelsReceipt,
     ...['bank_math.py','neutral_math.py','proof.py','render_core.py'].map(file => join(coreRoot, file)),
     ...(config.nativeCamera?[join(coreRoot,'bank.py'),join(dirname(paths.scriptPath),'native_math.py')]:[]),
     join(paths.sourceRoot, 'src', 'live_portrait_wrapper.py'), join(paths.sourceRoot, 'src', 'config', 'models.yaml'),
-    ...MODEL_FILES.map(file => join(paths.modelsRoot, file))];
+    ...(config.engine==='onnx'?['appearance','motion','stitch','eye','lip','warping','generator'].map(role=>join(paths.modelsRoot,role+'.onnx')):MODEL_FILES.map(file => join(paths.modelsRoot, file)))];
   let current: Job | undefined;
   const available: MotionPreparation['available'] = async () => {
     try {
@@ -177,7 +177,7 @@ export function createMotionPreparation(config: MotionPreparationConfig): Motion
         check(job);
         const env: NodeJS.ProcessEnv = { ...process.env, PYTHONNOUSERSITE: '1', PYTHONUTF8: '1', PYTHONUNBUFFERED: '1', PYTHONDONTWRITEBYTECODE: '1', MPLBACKEND: 'Agg' };
         for (const key of ['PYTHONPATH','PYTHONHOME','PYTHONSTARTUP','PYTHONINSPECT','PYTHONBREAKPOINT']) delete env[key];
-        const child = spawn(paths.pythonPath, ['-u', paths.scriptPath, ...(config.nativeCamera?['--core-root',coreRoot]:[]), '--source-root', paths.sourceRoot, '--source-receipt', paths.sourceReceipt,
+        const child = spawn(paths.pythonPath, ['-u', paths.scriptPath, ...(config.nativeCamera?['--core-root',coreRoot]:[]),...(config.engine==='onnx'?['--engine','onnx','--device-id','auto']:[]), '--source-root', paths.sourceRoot, '--source-receipt', paths.sourceReceipt,
           '--models-root', paths.modelsRoot, '--models-receipt', paths.modelsReceipt, '--input-root', inputRoot, '--image', join(inputRoot, 'source.png'),
           '--landmarks', join(inputRoot, 'landmarks.json'), '--source-id', snapshot.sourceId, '--source-sha256', snapshot.sourceSha256,
           '--output-root', folder, '--output', outputRoot, '--device', device, '--threads', '4'],

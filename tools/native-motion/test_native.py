@@ -15,20 +15,21 @@ class NativeMotionTests(unittest.TestCase):
   self.assertEqual((left['yawDegrees'],left['eyeballX']),(-3.,14.));self.assertEqual((right['yawDegrees'],right['eyeballX']),(3.,-14.))
   for action in ('nod','look-left','look-right'):
    self.assertEqual(m.action_controls(action,0),m.zero());self.assertEqual(m.action_controls(action,16),m.zero())
- def test_idle_is_six_states_not_baked_blink_clock(self):
-  self.assertEqual(m.IDLE_FRAMES,6);self.assertEqual(m.IDLE_FPS,12)
-  self.assertEqual(m.idle_controls(0),m.idle_controls(5));self.assertEqual(m.idle_controls(1)['eyeClosure'],1.)
+ def test_idle_is_eight_states_not_baked_blink_clock(self):
+  self.assertEqual(m.IDLE_FRAMES,8);self.assertEqual(m.IDLE_FPS,12)
+  self.assertEqual(m.idle_controls(0),m.idle_controls(7));self.assertEqual(m.idle_controls(1)['eyeClosure'],.85)
   self.assertEqual(m.idle_controls(2)['eyeClosure'],.531)
+  self.assertEqual(m.idle_controls(5)['eyeClosure'],.25);self.assertEqual(m.idle_controls(6)['eyeClosure'],.7)
   for i in (3,4):self.assertLessEqual(abs(m.idle_controls(i)['yawDegrees']),.5)
  def test_speaking_has_no_automatic_head_eye_smile_or_blink(self):
   baseline=.012;controls=[m.speaking_controls(i,'a'*64,baseline) for i in range(49)]
   for p in controls:
    for key in ('pitchDegrees','yawDegrees','rollDegrees','eyeballX','eyeballY','eyeClosure','smile','wink','eyebrow'):self.assertEqual(p[key],0.)
-   self.assertGreaterEqual(p['lipTargetRatio'],baseline);self.assertLessEqual(p['lipTargetRatio'],.052)
+   self.assertGreaterEqual(p['lipTargetRatio'],baseline);self.assertLessEqual(p['lipTargetRatio'],.102)
   self.assertEqual(controls[0]['lipTargetRatio'],baseline);self.assertEqual(controls[-1]['lipTargetRatio'],baseline)
   self.assertGreater(len({p['lipTargetRatio'] for p in controls}),8)
  def test_photo_peak_is_bound_and_invalid_photos_rejected(self):
-  self.assertEqual(m.photo_lip_peak(.08),.10);self.assertEqual(m.photo_lip_peak(.01),.05)
+  self.assertEqual(m.photo_lip_peak(.08),.14);self.assertAlmostEqual(m.photo_lip_peak(.01),.10)
   for value in (-.1,.081,float('nan')):
    with self.assertRaises(ValueError):m.photo_lip_peak(value)
  def test_local_compositing_preserves_every_other_pixel(self):

@@ -1,15 +1,15 @@
-"""Native camera v4 controls; pure math, no runtime/model imports."""
+"""Native camera v5 controls; pure math, no runtime/model imports."""
 import math,random
-RECIPE_VERSION='lp-native-camera-v4'
+RECIPE_VERSION='lp-native-camera-v5'
 WIDTH,HEIGHT=1280,720
 ACTION_FPS,ACTION_FRAMES=8,17
 SPEAKING_FPS,SPEAKING_FRAMES=12,49
-IDLE_FRAMES=6
+IDLE_FRAMES=8
 IDLE_FPS=12
 DECODED_LIMIT=96*1024*1024
 ATLAS_PIXELS_LIMIT=16*1024*1024
 PNG_BYTES_LIMIT=32*1024*1024
-PHOTO_PEAK_CAP,PHOTO_PEAK_DELTA=.10,.04
+PHOTO_PEAK_CAP,PHOTO_PEAK_DELTA=.14,.09
 
 def zero():
  return dict(pitchDegrees=0.,yawDegrees=0.,rollDegrees=0.,eyeballX=0.,eyeballY=0.,eyeClosure=0.,smile=0.,wink=0.,eyebrow=0.)
@@ -29,10 +29,12 @@ def action_controls(action,index):
 def idle_controls(index):
  if type(index) is not int or not 0<=index<IDLE_FRAMES:raise ValueError('Invalid native idle state')
  p=zero()
- if index==1:p['eyeClosure']=1.
+ if index==1:p['eyeClosure']=.85
  elif index==2:p['eyeClosure']=.531
  elif index==3:p.update(yawDegrees=-.4,pitchDegrees=.2)
  elif index==4:p.update(yawDegrees=.35,pitchDegrees=-.15)
+ elif index==5:p['eyeClosure']=.25
+ elif index==6:p['eyeClosure']=.7
  return p
 
 def photo_lip_peak(source_lip_ratio):

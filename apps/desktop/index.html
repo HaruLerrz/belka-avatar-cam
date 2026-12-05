@@ -21,7 +21,7 @@
 <details class="panel" id="component-setup">
   <summary id="component-summary">第一次製作動態需要的本機 AI 元件</summary>
   <p id="component-plan">正在計算下載量與所需空間…</p>
-  <div class="acceleration-settings"><label for="acceleration-mode">人物動態的運算方式</label><select id="acceleration-mode" disabled><option value="cuda">NVIDIA 顯示卡加速</option><option value="cpu">CPU（較慢）</option></select><p id="acceleration-status" class="muted">正在檢查可用的加速裝置…</p></div>
+  <div class="acceleration-settings"><label for="acceleration-mode">人物動態的運算方式</label><select id="acceleration-mode" disabled><option value="light">輕量模式（建議，支援多種顯示卡）</option><option value="cuda">原版 · NVIDIA 顯示卡加速（容量較大）</option><option value="cpu">原版 · CPU（較慢）</option></select><p id="acceleration-status" class="muted">正在檢查可用的加速裝置…</p></div>
   <p class="muted">使用現成模型，不會訓練你的照片。這裡列出目前選擇的元件、下載量與空間需求，確認後才開始安裝。</p>
   <div id="component-progress-slot" class="progress-slot"></div>
   <div class="button-row"><button id="install-components" disabled>下載並安裝本機 AI 元件</button><button id="check-components">重新檢查</button></div>
@@ -36,11 +36,11 @@
   <div class="button-row"><button id="manage-camera" disabled>管理／移除系統鏡頭</button></div>
   <p id="storage-status" role="status" aria-live="polite"></p>
   <div id="component-storage" class="component-storage" hidden>
-    <h3>釋放製作元件</h3>
-    <p class="muted">人物做好後，日常播放不需製作元件。釋放後人物會保留，下次製作需重新下載。</p>
+    <h3>釋放原版製作元件</h3>
+    <p class="muted">可移除原版 CPU／NVIDIA 元件，保留已做好的人物。下次使用原版製作需重新下載；輕量元件包會保留。</p>
     <p id="component-storage-size" class="muted"></p>
     <p id="component-release-note" class="muted">先完成目前照片的人物動態，再釋放製作元件。</p>
-    <div class="button-row"><button id="release-unused-components" disabled>釋放未選用元件</button><button id="release-all-components" disabled>保留人物，釋放製作元件</button></div>
+    <div class="button-row"><button id="release-unused-components" disabled>釋放未選用的原版元件</button><button id="release-all-components" disabled>釋放全部原版元件</button></div>
     <p id="component-storage-status" role="status" aria-live="polite"></p>
   </div>
 
