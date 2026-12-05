@@ -36,6 +36,16 @@ async function main(){
  await fs.mkdir(out,{recursive:true});await fs.mkdir(path.join(out,'built-renderer'));
  const manifest=JSON.parse(await fs.readFile(path.join(bank,'motion.json'),'utf8'));
  const source=await fs.readFile(path.join(bank,'source.png'));
+ const identityBytes=await fs.readFile(path.join(root,'dist','build-info.json'));
+ const buildIdentity=JSON.parse(identityBytes.toString('utf8'));
+ if(buildIdentity.version!=='0.1.0-dev.6'||!/^[a-f0-9]{12}$/.test(buildIdentity.buildHash)||buildIdentity.sourceFingerprint.slice(0,12)!==buildIdentity.buildHash)throw new Error('Expected the actual frozen dev6 build identity');
+ evidence.buildIdentity={...buildIdentity,metadataSha256:hash(identityBytes)};
+ const strictModule=path.join(out,'strict-import.cjs');
+ await require(path.join(root,'node_modules','esbuild')).build({entryPoints:[path.join(root,'packages/avatar-core/src/motion-bundle.ts')],outfile:strictModule,bundle:true,platform:'node',format:'cjs',packages:'external',logLevel:'silent'});
+ const {importMotionBundle}=require(strictModule);
+ const strictFiles=[];for(const name of ['motion.json','source.png','idle.png','nod.png','look-left.png','look-right.png'])strictFiles.push({name,bytes:new Uint8Array(await fs.readFile(path.join(bank,name)))});
+ const strictBundle=importMotionBundle(strictFiles,{expectedSource:manifest.source,decodePng:bytes=>{const image=nativeImage.createFromBuffer(Buffer.from(bytes)),size=image.getSize();return{...size,rgba:new Uint8Array(rgba(image))};}});
+ evidence.strictImport={status:'PASS',kind:'actual production importMotionBundle with decoded RGBA8',coreSourceSha256:hash(await fs.readFile(path.join(root,'packages/avatar-core/src/motion-bundle.ts'))),compiledSha256:hash(await fs.readFile(strictModule)),files:strictFiles.map(f=>({name:f.name,bytes:f.bytes.byteLength,sha256:hash(f.bytes)})),stats:strictBundle.stats,warnings:strictBundle.warnings};
  check('Actual canonical source bytes match manifest',hash(source)===manifest.source.source_sha256);
  check('Short-B recipe selected',manifest.preparation.recipe_version==='lp-neutral-bank-v2b',{recipe:manifest.preparation.recipe_version});
  const atlases={},atlasHashes={};let decodedBytes=manifest.source.canonical.width*manifest.source.canonical.height*4;
@@ -44,7 +54,7 @@ async function main(){
   clipData[clip.id]={manifest:clip,width:size.width,rgba:rgba(image)};atlases[clip.id]={png:new Uint8Array(bytes),width:size.width,height:size.height};atlasHashes[clip.id]=clip.sha256;decodedBytes+=size.width*size.height*4;
  }
  const distinctFrames=Object.fromEntries(manifest.clips.map(c=>[c.id,new Set(Array.from({length:c.frame_count},(_,i)=>expected(c.id,i).rgbaSha256)).size]));
- const bundle={manifest,sourcePng:new Uint8Array(source),atlases,stats:{decodedBytes,distinctFrames},warnings:['Offline renderer fixture; integrated visual acceptance is separate.']};
+ const bundle={...strictBundle,warnings:[...strictBundle.warnings,'Offline renderer fixture; integrated visual acceptance is separate.']};
  const document={kind:'clips',motionBundle:bundle,source:manifest.source,sourceLabel:'Pexels 8499301 public neutral renderer fixture',seed:1,neutralAnalysis:{source_sha256:manifest.source.source_sha256,assessment:{policyVersion:1,smileLeft:.00779,smileRight:.00491,jawOpen:.000168,requiresRepair:false,reasons:[]}},warnings:bundle.warnings};
  const files={};for(const name of ['index.html','renderer.js','style.css']){const src=path.join(root,'dist','renderer',name),bytes=await fs.readFile(src);files['/'+name]=bytes;await fs.writeFile(path.join(out,'built-renderer',name),bytes);evidence.build.push({file:path.relative(root,src),bytes:bytes.length,sha256:hash(bytes)});}
  const bootstrap=await fs.readFile(path.join(__dirname,'renderer-fixture-bootstrap.js'));
@@ -57,7 +67,7 @@ async function main(){
   if(!bytes){res.writeHead(404).end();return;}res.setHeader('Content-Type',type);res.end(bytes);
  }catch(error){res.writeHead(500).end(String(error));}});
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const origin='http://127.0.0.1:'+server.address().port;
- ipcMain.on('fixture:init',(event)=>{if(![...windows].some(w=>w.webContents.id===event.sender.id))throw new Error('Unexpected fixture IPC sender');event.returnValue={document,epoch:100,atlasHashes};});
+ ipcMain.on('fixture:init',(event)=>{if(![...windows].some(w=>w.webContents.id===event.sender.id))throw new Error('Unexpected fixture IPC sender');event.returnValue={document,epoch:100,atlasHashes,buildIdentity};});
  async function create(label,query=''){
   const win=new BrowserWindow({show:false,width:1100,height:900,webPreferences:{preload:path.join(__dirname,'renderer-fixture-preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,backgroundThrottling:false,partition:'fixture-'+label+'-'+Date.now()}});windows.add(win);win.__label=label;
   const record={label,visible:win.isVisible(),productMain:false};evidence.windows.push(record);
