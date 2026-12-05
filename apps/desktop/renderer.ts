@@ -1,22 +1,22 @@
-import {BodyLeanWebGL} from '../../packages/avatar-core/src/body-lean-webgl.js';
-import {prepareBodyLeanAssets} from '../../packages/avatar-core/src/body-lean.js';
+import {BodyLayerWebGL} from '../../packages/avatar-core/src/body-layer-webgl.js';
+import {canonicalBodyLayerPhoto,type CanonicalBodyLayers} from './body-layer-source.js';
 import {sampleAim} from '../../packages/avatar-core/src/aim-control.js';
 import {SignalArtifacts,shouldFreezeFrame} from '../../packages/avatar-core/src/signal-artifacts.js';
 import type {AimTransition} from '../../packages/avatar-core/src/aim-control.js';
 import {isMacOBSGuideState,macCameraApprovalLocation,macOBSPrimaryLabel,emptyMacCameraEvidence,nextMacCameraEvidence,type MacOBSGuideState} from './mac-obs-guide.js';
 import {createClipPlayer,hasSpeaking,type ClipPlayer} from '../../packages/avatar-core/src/clip-player.js';
 import {CcdSensor} from '../../packages/avatar-core/src/ccd-sensor.js';
-import {hasLookControl,hasCameraGaze,hasBodyLean,hasCurrentSpeaking,hasCurrentCameraMotion} from '../../packages/avatar-core/src/motion-clips.js';
+import {hasLookControl,hasCameraGaze,hasReliableBodyLean,hasForegroundPatches,hasCurrentSpeaking,hasCurrentCameraMotion} from '../../packages/avatar-core/src/motion-clips.js';
 import type {MotionBundle} from '../../packages/avatar-core/src/motion-bundle.js';
 import {createMeshAvatar,type MeshAvatar} from 'mesh-avatar';
 import {ProgressEta} from './progress-eta.js';
 import {formatBuildTitle} from './build-identity.js';
 import {cameraSelectionGuidance} from './camera-guidance.js';
 import {shortcutLabel,normalizeShortcutAccelerator,acceleratorFromKeyboardEvent} from './shortcut-labels.js';
-import {preparePhoto,prepareBodyLeanMask,inspectPhotoExpression,SourcePhotoNeedsPreparationError} from '../../packages/avatar-core/src/photo-preparation.js';
+import {preparePhoto,inspectPhotoExpression,SourcePhotoNeedsPreparationError} from '../../packages/avatar-core/src/photo-preparation.js';
 import {alignGeneratedClosedEyes,GeneratedAlignmentError} from '../../packages/avatar-core/src/generated-alignment.js';
 import {MotionController} from '../../packages/avatar-core/src/motion-controller.js';
-import {ACTIONS,PRESETS,DEFAULT_OUTPUT_SETTINGS,previewConfiguration,restoreShortcutMapping,hasCurrentNeutralAnalysis,avatarSourcePng,type ClipAvatarDocument,type Action,type AvatarDocument,type GeneratedInputs,type OutputSettings,type OutputStatus,type Quality,type SourceMetadata} from './shared.js';
+import {ACTIONS,PRESETS,DEFAULT_OUTPUT_SETTINGS,previewConfiguration,restoreShortcutMapping,hasCurrentNeutralAnalysis,avatarSourcePng,type MotionPreparationInput,type ClipAvatarDocument,type Action,type AvatarDocument,type GeneratedInputs,type OutputSettings,type OutputStatus,type Quality,type SourceMetadata} from './shared.js';
 const element=<T extends HTMLElement=HTMLElement>(id:string):T=>{const found=document.getElementById(id);if(!found)throw new Error('Missing '+id);return found as T;};
 const context=(canvas:HTMLCanvasElement):CanvasRenderingContext2D=>{const c=canvas.getContext('2d');if(!c)throw new Error('無法建立畫面，請重新啟動程式。');return c;};
 const blob=(bytes:Uint8Array,type='image/png'):Blob=>new Blob([new Uint8Array(bytes)],{type});
@@ -33,7 +33,7 @@ function beginProgress(title:string,area:'photo'|'components'|'motion'|'directio
 function renderProgress():void{element('progress-title').textContent=progressTitle;const elapsed=Math.max(0,Math.floor((performance.now()-progressStarted)/1000));const wait=Math.floor((performance.now()-progressLastUpdate)/1000);element('progress-eta').textContent=progressEta.text(performance.now());element('progress-detail').textContent=(progressDetail?progressDetail+' · ':'')+'已用 '+(elapsed<60?elapsed+' 秒':Math.floor(elapsed/60)+' 分 '+elapsed%60+' 秒')+(wait>=15?' · 尚未收到新進度，可以繼續等候或取消。':'');}
 function updateProgress(title:string,completed?:number,total?:number,detail='',eta?:{phase:string;seconds?:number|undefined;trackRate?:boolean|undefined}):void{progressTitle=title;progressDetail=detail;progressLastUpdate=performance.now();progressEta.update({phase:eta?.phase??title,completed,total,estimatedSeconds:eta?.seconds,trackRate:eta?.trackRate},progressLastUpdate);const meter=element<HTMLProgressElement>('preparation-meter');if(typeof completed==='number'&&typeof total==='number'&&Number.isFinite(completed)&&Number.isFinite(total)&&total>0){meter.max=total;meter.value=Math.max(0,Math.min(total,completed));element('progress-percent').textContent=Math.round(meter.value/total*100)+'%';meter.setAttribute('aria-valuetext',detail||String(Math.round(completed/total*100))+'%');}else{element('progress-percent').textContent='處理中';meter.removeAttribute('value');meter.setAttribute('aria-valuetext','正在處理，目前尚無可計算的百分比');}renderProgress();}
 function endProgress():void{if(progressTicker)clearInterval(progressTicker);progressTicker=undefined;element('preparation-progress').hidden=true;}
-let latestEyesFollowHead=false,controllerRevision=-1,latestBody:import('../../packages/avatar-core/src/aim-control.js').AimTransition|null=null;let bodyGpu:BodyLeanWebGL|undefined,bodyPixels:Uint8ClampedArray|undefined,bodyFailureReported=false;
+let latestEyesFollowHead=false,controllerRevision=-1,latestBody:import('../../packages/avatar-core/src/aim-control.js').AimTransition|null=null;let bodyGpu:BodyLayerWebGL|undefined,bodyPixels:Uint8ClampedArray|undefined,bodyFailureReported=false;
 function acceptControllerView(state:import('./shared.js').ControllerState):void{if(state.revision<controllerRevision)return;controllerRevision=state.revision;latestBody=state.body??null;const previous=latestEyesFollowHead;latestEyesFollowHead=state.eyesFollowHead??false;clipPlayer?.setEyesFollowHead(latestEyesFollowHead);if(previous!==latestEyesFollowHead)nativeFrameKey='';}
 let clipEpoch=0;
 let offset=0;const now=():number=>performance.now()/1000+offset;
@@ -49,29 +49,44 @@ let shortcutMapping=restoreShortcutMapping(null);let latestAim:AimTransition|nul
 let preparing=false,preparationFinalizing=false,hasSource=false,preparationToken=0,outputState:OutputStatus['state']='stopped',paused=false,frameRate:number=PRESETS[DEFAULT_OUTPUT_SETTINGS.quality].fps;
 let macPlatform=false,macGuideShown=false;let macGuideState:MacOBSGuideState|undefined;let macCameraEvidence=emptyMacCameraEvidence();
 function renderMacCameraEvidence():void{if(!macPlatform)return;const list=element('mac-camera-evidence');list.replaceChildren();for(const text of ['本機輸出程序：'+(macCameraEvidence.helperReady?'已回報就緒':'尚未驗證'),'鏡頭裝置：'+(macCameraEvidence.deviceOpened?'已回報開啟':'尚未開啟驗證'),'第一幀：'+(macCameraEvidence.firstFrame?'已回報送出':'尚未送出驗證'),'Webex／會議接收端：仍待本人在個人預覽確認']){const item=document.createElement('li');item.textContent=text;list.append(item);}}
+let aiGoal:'photo-repair'|'body-layer'='photo-repair';let currentLayers:CanonicalBodyLayers|undefined;
+let bodyWorkflowSaved:{document:ClipAvatarDocument;canvas:HTMLCanvasElement;hash:string}|undefined;
 let optionalRepairSaved:{document?:ClipAvatarDocument;pending?:typeof pendingMotion}|undefined;let activeSourceHash='';
-let pendingMotion:{input:{landmarks:Readonly<{x:number;y:number;z:number}>[];sourceSha256:string;sourceId:string};name:string;assessment:import('../../packages/avatar-core/src/source-expression.js').SourceExpressionAssessment;warnings:string[];derivedFrom?:SourceMetadata}|undefined;
+let pendingMotion:{input:MotionPreparationInput;name:string;assessment:import('../../packages/avatar-core/src/source-expression.js').SourceExpressionAssessment;warnings:string[];derivedFrom?:SourceMetadata}|undefined;
 let clipPlayer:ClipPlayer|undefined,clipImages:Record<string,HTMLImageElement>={};
 let engine:MeshAvatar|undefined,timer:ReturnType<typeof setInterval>|undefined,motion:MotionController|undefined,releaseUrls:(()=>void)|undefined;
 const stage=element<HTMLCanvasElement>('preview'),stageContext=context(stage);
 const sensorCanvas=document.createElement('canvas');sensorCanvas.width=320;sensorCanvas.height=180;
 const sensorContext=sensorCanvas.getContext('2d',{willReadFrequently:true})!;
 const sensorPixels=new ImageData(320,180);let legacyCcd:CcdSensor|undefined;let cameraTexture:'off'|'standard'|'strong'|'webcam'='webcam';let naturalBlinkEnabled=true;let signalArtifacts=false,signalHasFrame=false;let signalFx:SignalArtifacts|undefined;
-const nativeCanvas=document.createElement('canvas');nativeCanvas.width=1280;nativeCanvas.height=720;const nativeContext=nativeCanvas.getContext('2d',{willReadFrequently:true})!;let nativeNeutral:HTMLImageElement|undefined,nativeCcd:CcdSensor|undefined,nativePixels:ImageData|undefined,nativeRaw:ImageData|undefined,nativeFrameKey='';
+const nativeCanvas=document.createElement('canvas');nativeCanvas.width=1280;nativeCanvas.height=720;const nativeContext=nativeCanvas.getContext('2d',{willReadFrequently:true})!;let nativeNeutral:HTMLImageElement|undefined,nativeBackground:HTMLImageElement|undefined,nativeForeground=false,nativeCcd:CcdSensor|undefined,nativePixels:ImageData|undefined,nativeRaw:ImageData|undefined,nativeFrameKey='';
+const compositeCanvas=document.createElement('canvas');compositeCanvas.width=1280;compositeCanvas.height=720;const compositeContext=compositeCanvas.getContext('2d',{willReadFrequently:true})!;
 const runtimeCanvas=document.createElement('canvas');runtimeCanvas.className='runtime-canvas';runtimeCanvas.setAttribute('aria-hidden','true');document.body.append(runtimeCanvas);
 const cutout=document.createElement('canvas'),cut=context(cutout);
 let lastTick=now(),sourceImage:HTMLImageElement|undefined,maskImage:HTMLImageElement|undefined,closedPatch:HTMLCanvasElement|undefined;
 const labels:Record<Action,string>={nod:'點頭','look-left':'向左看（你的左側）','look-right':'向右看（你的右側）',neutral:'回到待機',talk:'說話／停止說話'};
-function dispose():void{bodyGpu?.destroy();bodyGpu=undefined;bodyPixels=undefined;bodyFailureReported=false;signalHasFrame=false;signalFx=undefined;if(timer)clearInterval(timer);timer=undefined;engine?.destroy();engine=undefined;motion=undefined;clipPlayer=undefined;clipImages={};legacyCcd=undefined;nativeNeutral=undefined;nativeCcd=undefined;nativePixels=undefined;nativeRaw=undefined;nativeFrameKey='';releaseUrls?.();releaseUrls=undefined;sourceImage=undefined;maskImage=undefined;closedPatch=undefined;}
+function dispose():void{bodyGpu?.destroy();bodyGpu=undefined;bodyPixels=undefined;bodyFailureReported=false;signalHasFrame=false;signalFx=undefined;if(timer)clearInterval(timer);timer=undefined;engine?.destroy();engine=undefined;motion=undefined;clipPlayer=undefined;clipImages={};legacyCcd=undefined;nativeNeutral=undefined;nativeBackground=undefined;nativeForeground=false;nativeCcd=undefined;nativePixels=undefined;nativeRaw=undefined;nativeFrameKey='';releaseUrls?.();releaseUrls=undefined;sourceImage=undefined;maskImage=undefined;closedPatch=undefined;}
 function draw():void{
  const t=now(),signalTime=Math.floor(Math.max(0,t-clipEpoch)*frameRate+1e-8)/frameRate;
  if(signalArtifacts&&signalHasFrame&&clipPlayer&&currentDocument&&shouldFreezeFrame(signalTime,currentDocument.seed))return;
  if(paused)return;
  if(clipPlayer&&nativeNeutral&&nativePixels){
   const frame=clipPlayer.sample(t),atlas=clipImages[frame.clipId],r=frame.sourceRect,destination=frame.destinationRect;if(!atlas||!destination)return;const key=frame.clipId+':'+frame.frameIndex+':'+(frame.overlay?frame.overlay.clipId+':'+frame.overlay.frameIndex:'base');
-  if(nativeFrameKey!==key||!nativeRaw){nativeContext.globalCompositeOperation='copy';nativeContext.drawImage(nativeNeutral,0,0);nativeContext.globalCompositeOperation='source-over';nativeContext.drawImage(atlas,r.x,r.y,r.width,r.height,destination.x,destination.y,destination.width,destination.height);if(frame.overlay){const o=frame.overlay,patch=clipImages[o.clipId];if(!patch)return;nativeContext.drawImage(patch,o.sourceRect.x,o.sourceRect.y,o.sourceRect.width,o.sourceRect.height,o.destinationRect.x,o.destinationRect.y,o.destinationRect.width,o.destinationRect.height);}nativeRaw=nativeContext.getImageData(0,0,1280,720);nativeFrameKey=key;}
-  let bodySource:Uint8ClampedArray=nativeRaw.data;const posture=sampleAim(latestBody,t);if(bodyGpu&&bodyPixels&&(posture.x!==0||posture.y!==0)){try{bodyGpu.composeInto(nativeRaw.data,{sideways:-posture.x,forward:Math.max(0,posture.y)},bodyPixels,nativeFrameKey);bodySource=bodyPixels;}catch(error){reportBodyFailure(error);}}const contentTick=Math.floor(Math.max(0,t-clipEpoch)*frameRate+1e-8);nativePixels.data.set(nativeCcd?nativeCcd.process(bodySource,contentTick/frameRate):bodySource);if(signalFx)nativePixels.data.set(signalFx.process(nativePixels.data,contentTick/frameRate));signalHasFrame=true;
-  if(stage.width===1280&&stage.height===720)stageContext.putImageData(nativePixels,0,0);else{nativeContext.putImageData(nativePixels,0,0);stageContext.globalCompositeOperation='copy';stageContext.imageSmoothingEnabled=true;stageContext.imageSmoothingQuality='high';stageContext.drawImage(nativeCanvas,0,0,stage.width,stage.height);}return;
+  if(nativeFrameKey!==key||!nativeRaw){
+   nativeContext.globalCompositeOperation='copy';nativeContext.drawImage(nativeNeutral,0,0);nativeContext.globalCompositeOperation='source-over';
+   if(nativeForeground)nativeContext.clearRect(destination.x,destination.y,destination.width,destination.height);
+   nativeContext.drawImage(atlas,r.x,r.y,r.width,r.height,destination.x,destination.y,destination.width,destination.height);
+   if(frame.overlay){const o=frame.overlay,patch=clipImages[o.clipId];if(!patch)return;if(nativeForeground)nativeContext.clearRect(o.destinationRect.x,o.destinationRect.y,o.destinationRect.width,o.destinationRect.height);nativeContext.drawImage(patch,o.sourceRect.x,o.sourceRect.y,o.sourceRect.width,o.sourceRect.height,o.destinationRect.x,o.destinationRect.y,o.destinationRect.width,o.destinationRect.height);}
+   nativeRaw=nativeContext.getImageData(0,0,1280,720);nativeFrameKey=key;
+  }
+  let bodySource:Uint8ClampedArray=nativeRaw.data;
+  if(nativeForeground){
+   const posture=sampleAim(latestBody,t);
+   if(bodyGpu&&bodyPixels){try{bodyGpu.composeInto(nativeRaw.data,{sideways:-posture.x,forward:Math.max(0,posture.y)},bodyPixels,nativeFrameKey);bodySource=bodyPixels;}catch(error){reportBodyFailure(error);}}
+   if(!bodyGpu){if(!nativeBackground)return;compositeContext.globalCompositeOperation='copy';compositeContext.drawImage(nativeBackground,0,0);compositeContext.globalCompositeOperation='source-over';compositeContext.drawImage(nativeCanvas,0,0);bodySource=compositeContext.getImageData(0,0,1280,720).data;}
+  }
+  const contentTick=Math.floor(Math.max(0,t-clipEpoch)*frameRate+1e-8);nativePixels.data.set(nativeCcd?nativeCcd.process(bodySource,contentTick/frameRate):bodySource);if(signalFx)nativePixels.data.set(signalFx.process(nativePixels.data,contentTick/frameRate));signalHasFrame=true;
+  if(stage.width===1280&&stage.height===720)stageContext.putImageData(nativePixels,0,0);else{compositeContext.putImageData(nativePixels,0,0);stageContext.globalCompositeOperation='copy';stageContext.imageSmoothingEnabled=true;stageContext.imageSmoothingQuality='high';stageContext.drawImage(compositeCanvas,0,0,stage.width,stage.height);}return;
  }
  if(clipPlayer&&!nativeNeutral){const frame=clipPlayer.sample(t),atlas=clipImages[frame.clipId];if(!atlas)return;const r=frame.sourceRect;
   sensorContext.globalCompositeOperation='source-over';sensorContext.fillStyle='#101111';sensorContext.fillRect(0,0,320,180);sensorContext.drawImage(atlas,r.x,r.y,r.width,r.height,0,0,320,180);
@@ -114,12 +129,12 @@ async function mount(documentData:AvatarDocument,width:number,height:number,fps:
  if(new URLSearchParams(location.search).has('output')){stage.style.width=width+'px';stage.style.height=height+'px';}
  if(documentData.kind==='clips'){
   const control=typeof window.belka.controllerState==='function'?await window.belka.controllerState():undefined;if(control){acceptControllerView(control);clipEpoch=control.motionEpoch;if(control.aim&&(!latestAim||control.aim.seq>=latestAim.seq))latestAim=control.aim;}
-  const native=documentData.motionBundle.manifest.composition?.mode==='native-patches-v1';
+  nativeForeground=hasForegroundPatches(documentData.motionBundle);const native=nativeForeground||documentData.motionBundle.manifest.composition?.mode==='native-patches-v1';
   const urls:Record<string,string>={};for(const[id,atlas]of Object.entries(documentData.motionBundle.atlases))if(atlas)urls[id]=URL.createObjectURL(blob(atlas.png));
-  if(documentData.motionBundle.bodyLean){urls['body-background']=URL.createObjectURL(blob(documentData.motionBundle.bodyLean.background.png));urls['body-mask']=URL.createObjectURL(blob(documentData.motionBundle.bodyLean.mask.png));}if(native){const neutral=documentData.motionBundle.neutral;if(!neutral||neutral.width!==1280||neutral.height!==720)throw new Error('完整原生中性畫面尚未備妥，請重新製作動態。');urls['native-neutral']=URL.createObjectURL(blob(neutral.png));}
+  if(hasReliableBodyLean(documentData.motionBundle)&&documentData.motionBundle.bodyLean){urls['body-background']=URL.createObjectURL(blob(documentData.motionBundle.bodyLean.background.png));}if(native){const neutral=documentData.motionBundle.neutral;if(!neutral||neutral.width!==1280||neutral.height!==720)throw new Error('完整原生中性畫面尚未備妥，請重新製作動態。');urls['native-neutral']=URL.createObjectURL(blob(neutral.png));}
   releaseUrls=()=>{for(const url of Object.values(urls))URL.revokeObjectURL(url);};
   clipImages=Object.fromEntries(await Promise.all(Object.entries(urls).map(async([id,url])=>[id,await image(url)])));
-  if(native){nativeNeutral=clipImages['native-neutral'];if(nativeNeutral?.naturalWidth!==1280||nativeNeutral.naturalHeight!==720)throw new Error('原生中性畫面尺寸不符，請重新製作動態。');nativePixels=new ImageData(1280,720);}configureCameraTexture(cameraTexture);configureSignal(signalArtifacts);configureBody(documentData);
+  if(native){nativeBackground=clipImages['body-background'];nativeNeutral=clipImages['native-neutral'];if(nativeNeutral?.naturalWidth!==1280||nativeNeutral.naturalHeight!==720)throw new Error('原生中性畫面尺寸不符，請重新製作動態。');nativePixels=new ImageData(1280,720);}configureCameraTexture(cameraTexture);configureSignal(signalArtifacts);configureBody(documentData);
   clipPlayer=createClipPlayer(documentData.motionBundle,{idleEpochSeconds:clipEpoch,seed:documentData.seed,outputFps:fps,blinkEnabled:naturalBlinkEnabled,eyesFollowHead:latestEyesFollowHead});if(latestAim)clipPlayer.applyAim(latestAim);const fresh=typeof window.belka.controllerState==='function'?await window.belka.controllerState():control;if(fresh)acceptControllerView(fresh);if(fresh?.aim&&(!latestAim||fresh.aim.seq>=latestAim.seq))latestAim=fresh.aim;if(latestAim)clipPlayer.applyAim(latestAim);const since=fresh?fresh.speakingSince:initialSpeakingSince;if(typeof since==='number'&&clipPlayer.hasSpeaking)clipPlayer.trigger('talk',since);else if(fresh?.lastAction&&fresh.lastAction.name!=='talk'&&fresh.lastAction.atSeconds>=clipEpoch)clipPlayer.trigger(fresh.lastAction.name,fresh.lastAction.atSeconds);paused=false;updatePreviewLabel();schedule();if(!new URLSearchParams(location.search).has('output'))void refreshComponentStorage();return;
  }
  motion=new MotionController(documentData.seed);
@@ -156,7 +171,7 @@ function drawOriginalPhoto():void{
  stageContext.drawImage(currentSource,left,top,width,height);updatePreviewLabel();
 }
 function showOriginalPhoto(canvas:HTMLCanvasElement,name:string):void{
- optionalRepairSaved=undefined;activeSourceHash='';element('retry-preparation').textContent='再試一次';currentSource=canvas;currentDocument=null;hasSource=false;paused=false;pendingMotion=undefined;element('select-photo').classList.remove('primary');element('select-photo').textContent='換一張照片';
+ optionalRepairSaved=undefined;configureAiCard('photo-repair');element('body-layer-preview').hidden=true;activeSourceHash='';element('retry-preparation').textContent='再試一次';currentSource=canvas;currentDocument=null;hasSource=false;paused=false;pendingMotion=undefined;element('select-photo').classList.remove('primary');element('select-photo').textContent='換一張照片';
  element('photo-name').textContent=name;element('empty-state').hidden=true;element('preview-label').hidden=false;
  element('photo-repair-card').hidden=true;element('retry-preparation').hidden=true;element('repair-status').textContent='';element('asset-status').textContent='';aiInstructionsReady=false;element<HTMLTextAreaElement>('ai-instructions').value='';workflowStep('照片已顯示，正在自動整理。');
  element('quality-note').textContent='目前顯示原照片，尚未生成動態；準備完成後才能開始鏡頭輸出。';
@@ -166,7 +181,7 @@ async function showPreparationFailure(error:unknown,sourceHash:string,token:numb
  if(token!==preparationToken)return;
  dispose();currentDocument=null;drawOriginalPhoto();const reason=message(error);
  if(error instanceof SourcePhotoNeedsPreparationError&&sourceHash){
-  element('photo-repair-card').hidden=false;highlightAiAction('copy-instructions');element('retry-preparation').hidden=true;
+  configureAiCard('photo-repair');element('photo-repair-card').hidden=false;highlightAiAction('copy-instructions');element('retry-preparation').hidden=true;
   element('preparation').textContent='照片已收到。接下來依下方 3 步，讓 AI 準備可用的人像與背景。';
   workflowStep('下一步：複製指令、儲存附件交給自己的 AI，再把生成圖片帶回這裡。',error.reason);
   element('repair-reason').textContent=error.reason==='framing'?'這張照片比較像近拍人像。程式會把拍攝距離、人物位置、表情與房間背景一起整理成一份 AI 指令；照下方 3 步取得一張完整圖片即可。':error.reason==='transparent-background'?'這是去背人像，程式會把補背景、人物姿態與表情一起整理成一份 AI 指令。你不需要另找背景或自行合成。':'這張照片先交給 AI 整理成人物素材；姿態、表情與需要的背景會一次處理。照下方 3 步操作即可。';
@@ -183,8 +198,8 @@ async function requestOptionalPhotoRepair():Promise<void>{
  try{await showPreparationFailure(new SourcePhotoNeedsPreparationError('framing','由你選擇交給 AI 整理人物與背景。'),activeSourceHash,token,true);}finally{if(token===preparationToken){preparing=false;setButtons();}}
 }
 async function continueOriginalPhoto():Promise<void>{
- const saved=optionalRepairSaved;if(!saved||repairBusy||preparing||!activeSourceHash)return;repairBusy=true;setButtons();
- try{await window.belka.markPhotoNeedsRepair(false,activeSourceHash);if(saved.document){await window.belka.setAvatar(saved.document);const config=previewConfiguration(settings());await mount(saved.document,config.width,config.height,config.fps);}pendingMotion=saved.pending;optionalRepairSaved=undefined;aiInstructionsReady=false;element('photo-repair-card').hidden=true;element('retry-preparation').hidden=true;element('retry-preparation').textContent='再試一次';element('preparation').textContent=saved.document?'已回到原本人像，確認預覽後即可開始。':'原照片可繼續使用，接著製作人物動態。';workflowStep(saved.document?'最後一步：確認預覽，按「開始輸出」。':'下一步：製作人物動態。');}catch(error){element('repair-status').textContent=message(error);}finally{repairBusy=false;setButtons();}
+ const bodySaved=bodyWorkflowSaved,saved=bodySaved?{document:bodySaved.document}:optionalRepairSaved;if(!saved||repairBusy||preparing||!activeSourceHash)return;repairBusy=true;setButtons();
+ try{if(bodySaved){const original=avatarSourcePng(bodySaved.document)!;const cached=await window.belka.saveCanonical(original);activeSourceHash=cached.hash;currentSource=bodySaved.canvas;currentLayers=undefined;}await window.belka.markPhotoNeedsRepair(false,activeSourceHash);if(saved.document){await window.belka.setAvatar(saved.document);const config=previewConfiguration(settings());await mount(saved.document,config.width,config.height,config.fps);}pendingMotion='pending' in saved?saved.pending:undefined;optionalRepairSaved=undefined;bodyWorkflowSaved=undefined;configureAiCard('photo-repair');element('body-layer-preview').hidden=true;aiInstructionsReady=false;element('photo-repair-card').hidden=true;element('retry-preparation').hidden=true;element('retry-preparation').textContent='再試一次';element('preparation').textContent=saved.document?'已回到原本人像，確認預覽後即可開始。':'原照片可繼續使用，接著製作人物動態。';workflowStep(saved.document?'最後一步：確認預覽，按「開始輸出」。':'下一步：製作人物動態。');}catch(error){element('repair-status').textContent=message(error);}finally{repairBusy=false;setButtons();}
 }
 async function prepareRepairPackage():Promise<void>{
  if(preparing||repairBusy||!hasSource)return;
@@ -203,7 +218,7 @@ function updateSpeakingControls():void{const available=speakingAvailable(),activ
 async function addSpeakingToCurrent():Promise<void>{if(preparing||componentsInstalling||repairBusy||!['stopped','error'].includes(outputState))return;const saved=currentDocument,source=saved&&avatarSourcePng(saved);if(!saved||!source)return;const canvas=await canonicalCanvas(source);if(currentDocument!==saved||preparing||!['stopped','error'].includes(outputState))return;const analysis=prepareSource(canvas,saved.sourceLabel,[],undefined,saved.derivedFrom),ticket=preparationToken;await analysis;if(ticket!==preparationToken||pendingMotion?.input.sourceSha256!==saved.source.source_sha256)return;if(pendingMotion){if(componentsReady)await startMotionPreparation();else workflowStep('要補上說話動態，請確認下方運算方式與元件容量，再按製作。');}}
 function performAction(name:Action):void{if(name==='talk'&&!speakingAvailable()){void addSpeakingToCurrent().catch(error=>{element('speaking-status').textContent=message(error);});return;}window.belka.action(name);}
 function setButtons():void{
- const ready=Boolean(currentDocument&&hasCurrentNeutralAnalysis(currentDocument))&&!preparing;
+ const ready=Boolean(currentDocument&&hasCurrentNeutralAnalysis(currentDocument))&&!preparing&&!repairBusy;
  element<HTMLButtonElement>('manage-camera').disabled=!setupCanManage||preparing||componentsInstalling||componentsReleasing||!['stopped','error'].includes(outputState);
  element<HTMLButtonElement>('launch-setup').disabled=!setupCanInstall||preparing||componentsInstalling||componentsReleasing||!['stopped','error'].includes(outputState);
  for(const id of ['mac-open-settings'])element<HTMLButtonElement>(id).disabled=!macGuideState?.supportedOS||macGuideState.busy||preparing||componentsInstalling||componentsReleasing||!['stopped','error'].includes(outputState);
@@ -217,9 +232,9 @@ function setButtons():void{
  element<HTMLButtonElement>('change-acceleration').disabled=!accelerationInfo||accelerationChanging||preparing||componentsInstalling||componentsReleasing||!['stopped','error'].includes(outputState);
  element<HTMLButtonElement>('install-components').disabled=accelerationChanging||componentsReady||preparing||componentsInstalling||componentsReleasing||!componentPlan||!['stopped','error'].includes(outputState);element('cancel-components').hidden=!componentsInstalling;
  element<HTMLButtonElement>('prepare-motion').disabled=accelerationChanging||!pendingMotion||(!componentsReady&&!componentPlan)||preparing||componentsInstalling||componentsReleasing||repairBusy||!['stopped','error'].includes(outputState);
- element<HTMLButtonElement>('output').disabled=preparing||componentsInstalling||(!ready&&!['starting','sending'].includes(outputState))||outputState==='stopping'||macPlatform&&macGuideState?.busy===true;
+ element<HTMLButtonElement>('output').disabled=preparing||repairBusy||componentsInstalling||(!ready&&!['starting','sending'].includes(outputState))||outputState==='stopping'||macPlatform&&macGuideState?.busy===true;
  element<HTMLButtonElement>('pause-preview').disabled=!ready;
- element<HTMLButtonElement>('open-controller').disabled=preparing||componentsInstalling||componentsReleasing;const directionReady=currentDocument?.kind==='clips'&&hasLookControl(currentDocument.motionBundle);element('prepare-directions').hidden=!ready||directionReady;element('prepare-body').hidden=!ready||currentDocument?.kind==='clips'&&hasBodyLean(currentDocument.motionBundle)&&!bodyFailureReported;element<HTMLButtonElement>('prepare-body').disabled=preparing||componentsInstalling||componentsReleasing||!['stopped','error'].includes(outputState);element('prepare-camera-gaze').hidden=!ready||currentDocument?.kind==='clips'&&hasCameraGaze(currentDocument.motionBundle);element<HTMLButtonElement>('prepare-camera-gaze').disabled=preparing||componentsInstalling||componentsReleasing||!['stopped','error'].includes(outputState);const speechReady=currentDocument?.kind==='clips'&&hasCurrentSpeaking(currentDocument.motionBundle);element('prepare-speaking').hidden=!ready||speechReady;element<HTMLButtonElement>('prepare-speaking').disabled=preparing||componentsInstalling||componentsReleasing||!['stopped','error'].includes(outputState);element<HTMLButtonElement>('prepare-directions').disabled=preparing||componentsInstalling||componentsReleasing||!['stopped','error'].includes(outputState);
+ element<HTMLButtonElement>('open-controller').disabled=preparing||componentsInstalling||componentsReleasing;const directionReady=currentDocument?.kind==='clips'&&hasLookControl(currentDocument.motionBundle);element('prepare-directions').hidden=!ready||directionReady;element('prepare-body').hidden=!ready||currentDocument?.kind==='clips'&&hasReliableBodyLean(currentDocument.motionBundle)&&!bodyFailureReported;element<HTMLButtonElement>('prepare-body').disabled=preparing||repairBusy||componentsInstalling||componentsReleasing||!['stopped','error'].includes(outputState);element('prepare-camera-gaze').hidden=!ready||currentDocument?.kind==='clips'&&hasCameraGaze(currentDocument.motionBundle);element<HTMLButtonElement>('prepare-camera-gaze').disabled=preparing||repairBusy||componentsInstalling||componentsReleasing||!['stopped','error'].includes(outputState);const speechReady=currentDocument?.kind==='clips'&&hasCurrentSpeaking(currentDocument.motionBundle);element('prepare-speaking').hidden=!ready||speechReady;element<HTMLButtonElement>('prepare-speaking').disabled=preparing||repairBusy||componentsInstalling||componentsReleasing||!['stopped','error'].includes(outputState);element<HTMLButtonElement>('prepare-directions').disabled=preparing||repairBusy||componentsInstalling||componentsReleasing||!['stopped','error'].includes(outputState);
  for(const button of document.querySelectorAll<HTMLButtonElement>('[data-action]'))button.disabled=!ready||componentsInstalling||['starting','stopping'].includes(outputState)||(button.dataset.action==='talk'&&!speakingAvailable()&&!['stopped','error'].includes(outputState));updateSpeakingControls();componentReleaseButtons();
  const optionalAi=element<HTMLButtonElement>('optional-ai-repair');optionalAi.hidden=!hasSource||!element('photo-repair-card').hidden;optionalAi.disabled=!hasSource||preparing||componentsInstalling||componentsReleasing||repairBusy||!activeSourceHash||!['stopped','error'].includes(outputState);
  for(const id of ['copy-instructions','export-package','import-package','prepare-repair'])element<HTMLButtonElement>(id).disabled=!hasSource||!aiInstructionsReady||preparing||componentsInstalling||componentsReleasing||repairBusy||!['stopped','error'].includes(outputState);
@@ -234,8 +249,8 @@ async function canonicalCanvas(bytes:Uint8Array):Promise<HTMLCanvasElement>{
  const scale=Math.min(1,1280/bitmap.width,960/bitmap.height),canvas=document.createElement('canvas');
  canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));context(canvas).drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();return canvas;
 }
-async function prepareSource(canvas:HTMLCanvasElement,name:string,extraWarnings:string[]=[],_closedEyes?:Uint8Array,derivedFrom?:SourceMetadata):Promise<boolean>{
- const token=++preparationToken;preparing=true;dispose();showOriginalPhoto(canvas,name);setButtons();beginProgress('正在讀取照片、檢查人物與背景');
+async function prepareSource(canvas:HTMLCanvasElement,name:string,extraWarnings:string[]=[],_closedEyes?:Uint8Array,derivedFrom?:SourceMetadata,layers?:CanonicalBodyLayers):Promise<boolean>{
+ const token=++preparationToken;preparing=true;dispose();showOriginalPhoto(canvas,name);currentLayers=layers;setButtons();beginProgress('正在讀取照片、檢查人物與背景');
  element('preparation').textContent='照片已載入，正在本機檢查…';
  let analyzedSourceHash='';let prepared:Awaited<ReturnType<typeof preparePhoto>>|undefined;
  try{
@@ -243,11 +258,11 @@ async function prepareSource(canvas:HTMLCanvasElement,name:string,extraWarnings:
   if(hasTransparentBackground(canvas))throw new SourcePhotoNeedsPreparationError('transparent-background','來源為透明去背照片，需要同次準備完整人物與固定背景。');
   prepared=await preparePhoto(canvas,{faceModelUrl:'/models/face_landmarker.task',segmentationModelUrl:'/models/selfie_multiclass_256x256.tflite',wasmRoot:'/wasm',webcamFraming:true,onProgress:stage=>{if(token===preparationToken){element('preparation').textContent=stage;updateProgress(stage);}}});
   if(token!==preparationToken)return false;
-  pendingMotion={input:{landmarks:prepared.landmarks.map(point=>({x:point.x,y:point.y,z:point.z})),sourceSha256:cached.hash,sourceId:'photo-'+cached.hash.slice(0,16)},name,assessment:prepared.expression,warnings:[...extraWarnings],...(derivedFrom?{derivedFrom}:{})};
+  pendingMotion={input:{landmarks:prepared.landmarks.map(point=>({x:point.x,y:point.y,z:point.z})),sourceSha256:cached.hash,sourceId:'photo-'+cached.hash.slice(0,16),...(layers?{layers}:{})},name,assessment:prepared.expression,warnings:[...extraWarnings],...(derivedFrom?{derivedFrom}:{})};
   element('preparation').textContent='照片已整理好。接著按「製作人物動態」，完成後就能預覽。';
   workflowStep('下一步：製作人物動態。第一次會在本機使用現成 AI 模型，可能需要數十分鐘；完成後可重複使用。');
   return false;
- }catch(error){await showPreparationFailure(error,analyzedSourceHash,token);return false;}finally{prepared?.release();if(token===preparationToken){preparing=false;setButtons();}}
+ }catch(error){await showPreparationFailure(error,analyzedSourceHash,token);if(layers&&error instanceof SourcePhotoNeedsPreparationError&&token===preparationToken){configureAiCard('body-layer');await window.belka.markPhotoNeedsRepair(true,analyzedSourceHash,'body-layer');element<HTMLTextAreaElement>('ai-instructions').value=await window.belka.getAssetInstructions();aiInstructionsReady=true;element('repair-reason').textContent='兩張圖已讀取，但合成後的人像仍無法建立動態。請把這份指令和參考照片交回原本的 AI 調整人物姿態；透明人物不要包含椅子，房間需完整保留椅子。';}return false;}finally{prepared?.release();if(token===preparationToken){preparing=false;setButtons();}}
 }
 const humanBytes=(bytes:number):string=>bytes>=1e9?(bytes/1e9).toFixed(2)+' GB':Math.ceil(bytes/1e6)+' MB';
 function deviceLabel():string{if(accelerationInfo?.selection==='light')return '輕量模式';return accelerationInfo?.selection==='cuda'?(accelerationInfo.deviceName||'NVIDIA 顯示卡')+'（GPU 加速）':'CPU（較慢）';}
@@ -324,10 +339,10 @@ async function startMotionPreparation():Promise<void>{
  element('motion-install-status').textContent='';const token=++preparationToken;preparing=true;setButtons();beginProgress('載入'+deviceLabel()+'與人像模型','motion');
  element('preparation').textContent='運算裝置：'+deviceLabel()+'。';workflowStep('進度與取消在下方「製作人物動態」按鈕旁，完成後會顯示預覽。');
  try{
-  let bundle=await window.belka.prepareMotion(pending.input);if(token!==preparationToken)return;try{bundle=await buildBodyBundle(bundle,token);}catch(error){if(token!==preparationToken)return;element('body-status').textContent='人物動態已完成，身體姿勢可稍後重試：'+message(error);}if(token!==preparationToken)return;
+  const bundle=await window.belka.prepareMotion(pending.input);if(token!==preparationToken)return;
   const documentData:ClipAvatarDocument={kind:'clips',motionBundle:bundle,source:bundle.manifest.source,sourceLabel:pending.name,seed:crypto.getRandomValues(new Uint32Array(1))[0]!,neutralAnalysis:{source_sha256:pending.input.sourceSha256,assessment:pending.assessment},...(pending.derivedFrom?{derivedFrom:pending.derivedFrom}:{}),warnings:[...pending.warnings,...bundle.warnings].slice(0,16)};
   beginPreviewCommit();await window.belka.setAvatar(documentData);if(token!==preparationToken)return;
-  const selected=previewConfiguration(settings());await mount(documentData,selected.width,selected.height,selected.fps);if(token!==preparationToken)return;pendingMotion=undefined;
+  const selected=previewConfiguration(settings());await mount(documentData,selected.width,selected.height,selected.fps);if(token!==preparationToken)return;pendingMotion=undefined;bodyWorkflowSaved=undefined;aiGoal='photo-repair';element<HTMLDetailsElement>('body-layer-preview').open=false;
   element('preparation').textContent='準備好了。先看看預覽、試按動作，滿意後按「開始輸出」。';workflowStep('最後一步：確認預覽，按「開始輸出」。');
   element('quality-note').textContent='待機偶爾短眨眼與輕微調整姿勢，平常保持安靜；需要時再按說話、點頭或左右動作。確認預覽後再開始輸出。';element('pause-preview').textContent='暫停預覽';showWarnings(documentData.warnings);
   await applyShortcuts().catch(error=>{element('shortcut-status').textContent=message(error);});
@@ -335,9 +350,21 @@ async function startMotionPreparation():Promise<void>{
  finally{if(token===preparationToken){preparationFinalizing=false;preparing=false;setButtons();}}
 }
 function reportBodyFailure(error:unknown):void{bodyGpu?.destroy();bodyGpu=undefined;if(bodyFailureReported)return;bodyFailureReported=true;const reason='身體控制暫不可用：'+message(error);element('body-status').textContent=reason;if(currentDocument?.kind==='clips'&&typeof window.belka.bodyRenderingStatus==='function')void window.belka.bodyRenderingStatus({sourceSha256:currentDocument.source.source_sha256,ready:false,reason}).catch(()=>{});}
-function configureBody(doc:ClipAvatarDocument):void{if(!doc.motionBundle.bodyLean)return;try{const bg=clipImages['body-background'],mask=clipImages['body-mask'];if(!bg||!mask)throw new Error('身體素材尚未讀取。');const canvas=document.createElement('canvas');canvas.width=320;canvas.height=180;const c=context(canvas);c.drawImage(bg,0,0);const rgba=new Uint8Array(c.getImageData(0,0,320,180).data);c.clearRect(0,0,320,180);c.drawImage(mask,0,0);const pixels=c.getImageData(0,0,320,180).data,alpha=new Uint8Array(320*180);for(let i=0;i<alpha.length;i++)alpha[i]=pixels[i*4]!;bodyGpu=new BodyLeanWebGL({width:1280,height:720,mask:{width:320,height:180,alpha},background:{width:320,height:180,rgba}},{onUnavailable:reason=>reportBodyFailure(new Error(reason))});bodyPixels=new Uint8ClampedArray(1280*720*4);if(typeof window.belka.bodyRenderingStatus==='function')void window.belka.bodyRenderingStatus({sourceSha256:doc.source.source_sha256,ready:true}).catch(()=>{});}catch(error){reportBodyFailure(error);}}
-async function buildBodyBundle(bundle:MotionBundle,token:number):Promise<MotionBundle>{if(hasBodyLean(bundle))return bundle;const neutral=bundle.neutral;if(!neutral)throw new Error('缺少完整中性畫面。');updateProgress('正在準備小幅身體姿勢');const bitmap=await createImageBitmap(blob(neutral.png)),canvas=document.createElement('canvas');canvas.width=1280;canvas.height=720;context(canvas).drawImage(bitmap,0,0);bitmap.close();const alpha=await prepareBodyLeanMask(canvas,{segmentationModelUrl:'/models/selfie_multiclass_256x256.tflite',wasmRoot:'/wasm',onProgress:title=>updateProgress(title)});if(token!==preparationToken)throw new Error('身體姿勢準備已取消。');updateProgress('正在整理人物後方的小範圍背景');const assets=prepareBodyLeanAssets(context(canvas).getImageData(0,0,1280,720).data,1280,720,alpha),small=document.createElement('canvas');small.width=320;small.height=180;context(small).putImageData(new ImageData(new Uint8ClampedArray(assets.background.rgba),320,180),0,0);const background=await png(small),rgba=new Uint8ClampedArray(320*180*4);for(let i=0;i<alpha.length;i++){rgba[i*4]=rgba[i*4+1]=rgba[i*4+2]=alpha[i]!;rgba[i*4+3]=255;}context(small).putImageData(new ImageData(rgba,320,180),0,0);const mask=await png(small);if(token!==preparationToken)throw new Error('身體姿勢準備已取消。');return window.belka.prepareBodyLean({sourceSha256:bundle.manifest.source.source_sha256,neutralFrameSha256:bundle.manifest.neutral_frame_sha256!,background,mask});}
-async function prepareBodyLean():Promise<void>{const saved=currentDocument;if(saved?.kind!=='clips'||preparing||componentsInstalling||!['stopped','error'].includes(outputState))return;const token=++preparationToken;preparing=true;setButtons();beginProgress('正在準備身體姿勢','body');try{const bundle=await buildBodyBundle(saved.motionBundle,token);if(token!==preparationToken||currentDocument!==saved)return;const updated={...saved,motionBundle:bundle};beginPreviewCommit();await window.belka.setAvatar(updated);const config=previewConfiguration(settings());await mount(updated,config.width,config.height,config.fps);if(!bodyFailureReported)element('body-status').textContent='身體姿勢已準備好。在小控制窗切到「身體姿勢」即可微傾。';}catch(error){element('body-status').textContent=message(error);}finally{if(token===preparationToken){preparationFinalizing=false;preparing=false;setButtons();endProgress();}}}
+function configureBody(doc:ClipAvatarDocument):void{
+ if(!hasReliableBodyLean(doc.motionBundle)){if(!new URLSearchParams(location.search).has('output'))element('body-status').textContent='原有頭部與說話可繼續使用。身體微傾需要透明人物與固定房間，按「準備穩定身體」依 AI 引導取得素材。';return;}
+ bodyGpu?.destroy();bodyGpu=undefined;bodyPixels=undefined;try{const bg=clipImages['body-background'];if(!bg||!nativeNeutral)throw new Error('人物與固定房間尚未讀取。');const canvas=document.createElement('canvas');canvas.width=1280;canvas.height=720;const c=context(canvas);c.drawImage(bg,0,0);const background=new Uint8Array(c.getImageData(0,0,1280,720).data);c.clearRect(0,0,1280,720);c.drawImage(nativeNeutral,0,0);const foreground=new Uint8Array(c.getImageData(0,0,1280,720).data);bodyGpu=new BodyLayerWebGL({width:1280,height:720,foreground,background},{onUnavailable:reason=>reportBodyFailure(new Error(reason))});if(!bodyGpu.available)throw new Error(bodyGpu.unavailableReason||'此電腦無法啟用身體合成。');bodyPixels=new Uint8ClampedArray(1280*720*4);element('body-status').textContent='人物與房間已分開；在小控制窗選「身體姿勢」可小幅前傾或左右傾。';if(typeof window.belka.bodyRenderingStatus==='function')void window.belka.bodyRenderingStatus({sourceSha256:doc.source.source_sha256,ready:true}).catch(()=>{});
+ }catch(error){reportBodyFailure(error);}
+}
+function configureAiCard(goal:'photo-repair'|'body-layer'):void{
+ aiGoal=goal;const body=goal==='body-layer';element('ai-card-heading').textContent=body?'讓 AI 準備人物與固定房間':'讓自己的 AI 協助準備照片';element('ai-step-help').textContent=body?'一次交給自己的 AI：指令＋參考照片。取回「真正透明的人物 PNG」和「沒有人的完整房間 PNG」，兩張一起匯入，也可以用 ZIP。檔名不限。':'把下方指令和附件交給你平常使用的 AI，取得結果後回到這裡匯入。程式會整理好需要的資料。';element('ai-import-help').textContent=body?'一起選兩張 PNG，或選包含兩張的 ZIP；程式會辨識、對齊並顯示預覽。':'程式檢查後會接著準備預覽。';
+}
+async function prepareBodyLean():Promise<void>{
+ const saved=currentDocument;if(saved?.kind!=='clips'||preparing||componentsInstalling||repairBusy||!['stopped','error'].includes(outputState))return;
+ if(hasReliableBodyLean(saved.motionBundle)){bodyFailureReported=false;configureBody(saved);setButtons();return;}
+ if(!currentSource||!activeSourceHash)return;
+ bodyWorkflowSaved??={document:saved,canvas:currentSource,hash:activeSourceHash};repairBusy=true;setButtons();configureAiCard('body-layer');element('photo-repair-card').hidden=false;aiInstructionsReady=false;element('repair-reason').textContent='原照片把人物、髮絲與椅子黏在一起，直接拉動會露出舊輪廓。這次請 AI 把「只有人物」與「完整房間（保留椅子）」分開；取回兩張圖後，程式會自動合成。新素材若改了原圖，需要重新製作一次動態，已裝好的模型會沿用。';element('retry-preparation').hidden=false;element('retry-preparation').textContent='取消，繼續用原人物';highlightAiAction('copy-instructions',true);
+ try{await window.belka.markPhotoNeedsRepair(true,activeSourceHash,'body-layer');element<HTMLTextAreaElement>('ai-instructions').value=await window.belka.getAssetInstructions();aiInstructionsReady=true;workflowStep('下一步：依右側 3 步，取得透明人物與固定房間。原人物仍保留。','body-layer');}catch(error){element('repair-status').textContent=message(error);}finally{repairBusy=false;setButtons();}
+}
 async function prepareDirections():Promise<void>{if(currentDocument?.kind!=='clips'||!hasLookControl(currentDocument.motionBundle))await prepareMotionAddon('look-control');if(currentDocument?.kind==='clips'&&hasLookControl(currentDocument.motionBundle)&&!hasCameraGaze(currentDocument.motionBundle))await prepareMotionAddon('look-camera');}
 async function prepareMotionAddon(addon:'look-control'|'look-camera'|'speaking'):Promise<void>{
  const speaking=addon==='speaking',camera=addon==='look-camera',label=speaking?'說話嘴型':camera?'視線切換':'方向控制',status=speaking?'speech-update-status':'direction-status';
@@ -348,7 +375,7 @@ async function prepareMotionAddon(addon:'look-control'|'look-camera'|'speaking')
  finally{analysis?.release();if(token===preparationToken){preparationFinalizing=false;preparing=false;setButtons();endProgress();}}
 }
 async function useMotionBundle(bundle:MotionBundle,label:string):Promise<void>{
- const token=++preparationToken;preparing=true;dispose();currentDocument=null;pendingMotion=undefined;hasSource=false;currentSource=null;setButtons();beginProgress('正在讀取人物備份');
+ bodyWorkflowSaved=undefined;currentLayers=undefined;const token=++preparationToken;preparing=true;dispose();currentDocument=null;pendingMotion=undefined;hasSource=false;currentSource=null;setButtons();beginProgress('正在讀取人物備份');
  try{const source=await canonicalCanvas(bundle.sourcePng);if(token!==preparationToken)return;showOriginalPhoto(source,label);activeSourceHash=bundle.manifest.source.source_sha256;hasSource=true;if(hasTransparentBackground(source))throw new SourcePhotoNeedsPreparationError('transparent-background','來源需要完整固定背景。');element('preparation').textContent='正在檢查動態包的來源照片…';
   const assessment=await inspectPhotoExpression(source,{faceModelUrl:'/models/face_landmarker.task',wasmRoot:'/wasm',webcamFraming:true});if(token!==preparationToken)return;
   if(!hasCurrentCameraMotion(bundle)){await prepareSource(source,label,['這份素材需要更新 720p 畫面、轉向與眨眼；沿用原照片與已安裝元件，請按「製作人物動態」。']);return;}
@@ -358,7 +385,7 @@ async function useMotionBundle(bundle:MotionBundle,label:string):Promise<void>{
  }catch(error){await showPreparationFailure(error,bundle.manifest.source.source_sha256,token);}
  finally{if(token===preparationToken){preparationFinalizing=false;preparing=false;setButtons();}}
 }
-async function selectPhoto():Promise<void>{try{const selected=await window.belka.selectPhoto();if(selected)await prepareSource(await canonicalCanvas(selected.bytes),selected.name);}catch(error){element('preparation').textContent=message(error);}}
+async function selectPhoto():Promise<void>{try{const selected=await window.belka.selectPhoto();if(selected){bodyWorkflowSaved=undefined;await prepareSource(await canonicalCanvas(selected.bytes),selected.name);}}catch(error){element('preparation').textContent=message(error);}}
 function settings():OutputSettings{return {quality:element<HTMLSelectElement>('quality').value as Quality,cameraTexture:element<HTMLSelectElement>('camera-texture').value as typeof cameraTexture,blinkEnabled:element<HTMLInputElement>('natural-blink').checked,signalArtifacts:element<HTMLInputElement>('signal-artifacts').checked,bufferMs:Number(element<HTMLSelectElement>('buffer').value) as 0|100|200,fpsMin:Number(element<HTMLInputElement>('fps-min').value),fpsMax:Number(element<HTMLInputElement>('fps-max').value)};}
 function onOutputStatus(status:OutputStatus):void{
  if(macPlatform){macCameraEvidence=nextMacCameraEvidence(macCameraEvidence,status);renderMacCameraEvidence();}
@@ -378,16 +405,25 @@ async function applyShortcuts():Promise<void>{
  if(!errors.length)localStorage.setItem('shortcuts',JSON.stringify(shortcutMapping));
 }
 async function applyGenerated(inputs:GeneratedInputs):Promise<void>{
- let canvas:HTMLCanvasElement;
- if(inputs.portrait)canvas=await canonicalCanvas(inputs.portrait);
- else if(inputs.person&&inputs.background){
-  canvas=await canonicalCanvas(inputs.background);const person=await createImageBitmap(blob(inputs.person));context(canvas).drawImage(person,0,0,canvas.width,canvas.height);person.close();
- }else if(currentSource)canvas=currentSource;
- else if(currentDocument&&avatarSourcePng(currentDocument))canvas=await canonicalCanvas(avatarSourcePng(currentDocument)!);
- else throw new Error('請先選擇要補素材的照片。');
- element('asset-status').textContent='檔案已讀取，正在檢查照片與準備動態。';
- const ready=await prepareSource(canvas,inputs.sourceLabel,inputs.warnings,inputs.closedEyes,(inputs.portrait||inputs.person)?inputs.originalSource:currentDocument?.derivedFrom);
- element('asset-status').textContent=ready?'動態已準備，請確認人物與動作。':'請依照片旁顯示的下一步繼續。';
+ if(repairBusy||preparing)throw new Error('請等待目前圖片檢查完成。');repairBusy=true;setButtons();const goal=aiGoal;
+ try{
+  if(goal==='body-layer'){
+   if(!inputs.person||!inputs.background)throw new Error('請一起選透明人物 PNG 和完整空房間 PNG，或包含兩張圖的 ZIP。');
+   element('asset-status').textContent='正在整理人物與房間，請稍候…';
+   const pair=await canonicalBodyLayerPhoto(inputs.person,inputs.background,stage=>{element('asset-status').textContent=stage;});
+   await prepareSource(pair.canvas,inputs.sourceLabel,[...inputs.warnings,...pair.warnings],undefined,inputs.originalSource,pair.layers);
+   const previews=[['body-person-preview',pair.layers.foregroundPng],['body-background-preview',pair.layers.backgroundPng]] as const;
+   for(const [id,bytes]of previews){const bitmap=await createImageBitmap(blob(bytes)),c=element<HTMLCanvasElement>(id);c.width=640;c.height=360;context(c).drawImage(bitmap,0,0,640,360);bitmap.close();}
+   const details=element<HTMLDetailsElement>('body-layer-preview');details.hidden=false;details.open=true;element('retry-preparation').hidden=!bodyWorkflowSaved;element('retry-preparation').textContent='取消，繼續用原人物';element('asset-status').textContent='請確認左圖只有人物、右圖保留完整椅子；主預覽是合成結果。確認後按「製作人物動態」。';return;
+  }
+  let canvas:HTMLCanvasElement;
+  if(inputs.portrait)canvas=await canonicalCanvas(inputs.portrait);
+  else if(inputs.person&&inputs.background){canvas=await canonicalCanvas(inputs.background);const person=await createImageBitmap(blob(inputs.person));context(canvas).drawImage(person,0,0,canvas.width,canvas.height);person.close();}
+  else if(currentSource)canvas=currentSource;
+  else if(currentDocument&&avatarSourcePng(currentDocument))canvas=await canonicalCanvas(avatarSourcePng(currentDocument)!);
+  else throw new Error('請先選擇要補素材的照片。');
+  element('asset-status').textContent='檔案已讀取，正在檢查照片與準備動態。';await prepareSource(canvas,inputs.sourceLabel,inputs.warnings,inputs.closedEyes,(inputs.portrait||inputs.person)?inputs.originalSource:currentDocument?.derivedFrom);element('asset-status').textContent='請依照片旁顯示的下一步繼續。';
+ }finally{repairBusy=false;setButtons();}
 }
 async function importPackage():Promise<void>{try{if(preparing||repairBusy||!['stopped','error'].includes(outputState))throw new Error('請先停止輸出並完成目前準備，再匯入結果。');const inputs=await window.belka.importWorkPackage();if(inputs)await applyGenerated(inputs);}catch(error){element('asset-status').textContent=message(error);}}
 async function start():Promise<void>{
@@ -416,7 +452,7 @@ async function start():Promise<void>{
   if(progress.stage==='light-device'&&typeof progress.message==='string')element('motion-device-note').textContent=progress.message.replace(/[\u0000-\u001f\u007f]/g,' ').slice(0,800);
   const completed=typeof progress.completed==='number'?progress.completed:undefined,total=typeof progress.total==='number'?progress.total:undefined;
   const count=completed!==undefined&&total!==undefined?completed+'／'+total+' 張畫面':'';
-  const title=progressArea==='speaking'?'更新說話嘴型':progress.clip==='look-control'?'補上上下與斜向姿勢':progress.stage==='light-device'?'確認實際運算裝置':progress.stage?.startsWith('speaking-')?(progress.stage==='speaking-initializing'?'載入說話嘴型模型（2/2）':progress.stage==='speaking-validating'?'檢查說話嘴型與中性銜接（2/2）':'製作說話嘴型（2/2）'):progress.stage==='initializing'?'載入運算元件與人像模型':progress.stage==='source-cache'?'整理照片特徵':progress.stage==='validating'?'檢查並儲存人物動態':'製作人物動態';updateProgress(title,completed,total,count,{phase:progress.stage??'rendering',seconds:progress.estimatedRemainingSeconds,trackRate:(progress.stage==='rendering'||progress.stage?.startsWith('speaking-')===true)&&progress.estimatedRemainingSeconds===undefined&&completed!==undefined&&total!==undefined&&Number.isFinite(completed)&&Number.isFinite(total)&&completed>=0&&total>0&&completed<=total});
+  const title=progress.stage==='foreground'?'正在合成人物與固定房間':progressArea==='speaking'?'更新說話嘴型':progress.clip==='look-control'?'補上上下與斜向姿勢':progress.stage==='light-device'?'確認實際運算裝置':progress.stage?.startsWith('speaking-')?(progress.stage==='speaking-initializing'?'載入說話嘴型模型（2/2）':progress.stage==='speaking-validating'?'檢查說話嘴型與中性銜接（2/2）':'製作說話嘴型（2/2）'):progress.stage==='initializing'?'載入運算元件與人像模型':progress.stage==='source-cache'?'整理照片特徵':progress.stage==='validating'?'檢查並儲存人物動態':'製作人物動態';updateProgress(title,completed,total,count,{phase:progress.stage??'rendering',seconds:progress.estimatedRemainingSeconds,trackRate:(progress.stage==='rendering'||progress.stage?.startsWith('speaking-')===true)&&progress.estimatedRemainingSeconds===undefined&&completed!==undefined&&total!==undefined&&Number.isFinite(completed)&&Number.isFinite(total)&&completed>=0&&total>0&&completed<=total});
  }});
  const env=await window.belka.environment();const buildHash=/^[a-f0-9]{12}$/.test(env.buildHash)?env.buildHash:'建置資訊未備妥';document.title=formatBuildTitle({version:env.appVersion,buildHash});element('build-version').textContent=env.appVersion+' · '+buildHash;workflowStep('第一步：按「選擇照片」，正面、側面或去背照都可以先選。');shortcutPlatform=env.platform;macPlatform=env.platform==='darwin';if(macPlatform){element('mac-setup-guide').hidden=false;element('mac-camera-details').hidden=false;element('native-setup-guide').hidden=true;element('manage-camera').hidden=true;element('camera-removal-note').textContent='Mac 系統鏡頭由官方 OBS 提供。刪除 Belka 不會移除 OBS 的鏡頭延伸功能；需要移除時請依 OBS 官方方式處理。Belka 的照片與模型仍依上方資料位置保存。';element('webex-note').textContent=cameraSelectionGuidance('obs-cmioextension');renderMacCameraEvidence();}element('platform').textContent=(env.platform==='win32'?'Windows':env.platform==='darwin'?'macOS':env.platform)+' · '+env.arch;
  void refreshComponents();
@@ -439,7 +475,7 @@ async function start():Promise<void>{
  element('change-acceleration').addEventListener('click',()=>{element<HTMLDetailsElement>('component-setup').open=true;element('acceleration-mode').scrollIntoView({block:'center',behavior:'instant'});element('acceleration-mode').focus();});
  element('optional-ai-repair').addEventListener('click',()=>void requestOptionalPhotoRepair());
  element('prepare-repair').addEventListener('click',()=>void prepareRepairPackage());
- element('retry-preparation').addEventListener('click',()=>{if(optionalRepairSaved){void continueOriginalPhoto();return;}if(currentSource&&!preparing&&!repairBusy)void prepareSource(currentSource,element('photo-name').textContent??'照片');});
+ element('retry-preparation').addEventListener('click',()=>{if(optionalRepairSaved||bodyWorkflowSaved){void continueOriginalPhoto();return;}if(currentSource&&!preparing&&!repairBusy)void prepareSource(currentSource,element('photo-name').textContent??'照片',[],undefined,undefined,currentLayers);});
  element('select-photo').addEventListener('click',()=>void selectPhoto());
  element('export-motion').addEventListener('click',()=>void window.belka.exportMotionPackage().then(file=>{if(file)element('preparation').textContent='動態包已儲存：'+file;}).catch(error=>{element('preparation').textContent=message(error);}));
  element('import-motion').addEventListener('click',()=>void window.belka.importMotionPackage().then(bundle=>bundle?useMotionBundle(bundle,'已準備的動態包'):undefined).catch(error=>{element('preparation').textContent=message(error);}));

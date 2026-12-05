@@ -103,3 +103,12 @@ Windows CPU 備料 runtime 與原生通路分開封裝並核對實際 CPU 神經
 六格idle是neutral、閉眼、半開、兩個極小頭部姿勢、neutral的資源，不按順序重複播放。共享seed／單調epoch／實際輸出FPS選擇不規則事件；4／6FPS閉一格就開眼，8FPS以上才使用半開格。稀疏小姿勢不代表獨立全身或胸部呼吸模型。頭眼方向採本人自身左右，App自拍預覽只以CSS鏡像，送出的像素保持正常方向。
 
 原生Canvas合成之後在720p加入有界輕微Y/C細雜訊，不重取樣、不改幾何、不累積上一幀、不統一壓暗。只有使用者手選較小輸出時，才於最後依設定縮放。Windows與Mac共用此播放器及native備料；Mac候選仍以CPU準備，沒有暗中回到舊320p worker。
+
+
+## 真前景動態合成
+
+`foreground-patches-v2` 使用真straight RGBA人物F/A和完整固定背景B；neutral.png為人物前景，source.png保留不透明原始合成來源，body-background.png為1280×720房間。前景中性檔同時作body metadata alias，不重複解碼。全7clips/11files仍受96MiB解碼、32MiB匯出限制；保留v1讀取相容，但controller僅讓真圖層啟用身體姿勢。
+
+同一來源先以現有本機worker製作不透明C_t，再轉前景texture delta：F_t=F_source+(C_t−C_source)×smoothstep(.98,1,A)，alpha始終等於原人物輪廓。半透明髮絲不帶入舊房間或模型估計背景；A0清除隱藏RGB，局部首尾與padding精確綁定中性crop。主程式用有界PNG8 codec保持straight RGBA，避免native bitmap premultiplication破壞hash；來源、全景、region及PNG bytes各自綁定。
+
+Canvas每次用中性F開始，清除局部region後取代透明動作patch，不累積兩份半透明頭髮。WebGL每個texel先premultiply，再內插F/A、做有限人物變形，最後只合成一次F over固定B；不混入原合照，0姿勢亦合成真圖層。背景不重取樣。GPU不可用時Canvas靜態F+B維持頭眼嘴，身體停用並回報。最後才做現有CCD/數位訊號濾鏡及輸出縮放，輸出與鏡像預覽共用時鐘。

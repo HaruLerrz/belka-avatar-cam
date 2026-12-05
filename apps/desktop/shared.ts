@@ -64,7 +64,7 @@ export interface ClipAvatarDocument extends AvatarBase {kind:'clips';motionBundl
 export type AvatarDocument=MeshAvatarDocument|ClipAvatarDocument;
 export function avatarSourcePng(document:AvatarDocument):Uint8Array|undefined{return document.kind==='clips'?document.motionBundle.sourcePng:document.composition?.original;}
 export interface MotionProgress {event?:string;stage?:string;message?:string;progress?:number;phase?:string;clip?:string;frame?:number;total?:number;completed?:number;estimatedRemainingSeconds?:number}
-export interface MotionPreparationInput {landmarks:readonly Readonly<{x:number;y:number;z:number}>[];sourceSha256:string;sourceId:string}
+export interface MotionPreparationInput {landmarks:readonly Readonly<{x:number;y:number;z:number}>[];sourceSha256:string;sourceId:string;layers?:{foregroundPng:Uint8Array;backgroundPng:Uint8Array}}
 
 export interface SelectedPhoto {name:string;bytes:Uint8Array}
 export interface GeneratedInputs {originalSource?:SourceMetadata;portrait?:Uint8Array;person?:Uint8Array;background?:Uint8Array;closedEyes?:Uint8Array;sourceLabel:string;warnings:string[]}
@@ -90,7 +90,7 @@ export interface BelkaBridge {
  componentStatus():Promise<ComponentSnapshot>;installComponents(mode:AccelerationMode):Promise<ComponentSnapshot>;cancelComponents():Promise<void>;onComponentProgress(listener:(progress:import('./component-installation.js').ComponentProgress)=>void):()=>void;
  environment():Promise<Environment>;clock():Promise<number>;restoreAvatar():Promise<AvatarDocument|null>;
  prepareMotion(input:MotionPreparationInput):Promise<MotionBundle>;cancelMotion():Promise<void>;onMotionProgress(listener:(progress:MotionProgress)=>void):()=>void;importMotionPackage():Promise<MotionBundle|null>;exportMotionPackage():Promise<string|null>;
- selectPhoto():Promise<SelectedPhoto|null>;markPhotoNeedsRepair(required:boolean,sourceSha256:string):Promise<void>;saveCanonical(bytes:Uint8Array):Promise<{hash:string;width:number;height:number}>;
+ selectPhoto():Promise<SelectedPhoto|null>;markPhotoNeedsRepair(required:boolean,sourceSha256:string,goal?:'photo-repair'|'body-layer'):Promise<void>;saveCanonical(bytes:Uint8Array):Promise<{hash:string;width:number;height:number}>;
  setAvatar(document:AvatarDocument):Promise<void>;startOutput(settings:OutputSettings):Promise<void>;stopOutput():Promise<void>;
  action(action:Action):void;onAction(listener:(action:Action,atSeconds:number)=>void):()=>void;
  onMotionEpoch(listener:(atSeconds:number,speakingSince?:number|null)=>void):()=>void;

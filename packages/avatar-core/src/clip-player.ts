@@ -36,7 +36,9 @@ const V3_SPEECH_CYCLE_SECONDS=.8,V3_SPEECH_MOTION_SECONDS=.55;
 const V3_SPEECH_CLOSED_FRAMES=[0,20,21,22,23,24,44,45,46,47,48] as const;
 function v3SpeechFrame(elapsed:number):number {
  const cycle=Math.floor((elapsed+1e-9)/V3_SPEECH_CYCLE_SECONDS),phase=Math.max(0,elapsed-cycle*V3_SPEECH_CYCLE_SECONDS);
- return phase+1e-9>=V3_SPEECH_MOTION_SECONDS?20:Math.min(19,Math.floor(phase/V3_SPEECH_MOTION_SECONDS*20+1e-9));
+ // Use smaller existing neural mouth poses on one opening/closing path. No
+ // crossfade of two mouths and no new generation is needed for older v3 banks.
+ return phase+1e-9>=V3_SPEECH_MOTION_SECONDS?20:Math.round(7*Math.sin(Math.PI*phase/V3_SPEECH_MOTION_SECONDS));
 }
 const finiteTime=(value:number):number=>{
  if(!Number.isFinite(value)||value<0)throw new RangeError('Clip time must be finite, monotonic seconds.');
@@ -55,7 +57,7 @@ export class ClipPlayer {
  constructor(bundle:Pick<MotionBundle,'manifest'>,options:ClipPlayerOptions={}){
   const {manifest}=bundle;
   if(manifest.kind!=='belka-motion-bundle'||manifest.schema_version!=='1.0.0')throw new Error('Unsupported motion bundle.');
-  this.width=manifest.frame.width;this.height=manifest.frame.height;this.nativePatches=manifest.composition?.mode==='native-patches-v1';this.nativeSpeakingV3=this.nativePatches&&manifest.preparation.speaking_version==='lp-speaking-motion-v3';if(manifest.composition&&!this.nativePatches)throw new Error('Unsupported native composition.');if(this.nativePatches&&(this.width!==1280||this.height!==720||manifest.preparation.recipe_version!=='lp-native-camera-v5'||manifest.composition?.direction_semantics!=='subject-relative'))throw new Error('Unsupported native camera recipe.');this.idleSeed=options.seed??1;this.blinkEnabled=options.blinkEnabled??true;this.naturalIdle=new NaturalIdle({seed:this.idleSeed,outputFps:options.outputFps??6,blinkEnabled:this.blinkEnabled});
+  this.width=manifest.frame.width;this.height=manifest.frame.height;this.nativePatches=manifest.composition?.mode==='native-patches-v1'||manifest.composition?.mode==='foreground-patches-v2';this.nativeSpeakingV3=this.nativePatches&&manifest.preparation.speaking_version==='lp-speaking-motion-v3';if(manifest.composition&&!this.nativePatches)throw new Error('Unsupported native composition.');if(this.nativePatches&&(this.width!==1280||this.height!==720||manifest.preparation.recipe_version!=='lp-native-camera-v5'||manifest.composition?.direction_semantics!=='subject-relative'))throw new Error('Unsupported native camera recipe.');this.idleSeed=options.seed??1;this.blinkEnabled=options.blinkEnabled??true;this.naturalIdle=new NaturalIdle({seed:this.idleSeed,outputFps:options.outputFps??6,blinkEnabled:this.blinkEnabled});
   if(!Number.isInteger(this.width)||!Number.isInteger(this.height)||this.width<=0||this.height<=0)throw new Error('Invalid frame dimensions.');
   const ids:readonly MotionClipId[]=MOTION_CLIP_IDS;
   for(const clip of manifest.clips){
