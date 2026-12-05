@@ -1,5 +1,7 @@
 import { build } from 'esbuild';
 import { mkdir, copyFile, cp, writeFile } from 'node:fs/promises';
+import {dirname,join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import { createBuildMetadata } from './build-fingerprint.mjs';
 const projectRoot=process.cwd(),buildInfo=await createBuildMetadata(projectRoot);
 await mkdir('dist/renderer', { recursive: true });
@@ -8,9 +10,10 @@ await build({ entryPoints: ['apps/desktop/preload.ts'], outfile: 'dist/preload.c
 await build({ entryPoints: ['apps/desktop/renderer.ts'], outfile: 'dist/renderer/renderer.js', bundle: true, platform: 'browser', format: 'esm', sourcemap: true });
 await copyFile('apps/desktop/index.html', 'dist/renderer/index.html');
 await copyFile('apps/desktop/style.css', 'dist/renderer/style.css');
-await cp('node_modules/@mediapipe/tasks-vision/wasm', 'dist/renderer/wasm', { recursive: true });
+const visionRoot=dirname(fileURLToPath(import.meta.resolve('@mediapipe/tasks-vision')));
+await cp(join(visionRoot,'wasm'), 'dist/renderer/wasm', { recursive: true });
 await mkdir('dist/speaking-motion',{recursive:true});
 for(const name of ['speaking_worker.py','speaking_math.py'])await copyFile('tools/speaking-motion/'+name,'dist/speaking-motion/'+name);
 const after=await createBuildMetadata(projectRoot,buildInfo.sourceRevision);if(after.sourceFingerprint!==buildInfo.sourceFingerprint)throw new Error('Production sources changed while building; save files and rebuild.');
 await writeFile('dist/build-info.json',JSON.stringify(buildInfo,null,2)+'\n');
-console.log('Built desktop '+buildInfo.version+' · '+buildInfo.buildHash+'; main, isolated preload, renderer, local WASM and build-info.json.');
+console.log('Built desktop '+buildInfo.version+' 繚 '+buildInfo.buildHash+'; main, isolated preload, renderer, local WASM and build-info.json.');

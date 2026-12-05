@@ -7,6 +7,8 @@ const hash=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 const fixedFiles=['package.json','package-lock.json','tsconfig.json','tools/build.mjs','tools/build-fingerprint.mjs',
  'tools/speaking-motion/speaking_worker.py','tools/speaking-motion/speaking_math.py',
  'tools/runtime-bootstrap/installer.py','tools/runtime-bootstrap/installer-cuda.py','tools/runtime-bootstrap/runtime-manifest-win32-x64.json','tools/runtime-bootstrap/runtime-manifest-win32-x64-cuda.json',
+ 'tools/runtime-bootstrap/installer-macos.py','tools/runtime-bootstrap/mac_archive.py','tools/runtime-bootstrap/runtime-manifest-darwin-arm64.json','tools/runtime-bootstrap/runtime-manifest-darwin-x64.json',
+ 'helpers/virtualcam/virtualcam_helper.py','helpers/virtualcam/frame_protocol.py',
  ...['bank.py','proof.py','neutral_math.py','bank_math.py','render_core.py'].map(name=>'tools/offline-neutral-motion/'+name)];
 const ignored=new Set(['docs','test','tests','__tests__','fixtures','node_modules','dist','build','bin','obj','out','.git']);
 const nativeText=/\.(?:cs|cpp|c|h|hpp|mm|m|swift|json|plist|entitlements|manifest|rc|def|vcxproj|props|targets|cmake|xcconfig|pbxproj)$/i;
