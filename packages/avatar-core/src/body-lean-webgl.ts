@@ -1,6 +1,8 @@
 import {assessBodyLeanAssets,validateBodyLeanPose,type BodyLeanAssets,type BodyLeanPose,type BodyLeanAssessment} from './body-lean.js';
 export interface BodyLeanGpuTiming {readonly uploadMs:number;readonly drawReadbackMs:number;readonly rowFlipMs:number;readonly totalMs:number;readonly sourceUploaded:boolean;readonly neutralBypass:boolean}
 export interface BodyLeanWebGLOptions {readonly canvas?:HTMLCanvasElement|OffscreenCanvas;readonly onUnavailable?:(reason:string)=>void}
+/** Positive match only: unknown/hidden vendor strings are not evidence of software rendering. */
+export function isKnownSoftwareBodyRenderer(renderer:string):boolean{return /swiftshader|llvmpipe|softpipe|microsoft\s+basic\s+(?:render|display)\s+(?:driver|adapter)|\bmsbasic\b|software\s+rasterizer/i.test(renderer);}
 export class BodyLeanWebGLError extends Error {constructor(message:string){super(message);this.name='BodyLeanWebGLError';}}
 const VERTEX=`#version 300 es
 precision highp float;
@@ -43,6 +45,7 @@ export class BodyLeanWebGL {
   if(!provided)throw new BodyLeanWebGLError('此環境無法啟用顯示卡身體姿勢；頭部控制仍可使用。');this.canvas=provided;provided.width=this.width;provided.height=this.height;
   const gl=provided.getContext('webgl2',{alpha:true,antialias:false,depth:false,stencil:false,premultipliedAlpha:false,preserveDrawingBuffer:false,powerPreference:'high-performance'})as WebGL2RenderingContext|null;
   if(!gl)throw new BodyLeanWebGLError('這台電腦無法啟用 WebGL2，身體姿勢未開啟；頭部控制仍可使用。');this.gl=gl;
+  if(isKnownSoftwareBodyRenderer(this.environment.renderer)){gl.getExtension('WEBGL_lose_context')?.loseContext();throw new BodyLeanWebGLError('目前 WebGL 使用軟體模式，身體姿勢未開啟；頭部控制仍可使用。啟用硬體加速後可重試。');}
   this.memory={retainedCpuAssetsBytes:this.assets.mask.alpha.byteLength+this.assets.background.rgba.byteLength,rowScratchBytes:this.row.byteLength,sourceTextureBytes:this.width*this.height*4,smallTexturesBytes:this.assets.mask.alpha.byteLength+this.assets.background.rgba.byteLength,minimumFramebufferBytes:this.width*this.height*4,callerOutputBytes:this.width*this.height*4,driverOverhead:'not-measured'};
   provided.addEventListener('webglcontextlost',this.lost);provided.addEventListener('webglcontextrestored',this.restored);
   try{this.initialize();}catch(error){this.destroy();throw error;}
