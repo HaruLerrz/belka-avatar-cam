@@ -23,13 +23,19 @@ export function validateBodyLeanPose(value:BodyLeanPose):BodyLeanPose {
  return Object.freeze({sideways:value.sideways,forward:value.forward});
 }
 function scalar(values:Uint8Array,w:number,h:number,x:number,y:number,frameW:number,frameH:number):number {
- if(x<0||y<0||x>frameW-1||y>frameH-1)return 0;
+ // The photograph is a crop, not a transparent cutout; continue its edge alpha
+ // with the same clamp rule used for RGB. Crop anchoring below avoids stretching.
  const mx=clamp((x+.5)/frameW*w-.5,0,w-1),my=clamp((y+.5)/frameH*h-.5,0,h-1),x0=Math.floor(mx),y0=Math.floor(my),x1=Math.min(w-1,x0+1),y1=Math.min(h-1,y0+1),tx=mx-x0,ty=my-y0;
  return ((values[y0*w+x0]!*(1-tx)+values[y0*w+x1]!*tx)*(1-ty)+(values[y1*w+x0]!*(1-tx)+values[y1*w+x1]!*tx)*ty)/255;
 }
 function pixel(values:Uint8Array|Uint8ClampedArray,w:number,h:number,x:number,y:number,channel:number):number {
  const px=clamp(x,0,w-1),py=clamp(y,0,h-1),x0=Math.floor(px),y0=Math.floor(py),x1=Math.min(w-1,x0+1),y1=Math.min(h-1,y0+1),tx=px-x0,ty=py-y0;
  return (values[(y0*w+x0)*4+channel]!*(1-tx)+values[(y0*w+x1)*4+channel]!*tx)*(1-ty)+(values[(y1*w+x0)*4+channel]!*(1-tx)+values[(y1*w+x1)*4+channel]!*tx)*ty;
+}
+function cropAnchor(a:BodyLeanAssessment,x:number,y:number,w:number,h:number,mw:number,mh:number):number {
+ const edge=(distance:number,band:number)=>{const t=clamp(distance/band);return t*t*(3-2*t);};let gain=1;
+ if(a.bounds.x<=2*w/mw)gain*=edge(x,w*.10);if(a.bounds.x+a.bounds.width>=w-2*w/mw)gain*=edge(w-1-x,w*.10);
+ if(a.touchesTop)gain*=edge(y,h*.10);if(a.touchesBottom)gain*=edge(h-1-y,h*.10);return gain;
 }
 /** Mask-derived placement only. No face/person identity-specific pivot or room coordinates. */
 function assess(mask:BodyLeanAssets['mask'],w:number,h:number):BodyLeanAssessment {
@@ -78,16 +84,17 @@ export class BodyLeanComposer {
    const i=(y*this.width+x)*4,du=x-pivot.x-shift,dv=y-pivot.y;
    // Analytic inverse of rotation/scale divided by1+perspective*sourceY/H.
    const unrotX=(co*du+si*dv)/scale,unrotY=(-si*du+co*dv)/scale,denom=1-perspective*unrotY/this.height;
-   const sx=pivot.x+unrotX/denom,sy=pivot.y+unrotY/denom;
+   const gain=cropAnchor(this.assessment,x,y,this.width,this.height,this.mw,this.mh),sx=x+(pivot.x+unrotX/denom-x)*gain,sy=y+(pivot.y+unrotY/denom-y)*gain;
    const oldAlpha=scalar(this.alpha,this.mw,this.mh,x,y,this.width,this.height),newAlpha=scalar(this.alpha,this.mw,this.mh,sx,sy,this.width,this.height);
    if(oldAlpha<=1/255&&newAlpha<=1/255)continue;
    influence++;revealed+=Math.max(0,oldAlpha-newAlpha);let different=false;
    if(newAlpha===1){for(let c=0;c<3;c++){const result=Math.round(pixel(source,this.width,this.height,sx,sy,c));output[i+c]=result;different ||= result!==source[i+c];}if(different)changed++;continue;}
-   const removal=clamp(oldAlpha*4),bx=(x+.5)/this.width*this.bw-.5,by=(y+.5)/this.height*this.bh-.5,bsx=(sx+.5)/this.width*this.bw-.5,bsy=(sy+.5)/this.height*this.bh-.5;
+   // Convex coverage transport: remove only newly vacated foreground coverage.
+   // Never divide an uncertain edge color by alpha or replace an entire soft chair.
+   const removal=Math.max(0,oldAlpha-newAlpha),remaining=1-newAlpha-removal,bx=(x+.5)/this.width*this.bw-.5,by=(y+.5)/this.height*this.bh-.5;
    for(let c=0;c<3;c++){
-    const bg=pixel(this.background,this.bw,this.bh,bx,by,c),base=source[i+c]!*(1-removal)+bg*removal;
-    const original=pixel(source,this.width,this.height,sx,sy,c),sourceBg=pixel(this.background,this.bw,this.bh,bsx,bsy,c),foreground=clamp((original-(1-newAlpha)*sourceBg)/Math.max(newAlpha,1/255),0,255);
-    const result=Math.round(foreground*newAlpha+base*(1-newAlpha));output[i+c]=result;different ||= result!==source[i+c];
+    const bg=pixel(this.background,this.bw,this.bh,bx,by,c),sampled=pixel(source,this.width,this.height,sx,sy,c);
+    const result=Math.round(source[i+c]!*remaining+bg*removal+sampled*newAlpha);output[i+c]=result;different ||= result!==source[i+c];
    }
    output[i+3]=source[i+3]!;if(different)changed++;
   }
