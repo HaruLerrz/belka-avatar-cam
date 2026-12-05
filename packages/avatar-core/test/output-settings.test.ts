@@ -49,3 +49,6 @@ test('camera texture and blinking have explicit defaults and reject unsupported 
  assert.throws(()=>validateOutputSettings({...defaults,cameraTexture:'vhs'} as unknown as OutputSettings));
  assert.throws(()=>validateOutputSettings({...defaults,blinkEnabled:'yes'} as unknown as OutputSettings));
 });
+
+
+test('optional signal simulation is disabled by default and accepts only boolean',()=>{const normalized=validateOutputSettings({quality:'clear',bufferMs:0,fpsMin:4,fpsMax:8});assert.equal(normalized.signalArtifacts,false);assert.equal(validateOutputSettings({...normalized,signalArtifacts:true}).signalArtifacts,true);assert.throws(()=>validateOutputSettings({...normalized,signalArtifacts:'true'} as unknown as OutputSettings));});

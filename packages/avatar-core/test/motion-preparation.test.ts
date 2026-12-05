@@ -15,6 +15,9 @@ p=argparse.ArgumentParser()
 for key in ['source-root','source-receipt','models-root','models-receipt','input-root','image','landmarks','source-id','source-sha256','output-root','output','device','threads']:
  p.add_argument('--'+key,required=True)
 p.add_argument('--core-root',required=False)
+p.add_argument('--phase',choices=['look-control','speaking'],required=False)
+p.add_argument('--base-neutral',required=False)
+p.add_argument('--base-neutral-rgba-sha256',required=False)
 a=p.parse_args()
 source=pathlib.Path(a.image); input_root=pathlib.Path(a.input_root)
 assert source.parent==input_root and pathlib.Path(a.landmarks).parent==input_root
@@ -30,6 +33,10 @@ out=pathlib.Path(a.output);out.mkdir()
 pack=out/'motion.zip'
 with zipfile.ZipFile(pack,'w',zipfile.ZIP_DEFLATED) as archive:
  names=['motion.json','source.png','neutral.png','idle.png','nod.png','look-left.png','look-right.png','speaking.png'] if mode.startswith('native') else [str(i)+'.json' for i in range(5 if mode=='five' else 6)]
+ if a.phase:
+  assert pathlib.Path(a.base_neutral).parent==input_root and pathlib.Path(a.base_neutral).is_file() and a.base_neutral_rgba_sha256=='a'*64
+  names=[a.phase+'.json',a.phase+'.png']
+  if mode=='native-addon-wrong': names[-1]='look-control.png' if a.phase=='speaking' else 'speaking.png'
  if mode=='native-wrong-name': names[-1]='unexpected.png'
  if a.core_root: assert pathlib.Path(a.core_root).is_absolute()
  for name in names: archive.writestr(name,'fixture data')
@@ -126,4 +133,23 @@ test('native generation refuses unspecified acceleration and missing app-bound m
  assert.throws(()=>createMotionPreparation({...config,nativeCamera:true,coreRoot:root,device:'auto'}));
  const worker=createMotionPreparation({...config,nativeCamera:true,coreRoot:root,device:'cuda'});
  assert.equal((await worker.available()).available,false);await assert.rejects(readdir(config.workRoot));
+});
+
+
+test('source-bound speaking or direction upgrades accept only their own two-file addon and retain original neutral input',async t=>{
+ for(const addon of ['speaking','look-control'] as const)for(const wrong of [false,true]){
+  const {root,config}=await setup(wrong?'native-addon-wrong':'native-addon-success');t.after(()=>remove(root));
+  await writeFile(join(root,'native_math.py'),'fixture math, no real inference');
+  const base=Buffer.from(png);base.writeUInt32BE(1280,16);base.writeUInt32BE(720,20);base.writeUInt32BE(crc32(base.subarray(12,29)),29);
+  const worker=createMotionPreparation({...config,nativeCamera:true,coreRoot:root,device:'cpu',speakingAddon:addon==='speaking',lookControlAddon:addon==='look-control'});
+  const request={...input(),baseNeutral:{png:base,rgbaSha256:'a'.repeat(64)}};
+  if(wrong)await assert.rejects(worker.prepare(request),(e:unknown)=>e instanceof MotionPreparationError&&e.code==='invalid-output');
+  else{const result=await worker.prepare(request);assert.equal(result.length,1);assert.equal(Buffer.from(result[0]!.bytes).readUInt16LE(result[0]!.bytes.length-14),2);}
+  assert.equal(base.readUInt32BE(16),1280);assert.equal(base.readUInt32BE(20),720);
+ }
+});
+test('addon generation refuses an absent base and incompatible two-addon configuration before starting a process',async t=>{
+ const {root,config}=await setup('native-addon-success');t.after(()=>remove(root));const native={...config,nativeCamera:true,coreRoot:root,device:'cpu' as const};
+ assert.throws(()=>createMotionPreparation({...native,speakingAddon:true,lookControlAddon:true}));
+ const worker=createMotionPreparation({...native,speakingAddon:true});await assert.rejects(worker.prepare(input()),(e:unknown)=>e instanceof MotionPreparationError&&e.code==='invalid-input');await assert.rejects(readdir(config.workRoot));
 });

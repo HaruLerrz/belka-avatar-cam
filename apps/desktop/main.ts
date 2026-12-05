@@ -5,9 +5,9 @@ import {createComponentStorage} from './component-storage.js';
 import {createComponentInstallation,type ComponentPlan,type ComponentProgress,type ComponentRuntimePaths,type ComponentInstallation} from './component-installation.js';
 import {normalizeSelectedPhoto,MAX_PHOTO_INPUT_BYTES} from './photo-input.js';
 import {createMotionPreparation} from './motion-preparation.js';
-import {hasSpeaking,hasLookControl} from '../../packages/avatar-core/src/motion-clips.js';
+import {hasSpeaking,hasLookControl,hasCurrentSpeaking} from '../../packages/avatar-core/src/motion-clips.js';
 import {hasCurrentCameraMotion} from '../../packages/avatar-core/src/motion-clips.js';
-import {importMotionBundle,attachLookControlBundle,motionBundleFiles,type MotionBundle} from '../../packages/avatar-core/src/motion-bundle.js';
+import {importMotionBundle,attachLookControlBundle,attachSpeakingBundle,motionBundleFiles,type MotionBundle} from '../../packages/avatar-core/src/motion-bundle.js';
 import { app, BrowserWindow, ipcMain, protocol, net, dialog, nativeImage, globalShortcut, powerSaveBlocker, shell, screen } from 'electron';
 import { readFile, writeFile, mkdir, access, stat, lstat, rename, unlink } from 'node:fs/promises';
 import { existsSync,createReadStream } from 'node:fs';
@@ -219,8 +219,8 @@ async function restoreAvatar():Promise<AvatarDocument|null>{
   const meta=JSON.parse(raw.toString());
   if(meta.kind==='clips'){
    if(typeof meta.bundleFolder!=='string'||!/^motion-[a-f0-9-]{36}$/.test(meta.bundleFolder))return null;
-   const files=[];for(const name of ['motion.json','source.png','idle.png','nod.png','look-left.png','look-right.png','speaking.png','neutral.png']){
-    const file=path.join(folder,meta.bundleFolder,name);try{if((await stat(file)).size>32*1024*1024)return null;files.push({name,bytes:new Uint8Array(await readFile(file))});}catch(error){if(['speaking.png','neutral.png'].includes(name)&&(error as NodeJS.ErrnoException).code==='ENOENT')continue;throw error;}
+   const files=[];for(const name of ['motion.json','source.png','idle.png','nod.png','look-left.png','look-right.png','speaking.png','neutral.png','look-control.png']){
+    const file=path.join(folder,meta.bundleFolder,name);try{if((await stat(file)).size>32*1024*1024)return null;files.push({name,bytes:new Uint8Array(await readFile(file))});}catch(error){if(['speaking.png','neutral.png','look-control.png'].includes(name)&&(error as NodeJS.ErrnoException).code==='ENOENT')continue;throw error;}
    }
    const motionBundle=importMotionBundle(files,{decodePng:decodeMotionPng,expectedSource:meta.source});
    return validateDocument({kind:'clips',motionBundle,source:meta.source,sourceLabel:meta.sourceLabel,warnings:meta.warnings,seed:meta.seed,neutralAnalysis:meta.neutralAnalysis,...(meta.derivedFrom?{derivedFrom:meta.derivedFrom}:{})});
@@ -421,13 +421,14 @@ app.whenReady().then(async()=>{
    return bundle;
   }finally{if(motionOperation===operation)motionOperation=undefined;motionPreparationBusy=false;}
  });
- ipcMain.handle('motion:look-control',async(event,input:MotionPreparationInput)=>{
-  fromMain(event);if(componentStorageBusy||selectionBusy||componentInstallBusy||outputWindow||starting||motionPreparationBusy||motionOperation)throw new Error('請先停止鏡頭輸出並等目前工作完成，再補上方向控制。');
-  const document=avatar,source=canonicalSource;if(document?.kind!=='clips'||!source||document.source.source_sha256!==source.metadata.source_sha256||input?.sourceSha256!==source.metadata.source_sha256||input.sourceId!==source.metadata.source_id)throw new Error('請先完成目前照片的人物。');if(hasLookControl(document.motionBundle))return document.motionBundle;
+ for(const addon of ['look-control','speaking'] as const)ipcMain.handle('motion:'+addon,async(event,input:MotionPreparationInput)=>{
+  const speaking=addon==='speaking',label=speaking?'說話嘴型':'方向控制';
+  fromMain(event);if(componentStorageBusy||selectionBusy||componentInstallBusy||outputWindow||starting||motionPreparationBusy||motionOperation)throw new Error('請先停止鏡頭輸出並等目前工作完成，再更新'+label+'。');
+  const document=avatar,source=canonicalSource;if(document?.kind!=='clips'||!source||document.source.source_sha256!==source.metadata.source_sha256||input?.sourceSha256!==source.metadata.source_sha256||input.sourceId!==source.metadata.source_id)throw new Error('請先完成目前照片的人物。');if(speaking?hasCurrentSpeaking(document.motionBundle):hasLookControl(document.motionBundle))return document.motionBundle;
   const operation=new AbortController(),sourceGeneration=canonicalGeneration;motionOperation=operation;
-  try{const ready=await componentSnapshot();if(!ready.ready||!motionRuntimeConfig)throw new Error('請先安裝目前選用的製作元件。');if(operation.signal.aborted||avatar!==document||canonicalGeneration!==sourceGeneration)throw new Error('人物已更新，未開始準備。');const neutral=document.motionBundle.neutral;if(!neutral)throw new Error('目前人物缺少原生中性畫面，請先更新人物動態。');motionPreparationBusy=true;publishController();const owner=createMotionPreparation({...motionRuntimeConfig,withLookControl:false,lookControlAddon:true});addonPreparation=owner;
+  try{const ready=await componentSnapshot();if(!ready.ready||!motionRuntimeConfig)throw new Error('請先安裝目前選用的製作元件。');if(operation.signal.aborted||avatar!==document||canonicalGeneration!==sourceGeneration)throw new Error('人物已更新，未開始準備。');const neutral=document.motionBundle.neutral;if(!neutral)throw new Error('目前人物缺少原生中性畫面，請先更新人物動態。');motionPreparationBusy=true;publishController();const owner=createMotionPreparation({...motionRuntimeConfig,withLookControl:false,lookControlAddon:!speaking,speakingAddon:speaking});addonPreparation=owner;
    const files=await owner.prepare({png:source.png,landmarks:input.landmarks,sourceId:input.sourceId,sourceSha256:input.sourceSha256,baseNeutral:{png:neutral.png,rgbaSha256:document.motionBundle.manifest.neutral_frame_sha256!},signal:operation.signal,onProgress:progress=>mainWindow?.webContents.send('motion:progress',progress)});
-   if(operation.signal.aborted||avatar!==document||canonicalGeneration!==sourceGeneration)throw new Error('照片已更新或作業已取消，原人物仍保留。');const zip=files[0];if(files.length!==1||!zip)throw new Error('方向控制結果不完整。');const members=unzipSync(zip.bytes,{filter:entry=>['look-control.json','look-control.png'].includes(entry.name)&&entry.originalSize<=32*1024*1024});const bundle=attachLookControlBundle(document.motionBundle,Object.entries(members).map(([name,bytes])=>({name,bytes})),decodeMotionPng);return bundle;
+   if(operation.signal.aborted||avatar!==document||canonicalGeneration!==sourceGeneration)throw new Error('照片已更新或作業已取消，原人物仍保留。');const zip=files[0];if(files.length!==1||!zip)throw new Error(label+'結果不完整。');const members=unzipSync(zip.bytes,{filter:entry=>[addon+'.json',addon+'.png'].includes(entry.name)&&entry.originalSize<=32*1024*1024});const bundle=(speaking?attachSpeakingBundle:attachLookControlBundle)(document.motionBundle,Object.entries(members).map(([name,bytes])=>({name,bytes})),decodeMotionPng);return bundle;
   }finally{if(motionOperation===operation)motionOperation=undefined;addonPreparation=undefined;motionPreparationBusy=false;publishController();}
  });
  ipcMain.handle('motion:export',async event=>{
