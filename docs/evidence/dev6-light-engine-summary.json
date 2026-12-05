@@ -20,9 +20,10 @@
     {
       "target": "win32-x64",
       "kind": "desktop-setup",
-      "file": "Belka-Avatar-Cam-0.1.0-dev.6-de358f06474d-win32-x64-Setup.exe",
-      "bytes": 197784691,
-      "sha256": "be24de3104511ea4501d3140e39887a44578fb7aa40b7802a7a1c866c3c58ec7"
+      "file": "Belka-Avatar-Cam-0.1.0-dev.6-de358f06474d-SetupUI1-win32-x64-Setup.exe",
+      "bytes": 197789299,
+      "sha256": "30693ef796c367add7508a7af38ceb66cdda660d04cffa379dfb332286c6d4bf",
+      "installerUiRevision": "1"
     },
     {
       "target": "darwin-arm64",
@@ -138,5 +139,18 @@
     "awesome-design-md": "Existing DESIGN.md Raycast hierarchy",
     "awesome-design-systems": "Existing Apple HIG keyboard and explicit state",
     "open-design": "Existing Traditional Chinese typography and progressive guidance"
+  },
+  "installerUiFix": {
+    "revision": "1",
+    "sourceCommit": "11e8236",
+    "appPayloadUnchanged": true,
+    "offscreenContrastProbes": 66,
+    "simulatedDpi": [
+      96,
+      120
+    ],
+    "setupSourceSha256": "48efd81d82a22003d42f9ebe8941079ae6547d7bc3a2bc4b5825a0e71db6a3f1",
+    "verification": "docs/verification-installer-ui1.md",
+    "oldSetupRemoved": true
   }
 }

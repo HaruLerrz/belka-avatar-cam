@@ -55,13 +55,13 @@ UI 沿用 DESIGN.md 已查閱的三個技能：awesome-design-md 的 Raycast 資
 
 ## 6. 本機交付檔
 
-Windows完整Setup **197,784,691 bytes**，SHA256 `be24de3104511ea4501d3140e39887a44578fb7aa40b7802a7a1c866c3c58ec7`；payload 327 檔，展開 439,684,384 bytes，純archive驗證與無GUI installer verifier通過。沒有啟動使用者產品或替換既有 data。
+Windows完整Setup **197,789,299 bytes**，SHA256 `30693ef796c367add7508a7af38ceb66cdda660d04cffa379dfb332286c6d4bf`；payload 327 檔，展開 439,684,384 bytes，純archive驗證與無GUI installer verifier通過。沒有啟動使用者產品或替換既有 data。
 
-輕量元件ZIP **381,790,103 bytes**，SHA256 `2fb27d701b634da979dc174d97f6a1b5f7ab5a9718770e581f0f7812028fb338`。Windows兩份全新下載合計 **579,574,794 bytes**；主程式＋輕量元件展開合計約 **1.02GB**，另加人物及照片。不能把主程式198MB說成首次全部需求198MB，也不把382MB模型元件說成20MB。原版CUDA仍可選，非預設必裝。
+輕量元件ZIP **381,790,103 bytes**，SHA256 `2fb27d701b634da979dc174d97f6a1b5f7ab5a9718770e581f0f7812028fb338`。Windows兩份全新下載合計 **579,579,402 bytes**；主程式＋輕量元件展開合計約 **1.02GB**，另加人物及照片。不能把主程式198MB說成首次全部需求198MB，也不把382MB模型元件說成20MB。原版CUDA仍可選，非預設必裝。
 
 | 本機檔案 | bytes | SHA256 |
 | --- | ---: | --- |
-| Windows Setup `Belka-Avatar-Cam-0.1.0-dev.6-de358f06474d-win32-x64-Setup.exe` | 197784691 | be24de3104511ea4501d3140e39887a44578fb7aa40b7802a7a1c866c3c58ec7 |
+| Windows Setup `Belka-Avatar-Cam-0.1.0-dev.6-de358f06474d-SetupUI1-win32-x64-Setup.exe` | 197789299 | 30693ef796c367add7508a7af38ceb66cdda660d04cffa379dfb332286c6d4bf |
 | Mac Apple `belka-avatar-cam-0.1.0-dev.6-de358f06474d-macOS-Apple-arm64-candidate.zip` | 159914669 | fcc7047a14b61dfac369f2cd08684cc6e586059ee7df820414115c354cb9fc35 |
 | Mac Intel `belka-avatar-cam-0.1.0-dev.6-de358f06474d-macOS-Intel-x64-candidate.zip` | 164370363 | 9ec545a293d3ecf93964c41d41bc51e4f908eadd6986d36e654af316c5723f06 |
 | Windows輕量元件 `Belka-Light-win32-x64-onnx-v1-8d95d0d36c26.zip` | 381790103 | 2fb27d701b634da979dc174d97f6a1b5f7ab5a9718770e581f0f7812028fb338 |
