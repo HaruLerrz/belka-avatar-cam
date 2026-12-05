@@ -1,4 +1,4 @@
-"""Developer-only public-bank renderer and RGB comparison proof. Never imports Torch or opens media devices."""
+"""Developer-only explicit AI-photo or historical-bank renderer proof. No Torch/media devices."""
 from __future__ import annotations
 import argparse,datetime,hashlib,json,math,os,stat,subprocess,sys,time,uuid
 from pathlib import Path,PurePosixPath
@@ -13,6 +13,9 @@ CALM_FINAL_BANK=ROOT/'artifacts/local/calm-service-proof/2026-12-05T05-34-10-679
 PRIVATE_FINAL_BANK=ROOT/'artifacts/local/real-webcam-reference/20261205/private-full-calm-source10/2026-12-05T05-41-42-218Z/merged-bank'
 PRIVATE_OUTPUT_ROOT=ROOT/'artifacts/local/real-webcam-reference/20261205'
 PRIVATE_SOURCE_SHA='429d78126caf58b0042b613795ce0b6df31371e1412f33623910004439663ccd'
+AI_ROOT=ROOT/'artifacts/local/ai-bright-photo-proof'
+AI_SOURCE_SHA='2bfdb170af887962170c3e6f74dd809bf213f0ebebdd3ebabb8c9b2ac1f7b76b'
+SENSOR_B_SHA='e9d803e79a5bdab02cb29eb3cbaf877cab0f2f8fad1e4992c3fa6f87488b632d'
 SOURCE_SHA='289c5d371b02260e9316e76cb332b9bf8cbeab3457f22ce0ebf2e8a3200f6d4f'
 FILES={'motion.json','source.png','idle.png','nod.png','look-left.png','look-right.png'}
 BASELINES={'B':ALLOWED/'bank-short-b-20261204T174532Z','CPU196':ALLOWED/'cpu-first-run-2026-12-04T23-26-59-923Z/bank'}
@@ -33,16 +36,18 @@ def under(p,roots):
  p=Path(os.path.abspath(p))
  if not any(p.is_relative_to(base) and p!=base for base in roots):raise ValueError('Path outside dedicated public proof roots')
  return safe(p)
-def bank(p):
- p=safe(p) if Path(os.path.abspath(p)) in [GPU_FINAL_BANK,SPEAKING_FINAL_BANK,CALM_FINAL_BANK,PRIVATE_FINAL_BANK] else under(p,[ALLOWED,GPU_ALLOWED]);m=json.loads((p/'motion.json').read_text('utf-8-sig'))
- private=p==PRIVATE_FINAL_BANK;expected_sha=PRIVATE_SOURCE_SHA if private else SOURCE_SHA
- if m.get('kind')!='belka-motion-bundle' or m['source']['source_sha256']!=expected_sha or sha(p/'source.png')!=expected_sha:raise ValueError('Only the same existing public neutral fixture may be used')
- if m['preparation']['recipe_version'] not in ['lp-neutral-bank-v2b','lp-neutral-speaking-v2'] or m['frame']!={'width':320,'height':180}:raise ValueError('Expected the reviewed short-B recipe and frame size')
- calm=m['preparation']['recipe_version']=='lp-neutral-speaking-v2'
+def bank(p,ai_photo=False):
+ p=under(p,[AI_ROOT]) if ai_photo else safe(p) if Path(os.path.abspath(p)) in [GPU_FINAL_BANK,SPEAKING_FINAL_BANK,CALM_FINAL_BANK,PRIVATE_FINAL_BANK] else under(p,[ALLOWED,GPU_ALLOWED]);m=json.loads((p/'motion.json').read_text('utf-8-sig'))
+ private=p==PRIVATE_FINAL_BANK;expected_sha=AI_SOURCE_SHA if ai_photo else PRIVATE_SOURCE_SHA if private else SOURCE_SHA
+ if m.get('kind')!='belka-motion-bundle' or m['source']['source_sha256']!=expected_sha or sha(p/'source.png')!=expected_sha:raise ValueError('The explicit proof mode requires its exact reviewed source SHA')
+ if m['preparation']['recipe_version'] not in (['lp-neutral-speaking-v3'] if ai_photo else ['lp-neutral-bank-v2b','lp-neutral-speaking-v2']) or m['frame']!={'width':320,'height':180}:raise ValueError('Expected the mode-specific reviewed recipe and frame size')
+ if ai_photo and (m['source']['canonical']!={'width':1280,'height':720} or sha(ROOT/'packages/avatar-core/src/webcam-sensor.ts')!=SENSOR_B_SHA):raise ValueError('AI mainline requires reviewed1280x720 source and frozen production sensor B')
+ calm=m['preparation']['recipe_version'] in ['lp-neutral-speaking-v2','lp-neutral-speaking-v3']
  ids={c['id'] for c in m['clips']};required={'idle','nod','look-left','look-right'}
  if ids not in [required,required|{'speaking'}] or len(m['clips'])!=len(ids) or sum(c['frame_count'] for c in m['clips'] if c['id']!='speaking')!=(292 if calm else 196):raise ValueError('Expected reviewed four clips and optional declared speaking clip')
  speaking=next((c for c in m['clips'] if c['id']=='speaking'),None)
  if speaking and (speaking['frame_count'],speaking['fps'],speaking['columns'],speaking['rows'])!=(49,12,8,7):raise ValueError('Expected reviewed49-frame authored speech grid')
+ if ai_photo and not speaking:raise ValueError('AI mainline requires the complete reviewed seven-file motion bank')
  declared=FILES|({'speaking.png'} if speaking else set())
  images={};inventory=[]
  for name in sorted(declared):
@@ -54,7 +59,7 @@ def bank(p):
   with Image.open(p/c['file']) as image:
    if image.size!=(c['columns']*320,c['rows']*180):raise ValueError('Atlas size differs from its manifest')
    images[c['id']]=np.array(image.convert('RGBA'),dtype=np.uint8)
- return{'path':p,'manifest':m,'images':images,'inventory':inventory,'hasSpeaking':speaking is not None,'calm':calm,'private':private}
+ return{'path':p,'manifest':m,'images':images,'inventory':inventory,'hasSpeaking':speaking is not None,'calm':calm,'private':private,'aiPhoto':ai_photo}
 
 def pixel_metrics(a,b):
  if a.shape!=b.shape or a.ndim!=3 or a.shape[2]!=4:raise ValueError('RGBA frame shapes differ')
@@ -97,18 +102,20 @@ def self_test():
  print(json.dumps({'status':'PASS-small-array-self-test','elements':16,'expectedRgbMax':5,'expectedRgbMean':.75,'sumAbs':9,'rgbSamples':12,'ML':False,'rendererExecuted':False}))
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--self-test',action='store_true');p.add_argument('--bank',type=Path);p.add_argument('--renderer-sha256');p.add_argument('--execute',action='store_true');p.add_argument('--encode',action='store_true');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--self-test',action='store_true');p.add_argument('--bank',type=Path);p.add_argument('--renderer-sha256');p.add_argument('--execute',action='store_true');p.add_argument('--encode',action='store_true');p.add_argument('--ai-photo',action='store_true');p.add_argument('--check-inputs',action='store_true');a=p.parse_args()
  if a.self_test:self_test();return
- if not a.bank:raise ValueError('Explicit public GPU bank path required')
+ if not a.bank:raise ValueError('Explicit bank path and source mode required')
+ if a.check_inputs:
+  candidate=bank(a.bank,a.ai_photo);print(json.dumps({'status':'PASS-readonly-input-gate','mode':'ai-photo-v3-sensor-b' if a.ai_photo else 'historical','bank':str(candidate['path']),'sourceSHA':candidate['manifest']['source']['source_sha256'],'recipe':candidate['manifest']['preparation']['recipe_version'],'declaredFiles':candidate['inventory'],'rendererExecuted':False,'ML':False}));return
  expected=a.renderer_sha256
  if not a.execute:
   print(json.dumps({'status':'PLAN_ONLY','bank':str(a.bank),'requiresFrozenRendererSha256':True,'sameVolumeHardlinkMembers':sorted(FILES),'baselines':{k:str(v)for k,v in BASELINES.items()},'command':['python','-B',str(Path(__file__)),'--bank',str(a.bank),'--renderer-sha256','<ROOT_CONFIRMED_SHA256>','--execute'],'noML':True,'noDownloads':True}));return
  if not expected or len(expected)!=64 or any(x not in '0123456789abcdef' for x in expected):raise ValueError('Explicit frozen renderer SHA256 required')
  renderer=ROOT/'dist/renderer/renderer.js'
  if sha(renderer)!=expected:raise ValueError('Current built renderer differs from root-confirmed SHA')
- candidate=bank(a.bank);references={} if candidate['private'] else {name:bank(folder)for name,folder in BASELINES.items()}
- out=(PRIVATE_OUTPUT_ROOT if candidate['private'] else ALLOWED)/(('private-renderer-sensor-' if candidate['private'] else 'renderer-cuda-')+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')+'-'+uuid.uuid4().hex[:8]);safe(out.parent);out.mkdir();linked=out/'bank';linked.mkdir()
- evidence={'schemaVersion':1,'status':'running','startedAtUtc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sourceGpuBank':str(candidate['path']),'privateSource':candidate['private'],'sourcePrivacy':'PRIVATE local webcam still, never ship/public' if candidate['private'] else 'Existing public fixture','linkedBank':str(linked),'rendererSha256':expected,'boundaries':{'TorchImported':False,'MLGenerated':False,'runtimeCopied':False,'modelsCopied':False,'sameVolumeBankHardlinksOnly':True,'camera':False,'productMain':False,'visibleGUI':False,'networkDownloads':False},'linkedFiles':[]}
+ candidate=bank(a.bank,a.ai_photo);references={} if candidate['private'] or candidate['aiPhoto'] else {name:bank(folder)for name,folder in BASELINES.items()}
+ out=(AI_ROOT if candidate['aiPhoto'] else PRIVATE_OUTPUT_ROOT if candidate['private'] else ALLOWED)/(('ai-photo-renderer-sensor-' if candidate['aiPhoto'] else 'private-renderer-sensor-' if candidate['private'] else 'renderer-cuda-')+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')+'-'+uuid.uuid4().hex[:8]);safe(out.parent);out.mkdir();linked=out/'bank';linked.mkdir()
+ evidence={'schemaVersion':1,'status':'running','startedAtUtc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sourceGpuBank':str(candidate['path']),'privateSource':candidate['private'],'aiPhotoSource':candidate['aiPhoto'],'sourceMode':'ai-photo-v3' if candidate['aiPhoto'] else 'historical-private-webcam' if candidate['private'] else 'legacy-public','sourcePrivacy':'LOCAL AI photo derived only from original user AI portrait, no webcam frame; never package/ship input' if candidate['aiPhoto'] else 'PRIVATE local webcam still, historical case only, never ship/public' if candidate['private'] else 'Existing public fixture','linkedBank':str(linked),'rendererSha256':expected,'boundaries':{'TorchImported':False,'MLGenerated':False,'runtimeCopied':False,'modelsCopied':False,'sameVolumeBankHardlinksOnly':True,'camera':False,'productMain':False,'visibleGUI':False,'networkDownloads':False},'linkedFiles':[]}
  def save():(out/'suite-evidence.json').write_text(json.dumps(evidence,indent=2)+'\n',encoding='utf-8')
  process=None
  try:
@@ -120,7 +127,7 @@ def main():
   (out/'atlas-comparison.json').write_text(json.dumps({'schemaVersion':1,'status':'MEASURED_NOT_HUMAN_ACCEPTANCE','comparisons':evidence['comparisons']},indent=2)+'\n',encoding='utf-8');save()
   print(json.dumps({'event':'compared','out':str(out),'comparisons':{name:value['aggregate']for name,value in evidence['comparisons'].items()}}),flush=True)
   executable=safe(ROOT/'node_modules/electron/dist/electron.exe');fixture=safe(ROOT/'tools/offline-neutral-motion/renderer-fixture-main.cjs');render_out=out/'renderer'
-  command=[str(executable),str(fixture),str(render_out),str(linked)]+(['--sensor-output-only'] if candidate['calm'] else [])+(['--private-webcam'] if candidate['private'] else []);env=os.environ.copy();env.pop('ELECTRON_RUN_AS_NODE',None)
+  command=[str(executable),str(fixture),str(render_out),str(linked)]+(['--sensor-output-only'] if candidate['calm'] else [])+(['--private-webcam'] if candidate['private'] else [])+(['--ai-photo'] if candidate['aiPhoto'] else []);env=os.environ.copy();env.pop('ELECTRON_RUN_AS_NODE',None)
   evidence['rendererCommand']=command
   with (out/'renderer-stdout.log').open('wb') as stdout,(out/'renderer-stderr.log').open('wb') as stderr:
    process=subprocess.Popen(command,cwd=ROOT,env=env,stdin=subprocess.DEVNULL,stdout=stdout,stderr=stderr,creationflags=0x08000000 if sys.platform=='win32' else 0);started=time.monotonic();last_report=0
@@ -135,11 +142,13 @@ def main():
   if process.returncode!=0 or proof['status']!='passed' or not all(row['passed']for row in proof['checks']):raise RuntimeError('Actual built-renderer checks did not pass; failure evidence retained')
   if not candidate['calm'] and len(baseline_checks)!=280:raise RuntimeError('Legacy280 baseline check count changed')
   if candidate['calm'] and proof.get('sensorOutput',{}).get('status')!='PASS':raise RuntimeError('Sensor output integration checks missing')
-  if candidate['private'] and (not proof['sensorOutput'].get('photoEligibilityChecked') or not proof['sensorOutput'].get('DOMControlsChecked')):raise RuntimeError('Private source requires actual preview and photo eligibility checks')
+  if (candidate['private'] or candidate['aiPhoto']) and (not proof['sensorOutput'].get('photoEligibilityChecked') or not proof['sensorOutput'].get('DOMControlsChecked')):raise RuntimeError('Reviewed photo mode requires actual preview and photo eligibility checks')
+  if candidate['aiPhoto'] and (proof['sensorOutput'].get('sourceMode')!='ai-photo-v3' or proof['sensorReference']['sourceSha256']!=SENSOR_B_SHA or not proof['sensorOutput'].get('previewOutputVideoMatched')):raise RuntimeError('AI mainline sensor B and actual preview/output video equality checks missing')
   if not candidate['calm'] and candidate['hasSpeaking'] and (not speaking_checks or proof.get('speaking',{}).get('status')!='PASS' or proof['speaking'].get('initialOutputFirstDraw') is not True):raise RuntimeError('Declared speech requires full additional speaking/first-draw checks')
   if any(not row['sameAsSnapshot']for row in proof['buildAfter']) or sha(renderer)!=expected:raise RuntimeError('Renderer changed while proof was running')
   captures=[]
   capture_plan=[('sensor',4,64),('sensor',8,128)] if candidate['calm'] else [('software',4,64),('software',8,128)]+([('speaking',4,32),('speaking',8,64)] if candidate['hasSpeaking'] else [])
+  if candidate['aiPhoto']:capture_plan += [('preview-sensor',8,128),('actions',4,32),('actions',8,64),('preview-actions',8,64)]
   for prefix,fps,count in capture_plan:
    files=list((render_out/('%s-%dfps'%(prefix,fps))/'frames').glob('frame-*.png'))
    if len(files)!=count:raise RuntimeError('Incomplete actual renderer capture sequence')

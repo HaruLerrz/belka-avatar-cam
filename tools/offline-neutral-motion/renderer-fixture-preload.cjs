@@ -29,8 +29,8 @@ const bridge={
 };
 contextBridge.exposeInMainWorld('belka',bridge);
 contextBridge.exposeInMainWorld('__fixtureBridge',{
- info:()=>({epoch:data.epoch,clockSeconds:data.clockSeconds??data.epoch,atlasHashes:data.atlasHashes}),setTime:t=>{time=t;},
+ info:()=>({epoch:data.epoch,clockSeconds:data.clockSeconds??data.epoch,atlasHashes:data.atlasHashes,sourceMode:data.sourceMode,sourceSha256:data.document.source.source_sha256}),setTime:t=>{time=t;},
  emitEpoch:(t,speakingSince=null)=>{time=t;for(const fn of listeners.epoch)fn(t,speakingSince);log('epoch',{at:t});},
  emitAction:name=>{for(const fn of listeners.action)fn(name,time);log('bridgeAction',{action:name});},
- state:()=>({calls:[...calls],listenerCounts:Object.fromEntries(Object.entries(listeners).map(([k,v])=>[k,v.length]))})
+ state:()=>({sourceMode:data.sourceMode,sourceSha256:data.document.source.source_sha256,calls:[...calls],listenerCounts:Object.fromEntries(Object.entries(listeners).map(([k,v])=>[k,v.length]))})
 });
