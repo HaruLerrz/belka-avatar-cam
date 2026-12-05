@@ -50,6 +50,7 @@
     <div class="button-row">
       <button id="select-photo" class="primary">選擇照片</button>
       <button id="retry-preparation" hidden>再試一次</button>
+      <button id="optional-ai-repair" hidden>請 AI 整理人物與背景</button>
 
     </div>
   </div>
@@ -64,13 +65,13 @@
   </div>
   <div class="photo-workspace"><div class="photo-preview-column">
   <div class="preview">
-    <canvas id="preview" width="320" height="180" aria-label="照片與人物動態預覽"></canvas>
+    <canvas id="preview" class="preview-mirrored" width="1280" height="720" aria-label="照片與人物動態預覽"></canvas>
     <div id="empty-state">
       <span class="frame-icon" aria-hidden="true">＋</span>
       <p>選好照片，就會顯示在這裡</p>
       <p class="muted">去背照片也可以先選；程式會協助準備背景，再接著處理人物。</p>
     </div>
-    <span class="preview-badge" id="preview-label" hidden>預覽 · 320 × 180 · 6 FPS · 低更新率</span>
+    <span class="preview-badge" id="preview-label" hidden>鏡像預覽 · 1280 × 720 · 6 FPS · 輕量成像噪點</span>
   </div>
   <div id="local-preparation" class="local-preparation" hidden>
     <h2>製作這張照片的人物動態</h2>
@@ -79,7 +80,7 @@
     <p id="motion-install-status" role="status" aria-live="polite"></p><button id="prepare-motion" class="primary" disabled>製作人物動態</button><div id="motion-progress-slot" class="progress-slot"></div>
   </div>
   <div class="preview-tools">
-    <p id="quality-note" class="muted">人物準備好後，先確認表情、眼睛與動作，再開始輸出。</p>
+    <p id="quality-note" class="muted">人物準備好後，先確認表情、眼睛與動作，再開始輸出。預覽為鏡像，鏡頭輸出維持原方向。</p>
     <button id="pause-preview" disabled>暫停預覽</button>
   </div>
   </div>
@@ -131,8 +132,8 @@
   <h2>動作與說話嘴型</h2>
   <div id="actions" class="actions">
     <button data-action="nod" disabled>點頭 <kbd>1</kbd></button>
-    <button data-action="look-left" disabled>看左邊 <kbd>2</kbd></button>
-    <button data-action="look-right" disabled>看右邊 <kbd>3</kbd></button>
+    <button data-action="look-left" disabled>向左看（你的左側） <kbd>2</kbd></button>
+    <button data-action="look-right" disabled>向右看（你的右側） <kbd>3</kbd></button>
     <button data-action="neutral" disabled>回到待機 <kbd>4</kbd></button>
     <button id="talk-action" data-action="talk" aria-pressed="false" disabled><span id="talk-label">開始說話</span> <kbd>5</kbd></button>
   </div>
@@ -150,7 +151,7 @@
 <details class="panel">
   <summary>畫質與畫面更新速度</summary>
   <div class="settings-grid">
-    <label>畫質<select id="quality"><option value="economy" selected>舊式網路攝影機 · 320 × 180 · 4–8 FPS</option><option value="standard">標準輸出 · 640 × 360（放大）· 6–11 FPS</option><option value="clear">大型輸出 · 1280 × 720（放大）· 10–16 FPS</option></select></label>
+    <label>畫質<select id="quality"><option value="economy">節省資源 · 320 × 180 · 4–8 FPS</option><option value="standard">標準輸出 · 640 × 360 · 6–11 FPS</option><option value="clear" selected>原生 720p · 輕量成像噪點 · 4–8 FPS</option></select></label>
     <label>影像緩衝<select id="buffer"><option value="0">關閉 · 0 ms</option><option value="100">100 ms</option><option value="200">200 ms</option></select></label>
     <label>畫面更新率下限（FPS）<input id="fps-min" type="number" min="4" max="24" value="4"></label>
     <label>畫面更新率上限（FPS）<input id="fps-max" type="number" min="4" max="24" value="8"></label>
