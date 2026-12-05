@@ -115,4 +115,35 @@ class NativeMotionTests(unittest.TestCase):
    self.assertNotEqual(result.returncode,0);self.assertIn('Verified runtime core changed',result.stdout);self.assertFalse((root/'output').exists())
    result=subprocess.run([sys.executable,'-I','-B',str(HERE/'native_worker.py'),*argv,'--camera-device','0'],capture_output=True,text=True,encoding='utf8',timeout=15)
    self.assertNotEqual(result.returncode,0);self.assertIn('unrecognized arguments',result.stderr);self.assertFalse((root/'output').exists())
+ def test_speaking_v2_is_generic_bounded_and_uses_multiple_lip_shapes(self):
+  rows=[m.speaking_controls(i,'a'*64,.005) for i in range(49)]
+  other=[m.speaking_controls(i,'b'*64,.012) for i in range(49)]
+  self.assertEqual(m.SPEAKING_VERSION,'lp-speaking-shapes-v2')
+  for a,b in zip(rows,other):
+   for key in ('lipPouting','lipPursing','lipCloseOpen','mouthOpening'):self.assertEqual(a[key],b[key])
+   self.assertGreaterEqual(a['lipTargetRatio'],.005);self.assertLessEqual(a['lipTargetRatio'],.08)
+   self.assertFalse(a['audioSynchronized']);self.assertEqual(a['speakingVersion'],m.SPEAKING_VERSION)
+   w.validate_lip_target(a,.005,a['lipTargetRatio'],m.photo_lip_peak(.005))
+  self.assertEqual(rows[8]['lipPouting'],.04);self.assertEqual(rows[16]['lipPouting'],.06);self.assertEqual(rows[12]['lipCloseOpen'],-8.)
+  for i in (0,48):
+   for key in ('lipPouting','lipPursing','lipCloseOpen','mouthOpening'):self.assertEqual(rows[i][key],0.)
+   self.assertEqual(rows[i]['lipTargetRatio'],.005)
+  for key,step in (('lipPouting',.035),('lipPursing',6.1),('lipCloseOpen',4.1)):
+   self.assertLessEqual(max(abs(a[key]-b[key])for a,b in zip(rows,rows[1:])),step)
+  for p in [m.speaking_controls(i,'c'*64,.08)for i in range(49)]:self.assertEqual(p['lipTargetRatio'],.08)
+ def test_official_mouth_shape_edits_preserve_source_and_legacy_zero_bytes(self):
+  import numpy as np
+  source=np.arange(63,dtype=np.float32).reshape(1,21,3)/100;before=source.tobytes();zero=source.copy();self.assertIs(w.apply_lip_shape(zero,{}),zero);self.assertEqual(zero.tobytes(),before)
+  changed=w.apply_lip_shape(source.copy(),{'lipPouting':.04,'lipPursing':8.,'lipCloseOpen':-8.});self.assertEqual(source.tobytes(),before)
+  self.assertEqual({tuple(x)for x in np.argwhere(changed!=source)},{(0,19,0),(0,14,1),(0,3,1),(0,7,1),(0,17,2),(0,19,1),(0,19,2),(0,17,1)})
+  for bad in ({'lipPouting':.061},{'lipPursing':12.1},{'lipCloseOpen':-8.1},{'lipPouting':True},{'lipPursing':float('nan')},{'lipPouting':.01,'yawDegrees':1},{'lipPursing':1,'smile':.1}):
+   with self.assertRaises(ValueError):w.apply_lip_shape(source.copy(),bad)
+ def test_speaking_atlas_has_fortynine_cells_and_exact_original_neutral_anchors(self):
+  neutral=Image.new('RGBA',(24,16),(80,90,100,255));frames=[neutral]
+  for i in range(1,48):
+   frame=neutral.copy();frame.paste((i,20,30,255),(8,6,12,10));frames.append(frame)
+  frames.append(neutral)
+  with tempfile.TemporaryDirectory(prefix='belka-speaking-atlas-')as directory:
+   out=pathlib.Path(directory);clip,decoded=w.pack_clip(out,'speaking',frames,12,neutral,m);self.assertEqual((clip['frame_count'],clip['fps'],clip['columns'],clip['rows']),(49,12,7,7));atlas=Image.open(out/'speaking.png');anchor=w.crop_region(neutral,clip['region']);self.assertEqual(decoded,49*4*4*4)
+   self.assertEqual(atlas.crop((0,0,4,4)).tobytes(),anchor.tobytes());self.assertEqual(atlas.crop((24,24,28,28)).tobytes(),anchor.tobytes());self.assertEqual(clip['neutral_frame_sha256'],w.rgba_hash(anchor))
 if __name__=='__main__':unittest.main()

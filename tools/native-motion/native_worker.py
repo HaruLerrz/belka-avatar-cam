@@ -4,8 +4,8 @@ import argparse,contextlib,datetime,hashlib,json,math,os,re,shutil,stat,sys,time
 from pathlib import Path
 sys.dont_write_bytecode=True
 MODULE_ROOT=Path(os.path.abspath(__file__)).parent
-LIGHT_RENDERER_SHA256='0e80c0787b48c4680b0a65b7776793c1566aa8b04a422b4f3795dee821adb325'
-NATIVE_MATH_SHA256='b0aa9c5b9bb92a3c528e1b9eeb439539b9f6df106bff123b8ed6cd7fe00fedac'
+LIGHT_RENDERER_SHA256='fd9755934fe7d78e3b0d43486cfe2bfaf43b784b239924f31ee898c0877d89b5'
+NATIVE_MATH_SHA256='078a21766745ebf13847d5ae11fd2006c166c02fd2bae9882ee97d1b254cee14'
 CORE_PINS={'bank.py':'9e45cabd0597f1f0eaf183b5a8bfcf13ce1fde0d44c95da79815d77ed56cc098','bank_math.py':'b54192edc1a00f9c0e0870804df7436e7ad99bcf6de5e210f131cafc7ba94d27','neutral_math.py':'5c1c140fbcd4e0e56cf7eafe584abfc10dc54377eeaafd37d08f75a435ad8adc','proof.py':'a92bb09fed64eda98c2d7c47ffa516c506c4fdca9254483263110c1e70eba781','render_core.py':'6bc77b62a33642fbf9a7ce4b3764b9e102570977e99ac6aab62588a818384001'}
 
 def normal(path):
@@ -35,7 +35,29 @@ def rgba_hash(image):return hashlib.sha256(image.convert('RGBA').tobytes()).hexd
 def validate_source_binding(source_id,source_sha256):
  if not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}',source_id) or not re.fullmatch(r'[0-9a-f]{64}',source_sha256):raise ValueError('Invalid bound native source identifier')
 
+def lip_shape_values(p):
+ values=[]
+ for name,low,high in (("lipPouting",0.,.06),("lipPursing",0.,12.),("lipCloseOpen",-8.,0.)):
+  value=p.get(name,0.)
+  if type(value) not in (int,float) or not math.isfinite(value) or not low<=value<=high:raise ValueError("Native lip shape exceeds bound: "+name)
+  values.append(float(value))
+ if any(values) and any(p.get(k,0)!=0 for k in ("pitchDegrees","yawDegrees","rollDegrees","eyeballX","eyeballY","eyeClosure","smile","wink","eyebrow")):raise ValueError("Native lip shapes must stay local with head, eyes and smile still")
+ return tuple(values)
+
+def apply_lip_shape(delta,p):
+ """Edit caller-owned expression clone using pinned official gradio rules L93-116.
+ No grin, teeth paint, personal tracking or inferred phoneme controls.
+ """
+ pout,purse,close_open=lip_shape_values(p)
+ if pout:delta[0,19,0]+=pout
+ if purse:
+  delta[0,14,1]+=purse*.001;delta[0,3,1]+=purse*-.0005;delta[0,7,1]+=purse*-.0005;delta[0,17,2]+=purse*-.0005
+ if close_open:
+  delta[0,19,1]+=close_open*.001;delta[0,19,2]+=close_open*.0001;delta[0,17,1]+=close_open*-.0001
+ return delta
+
 def validate_lip_target(control,baseline,target,normal_peak,calibration=False):
+ lip_shape_values(control)
  if any(control.get(k,0)!=0 for k in ('pitchDegrees','yawDegrees','rollDegrees','eyeballX','eyeballY','eyeClosure','smile','wink','eyebrow')) or not math.isfinite(target) or not baseline<=target<=(.20 if calibration else normal_peak):raise ValueError('Native speaking must be local, neutral and photo bounded')
 
 def load_math():
@@ -131,17 +153,17 @@ def main():
  ap=argparse.ArgumentParser(description=__doc__)
  for key in ('core-root','source-root','source-receipt','models-root','models-receipt','input-root','image','landmarks','output-root','output'):ap.add_argument('--'+key,type=Path,required=True)
  ap.add_argument('--source-id',required=True);ap.add_argument('--source-sha256',required=True);ap.add_argument('--device',choices=('cpu','cuda','directml'),required=True);ap.add_argument('--engine',choices=('torch','onnx'),default='torch');ap.add_argument('--device-id',default='auto')
- ap.add_argument('--threads',type=int,default=4);ap.add_argument('--phase',choices=('proof','calibrate','blink-calibrate','look-control-proof','look-control','generate'),default='generate');ap.add_argument('--neutral-anchor',choices=('source','neural'),default='neural')
+ ap.add_argument('--threads',type=int,default=4);ap.add_argument('--phase',choices=('proof','calibrate','blink-calibrate','look-control-proof','look-control','speaking','generate'),default='generate');ap.add_argument('--neutral-anchor',choices=('source','neural'),default='neural')
  ap.add_argument('--with-look-control',action='store_true');ap.add_argument('--base-neutral',type=Path);ap.add_argument('--base-neutral-rgba-sha256')
  args=ap.parse_args();out=None;e=None;started=time.perf_counter()
  try:
   limits=load_math()
   validate_source_binding(args.source_id,args.source_sha256)
   if not 1<=args.threads<=16:raise ValueError('Invalid native thread count')
-  look_phase=args.phase in ('look-control','look-control-proof')
+  look_phase=args.phase in ('look-control','look-control-proof');speaking_phase=args.phase=='speaking';addon_phase=look_phase or speaking_phase
   if args.with_look_control and args.phase!='generate':raise ValueError('with-look-control is only for full generation')
-  if look_phase!=(args.base_neutral is not None and args.base_neutral_rgba_sha256 is not None) or not look_phase and (args.base_neutral is not None or args.base_neutral_rgba_sha256 is not None):raise ValueError('Look-control phase requires exactly the bound base neutral inputs')
-  bound_neutral=load_base_neutral(args.input_root,args.base_neutral,args.base_neutral_rgba_sha256) if look_phase else None
+  if addon_phase!=(args.base_neutral is not None and args.base_neutral_rgba_sha256 is not None) or not addon_phase and (args.base_neutral is not None or args.base_neutral_rgba_sha256 is not None):raise ValueError('Native addon phase requires exactly the bound base neutral inputs')
+  bound_neutral=load_base_neutral(args.input_root,args.base_neutral,args.base_neutral_rgba_sha256) if addon_phase else None
   core=normal(args.core_root)
   for name,digest in CORE_PINS.items():
    if sha(normal(core/name))!=digest:raise ValueError('Verified runtime core changed: '+name)
@@ -175,7 +197,7 @@ def main():
     torch,info=self.torch,self.info;before=time.perf_counter()
     with torch.inference_mode():
      rotation=self.rotation(info['pitch']+p.get('pitchDegrees',0),info['yaw']+p.get('yawDegrees',0),info['roll']+p.get('rollDegrees',0))
-     delta=info['exp'].clone();gx,gy=p.get('eyeballX',0),p.get('eyeballY',0)
+     delta=apply_lip_shape(info['exp'].clone(),p);gx,gy=p.get('eyeballX',0),p.get('eyeballY',0)
      if abs(gx)>14 or gy!=0:raise ValueError('Native gaze control exceeds bound')
      delta[0,11,0]+=gx*(.0007 if gx>0 else .001);delta[0,15,0]+=gx*(.001 if gx>0 else .0007)
      driven=info['scale'][...,None]*(info['kp']@rotation+delta)+info['t'][:,None,:]
@@ -207,7 +229,7 @@ def main():
    renderer.initialize_lips()
   if args.engine=='onnx':emit('progress',stage='light-device',message='輕量製作使用 '+str(getattr(renderer,'device_label',renderer.device))+('。'+renderer.fallback_reason if getattr(renderer,'fallback_reason',None) else ''),progress=.01)
   original=renderer.native_from_full(renderer.original)
-  if look_phase:
+  if addon_phase:
    neutral=bound_neutral;neural_neutral=bound_neutral;e['baseNeutral']={'pngSha256':sha(args.base_neutral),'rgbaSha256':rgba_hash(neutral),'preservedOriginalBytes':True};e['neutralAnchor']='trusted-base-neutral'
   else:
    with contextlib.redirect_stdout(sys.stderr):neural_neutral,neutral_raw,details=renderer.native(limits.zero())
@@ -215,6 +237,7 @@ def main():
    original.save(out/'source-anchor-1280.png');neural_neutral.save(out/'neural-neutral-1280.png');neutral_raw.save(out/'neutral-raw512.png');neutral.save(out/'neutral.png')
   eyes,mouth,regions=local_masks(renderer);eyes.save(out/'eye-mask.png');mouth.save(out/'mouth-mask.png')
   e.update(maskRegions=regions,fullNeutralRgbaSha256=rgba_hash(neutral),sourceAnchorRgbaSha256=rgba_hash(original),neuralNeutralRgbaSha256=rgba_hash(neural_neutral),sourceCanonicalSize=list(renderer.source.size),nativePipeline='raw512 -> original-size paste_back -> original viewport1280x720; no320 intermediate',mouthPolicy={'sourceLipRatio':renderer.lip_baseline,'peakTargetRatio':limits.photo_lip_peak(renderer.lip_baseline),'cap':limits.PHOTO_PEAK_CAP,'delta':limits.PHOTO_PEAK_DELTA,'noAutomaticHeadEyeBlink':True,'manualTeethTextureOrPainting':False,'neuralAppearanceRequiresReview':True})
+  if args.phase in ('speaking','generate'):e['mouthPolicy'].update(version=limits.SPEAKING_VERSION,peakTargetRatio=limits.speaking_lip_peak(renderer.lip_baseline),cap=limits.SPEAKING_LIP_CAP,delta=limits.SPEAKING_LIP_DELTA,grin=0,manualGenericMouthShapes=True,audioSynchronized=False)
   def render(p,kind,lip_target=None):
    if lip_target is not None:validate_lip_target(p,renderer.lip_baseline,lip_target,limits.photo_lip_peak(renderer.lip_baseline),args.phase=='calibrate')
    with contextlib.redirect_stdout(sys.stderr):frame,raw,diag=renderer.native(p,lip_target)
@@ -240,6 +263,25 @@ def main():
      if len(archive.namelist())!=2 or set(archive.namelist())!={'look-control.json','look-control.png'} or archive.testzip() is not None:raise ValueError('Look-control ZIP contents invalid')
     e.update(status='look-control-generated-awaiting-visual-review',clip=clip,addonDecodedAtlasBytes=decoded,package={'path':str(out/'motion.zip'),'bytes':(out/'motion.zip').stat().st_size,'sha256':sha(out/'motion.zip'),'members':['look-control.json','look-control.png']},neutralEndpointsAndPaddingVerified=True)
    else:e['status']='look-control-three-pose-proof-awaiting-visual-review'
+  elif speaking_phase:
+   frames=[];curve=[]
+   for index in range(limits.SPEAKING_FRAMES):
+    p=limits.speaking_controls(index,args.source_sha256,renderer.lip_baseline)
+    frame=neutral.copy() if index in (0,limits.SPEAKING_FRAMES-1) else render(p,'mouth',p['lipTargetRatio'])[0]
+    frames.append(frame);curve.append(p)
+    emit('progress',stage='speaking',message='正在製作收唇、噘唇與合唇說話素材…',progress=.05+.85*(index+1)/limits.SPEAKING_FRAMES,frame=index,total=limits.SPEAKING_FRAMES,completed=index+1)
+   clip,decoded=pack_clip(out,'speaking',frames,limits.SPEAKING_FPS,neutral,limits)
+   if (clip['columns'],clip['rows'])!=(7,7) or decoded+1280*720*4>limits.DECODED_LIMIT:raise ValueError('Speaking addon layout or decoded budget exceeded')
+   from neutral_math import SOURCE_REVISION
+   addon={'schema_version':'1.0.0','kind':'belka-speaking-addon','source':{'source_id':args.source_id,'source_sha256':args.source_sha256,'canonical':{'width':renderer.source.width,'height':renderer.source.height}},'frame':{'width':1280,'height':720},'neutral_frame_sha256':rgba_hash(neutral),'preparation':{'engine':'LivePortrait','source_revision':SOURCE_REVISION,'model_manifest_sha256':renderer.model_manifest_sha256,'recipe_version':limits.RECIPE_VERSION,'speaking_version':limits.SPEAKING_VERSION},'clip':clip}
+   write_json(out/'speaking.json',addon);write_json(out/'controls.json',{'speaking':curve})
+   with zipfile.ZipFile(out/'motion.zip','x',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as archive:
+    for name in ('speaking.json','speaking.png'):archive.write(out/name,name)
+   if (out/'motion.zip').stat().st_size>32*1024*1024:raise ValueError('Speaking ZIP byte bound exceeded')
+   with zipfile.ZipFile(out/'motion.zip') as archive:
+    if len(archive.namelist())!=2 or set(archive.namelist())!={'speaking.json','speaking.png'} or archive.testzip() is not None:raise ValueError('Speaking ZIP contents invalid')
+   contact(out,[('speaking frame '+str(i),frames[i])for i in (0,4,8,12,16,20,24,29,34,38,43,48)])
+   e.update(status='speaking-generated-awaiting-visual-review',speakingVersion=limits.SPEAKING_VERSION,clip=clip,addonDecodedAtlasBytes=decoded,package={'path':str(out/'motion.zip'),'bytes':(out/'motion.zip').stat().st_size,'sha256':sha(out/'motion.zip'),'members':['speaking.json','speaking.png']},neutralEndpointsAndPaddingVerified=True,speaking={'version':limits.SPEAKING_VERSION,'neutralGeneratedAgain':False,'baseNeutralRgbaSha256':rgba_hash(neutral),'headEyeSmileAndGrinZero':True,'audioSynchronized':False,'sameGenericVocabularyForEveryPhoto':True})
   elif args.phase=='blink-calibrate':
    # Four bounded eye-only calls; normal authored states, mouth policy and recipe are untouched.
    from PIL import ImageDraw
@@ -306,7 +348,7 @@ def main():
     clips.append(clip);curves[name]=curve
    shutil.copyfile(image,out/'source.png')
    from neutral_math import SOURCE_REVISION
-   manifest={'schema_version':'1.0.0','kind':'belka-motion-bundle','source':{'source_id':args.source_id,'source_sha256':args.source_sha256,'canonical':{'width':renderer.source.width,'height':renderer.source.height}},'frame':{'width':1280,'height':720},'neutral_frame_sha256':rgba_hash(neutral),'composition':{'mode':'native-patches-v1','neutral':{'file':'neutral.png','sha256':sha(out/'neutral.png')},'direction_semantics':'subject-relative'},'preparation':{'engine':'LivePortrait','source_revision':SOURCE_REVISION,'model_manifest_sha256':renderer.model_manifest_sha256,'recipe_version':limits.RECIPE_VERSION},'clips':clips}
+   manifest={'schema_version':'1.0.0','kind':'belka-motion-bundle','source':{'source_id':args.source_id,'source_sha256':args.source_sha256,'canonical':{'width':renderer.source.width,'height':renderer.source.height}},'frame':{'width':1280,'height':720},'neutral_frame_sha256':rgba_hash(neutral),'composition':{'mode':'native-patches-v1','neutral':{'file':'neutral.png','sha256':sha(out/'neutral.png')},'direction_semantics':'subject-relative'},'preparation':{'engine':'LivePortrait','source_revision':SOURCE_REVISION,'model_manifest_sha256':renderer.model_manifest_sha256,'recipe_version':limits.RECIPE_VERSION,'speaking_version':limits.SPEAKING_VERSION},'clips':clips}
    if args.with_look_control:manifest['preparation']['look_control_version']=limits.LOOK_CONTROL_VERSION;manifest['look_control']=limits.look_control_grid()
    write_json(out/'motion.json',manifest);write_json(out/'controls.json',curves)
    names=['motion.json','source.png','neutral.png','idle.png','nod.png','look-left.png','look-right.png','speaking.png']+(['look-control.png'] if args.with_look_control else []);pack=out/'motion.zip'
@@ -319,7 +361,7 @@ def main():
    e['sourcePixelPreservation']={'actualUnionChangedBBox':source_bbox,'changedPixelCount':int(np.count_nonzero(source_changes)),'totalPixelCount':1280*720,'allPixelsOutsideBBoxExactOriginal':True,'meaning':'Measured union across neutral and every generated frame; bounds include source-to-neural reconstruction. Not a semantic background detector.'}
    e.update(status='generated-awaiting-visual-review',decodedRGBABytes=decoded,package={'path':str(pack),'bytes':pack.stat().st_size,'sha256':sha(pack),'members':names},clips=clips,neutralEndpointsAndPaddingVerified=True)
   e.update(totalProcessSeconds=time.perf_counter()-started,finishedUtc=datetime.datetime.now(datetime.timezone.utc).isoformat(),preparation=renderer.provenance(),workerInputs=[{'name':f,'sha256':sha(MODULE_ROOT/f)} for f in ('native_worker.py','native_math.py')]+([{'name':'../light-motion/light_renderer.py','sha256':sha(MODULE_ROOT.parent/'light-motion'/'light_renderer.py')}] if args.engine=='onnx' else []));write_json(out/'evidence.json',e)
-  emit('complete',packPath=str(out/'motion.zip') if args.phase in ('generate','look-control') else None,evidencePath=str(out/'evidence.json'),sourceId=args.source_id,sourceSha256=args.source_sha256,manifestPath=str(out/'motion.json') if args.phase=='generate' else str(out/'look-control.json') if args.phase=='look-control' else None);return 0
+  emit('complete',packPath=str(out/'motion.zip') if args.phase in ('generate','look-control','speaking') else None,evidencePath=str(out/'evidence.json'),sourceId=args.source_id,sourceSha256=args.source_sha256,manifestPath=str(out/'motion.json') if args.phase=='generate' else str(out/'look-control.json') if args.phase=='look-control' else str(out/'speaking.json') if args.phase=='speaking' else None);return 0
  except BaseException as error:
   if out is not None and e is not None:e.update(status='failed',error={'type':type(error).__name__,'message':str(error),'traceback':traceback.format_exc()});write_json(out/'evidence.json',e)
   print(traceback.format_exc(),file=sys.stderr);emit('failed',code=type(error).__name__,message=str(error));return 1

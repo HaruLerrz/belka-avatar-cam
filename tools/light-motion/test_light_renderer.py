@@ -111,6 +111,26 @@ class LightTests(unittest.TestCase):
    with self.assertRaisesRegex(ValueError,"478"):
     L.LightRenderer(self.root,self.root/"source-receipt.json",self.root,receipt,image,landmarks,sha(source),"cpu",4,manifest_sha256=pin)
 
+ def test_lip_shape_controls_reject_nonfinite_and_head_eye_smile_mixes(self):
+  for good in ({'lipPouting':.04,'lipPursing':8.},{'lipPouting':.06,'lipPursing':12.},{'lipPursing':4.,'lipCloseOpen':-8.}):L.validate_controls(good,.03,.005)
+  for bad in ({'lipPouting':.061},{'lipPursing':12.1},{'lipCloseOpen':-8.1},{'lipPouting':True},{'lipPursing':float('nan')},{'lipPouting':.01,'yawDegrees':1},{'lipPursing':1,'eyeClosure':.1},{'lipPursing':1,'smile':.1}):
+   with self.assertRaises(ValueError):L.validate_controls(bad,.03,.005)
+ def test_default_native_controls_keep_exact_driving_and_new_lips_do_not_mutate_source(self):
+  import numpy as np,cv2
+  from PIL import Image
+  r=L.LightRenderer.__new__(L.LightRenderer);r.np=np;r.cv2=cv2;r.Image=Image;r.info={'exp':np.arange(63,dtype=np.float32).reshape(1,21,3)/100,'kp':np.zeros((1,21,3),np.float32),'scale':np.ones((1,1),np.float32),'pitch':np.zeros((1,1),np.float32),'yaw':np.zeros((1,1),np.float32),'roll':np.zeros((1,1),np.float32),'t':np.zeros((1,3),np.float32)}
+  r.source_kp=r.info['exp'].copy();r.lip_baseline=.005;r._neutral_lip_delta=np.zeros((1,21,3),np.float32);r.mask_orig=np.ones((8,8,1),np.float32);r.original=np.zeros((8,8,3),np.uint8);r.inverse=np.eye(3,dtype=np.float32);r.device='cpu';r.fallback_reason=None;r.render_calls=0;r.native_from_full=lambda a:Image.fromarray(a);drivings=[]
+  def run(role,feeds):
+   if role=='stitch':return [np.zeros((1,65),np.float32)]
+   if role=='lip':return [np.zeros((1,63),np.float32)]
+   if role=='warping':drivings.append(feeds['driving'].copy());return [np.zeros((1,256,64,64),np.float32)]
+   if role=='generator':return [np.full((1,3,512,512),.5,np.float32)]
+   raise AssertionError(role)
+  r._run=run;r.feature=np.zeros((1,32,16,64,64),np.float32);before=r.info['exp'].tobytes();r.native({});r.native({'lipPouting':0.,'lipPursing':0.,'lipCloseOpen':0.})
+  self.assertEqual(drivings[0].tobytes(),before);self.assertEqual(drivings[1].tobytes(),before)
+  r.native({'lipPouting':.04,'lipPursing':8.,'lipCloseOpen':-8.},.03);self.assertNotEqual(drivings[2].tobytes(),before);self.assertEqual(r.info['exp'].tobytes(),before)
+  r.native({});self.assertEqual(drivings[3].tobytes(),before)
+
 def io_bytes_image(mode):
  import io
  from PIL import Image

@@ -41,14 +41,24 @@ def photo_lip_peak(source_lip_ratio):
  if not isinstance(source_lip_ratio,(int,float)) or not math.isfinite(source_lip_ratio) or not 0<=source_lip_ratio<=.08:raise ValueError('Invalid closed-mouth photo baseline')
  return min(PHOTO_PEAK_CAP,source_lip_ratio+PHOTO_PEAK_DELTA)
 
+SPEAKING_VERSION='lp-speaking-shapes-v2'
+SPEAKING_LIP_CAP,SPEAKING_LIP_DELTA=.08,.04
+# Generic vocabulary only, not phonemes or a personal/audio-derived driver.
+# Each tuple is frame, relative opening, official pouting, pursing, close/open.
+SPEAKING_KEYS=((0,0.,0.,0.,0.),(4,.025,0.,0.,0.),(8,.04,.04,8.,0.),(12,0.,0.,4.,-8.),(16,.02,.06,12.,0.),(20,.025,0.,0.,0.),(24,0.,0.,4.,-8.),(29,.04,.04,8.,0.),(34,.025,0.,0.,0.),(38,.02,.06,12.,0.),(43,0.,0.,4.,-8.),(48,0.,0.,0.,0.))
+
+def speaking_lip_peak(baseline):
+ if type(baseline) not in (int,float) or not math.isfinite(baseline) or not 0<=baseline<=.08:raise ValueError('Invalid speaking photo baseline')
+ return min(SPEAKING_LIP_CAP,baseline+SPEAKING_LIP_DELTA)
+
 def speaking_controls(index,source_sha256,baseline):
  if type(index) is not int or not 0<=index<SPEAKING_FRAMES:raise ValueError('Invalid native speaking frame')
  if len(source_sha256)!=64 or any(c not in '0123456789abcdef' for c in source_sha256):raise ValueError('Invalid native source SHA')
- peak=photo_lip_peak(baseline);t=index/SPEAKING_FPS;rng=random.Random(int(source_sha256[:16],16));opening=0.
- for center,width,gain in ((.38,.34,1.),(.84,.30,.57),(1.24,.36,.85),(1.81,.42,.66),(2.25,.30,.95),(2.73,.38,.64),(3.19,.34,.88),(3.61,.30,.55)):
-  center+=rng.uniform(-.045,.045);gain*=rng.uniform(.88,1.);x=(t-center)/(width/2)
-  if abs(x)<1:opening=max(opening,gain*.5*(1+math.cos(math.pi*x)))
- p=zero();p.update(frame=index,timeSeconds=t,lipTargetRatio=baseline+(peak-baseline)*opening,mouthOpening=opening,audioSynchronized=False)
+ speaking_lip_peak(baseline)
+ left,right=next((a,b) for a,b in zip(SPEAKING_KEYS,SPEAKING_KEYS[1:]) if a[0]<=index<=b[0])
+ blend=(1-math.cos(math.pi*(index-left[0])/(right[0]-left[0])))*.5
+ opening,pouting,pursing,close_open=(a+(b-a)*blend for a,b in zip(left[1:],right[1:]))
+ p=zero();p.update(frame=index,timeSeconds=index/SPEAKING_FPS,lipTargetRatio=min(SPEAKING_LIP_CAP,baseline+opening),lipPouting=pouting,lipPursing=pursing,lipCloseOpen=close_open,mouthOpening=opening/SPEAKING_LIP_DELTA,audioSynchronized=False,speakingVersion=SPEAKING_VERSION)
  return p
 
 LOOK_CONTROL_VERSION='lp-look-control-v1'
