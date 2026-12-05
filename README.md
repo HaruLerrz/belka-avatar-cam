@@ -6,7 +6,7 @@
 
 目前候選版本為 **0.1.0-dev.5，Windows 11 x64 綠色版**：可選解壓縮位置，程式、模型、照片與設定都放在同一資料夾，主程式不需反安裝器。系統鏡頭另由小型管理程式提供安裝／修復與移除；該系統流程仍待真實 Windows 移除驗收。**目前沒有可交付 Mac 安裝包**。
 
-一般使用者請看 [Windows dev.5 綠色版使用指南](docs/windows-dev5-portable-guide.zh-TW.md)；建置與證據見 [dev.4 驗證紀錄](docs/verification-dev4-bootstrap.md)。安裝與照片準備都由介面完成，不需要自行安裝 Python、Node.js、處理命令列或編輯 JSON。
+一般使用者請看 [Windows dev.5 綠色版使用指南](docs/windows-dev5-portable-guide.zh-TW.md)；建置與證據見 [dev.5 驗證紀錄](docs/verification-dev5-portable.md)。安裝與照片準備都由介面完成，不需要自行安裝 Python、Node.js、處理命令列或編輯 JSON。
 
 ## 2. 從照片到 Webex
 
@@ -24,7 +24,7 @@
 
 | 項目 | dev.4 的安排 |
 | --- | --- |
-| 主程式安裝檔 | 195,029,214 bytes（195.03 MB），硬上限 200 MB |
+| 主程式安裝檔 | 195,100,819 bytes（195.10 MB），硬上限 200 MB |
 | 全新電腦首次另下載的 AI 元件與模型 | **789,711,373 bytes，約 790 MB** |
 | AI 元件安裝後 | 約 1.40 GB |
 | AI 元件安裝過程所需空間 | 至少約 2.19 GB，主程式、照片與人物資料另計 |
