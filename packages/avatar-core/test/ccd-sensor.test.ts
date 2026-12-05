@@ -68,3 +68,32 @@ test('invalid dimensions, amplitude, alpha and content time fail before processi
   for (const value of [-1, Infinity, NaN, Number.MAX_VALUE]) assert.throws(() => s.process(input, value), /content time/);
   input[3] = 0; assert.throws(() => s.process(input, 0), /opaque/);
 });
+
+
+test('legacy light and medium keep their exact pre-v2 bytes', () => {
+  const expected = {light:'b1f9315013e8b284ce1a026857be1665bad8613f0289abfca46d74022d7fe69d',medium:'c9ecf408b0563cfccc74adcde02c5ac4a54f18a90a16af40ce1ad2f00a602f55'};
+  for (const preset of ['light','medium'] as const) assert.equal(hash(new CcdSensor({width:W,height:H,seed:7794,preset}).process(solid(128),.5)),expected[preset]);
+  assert.equal(new CcdSensor().options.preset,'light');
+});
+test('camera v2 grain has short spatial correlation and survives a two-pixel thumbnail average', () => {
+  const measure = (preset:'light'|'camera'|'camera-strong') => {
+    const input=solid(128),out=new CcdSensor({width:W,height:H,seed:7794,preset}).process(input,.5),noise=new Float64Array(W*H);
+    let mean=0,variance=0,covariance=0;
+    for(let p=0;p<noise.length;p++){const i=p*4;noise[p]=.2126*(out[i]!-128)+.7152*(out[i+1]!-128)+.0722*(out[i+2]!-128);mean+=noise[p]!;variance+=noise[p]!**2;if(p%W)covariance+=noise[p]!*noise[p-1]!;}
+    let reduced=0,count=0;for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2){const p=y*W+x,v=(noise[p]!+noise[p+1]!+noise[p+W]!+noise[p+W+1]!)/4;reduced+=v*v;count++;}
+    return {mean:mean/noise.length,std:Math.sqrt(variance/noise.length),retained:Math.sqrt(reduced/count/(variance/noise.length)),adjacent:covariance/variance};
+  };
+  const legacy=measure('light'),normal=measure('camera'),strong=measure('camera-strong');
+  assert.ok(Math.abs(legacy.adjacent)<.1);assert.ok(normal.adjacent>.35);assert.ok(strong.adjacent>.35);
+  assert.ok(normal.retained>legacy.retained+.15);assert.ok(strong.std>normal.std);assert.ok(Math.abs(normal.mean)<.2);assert.ok(Math.abs(strong.mean)<.25);
+});
+test('camera candidates retain no-history determinism, opaque pixels and exact off behavior',()=>{
+  for(const preset of ['camera','camera-strong'] as const){
+    const input=solid(128),copy=input.slice(),a=new CcdSensor({width:W,height:H,seed:47,preset}),b=new CcdSensor({width:W,height:H,seed:47,preset});
+    const first=hash(a.process(input,2.125));for(let i=0;i<17;i++)b.process(input,i/8);
+    assert.equal(hash(b.process(input,2.125)),first);assert.notEqual(hash(a.process(input,2.125001)),first);assert.deepEqual(input,copy);
+    const result=a.process(input,4);assert.throws(()=>a.process(result,5),/original scene/);assert.ok(result.every((v,i)=>i%4!==3||v===255));
+    const off=new CcdSensor({width:W,height:H,preset,lumaStd:0,shadowLumaBoost:0,chromaStd:0,shadowChromaBoost:0,saturation:1});assert.deepEqual(off.process(input,1),copy);
+  }
+  for(const value of [{spatialGrain:'yes'}, {fixedPatternFraction:.26}, {saturation:.89}, {preset:'camera',lumaStd:3.51}, {preset:'camera-strong',shadowChromaBoost:1.1}])assert.throws(()=>new CcdSensor(value as any));
+});
