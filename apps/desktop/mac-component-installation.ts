@@ -1,6 +1,6 @@
 /** Native-architecture Mac CPU/camera component installation. No Electron, system Python or shell. */
 import type {ChildProcess,SpawnOptions} from 'node:child_process';
-import {spawn} from 'node:child_process';
+import {execFile,spawn} from 'node:child_process';
 import {createHash,randomUUID} from 'node:crypto';
 import {createReadStream} from 'node:fs';
 import {chmod,lstat,mkdir,open,readFile,readdir,readlink,rename,statfs,symlink,unlink,writeFile} from 'node:fs/promises';
@@ -12,7 +12,7 @@ import {ComponentInstallationError,type ComponentArtifact,type ComponentInstalla
 export interface MacComponentInstallationConfig extends Omit<ComponentInstallationConfig,'developerRuntimeRoot'|'mode'|'reuseRoots'> {
  arch:'arm64'|'x64';
  /** Mock-only host boundary. Accepted only with injected transport and worker, never renderer IPC. */
- testHost?:{platform:NodeJS.Platform;arch:string;release:string};
+ testHost?:{platform:NodeJS.Platform;arch:string;release:string;translation:'native'|'translated'|'unknown'};
 }
 interface Pin {size:number;sha256:string}
 interface BundlePin extends Pin {input?:string;bundlePath:string;targetPath?:string;phase?:'install';mode?:number}
@@ -67,15 +67,35 @@ export async function inspectMacPythonTar(archive:string,limits:{maxBytes:number
   return rows;
  }finally{input.destroy();gunzip.destroy();}
 }
+/** Apple documents a missing sysctl.proc_translated (ENOENT) as native, not an error.
+ * https://developer.apple.com/documentation/apple-silicon/about-the-rosetta-translation-environment
+ * Every other failure/unknown value remains unknown and blocks download.
+ */
+export function interpretMacTranslationProbe(code:number,stdout:string,stderr:string):'native'|'translated'|'unknown'{
+ const value=stdout.trim(),error=stderr.trim();
+ if(code===0&&error==='')return value==='0'?'native':value==='1'?'translated':'unknown';
+ if(code===1&&value===''&&/^sysctl: unknown oid ['"]sysctl\.proc_translated['"]$/.test(error))return'native';
+ return'unknown';
+}
+async function nativeTranslation(arch:'arm64'|'x64'):Promise<'native'|'translated'|'unknown'>{
+ // Force the system utility to the application's architecture: its process flag must
+ // describe the same execution mode even when a universal utility prefers another slice.
+ return new Promise(resolveProbe=>{execFile('/usr/bin/arch',[arch==='arm64'?'-arm64':'-x86_64','/usr/sbin/sysctl','-n','sysctl.proc_translated'],{timeout:3000,maxBuffer:2048,windowsHide:true,encoding:'utf8',env:{PATH:'/usr/bin:/bin:/usr/sbin:/sbin',LANG:'C',LC_ALL:'C'}},(error,stdout,stderr)=>resolveProbe(interpretMacTranslationProbe(error?typeof error.code==='number'?error.code:-1:0,stdout,stderr)));});
+}
 const stageMessage=(stage:string)=>({download:'下載 Mac 運算與鏡頭共用元件','download-retry':'連線中斷，正在續傳重試',install:'安裝已驗證的 Mac 元件',verify:'驗證安裝元件',startup:'檢查 CPU 與鏡頭函式庫；尚未製作動態或啟動鏡頭'}[stage]??'準備 Mac 本機元件');
 /** GUI calls this trusted main-process boundary only after showing the exact download plan. */
 export function createMacComponentInstallation(config:MacComponentInstallationConfig):ComponentInstallation{
- const root=resolve(config.componentsRoot),target=('darwin-'+config.arch) as Manifest['target'];let active:Job|undefined;
+ const root=resolve(config.componentsRoot),target=('darwin-'+config.arch) as Manifest['target'];let active:Job|undefined,translationCheck:Promise<void>|undefined;
  if([config.componentsRoot,config.manifestPath,config.installerPath,config.bundledRoot,...(config.diagnosticsRoot?[config.diagnosticsRoot]:[])].some(p=>!isAbsolute(p)||/[\x00-\x1f]/.test(p))||!within(resolve(config.bundledRoot),resolve(config.manifestPath))||!within(resolve(config.bundledRoot),resolve(config.installerPath))||config.testHost&&(!config.spawnWorker||!config.openDownload))throw new Error('Mac component configuration must come from trusted main paths');
  const stop=(job:Job)=>{if(job.failure)throw job.failure;};
  const emit=(fn:((p:ComponentProgress)=>void)|undefined,p:ComponentProgress)=>{fn?.(p);};
+ async function assertNativeExecution():Promise<void>{
+  if(!translationCheck)translationCheck=(async()=>{const state=config.testHost?config.testHost.translation:await nativeTranslation(config.arch);if(state==='translated')fail('unavailable','這台是 Apple Silicon，請改用 Apple／arm64 版本，再下載元件。');if(state!=='native')fail('unavailable','目前無法確認 Mac 的原生架構，尚未下載元件；請重新開啟對應的 Apple 或 Intel 版本後重試。');})().catch(error=>{translationCheck=undefined;throw error;});
+  await translationCheck;
+ }
  async function load():Promise<Loaded>{
   const host=config.testHost??{platform:process.platform,arch:hostArch(),release:hostRelease()};if(host.platform!=='darwin'||host.arch!==config.arch||parseInt(host.release,10)<22)fail('unavailable','此元件需要原生架構相符的 macOS 13 以上；請使用 Apple Silicon 或 Intel 對應版本。');
+  await assertNativeExecution();
   try{await noLinks(config.bundledRoot);const bytes=await readSmall(config.manifestPath,4*1024**2),m=JSON.parse(bytes.toString('utf8')) as Manifest,digest=hash(bytes);if(m.schemaVersion!==1||m.schemaKind!=='belka-macos-component-manifest-v1'||m.target!==target||m.arch!==config.arch||m.minimumSystemVersion!=='13.0'||!/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(m.runtimeId)||m.pythonRelative!=='python/bin/python3.11'||m.sitePackagesRelative!=='python/lib/python3.11/site-packages')throw new Error('Mac profile mismatch');
    const artifacts=[m.python,...m.wheels,...m.models],names=new Set<string>();for(const a of artifacts){if(!a||basename(pathName(a.name))!==a.name||names.has(a.name)||!bounded(a.size,1024**3)||a.size===0||!/^[a-f0-9]{64}$/.test(a.sha256))throw new Error('Invalid pinned artifact');names.add(a.name);const u=new URL(a.url);if(u.protocol!=='https:'||u.username||u.password||!['github.com','files.pythonhosted.org','huggingface.co'].includes(u.hostname))throw new Error('Nonpublic artifact URL');}
    for(const w of m.wheels){const tag=/-macosx_(\d+)_(\d+)_(arm64|x86_64|universal2)\.whl$/.exec(w.name);if(tag){if(Number(tag[1])>13||Number(tag[1])===13&&Number(tag[2])>0||![config.arch==='arm64'?'arm64':'x86_64','universal2'].includes(tag[3]!))throw new Error('Wheel architecture/minimumOS mismatch');}else if(!w.name.endsWith('-none-any.whl'))throw new Error('Foreign wheel in Mac runtime');}
