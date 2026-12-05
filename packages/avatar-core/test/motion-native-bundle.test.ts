@@ -38,7 +38,7 @@ test('portable export includes neutral.png, returns owned bytes and strictly rou
   const exportedSource=files.find(x=>x.name==='source.png')!.bytes;assert.notEqual(exportedSource,imported.sourcePng);exportedSource[0]=0;assert.equal(imported.sourcePng[0],137);
   if(imported.neutral){const neutral=files.find(x=>x.name==='neutral.png')!.bytes;assert.notEqual(neutral,imported.neutral.png);neutral[0]=0;assert.equal(imported.neutral.png[0],137);}
  }
- assert.equal(BUNDLE_LIMITS.files,20);assert.equal(MOTION_BUNDLE_LIMITS.files,9);assert.equal(MOTION_BUNDLE_LIMITS.decodedBytes,96*1024*1024);
+ assert.equal(BUNDLE_LIMITS.files,20);assert.equal(MOTION_BUNDLE_LIMITS.files,10);assert.equal(MOTION_BUNDLE_LIMITS.decodedBytes,96*1024*1024);
 });
 
 test('native region integers and in-bounds constraints reject malicious rectangles before any PNG decoding',()=>{
@@ -98,7 +98,7 @@ test('decoded budget includes full neutral, source and every padded patch cell b
 test('new eight-file cap, source binding, missing neutral and undeclared files stay strict without changing other workflows',()=>{
  const f=nativeFixture();assert.throws(()=>importMotionBundle(f.files().filter(x=>x.name!=='neutral.png'),{decodePng:f.decode}),/不完整/);
  assert.throws(()=>importMotionBundle(f.files(),{decodePng:f.decode,expectedSource:{...f.source,source_sha256:'f'.repeat(64)}}),/其他照片/);
- const extra=[...f.files(),{name:'notes.txt',bytes:new Uint8Array([1])}];assert.throws(()=>importMotionBundle(extra,{decodePng:f.decode}),/不接受路徑|六至九/);
+ const extra=[...f.files(),{name:'notes.txt',bytes:new Uint8Array([1])}];assert.throws(()=>importMotionBundle(extra,{decodePng:f.decode}),/不接受路徑|六至十/);
  assert.throws(()=>importMotionBundle([{name:'nine.zip',bytes:zipSync(Object.fromEntries(extra.map(x=>[x.name,x.bytes])))}],{decodePng:f.decode}),/不接受路徑|九個/);
  const old=fixture();assert.throws(()=>importMotionBundle([...old.files(),{name:'neutral.png',bytes:f.images['neutral.png']!}],{decodePng:old.decode}),/manifest/);
  const bundle=importMotionBundle(f.files(),{decodePng:f.decode});assert.throws(()=>motionBundleFiles({...bundle,neutral:undefined} as any),/不一致/);

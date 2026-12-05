@@ -36,7 +36,7 @@ test('speech endpoints are exact crops of full neutral and alpha, crop-hash, bou
  const still=speakingAddonFixture();still.edit((p,w,r)=>{const neutral=cropPixels(still.decode(still.base.neutral!.png).rgba,1280,r);for(let i=0;i<49;i++)for(let y=0;y<r.height;y++)p.set(neutral.subarray(y*r.width*4,(y+1)*r.width*4),((Math.floor(i/7)*r.height+y)*w+i%7*r.width)*4);});assert.throws(()=>attachSpeakingBundle(still.base,still.files(),still.decode),/完全相同/);
 });
 test('speech revision never relaxes total decoded and compressed budgets, including an existing ninth atlas',()=>{
- assert.equal(MOTION_BUNDLE_LIMITS.files,9);assert.equal(MOTION_BUNDLE_LIMITS.compressedBytes,32*1024*1024);assert.equal(MOTION_BUNDLE_LIMITS.decodedBytes,96*1024*1024);
+ assert.equal(MOTION_BUNDLE_LIMITS.files,10);assert.equal(MOTION_BUNDLE_LIMITS.compressedBytes,32*1024*1024);assert.equal(MOTION_BUNDLE_LIMITS.decodedBytes,96*1024*1024);
  for(const withLook of [false,true]){const f=speakingAddonFixture(withLook);Object.assign(f.base.manifest.source.canonical,{width:4096,height:3000});Object.assign(f.addon.source.canonical,{width:4096,height:3000});Object.assign(f.addon.clip.region!,{x:0,y:0,width:512,height:512});let calls=0;assert.throws(()=>attachSpeakingBundle(f.base,f.files(),bytes=>{calls++;return f.decode(bytes);}),/解碼預算/);assert.equal(calls,0);}
 });
 test('full imports reject incomplete new revision markers before allocation while unmarked old v5 stays current',()=>{

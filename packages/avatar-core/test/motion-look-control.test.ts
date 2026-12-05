@@ -16,7 +16,7 @@ test('optional sixth look-control clip attaches to real decoded base pixels with
  for(const file of motionBundleFiles(base).filter(file=>file.name!=='motion.json'))assert.deepEqual(motionBundleFiles(attached).find(v=>v.name===file.name)!.bytes,file.bytes);
  assert.notEqual(attached.atlases['look-control']!.png,f.images['look-control.png']);assert.equal(attached.stats.distinctFrames['look-control'],15);assert.equal(attached.stats.decodedBytes,base.stats.decodedBytes+4*72*4*48*4);
  const full=f.fullFiles(),fromLoose=importMotionBundle(full,{decodePng:f.decode}),fromZip=importMotionBundle([{name:'look.zip',bytes:zipSync(Object.fromEntries(full.map(x=>[x.name,x.bytes])))}],{decodePng:f.decode});assert.deepEqual(fromLoose,attached);assert.deepEqual(fromZip,attached);assert.deepEqual(importMotionBundle(motionBundleFiles(attached),{decodePng:f.decode}),attached);
- assert.equal(BUNDLE_LIMITS.files,20);assert.equal(MOTION_BUNDLE_LIMITS.files,9);assert.equal(MOTION_BUNDLE_LIMITS.compressedBytes,32*1024*1024);assert.equal(MOTION_BUNDLE_LIMITS.decodedBytes,96*1024*1024);
+ assert.equal(BUNDLE_LIMITS.files,20);assert.equal(MOTION_BUNDLE_LIMITS.files,10);assert.equal(MOTION_BUNDLE_LIMITS.compressedBytes,32*1024*1024);assert.equal(MOTION_BUNDLE_LIMITS.decodedBytes,96*1024*1024);
 });
 test('look center and final anchor reconstruct the same full neutral scene while lookup cells change only their region',()=>{
  const f=lookControlFixture(),b=attachLookControlBundle(imported(f),f.addonFiles(),f.decode),neutral=f.decode(b.neutral!.png),a=f.decode(b.atlases['look-control']!.png),r=f.addon.clip.region!;
@@ -50,6 +50,6 @@ test('look-control validates crop bounds, both neutral endpoints, opaque pixels 
 });
 test('ninth atlas still counts against fixed 96MiB decoded budget before allocation and rejects tenth or unknown files',()=>{
  const f=lookControlFixture(),base=imported(f);Object.assign(f.addon.clip,{region:{x:0,y:0,width:1280,height:720}});Object.assign(base.manifest.source.canonical,{width:4096,height:3000});Object.assign(f.addon.source.canonical,{width:4096,height:3000});let decoded=0;assert.throws(()=>attachLookControlBundle(base,f.addonFiles(),bytes=>{decoded++;return f.decode(bytes);}),/解碼預算/);assert.equal(decoded,0);
- const full=f.fullFiles();assert.throws(()=>importMotionBundle([...full,{name:'notes.txt',bytes:new Uint8Array([1])}],{decodePng:f.decode}),/六至九/);
+ const full=f.fullFiles();assert.throws(()=>importMotionBundle([...full,{name:'notes.txt',bytes:new Uint8Array([1])}],{decodePng:f.decode}),/不接受路徑|六至十/);
  const good=lookControlFixture();assert.throws(()=>importMotionBundle([...good.fullFiles(),{name:'photo.png',bytes:new Uint8Array([1])}],{decodePng:good.decode}),MotionBundleError);
 });
