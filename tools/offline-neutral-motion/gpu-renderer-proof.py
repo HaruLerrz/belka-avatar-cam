@@ -9,6 +9,10 @@ ALLOWED=ROOT/'artifacts/local/neutral-motion-proof'
 GPU_ALLOWED=ROOT/'artifacts/local/runtime-cuda-proof'
 GPU_FINAL_BANK=ROOT/'.cache/gpu-runtime-proof/motion-jobs-attempt2/motion-job-0vZWxI/output'
 SPEAKING_FINAL_BANK=ROOT/'artifacts/local/speaking-service-proof/2026-12-05T04-55-17-320Z/merged-bank'
+CALM_FINAL_BANK=ROOT/'artifacts/local/calm-service-proof/2026-12-05T05-34-10-679Z/merged-bank'
+PRIVATE_FINAL_BANK=ROOT/'artifacts/local/real-webcam-reference/20261205/private-full-calm-source10/2026-12-05T05-41-42-218Z/merged-bank'
+PRIVATE_OUTPUT_ROOT=ROOT/'artifacts/local/real-webcam-reference/20261205'
+PRIVATE_SOURCE_SHA='429d78126caf58b0042b613795ce0b6df31371e1412f33623910004439663ccd'
 SOURCE_SHA='289c5d371b02260e9316e76cb332b9bf8cbeab3457f22ce0ebf2e8a3200f6d4f'
 FILES={'motion.json','source.png','idle.png','nod.png','look-left.png','look-right.png'}
 BASELINES={'B':ALLOWED/'bank-short-b-20261204T174532Z','CPU196':ALLOWED/'cpu-first-run-2026-12-04T23-26-59-923Z/bank'}
@@ -30,11 +34,13 @@ def under(p,roots):
  if not any(p.is_relative_to(base) and p!=base for base in roots):raise ValueError('Path outside dedicated public proof roots')
  return safe(p)
 def bank(p):
- p=safe(p) if Path(os.path.abspath(p)) in [GPU_FINAL_BANK,SPEAKING_FINAL_BANK] else under(p,[ALLOWED,GPU_ALLOWED]);m=json.loads((p/'motion.json').read_text('utf-8-sig'))
- if m.get('kind')!='belka-motion-bundle' or m['source']['source_sha256']!=SOURCE_SHA or sha(p/'source.png')!=SOURCE_SHA:raise ValueError('Only the same existing public neutral fixture may be used')
- if m['preparation']['recipe_version']!='lp-neutral-bank-v2b' or m['frame']!={'width':320,'height':180}:raise ValueError('Expected the reviewed short-B recipe and frame size')
+ p=safe(p) if Path(os.path.abspath(p)) in [GPU_FINAL_BANK,SPEAKING_FINAL_BANK,CALM_FINAL_BANK,PRIVATE_FINAL_BANK] else under(p,[ALLOWED,GPU_ALLOWED]);m=json.loads((p/'motion.json').read_text('utf-8-sig'))
+ private=p==PRIVATE_FINAL_BANK;expected_sha=PRIVATE_SOURCE_SHA if private else SOURCE_SHA
+ if m.get('kind')!='belka-motion-bundle' or m['source']['source_sha256']!=expected_sha or sha(p/'source.png')!=expected_sha:raise ValueError('Only the same existing public neutral fixture may be used')
+ if m['preparation']['recipe_version'] not in ['lp-neutral-bank-v2b','lp-neutral-speaking-v2'] or m['frame']!={'width':320,'height':180}:raise ValueError('Expected the reviewed short-B recipe and frame size')
+ calm=m['preparation']['recipe_version']=='lp-neutral-speaking-v2'
  ids={c['id'] for c in m['clips']};required={'idle','nod','look-left','look-right'}
- if ids not in [required,required|{'speaking'}] or len(m['clips'])!=len(ids) or sum(c['frame_count'] for c in m['clips'] if c['id']!='speaking')!=196:raise ValueError('Expected four original clips/196 valid cells and optional declared speaking clip')
+ if ids not in [required,required|{'speaking'}] or len(m['clips'])!=len(ids) or sum(c['frame_count'] for c in m['clips'] if c['id']!='speaking')!=(292 if calm else 196):raise ValueError('Expected reviewed four clips and optional declared speaking clip')
  speaking=next((c for c in m['clips'] if c['id']=='speaking'),None)
  if speaking and (speaking['frame_count'],speaking['fps'],speaking['columns'],speaking['rows'])!=(49,12,8,7):raise ValueError('Expected reviewed49-frame authored speech grid')
  declared=FILES|({'speaking.png'} if speaking else set())
@@ -48,7 +54,7 @@ def bank(p):
   with Image.open(p/c['file']) as image:
    if image.size!=(c['columns']*320,c['rows']*180):raise ValueError('Atlas size differs from its manifest')
    images[c['id']]=np.array(image.convert('RGBA'),dtype=np.uint8)
- return{'path':p,'manifest':m,'images':images,'inventory':inventory,'hasSpeaking':speaking is not None}
+ return{'path':p,'manifest':m,'images':images,'inventory':inventory,'hasSpeaking':speaking is not None,'calm':calm,'private':private}
 
 def pixel_metrics(a,b):
  if a.shape!=b.shape or a.ndim!=3 or a.shape[2]!=4:raise ValueError('RGBA frame shapes differ')
@@ -75,12 +81,13 @@ def compare(candidate,reference):
  for c in a['clips']:
   if c['id']=='speaking':continue # No historical speech reference: compare only the unchanged original196 cells.
   other=by_id[c['id']]
+  if c['id']=='idle' and c['frame_count']!=other['frame_count']:continue # A new quiet193-frame idle is not the legacy97-frame chronology.
   if c['frame_count']!=other['frame_count'] or c['fps']!=other['fps']:raise ValueError('Clip timing differs')
   rows=[]
   for i in range(c['frame_count']):
    result=pixel_metrics(frame(candidate['images'][c['id']],c,i),frame(reference['images'][c['id']],other,i));result['frameIndex']=i;rows.append(result);all_rows.append(result)
   clips.append({'id':c['id'],'frames':c['frame_count'],'encodedPngShaEqual':c['sha256']==other['sha256'],'metrics':total_metrics(rows),'perFrame':rows})
- return{'candidate':str(candidate['path']),'reference':str(reference['path']),'sourceSha256':SOURCE_SHA,'sourcePngBytesEqual':sha(candidate['path']/'source.png')==sha(reference['path']/'source.png'),'candidateManifestSha256':sha(candidate['path']/'motion.json'),'referenceManifestSha256':sha(reference['path']/'motion.json'),'candidatePreparation':a['preparation'],'referencePreparation':b['preparation'],'validFrameCount':len(all_rows),'paddingIncluded':False,'uncomparedClipIds':['speaking'] if candidate['hasSpeaking'] else [],'pixelDomain':'Decoded8-bit RGB 0..255; same chronological clip cells; alpha reported separately','aggregate':total_metrics(all_rows),'clips':clips,'interpretation':'Numerical comparison only; no claim of identical pixels, human naturalness or quality acceptance.'}
+ return{'candidate':str(candidate['path']),'reference':str(reference['path']),'sourceSha256':SOURCE_SHA,'sourcePngBytesEqual':sha(candidate['path']/'source.png')==sha(reference['path']/'source.png'),'candidateManifestSha256':sha(candidate['path']/'motion.json'),'referenceManifestSha256':sha(reference['path']/'motion.json'),'candidatePreparation':a['preparation'],'referencePreparation':b['preparation'],'validFrameCount':len(all_rows),'paddingIncluded':False,'uncomparedClipIds':(['speaking'] if candidate['hasSpeaking'] else [])+(['idle'] if candidate['calm'] else []),'pixelDomain':'Decoded8-bit RGB 0..255; same chronological clip cells; alpha reported separately','aggregate':total_metrics(all_rows),'clips':clips,'interpretation':'Numerical comparison only; no claim of identical pixels, human naturalness or quality acceptance.'}
 
 def self_test():
  a=np.full((2,2,4),100,dtype=np.uint8);a[:,:,3]=255;b=a.copy();b[0,0,0]=103;b[1,1,1]=95;b[1,1,2]=101
@@ -99,9 +106,9 @@ def main():
  if not expected or len(expected)!=64 or any(x not in '0123456789abcdef' for x in expected):raise ValueError('Explicit frozen renderer SHA256 required')
  renderer=ROOT/'dist/renderer/renderer.js'
  if sha(renderer)!=expected:raise ValueError('Current built renderer differs from root-confirmed SHA')
- candidate=bank(a.bank);references={name:bank(folder)for name,folder in BASELINES.items()}
- out=ALLOWED/('renderer-cuda-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')+'-'+uuid.uuid4().hex[:8]);safe(out.parent);out.mkdir();linked=out/'bank';linked.mkdir()
- evidence={'schemaVersion':1,'status':'running','startedAtUtc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sourceGpuBank':str(candidate['path']),'linkedBank':str(linked),'rendererSha256':expected,'boundaries':{'TorchImported':False,'MLGenerated':False,'runtimeCopied':False,'modelsCopied':False,'sameVolumeBankHardlinksOnly':True,'camera':False,'productMain':False,'visibleGUI':False,'networkDownloads':False},'linkedFiles':[]}
+ candidate=bank(a.bank);references={} if candidate['private'] else {name:bank(folder)for name,folder in BASELINES.items()}
+ out=(PRIVATE_OUTPUT_ROOT if candidate['private'] else ALLOWED)/(('private-renderer-sensor-' if candidate['private'] else 'renderer-cuda-')+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')+'-'+uuid.uuid4().hex[:8]);safe(out.parent);out.mkdir();linked=out/'bank';linked.mkdir()
+ evidence={'schemaVersion':1,'status':'running','startedAtUtc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sourceGpuBank':str(candidate['path']),'privateSource':candidate['private'],'sourcePrivacy':'PRIVATE local webcam still, never ship/public' if candidate['private'] else 'Existing public fixture','linkedBank':str(linked),'rendererSha256':expected,'boundaries':{'TorchImported':False,'MLGenerated':False,'runtimeCopied':False,'modelsCopied':False,'sameVolumeBankHardlinksOnly':True,'camera':False,'productMain':False,'visibleGUI':False,'networkDownloads':False},'linkedFiles':[]}
  def save():(out/'suite-evidence.json').write_text(json.dumps(evidence,indent=2)+'\n',encoding='utf-8')
  process=None
  try:
@@ -113,7 +120,7 @@ def main():
   (out/'atlas-comparison.json').write_text(json.dumps({'schemaVersion':1,'status':'MEASURED_NOT_HUMAN_ACCEPTANCE','comparisons':evidence['comparisons']},indent=2)+'\n',encoding='utf-8');save()
   print(json.dumps({'event':'compared','out':str(out),'comparisons':{name:value['aggregate']for name,value in evidence['comparisons'].items()}}),flush=True)
   executable=safe(ROOT/'node_modules/electron/dist/electron.exe');fixture=safe(ROOT/'tools/offline-neutral-motion/renderer-fixture-main.cjs');render_out=out/'renderer'
-  command=[str(executable),str(fixture),str(render_out),str(linked)];env=os.environ.copy();env.pop('ELECTRON_RUN_AS_NODE',None)
+  command=[str(executable),str(fixture),str(render_out),str(linked)]+(['--sensor-output-only'] if candidate['calm'] else [])+(['--private-webcam'] if candidate['private'] else []);env=os.environ.copy();env.pop('ELECTRON_RUN_AS_NODE',None)
   evidence['rendererCommand']=command
   with (out/'renderer-stdout.log').open('wb') as stdout,(out/'renderer-stderr.log').open('wb') as stderr:
    process=subprocess.Popen(command,cwd=ROOT,env=env,stdin=subprocess.DEVNULL,stdout=stdout,stderr=stderr,creationflags=0x08000000 if sys.platform=='win32' else 0);started=time.monotonic();last_report=0
@@ -121,25 +128,29 @@ def main():
     elapsed=time.monotonic()-started
     if elapsed>300:process.terminate();process.wait(timeout=5);raise RuntimeError('Owned isolated renderer fixture exceeded five-minute deadline')
     if elapsed-last_report>=15:
-     last_report=elapsed;print(json.dumps({'event':'renderer-running','elapsedSeconds':round(elapsed,1),'capturedPngs':len(list(render_out.glob('software-*fps/frames/*.png')))}),flush=True)
+     last_report=elapsed;print(json.dumps({'event':'renderer-running','elapsedSeconds':round(elapsed,1),'capturedPngs':len(list(render_out.glob('*fps/frames/*.png')))}),flush=True)
     time.sleep(.25)
   proof=json.loads((render_out/'evidence.json').read_text('utf-8-sig'))
   baseline_checks=[row for row in proof['checks'] if row.get('group')!='speaking'];speaking_checks=[row for row in proof['checks'] if row.get('group')=='speaking']
-  if process.returncode!=0 or proof['status']!='passed' or len(baseline_checks)!=280 or not all(row['passed']for row in proof['checks']):raise RuntimeError('Actual built-renderer280 baseline/additional checks did not pass; failure evidence retained')
-  if candidate['hasSpeaking'] and (not speaking_checks or proof.get('speaking',{}).get('status')!='PASS' or proof['speaking'].get('initialOutputFirstDraw') is not True):raise RuntimeError('Declared speech requires full additional speaking/first-draw checks')
+  if process.returncode!=0 or proof['status']!='passed' or not all(row['passed']for row in proof['checks']):raise RuntimeError('Actual built-renderer checks did not pass; failure evidence retained')
+  if not candidate['calm'] and len(baseline_checks)!=280:raise RuntimeError('Legacy280 baseline check count changed')
+  if candidate['calm'] and proof.get('sensorOutput',{}).get('status')!='PASS':raise RuntimeError('Sensor output integration checks missing')
+  if candidate['private'] and (not proof['sensorOutput'].get('photoEligibilityChecked') or not proof['sensorOutput'].get('DOMControlsChecked')):raise RuntimeError('Private source requires actual preview and photo eligibility checks')
+  if not candidate['calm'] and candidate['hasSpeaking'] and (not speaking_checks or proof.get('speaking',{}).get('status')!='PASS' or proof['speaking'].get('initialOutputFirstDraw') is not True):raise RuntimeError('Declared speech requires full additional speaking/first-draw checks')
   if any(not row['sameAsSnapshot']for row in proof['buildAfter']) or sha(renderer)!=expected:raise RuntimeError('Renderer changed while proof was running')
   captures=[]
-  for prefix,fps,count in [('software',4,64),('software',8,128)]+([('speaking',4,32),('speaking',8,64)] if candidate['hasSpeaking'] else []):
+  capture_plan=[('sensor',4,64),('sensor',8,128)] if candidate['calm'] else [('software',4,64),('software',8,128)]+([('speaking',4,32),('speaking',8,64)] if candidate['hasSpeaking'] else [])
+  for prefix,fps,count in capture_plan:
    files=list((render_out/('%s-%dfps'%(prefix,fps))/'frames').glob('frame-*.png'))
    if len(files)!=count:raise RuntimeError('Incomplete actual renderer capture sequence')
    captures.append({'kind':prefix,'fps':fps,'frames':count,'directory':str(render_out/('%s-%dfps'%(prefix,fps))/'frames'),'bytes':sum(f.stat().st_size for f in files)})
-  evidence['renderer']={'evidence':str(render_out/'evidence.json'),'sha256':sha(render_out/'evidence.json'),'checks':len(proof['checks']),'baselineChecks':len(baseline_checks),'speakingChecks':len(speaking_checks),'status':'passed','captures':captures}
+  evidence['renderer']={'evidence':str(render_out/'evidence.json'),'sha256':sha(render_out/'evidence.json'),'checks':len(proof['checks']),'baselineChecks':None if candidate['calm'] else len(baseline_checks),'speakingChecks':None if candidate['calm'] else len(speaking_checks),'sensorChecks':len(proof['checks']) if candidate['calm'] else None,'status':'passed','captures':captures}
   if a.encode:
    encoded=subprocess.run([sys.executable,'-B',str(ROOT/'tools/offline-neutral-motion/renderer-fixture-encode.py'),str(render_out)],cwd=ROOT,stdin=subprocess.DEVNULL,capture_output=True,text=True,timeout=240,creationflags=0x08000000 if sys.platform=='win32' else 0)
    (out/'encode-stdout.log').write_text(encoded.stdout,encoding='utf-8');(out/'encode-stderr.log').write_text(encoded.stderr,encoding='utf-8')
    if encoded.returncode:raise RuntimeError('Optional existing CPU encoder failed; PNG captures retained')
    evidence['softwarePreviewReceipt']=str(render_out/'software-preview-receipt.json')
-  evidence['status']='PASS-renderer-and-measured-comparison';evidence['finishedAtUtc']=datetime.datetime.now(datetime.timezone.utc).isoformat();save();print(json.dumps({'status':evidence['status'],'evidence':str(out/'suite-evidence.json'),'rendererChecks':len(proof['checks']),'baselineChecks':len(baseline_checks),'speakingChecks':len(speaking_checks),'comparison':str(out/'atlas-comparison.json'),'captures':captures}),flush=True)
+  evidence['status']='PASS-renderer-and-measured-comparison';evidence['finishedAtUtc']=datetime.datetime.now(datetime.timezone.utc).isoformat();save();print(json.dumps({'status':evidence['status'],'evidence':str(out/'suite-evidence.json'),'rendererChecks':len(proof['checks']),'baselineChecks':None if candidate['calm'] else len(baseline_checks),'speakingChecks':None if candidate['calm'] else len(speaking_checks),'sensorChecks':len(proof['checks']) if candidate['calm'] else None,'comparison':str(out/'atlas-comparison.json'),'captures':captures}),flush=True)
  except BaseException as error:
   evidence['status']='FAIL';evidence['error']=str(error);evidence['finishedAtUtc']=datetime.datetime.now(datetime.timezone.utc).isoformat();save();raise
  finally:

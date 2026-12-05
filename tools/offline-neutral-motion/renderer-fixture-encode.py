@@ -13,7 +13,9 @@ def run(argv):
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('output',type=Path);a=p.parse_args();out=a.output.resolve()
  allowed=Path(__file__).resolve().parents[2]/'artifacts/local/neutral-motion-proof'
- if not out.is_relative_to(allowed):raise ValueError('Expected ignored proof output')
+ private_root=Path(__file__).resolve().parents[2]/'artifacts/local/real-webcam-reference/20261205'
+ private=out.is_relative_to(private_root) and out.name=='renderer' and out.parent.name.startswith('private-renderer-sensor-')
+ if not out.is_relative_to(allowed) and not private:raise ValueError('Expected ignored proof output')
  evidence=json.loads((out/'evidence.json').read_text(encoding='utf-8-sig'))
  if evidence['status']!='passed':raise ValueError('Do not encode a failed fixture as a passing proof')
  ffmpeg=shutil.which('ffmpeg');ffprobe=shutil.which('ffprobe')
@@ -28,6 +30,11 @@ def main():
   if int(stream['nb_read_frames'])!=item['frames'] or stream['width']!=320 or stream['height']!=180:raise RuntimeError('Video metadata mismatch')
   decoded=run([ffmpeg,'-hide_banner','-loglevel','error','-nostdin','-hwaccel','none','-i',str(video),'-an','-f','null','-'])
   receipt['videos'].append({'file':str(video.relative_to(out)),'sha256':digest(video),'bytes':video.stat().st_size,'encodeCommand':command,'probe':probe,'softwareDecodeExitCode':decoded.returncode})
+ if evidence.get('sensorOutput'):
+  frames=out/'sensor-8fps/frames';sheet=Image.new('RGB',(320*3,210),(15,15,15));draw=ImageDraw.Draw(sheet)
+  for i,(index,label) in enumerate([(0,'CALM - LOCAL WEBCAM STILL' if private else 'PUBLIC CLOSEUP - NOT FRAMING ACCEPTANCE'),(80,'MANUAL MOUTH - NO AUDIO SYNC'),(115,'STOPPED - SAME CLOSED ANCHOR')]):
+   sheet.paste(Image.open(frames/('frame-%03d.png'%index)).convert('RGB'),(320*i,0));draw.text((320*i+5,188),label,fill='white')
+  sheet.save(out/'camera-look-contact.png');receipt['contactSha256']=digest(out/'camera-look-contact.png');receipt['private']=private;receipt['status']='passed';(out/'software-preview-receipt.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8');print(json.dumps({'status':'passed','receipt':str(out/'software-preview-receipt.json'),'videos':[{k:v for k,v in r.items() if k in ('file','sha256','bytes')}for r in receipt['videos']]}));return
  frames=out/'software-8fps/frames';sheet=Image.new('RGB',(320*4,210),(15,15,15));draw=ImageDraw.Draw(sheet)
  for i,(file,label) in enumerate([('preview-neutral.png','NEUTRAL'),('nod-peak.png','NOD'),('look-left-peak.png','LOOK LEFT'),('look-right-peak.png','LOOK RIGHT')]):
   sheet.paste(Image.open(out/file).convert('RGB'),(320*i,0));draw.text((320*i+8,188),label,fill='white')
