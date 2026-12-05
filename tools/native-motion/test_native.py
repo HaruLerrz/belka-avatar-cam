@@ -58,12 +58,12 @@ class NativeMotionTests(unittest.TestCase):
   self.assertEqual(m.idle_controls(5)['eyeClosure'],.25);self.assertEqual(m.idle_controls(6)['eyeClosure'],.7)
   for i in (3,4):self.assertLessEqual(abs(m.idle_controls(i)['yawDegrees']),.5)
  def test_speaking_has_no_automatic_head_eye_smile_or_blink(self):
-  baseline=.012;controls=[m.speaking_controls(i,'a'*64,baseline) for i in range(49)]
+  template=w.load_speech_template(m);controls=[m.speaking_controls(i,'a'*64,.012,template)for i in range(49)]
   for p in controls:
-   for key in ('pitchDegrees','yawDegrees','rollDegrees','eyeballX','eyeballY','eyeClosure','smile','wink','eyebrow'):self.assertEqual(p[key],0.)
-   self.assertGreaterEqual(p['lipTargetRatio'],baseline);self.assertLessEqual(p['lipTargetRatio'],.102)
-  self.assertEqual(controls[0]['lipTargetRatio'],baseline);self.assertEqual(controls[-1]['lipTargetRatio'],baseline)
-  self.assertGreater(len({p['lipTargetRatio'] for p in controls}),8)
+   for key in ('pitchDegrees','yawDegrees','rollDegrees','eyeballX','eyeballY','eyeClosure','smile','wink','eyebrow','lipPouting','lipPursing','lipCloseOpen'):self.assertEqual(p[key],0.)
+   self.assertNotIn('lipTargetRatio',p);self.assertLessEqual(max(map(abs,p['lipExpressionDelta18'])),.08*.65)
+  for i in (0,20,21,22,23,24,44,45,46,47,48):self.assertFalse(any(controls[i]['lipExpressionDelta18']))
+  self.assertGreater(len({tuple(p['lipExpressionDelta18'])for p in controls}),15)
  def test_photo_peak_is_bound_and_invalid_photos_rejected(self):
   self.assertEqual(m.photo_lip_peak(.08),.14);self.assertAlmostEqual(m.photo_lip_peak(.01),.10)
   for value in (-.1,.081,float('nan')):
@@ -121,25 +121,35 @@ class NativeMotionTests(unittest.TestCase):
    self.assertNotEqual(result.returncode,0);self.assertIn('Verified runtime core changed',result.stdout);self.assertFalse((root/'output').exists())
    result=subprocess.run([sys.executable,'-I','-B',str(HERE/'native_worker.py'),*argv,'--camera-device','0'],capture_output=True,text=True,encoding='utf8',timeout=15)
    self.assertNotEqual(result.returncode,0);self.assertIn('unrecognized arguments',result.stderr);self.assertFalse((root/'output').exists())
- def test_speaking_v2_is_generic_bounded_and_uses_multiple_lip_shapes(self):
-  rows=[m.speaking_controls(i,'a'*64,.005) for i in range(49)]
-  other=[m.speaking_controls(i,'b'*64,.012) for i in range(49)]
-  self.assertEqual(m.SPEAKING_VERSION,'lp-speaking-shapes-v2')
-  self.assertTrue(all(key[2]==0. for key in m.SPEAKING_KEYS),'This recipe must not use the lateral pouting control')
-  for baseline in (.005,.012,.08):
-   self.assertTrue(all(m.speaking_controls(i,'d'*64,baseline)['lipPouting']==0. for i in range(49)))
-  for a,b in zip(rows,other):
-   for key in ('lipPouting','lipPursing','lipCloseOpen','mouthOpening'):self.assertEqual(a[key],b[key])
-   self.assertGreaterEqual(a['lipTargetRatio'],.005);self.assertLessEqual(a['lipTargetRatio'],.08)
-   self.assertFalse(a['audioSynchronized']);self.assertEqual(a['speakingVersion'],m.SPEAKING_VERSION)
-   w.validate_lip_target(a,.005,a['lipTargetRatio'],m.photo_lip_peak(.005))
-  self.assertEqual(rows[8]['lipPouting'],0.);self.assertEqual(rows[16]['lipPouting'],0.);self.assertEqual(rows[12]['lipCloseOpen'],-8.)
-  for i in (0,48):
-   for key in ('lipPouting','lipPursing','lipCloseOpen','mouthOpening'):self.assertEqual(rows[i][key],0.)
-   self.assertEqual(rows[i]['lipTargetRatio'],.005)
-  for key,step in (('lipPouting',.035),('lipPursing',6.1),('lipCloseOpen',4.1)):
-   self.assertLessEqual(max(abs(a[key]-b[key])for a,b in zip(rows,rows[1:])),step)
-  for p in [m.speaking_controls(i,'c'*64,.08)for i in range(49)]:self.assertEqual(p['lipTargetRatio'],.08)
+ def test_speaking_v3_uses_dense_public_lip_motion_not_pout_purse_or_personal_controls(self):
+  template=w.load_speech_template(m);self.assertEqual(m.SPEAKING_VERSION,'lp-speaking-motion-v3');self.assertEqual(len(template['samples']),37)
+  rows=[m.speaking_controls(i,'a'*64,.005,template)for i in range(49)];other=[m.speaking_controls(i,'b'*64,.012,template)for i in range(49)]
+  self.assertEqual(rows,other);self.assertEqual(rows[10]['templateFrame'],18.);self.assertEqual(rows[34]['templateFrame'],18.)
+  for p in rows:
+   self.assertFalse(p['audioSynchronized']);self.assertEqual(p['speakingVersion'],m.SPEAKING_VERSION);self.assertEqual(len(w.lip_expression_values(p)),18)
+   self.assertTrue(all(p[k]==0 for k in ('lipPouting','lipPursing','lipCloseOpen')))
+  self.assertEqual(rows[10]['lipExpressionDelta18'],[v*.65 for v in template['samples'][18]])
+  with self.assertRaises(ValueError):m.speaking_controls(True,'a'*64,.005,template)
+  with self.assertRaises(ValueError):m.speaking_controls(2,'bad',.005,template)
+ def test_public_lip_motion_template_rejects_metadata_drift_nonfinite_and_extra_commands(self):
+  import copy
+  good=w.load_speech_template(m)
+  for mutate in (lambda v:v.update(extra='command'),lambda v:v['source'].update(license='unknown'),lambda v:v['sampling'].update(frame_count=38),lambda v:v.update(gain=True),lambda v:v['samples'][2].__setitem__(3,.081),lambda v:v['samples'][2].__setitem__(3,float('nan')),lambda v:v['samples'][0].__setitem__(0,.001),lambda v:v.update(lip_indices=[0,1,2,3,4,5])):
+   bad=copy.deepcopy(good);mutate(bad)
+   with self.assertRaises(ValueError):m.validate_speech_template(bad)
+  with tempfile.TemporaryDirectory(prefix='belka-template-')as directory:
+   from unittest import mock
+   file=pathlib.Path(directory)/'speech-motion-v3.json';file.write_bytes((HERE/'speech-motion-v3.json').read_bytes()+b' ')
+   with mock.patch.object(w,'MODULE_ROOT',pathlib.Path(directory)):
+    with self.assertRaisesRegex(ValueError,'SHA/bytes'):w.load_speech_template(m)
+ def test_relative_lip18_is_local_source_preserving_and_cannot_mix_other_motion(self):
+  import numpy as np
+  source=np.arange(63,dtype=np.float32).reshape(1,21,3)/100;before=source.tobytes();zero=source.copy();self.assertIs(w.apply_lip_expression(zero,{}),zero);self.assertEqual(zero.tobytes(),before)
+  values=[.001*(i+1)for i in range(18)];p={'lipExpressionDelta18':values};changed=w.apply_lip_expression(source.copy(),p)
+  self.assertEqual({int(row[1])for row in np.argwhere(source!=changed)},set(m.SPEECH_LIP_INDICES));self.assertEqual(source.tobytes(),before)
+  for bad in ({'lipExpressionDelta18':values[:-1]},{'lipExpressionDelta18':[float('nan')]*18},{'lipExpressionDelta18':[True]*18},{'lipExpressionDelta18':[.081]*18},dict(p,yawDegrees=1),dict(p,eyeClosure=.1),dict(p,smile=.1),dict(p,lipPursing=1),dict(p,lipTargetRatio=.03)):
+   with self.assertRaises(ValueError):w.apply_lip_expression(source.copy(),bad)
+  with self.assertRaises(ValueError):w.validate_lip_target(p,.005,.03,.08)
  def test_official_mouth_shape_edits_preserve_source_and_legacy_zero_bytes(self):
   import numpy as np
   source=np.arange(63,dtype=np.float32).reshape(1,21,3)/100;before=source.tobytes();zero=source.copy();self.assertIs(w.apply_lip_shape(zero,{}),zero);self.assertEqual(zero.tobytes(),before)
