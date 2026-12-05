@@ -10,3 +10,8 @@ tools/runtime-bootstrap/assets/** -text
 
 # App-bound speaking addon integrity pins must remain byte-identical.
 tools/speaking-motion/*.py text eol=lf
+
+# Mac camera helper source pins are shared by the installer and isolated runner.
+helpers/virtualcam/virtualcam_helper.py text eol=lf
+helpers/virtualcam/frame_protocol.py text eol=lf
+tools/runtime-bootstrap/mac-assets/** -text
