@@ -5,7 +5,7 @@ from pathlib import Path
 sys.dont_write_bytecode=True
 MODULE_ROOT=Path(os.path.abspath(__file__)).parent
 LIGHT_RENDERER_SHA256='fd9755934fe7d78e3b0d43486cfe2bfaf43b784b239924f31ee898c0877d89b5'
-NATIVE_MATH_SHA256='078a21766745ebf13847d5ae11fd2006c166c02fd2bae9882ee97d1b254cee14'
+NATIVE_MATH_SHA256='723e395ce60a18f5efeddf14b3d8d844a2d36dd67c7764da0af23872e071aa32'
 CORE_PINS={'bank.py':'9e45cabd0597f1f0eaf183b5a8bfcf13ce1fde0d44c95da79815d77ed56cc098','bank_math.py':'b54192edc1a00f9c0e0870804df7436e7ad99bcf6de5e210f131cafc7ba94d27','neutral_math.py':'5c1c140fbcd4e0e56cf7eafe584abfc10dc54377eeaafd37d08f75a435ad8adc','proof.py':'a92bb09fed64eda98c2d7c47ffa516c506c4fdca9254483263110c1e70eba781','render_core.py':'6bc77b62a33642fbf9a7ce4b3764b9e102570977e99ac6aab62588a818384001'}
 
 def normal(path):

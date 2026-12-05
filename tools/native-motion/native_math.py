@@ -44,8 +44,10 @@ def photo_lip_peak(source_lip_ratio):
 SPEAKING_VERSION='lp-speaking-shapes-v2'
 SPEAKING_LIP_CAP,SPEAKING_LIP_DELTA=.08,.04
 # Generic vocabulary only, not phonemes or a personal/audio-derived driver.
+# Pouting stays zero: the official implicit kp19.x edit laterally shifts mouths.
+# Keep pursing/close/open; do not compensate positions or tune to an individual face.
 # Each tuple is frame, relative opening, official pouting, pursing, close/open.
-SPEAKING_KEYS=((0,0.,0.,0.,0.),(4,.025,0.,0.,0.),(8,.04,.04,8.,0.),(12,0.,0.,4.,-8.),(16,.02,.06,12.,0.),(20,.025,0.,0.,0.),(24,0.,0.,4.,-8.),(29,.04,.04,8.,0.),(34,.025,0.,0.,0.),(38,.02,.06,12.,0.),(43,0.,0.,4.,-8.),(48,0.,0.,0.,0.))
+SPEAKING_KEYS=((0,0.,0.,0.,0.),(4,.025,0.,0.,0.),(8,.04,0.,8.,0.),(12,0.,0.,4.,-8.),(16,.02,0.,12.,0.),(20,.025,0.,0.,0.),(24,0.,0.,4.,-8.),(29,.04,0.,8.,0.),(34,.025,0.,0.,0.),(38,.02,0.,12.,0.),(43,0.,0.,4.,-8.),(48,0.,0.,0.,0.))
 
 def speaking_lip_peak(baseline):
  if type(baseline) not in (int,float) or not math.isfinite(baseline) or not 0<=baseline<=.08:raise ValueError('Invalid speaking photo baseline')
