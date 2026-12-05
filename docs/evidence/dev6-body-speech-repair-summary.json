@@ -156,5 +156,7 @@
     "Hidden fixtures do not replace product-main/OS-key/Webex acceptance",
     "Mac unsigned/unnotarized; startup, generation and Webex need hardware"
   ],
-  "releaseBytesAfterMetadata": 904960814
+  "releaseBytesAfterMetadata": 904960814,
+  "postDeliveryBodyQualityFailure": "184 actual continuous recording still showed duplicate hair and chair motion; static/numeric checks were insufficient",
+  "supersededBy": "dev6-foreground-layers-summary.json"
 }
