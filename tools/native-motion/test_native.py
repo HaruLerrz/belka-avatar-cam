@@ -119,12 +119,15 @@ class NativeMotionTests(unittest.TestCase):
   rows=[m.speaking_controls(i,'a'*64,.005) for i in range(49)]
   other=[m.speaking_controls(i,'b'*64,.012) for i in range(49)]
   self.assertEqual(m.SPEAKING_VERSION,'lp-speaking-shapes-v2')
+  self.assertTrue(all(key[2]==0. for key in m.SPEAKING_KEYS),'This recipe must not use the lateral pouting control')
+  for baseline in (.005,.012,.08):
+   self.assertTrue(all(m.speaking_controls(i,'d'*64,baseline)['lipPouting']==0. for i in range(49)))
   for a,b in zip(rows,other):
    for key in ('lipPouting','lipPursing','lipCloseOpen','mouthOpening'):self.assertEqual(a[key],b[key])
    self.assertGreaterEqual(a['lipTargetRatio'],.005);self.assertLessEqual(a['lipTargetRatio'],.08)
    self.assertFalse(a['audioSynchronized']);self.assertEqual(a['speakingVersion'],m.SPEAKING_VERSION)
    w.validate_lip_target(a,.005,a['lipTargetRatio'],m.photo_lip_peak(.005))
-  self.assertEqual(rows[8]['lipPouting'],.04);self.assertEqual(rows[16]['lipPouting'],.06);self.assertEqual(rows[12]['lipCloseOpen'],-8.)
+  self.assertEqual(rows[8]['lipPouting'],0.);self.assertEqual(rows[16]['lipPouting'],0.);self.assertEqual(rows[12]['lipCloseOpen'],-8.)
   for i in (0,48):
    for key in ('lipPouting','lipPursing','lipCloseOpen','mouthOpening'):self.assertEqual(rows[i][key],0.)
    self.assertEqual(rows[i]['lipTargetRatio'],.005)
