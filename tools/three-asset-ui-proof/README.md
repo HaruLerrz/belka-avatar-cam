@@ -1,3 +1,9 @@
+# Explicit legacy-foreground upgrade
+
+`node tools/three-asset-ui-proof/run.mjs --execute-foreground-upgrade` tests the one-click lifecycle using the actual source renderer, existing public legacy-FG preview and real Temp scene storage/canonicalization. It covers no automatic inference, the single progress/cancel DOM beside the clicked update button, early cancellation before a trusted read completes, controlled photo-content failure, worker cancellation, recovery of the old avatar/canonical/view, explicit success with a current tag, no additional framing dialog and no second update. The initial viewport is deliberately nondefault `.61/.42/1.4`. All three original PNGs remain byte exact.
+
+Run `2026-12-06T04-50-08-388Z-5ORsf6` passed22 checks at source fingerprint `e116df381a2ba641d4b7583515dc93f666daaccc2ea14186ec2e8c82f463045e`. The analyzer and successful tagged model response are explicit mocks: this does not inverse-reconstruct a real old atlas, validate new neural pixels, run an installed app or touch user data. Main-handler/current-vs-legacy reuse and addon guards plus layered conversion have a separate27-test focused log at `artifacts/local/foreground-upgrade-proof/2026-12-06T04-49-34-662Z/test-output.txt`. Real converter visual evidence is separate.
+
 # Three-asset transition regression
 
 `node tools/three-asset-ui-proof/run.mjs --execute-layer-transitions` drives actual source-renderer scene/layer confirmations, empty slots, reload without/with a real typed pair, a controlled `SourcePhotoNeedsPreparationError`, and retry into one explicitly mocked neural job. It uses the actual parser/storage/canonical helpers. A common 960x720 centre crop of existing public C/F/B is only a 4:3 geometry fixture: the model canvas stays1280x720 and the analyzer receives `{x:160,y:0,width:960,height:720}`. The analyzer/landmarks and neural response are mocks; no real model, user photo or hardware is exercised.

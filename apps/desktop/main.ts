@@ -10,7 +10,7 @@ import {extractPreparedZip,type WorkflowSource} from '../../packages/avatar-core
 import {createSourceSceneStorage,buildSourceSceneWorkflowReference,validateSourceSceneReference,packSourceSceneProject,unpackSourceSceneProject,SOURCE_SCENE_LIMITS,type SourceSceneDocument,type SourceSceneReference,type SourceSceneInspector} from './source-scene-storage.js';
 import {createMotionPreparation} from './motion-preparation.js';
 import {createMotionDiagnostics,type MotionFailureContext} from './motion-diagnostics.js';
-import {hasSpeaking,hasLookControl,hasCameraGaze,hasReliableBodyLean,hasForegroundPatches,hasCurrentSpeaking,FOREGROUND_OPAQUE_THRESHOLD} from '../../packages/avatar-core/src/motion-clips.js';
+import {hasSpeaking,hasLookControl,hasCameraGaze,hasReliableBodyLean,hasForegroundPatches,hasCurrentSpeaking,needsForegroundTextureUpgrade,foregroundTextureStaticThreshold,FOREGROUND_OPAQUE_THRESHOLD} from '../../packages/avatar-core/src/motion-clips.js';
 import {hasCurrentCameraMotion} from '../../packages/avatar-core/src/motion-clips.js';
 import {importMotionBundle,attachLookControlBundle,attachSpeakingBundle,attachLookCameraBundle,motionBundleFiles,MOTION_BUNDLE_LIMITS,type MotionBundle,type DecodedMotionPng} from '../../packages/avatar-core/src/motion-bundle.js';
 import { app, BrowserWindow, ipcMain, protocol, net, dialog, nativeImage, globalShortcut, powerSaveBlocker, shell, screen } from 'electron';
@@ -225,8 +225,9 @@ function checkedMotionLayers(value:unknown,source:NonNullable<typeof canonicalSo
 function matchingReliableLayers(bundle:MotionBundle,layers:CheckedMotionLayers):boolean{
  if(!hasReliableBodyLean(bundle)||!bundle.neutral||bundle.bodyLean?.version!=='body-layers-v2')return false;
  const oldForeground=decodeMotionPng(bundle.neutral.png).rgba,oldBackground=decodeMotionPng(bundle.bodyLean.background.png).rgba;
+ const staticThreshold=foregroundTextureStaticThreshold(bundle.manifest);
  if(oldForeground.length!==layers.foreground.rgba.length||oldBackground.length!==layers.background.rgba.length||!oldBackground.every((v,i)=>v===layers.background.rgba[i]))return false;
- for(let i=0;i<oldForeground.length;i+=4){const a=oldForeground[i+3]!;if(a!==layers.foreground.rgba[i+3])return false;if(a/255<=FOREGROUND_OPAQUE_THRESHOLD)for(let c=0;c<3;c++)if(oldForeground[i+c]!==layers.foreground.rgba[i+c])return false;}
+ for(let i=0;i<oldForeground.length;i+=4){const a=oldForeground[i+3]!;if(a!==layers.foreground.rgba[i+3])return false;if(a/255<=staticThreshold)for(let c=0;c<3;c++)if(oldForeground[i+c]!==layers.foreground.rgba[i+c])return false;}
  return true;
 }
 const yieldMotionCommit=():Promise<void>=>new Promise(resolve=>setImmediate(resolve));
@@ -518,7 +519,7 @@ app.whenReady().then(async()=>{
    const readiness=await componentSnapshot();current();if(!readiness.ready)throw new Error(readiness.reason??'請先完成目前選定的運算元件。');
    if(!motionPreparation)throw new Error('動態程式尚未備妥，請使用完整新版。');const owner=motionPreparation;motionPreparationBusy=true;publishController();
    const keep=avatar?.kind==='clips'?avatar.motionBundle:motionReuseCandidate;
-   if(keep&&keep.manifest.source.source_sha256===source.metadata.source_sha256&&keep.manifest.source.source_id===source.metadata.source_id&&hasCurrentCameraMotion(keep)&&(!layers||matchingReliableLayers(keep,layers))){await yieldMotionCommit();current();return keep;}
+   if(keep&&keep.manifest.source.source_sha256===source.metadata.source_sha256&&keep.manifest.source.source_id===source.metadata.source_id&&hasCurrentCameraMotion(keep)&&!needsForegroundTextureUpgrade(keep)&&(!layers||matchingReliableLayers(keep,layers))){await yieldMotionCommit();current();return keep;}
    const files=await owner.prepare({png:source.png,landmarks:input.landmarks,sourceId:input.sourceId,sourceSha256:input.sourceSha256,signal:operation.signal,onProgress:progress=>{lastStage=progress.stage;mainWindow?.webContents.send('motion:progress',progress);}});current();
    let bundle=importMotionBundle(files,{decodePng:decodeMotionPng,expectedSource:source.metadata});
    if(!hasCurrentCameraMotion(bundle))throw new Error('本機動態版本不完整，請重新製作。');
@@ -529,7 +530,7 @@ app.whenReady().then(async()=>{
  for(const addon of ['look-control','look-camera','speaking'] as const)ipcMain.handle('motion:'+addon,async(event,input:MotionPreparationInput)=>{
   const speaking=addon==='speaking',camera=addon==='look-camera',label=speaking?'說話嘴型':camera?'視線切換':'方向控制';
   fromMain(event);if(componentStorageBusy||selectionBusy||componentInstallBusy||outputWindow||starting||motionPreparationBusy||motionOperation)throw new Error('請先停止鏡頭輸出並等目前工作完成，再更新'+label+'。');
-  const document=avatar,source=canonicalSource;if(document?.kind!=='clips'||!source||document.source.source_sha256!==source.metadata.source_sha256||input?.sourceSha256!==source.metadata.source_sha256||input.sourceId!==source.metadata.source_id)throw new Error('請先完成目前照片的人物。');if(speaking?hasCurrentSpeaking(document.motionBundle):camera?hasCameraGaze(document.motionBundle):hasLookControl(document.motionBundle))return document.motionBundle;
+  const document=avatar,source=canonicalSource;if(document?.kind!=='clips'||!source||document.source.source_sha256!==source.metadata.source_sha256||input?.sourceSha256!==source.metadata.source_sha256||input.sourceId!==source.metadata.source_id)throw new Error('請先完成目前照片的人物。');if(needsForegroundTextureUpgrade(document.motionBundle))throw new Error('請先按「更新人物，修正殘影」，再補製新動作。');if(speaking?hasCurrentSpeaking(document.motionBundle):camera?hasCameraGaze(document.motionBundle):hasLookControl(document.motionBundle))return document.motionBundle;
   const operation=new AbortController(),sourceGeneration=canonicalGeneration,mode=selectedAcceleration;let lastStage='checking-components';motionOperation=operation;
   try{const ready=await componentSnapshot();if(!ready.ready||!motionRuntimeConfig)throw new Error('請先安裝目前選用的製作元件。');if(operation.signal.aborted||avatar!==document||canonicalGeneration!==sourceGeneration)throw new Error('人物已更新，未開始準備。');const foreground=hasForegroundPatches(document.motionBundle),reference=foreground?createOpaqueMotionReference(document.motionBundle,layeredCodecs):document.motionBundle;const neutral=reference.neutral;if(!neutral)throw new Error('目前人物缺少原生中性畫面，請先更新人物動態。');await yieldMotionCommit();if(operation.signal.aborted||avatar!==document||canonicalGeneration!==sourceGeneration)throw new Error('人物已更新或作業已取消，未開始準備。');motionPreparationBusy=true;publishController();const owner=createMotionPreparation({...motionRuntimeConfig,decodedReserveBytes:0,withLookControl:false,withLookCamera:false,lookControlAddon:!speaking&&!camera,lookCameraAddon:camera,speakingAddon:speaking});addonPreparation=owner;
    const look=camera?reference.manifest.clips.find(c=>c.id==='look-control'):undefined;if(camera&&(!hasLookControl(document.motionBundle)||!look?.region||!reference.atlases['look-control']))throw new Error('請先補上方向控制。');const files=await owner.prepare({png:source.png,landmarks:input.landmarks,sourceId:input.sourceId,sourceSha256:input.sourceSha256,...(camera&&look?.region?{baseLookControl:{png:reference.atlases['look-control']!.png,sha256:look.sha256,region:look.region}}:{}),baseNeutral:{png:neutral.png,rgbaSha256:reference.manifest.neutral_frame_sha256!},signal:operation.signal,onProgress:progress=>{lastStage=progress.stage;mainWindow?.webContents.send('motion:progress',progress);}});
