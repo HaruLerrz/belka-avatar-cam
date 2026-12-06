@@ -16,7 +16,7 @@ function privatePayloads(v:unknown,n:number):string{
 }
 function reasonFor(message:string,workerMessage:string,stderr:string,code:string,workerCode:string):string{
  const actual=workerMessage||stderr.trim().split(/[\r\n]+/).filter(Boolean).at(-1)||message;
- if(workerCode==='NativeDecodedBudgetError'||/decoded.{0,80}(budget|96\s*MiB)|96\s*MiB.{0,40}(budget|解碼)/i.test(actual+' '+stderr))return '這張場景產生的動態素材超過 96 MiB 解碼容量，已停止製作；原人物仍保留。';
+ if(workerCode==='NativeDecodedBudgetError'||/decoded.{0,80}(budget|96\s*MiB)|96\s*MiB.{0,40}(budget|解碼)/i.test(actual+' '+stderr))return '這張場景產生的動態素材超過 96 MiB 解碼容量，已停止製作；原人物仍保留。請按「讓 AI 重整鏡頭畫面」，在第 1 階段補足人物周圍場景，再製作；原圖與元件保留。';
  if(code==='timeout')return '本機製作超過等待時間，已停止工作；原人物仍保留。';
  const short=actual.replace(/(?:[A-Za-z]:[\\/]|\/)(?:[^\s"'<>]*[\\/])*[^\s"'<>]*/g,'[本機路徑]').replace(/https?:\/\/\S+/g,'[網址]').replace(/[\r\n\t]+/g,' ').slice(0,240);
  return (short&&short!==message?'製作未完成：'+short:message||'本機製作未完成。')+' 原人物仍保留。';
