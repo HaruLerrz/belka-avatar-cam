@@ -16,9 +16,14 @@ for key in ['source-root','source-receipt','models-root','models-receipt','input
  p.add_argument('--'+key,required=True)
 p.add_argument('--core-root',required=False)
 p.add_argument('--decoded-reserve-bytes',type=int,default=0)
-p.add_argument('--phase',choices=['look-control','look-camera','speaking'],required=False)
+p.add_argument('--phase',choices=['look-control','look-camera','speaking','expression'],required=False)
 p.add_argument('--base-neutral',required=False)
 p.add_argument('--base-neutral-rgba-sha256',required=False)
+p.add_argument('--base-idle',required=False)
+p.add_argument('--base-idle-sha256',required=False)
+p.add_argument('--base-idle-region',nargs=4,type=int,required=False)
+p.add_argument('--base-idle-columns',type=int,required=False)
+p.add_argument('--available-decoded-bytes',type=int,required=False)
 p.add_argument('--base-look-control',required=False)
 p.add_argument('--base-look-sha256',required=False)
 p.add_argument('--base-look-region',nargs=4,type=int,required=False)
@@ -52,6 +57,8 @@ with zipfile.ZipFile(pack,'w',zipfile.ZIP_DEFLATED) as archive:
  names=['motion.json','source.png','neutral.png','idle.png','nod.png','look-left.png','look-right.png','speaking.png'] if mode.startswith('native') else [str(i)+'.json' for i in range(5 if mode=='five' else 6)]
  if a.with_look_control: names.append('look-control.png')
  if a.with_look_camera: names.append('look-camera.png')
+ if a.phase=='expression':
+  q=pathlib.Path(a.base_idle);assert q.parent==input_root and hashlib.sha256(q.read_bytes()).hexdigest()==a.base_idle_sha256 and a.base_idle_region==[400,200,64,32] and a.base_idle_columns==4 and a.available_decoded_bytes==1000000
  if a.phase=='look-camera':
   q=pathlib.Path(a.base_look_control);assert q.parent==input_root and hashlib.sha256(q.read_bytes()).hexdigest()==a.base_look_sha256 and a.base_look_region==[400,200,64,32]
  if a.phase:
@@ -228,3 +235,8 @@ test('full native preparation forwards only the fixed foreground decode reserve'
  const worker=createMotionPreparation(fixed);assert.equal((await worker.prepare(input()))[0]?.name,'motion.zip');
  assert.throws(()=>createMotionPreparation({...fixed,decodedReserveBytes:96*1024*1024 as 3686400}),/解碼預留/);
 });
+
+function expressionRequest():MotionPreparationInput{const idle=pngHeader(256,64);return {...input(),baseNeutral:{png:pngHeader(1280,720),rgbaSha256:'a'.repeat(64)},baseIdle:{png:idle,sha256:createHash('sha256').update(idle).digest('hex'),region:{x:400,y:200,width:64,height:32},columns:4},availableDecodedBytes:1000000};}
+test('expression coordinator forwards a source-bound copied idle and exact budget into an isolated two-file addon job',async t=>{const {root,config}=await setup('native-addon-success');t.after(()=>remove(root));await writeFile(join(root,'native_math.py'),'fixture');const worker=createMotionPreparation({...config,nativeCamera:true,coreRoot:root,device:'cpu',expressionAddon:true}),result=await worker.prepare(expressionRequest());assert.equal(Buffer.from(result[0]!.bytes).readUInt16LE(result[0]!.bytes.length-14),2);assert.throws(()=>createMotionPreparation({...config,expressionAddon:true,speakingAddon:true}),/一種/);});
+test('expression coordinator rejects absent/mismatched idle and insufficient remaining96MiB budget before a job or worker',async t=>{const {root,config}=await setup('native-addon-success');t.after(()=>remove(root));await writeFile(join(root,'native_math.py'),'fixture');const worker=createMotionPreparation({...config,nativeCamera:true,coreRoot:root,device:'cpu',expressionAddon:true}),good=expressionRequest();for(const bad of[{...good,baseIdle:undefined},{...good,availableDecodedBytes:undefined},{...good,availableDecodedBytes:0},{...good,availableDecodedBytes:65535},{...good,baseIdle:{...good.baseIdle!,sha256:'a'.repeat(64)}},{...good,baseIdle:{...good.baseIdle!,columns:3}}])await assert.rejects(worker.prepare(bad as MotionPreparationInput),(e:unknown)=>e instanceof MotionPreparationError&&e.code==='invalid-input');await assert.rejects(readdir(config.workRoot));});
+test('expression cancellation waits for its own child and leaves no partial addon',async t=>{const {root,config}=await setup('sleep');await writeFile(join(root,'native_math.py'),'fixture');const worker=createMotionPreparation({...config,nativeCamera:true,coreRoot:root,device:'cpu',expressionAddon:true,keepJobFiles:false});t.after(async()=>{await worker.cancel();await remove(root);});let notify!:()=>void;const running=new Promise<void>(yes=>{notify=yes;}),result=worker.prepare({...expressionRequest(),onProgress:()=>notify()}),rejected=assert.rejects(result,(e:unknown)=>e instanceof MotionPreparationError&&e.code==='cancelled');await running;await worker.cancel();await rejected;assert.deepEqual(await readdir(config.workRoot),[]);});

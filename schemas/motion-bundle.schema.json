@@ -128,13 +128,16 @@
         },
         "foreground_texture_version": {
           "const": "fg-texture-delta-v2"
+        },
+        "expression_version": {
+          "const": "lp-expression-v1"
         }
       }
     },
     "clips": {
       "type": "array",
       "minItems": 4,
-      "maxItems": 7,
+      "maxItems": 8,
       "items": {
         "$ref": "#/$defs/clip"
       }
@@ -150,6 +153,18 @@
     },
     "body_lean": {
       "$ref": "#/$defs/bodyLean"
+    },
+    "expression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base_idle_sha256"
+      ],
+      "properties": {
+        "base_idle_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
     }
   },
   "$defs": {
@@ -246,7 +261,8 @@
             "look-right",
             "speaking",
             "look-control",
-            "look-camera"
+            "look-camera",
+            "expression"
           ]
         },
         "file": {
@@ -257,7 +273,8 @@
             "look-right.png",
             "speaking.png",
             "look-control.png",
-            "look-camera.png"
+            "look-camera.png",
+            "expression.png"
           ]
         },
         "sha256": {
@@ -700,7 +717,7 @@
           "clips": {
             "type": "array",
             "minItems": 6,
-            "maxItems": 7,
+            "maxItems": 8,
             "allOf": [
               {
                 "contains": {
@@ -942,7 +959,7 @@
           "clips": {
             "type": "array",
             "minItems": 7,
-            "maxItems": 7,
+            "maxItems": 8,
             "contains": {
               "type": "object",
               "required": [
@@ -1099,6 +1116,113 @@
             "properties": {
               "mode": {
                 "const": "foreground-patches-v2"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "properties": {
+              "preparation": {
+                "type": "object",
+                "required": [
+                  "expression_version"
+                ],
+                "properties": {
+                  "expression_version": {}
+                }
+              }
+            },
+            "required": [
+              "preparation"
+            ]
+          },
+          {
+            "properties": {
+              "clips": {
+                "type": "array",
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "const": "expression"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "clips"
+            ]
+          },
+          {
+            "properties": {
+              "expression": {}
+            },
+            "required": [
+              "expression"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "required": [
+          "composition",
+          "expression"
+        ],
+        "properties": {
+          "preparation": {
+            "type": "object",
+            "required": [
+              "expression_version"
+            ],
+            "properties": {
+              "recipe_version": {
+                "const": "lp-native-camera-v5"
+              },
+              "expression_version": {
+                "const": "lp-expression-v1"
+              }
+            }
+          },
+          "clips": {
+            "type": "array",
+            "contains": {
+              "type": "object",
+              "required": [
+                "id",
+                "file",
+                "frame_count",
+                "fps",
+                "columns",
+                "rows"
+              ],
+              "properties": {
+                "id": {
+                  "const": "expression"
+                },
+                "file": {
+                  "const": "expression.png"
+                },
+                "frame_count": {
+                  "const": 12
+                },
+                "fps": {
+                  "const": 12
+                },
+                "columns": {
+                  "const": 4
+                },
+                "rows": {
+                  "const": 3
+                }
               }
             }
           }

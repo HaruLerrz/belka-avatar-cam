@@ -158,6 +158,8 @@
   <p class="muted">小控制窗可置頂，用滑鼠或方向鍵調整視線。啟用全域快捷鍵後，Ctrl／⌘ + Alt + 0 可開關小窗。</p>
   <p id="body-status" role="status" aria-live="polite"></p><div id="body-progress-slot" class="progress-slot"></div>
   <p id="direction-status" role="status" aria-live="polite"></p><div id="direction-progress-slot" class="progress-slot"></div>
+  <div class="settings-grid"><label>待機表情<select id="expression-level" disabled><option value="0">原照</option><option value="1">嘴角稍揚</option><option value="2">微笑</option></select></label><button id="prepare-expression" hidden>準備表情微調（一次）</button></div>
+  <p id="expression-status" class="muted" role="status">保留原照的表情；需要時可準備兩級小幅微笑。轉頭、點頭與說話時暫回原照，結束後恢復。</p><div id="expression-progress-slot" class="progress-slot"></div>
   <div id="actions" class="actions">
     <button data-action="nod" disabled>點頭 <kbd>1</kbd></button>
     <button data-action="look-left" disabled>向左看（你的左側） <kbd>2</kbd></button>
@@ -188,6 +190,7 @@
   </div>
   <label class="check"><input id="natural-blink" type="checkbox" checked>自然眨眼</label>
   <label class="check"><input id="signal-artifacts" type="checkbox">訊號不穩 · 偶爾短暫卡格與局部壞圖</label>
+  <p id="preferences-status" class="muted" role="status">偏好會自動儲存在資料資料夾，重開後沿用。</p>
   <p class="muted">訊號不穩為可選的視覺效果，預設關閉；不會改動網路連線。</p>
   <p class="muted">每次開始時，會在範圍內獨立選取更新速度。預設為每秒更新 4–8 次；調低更新率時，動作速度維持一致。</p>
 </details>

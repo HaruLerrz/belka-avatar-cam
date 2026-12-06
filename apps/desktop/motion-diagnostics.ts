@@ -3,7 +3,7 @@ import {randomUUID} from 'node:crypto';
 import {lstat,mkdir,open,readFile,rename,unlink} from 'node:fs/promises';
 import path from 'node:path';
 
-export interface MotionFailureContext {operation:'prepare'|'speaking'|'look-control'|'look-camera';mode:'cpu'|'cuda'|'light';stage?:string}
+export interface MotionFailureContext {operation:'prepare'|'speaking'|'look-control'|'look-camera'|'expression';mode:'cpu'|'cuda'|'light';stage?:string}
 export interface MotionFailureDiagnostic {id:string;code:string;stage?:string;reason:string;saved:boolean}
 const MAX_FILE=65536,MAX_STDERR=32768,FILE='last-motion-error.json',KIND='belka-motion-diagnostic';
 const text=(v:unknown,n:number)=>typeof v==='string'?v.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,' ').slice(0,n):'';

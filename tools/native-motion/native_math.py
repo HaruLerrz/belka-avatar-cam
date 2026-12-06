@@ -94,3 +94,13 @@ LOOK_CAMERA_MAX_DECODED=4*1024*1024
 def look_camera_controls(index):
  p=look_control_controls(index);p['eyeballX']=0.;p['eyeballY']=0.
  return p
+
+# Source-relative official smile controls, deliberately small and idle-only.
+EXPRESSION_VERSION='lp-expression-v1'
+EXPRESSION_AMOUNTS=(0.,.25,.60)
+EXPRESSION_CLOSURES=(0.,.25,.531,.7)
+EXPRESSION_IDLE_FRAMES=(0,5,2,6)
+EXPRESSION_FRAMES,EXPRESSION_FPS=12,12
+def expression_controls(index):
+ if type(index) is not int or not 0<=index<EXPRESSION_FRAMES:raise ValueError('Invalid expression lookup index')
+ p=zero();p.update(smile=EXPRESSION_AMOUNTS[index//4],eyeClosure=EXPRESSION_CLOSURES[index%4]);return p
