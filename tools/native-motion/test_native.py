@@ -62,7 +62,7 @@ class NativeMotionTests(unittest.TestCase):
   for p in controls:
    for key in ('pitchDegrees','yawDegrees','rollDegrees','eyeballX','eyeballY','eyeClosure','smile','wink','eyebrow','lipPouting','lipPursing','lipCloseOpen'):self.assertEqual(p[key],0.)
    self.assertNotIn('lipTargetRatio',p);self.assertLessEqual(max(map(abs,p['lipExpressionDelta18'])),.08*.65)
-  for i in (0,20,21,22,23,24,44,45,46,47,48):self.assertFalse(any(controls[i]['lipExpressionDelta18']))
+  for i in (0,12,24,36,48):self.assertFalse(any(controls[i]['lipExpressionDelta18']))
   self.assertGreater(len({tuple(p['lipExpressionDelta18'])for p in controls}),15)
  def test_photo_peak_is_bound_and_invalid_photos_rejected(self):
   self.assertEqual(m.photo_lip_peak(.08),.14);self.assertAlmostEqual(m.photo_lip_peak(.01),.10)
@@ -121,14 +121,19 @@ class NativeMotionTests(unittest.TestCase):
    self.assertNotEqual(result.returncode,0);self.assertIn('Verified runtime core changed',result.stdout);self.assertFalse((root/'output').exists())
    result=subprocess.run([sys.executable,'-I','-B',str(HERE/'native_worker.py'),*argv,'--camera-device','0'],capture_output=True,text=True,encoding='utf8',timeout=15)
    self.assertNotEqual(result.returncode,0);self.assertIn('unrecognized arguments',result.stderr);self.assertFalse((root/'output').exists())
- def test_speaking_v3_uses_dense_public_lip_motion_not_pout_purse_or_personal_controls(self):
-  template=w.load_speech_template(m);self.assertEqual(m.SPEAKING_VERSION,'lp-speaking-motion-v3');self.assertEqual(len(template['samples']),37)
-  rows=[m.speaking_controls(i,'a'*64,.005,template)for i in range(49)];other=[m.speaking_controls(i,'b'*64,.012,template)for i in range(49)]
-  self.assertEqual(rows,other);self.assertEqual(rows[10]['templateFrame'],18.);self.assertEqual(rows[34]['templateFrame'],18.)
+ def test_speaking_v4_uses_four_distinct_contiguous_public_phrases_not_one_scalar_curve(self):
+  import numpy as np
+  template=w.load_speech_template(m);self.assertEqual(m.SPEAKING_VERSION,'lp-speaking-phrases-v4');self.assertEqual(len(template['samples']),65)
+  rows=[m.speaking_controls(i,'a'*64,.005,template)for i in range(49)]
   for p in rows:
    self.assertFalse(p['audioSynchronized']);self.assertEqual(p['speakingVersion'],m.SPEAKING_VERSION);self.assertEqual(len(w.lip_expression_values(p)),18)
    self.assertTrue(all(p[k]==0 for k in ('lipPouting','lipPursing','lipCloseOpen')))
-  self.assertEqual(rows[10]['lipExpressionDelta18'],[v*.65 for v in template['samples'][18]])
+  self.assertEqual([rows[i]['phraseEnvelope']for i in (0,12,24,36,48)],[0.]*5)
+  sequences=[tuple(tuple(rows[start+i]['lipExpressionDelta18'])for i in range(13))for start in (0,12,24,36)]
+  self.assertEqual(len(set(sequences)),4);self.assertTrue(all(any(any(v)for v in phrase)for phrase in sequences))
+  # Rank>=3 is a bounded control diagnostic only, never a naturalness or viseme claim.
+  controls=np.array([p['lipExpressionDelta18']for p in rows]);self.assertGreaterEqual(np.linalg.matrix_rank(controls,tol=1e-5),3)
+  other=[m.speaking_controls(i,'b'*64,.02,template)for i in range(49)];self.assertEqual(rows,other)
   with self.assertRaises(ValueError):m.speaking_controls(True,'a'*64,.005,template)
   with self.assertRaises(ValueError):m.speaking_controls(2,'bad',.005,template)
  def test_public_lip_motion_template_rejects_metadata_drift_nonfinite_and_extra_commands(self):
@@ -139,7 +144,7 @@ class NativeMotionTests(unittest.TestCase):
    with self.assertRaises(ValueError):m.validate_speech_template(bad)
   with tempfile.TemporaryDirectory(prefix='belka-template-')as directory:
    from unittest import mock
-   file=pathlib.Path(directory)/'speech-motion-v3.json';file.write_bytes((HERE/'speech-motion-v3.json').read_bytes()+b' ')
+   file=pathlib.Path(directory)/'speech-motion-v4.json';file.write_bytes((HERE/'speech-motion-v4.json').read_bytes()+b' ')
    with mock.patch.object(w,'MODULE_ROOT',pathlib.Path(directory)):
     with self.assertRaisesRegex(ValueError,'SHA/bytes'):w.load_speech_template(m)
  def test_relative_lip18_is_local_source_preserving_and_cannot_mix_other_motion(self):

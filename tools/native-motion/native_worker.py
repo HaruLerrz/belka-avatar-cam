@@ -5,9 +5,9 @@ from pathlib import Path
 sys.dont_write_bytecode=True
 MODULE_ROOT=Path(os.path.abspath(__file__)).parent
 LIGHT_RENDERER_SHA256='876aa04268a30df229d80cad1b566d367c35ba133b2c68eb72d5599f65938538'
-NATIVE_MATH_SHA256='36e33bd1cf2130a341061cc46ebfeb8b3fc3a73083faec146a39f04bc49d9923'
-SPEECH_TEMPLATE_SHA256='c85fae03ae1fb6c0e3adaf48061c422317c942b89218c24305b3b98fd34bd51d'
-SPEECH_TEMPLATE_BYTES=6543
+NATIVE_MATH_SHA256='25cfcddb53596265c3856ac655cfeb3561aa0d01f92adf1d6f254765c2ede1ca'
+SPEECH_TEMPLATE_SHA256='8dc64513e7879a71609c57568929f3311e8af100cb26aa25212ff46953903478'
+SPEECH_TEMPLATE_BYTES=11056
 CORE_PINS={'bank.py':'9e45cabd0597f1f0eaf183b5a8bfcf13ce1fde0d44c95da79815d77ed56cc098','bank_math.py':'b54192edc1a00f9c0e0870804df7436e7ad99bcf6de5e210f131cafc7ba94d27','neutral_math.py':'5c1c140fbcd4e0e56cf7eafe584abfc10dc54377eeaafd37d08f75a435ad8adc','proof.py':'a92bb09fed64eda98c2d7c47ffa516c506c4fdca9254483263110c1e70eba781','render_core.py':'6bc77b62a33642fbf9a7ce4b3764b9e102570977e99ac6aab62588a818384001'}
 
 def normal(path):
@@ -91,7 +91,7 @@ def load_math():
  return native_math
 
 def load_speech_template(limits):
- file=normal(MODULE_ROOT/'speech-motion-v3.json')
+ file=normal(MODULE_ROOT/'speech-motion-v4.json')
  if not file.is_file() or file.stat().st_size!=SPEECH_TEMPLATE_BYTES or sha(file)!=SPEECH_TEMPLATE_SHA256:raise ValueError('Fixed lip motion template SHA/bytes differs')
  return limits.validate_speech_template(json.loads(file.read_text(encoding='utf-8')))
 
@@ -306,7 +306,7 @@ def main():
    original.save(out/'source-anchor-1280.png');neural_neutral.save(out/'neural-neutral-1280.png');neutral_raw.save(out/'neutral-raw512.png');neutral.save(out/'neutral.png')
   eyes,mouth,regions=local_masks(renderer);eyes.save(out/'eye-mask.png');mouth.save(out/'mouth-mask.png')
   e.update(maskRegions=regions,fullNeutralRgbaSha256=rgba_hash(neutral),sourceAnchorRgbaSha256=rgba_hash(original),neuralNeutralRgbaSha256=rgba_hash(neural_neutral),sourceCanonicalSize=list(renderer.source.size),nativePipeline='raw512 -> original-size paste_back -> original viewport1280x720; no320 intermediate',mouthPolicy={'sourceLipRatio':renderer.lip_baseline,'peakTargetRatio':limits.photo_lip_peak(renderer.lip_baseline),'cap':limits.PHOTO_PEAK_CAP,'delta':limits.PHOTO_PEAK_DELTA,'noAutomaticHeadEyeBlink':True,'manualTeethTextureOrPainting':False,'neuralAppearanceRequiresReview':True})
-  if speech_template is not None:e['mouthPolicy']={'sourceLipRatio':renderer.lip_baseline,'version':limits.SPEAKING_VERSION,'templateSha256':SPEECH_TEMPLATE_SHA256,'control':'source-relative18D-lip-only-expression','lipIndices':list(limits.SPEECH_LIP_INDICES),'maxRawTemplateDelta':limits.SPEECH_DELTA_BOUND,'gain':limits.SPEECH_GAIN,'driverPrefixSeconds':[0,1.5015],'driverPoseEyesAppearanceTransferred':False,'pouting':0,'pursing':0,'grin':0,'audioSynchronized':False,'manualTeethTextureOrPainting':False,'neuralAppearanceRequiresReview':True}
+  if speech_template is not None:e['mouthPolicy']={'sourceLipRatio':renderer.lip_baseline,'version':limits.SPEAKING_VERSION,'templateSha256':SPEECH_TEMPLATE_SHA256,'control':'source-relative18D-lip-only-expression','lipIndices':list(limits.SPEECH_LIP_INDICES),'maxRawTemplateDelta':limits.SPEECH_DELTA_BOUND,'gain':limits.SPEECH_GAIN,'driverPrefixSeconds':[0,64*1001/24000],'phraseWindows':speech_template['phrase_windows'],'neutralFrames':speech_template['neutral_frames'],'personSpecificTuning':False,'driverPoseEyesAppearanceTransferred':False,'pouting':0,'pursing':0,'grin':0,'audioSynchronized':False,'manualTeethTextureOrPainting':False,'neuralAppearanceRequiresReview':True}
   def render(p,kind,lip_target=None):
    if lip_target is not None:validate_lip_target(p,renderer.lip_baseline,lip_target,limits.photo_lip_peak(renderer.lip_baseline),args.phase=='calibrate')
    with contextlib.redirect_stdout(sys.stderr):frame,raw,diag=renderer.native(p,lip_target)
@@ -366,7 +366,7 @@ def main():
    if (out/'motion.zip').stat().st_size>32*1024*1024:raise ValueError('Speaking ZIP byte bound exceeded')
    with zipfile.ZipFile(out/'motion.zip') as archive:
     if len(archive.namelist())!=2 or set(archive.namelist())!={'speaking.json','speaking.png'} or archive.testzip() is not None:raise ValueError('Speaking ZIP contents invalid')
-   contact(out,[('speaking frame '+str(i),frames[i])for i in (0,4,8,12,16,20,24,29,34,38,43,48)])
+   contact(out,[('speaking frame '+str(i),frames[i])for i in (0,3,6,9,12,15,18,21,24,27,30,33,36,39,42,45,48)])
    e.update(status='speaking-generated-awaiting-visual-review',speakingVersion=limits.SPEAKING_VERSION,clip=clip,addonDecodedAtlasBytes=decoded,package={'path':str(out/'motion.zip'),'bytes':(out/'motion.zip').stat().st_size,'sha256':sha(out/'motion.zip'),'members':['speaking.json','speaking.png']},neutralEndpointsAndPaddingVerified=True,speaking={'version':limits.SPEAKING_VERSION,'neutralGeneratedAgain':False,'baseNeutralRgbaSha256':rgba_hash(neutral),'headEyeSmileAndGrinZero':True,'audioSynchronized':False,'samePublicLipMotionForEveryPhoto':True,'templateSha256':SPEECH_TEMPLATE_SHA256,'driverHeadEyesAppearanceNotTransferred':True})
   elif args.phase=='blink-calibrate':
    # Four bounded eye-only calls; normal authored states, mouth policy and recipe are untouched.

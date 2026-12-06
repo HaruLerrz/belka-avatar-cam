@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "kind": "belka-public-lip-phrases-provenance",
+  "template": {
+    "file": "speech-motion-v4.json",
+    "bytes": 11056,
+    "sha256": "8dc64513e7879a71609c57568929f3311e8af100cb26aa25212ff46953903478"
+  },
+  "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Wikimedia.webm",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Wikimedia.webm",
+    "author": "OJjnr",
+    "license": "CC0-1.0",
+    "video_sha256": "40f4a0836f734e56580baa01cca5781c2bc1df8c381876ce35eee712471a41b5"
+  },
+  "model": {
+    "source_revision": "9b294b3d0536135442ea73cb01e6cb3ca7029dd3",
+    "manifest_sha256": "1e50a628c13e041b0f3a849a0f60ea005500ef5986171c09daf7f7e754d87e33",
+    "motion_graph_sha256": "4266c188e8cc2d1928f0961f2e79aa31f00ecf6531a57dad6069de507dbd5587"
+  },
+  "sampling": {
+    "fps_num": 24000,
+    "fps_den": 1001,
+    "start_frame": 0,
+    "frame_count": 65
+  },
+  "prior37Source": {
+    "file": "speech-motion-v3.json",
+    "sha256": "c85fae03ae1fb6c0e3adaf48061c422317c942b89218c24305b3b98fd34bd51d",
+    "preservedExact": true
+  },
+  "additionalMotionInferences": 29,
+  "baselineReextractedFrame": 0,
+  "newFrames": [
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64
+  ],
+  "all65ActualMotionSamples": true,
+  "interpolatedMissingFrames": [],
+  "roundingDecimalPlaces": 6,
+  "lossyStorage": true,
+  "sourceRelative18DLipOnly": true,
+  "transferredHeadEyesPoseAppearanceAudio": false,
+  "training": false,
+  "privateMotionSource": false,
+  "personSpecificAmplitudeCalibration": false,
+  "commonGain": 0.35,
+  "phraseWindows": [
+    [
+      0,
+      13
+    ],
+    [
+      13,
+      36
+    ],
+    [
+      28,
+      48
+    ],
+    [
+      43,
+      64
+    ]
+  ],
+  "neutralFrames": [
+    0,
+    12,
+    24,
+    36,
+    48
+  ],
+  "gainBasis": "One common bounded gain for the public motion set; independent of every target photo. Different lip deformation directions retained; no scalar lip-gap retarget.",
+  "pcaVarianceDiagnostic": [
+    0.7454366605171165,
+    0.18051957934067958,
+    0.042725704717387555,
+    0.011324577564186448,
+    0.008389946842878599
+  ],
+  "pcaIsVisemeOrNaturalnessEvidence": false
+}

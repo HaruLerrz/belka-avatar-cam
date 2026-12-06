@@ -1,4 +1,5 @@
 import {sampleAim,createAimTransition,validateAimTransition,type AimTransition,type AimPoint} from './aim-control.js';
+import {NaturalSpeech,SPEECH_PHRASE_ANCHORS} from './natural-speech.js';
 import {NaturalIdle} from './natural-idle.js';
 import type {MotionBundle,MotionClipManifest} from './motion-bundle.js';
 import {BASE_MOTION_CLIP_IDS,MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,hasLookControl as bundleHasLookControl,hasCameraGaze as bundleHasCameraGaze,LOOK_CONTROL_GRID,type MotionClipId} from './motion-clips.js';
@@ -50,14 +51,14 @@ export class ClipPlayer {
  private readonly width:number;
  private readonly height:number;
  private readonly returnSeconds:number;
- private blinkEnabled:boolean;private readonly nativePatches:boolean;private readonly nativeSpeakingV3:boolean;private readonly idleSeed:number;private naturalIdle:NaturalIdle;private idleEpochSeconds:number;
+ private blinkEnabled:boolean;private readonly nativePatches:boolean;private readonly nativeSpeakingV3:boolean;private readonly nativeSpeakingV4:boolean;private readonly naturalSpeech:NaturalSpeech;private readonly idleSeed:number;private naturalIdle:NaturalIdle;private idleEpochSeconds:number;
  private state:State;
  private lastSampleSeconds:number;
  private lastEventSeconds=-Infinity;private aimSnapshot:AimTransition|null=null;private lastAimSeq=-1;private readonly lookControlAvailable:boolean;private readonly cameraGazeAvailable:boolean;private eyesFollowHead:boolean;
  constructor(bundle:Pick<MotionBundle,'manifest'>,options:ClipPlayerOptions={}){
   const {manifest}=bundle;
   if(manifest.kind!=='belka-motion-bundle'||manifest.schema_version!=='1.0.0')throw new Error('Unsupported motion bundle.');
-  this.width=manifest.frame.width;this.height=manifest.frame.height;this.nativePatches=manifest.composition?.mode==='native-patches-v1'||manifest.composition?.mode==='foreground-patches-v2';this.nativeSpeakingV3=this.nativePatches&&manifest.preparation.speaking_version==='lp-speaking-motion-v3';if(manifest.composition&&!this.nativePatches)throw new Error('Unsupported native composition.');if(this.nativePatches&&(this.width!==1280||this.height!==720||manifest.preparation.recipe_version!=='lp-native-camera-v5'||manifest.composition?.direction_semantics!=='subject-relative'))throw new Error('Unsupported native camera recipe.');this.idleSeed=options.seed??1;this.blinkEnabled=options.blinkEnabled??true;this.naturalIdle=new NaturalIdle({seed:this.idleSeed,outputFps:options.outputFps??6,blinkEnabled:this.blinkEnabled});
+  this.width=manifest.frame.width;this.height=manifest.frame.height;this.nativePatches=manifest.composition?.mode==='native-patches-v1'||manifest.composition?.mode==='foreground-patches-v2';this.nativeSpeakingV3=this.nativePatches&&manifest.preparation.speaking_version==='lp-speaking-motion-v3';this.nativeSpeakingV4=this.nativePatches&&manifest.preparation.speaking_version==='lp-speaking-phrases-v4';this.naturalSpeech=new NaturalSpeech({seed:options.seed??1});if(manifest.composition&&!this.nativePatches)throw new Error('Unsupported native composition.');if(this.nativePatches&&(this.width!==1280||this.height!==720||manifest.preparation.recipe_version!=='lp-native-camera-v5'||manifest.composition?.direction_semantics!=='subject-relative'))throw new Error('Unsupported native camera recipe.');this.idleSeed=options.seed??1;this.blinkEnabled=options.blinkEnabled??true;this.naturalIdle=new NaturalIdle({seed:this.idleSeed,outputFps:options.outputFps??6,blinkEnabled:this.blinkEnabled});
   if(!Number.isInteger(this.width)||!Number.isInteger(this.height)||this.width<=0||this.height<=0)throw new Error('Invalid frame dimensions.');
   const ids:readonly MotionClipId[]=MOTION_CLIP_IDS;
   for(const clip of manifest.clips){
@@ -135,9 +136,9 @@ export class ClipPlayer {
   const v3Speech=this.nativeSpeakingV3&&current.clipId==='speaking';
   // Closed v3 cells are exact neutral anchors too. Stopping on one must never
   // reverse through an open mouth before becoming idle or starting a new action.
-  if(v3Speech)for(const candidate of V3_SPEECH_CLOSED_FRAMES)if(Math.abs(candidate-current.frameIndex)<Math.abs(target-current.frameIndex))target=candidate;
+  if(v3Speech||this.nativeSpeakingV4&&current.clipId==='speaking')for(const candidate of (this.nativeSpeakingV4?SPEECH_PHRASE_ANCHORS:V3_SPEECH_CLOSED_FRAMES))if(Math.abs(candidate-current.frameIndex)<Math.abs(target-current.frameIndex))target=candidate;
   const distance=Math.abs(target-current.frameIndex);
-  const fps=v3Speech?20/V3_SPEECH_MOTION_SECONDS:clip.fps;
+  const fps=this.nativeSpeakingV4&&current.clipId==='speaking'?24:v3Speech?20/V3_SPEECH_MOTION_SECONDS:clip.fps;
   const duration=Math.min(this.returnSeconds,distance/fps);
   if(duration===0){this.state=this.begin(pending,at);return true;}
   this.state={phase:'returning',clipId:current.clipId,startSeconds:at,durationSeconds:duration,fromFrame:current.frameIndex,toFrame:target,pendingAction:pending};
@@ -169,7 +170,7 @@ export class ClipPlayer {
    const elapsed=Math.max(0,at-state.startSeconds),frame=Math.floor(elapsed*clip.fps+1e-9);
    // Only native v3 uses paced speech; legacy/native-v2 authored timing stays intact.
    // Physical elapsed time keeps independent views and low-FPS consumers in sync.
-   index=state.phase==='speaking'&&this.nativeSpeakingV3?v3SpeechFrame(elapsed):state.phase==='idle'||state.phase==='speaking'?frame%(clip.frame_count-1):Math.min(clip.frame_count-1,frame);
+   index=state.phase==='speaking'&&this.nativeSpeakingV4?this.naturalSpeech.sample(elapsed).frameIndex:state.phase==='speaking'&&this.nativeSpeakingV3?v3SpeechFrame(elapsed):state.phase==='idle'||state.phase==='speaking'?frame%(clip.frame_count-1):Math.min(clip.frame_count-1,frame);
   }
   const region=this.nativePatches?(clip as typeof clip&{region:{x:number;y:number;width:number;height:number}}).region:undefined,width=region?.width??this.width,height=region?.height??this.height;
   const eyeClip=state.phase==='aim'&&clipId==='look-control'&&this.cameraGazeAvailable&&!this.eyesFollowHead?this.clips.get('look-camera'):undefined,eye=eyeClip?.region;
