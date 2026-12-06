@@ -1,3 +1,5 @@
+import type {SourceSceneInput,SourceSceneDocument,SourceSceneReference} from './source-scene-storage.js';
+export type {SourceSceneInput,SourceSceneDocument,SourceSceneReference,SourceSceneView} from './source-scene-storage.js';
 import type {AimTransition} from '../../packages/avatar-core/src/aim-control.js';
 import type { MotionBundle } from '../../packages/avatar-core/src/motion-bundle.js';
 import type { Rig } from 'mesh-avatar';
@@ -58,7 +60,8 @@ export function hasCurrentNeutralAnalysis(value:{source:SourceMetadata;neutralAn
  return Boolean(review&&review.source_sha256===value.source.source_sha256
   &&isCurrentSourceExpressionAssessment(assessment)&&assessment.requiresRepair===false);
 }
-interface AvatarBase {neutralAnalysis?:NeutralAnalysis;derivedFrom?:SourceMetadata;sourceLabel:string;warnings:string[];seed:number;source:SourceMetadata}
+export interface ImportedMotionPackage {motionBundle:MotionBundle;scene?:SourceSceneReference}
+interface AvatarBase {scene?:SourceSceneReference;neutralAnalysis?:NeutralAnalysis;derivedFrom?:SourceMetadata;sourceLabel:string;warnings:string[];seed:number;source:SourceMetadata}
 export interface MeshAvatarDocument extends AvatarBase {kind?:'mesh';rig:Rig;assets:Record<string,Uint8Array>;blinkEnabled:boolean;regions:readonly PhotoRegion[];composition?:{original:Uint8Array;mask:Uint8Array}}
 export interface ClipAvatarDocument extends AvatarBase {kind:'clips';motionBundle:MotionBundle}
 export type AvatarDocument=MeshAvatarDocument|ClipAvatarDocument;
@@ -89,8 +92,9 @@ export interface BelkaBridge {
  accelerationStatus():Promise<AccelerationSnapshot>;setAcceleration(mode:AccelerationMode):Promise<AccelerationSnapshot>;
  componentStatus():Promise<ComponentSnapshot>;installComponents(mode:AccelerationMode):Promise<ComponentSnapshot>;cancelComponents():Promise<void>;onComponentProgress(listener:(progress:import('./component-installation.js').ComponentProgress)=>void):()=>void;
  environment():Promise<Environment>;clock():Promise<number>;restoreAvatar():Promise<AvatarDocument|null>;
- prepareMotion(input:MotionPreparationInput):Promise<MotionBundle>;cancelMotion():Promise<void>;onMotionProgress(listener:(progress:MotionProgress)=>void):()=>void;importMotionPackage():Promise<MotionBundle|null>;exportMotionPackage():Promise<string|null>;
- selectPhoto():Promise<SelectedPhoto|null>;markPhotoNeedsRepair(required:boolean,sourceSha256:string,goal?:'photo-repair'|'body-layer'):Promise<void>;saveCanonical(bytes:Uint8Array):Promise<{hash:string;width:number;height:number}>;
+ prepareMotion(input:MotionPreparationInput):Promise<MotionBundle>;cancelMotion():Promise<void>;onMotionProgress(listener:(progress:MotionProgress)=>void):()=>void;importMotionPackage():Promise<ImportedMotionPackage|null>;exportMotionPackage():Promise<string|null>;
+ saveSourceScene(input:SourceSceneInput):Promise<SourceSceneDocument>;getSourceScene(id:string):Promise<SourceSceneDocument|null>;
+ selectPhoto():Promise<SelectedPhoto|null>;markPhotoNeedsRepair(required:boolean,sourceSha256:string,goal?:'photo-repair'|'body-layer',sceneId?:string):Promise<void>;saveCanonical(bytes:Uint8Array):Promise<{hash:string;width:number;height:number}>;
  setAvatar(document:AvatarDocument):Promise<void>;startOutput(settings:OutputSettings):Promise<void>;stopOutput():Promise<void>;
  action(action:Action):void;onAction(listener:(action:Action,atSeconds:number)=>void):()=>void;
  onMotionEpoch(listener:(atSeconds:number,speakingSince?:number|null)=>void):()=>void;
