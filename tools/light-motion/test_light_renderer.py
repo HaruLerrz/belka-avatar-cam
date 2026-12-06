@@ -61,8 +61,8 @@ class LightTests(unittest.TestCase):
   for bad in (types.SimpleNamespace(name="features",type="tensor(float16)",shape=[1,66]),types.SimpleNamespace(name="features",type="tensor(float)",shape=["N",66]),types.SimpleNamespace(name="other",type="tensor(float)",shape=[1,66])):
    with self.assertRaisesRegex(ValueError,"interface"):L.LightRenderer._validate_session("eye",types.SimpleNamespace(get_inputs=lambda:[bad],get_outputs=lambda:nodes("eye",True)))
  def test_bounded_local_controls_reject_nonfinite_expression_and_mouth_head_mix(self):
-  L.validate_controls({"eyeClosure":.7},None,.005);L.validate_controls({},.10,.005)
-  for p,target in (({"eyeClosure":1.1},None),({"yawDegrees":3.1},None),({"pitchDegrees":float("nan")},None),({"eyeballY":.01},None),({"smile":.1},None),({"wink":True},None),({},.201),({},.001),({"eyeClosure":.25},.10),({"yawDegrees":1},.10)):
+  L.validate_controls({"smile":.6,"eyeClosure":.7},None,.005);L.validate_controls({"eyeClosure":.7},None,.005);L.validate_controls({},.10,.005)
+  for p,target in (({"eyeClosure":1.1},None),({"yawDegrees":3.1},None),({"pitchDegrees":float("nan")},None),({"eyeballY":.01},None),({"smile":.601},None),({"wink":True},None),({},.201),({},.001),({"smile":.25},.10),({"eyeClosure":.25},.10),({"yawDegrees":1},.10)):
    with self.assertRaises(ValueError):L.validate_controls(p,target,.005)
  def test_adapter_auto_selection_handles_single_amd_intel_hybrid_and_software(self):
   amd={"index":0,"vendorId":0x1002,"dedicatedVideoMemory":2**30,"flags":0,"description":"AMD","luid":"a"};intel={**amd,"vendorId":0x8086,"dedicatedVideoMemory":128*2**20,"description":"Intel"};nvidia={**amd,"index":1,"vendorId":0x10de,"dedicatedVideoMemory":8*2**30,"description":"NVIDIA"};software={**nvidia,"index":2,"dedicatedVideoMemory":100*2**30,"flags":2}
