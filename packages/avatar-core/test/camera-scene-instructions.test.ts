@@ -23,3 +23,7 @@ test('projection and genuine overscan are primary; crop is a viewport rather tha
 test('single and pair keep larger originals for in-app reframing without external editing or independent layer transforms',()=>{
  for(const goal of ['photo-repair','body-layer']as const){const p=assetInstructions(source,goal);assert(p.includes('保存原始完整素材'));assert(p.includes('在程式中拖曳與縮放選取鏡頭取景'));assert(p.includes('較大原生完整畫布'));assert(p.includes('黑邊'));}const p=assetInstructions(source,'body-layer');assert(p.includes('相同的完整畫布'));assert(p.includes('不需要手工對齊'));assert(!p.includes('優先1280×720'));
 });
+
+test('shared scene is internal webcam POV rather than an external portrait showing a laptop',()=>{
+ const common=cameraSceneInstructions();for(const text of ['由筆電螢幕上緣的內建 webcam 本身拍出','觀看者就是這個鏡頭','承載此鏡頭的筆電、螢幕背面及鏡頭本體都在取景外','不是外部攝影師','可合理包含桌邊'])assert(common.includes(text),text);for(const goal of ['photo-repair','body-layer']as const)assert(assetInstructions(source,goal).includes(common));
+});
