@@ -5,8 +5,8 @@ import {BUNDLE_LIMITS,extractPreparedZip,validateWorkflowSource,type NamedBytes}
 import type {SourceMetadata} from './asset-plan.js';
 
 export {motionBundleSchema};
-import {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,hasCurrentCameraMotion,hasCurrentSpeaking,hasLookControl,hasCameraGaze,hasBodyLean,hasForegroundPatches,hasReliableBodyLean,BODY_LEAN_VERSION,BODY_LAYERS_VERSION,BODY_LEAN_DECODED_BYTES,BODY_LAYERS_ADDITIONAL_DECODED_BYTES,FOREGROUND_OPAQUE_THRESHOLD,LOOK_CONTROL_VERSION,LOOK_CAMERA_VERSION,SPEAKING_VERSION,LEGACY_SPEAKING_VERSION,type LookControlMetadata,type LookCameraMetadata,type BodyLeanMetadata,type BodyLeanV1Metadata,type BodyLayersMetadata,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
-export {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,BASE_MOTION_CLIP_IDS,hasSpeaking,hasLookControl,hasCurrentSpeaking,hasCameraGaze,hasBodyLean,hasForegroundPatches,hasReliableBodyLean,BODY_LEAN_VERSION,BODY_LAYERS_VERSION,BODY_LEAN_DECODED_BYTES,BODY_LAYERS_ADDITIONAL_DECODED_BYTES,FOREGROUND_OPAQUE_THRESHOLD,LOOK_CONTROL_VERSION,LOOK_CAMERA_VERSION,SPEAKING_VERSION,LEGACY_SPEAKING_VERSION,LOOK_CONTROL_GRID,type LookControlMetadata,type LookCameraMetadata,type BodyLeanMetadata,type BodyLeanV1Metadata,type BodyLayersMetadata,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
+import {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,hasCurrentCameraMotion,hasCurrentSpeaking,hasLookControl,hasCameraGaze,hasBodyLean,hasForegroundPatches,hasReliableBodyLean,BODY_LEAN_VERSION,BODY_LAYERS_VERSION,BODY_LEAN_DECODED_BYTES,BODY_LAYERS_ADDITIONAL_DECODED_BYTES,FOREGROUND_OPAQUE_THRESHOLD,LOOK_CONTROL_VERSION,LOOK_CAMERA_VERSION,SPEAKING_VERSION,PREVIOUS_SPEAKING_VERSION,LEGACY_SPEAKING_VERSION,SPEAKING_NEUTRAL_FRAMES,speakingNeutralFrames,type LookControlMetadata,type LookCameraMetadata,type BodyLeanMetadata,type BodyLeanV1Metadata,type BodyLayersMetadata,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
+export {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,BASE_MOTION_CLIP_IDS,hasSpeaking,hasLookControl,hasCurrentSpeaking,hasCameraGaze,hasBodyLean,hasForegroundPatches,hasReliableBodyLean,BODY_LEAN_VERSION,BODY_LAYERS_VERSION,BODY_LEAN_DECODED_BYTES,BODY_LAYERS_ADDITIONAL_DECODED_BYTES,FOREGROUND_OPAQUE_THRESHOLD,LOOK_CONTROL_VERSION,LOOK_CAMERA_VERSION,SPEAKING_VERSION,PREVIOUS_SPEAKING_VERSION,LEGACY_SPEAKING_VERSION,SPEAKING_NEUTRAL_FRAMES,speakingNeutralFrames,LOOK_CONTROL_GRID,type LookControlMetadata,type LookCameraMetadata,type BodyLeanMetadata,type BodyLeanV1Metadata,type BodyLayersMetadata,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
 type ClipValues<T>=Record<RequiredMotionClipId,T>&Partial<Record<'speaking'|'look-control'|'look-camera',T>>;
 export interface MotionRegion {readonly x:number;readonly y:number;readonly width:number;readonly height:number}
 export interface MotionNativeComposition {
@@ -26,7 +26,7 @@ export interface MotionManifest {
  readonly look_control?:LookControlMetadata;
  readonly look_camera?:LookCameraMetadata;
  readonly body_lean?:BodyLeanMetadata;
- readonly preparation:{readonly engine:'LivePortrait';readonly source_revision:string;readonly model_manifest_sha256:string;readonly recipe_version:string;readonly look_control_version?:typeof LOOK_CONTROL_VERSION;readonly speaking_version?:typeof SPEAKING_VERSION|typeof LEGACY_SPEAKING_VERSION;readonly look_gaze_version?:typeof LOOK_CAMERA_VERSION};
+ readonly preparation:{readonly engine:'LivePortrait';readonly source_revision:string;readonly model_manifest_sha256:string;readonly recipe_version:string;readonly look_control_version?:typeof LOOK_CONTROL_VERSION;readonly speaking_version?:typeof SPEAKING_VERSION|typeof PREVIOUS_SPEAKING_VERSION|typeof LEGACY_SPEAKING_VERSION;readonly look_gaze_version?:typeof LOOK_CAMERA_VERSION};
  readonly clips:readonly MotionClipManifest[];
 }
 export interface DecodedMotionPng {readonly width:number;readonly height:number;readonly rgba:Uint8Array}
@@ -180,13 +180,19 @@ export function importMotionBundle(input:readonly NamedBytes[],options:MotionBun
     if(a/255<=FOREGROUND_OPAQUE_THRESHOLD&&(decoded.rgba[i]!==neutralDecoded!.rgba[j]||decoded.rgba[i+1]!==neutralDecoded!.rgba[j+1]||decoded.rgba[i+2]!==neutralDecoded!.rgba[j+2]))fail(id+' 修改了半透明髮絲／前景外部；模型只能修改實心人物內部。');
    }
   }else for(let i=3;i<decoded.rgba.length;i+=4)if(decoded.rgba[i]!==255)fail('動態圖集必須是不透明的完整影格，不能有透明缺口。');
-  const unique=new Set<string>();
+  const unique=new Set<string>(),frameDigests:string[]=[],closedFrames=id==='speaking'?speakingNeutralFrames(manifest.preparation.speaking_version):[];
   for(let index=0;index<clip.columns*clip.rows;index++){
    const digest=frameHash(decoded,index,clip.columns,size.width,size.height);
    if(index===0||index>=clip.frame_count-1){if(digest!==anchorHash)fail(id+' 的首尾或填充格不是同一中性錨點。');}
-   if(index<clip.frame_count)unique.add(digest);
+   if(closedFrames.includes(index)&&digest!==anchorHash)fail('speaking 的閉嘴段落錨點不是同一中性裁切。');
+   if(index<clip.frame_count){unique.add(digest);frameDigests.push(digest);}
   }
   if(unique.size<2)fail(id+' 的所有影格完全相同，沒有實際像素動態。');
+  if(id==='speaking'&&manifest.preparation.speaking_version===SPEAKING_VERSION){
+   const phrases=new Set<string>();
+   for(let phrase=0;phrase<4;phrase++){const hashes=frameDigests.slice(phrase*12,phrase*12+13);if(hashes.length!==13||hashes.every(hash=>hash===anchorHash))fail('說話四段短句都必須包含實際非中性動態。');phrases.add(hashes.join(','));}
+   if(phrases.size!==4)fail('說話四段短句不能是相同影格序列的重複。');
+  }
   distinctFrames[id]=unique.size;atlases[id]={png:png.slice(),width,height};
  }
  return {manifest:JSON.parse(JSON.stringify(manifest)) as MotionManifest,sourcePng:sourcePng.slice(),...(neutral?{neutral}:{}),...(bodyLean?{bodyLean}:{}),atlases,stats:{decodedBytes,distinctFrames},warnings:[

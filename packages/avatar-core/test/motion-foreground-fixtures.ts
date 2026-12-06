@@ -2,7 +2,7 @@ import {strToU8} from 'fflate';
 import {lookCameraFixture} from './motion-look-camera-fixtures.js';
 import {cropPixels,decodeNativeFixturePng} from './motion-native-fixtures.js';
 import {png,hash} from './motion-bundle-fixtures.js';
-import {BODY_LAYERS_VERSION,SPEAKING_VERSION} from '../src/motion-clips.js';
+import {BODY_LAYERS_VERSION,SPEAKING_VERSION,SPEAKING_NEUTRAL_FRAMES} from '../src/motion-clips.js';
 import type {MotionManifest,MotionClipId} from '../src/motion-bundle.js';
 /** Synthetic exactRGBA foreground/room pair; transport tests, not photo-quality evidence. */
 export function foregroundFixture(){
@@ -24,7 +24,7 @@ export function foregroundFixture(){
   for(let index=0;index<c.columns*c.rows;index++){
    const ox=index%c.columns*r.width,oy=Math.floor(index/c.columns)*r.height;
    for(let y=0;y<r.height;y++)pixels.set(anchor.subarray(y*r.width*4,(y+1)*r.width*4),((oy+y)*width+ox)*4);
-   if(index>0&&index<c.frame_count-1){const px=opaque/4%r.width,py=Math.floor(opaque/4/r.width),at=((oy+py)*width+ox+px)*4;pixels[at]=pixels[at]!^(index%31+1);}
+   if(index>0&&index<c.frame_count-1&&!(c.id==='speaking'&&(SPEAKING_NEUTRAL_FRAMES as readonly number[]).includes(index))){const px=opaque/4%r.width,py=Math.floor(opaque/4/r.width),at=((oy+py)*width+ox+px)*4;pixels[at]=pixels[at]!^(index%31+1);}
   }
   images[c.file]=png(width,height,pixels);c.sha256=hash(images[c.file]!);
  }

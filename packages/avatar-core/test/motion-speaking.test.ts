@@ -5,7 +5,7 @@ import {attachSpeakingBundle,attachLookControlBundle,importMotionBundle,motionBu
 import {createClipPlayer} from '../src/clip-player.js';
 import {attachLookCameraBundle} from '../src/motion-bundle.js';
 import {lookCameraFixture} from './motion-look-camera-fixtures.js';
-import {hasCurrentCameraMotion,hasCurrentSpeaking,hasLookControl,SPEAKING_VERSION,LEGACY_SPEAKING_VERSION} from '../src/motion-clips.js';
+import {hasCurrentCameraMotion,hasCurrentSpeaking,hasLookControl,SPEAKING_VERSION,PREVIOUS_SPEAKING_VERSION,LEGACY_SPEAKING_VERSION,hasSpeaking} from '../src/motion-clips.js';
 import {speakingAddonFixture} from './motion-speaking-fixtures.js';
 import {cropPixels} from './motion-native-fixtures.js';
 import {hash} from './motion-bundle-fixtures.js';
@@ -53,10 +53,28 @@ test('replacement still revalidates unrelated base PNG bytes and rejects a legac
  const f=speakingAddonFixture();f.base.atlases.idle.png[40]=f.base.atlases.idle.png[40]!^1;assert.throws(()=>attachSpeakingBundle(f.base,f.files(),f.decode),/雜湊|鎖定|PNG/);
  const old=speakingAddonFixture();(old.base.manifest.preparation as any).recipe_version='lp-native-camera-v4';assert.throws(()=>attachSpeakingBundle(old.base,old.files(),old.decode),/原生 v5/);
 });
-test('full v2 speech banks restore and play while only the known v3 revision is current',()=>{
- const f=speakingAddonFixture(true),fresh=attachSpeakingBundle(f.base,f.files(),f.decode),files=motionBundleFiles(fresh),oldManifest=structuredClone(fresh.manifest);(oldManifest.preparation as any).speaking_version=LEGACY_SPEAKING_VERSION;files[0]={name:'motion.json',bytes:strToU8(JSON.stringify(oldManifest))};const old=importMotionBundle(files,{decodePng:f.decode});
- assert.equal(SPEAKING_VERSION,'lp-speaking-motion-v3');assert.equal(LEGACY_SPEAKING_VERSION,'lp-speaking-shapes-v2');assert(hasCurrentCameraMotion(old)&&!hasCurrentSpeaking(old)&&hasLookControl(old));assert(hasCurrentCameraMotion(fresh)&&hasCurrentSpeaking(fresh));
- const player=createClipPlayer(old);assert(player.hasSpeaking);assert(player.trigger('talk',0));assert.equal(player.sample(.5).clipId,'speaking');assert.deepEqual(importMotionBundle(motionBundleFiles(old),{decodePng:f.decode}),old);
- const eyes=lookCameraFixture(),oldWithEyes=attachLookCameraBundle(old,eyes.addonFiles(),f.decode),upgraded=attachSpeakingBundle(oldWithEyes,f.files(),f.decode);assert(hasCurrentCameraMotion(oldWithEyes)&&!hasCurrentSpeaking(oldWithEyes));assert(hasCurrentSpeaking(upgraded));assert.deepEqual(upgraded.atlases['look-camera']!.png,oldWithEyes.atlases['look-camera']!.png);assert.deepEqual(upgraded.atlases['look-control']!.png,oldWithEyes.atlases['look-control']!.png);
+test('full v2 and v3 speech banks restore and play while only v4 is current',()=>{
+ assert.equal(SPEAKING_VERSION,'lp-speaking-phrases-v4');assert.equal(PREVIOUS_SPEAKING_VERSION,'lp-speaking-motion-v3');assert.equal(LEGACY_SPEAKING_VERSION,'lp-speaking-shapes-v2');
+ for(const version of [LEGACY_SPEAKING_VERSION,PREVIOUS_SPEAKING_VERSION]){
+  const f=speakingAddonFixture(true);
+  if(version===PREVIOUS_SPEAKING_VERSION)f.edit((pixels,width,region)=>{
+   const neutral=cropPixels(f.decode(f.base.neutral!.png).rgba,1280,region);
+   for(const index of [20,21,22,23,24,44,45,46,47])for(let y=0;y<region.height;y++)pixels.set(neutral.subarray(y*region.width*4,(y+1)*region.width*4),((Math.floor(index/7)*region.height+y)*width+index%7*region.width)*4);
+   // A v3 phrase may move at frame12: never impose v4 internal anchors on old banks.
+   const at=(Math.floor(12/7)*region.height*width+12%7*region.width)*4;pixels[at]=pixels[at]!^1;
+  });
+  const m=structuredClone(f.base.manifest);(m.preparation as any).speaking_version=version;(m as any).clips=m.clips.map(c=>c.id==='speaking'?f.addon.clip:c);
+  const files=motionBundleFiles(f.base).filter(v=>!['motion.json','speaking.png'].includes(v.name));files.push({name:'motion.json',bytes:strToU8(JSON.stringify(m))},f.files()[1]!);
+  const old=importMotionBundle(files,{decodePng:f.decode});assert(hasCurrentCameraMotion(old)&&hasSpeaking(old)&&!hasCurrentSpeaking(old)&&hasLookControl(old));
+  const player=createClipPlayer(old);assert(player.hasSpeaking);assert(player.trigger('talk',0));assert.equal(player.sample(.5).clipId,'speaking');assert.deepEqual(importMotionBundle(motionBundleFiles(old),{decodePng:f.decode}),old);
+  const eyes=lookCameraFixture(),oldWithEyes=attachLookCameraBundle(old,eyes.addonFiles(),f.decode),fresh=speakingAddonFixture(true),upgraded=attachSpeakingBundle(oldWithEyes,fresh.files(),f.decode);assert(hasCurrentSpeaking(upgraded));assert.deepEqual(upgraded.atlases['look-camera']!.png,oldWithEyes.atlases['look-camera']!.png);assert.deepEqual(upgraded.atlases['look-control']!.png,oldWithEyes.atlases['look-control']!.png);
+ }
 });
-test('old v2 shape addon cannot be mistaken for new v3 motion while its full bank remains supported',()=>{const f=speakingAddonFixture();(f.addon.preparation as any).speaking_version=LEGACY_SPEAKING_VERSION;let calls=0;assert.throws(()=>attachSpeakingBundle(f.base,f.files(),p=>{calls++;return f.decode(p);}),MotionBundleError);assert.equal(calls,0);});
+test('old v2 and v3 addons are not new v4 while their full banks remain supported',()=>{for(const version of [LEGACY_SPEAKING_VERSION,PREVIOUS_SPEAKING_VERSION]){const f=speakingAddonFixture();(f.addon.preparation as any).speaking_version=version;let calls=0;assert.throws(()=>attachSpeakingBundle(f.base,f.files(),p=>{calls++;return f.decode(p);}),MotionBundleError);assert.equal(calls,0);}});
+test('v4 rejects each damaged internal neutral anchor even after encoded SHA is rebound',()=>{
+ for(const index of [12,24,36]){const f=speakingAddonFixture();f.edit((pixels,width,region)=>{const at=(Math.floor(index/7)*region.height*width+index%7*region.width)*4;pixels[at]=pixels[at]!^1;});assert.throws(()=>attachSpeakingBundle(f.base,f.files(),f.decode),/閉嘴段落錨點/);}
+});
+test('v4 requires four nonempty pixel phrases and rejects an exact same-phrase copy',()=>{
+ const empty=speakingAddonFixture();empty.edit((pixels,width,region)=>{const neutral=cropPixels(empty.decode(empty.base.neutral!.png).rgba,1280,region);for(let index=13;index<24;index++)for(let y=0;y<region.height;y++)pixels.set(neutral.subarray(y*region.width*4,(y+1)*region.width*4),((Math.floor(index/7)*region.height+y)*width+index%7*region.width)*4);});assert.throws(()=>attachSpeakingBundle(empty.base,empty.files(),empty.decode),/四段短句/);
+ const repeated=speakingAddonFixture();repeated.edit((pixels,width,region)=>{const cells=Array.from({length:13},(_,index)=>{const p=new Uint8Array(region.width*region.height*4);for(let y=0;y<region.height;y++)p.set(pixels.subarray(((Math.floor(index/7)*region.height+y)*width+index%7*region.width)*4,((Math.floor(index/7)*region.height+y)*width+(index%7+1)*region.width)*4),y*region.width*4);return p;});for(let phrase=1;phrase<4;phrase++)for(let i=0;i<=12;i++){const index=phrase*12+i;for(let y=0;y<region.height;y++)pixels.set(cells[i]!.subarray(y*region.width*4,(y+1)*region.width*4),((Math.floor(index/7)*region.height+y)*width+index%7*region.width)*4);}});assert.throws(()=>attachSpeakingBundle(repeated.base,repeated.files(),repeated.decode),/相同影格序列/);
+});
