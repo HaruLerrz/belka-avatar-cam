@@ -1,3 +1,20 @@
+# Full-scene model followed by independent output framing
+
+Current focused modes:
+
+- `node tools/three-asset-ui-proof/run.mjs --execute-full-scene`: source renderer snapshot with explicit photo/model/install mocks; actual source storage, fullscene normalizer, frame editor, player, runtime crop and CCD.
+- `node tools/three-asset-ui-proof/run.mjs --execute-full-scene-dist --renderer-sha256 <SHA>`: unchanged built renderer post-model output-only consumers, seeded with the existing public16:9 bank. No photo analyzer, model inference, internal renderer hook or camera runs.
+
+On build `19b53464a381`, source run `2026-12-06T01-59-00-224Z-qoPM4F` passed23 checks. It proves both source-review stages have no crop control, preparation uses complete F/B plus full-scene metadata and no top-level crop parameter, one simulated model call precedes output framing, multiple crops do not call it again or change source bytes, and late pre-install status cannot overwrite fresh ready state. A separate hidden output consumer and the actual preview use an identical shared clock/crop/CCD pixel hash. The single preparation and component install are mocks, not neural or download evidence.
+
+Exact renderer `1d5f41718739db854a0e449f687297f63d5424ac345e6330d610d671431630f2` run `2026-12-06T02-01-02-608Z-6LTubJ` passed17 checks. Two unchanged built output consumers have identical pixels; another view changes pixels deterministically without model execution; and a legacy bank lacking the fullscene flag is not cropped a second time. The public bank is16:9, for which the new fullscene and original canonical bytes were separately verified equal by `tools/scene-view-proof`. This exact-dist output test does not claim to exercise preview UI generation or a newly inferred whole-scene bank; those are separate source-mock and actual-worker receipts.
+
+These two focused runs did not capture new screenshots. Do not relabel the historical stage-one modal as the new post-model view. Both modes remain entirely hidden and use a bounded temporary profile. The shared frozen clock is a fixture technique for byte-level comparison, not product timing behavior. No private images, neural calls, device access, foreground windows, real component installation or model/runtime copies are used.
+
+The following section describes historical two-stage wizard receipts at commit `58d249b`, before the model-before-framing change. Its old27/21 checks are retained history and are not substituted for current23/17 checks.
+
+---
+
 # Mandatory three-asset UI proof
 
 This tool tests the two-stage workflow independently of the earlier scene-framing proof. A new person must first approve one complete opaque camera scene, then import a real transparent person and an opaque empty room from that same scene. The earlier 25-check framing receipt is historical and is not acceptance of this workflow.
