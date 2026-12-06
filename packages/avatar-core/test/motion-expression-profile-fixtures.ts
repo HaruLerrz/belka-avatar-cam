@@ -14,4 +14,3 @@ export function expressionProfileFixture(level:1|2|3=3){
  const expected={bundleSha256:metadata.base_bundle_sha256,neutralSha256:metadata.base_neutral_sha256};
  return {parent,metadata,manifest,files:profileFiles,decode:f.decode,expected,bundle:()=>importMotionBundle(profileFiles,{decodePng:f.decode,expectedExpressionParent:expected})};
 }
-
