@@ -14,7 +14,7 @@ import {hasSpeaking,hasLookControl,hasCameraGaze,hasReliableBodyLean,hasForegrou
 import {hasCurrentCameraMotion} from '../../packages/avatar-core/src/motion-clips.js';
 import {importMotionBundle,attachLookControlBundle,attachSpeakingBundle,attachLookCameraBundle,motionBundleFiles,MOTION_BUNDLE_LIMITS,type MotionBundle,type DecodedMotionPng} from '../../packages/avatar-core/src/motion-bundle.js';
 import { app, BrowserWindow, ipcMain, protocol, net, dialog, nativeImage, globalShortcut, powerSaveBlocker, shell, screen } from 'electron';
-import { readFile, writeFile, mkdir, access, stat, lstat, rename, unlink } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, access, stat, lstat, rename, unlink, readdir } from 'node:fs/promises';
 import { existsSync,createReadStream } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -257,11 +257,32 @@ const validateDocument=(value:AvatarDocument):AvatarDocument=>{
  if(value.composition){const original=bytes(value.composition.original,20*1024*1024);bytes(value.composition.mask,20*1024*1024);if(createHash('sha256').update(original).digest('hex')!==value.source.source_sha256)throw new Error('照片來源已變更，請重新準備。');}
  return value;
 };
+// Only main-validated bundles and folders written/restored by this process enter this map.
+// IPC clones have new object identities, so scene/view metadata never identifies a bank.
+const persistedMotionBanks=new Map<string,Promise<string>>();
+function persistedMotionKey(bundle:MotionBundle):string{
+ const hash=createHash('sha256');for(const file of motionFiles(bundle).slice().sort((a,b)=>a.name.localeCompare(b.name))){hash.update(file.name).update('\0').update(String(file.bytes.byteLength)).update('\0').update(createHash('sha256').update(file.bytes).digest('hex')).update('\0');}return hash.digest('hex');
+}
+async function checkedAvatarDirectory(destination:string):Promise<void>{
+ for(let current=path.resolve(destination);;current=path.dirname(current)){const info=await lstat(current);if(!info.isDirectory()||info.isSymbolicLink())throw new Error('已保存的動態資料夾已變更，未覆寫原人物。');if(current===path.dirname(current))break;}
+}
+async function checkedMotionBankDirectory(folder:string,bundleFolder:string):Promise<string>{
+ if(!/^motion-[a-f0-9-]{36}$/.test(bundleFolder))throw new Error('已保存的動態資料夾名稱無效，原人物仍保留。');const destination=path.join(folder,bundleFolder);await checkedAvatarDirectory(destination);return destination;
+}
+async function verifyPersistedMotionBank(folder:string,bundleFolder:string,bundle:MotionBundle):Promise<void>{
+ const destination=await checkedMotionBankDirectory(folder,bundleFolder),files=motionFiles(bundle).slice().sort((a,b)=>a.name.localeCompare(b.name)),entries=await readdir(destination,{withFileTypes:true});
+ if(entries.length!==files.length||entries.some(entry=>!entry.isFile()||entry.isSymbolicLink())||entries.map(entry=>entry.name).sort().join('\0')!==files.map(file=>file.name).sort().join('\0'))throw new Error('已保存的動態資料夾含未知或缺少的檔案，未覆寫原人物。');
+ for(const file of files){const name=path.join(destination,file.name),before=await lstat(name);if(!before.isFile()||before.isSymbolicLink()||before.size!==file.bytes.byteLength)throw new Error('已保存的動態檔案已變更，原人物仍保留。');const actual=await readFile(name),after=await lstat(name);if(after.isSymbolicLink()||!after.isFile()||before.dev!==after.dev||before.ino!==after.ino||before.mtimeMs!==after.mtimeMs||actual.byteLength!==file.bytes.byteLength||createHash('sha256').update(actual).digest('hex')!==createHash('sha256').update(file.bytes).digest('hex'))throw new Error('已保存的動態檔案驗證不符，原人物仍保留。');}
+}
+async function persistMotionBank(folder:string,bundle:MotionBundle):Promise<string>{
+ const key=persistedMotionKey(bundle),existing=persistedMotionBanks.get(key);if(existing){const destination=await existing;await verifyPersistedMotionBank(folder,destination,bundle);return destination;}
+ const writing=(async()=>{await checkedAvatarDirectory(folder);const bundleFolder='motion-'+randomUUID(),destination=path.join(folder,bundleFolder);await mkdir(destination);await checkedMotionBankDirectory(folder,bundleFolder);for(const file of motionFiles(bundle))await writeFile(path.join(destination,file.name),file.bytes,{flag:'wx'});await verifyPersistedMotionBank(folder,bundleFolder,bundle);return bundleFolder;})();persistedMotionBanks.set(key,writing);
+ try{return await writing;}catch(error){if(persistedMotionBanks.get(key)===writing)persistedMotionBanks.delete(key);throw error;}
+}
 async function persistAvatar(document:AvatarDocument):Promise<void>{
  const folder=path.join(app.getPath('userData'),'prepared-avatar');await mkdir(folder,{recursive:true});
  if(document.kind==='clips'){
-  const bundleFolder='motion-'+randomUUID(),destination=path.join(folder,bundleFolder);await mkdir(destination);
-  for(const file of motionFiles(document.motionBundle))await writeFile(path.join(destination,file.name),file.bytes);
+  const bundleFolder=await persistMotionBank(folder,document.motionBundle);
   const meta={kind:'clips',bundleFolder,sourceLabel:document.sourceLabel,warnings:document.warnings,seed:document.seed,source:document.source,neutralAnalysis:document.neutralAnalysis,derivedFrom:document.derivedFrom,scene:document.scene};
   const pending=path.join(folder,'manifest-'+randomUUID()+'.json');await writeFile(pending,JSON.stringify(meta));const commit=manifestWrites.catch(()=>{}).then(async()=>{if(avatar===document)await rename(pending,path.join(folder,'manifest.json'));});manifestWrites=commit;await commit;return;
  }
@@ -274,12 +295,12 @@ async function restoreAvatar():Promise<AvatarDocument|null>{
   const folder=path.join(app.getPath('userData'),'prepared-avatar'),raw=await readFile(path.join(folder,'manifest.json'));if(raw.length>350000)return null;
   const meta=JSON.parse(raw.toString());
   if(meta.kind==='clips'){
-   if(typeof meta.bundleFolder!=='string'||!/^motion-[a-f0-9-]{36}$/.test(meta.bundleFolder))return null;
+   if(typeof meta.bundleFolder!=='string'||!/^motion-[a-f0-9-]{36}$/.test(meta.bundleFolder))return null;await checkedMotionBankDirectory(folder,meta.bundleFolder);
    const files=[];for(const name of ['motion.json','source.png','idle.png','nod.png','look-left.png','look-right.png','speaking.png','neutral.png','look-control.png','look-camera.png','body-background.png','body-mask.png']){
-    const file=path.join(folder,meta.bundleFolder,name);try{if((await stat(file)).size>32*1024*1024)return null;files.push({name,bytes:new Uint8Array(await readFile(file))});}catch(error){if(['speaking.png','neutral.png','look-control.png','look-camera.png','body-background.png','body-mask.png'].includes(name)&&(error as NodeJS.ErrnoException).code==='ENOENT')continue;throw error;}
+    const file=path.join(folder,meta.bundleFolder,name);try{const info=await lstat(file);if(!info.isFile()||info.isSymbolicLink()||info.size>32*1024*1024)return null;files.push({name,bytes:new Uint8Array(await readFile(file))});}catch(error){if(['speaking.png','neutral.png','look-control.png','look-camera.png','body-background.png','body-mask.png'].includes(name)&&(error as NodeJS.ErrnoException).code==='ENOENT')continue;throw error;}
    }
    const motionBundle=importMotionBundle(files,{decodePng:decodeMotionPng,expectedSource:meta.source});
-   const recovered=await restoredScene(meta.scene);return validateDocument({kind:'clips',motionBundle,source:meta.source,sourceLabel:meta.sourceLabel,warnings:recovered.warning?[...meta.warnings.slice(0,15),recovered.warning]:meta.warnings,seed:meta.seed,neutralAnalysis:meta.neutralAnalysis,...(meta.derivedFrom?{derivedFrom:meta.derivedFrom}:{}),...(recovered.scene?{scene:recovered.scene}:{})});
+   const recovered=await restoredScene(meta.scene),document=validateDocument({kind:'clips',motionBundle,source:meta.source,sourceLabel:meta.sourceLabel,warnings:recovered.warning?[...meta.warnings.slice(0,15),recovered.warning]:meta.warnings,seed:meta.seed,neutralAnalysis:meta.neutralAnalysis,...(meta.derivedFrom?{derivedFrom:meta.derivedFrom}:{}),...(recovered.scene?{scene:recovered.scene}:{})});if(document.kind==='clips'){await verifyPersistedMotionBank(folder,meta.bundleFolder,document.motionBundle);persistedMotionBanks.set(persistedMotionKey(document.motionBundle),Promise.resolve(meta.bundleFolder));}return document;
   }
   if(!Array.isArray(meta.assets)||meta.assets.length>32)return null;
   const assets:Record<string,Uint8Array>={};for(const name of meta.assets){if(!/^[a-zA-Z0-9_.-]+$/.test(name))return null;assets[name]=await readFile(path.join(folder,name));}
