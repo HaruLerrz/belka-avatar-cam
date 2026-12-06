@@ -4,6 +4,7 @@ import type { RegionId } from './asset-plan';
 import { assessSourceExpression, PhotoExpressionRepairError, type SourceExpressionAssessment } from './source-expression.js';
 import { SourcePhotoNeedsPreparationError } from './source-photo-error.js';
 import { assessSourceFraming } from './source-framing.js';
+import type {SceneContentRect} from './scene-view.js';
 export { SourcePhotoNeedsPreparationError, type SourcePhotoPreparationReason } from './source-photo-error.js';
 export { assessSourceExpression, PhotoExpressionRepairError, type SourceExpressionAssessment } from './source-expression.js';
 
@@ -13,6 +14,8 @@ export interface PhotoPreparationOptions {
   wasmRoot: string;
   /** Check the actual 16:9 neural viewport before costly segmentation or inference. */
   webcamFraming?: boolean;
+  /** Trusted full-scene content inside a letterboxed model canvas; pixel coordinates stay on the full canvas. */
+  contentRect?: SceneContentRect;
   onProgress?: (stage: string) => void;
 }
 
@@ -71,7 +74,8 @@ async function detectSourceFace(source: HTMLCanvasElement, vision: Awaited<Retur
   finally { detector.close(); }
 }
 /** Recheck cached pixels without rebuilding or replacing the saved rig, source, or generated eye patch. */
-export async function inspectPhotoExpression(source: HTMLCanvasElement, options: Pick<PhotoPreparationOptions, 'faceModelUrl' | 'wasmRoot' | 'webcamFraming'>): Promise<SourceExpressionAssessment> {
+export async function inspectPhotoExpression(source: HTMLCanvasElement, options: Pick<PhotoPreparationOptions, 'faceModelUrl' | 'wasmRoot' | 'webcamFraming' | 'contentRect'>): Promise<SourceExpressionAssessment> {
+  geometryContentWidth(source.width,source.height,options.contentRect);
   const vision = await FilesetResolver.forVisionTasks(options.wasmRoot);
   return (await detectSourceFace(source, vision, options.faceModelUrl, options.webcamFraming)).expression;
 }
@@ -143,8 +147,17 @@ function curve(values: readonly number[], t: number): number {
   return mix(values[i]!, values[i + 1]!, f - i);
 }
 
-export function landmarksToRig(landmarks: readonly NormalizedLandmark[], width: number, height: number): Rig {
+/** Relative face-size policy excludes known padding; absolute detail gates still use actual pixels. */
+function geometryContentWidth(width:number,height:number,rect?:SceneContentRect):number {
+  if(rect===undefined)return width;
+  if(!rect||typeof rect!=='object'||Array.isArray(rect)||![width,height,rect.x,rect.y,rect.width,rect.height].every(Number.isInteger)||width<1||height<1||rect.x<0||rect.y<0||rect.width<1||rect.height<1||rect.x+rect.width>width||rect.y+rect.height>height)
+    throw new Error('完整場景的有效畫布範圍無效，請重新載入來源。');
+  return rect.width;
+}
+
+export function landmarksToRig(landmarks: readonly NormalizedLandmark[], width: number, height: number, contentRect?:SceneContentRect): Rig {
   if (!Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1) throw new Error('本機照片尺寸資料不合法，請重新載入照片。');
+  const referenceWidth=geometryContentWidth(width,height,contentRect);
   assertLandmarkData(landmarks);
   const visible = [...EYE_CONTOURS.flat(), ...FACE_OVAL, 61, 291, 13, 14];
   if (visible.some(index => landmarks[index]!.x < -0.03 || landmarks[index]!.x > 1.03 || landmarks[index]!.y < -0.03 || landmarks[index]!.y > 1.03))
@@ -162,7 +175,7 @@ export function landmarksToRig(landmarks: readonly NormalizedLandmark[], width: 
   }).sort((a, b) => a.x0 - b.x0);
   const oval = FACE_OVAL.map(p), faceBox = bounds(oval, width, height);
   const [fx, fy, fw, fh] = faceBox, cx = fx + fw / 2, cy = fy + fh / 2;
-  if (fw < width * 0.12 || fh < 100) throw new SourcePhotoNeedsPreparationError('face-too-small', '照片中的臉部佔比太小；可讓自己的 AI 準備同一人物清楚、中性閉嘴、保留房間的普通鏡頭畫面，由工具處理構圖。');
+  if (fw < referenceWidth * 0.12 || fh < 100) throw new SourcePhotoNeedsPreparationError('face-too-small', '照片中的臉部佔比太小；可讓自己的 AI 準備同一人物清楚、中性閉嘴、保留房間的普通鏡頭畫面，由工具處理構圖。');
   const eyeCenters = eyes.map(e => mean(e.opening));
   const roll = Math.abs(Math.atan2(eyeCenters[1]![1] - eyeCenters[0]![1], eyeCenters[1]![0] - eyeCenters[0]![0]));
   if (roll > 0.28) throw new SourcePhotoNeedsPreparationError('head-tilt', '照片頭部傾斜較大；可讓自己的 AI 調整為自然直立、保留房間的正面畫面，不必自行轉正或修圖。');
@@ -284,11 +297,12 @@ export async function preparePhoto(source: HTMLCanvasElement, options: PhotoPrep
   const width = source.width, height = source.height;
   if (!Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1 || width > 2048 || height > 2048) throw new Error('本機照片整理尺寸不合法，請重新載入照片，不必自行縮放或生成圖片。');
   if (width < 128 || height < 128) throw new SourcePhotoNeedsPreparationError('source-resolution', '這張照片解析度不足以直接備料；可讓自己的 AI 準備清楚、同一人物、中性閉嘴、保留房間的普通鏡頭畫面，或改選較清楚的照片。');
+  geometryContentWidth(width,height,options.contentRect);
   const original = context(source).getImageData(0, 0, width, height);
   options.onProgress?.('正在定位照片中的五官…');
   const vision = await FilesetResolver.forVisionTasks(options.wasmRoot);
   const detected = await detectSourceFace(source, vision, options.faceModelUrl, options.webcamFraming);
-  const rig = landmarksToRig(detected.face, width, height);
+  const rig = landmarksToRig(detected.face, width, height,options.contentRect);
   options.onProgress?.('正在分離人物與背景…');
   const segmenter = await ImageSegmenter.createFromOptions(vision, { baseOptions: { modelAssetPath: options.segmentationModelUrl, delegate: 'CPU' }, runningMode: 'IMAGE', outputCategoryMask: false, outputConfidenceMasks: true });
   const base = new ImageData(new Uint8ClampedArray(original.data), width, height);
