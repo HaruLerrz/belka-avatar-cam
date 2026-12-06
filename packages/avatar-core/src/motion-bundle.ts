@@ -5,8 +5,8 @@ import {BUNDLE_LIMITS,extractPreparedZip,validateWorkflowSource,type NamedBytes}
 import type {SourceMetadata} from './asset-plan.js';
 
 export {motionBundleSchema};
-import {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,hasCurrentCameraMotion,hasCurrentSpeaking,hasExpression,hasCurrentExpression,EXPRESSION_VERSION,LEGACY_EXPRESSION_VERSION,EXPRESSION_AMOUNTS,EXPRESSION_IDLE_FRAMES,type ExpressionMetadata,type ExpressionLevel,hasLookControl,hasCameraGaze,hasBodyLean,hasForegroundPatches,hasReliableBodyLean,BODY_LEAN_VERSION,BODY_LAYERS_VERSION,BODY_LEAN_DECODED_BYTES,BODY_LAYERS_ADDITIONAL_DECODED_BYTES,FOREGROUND_OPAQUE_THRESHOLD,FOREGROUND_TEXTURE_VERSION,FOREGROUND_TEXTURE_STATIC_THRESHOLD,foregroundTextureStaticThreshold,needsForegroundTextureUpgrade,LOOK_CONTROL_VERSION,LOOK_CAMERA_VERSION,SPEAKING_VERSION,PREVIOUS_SPEAKING_VERSION,LEGACY_SPEAKING_VERSION,SPEAKING_NEUTRAL_FRAMES,speakingNeutralFrames,type LookControlMetadata,type LookCameraMetadata,type BodyLeanMetadata,type BodyLeanV1Metadata,type BodyLayersMetadata,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
-export {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,BASE_MOTION_CLIP_IDS,hasSpeaking,hasExpression,hasCurrentExpression,EXPRESSION_VERSION,LEGACY_EXPRESSION_VERSION,EXPRESSION_AMOUNTS,EXPRESSION_IDLE_FRAMES,type ExpressionLevel,type ExpressionMetadata,hasLookControl,hasCurrentSpeaking,hasCameraGaze,hasBodyLean,hasForegroundPatches,hasReliableBodyLean,BODY_LEAN_VERSION,BODY_LAYERS_VERSION,BODY_LEAN_DECODED_BYTES,BODY_LAYERS_ADDITIONAL_DECODED_BYTES,FOREGROUND_OPAQUE_THRESHOLD,FOREGROUND_TEXTURE_VERSION,FOREGROUND_TEXTURE_STATIC_THRESHOLD,foregroundTextureStaticThreshold,needsForegroundTextureUpgrade,LOOK_CONTROL_VERSION,LOOK_CAMERA_VERSION,SPEAKING_VERSION,PREVIOUS_SPEAKING_VERSION,LEGACY_SPEAKING_VERSION,SPEAKING_NEUTRAL_FRAMES,speakingNeutralFrames,LOOK_CONTROL_GRID,type LookControlMetadata,type LookCameraMetadata,type BodyLeanMetadata,type BodyLeanV1Metadata,type BodyLayersMetadata,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
+import {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,hasCurrentCameraMotion,hasCurrentSpeaking,hasExpression,hasCurrentExpression,hasExpressionProfile,EXPRESSION_PROFILE_VERSION,type ExpressionProfileMetadata,EXPRESSION_VERSION,LEGACY_EXPRESSION_VERSION,EXPRESSION_AMOUNTS,EXPRESSION_IDLE_FRAMES,type ExpressionMetadata,type ExpressionLevel,hasLookControl,hasCameraGaze,hasBodyLean,hasForegroundPatches,hasReliableBodyLean,BODY_LEAN_VERSION,BODY_LAYERS_VERSION,BODY_LEAN_DECODED_BYTES,BODY_LAYERS_ADDITIONAL_DECODED_BYTES,FOREGROUND_OPAQUE_THRESHOLD,FOREGROUND_TEXTURE_VERSION,FOREGROUND_TEXTURE_STATIC_THRESHOLD,foregroundTextureStaticThreshold,needsForegroundTextureUpgrade,LOOK_CONTROL_VERSION,LOOK_CAMERA_VERSION,SPEAKING_VERSION,PREVIOUS_SPEAKING_VERSION,LEGACY_SPEAKING_VERSION,SPEAKING_NEUTRAL_FRAMES,speakingNeutralFrames,type LookControlMetadata,type LookCameraMetadata,type BodyLeanMetadata,type BodyLeanV1Metadata,type BodyLayersMetadata,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
+export {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,BASE_MOTION_CLIP_IDS,hasSpeaking,hasExpression,hasCurrentExpression,hasExpressionProfile,EXPRESSION_PROFILE_VERSION,type ExpressionProfileMetadata,EXPRESSION_VERSION,LEGACY_EXPRESSION_VERSION,EXPRESSION_AMOUNTS,EXPRESSION_IDLE_FRAMES,type ExpressionLevel,type ExpressionMetadata,hasLookControl,hasCurrentSpeaking,hasCameraGaze,hasBodyLean,hasForegroundPatches,hasReliableBodyLean,BODY_LEAN_VERSION,BODY_LAYERS_VERSION,BODY_LEAN_DECODED_BYTES,BODY_LAYERS_ADDITIONAL_DECODED_BYTES,FOREGROUND_OPAQUE_THRESHOLD,FOREGROUND_TEXTURE_VERSION,FOREGROUND_TEXTURE_STATIC_THRESHOLD,foregroundTextureStaticThreshold,needsForegroundTextureUpgrade,LOOK_CONTROL_VERSION,LOOK_CAMERA_VERSION,SPEAKING_VERSION,PREVIOUS_SPEAKING_VERSION,LEGACY_SPEAKING_VERSION,SPEAKING_NEUTRAL_FRAMES,speakingNeutralFrames,LOOK_CONTROL_GRID,type LookControlMetadata,type LookCameraMetadata,type BodyLeanMetadata,type BodyLeanV1Metadata,type BodyLayersMetadata,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
 type ClipValues<T>=Record<RequiredMotionClipId,T>&Partial<Record<'speaking'|'look-control'|'look-camera'|'expression',T>>;
 export interface MotionRegion {readonly x:number;readonly y:number;readonly width:number;readonly height:number}
 export interface MotionNativeComposition {
@@ -27,7 +27,7 @@ export interface MotionManifest {
  readonly look_camera?:LookCameraMetadata;
  readonly expression?:ExpressionMetadata;
  readonly body_lean?:BodyLeanMetadata;
- readonly preparation:{readonly engine:'LivePortrait';readonly source_revision:string;readonly model_manifest_sha256:string;readonly recipe_version:string;readonly look_control_version?:typeof LOOK_CONTROL_VERSION;readonly speaking_version?:typeof SPEAKING_VERSION|typeof PREVIOUS_SPEAKING_VERSION|typeof LEGACY_SPEAKING_VERSION;readonly look_gaze_version?:typeof LOOK_CAMERA_VERSION;readonly expression_version?:typeof EXPRESSION_VERSION|typeof LEGACY_EXPRESSION_VERSION;readonly foreground_texture_version?:typeof FOREGROUND_TEXTURE_VERSION};
+ readonly preparation:{readonly engine:'LivePortrait';readonly source_revision:string;readonly model_manifest_sha256:string;readonly recipe_version:string;readonly look_control_version?:typeof LOOK_CONTROL_VERSION;readonly speaking_version?:typeof SPEAKING_VERSION|typeof PREVIOUS_SPEAKING_VERSION|typeof LEGACY_SPEAKING_VERSION;readonly look_gaze_version?:typeof LOOK_CAMERA_VERSION;readonly expression_version?:typeof EXPRESSION_VERSION|typeof LEGACY_EXPRESSION_VERSION;readonly foreground_texture_version?:typeof FOREGROUND_TEXTURE_VERSION;readonly expression_profile?:ExpressionProfileMetadata};
  readonly clips:readonly MotionClipManifest[];
 }
 export interface DecodedMotionPng {readonly width:number;readonly height:number;readonly rgba:Uint8Array}
@@ -46,6 +46,8 @@ export interface MotionBundleImportOptions {
  /** Actual decoding, RGBA8 top-down row-major. Convert native BGRA before returning. */
  readonly decodePng:(png:Uint8Array)=>DecodedMotionPng;
  readonly expectedSource?:SourceMetadata;
+ /** Trusted original-family identity, checked before image allocation. */
+ readonly expectedExpressionParent?:{readonly bundleSha256:string;readonly neutralSha256:string};
 }
 export const MOTION_BUNDLE_LIMITS={...BUNDLE_LIMITS,files:12,decodedBytes:96*1024*1024,clipFrames:240,clipSeconds:20} as const;
 export class MotionBundleError extends Error {constructor(message:string){super(message);this.name='MotionBundleError';}}
@@ -94,6 +96,9 @@ export function importMotionBundle(input:readonly NamedBytes[],options:MotionBun
  let value:unknown;try{value=JSON.parse(textDecoder.decode(json));}catch{return fail('motion.json 無法解析。');}
  if(!validate(value))fail('動態 manifest 格式不符：'+(validate.errors?.[0]?.instancePath||'/')+' '+(validate.errors?.[0]?.message||''));
  const manifest=value as MotionManifest;
+ if(manifest.preparation.expression_profile!==undefined&&!hasExpressionProfile({manifest}))fail('全動作表情必須完整包含七段原生動態、同一表情版本與新版說話，不能混入待機表情圖集。');
+ if(options.expectedExpressionParent){const expected=options.expectedExpressionParent,p=manifest.preparation.expression_profile;if(!/^[a-f0-9]{64}$/.test(expected.bundleSha256)||!/^[a-f0-9]{64}$/.test(expected.neutralSha256)||!p||p.base_bundle_sha256!==expected.bundleSha256||p.base_neutral_sha256!==expected.neutralSha256)fail('全動作表情與原人物來源或中性錨點不符。');}
+
  const native=manifest.composition,foreground=native?.mode==='foreground-patches-v2',body=manifest.body_lean,staticThreshold=foregroundTextureStaticThreshold(manifest);
  const hasLookMetadata=manifest.look_control!==undefined||manifest.preparation.look_control_version!==undefined||manifest.clips.some(c=>c.id==='look-control');
  if(hasLookMetadata&&!hasLookControl({manifest}))fail('視線控制必須完整包含原生 v5、固定控制格、版本及第六段 16 格圖集。');
@@ -231,13 +236,18 @@ export function motionBundleFiles(bundle:MotionBundle):NamedBytes[]{
  return files;
 }
 
+/** Exact persistedMotionKey contract: sorted flat names and hashes, not just manifest SHA. */
+export function motionBundleDigest(bundle:MotionBundle):string {
+ const digest=createHash('sha256');for(const file of motionBundleFiles(bundle).sort((a,b)=>a.name.localeCompare(b.name))){digest.update(file.name).update('\0').update(String(file.bytes.byteLength)).update('\0').update(createHash('sha256').update(file.bytes).digest('hex')).update('\0');}return digest.digest('hex');
+}
+
 export interface LookControlAddonManifest {
  readonly schema_version:'1.0.0';readonly kind:'belka-look-control-addon';readonly source:SourceMetadata;
  readonly frame:{readonly width:1280;readonly height:720};readonly neutral_frame_sha256:string;
- readonly preparation:Omit<MotionManifest['preparation'],'foreground_texture_version'|'expression_version'>&{readonly recipe_version:'lp-native-camera-v5';readonly look_control_version:typeof LOOK_CONTROL_VERSION};
+ readonly preparation:Omit<MotionManifest['preparation'],'foreground_texture_version'|'expression_version'|'expression_profile'>&{readonly recipe_version:'lp-native-camera-v5';readonly look_control_version:typeof LOOK_CONTROL_VERSION};
  readonly clip:MotionClipManifest;readonly look_control:LookControlMetadata;
 }
-const {foreground_texture_version:_foregroundTextureVersion,expression_version:_expressionVersion,...lookAddonPreparationProperties}=motionBundleSchema.properties.preparation.properties;
+const {foreground_texture_version:_foregroundTextureVersion,expression_version:_expressionVersion,expression_profile:_expressionProfile,...lookAddonPreparationProperties}=motionBundleSchema.properties.preparation.properties;
 const validateLookAddon=new Ajv2020({strict:true,allErrors:true,ownProperties:true}).compile<LookControlAddonManifest>({
  $schema:motionBundleSchema.$schema,type:'object',additionalProperties:false,
  required:['schema_version','kind','source','frame','neutral_frame_sha256','preparation','clip','look_control'],
@@ -254,6 +264,7 @@ const validateLookAddon=new Ajv2020({strict:true,allErrors:true,ownProperties:tr
  * Decoded/encoded budgets and endpoint crop hashes are never relaxed for an addon.
  */
 export function attachLookControlBundle(base:MotionBundle,input:readonly NamedBytes[],decodePng:MotionBundleImportOptions['decodePng']):MotionBundle {
+ if(hasExpressionProfile(base))fail('全動作表情需整套更新，不能混入原照的局部補件。');
  if(!hasCurrentCameraMotion(base)||!base.neutral||!base.manifest.composition||hasLookControl(base)||base.manifest.clips.length!==5)fail('請先準備完整的原生 v5 人物；視線控制只可附加一次。');
  if(!Array.isArray(input)||input.length!==2)fail('視線控制附加包必須恰含 look-control.json 與 look-control.png。');
  const files=new Map<string,Uint8Array>();
@@ -296,6 +307,7 @@ const validateSpeakingAddon=new Ajv2020({strict:true,allErrors:true,ownPropertie
  * Existing v5 banks stay playable without this optional speech revision.
  */
 export function attachSpeakingBundle(base:MotionBundle,input:readonly NamedBytes[],decodePng:MotionBundleImportOptions['decodePng']):MotionBundle {
+ if(hasExpressionProfile(base))fail('全動作表情需整套更新，不能混入原照的局部補件。');
  if(!hasCurrentCameraMotion(base)||!base.neutral||!base.manifest.composition)fail('請先準備完整的原生 v5 人物，再更新說話動態。');
  if(!Array.isArray(input)||input.length!==2)fail('說話附加包必須恰含 speaking.json 與 speaking.png。');
  const files=new Map<string,Uint8Array>();let total=0;
@@ -337,6 +349,7 @@ const validateLookCameraAddon=new Ajv2020({strict:true,allErrors:true,ownPropert
  * This does not generate eye pixels, retarget a face, or imply naturalness acceptance.
  */
 export function attachLookCameraBundle(base:MotionBundle,input:readonly NamedBytes[],decodePng:MotionBundleImportOptions['decodePng']):MotionBundle {
+ if(hasExpressionProfile(base))fail('全動作表情需整套更新，不能混入原照的局部補件。');
  if(!hasCurrentCameraMotion(base)||!hasLookControl(base)||!base.neutral||!base.manifest.composition||hasCameraGaze(base))fail('請先準備完整原生 v5 方向圖集；看鏡頭眼神只可附加一次。');
  if(!Array.isArray(input)||input.length!==2)fail('看鏡頭眼神附加包必須恰含 look-camera.json 與 look-camera.png。');
  const files=new Map<string,Uint8Array>();let total=0;
@@ -409,6 +422,7 @@ const validateExpressionAddon=new Ajv2020({strict:true,allErrors:true,ownPropert
  * Existing v5 banks stay playable without this optional expression lookup.
  */
 export function attachExpressionBundle(base:MotionBundle,input:readonly NamedBytes[],decodePng:MotionBundleImportOptions['decodePng']):MotionBundle {
+ if(hasExpressionProfile(base))fail('全動作表情需整套更新，不能混入原照的局部補件。');
  if(!hasCurrentCameraMotion(base)||!base.neutral||!base.manifest.composition)fail('請先準備完整的原生 v5 人物，再更新待機表情動態。');
  if(!Array.isArray(input)||input.length!==2)fail('待機表情附加包必須恰含 expression.json 與 expression.png。');
  const files=new Map<string,Uint8Array>();let total=0;

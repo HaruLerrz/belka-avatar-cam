@@ -46,6 +46,18 @@ class NativeMotionTests(unittest.TestCase):
    atlas.putpixel((5,1),(1,2,3,255));atlas.save(file)
    with self.assertRaisesRegex(ValueError,'blink row'):w.load_base_expression(root,file,w.sha(file),list(region.values()),idle,region,4,neutral,m)
    with self.assertRaisesRegex(ValueError,'inside'):w.load_base_expression(root,file,w.sha(file),[0,0,4,4],idle,region,4,neutral,m)
+ def test_baked_profile_adds_shared_lip_components_once_without_loosening_idle_mix_guards(self):
+  class Delta(dict):
+   def __getitem__(self,key):return self.get(key,0.)
+  for level,bias in [(1,.25),(2,.60),(3,-.30)]:self.assertEqual(m.expression_profile_bias(level),bias)
+  for bad in (0,4,True,.5):
+   with self.assertRaises(ValueError):m.expression_profile_bias(bad)
+  p=m.zero();p['lipExpressionDelta18']=[.002]*18;d=Delta();w.apply_lip_expression(d,p);w.apply_profile_expression(d,p,-.3);self.assertAlmostEqual(d[0,14,1],.008);self.assertAlmostEqual(d[0,17,2],.0011)
+  head=m.look_control_controls(10);d=Delta();w.apply_profile_expression(d,head,-.3);self.assertAlmostEqual(d[0,14,1],.006)
+  explicit=dict(head,smile=-.3)
+  with self.assertRaises(ValueError):w.apply_smile_expression(Delta(),explicit)
+  for bias,control,target in [(.1,m.zero(),None),(-.31,m.zero(),None),(-.3,dict(m.zero(),lipPursing=1),None),(-.3,dict(m.zero(),smile=.25),None),(-.3,m.zero(),.10)]:
+   with self.assertRaises(ValueError):w.apply_profile_expression(Delta(),control,bias,target)
  def test_progress_wire_survives_legacy_windows_stdout_encoding(self):
   expected='輕量製作使用 相容顯示卡（NVIDIA GeForce RTX 2080 Super with Max-Q Design）／顯示器™ 🖥'
   buffer=io.BytesIO();stream=io.TextIOWrapper(buffer,encoding='cp950',errors='strict')

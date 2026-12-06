@@ -60,6 +60,13 @@ class LightTests(unittest.TestCase):
   good=types.SimpleNamespace(get_inputs=lambda:nodes("eye"),get_outputs=lambda:nodes("eye",True));L.LightRenderer._validate_session("eye",good)
   for bad in (types.SimpleNamespace(name="features",type="tensor(float16)",shape=[1,66]),types.SimpleNamespace(name="features",type="tensor(float)",shape=["N",66]),types.SimpleNamespace(name="other",type="tensor(float)",shape=[1,66])):
    with self.assertRaisesRegex(ValueError,"interface"):L.LightRenderer._validate_session("eye",types.SimpleNamespace(get_inputs=lambda:[bad],get_outputs=lambda:nodes("eye",True)))
+ def test_baked_profile_channel_combines_speech_and_smile_before_one_decode(self):
+  import numpy as np
+  source=np.zeros((1,21,3),np.float32);p={'lipExpressionDelta18':[.002]*18};delta=L.apply_lip_expression(source.copy(),p);L.apply_profile_expression(delta,p,-.3);self.assertAlmostEqual(float(delta[0,14,1]),.008,places=7);self.assertAlmostEqual(float(delta[0,17,2]),.0011,places=7);self.assertTrue(np.all(source==0))
+  head={'yawDegrees':3,'pitchDegrees':2,'eyeballX':-14};L.validate_controls(head,None,.005);L.apply_profile_expression(source.copy(),head,-.3)
+  with self.assertRaises(ValueError):L.apply_smile_expression(source.copy(),dict(head,smile=-.3))
+  for control,bias,target in [({},-.31,None),({'lipPouting':.01},-.3,None),({'smile':-.3},-.3,None),({},-.3,.10)]:
+   with self.assertRaises(ValueError):L.apply_profile_expression(source.copy(),control,bias,target)
  def test_bounded_local_controls_reject_nonfinite_expression_and_mouth_head_mix(self):
   L.validate_controls({"smile":-.3,"eyeClosure":.7},None,.005);L.validate_controls({"smile":.6,"eyeClosure":.7},None,.005);L.validate_controls({"eyeClosure":.7},None,.005);L.validate_controls({},.10,.005)
   for p,target in (({"eyeClosure":1.1},None),({"yawDegrees":3.1},None),({"pitchDegrees":float("nan")},None),({"eyeballY":.01},None),({"smile":-.301},None),({"smile":.601},None),({"wink":True},None),({},.201),({},.001),({"smile":.25},.10),({"eyeClosure":.25},.10),({"yawDegrees":1},.10)):

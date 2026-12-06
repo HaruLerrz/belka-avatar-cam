@@ -134,6 +134,9 @@
             "lp-expression-v1",
             "lp-expression-v2"
           ]
+        },
+        "expression_profile": {
+          "$ref": "#/$defs/expressionProfile"
         }
       }
     },
@@ -582,6 +585,34 @@
               "const": 720
             }
           }
+        }
+      }
+    },
+    "expressionProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "level",
+        "base_bundle_sha256",
+        "base_neutral_sha256"
+      ],
+      "properties": {
+        "version": {
+          "const": "lp-expression-profile-v1"
+        },
+        "level": {
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        },
+        "base_bundle_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "base_neutral_sha256": {
+          "$ref": "#/$defs/sha256"
         }
       }
     }

@@ -1,5 +1,6 @@
+import {png as alternatePng} from './motion-bundle-fixtures.js';
 import {test} from 'node:test';
-import {SPEAKING_VERSION,FOREGROUND_TEXTURE_VERSION,EXPRESSION_IDLE_FRAMES} from '../src/motion-clips.js';
+import {SPEAKING_VERSION,FOREGROUND_TEXTURE_VERSION,EXPRESSION_PROFILE_VERSION,hasExpressionProfile,EXPRESSION_IDLE_FRAMES} from '../src/motion-clips.js';
 import {zipSync} from 'fflate';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -7,7 +8,7 @@ import {lookCameraFixture} from './motion-look-camera-fixtures.js';
 import {expressionAddonFixture} from './motion-expression-fixtures.js';
 import {decodeRgbaPng,encodeRgbaPng,compositeForegroundRgba} from '../src/rgba-png.js';
 import {createLayeredMotionBundle,foregroundTextureGate,createOpaqueMotionReference,convertForegroundAddon} from '../src/layered-motion.js';
-import {importMotionBundle,motionBundleFiles,attachSpeakingBundle,attachExpressionBundle,type MotionBundle,type MotionManifest} from '../src/motion-bundle.js';
+import {importMotionBundle,motionBundleFiles,motionBundleDigest,attachSpeakingBundle,attachExpressionBundle,type MotionBundle,type MotionManifest} from '../src/motion-bundle.js';
 const hash=(b:Uint8Array)=>createHash('sha256').update(b).digest('hex'),W=1280,H=720;
 const codecs={decodePng:decodeRgbaPng,encodePng:encodeRgbaPng};
 let fixture:ReturnType<typeof make>|undefined,result:MotionBundle|undefined;
@@ -119,4 +120,15 @@ test('v1 expression upgrade preserves all twelve trusted FG cells and converts o
  // Reusing old pixels cannot hide a mismatched worker result: reject before copying.
  nextFixture.edit((pixels,width)=>{const at=((region.height+y)*width+x)*4;pixels[at+1]=pixels[at+1]!^1;});
  assert.throws(()=>convertForegroundAddon(base,nextFixture.files(),codecs));
+});
+
+
+test('whole-motion profile FG conversion keeps immutable source layers and parent identity while rebinding all anchors',()=>{
+ const original=merged(),raw=get().base,profile={version:EXPRESSION_PROFILE_VERSION,level:3 as const,base_bundle_sha256:motionBundleDigest(original),base_neutral_sha256:original.manifest.neutral_frame_sha256},manifest={...raw.manifest,preparation:{...raw.manifest.preparation,expression_profile:profile}},tagged=importMotionBundle(motionBundleFiles(raw).map(file=>file.name==='motion.json'?{name:file.name,bytes:new TextEncoder().encode(JSON.stringify(manifest))}:file),{decodePng:decodeRgbaPng}),next=createLayeredMotionBundle(tagged,get().layers,codecs);
+ assert(hasExpressionProfile(next,3));assert.deepEqual(next.manifest.preparation.expression_profile,profile);assert.deepEqual(next.sourcePng,original.sourcePng);assert.deepEqual(next.bodyLean!.background.png,original.bodyLean!.background.png);assert.equal(next.bodyLean!.version,'body-layers-v2');assert.equal(next.manifest.look_camera!.base_look_sha256,next.manifest.clips.find(c=>c.id==='look-control')!.sha256);
+ const reference=createOpaqueMotionReference(next,codecs);assert.deepEqual(reference.manifest.preparation.expression_profile,profile);assert.equal(reference.manifest.preparation.foreground_texture_version,undefined);assert.deepEqual(importMotionBundle(motionBundleFiles(next),{decodePng:decodeRgbaPng,expectedExpressionParent:{bundleSha256:profile.base_bundle_sha256,neutralSha256:profile.base_neutral_sha256}}).neutral!.png,next.neutral!.png);assert.throws(()=>convertForegroundAddon(next,[],codecs),/完整動作/);assert.ok(next.stats.decodedBytes<=96*1024*1024);
+});
+
+test('full profile conversion preserves the verified background PNG bytes, including a different lossless encoding',()=>{
+ const f=get(),backgroundPng=alternatePng(W,H,f.B);assert.notEqual(hash(backgroundPng),hash(f.layers.backgroundPng));const converted=createLayeredMotionBundle(f.base,{...f.layers,backgroundPng},codecs);assert.deepEqual(converted.bodyLean!.background.png,backgroundPng);assert.deepEqual(decodeRgbaPng(converted.bodyLean!.background.png).rgba,f.B);
 });

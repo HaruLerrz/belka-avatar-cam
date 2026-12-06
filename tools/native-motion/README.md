@@ -56,3 +56,12 @@ The player uses the selected row only while idle, including its matching blink s
 
 
 Optional v1 reuse flags are `--base-expression <PNG> --base-expression-sha256 <SHA> --base-expression-region x y width height`, all present or all absent. The v1 input must be opaque4x3, within the trusted idle ROI; its original row must exactly match the bound idle crops. Reuse keeps the expression ROI unchanged and copies all first12cells in RGBA order, then appends four negative-smile/blink cells. The sidecar remains the same eight fields; reuse provenance is retained in evidence, not a user-authored manifest field.
+
+
+## Full baked expression profile
+
+`--phase profile --expression-profile-level 1|2|3 --base-bundle-sha256 <key> --base-neutral-sha256 <RGBA-SHA>` creates one complete7-clip bank with fixed biases+.25/+.60/-.30. It requires `--with-look-control --with-look-camera`, a neural neutral anchor, and the existing foreground decoded reserve. Parent keys are the app's canonical immutable bundle digest and full neutral RGBA hash, not a user-entered path. No old neutral PNG is accepted for this phase.
+
+The profile bias is an independent trusted channel. It is added to the same source expression clone as bounded18D lip motion before one stitching/warping/decoding pass; their shared keypoints intentionally sum. Legacy explicit-smile mix guards remain, and scalar lip retargeting/pouting/pursing are incompatible with a baked profile. Neutral, blink, manual head, speech and camera-facing eye frames all use the same bias; local eye/mouth composites use the new biased neutral, and gaze overlays use its biased head cells. Closed anchors are exact copies of that neutral.
+
+The source remains the original opaque composite. The output has normal7clips and no idle-expression atlas, with `preparation.expression_profile={version:'lp-expression-profile-v1',level,base_bundle_sha256,base_neutral_sha256}`. Main validates source/model/recipe/parent binding before converting once from the original true foreground/background; it does not infer raw neural frames from clipped old FG. Each bank retains the96MiB decoded/32MiB ZIP limits. Runtime bank selection and family persistence are separate app responsibilities; this worker never switches an installed avatar or opens a camera.

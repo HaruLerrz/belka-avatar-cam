@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { lstat, mkdir, mkdtemp, readFile, readdir, realpath, rm, stat, writeFile } from 'node:fs/promises';
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { StringDecoder } from 'node:string_decoder';
-import type { NamedBytes } from '../../packages/avatar-core/src/prepared-bundle.js';
+import {extractPreparedZip,type NamedBytes} from '../../packages/avatar-core/src/prepared-bundle.js';
 
 export interface MotionPreparationConfig {
   /** Trusted main-process paths only. Never accept these from renderer IPC. */
@@ -12,6 +12,8 @@ export interface MotionPreparationConfig {
   device?: 'auto' | 'cpu' | 'cuda' | 'directml'; engine?: 'torch'|'onnx'; timeoutMs?: number;
   /** App-bound native patch generator; fixed core remains in the installed runtime. */
   nativeCamera?: boolean; coreRoot?: string;decodedReserveBytes?:0|3686400;withLookControl?:boolean;withLookCamera?:boolean;lookControlAddon?:boolean;lookCameraAddon?:boolean;speakingAddon?:boolean;expressionAddon?:boolean;
+  /** Trusted immutable base-family binding, not an idle atlas addon. */
+  expressionProfile?:{readonly level:1|2|3;readonly baseBundleSha256:string;readonly baseNeutralSha256:string};
   /** Development fixtures only. Normal users retain the finished avatar, not per-frame work folders. */
   keepJobFiles?: boolean;
 }
@@ -107,6 +109,15 @@ function inspectWorkerZip(bytes: Uint8Array, nativeCamera=false,withLookControl=
   if (offset !== end) bad();
   ranges.sort((a,b) => a[0] - b[0]); if (ranges.some((range,index) => index > 0 && ranges[index - 1]![1] > range[0])) bad();
 }
+function inspectProfileBinding(bytes:Uint8Array,profile:NonNullable<MotionPreparationConfig['expressionProfile']>,source:{sourceId:string;sourceSha256:string;width:number;height:number},modelSha:string):void {
+ const bad=():never=>{throw new MotionPreparationError('invalid-output','表情人物與原始照片、模型或父人物綁定不符；原人物保留。');};
+ const fields=(v:unknown):Record<string,unknown>|undefined=>v!==null&&typeof v==='object'&&!Array.isArray(v)?v as Record<string,unknown>:undefined;
+ let value:unknown;try{const files=extractPreparedZip(bytes),json=files.find(f=>f.name==='motion.json');if(!json||json.bytes.byteLength>256*1024)bad();value=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(json!.bytes));}catch{return bad();}
+ const m=fields(value),s=fields(m?.source),c=fields(s?.canonical),p=fields(m?.preparation),binding=fields(p?.expression_profile),frame=fields(m?.frame),clips=m?.clips;
+ if(m?.kind!=='belka-motion-bundle'||m.schema_version!=='1.0.0'||s?.source_id!==source.sourceId||s.source_sha256!==source.sourceSha256||c?.width!==source.width||c.height!==source.height||frame?.width!==1280||frame.height!==720||p?.engine!=='LivePortrait'||p.source_revision!=='9b294b3d0536135442ea73cb01e6cb3ca7029dd3'||p.model_manifest_sha256!==modelSha||p.recipe_version!=='lp-native-camera-v5'||!binding||Object.keys(binding).sort().join(',')!=='base_bundle_sha256,base_neutral_sha256,level,version'||binding.version!=='lp-expression-profile-v1'||binding.level!==profile.level||binding.base_bundle_sha256!==profile.baseBundleSha256||binding.base_neutral_sha256!==profile.baseNeutralSha256||p.expression_version!==undefined||m.expression!==undefined||!Array.isArray(clips)||clips.length!==7)bad();
+ const ids=(clips as unknown[]).map(c=>fields(c)?.id);if(new Set(ids).size!==7||['idle','nod','look-left','look-right','speaking','look-control','look-camera'].some(id=>!ids.includes(id)))bad();
+}
+
 async function removeOwnedJob(root:string,folder:string):Promise<void>{
  const base=await realpath(root),actual=await realpath(folder);if(actual!==resolve(folder)||!inside(base,actual)||!basename(actual).startsWith('motion-job-'))throw new Error('Unsafe motion job cleanup path');
  const pending=[actual];let count=0;while(pending.length){const parent=pending.pop()!;const info=await lstat(parent);if(info.isSymbolicLink())throw new Error('Motion cleanup refuses reparse paths');for(const child of await readdir(parent)){const target=join(parent,child);if(!inside(actual,target)||++count>50000)throw new Error('Motion cleanup bounds exceeded');const stat=await lstat(target);if(stat.isSymbolicLink())throw new Error('Motion cleanup refuses reparse paths');if(stat.isDirectory())pending.push(target);else if(!stat.isFile())throw new Error('Unknown motion cleanup entry');}}
@@ -126,6 +137,10 @@ export function createMotionPreparation(config: MotionPreparationConfig): Motion
   if(config.withLookCamera&&!config.withLookControl)throw new Error('視線素材需要對應的方向素材。');
   if([config.lookControlAddon,config.lookCameraAddon,config.speakingAddon,config.expressionAddon].filter(Boolean).length>1)throw new Error('一次只能更新一種人物動態。');
   if(config.decodedReserveBytes!==undefined&&![0,3686400].includes(config.decodedReserveBytes))throw new Error('本機動作解碼預留設定無效。');
+  const requestedProfile=config.expressionProfile;
+  if(requestedProfile!==undefined&&(!requestedProfile||typeof requestedProfile!=='object'||Array.isArray(requestedProfile)))throw new Error('完整表情人物設定無效。');
+  if(requestedProfile&&(Object.keys(requestedProfile).sort().join(',')!=='baseBundleSha256,baseNeutralSha256,level'||![1,2,3].includes(requestedProfile.level)||!(/^[a-f0-9]{64}$/).test(requestedProfile.baseBundleSha256)||!(/^[a-f0-9]{64}$/).test(requestedProfile.baseNeutralSha256)||!config.nativeCamera||!config.withLookControl||!config.withLookCamera||config.decodedReserveBytes!==3686400||[config.lookControlAddon,config.lookCameraAddon,config.speakingAddon,config.expressionAddon].some(Boolean)))throw new Error('完整表情人物必須綁定原人物、固定level、七段動作與分層容量。');
+  const profile=requestedProfile?Object.freeze({...requestedProfile}):undefined;
   const timeoutMs = config.timeoutMs ?? MAX_DURATION, device = config.device ?? 'auto';
   if (!Number.isInteger(timeoutMs) || timeoutMs < 100 || timeoutMs > MAX_DURATION || !['auto','cpu','cuda','directml'].includes(device)) throw new Error('本機備料設定無效。');
   const required = [paths.pythonPath, paths.scriptPath, paths.sourceReceipt, paths.modelsReceipt,
@@ -159,6 +174,7 @@ export function createMotionPreparation(config: MotionPreparationConfig): Motion
     async prepare(input): Promise<NamedBytes[]> {
       if (current) throw new MotionPreparationError('busy', '已有一項動作備料正在進行，請等待或取消後重試。');
       if (input.signal?.aborted) throw new MotionPreparationError('cancelled', '動作備料已取消，原照片與既有素材均已保留。');
+      if(profile&&(input.baseNeutral!==undefined||input.baseIdle!==undefined||input.baseLookControl!==undefined||input.baseExpression!==undefined))throw new MotionPreparationError('invalid-input','完整表情人物必須重新生成同偏置中性影格，不接受舊中性PNG。');
       const snapshot = inputSnapshot(input);
       let baseNeutral:{png:Uint8Array;rgbaSha256:string}|undefined;
       if(config.lookControlAddon||config.lookCameraAddon||config.speakingAddon||config.expressionAddon){const b=input.baseNeutral;if(!config.nativeCamera||!b||!(b.png instanceof Uint8Array)||b.png.byteLength<33||b.png.byteLength>8*1024*1024||!(/^[a-f0-9]{64}$/).test(b.rgbaSha256))invalidInput();const header=Buffer.from(b.png);if(!header.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))||header.readUInt32BE(16)!==1280||header.readUInt32BE(20)!==720)invalidInput();baseNeutral={png:b.png.slice(),rgbaSha256:b.rgbaSha256};}
@@ -181,10 +197,11 @@ export function createMotionPreparation(config: MotionPreparationConfig): Motion
       input.signal?.addEventListener('abort', abort, { once: true });
       if (input.signal?.aborted) abort();
       const deadline = setTimeout(() => stop(job, new MotionPreparationError('timeout', '本機動作備料已超過時間限制，已停止程序；原照片與既有素材均已保留。')), timeoutMs);
-      let ownedFolder:string|undefined,ownedRoot:string|undefined;
+      let ownedFolder:string|undefined,ownedRoot:string|undefined,profileModelSha:string|undefined;
       try {
         const presence = await available(); check(job);
         if (!presence.available) throw new MotionPreparationError('unavailable', presence.reason!);
+        if(profile){const before=await lstat(paths.modelsReceipt);check(job);if(!before.isFile()||before.isSymbolicLink()||before.size<1||before.size>1024*1024)throw new MotionPreparationError('unavailable','模型收據無效，原人物保留。');const receipt=await readFile(paths.modelsReceipt);check(job);const after=await lstat(paths.modelsReceipt);check(job);if(receipt.byteLength!==before.size||before.dev!==after.dev||before.ino!==after.ino||before.mtimeMs!==after.mtimeMs||before.size!==after.size)throw new MotionPreparationError('unavailable','模型收據已變更，請重新檢查元件。');profileModelSha=createHash('sha256').update(receipt).digest('hex');}
         await mkdir(paths.workRoot, { recursive: true }); check(job);
         const root = await realpath(paths.workRoot), folder = await mkdtemp(join(root, 'motion-job-'));ownedRoot=root;ownedFolder=folder;check(job);
         const inputRoot = join(folder, 'input'), outputRoot = join(folder, 'output');
@@ -198,7 +215,7 @@ export function createMotionPreparation(config: MotionPreparationConfig): Motion
         check(job);
         const env: NodeJS.ProcessEnv = { ...process.env, PYTHONNOUSERSITE: '1', PYTHONUTF8: '1', PYTHONUNBUFFERED: '1', PYTHONDONTWRITEBYTECODE: '1', MPLBACKEND: 'Agg' };
         for (const key of ['PYTHONPATH','PYTHONHOME','PYTHONSTARTUP','PYTHONINSPECT','PYTHONBREAKPOINT']) delete env[key];
-        const child = spawn(paths.pythonPath, [...(config.nativeCamera?['-I','-B','-X','utf8']:[]),'-u', paths.scriptPath,...(baseNeutral?['--phase',config.expressionAddon?'expression':config.speakingAddon?'speaking':config.lookCameraAddon?'look-camera':'look-control','--base-neutral',join(inputRoot,'base-neutral.png'),'--base-neutral-rgba-sha256',baseNeutral.rgbaSha256]:config.withLookControl?['--with-look-control']:[]), ...(baseIdle?['--base-idle',join(inputRoot,'base-idle.png'),'--base-idle-sha256',baseIdle.sha256,'--base-idle-region',...['x','y','width','height'].map(k=>String(baseIdle!.region[k as keyof typeof baseIdle.region])),'--base-idle-columns',String(baseIdle.columns),'--available-decoded-bytes',String(availableDecodedBytes)]:[]), ...(baseExpression?['--base-expression',join(inputRoot,'base-expression.png'),'--base-expression-sha256',baseExpression.sha256,'--base-expression-region',...['x','y','width','height'].map(k=>String(baseExpression!.region[k as keyof typeof baseExpression.region]))]:[]), ...(baseLook?['--base-look-control',join(inputRoot,'base-look.png'),'--base-look-sha256',baseLook.sha256,'--base-look-region',...['x','y','width','height'].map(k=>String(baseLook!.region[k as keyof typeof baseLook.region]))]:[]),...(config.withLookCamera?['--with-look-camera']:[]), ...(config.nativeCamera?['--core-root',coreRoot,'--decoded-reserve-bytes',String(config.decodedReserveBytes??0)]:[]),...(config.engine==='onnx'?['--engine','onnx','--device-id','auto']:[]), '--source-root', paths.sourceRoot, '--source-receipt', paths.sourceReceipt,
+        const child = spawn(paths.pythonPath, [...(config.nativeCamera?['-I','-B','-X','utf8']:[]),'-u', paths.scriptPath,...(profile?['--phase','profile','--expression-profile-level',String(profile.level),'--base-bundle-sha256',profile.baseBundleSha256,'--base-neutral-sha256',profile.baseNeutralSha256,'--with-look-control']:baseNeutral?['--phase',config.expressionAddon?'expression':config.speakingAddon?'speaking':config.lookCameraAddon?'look-camera':'look-control','--base-neutral',join(inputRoot,'base-neutral.png'),'--base-neutral-rgba-sha256',baseNeutral.rgbaSha256]:config.withLookControl?['--with-look-control']:[]), ...(baseIdle?['--base-idle',join(inputRoot,'base-idle.png'),'--base-idle-sha256',baseIdle.sha256,'--base-idle-region',...['x','y','width','height'].map(k=>String(baseIdle!.region[k as keyof typeof baseIdle.region])),'--base-idle-columns',String(baseIdle.columns),'--available-decoded-bytes',String(availableDecodedBytes)]:[]), ...(baseExpression?['--base-expression',join(inputRoot,'base-expression.png'),'--base-expression-sha256',baseExpression.sha256,'--base-expression-region',...['x','y','width','height'].map(k=>String(baseExpression!.region[k as keyof typeof baseExpression.region]))]:[]), ...(baseLook?['--base-look-control',join(inputRoot,'base-look.png'),'--base-look-sha256',baseLook.sha256,'--base-look-region',...['x','y','width','height'].map(k=>String(baseLook!.region[k as keyof typeof baseLook.region]))]:[]),...(config.withLookCamera?['--with-look-camera']:[]), ...(config.nativeCamera?['--core-root',coreRoot,'--decoded-reserve-bytes',String(config.decodedReserveBytes??0)]:[]),...(config.engine==='onnx'?['--engine','onnx','--device-id','auto']:[]), '--source-root', paths.sourceRoot, '--source-receipt', paths.sourceReceipt,
           '--models-root', paths.modelsRoot, '--models-receipt', paths.modelsReceipt, '--input-root', inputRoot, '--image', join(inputRoot, 'source.png'),
           '--landmarks', join(inputRoot, 'landmarks.json'), '--source-id', snapshot.sourceId, '--source-sha256', snapshot.sourceSha256,
           '--output-root', folder, '--output', outputRoot, '--device', device, '--threads', '4'],
@@ -265,6 +282,7 @@ export function createMotionPreparation(config: MotionPreparationConfig): Motion
         const packPath = completed.packPath, packInfo = await lstat(packPath), actual = await realpath(packPath);
         if (!inside(outputRoot, actual) || actual !== resolve(packPath) || packInfo.isSymbolicLink() || !packInfo.isFile() || packInfo.size < 22 || packInfo.size > MAX_ZIP) throw new MotionPreparationError('invalid-output', '本機動作包位置或大小不正確，請重新準備。');
         const bytes = new Uint8Array(await readFile(actual)); check(job); inspectWorkerZip(bytes,config.nativeCamera,config.withLookControl,config.expressionAddon?'expression':config.speakingAddon?'speaking':config.lookCameraAddon?'look-camera':config.lookControlAddon?'look-control':undefined,config.withLookCamera);
+        if(profile)inspectProfileBinding(bytes,profile,snapshot,profileModelSha!);check(job);
         return [{ name: 'motion.zip', bytes }];
       } catch (error) {
         if (error instanceof MotionPreparationError) throw error;
