@@ -17,7 +17,7 @@ test('both stages are generic across identities but only stage one may redesign 
 });
 test('neutral identity no-JSON and no-manual-edit protections survive separate correction dispatch',()=>{
  for(const goal of ['photo-repair','body-layer']as const){const p=assetInstructions(source,goal),correction=assetCorrectionInstructions(source,'檔案不完整',goal);for(const t of ['中性閉嘴','不微笑','不露齒','不做收唇親吻表情'])assert(p.includes(t));assert(correction.startsWith(p));}
- const single=assetInstructions(source,'photo-repair');assert(single.includes('一張完整不透明 PNG，由程式自動關聯至目前原圖'));assert(single.includes('source.canonical 永遠描述原始 source.png'));
+ const single=assetInstructions(source,'photo-repair');assert(single.includes('一張完整不透明 PNG'));for(const goal of ['photo-repair','body-layer']as const)for(const value of [assetInstructions(source,goal),assetCorrectionInstructions(source,'JSON source_id schema canonical '+source.source_sha256+'。背景仍透明',goal)]){assert.doesNotMatch(value,/json|schema|source_id|source_sha|canonical|metadata|\bhash\b|sha-?256/i);assert(!value.includes(source.source_sha256));}
  const splitCorrection=assetCorrectionInstructions(source,'背景仍有人','body-layer');assert(splitCorrection.includes('不重生第1階段'));assert(!splitCorrection.includes(cameraSceneInstructions()));
 });
 test('projection and genuine overscan precede crop; stage two keeps exactly that full approved canvas',()=>{
