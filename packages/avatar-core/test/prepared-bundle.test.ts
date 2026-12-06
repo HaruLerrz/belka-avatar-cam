@@ -305,7 +305,8 @@ test('photo-repair prompt and template request a usable portrait while preservin
   assert.match(instructions, /不要自行計算或猜測 SHA-256/);
   assert.match(instructions, /不能只交閉眼圖/);
   assert.doesNotMatch(instructions, /不得裁切、縮放|保留同一人物的外觀、原姿態/);
-  assert.match(instructions, new RegExp(source.metadata.source_sha256));
+  assert.doesNotMatch(instructions, new RegExp(source.metadata.source_sha256));
+  assert.match(instructions, /第1階段/);
   assert.deepEqual(preparedManifestTemplate(source.metadata).assets, [{ slot_id: 'closed_eyes', file: 'closed-eyes.png' }]);
   assert.match(assetInstructions(source.metadata), /只交 closed-eyes.png 也可/);
 });
@@ -328,11 +329,11 @@ test('photo-repair workpack and correction instructions retain the selected goal
   const template = JSON.parse(new TextDecoder().decode(exported.get('result.template.json'))) as PreparedManifest;
   assert.deepEqual(template.assets, [{ slot_id: 'portrait', file: 'portrait.png' }]);
   assert.deepEqual(template.source, source.metadata);
-  assert.match(new TextDecoder().decode(exported.get('instructions.txt')), /來源整理助理/);
+  assert.match(new TextDecoder().decode(exported.get('instructions.txt')), /完整鏡頭場景助理/);
   const retry = assetCorrectionInstructions(source.metadata, '只提供閉眼圖無法修復原照片。', 'photo-repair');
   assert.ok(retry.startsWith(assetInstructions(source.metadata, 'photo-repair')));
   assert.match(retry, /匯入修正請求/);
-  assert.match(retry, new RegExp(source.metadata.source_sha256));
+  assert.doesNotMatch(retry, new RegExp(source.metadata.source_sha256));
   assert.doesNotMatch(retry, /只交 closed-eyes.png 也可/);
 });
 test('source preparation does neutral pose and missing-background completion in one delivery with frozen source', () => {
@@ -341,7 +342,7 @@ test('source preparation does neutral pose and missing-background completion in 
   const original = repair.png.slice(), originalMetadata = structuredClone(repair.metadata);
   const exported = new Map(extractPreparedZip(buildAssetWorkpack(repair, decode)).map(file => [file.name, file.bytes]));
   const instructions = new TextDecoder().decode(exported.get('instructions.txt'));
-  assert.match(instructions, /同一次完成可辨識的同一人物、中性閉嘴、普通筆電鏡頭構圖與完整自然房間/);
+  assert.match(instructions, /先完成可辨識的同一人物、中性閉嘴、普通筆電 webcam 視角與完整自然房間/);
   assert.match(instructions, /透明、去背、白底、純色或沒有可辨認場景時/);
   assert.match(instructions, /先從房間.*選擇可用光，再共同重建人物與房間/);
   assert.match(instructions, /在同一輪建立為此人獨立設計的整潔、日常、實用而有人居住的室內空間/);
@@ -349,7 +350,9 @@ test('source preparation does neutral pose and missing-background completion in 
   assert.match(instructions, /不要人像景深、bokeh、背景虛化/);
   assert.match(instructions, /固定場景持續使用/);
   assert.match(instructions, /原圖已有合理房間時，保留空間、家具配置與本人指定風格/);
-  assert.match(instructions, /人物與背景在同一次交付完成，使用者無須先補背景或自行合成/);
+  assert.match(instructions, /只交回一張完整不透明 PNG/);
+  assert.match(instructions, /先確認完整畫面/);
+  assert.match(instructions, /第2階段只拆這張已確認完整圖/);
   assert.match(instructions, /無法辨識本人時請要求可辨識參照，不猜造另一個人/);
   assert.deepEqual(exported.get('source.png'), original); assert.deepEqual(repair.metadata, originalMetadata);
   const template = JSON.parse(new TextDecoder().decode(exported.get('result.template.json'))) as PreparedManifest;
@@ -404,12 +407,13 @@ test('automatic single PNG receipt retains filename, source, byte, actual decode
   assert.throws(() => importPreparedPhotoResult([{ name: 'AI.png', bytes: background }], changed, decode), /鎖定資訊/);
 });
 
-test('simple repair instructions allow a PNG directly and keep JSON as a tool-managed advanced option', () => {
+test('stage one requests one opaque PNG before approval and separate splitting, with no user JSON', () => {
   const instructions = assetInstructions(source.metadata, 'photo-repair');
   assert.match(instructions, /一張完整不透明 PNG.*由程式自動關聯至目前原圖/);
   assert.match(instructions, /無須另製 result.json 或 ZIP/);
-  assert.match(instructions, /只有採用分層素材、多張圖片或 ZIP 的進階交付/);
-  assert.match(instructions, /ZIP 內沒有 result.json 時，程式不會猜測圖片用途/);
+  assert.match(instructions, /先確認完整畫面/);
+  assert.match(instructions, /第2階段只拆這張已確認完整圖/);
+  assert.doesNotMatch(instructions, /若採進階分層|以下 JSON/);
   const correction = assetCorrectionInstructions(source.metadata, 'portrait 仍有透明像素', 'photo-repair');
   assert.match(correction, /重新交付一張完整不透明 PNG 即可/);
   const repair: WorkflowSource = { ...source, goal: 'photo-repair' };
