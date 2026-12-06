@@ -6,6 +6,27 @@ import native_math as m
 import native_worker as w
 from PIL import Image
 class NativeMotionTests(unittest.TestCase):
+ def test_expression_controls_keep_twelve_states_and_original_blink_mapping(self):
+  self.assertEqual(m.EXPRESSION_AMOUNTS,(0.,.25,.60));self.assertEqual(m.EXPRESSION_IDLE_FRAMES,(0,5,2,6))
+  for index in range(12):
+   p=m.expression_controls(index);self.assertEqual(p['smile'],m.EXPRESSION_AMOUNTS[index//4]);self.assertEqual(p['eyeClosure'],m.EXPRESSION_CLOSURES[index%4])
+   for key in ('pitchDegrees','yawDegrees','rollDegrees','eyeballX','eyeballY','wink','eyebrow'):self.assertEqual(p[key],0.)
+  for value in (-1,12,True,.5):
+   with self.assertRaises(ValueError):m.expression_controls(value)
+ def test_expression_delta_is_small_source_relative_official_smile_and_cannot_mix_actions(self):
+  class Delta(dict):
+   def __getitem__(self,key):return self.get(key,0.)
+  d=Delta();self.assertIs(w.apply_smile_expression(d,{'smile':.08}),d);self.assertEqual(len(d),8);self.assertAlmostEqual(d[0,14,1],-.0016);self.assertAlmostEqual(d[0,17,2],.00024)
+  for control in ({'smile':.601},{'smile':float('nan')},{'smile':-.01},{'smile':.04,'yawDegrees':1},{'smile':.04,'lipExpressionDelta18':[0]*18}):
+   with self.assertRaises(ValueError):w.apply_smile_expression(Delta(),control)
+ def test_expression_pack_preserves_all_twelve_states_without_wrong_endpoint_neutral_requirement(self):
+  neutral=Image.new('RGBA',(20,12),(80,90,100,255));region={'x':8,'y':4,'width':4,'height':4};frames=[neutral]
+  for index in range(1,12):
+   image=neutral.copy();image.putpixel((9,5),(80+index,90,100,255));frames.append(image)
+  with tempfile.TemporaryDirectory(prefix='belka-expression-pack-')as directory:
+   root=pathlib.Path(directory)
+   with self.assertRaises(w.NativeDecodedBudgetError):w.pack_expression(root,frames,neutral,region,m,767)
+   self.assertEqual(list(root.iterdir()),[]);clip,decoded=w.pack_expression(root,frames,neutral,region,m,768);self.assertEqual(decoded,768);self.assertEqual((clip['frame_count'],clip['columns'],clip['rows']),(12,4,3));atlas=Image.open(root/'expression.png');self.assertEqual(atlas.crop((0,0,4,4)).tobytes(),w.crop_region(neutral,region).tobytes());self.assertEqual(atlas.crop((12,8,16,12)).tobytes(),w.crop_region(frames[11],region).tobytes())
  def test_progress_wire_survives_legacy_windows_stdout_encoding(self):
   expected='輕量製作使用 相容顯示卡（NVIDIA GeForce RTX 2080 Super with Max-Q Design）／顯示器™ 🖥'
   buffer=io.BytesIO();stream=io.TextIOWrapper(buffer,encoding='cp950',errors='strict')

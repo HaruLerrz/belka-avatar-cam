@@ -184,6 +184,16 @@ def lip_shape_values(p):
  if any(values) and any(p.get(k,0)!=0 for k in ("pitchDegrees","yawDegrees","rollDegrees","eyeballX","eyeballY","eyeClosure","smile","wink","eyebrow")):raise ValueError("Native lip shapes must stay local with head, eyes and smile still")
  return tuple(values)
 
+def apply_smile_expression(delta,p):
+ smile=p.get('smile',0)
+ if type(smile) not in (int,float) or not math.isfinite(smile) or not 0<=smile<=.60:raise ValueError('Idle expression smile exceeds bound')
+ if smile and (any(p.get(k,0)!=0 for k in ('pitchDegrees','yawDegrees','rollDegrees','eyeballX','eyeballY','wink','eyebrow','lipPouting','lipPursing','lipCloseOpen')) or p.get('lipTargetRatio') is not None or 'lipExpressionDelta18' in p):raise ValueError('Idle expression cannot mix with head, gaze or speech')
+ # LivePortrait9b294b3d0536135442ea73cb01e6cb3ca7029dd3, src/gradio_pipeline.py
+ # update_delta_new_smile L61-71; existing upstream license applies, source-relative.
+ for index,axis,coefficient in ((20,1,-.01),(14,1,-.02),(17,1,.0065),(17,2,.003),(13,1,-.00275),(16,1,-.00275),(3,1,-.0035),(7,1,-.0035)):
+  delta[0,index,axis]+=smile*coefficient
+ return delta
+
 def apply_lip_shape(delta,p):
  """Edit caller-owned expression clone using pinned official gradio rules L93-116.
  No grin, teeth paint, personal tracking or inferred phoneme controls.
@@ -218,7 +228,7 @@ def apply_lip_expression(delta,p):
 
 def validate_controls(p,lip_target,baseline):
  if not isinstance(p,dict):raise ValueError("Native control object required")
- for name,bound in (("pitchDegrees",4),("yawDegrees",3),("rollDegrees",0),("eyeballX",14),("eyeballY",0),("smile",0),("wink",0),("eyebrow",0)):
+ for name,bound in (("pitchDegrees",4),("yawDegrees",3),("rollDegrees",0),("eyeballX",14),("eyeballY",0),("smile",.60),("wink",0),("eyebrow",0)):
   value=p.get(name,0)
   if type(value) not in (int,float) or not math.isfinite(value) or abs(value)>bound:raise ValueError("Light native control exceeds bound: "+name)
  lip_shape_values(p)
@@ -226,7 +236,7 @@ def validate_controls(p,lip_target,baseline):
  closure=p.get("eyeClosure",0)
  if type(closure) not in (int,float) or not math.isfinite(closure) or not 0<=closure<=1:raise ValueError("Light eye closure exceeds bound")
  if lip_target is not None:
-  if type(lip_target) not in (int,float) or not math.isfinite(lip_target) or not baseline<=lip_target<=.20 or any(p.get(k,0)!=0 for k in ("pitchDegrees","yawDegrees","rollDegrees","eyeballX","eyeballY","eyeClosure")):raise ValueError("Light mouth target must be local, finite and bounded")
+  if type(lip_target) not in (int,float) or not math.isfinite(lip_target) or not baseline<=lip_target<=.20 or any(p.get(k,0)!=0 for k in ("pitchDegrees","yawDegrees","rollDegrees","eyeballX","eyeballY","eyeClosure","smile")):raise ValueError("Light mouth target must be local, finite and bounded")
  return float(closure)
 
 def choose_directml_adapter(adapters):
@@ -382,7 +392,7 @@ class LightRenderer:
 
  def native(self,p,lip_target=None):
   np,cv2,Image=self.np,self.cv2,self.Image;closure=validate_controls(p,lip_target,self.lip_baseline);before=time.perf_counter();info=self.info
-  delta=apply_lip_expression(apply_lip_shape(info["exp"].copy(),p),p);gx=p.get("eyeballX",0);delta[0,11,0]+=gx*(.0007 if gx>0 else .001);delta[0,15,0]+=gx*(.001 if gx>0 else .0007)
+  delta=apply_smile_expression(apply_lip_expression(apply_lip_shape(info["exp"].copy(),p),p),p);gx=p.get("eyeballX",0);delta[0,11,0]+=gx*(.0007 if gx>0 else .001);delta[0,15,0]+=gx*(.001 if gx>0 else .0007)
   driving=(info["scale"][...,None]*(info["kp"]@rotation(np,info["pitch"]+p.get("pitchDegrees",0),info["yaw"]+p.get("yawDegrees",0),info["roll"]+p.get("rollDegrees",0))+delta)+info["t"][:,None,:]).astype(np.float32)
   if closure>0:
    ratio=np.array([[*self.ratios["eyeRatios"],self.ratios["targetOpenEyeRatio"]*(1-closure)]],dtype=np.float32)

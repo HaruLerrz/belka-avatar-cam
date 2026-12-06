@@ -4,8 +4,8 @@ import argparse,contextlib,datetime,hashlib,json,math,os,re,shutil,stat,sys,time
 from pathlib import Path
 sys.dont_write_bytecode=True
 MODULE_ROOT=Path(os.path.abspath(__file__)).parent
-LIGHT_RENDERER_SHA256='876aa04268a30df229d80cad1b566d367c35ba133b2c68eb72d5599f65938538'
-NATIVE_MATH_SHA256='25cfcddb53596265c3856ac655cfeb3561aa0d01f92adf1d6f254765c2ede1ca'
+LIGHT_RENDERER_SHA256='ab4e00ce6e2f89cc3612afbe4572f1a017b969b7fc2cea424958a2f95ac00047'
+NATIVE_MATH_SHA256='cd5d36470631b6f1491df0b8209bcfc9335a88cb2dcb5423ca782fb649906a17'
 SPEECH_TEMPLATE_SHA256='8dc64513e7879a71609c57568929f3311e8af100cb26aa25212ff46953903478'
 SPEECH_TEMPLATE_BYTES=11056
 CORE_PINS={'bank.py':'9e45cabd0597f1f0eaf183b5a8bfcf13ce1fde0d44c95da79815d77ed56cc098','bank_math.py':'b54192edc1a00f9c0e0870804df7436e7ad99bcf6de5e210f131cafc7ba94d27','neutral_math.py':'5c1c140fbcd4e0e56cf7eafe584abfc10dc54377eeaafd37d08f75a435ad8adc','proof.py':'a92bb09fed64eda98c2d7c47ffa516c506c4fdca9254483263110c1e70eba781','render_core.py':'6bc77b62a33642fbf9a7ce4b3764b9e102570977e99ac6aab62588a818384001'}
@@ -46,6 +46,16 @@ def lip_shape_values(p):
   values.append(float(value))
  if any(values) and any(p.get(k,0)!=0 for k in ("pitchDegrees","yawDegrees","rollDegrees","eyeballX","eyeballY","eyeClosure","smile","wink","eyebrow")):raise ValueError("Native lip shapes must stay local with head, eyes and smile still")
  return tuple(values)
+
+def apply_smile_expression(delta,p):
+ smile=p.get('smile',0)
+ if type(smile) not in (int,float) or not math.isfinite(smile) or not 0<=smile<=.60:raise ValueError('Idle expression smile exceeds bound')
+ if smile and (any(p.get(k,0)!=0 for k in ('pitchDegrees','yawDegrees','rollDegrees','eyeballX','eyeballY','wink','eyebrow','lipPouting','lipPursing','lipCloseOpen')) or p.get('lipTargetRatio') is not None or 'lipExpressionDelta18' in p):raise ValueError('Idle expression cannot mix with head, gaze or speech')
+ # LivePortrait9b294b3d0536135442ea73cb01e6cb3ca7029dd3, src/gradio_pipeline.py
+ # update_delta_new_smile L61-71; existing upstream license applies, source-relative.
+ for index,axis,coefficient in ((20,1,-.01),(14,1,-.02),(17,1,.0065),(17,2,.003),(13,1,-.00275),(16,1,-.00275),(3,1,-.0035),(7,1,-.0035)):
+  delta[0,index,axis]+=smile*coefficient
+ return delta
 
 def apply_lip_shape(delta,p):
  """Edit caller-owned expression clone using pinned official gradio rules L93-116.
@@ -125,6 +135,35 @@ def load_base_look(input_root,file,expected_sha,values,neutral):
  for i in (0,15):
   if rgba_hash(atlas.crop(((i%4)*w,(i//4)*h,(i%4+1)*w,(i//4+1)*h)))!=rgba_hash(anchor):raise ValueError('Base look endpoints differ from trusted neutral crop')
  return atlas,region
+
+def load_base_idle(input_root,file,expected_sha,values,columns,neutral):
+ from PIL import Image
+ if type(columns)is not int or not 1<=columns<=8 or not isinstance(expected_sha,str) or not re.fullmatch('[a-f0-9]{64}',expected_sha):raise ValueError('Exact bound idle descriptor required')
+ region=validate_head_region(values);file=within(input_root,file);rows=math.ceil(8/columns)
+ if not file.is_file() or not 0<file.stat().st_size<=32*1024*1024 or sha(file)!=expected_sha:raise ValueError('Base idle size/SHA differs')
+ with Image.open(file) as image:
+  if image.format!='PNG' or image.size!=(region['width']*columns,region['height']*rows) or image.width*image.height*4>96*1024*1024:raise ValueError('Base idle layout exceeds bound')
+  image.load();atlas=image.convert('RGBA')
+ if atlas.getchannel('A').getextrema()!=(255,255):raise ValueError('Base idle must be opaque')
+ anchor=crop_region(neutral,region);w,h=region['width'],region['height']
+ for i in (0,7):
+  if rgba_hash(atlas.crop((i%columns*w,i//columns*h,i%columns*w+w,i//columns*h+h)))!=rgba_hash(anchor):raise ValueError('Base idle anchors differ from neutral')
+ return atlas,region
+
+def reconstruct_idle(atlas,region,columns,index,neutral):
+ w,h=region['width'],region['height'];frame=neutral.copy();frame.paste(atlas.crop((index%columns*w,index//columns*h,index%columns*w+w,index//columns*h+h)),(region['x'],region['y']));return frame
+
+def pack_expression(out,frames,neutral,region,limits,available):
+ from PIL import Image
+ if len(frames)!=12 or rgba_hash(frames[0])!=rgba_hash(neutral):raise ValueError('Expression needs12bound states and exact original anchor')
+ w,h=region['width'],region['height'];decoded=w*h*12*4
+ if decoded>available:raise NativeDecodedBudgetError('Expression decoded atlas exceeds96MiB remaining budget before allocation: requiredBytes='+str(decoded)+' availableBytes='+str(available))
+ if 4*w*3*h>limits.ATLAS_PIXELS_LIMIT:raise ValueError('Expression atlas pixel limit exceeded')
+ atlas=Image.new('RGBA',(w*4,h*3))
+ for i,frame in enumerate(frames):atlas.paste(crop_region(frame,region),(i%4*w,i//4*h))
+ file=out/'expression.png';atlas.save(file)
+ if file.stat().st_size>limits.PNG_BYTES_LIMIT:raise ValueError('Expression PNG byte limit exceeded')
+ return {'id':'expression','file':file.name,'sha256':sha(file),'frame_count':12,'fps':12,'columns':4,'rows':3,'region':region,'neutral_frame_sha256':rgba_hash(crop_region(neutral,region))},decoded
 
 def reconstruct_head(atlas,region,index,neutral):
  w,h=region['width'],region['height'];frame=neutral.copy();frame.paste(atlas.crop(((index%4)*w,(index//4)*h,(index%4+1)*w,(index//4+1)*h)),(region['x'],region['y']));return frame
@@ -266,15 +305,16 @@ def main():
  for key in ('core-root','source-root','source-receipt','models-root','models-receipt','input-root','image','landmarks','output-root','output'):ap.add_argument('--'+key,type=Path,required=True)
  ap.add_argument('--source-id',required=True);ap.add_argument('--source-sha256',required=True);ap.add_argument('--device',choices=('cpu','cuda','directml'),required=True);ap.add_argument('--engine',choices=('torch','onnx'),default='torch');ap.add_argument('--device-id',default='auto')
  ap.add_argument('--decoded-reserve-bytes',type=int,choices=(0,1280*720*4),default=0)
- ap.add_argument('--threads',type=int,default=4);ap.add_argument('--phase',choices=('proof','calibrate','blink-calibrate','look-control-proof','look-control','look-camera','speaking','generate'),default='generate');ap.add_argument('--neutral-anchor',choices=('source','neural'),default='neural')
+ ap.add_argument('--threads',type=int,default=4);ap.add_argument('--phase',choices=('proof','calibrate','blink-calibrate','look-control-proof','look-control','look-camera','speaking','expression','generate'),default='generate');ap.add_argument('--neutral-anchor',choices=('source','neural'),default='neural')
  ap.add_argument('--with-look-control',action='store_true');ap.add_argument('--with-look-camera',action='store_true');ap.add_argument('--base-look-control',type=Path);ap.add_argument('--base-look-sha256');ap.add_argument('--base-look-region',nargs=4,type=int);ap.add_argument('--base-neutral',type=Path);ap.add_argument('--base-neutral-rgba-sha256')
+ ap.add_argument('--base-idle',type=Path);ap.add_argument('--base-idle-sha256');ap.add_argument('--base-idle-region',nargs=4,type=int);ap.add_argument('--base-idle-columns',type=int);ap.add_argument('--available-decoded-bytes',type=int)
  args=ap.parse_args();out=None;e=None;started=time.perf_counter()
  try:
   limits=load_math()
   speech_template=load_speech_template(limits) if args.phase in ('speaking','generate') else None
   validate_source_binding(args.source_id,args.source_sha256)
   if not 1<=args.threads<=16:raise ValueError('Invalid native thread count')
-  look_phase=args.phase in ('look-control','look-control-proof');speaking_phase=args.phase=='speaking';camera_phase=args.phase=='look-camera';addon_phase=look_phase or speaking_phase or camera_phase
+  look_phase=args.phase in ('look-control','look-control-proof');speaking_phase=args.phase=='speaking';camera_phase=args.phase=='look-camera';expression_phase=args.phase=='expression';addon_phase=look_phase or speaking_phase or camera_phase or expression_phase
   if args.with_look_camera and (args.phase!='generate' or not args.with_look_control):raise ValueError('with-look-camera requires full generation with-look-control')
   look_inputs=(args.base_look_control is not None,args.base_look_sha256 is not None,args.base_look_region is not None)
   if camera_phase!=all(look_inputs) or not camera_phase and any(look_inputs):raise ValueError('Look-camera phase requires exactly bound base look PNG, SHA and region')
@@ -282,6 +322,12 @@ def main():
   if addon_phase!=(args.base_neutral is not None and args.base_neutral_rgba_sha256 is not None) or not addon_phase and (args.base_neutral is not None or args.base_neutral_rgba_sha256 is not None):raise ValueError('Native addon phase requires exactly the bound base neutral inputs')
   bound_neutral=load_base_neutral(args.input_root,args.base_neutral,args.base_neutral_rgba_sha256) if addon_phase else None
   base_look_atlas,base_look_region=load_base_look(args.input_root,args.base_look_control,args.base_look_sha256,args.base_look_region,bound_neutral) if camera_phase else (None,None)
+  idle_inputs=(args.base_idle is not None,args.base_idle_sha256 is not None,args.base_idle_region is not None,args.base_idle_columns is not None,args.available_decoded_bytes is not None)
+  if expression_phase!=all(idle_inputs) or not expression_phase and any(idle_inputs):raise ValueError('Expression phase requires exactly bound idle and remaining budget')
+  if expression_phase:
+   if type(args.available_decoded_bytes)is not int or not 0<args.available_decoded_bytes<=limits.DECODED_LIMIT:raise ValueError('Invalid expression remaining decoded budget')
+   base_idle_atlas,base_idle_region=load_base_idle(args.input_root,args.base_idle,args.base_idle_sha256,args.base_idle_region,args.base_idle_columns,bound_neutral)
+   if base_idle_region['width']*base_idle_region['height']*12*4>args.available_decoded_bytes:raise NativeDecodedBudgetError('Expression decoded atlas exceeds96MiB remaining budget before inference')
   core=normal(args.core_root)
   for name,digest in CORE_PINS.items():
    if sha(normal(core/name))!=digest:raise ValueError('Verified runtime core changed: '+name)
@@ -311,12 +357,12 @@ def main():
     if tuple(full.shape[:2])==(720,1280) and [sx,sy,cw,ch]==[0,0,1280,720]:return Image.fromarray(full).convert('RGBA')
     return Image.fromarray(full).transform((1280,720),Image.Transform.EXTENT,(sx,sy,sx+cw,sy+ch),resample=Image.Resampling.BICUBIC).convert('RGBA')
    def native(self,p,lip_target=None):
-    if any(p.get(k,0)!=0 for k in ('smile','wink','eyebrow')):raise ValueError('Native expression control forbidden')
+    if any(p.get(k,0)!=0 for k in ('wink','eyebrow')):raise ValueError('Native expression control forbidden')
     torch,info=self.torch,self.info;before=time.perf_counter()
     with torch.inference_mode():
      rotation=self.rotation(info['pitch']+p.get('pitchDegrees',0),info['yaw']+p.get('yawDegrees',0),info['roll']+p.get('rollDegrees',0))
      if lip_expression_values(p) is not None and lip_target is not None:raise ValueError('Lip motion cannot use a scalar retarget')
-     delta=apply_lip_expression(apply_lip_shape(info['exp'].clone(),p),p);gx,gy=p.get('eyeballX',0),p.get('eyeballY',0)
+     delta=apply_smile_expression(apply_lip_expression(apply_lip_shape(info['exp'].clone(),p),p),p);gx,gy=p.get('eyeballX',0),p.get('eyeballY',0)
      if abs(gx)>14 or gy!=0:raise ValueError('Native gaze control exceeds bound')
      delta[0,11,0]+=gx*(.0007 if gx>0 else .001);delta[0,15,0]+=gx*(.001 if gx>0 else .0007)
      driven=info['scale'][...,None]*(info['kp']@rotation+delta)+info['t'][:,None,:]
@@ -404,6 +450,22 @@ def main():
     if len(archive.namelist())!=2 or set(archive.namelist())!={'look-camera.json','look-camera.png'}or archive.testzip() is not None:raise ValueError('Look-camera ZIP contents invalid')
    contact(out,[('camera gaze resource '+str(i),frames[i])for i in (0,3,6,9,12,15)])
    e.update(status='look-camera-generated-awaiting-visual-review',clip=clip,addonDecodedAtlasBytes=decoded,package={'path':str(out/'motion.zip'),'bytes':(out/'motion.zip').stat().st_size,'sha256':sha(out/'motion.zip'),'members':['look-camera.json','look-camera.png']},gaze={'version':limits.LOOK_GAZE_VERSION,'mode':'preserve-source-gaze-eyeX0-eyeY0','calibrated3DCameraGaze':False,'baseLookSha256':args.base_look_sha256,'outsideEyeMaskExactOriginalHeadEveryFrame':True,'neutralGeneratedAgain':False},neutralEndpointsAndPaddingVerified=True)
+  elif expression_phase:
+   frames=[reconstruct_idle(base_idle_atlas,base_idle_region,args.base_idle_columns,index,neutral)for index in limits.EXPRESSION_IDLE_FRAMES];controls=[limits.expression_controls(i)for i in range(4)];items=[('original; exact saved anchor',frames[0])]
+   for index in range(4,12):
+    p=limits.expression_controls(index)
+    with contextlib.redirect_stdout(sys.stderr):neural,raw,diag=renderer.native(p)
+    frame=neutral.copy();frame.paste(crop_region(neural,base_idle_region),(base_idle_region['x'],base_idle_region['y']));frames.append(frame);controls.append(p);e['frames'].append(dict(kind='expression',control=p,**diag))
+    if index%4==0:frame.save(out/('expression-level-'+str(index//4)+'-native720.png'));raw.save(out/('expression-level-'+str(index//4)+'-raw512.png'));items.append(('smile scalar '+str(p['smile'])+'; not measured emotion',frame))
+    emit('progress',stage='expression',message='正在製作待機表情與各自眨眼…',progress=.05+.85*(index-3)/8,clip='expression',frame=index,total=8,completed=index-3)
+   clip,decoded=pack_expression(out,frames,neutral,base_idle_region,limits,args.available_decoded_bytes)
+   from neutral_math import SOURCE_REVISION
+   addon={'schema_version':'1.0.0','kind':'belka-expression-addon','source':{'source_id':args.source_id,'source_sha256':args.source_sha256,'canonical':{'width':renderer.source.width,'height':renderer.source.height}},'frame':{'width':1280,'height':720},'neutral_frame_sha256':rgba_hash(neutral),'preparation':{'engine':'LivePortrait','source_revision':SOURCE_REVISION,'model_manifest_sha256':renderer.model_manifest_sha256,'recipe_version':limits.RECIPE_VERSION,'expression_version':limits.EXPRESSION_VERSION},'base_idle_sha256':args.base_idle_sha256,'clip':clip}
+   write_json(out/'expression.json',addon);write_json(out/'expression-controls.json',controls);contact(out,items)
+   with zipfile.ZipFile(out/'motion.zip','x',compression=zipfile.ZIP_DEFLATED,compresslevel=6)as z:
+    for name in ('expression.json','expression.png'):z.write(out/name,name)
+   if (out/'motion.zip').stat().st_size>32*1024*1024:raise ValueError('Expression ZIP byte bound exceeded')
+   e.update(status='expression-generated-awaiting-visual-review',clip=clip,addonDecodedAtlasBytes=decoded,availableDecodedBytes=args.available_decoded_bytes,expression={'version':limits.EXPRESSION_VERSION,'amounts':list(limits.EXPRESSION_AMOUNTS),'closures':list(limits.EXPRESSION_CLOSURES),'sourceRelative':True,'idleOnly':True,'originalBlinkFramesCopied':list(limits.EXPRESSION_IDLE_FRAMES),'baseIdleSha256':args.base_idle_sha256,'neuralCalls':8,'relaxedEmotionClaimed':False},package={'path':str(out/'motion.zip'),'bytes':(out/'motion.zip').stat().st_size,'sha256':sha(out/'motion.zip'),'members':['expression.json','expression.png']})
   elif speaking_phase:
    frames=[];curve=[]
    for index in range(limits.SPEAKING_FRAMES):
@@ -512,7 +574,7 @@ def main():
    e['sourcePixelPreservation']={'actualUnionChangedBBox':source_bbox,'changedPixelCount':int(np.count_nonzero(source_changes)),'totalPixelCount':1280*720,'allPixelsOutsideBBoxExactOriginal':True,'meaning':'Measured union across neutral and every generated frame; bounds include source-to-neural reconstruction. Not a semantic background detector.'}
    e.update(status='generated-awaiting-visual-review',decodedRGBABytes=decoded,decodedReservedLayerBytes=args.decoded_reserve_bytes,package={'path':str(pack),'bytes':pack.stat().st_size,'sha256':sha(pack),'members':names},clips=clips,neutralEndpointsAndPaddingVerified=True)
   e.update(totalProcessSeconds=time.perf_counter()-started,finishedUtc=datetime.datetime.now(datetime.timezone.utc).isoformat(),preparation=renderer.provenance(),workerInputs=[{'name':f,'sha256':sha(MODULE_ROOT/f)} for f in ('native_worker.py','native_math.py')]+([{'name':'../light-motion/light_renderer.py','sha256':sha(MODULE_ROOT.parent/'light-motion'/'light_renderer.py')}] if args.engine=='onnx' else []));write_json(out/'evidence.json',e)
-  emit('complete',packPath=str(out/'motion.zip') if args.phase in ('generate','look-control','look-camera','speaking') else None,evidencePath=str(out/'evidence.json'),sourceId=args.source_id,sourceSha256=args.source_sha256,manifestPath=str(out/'motion.json') if args.phase=='generate' else str(out/'look-control.json') if args.phase=='look-control' else str(out/'look-camera.json') if args.phase=='look-camera' else str(out/'speaking.json') if args.phase=='speaking' else None);return 0
+  emit('complete',packPath=str(out/'motion.zip') if args.phase in ('generate','look-control','look-camera','speaking','expression') else None,evidencePath=str(out/'evidence.json'),sourceId=args.source_id,sourceSha256=args.source_sha256,manifestPath=str(out/'motion.json') if args.phase=='generate' else str(out/'look-control.json') if args.phase=='look-control' else str(out/'look-camera.json') if args.phase=='look-camera' else str(out/'speaking.json') if args.phase=='speaking' else str(out/'expression.json') if args.phase=='expression' else None);return 0
  except BaseException as error:
   if out is not None and e is not None:e.update(status='failed',error={'type':type(error).__name__,'message':str(error),'traceback':traceback.format_exc()});write_json(out/'evidence.json',e)
   print(traceback.format_exc(),file=sys.stderr);emit('failed',code=type(error).__name__,message=str(error));return 1

@@ -1,7 +1,7 @@
 /** Browser-safe authored clip names and capability checks; no decoder or Node imports. */
 export const REQUIRED_MOTION_CLIP_IDS=['idle','nod','look-left','look-right'] as const;
 export const BASE_MOTION_CLIP_IDS=[...REQUIRED_MOTION_CLIP_IDS,'speaking'] as const;
-export const MOTION_CLIP_IDS=[...BASE_MOTION_CLIP_IDS,'look-control','look-camera'] as const;
+export const MOTION_CLIP_IDS=[...BASE_MOTION_CLIP_IDS,'look-control','look-camera','expression'] as const;
 export type RequiredMotionClipId=typeof REQUIRED_MOTION_CLIP_IDS[number];
 export type MotionClipId=typeof MOTION_CLIP_IDS[number];
 export function hasSpeaking(bundle:{readonly manifest:{readonly clips:readonly {readonly id:string}[]}}):boolean{return bundle.manifest.clips.some(clip=>clip.id==='speaking');}
@@ -14,6 +14,11 @@ export const PREVIOUS_SPEAKING_NEUTRAL_FRAMES=Object.freeze([0,20,21,22,23,24,44
 export function speakingNeutralFrames(version:string|undefined):readonly number[]{return version===SPEAKING_VERSION?SPEAKING_NEUTRAL_FRAMES:version===PREVIOUS_SPEAKING_VERSION?PREVIOUS_SPEAKING_NEUTRAL_FRAMES:[];}
 export const LOOK_CONTROL_VERSION='lp-look-control-v1' as const;
 export const LOOK_CAMERA_VERSION='lp-look-camera-v1' as const;
+export const EXPRESSION_VERSION='lp-expression-v1' as const;
+export const EXPRESSION_AMOUNTS=Object.freeze([0,.25,.60] as const);
+export type ExpressionLevel=0|1|2;
+export const EXPRESSION_IDLE_FRAMES=Object.freeze([0,5,2,6] as const);
+export interface ExpressionMetadata {readonly base_idle_sha256:string}
 export const BODY_LEAN_VERSION='body-lean-v1' as const;
 export const BODY_LAYERS_VERSION='body-layers-v2' as const;
 export const FOREGROUND_OPAQUE_THRESHOLD=.98;
@@ -43,7 +48,7 @@ export function isLookControlMetadata(value:unknown):value is LookControlMetadat
 }
 interface Region {readonly x:number;readonly y:number;readonly width:number;readonly height:number}
 interface CameraMotionLike {
- readonly manifest:{readonly frame?:{readonly width:number;readonly height:number};readonly composition?:{readonly mode:string;readonly direction_semantics:string;readonly neutral?:{readonly file:string;readonly sha256:string}};readonly preparation:{readonly recipe_version:string;readonly look_control_version?:string;readonly speaking_version?:string;readonly look_gaze_version?:string;readonly foreground_texture_version?:string};readonly look_control?:unknown;readonly look_camera?:unknown;readonly neutral_frame_sha256?:string;readonly body_lean?:unknown;readonly clips:readonly {readonly id:string;readonly sha256?:string;readonly frame_count:number;readonly fps:number;readonly columns:number;readonly rows:number;readonly region?:Region;readonly neutral_frame_sha256?:string}[]};
+ readonly manifest:{readonly frame?:{readonly width:number;readonly height:number};readonly composition?:{readonly mode:string;readonly direction_semantics:string;readonly neutral?:{readonly file:string;readonly sha256:string}};readonly preparation:{readonly recipe_version:string;readonly look_control_version?:string;readonly speaking_version?:string;readonly look_gaze_version?:string;readonly foreground_texture_version?:string;readonly expression_version?:string};readonly look_control?:unknown;readonly look_camera?:unknown;readonly expression?:unknown;readonly neutral_frame_sha256?:string;readonly body_lean?:unknown;readonly clips:readonly {readonly id:string;readonly sha256?:string;readonly frame_count:number;readonly fps:number;readonly columns:number;readonly rows:number;readonly region?:Region;readonly neutral_frame_sha256?:string}[]};
 }
 /** Identifies the app's quiet-idle generation recipe, not human acceptance of realism. */
 export const CALM_MOTION_RECIPE='lp-neutral-speaking-v3' as const;
@@ -58,15 +63,15 @@ export function isCameraGazeRegion(eyes:Region,head:Region):boolean {
 }
 /** An optional authored 2D control lookup, never a looping clip or a camera tracker. */
 export function hasLookControl(bundle:CameraMotionLike):boolean {
- const m=bundle.manifest,c=m.clips.find(c=>c.id==='look-control');
- return nativeV5(m)&&[6,7].includes(m.clips.length)&&BASE_MOTION_CLIP_IDS.every(id=>m.clips.filter(c=>c.id===id).length===1)
-  &&m.clips.filter(c=>c.id==='look-control').length===1&&(m.clips.length===6||m.clips.filter(c=>c.id==='look-camera').length===1)
+ const m=bundle.manifest,c=m.clips.find(c=>c.id==='look-control'),clips=m.clips.filter(c=>c.id!=='expression');
+ return nativeV5(m)&&[6,7].includes(clips.length)&&BASE_MOTION_CLIP_IDS.every(id=>m.clips.filter(c=>c.id===id).length===1)
+  &&m.clips.filter(c=>c.id==='look-control').length===1&&(clips.length===6||m.clips.filter(c=>c.id==='look-camera').length===1)
   &&m.preparation.look_control_version===LOOK_CONTROL_VERSION&&isLookControlMetadata(m.look_control)&&Boolean(c&&c.frame_count===16&&c.fps===12&&c.columns===4&&c.rows===4&&regionHash(c));
 }
 /** Camera-facing eye cells bind to the exact head atlas; absence never implies fake eye separation. */
 export function hasCameraGaze(bundle:CameraMotionLike):boolean {
  const m=bundle.manifest,eyes=m.clips.find(c=>c.id==='look-camera'),head=m.clips.find(c=>c.id==='look-control'),metadata=m.look_camera;
- if(!hasLookControl(bundle)||m.clips.length!==7||m.preparation.look_gaze_version!==LOOK_CAMERA_VERSION||!metadata||typeof metadata!=='object'||Array.isArray(metadata))return false;
+ if(!hasLookControl(bundle)||m.clips.filter(c=>c.id!=='expression').length!==7||m.preparation.look_gaze_version!==LOOK_CAMERA_VERSION||!metadata||typeof metadata!=='object'||Array.isArray(metadata))return false;
  const binding=metadata as Record<string,unknown>;
  return Object.keys(binding).join(',')==='base_look_sha256'&&typeof binding.base_look_sha256==='string'&&/^[0-9a-f]{64}$/.test(binding.base_look_sha256)&&binding.base_look_sha256===head?.sha256
   &&Boolean(eyes&&head?.region&&eyes.region&&eyes.frame_count===16&&eyes.fps===12&&eyes.columns===4&&eyes.rows===4&&regionHash(eyes)&&isCameraGazeRegion(eyes.region,head.region));
@@ -88,14 +93,25 @@ export function hasReliableBodyLean(bundle:CameraMotionLike):boolean{return hasF
 function speakingShape(m:CameraMotionLike['manifest'],currentOnly=false):boolean {const clips=m.clips.filter(c=>c.id==='speaking'),c=clips[0];return (m.preparation.speaking_version===SPEAKING_VERSION||!currentOnly&&(m.preparation.speaking_version===PREVIOUS_SPEAKING_VERSION||m.preparation.speaking_version===LEGACY_SPEAKING_VERSION))&&clips.length===1&&Boolean(c&&c.frame_count===49&&c.fps===12&&c.columns===7&&c.rows===7&&regionHash(c));}
 /** Only identifies the current multi-phrase speech format; never claims lip sync or realism. */
 export function hasCurrentSpeaking(bundle:CameraMotionLike):boolean{return hasCurrentCameraMotion(bundle)&&speakingShape(bundle.manifest,true);}
+function expressionShape(m:CameraMotionLike['manifest']):boolean {
+ const clips=m.clips.filter(c=>c.id==='expression'),c=clips[0],idle=m.clips.find(c=>c.id==='idle'),binding=m.expression;
+ if(m.preparation.expression_version!==EXPRESSION_VERSION||clips.length!==1||!c||!idle?.region||!c.region||!binding||typeof binding!=='object'||Array.isArray(binding))return false;
+ const b=binding as Record<string,unknown>,a=c.region,h=idle.region;
+ return Object.keys(b).join(',')==='base_idle_sha256'&&b.base_idle_sha256===idle.sha256&&typeof b.base_idle_sha256==='string'&&/^[a-f0-9]{64}$/.test(b.base_idle_sha256)
+  &&c.frame_count===12&&c.fps===12&&c.columns===4&&c.rows===3&&regionHash(c)&&a.x>=h.x&&a.y>=h.y&&a.x+a.width<=h.x+h.width&&a.y+a.height<=h.y+h.height;
+}
+/** Three expression rows with four authored blink states; never an emotion detector. */
+export function hasExpression(bundle:CameraMotionLike):boolean{return hasCurrentCameraMotion(bundle)&&expressionShape(bundle.manifest);}
 export function hasCurrentCameraMotion(bundle:CameraMotionLike):boolean {
- const m=bundle.manifest;if(!nativeV5(m)||![5,6,7].includes(m.clips.length))return false;
+ const m=bundle.manifest,clips=m.clips.filter(c=>c.id!=='expression');if(!nativeV5(m)||![5,6,7].includes(clips.length)||m.clips.length>8)return false;
+ const expression=m.preparation.expression_version!==undefined||m.expression!==undefined||clips.length!==m.clips.length;if(expression&&!expressionShape(m))return false;
+ if(m.clips.some(c=>!(MOTION_CLIP_IDS as readonly string[]).includes(c.id)))return false;
  if(m.preparation.foreground_texture_version!==undefined&&(m.preparation.foreground_texture_version!==FOREGROUND_TEXTURE_VERSION||m.composition?.mode!=='foreground-patches-v2'))return false;
  if((m.body_lean!==undefined&&!bodyMetadata(m))||(m.composition?.mode==='foreground-patches-v2'&&!bodyMetadata(m)))return false;
  if(m.preparation.speaking_version!==undefined&&!speakingShape(m))return false;
- if(m.clips.length>=6?!hasLookControl(bundle):m.preparation.look_control_version!==undefined||m.look_control!==undefined)return false;
+ if(clips.length>=6?!hasLookControl(bundle):m.preparation.look_control_version!==undefined||m.look_control!==undefined)return false;
  const gaze=m.preparation.look_gaze_version!==undefined||m.look_camera!==undefined||m.clips.some(c=>c.id==='look-camera');
- if(gaze?!hasCameraGaze(bundle):m.clips.length===7)return false;
+ if(gaze?!hasCameraGaze(bundle):clips.length===7)return false;
  return BASE_MOTION_CLIP_IDS.every(id=>{const c=m.clips.find(c=>c.id===id),count=id==='idle'?8:id==='speaking'?49:17,fps=id==='idle'||id==='speaking'?12:8;
   return Boolean(c&&m.clips.filter(c=>c.id===id).length===1&&c.frame_count===count&&c.fps===fps&&Number.isInteger(c.columns)&&c.columns>0&&c.rows===Math.ceil(count/c.columns)&&regionHash(c));});
 }

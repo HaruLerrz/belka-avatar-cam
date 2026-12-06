@@ -80,13 +80,31 @@ export interface AccelerationSnapshot {deviceName:string|null;selection:Accelera
 export interface ComponentSnapshot {ready:boolean;plan:import('./component-installation.js').ComponentPlan;reason?:string}
 export interface ComponentStorageSnapshot {supported:boolean;totalBytes:number;items:readonly {mode:'cpu'|'cuda';bytes:number;logicalBytes?:number;removable:boolean;reason?:string}[]}
 export interface ComponentStorageProgress {phase:'checking'|'removing';completedBytes:number;totalBytes:number}
-export interface ControllerState {revision:number;session:string|null;aim:AimTransition|null;speakingSince:number|null;lastAction:{name:Action;atSeconds:number}|null;ready:boolean;lookControl:boolean;cameraGaze:boolean;eyesFollowHead:boolean;body:AimTransition|null;bodyLean:boolean;bodyStatus:string;busy:boolean;pinned:boolean;visible:boolean;output:OutputStatus['state'];shortcutLabel:string;shortcutAvailable:boolean;motionEpoch:number;buildHash:string}
-export interface ControllerBridge {
- state():Promise<ControllerState>;clock():Promise<number>;setAim(x:number,y:number,session:string):Promise<ControllerState>;holdDirection(x:number,y:number,session:string):Promise<ControllerState>;release(session:string):Promise<ControllerState>;keepAlive(session:string):void;
- setPinned(pinned:boolean):Promise<ControllerState>;setEyesFollowHead(enabled:boolean):Promise<ControllerState>;setBodyLean(sideways:number,forward:number,session:string):Promise<ControllerState>;holdBodyLean(sideways:number,forward:number,session:string):Promise<ControllerState>;releaseBodyLean(session:string):Promise<ControllerState>;action(action:Action):Promise<ControllerState>;setTalking(talking:boolean):Promise<ControllerState>;close():Promise<void>;prepareDirections():Promise<void>;prepareCameraGaze():Promise<void>;prepareBodyLean():Promise<void>;onState(listener:(state:ControllerState)=>void):()=>void;
+export interface AppPreferences {
+ schemaVersion:1;
+ outputSettings:Required<OutputSettings>;
+ globalEnabled:boolean;
+ shortcuts:Record<Action,string>|null;
+ controller:{pinned:boolean;eyesFollowHead:boolean;hold:boolean;mode:'head'|'body';expressionLevel:0|1|2};
 }
-export interface BelkaBridge {
- openController():Promise<ControllerState>;controllerState():Promise<ControllerState>;onAim(listener:(aim:AimTransition)=>void):()=>void;onControllerState(listener:(state:ControllerState)=>void):()=>void;onLookControlRequest(listener:()=>void):()=>void;prepareLookControl(input:MotionPreparationInput):Promise<MotionBundle>;prepareSpeaking(input:MotionPreparationInput):Promise<MotionBundle>;prepareCameraGaze(input:MotionPreparationInput):Promise<MotionBundle>;onCameraGazeRequest(listener:()=>void):()=>void;onBodyLeanRequest(listener:()=>void):()=>void;prepareBodyLean(input:{sourceSha256:string;neutralFrameSha256:string;background:Uint8Array;mask:Uint8Array}):Promise<MotionBundle>;bodyRenderingStatus(input:{sourceSha256:string;ready:boolean;reason?:string}):Promise<void>;
+export interface PreferencesPatch {
+ outputSettings?:Partial<Required<OutputSettings>>;
+ globalEnabled?:boolean;
+ shortcuts?:Record<Action,string>|null;
+ controller?:Partial<AppPreferences['controller']>;
+}
+export interface PreferencesBridge {
+ getPreferences():Promise<AppPreferences>;
+ updatePreferences(patch:PreferencesPatch):Promise<AppPreferences>;
+ onPreferencesChanged(listener:(preferences:AppPreferences)=>void):()=>void;
+}
+export interface ControllerState {revision:number;session:string|null;aim:AimTransition|null;speakingSince:number|null;lastAction:{name:Action;atSeconds:number}|null;ready:boolean;lookControl:boolean;cameraGaze:boolean;eyesFollowHead:boolean;expressionReady:boolean;expressionLevel:0|1|2;body:AimTransition|null;bodyLean:boolean;bodyStatus:string;busy:boolean;pinned:boolean;visible:boolean;output:OutputStatus['state'];shortcutLabel:string;shortcutAvailable:boolean;motionEpoch:number;buildHash:string}
+export interface ControllerBridge extends PreferencesBridge {
+ state():Promise<ControllerState>;clock():Promise<number>;setAim(x:number,y:number,session:string):Promise<ControllerState>;holdDirection(x:number,y:number,session:string):Promise<ControllerState>;release(session:string):Promise<ControllerState>;keepAlive(session:string):void;
+ setPinned(pinned:boolean):Promise<ControllerState>;setEyesFollowHead(enabled:boolean):Promise<ControllerState>;setBodyLean(sideways:number,forward:number,session:string):Promise<ControllerState>;holdBodyLean(sideways:number,forward:number,session:string):Promise<ControllerState>;releaseBodyLean(session:string):Promise<ControllerState>;action(action:Action):Promise<ControllerState>;setTalking(talking:boolean):Promise<ControllerState>;close():Promise<void>;prepareDirections():Promise<void>;prepareCameraGaze():Promise<void>;prepareBodyLean():Promise<void>;prepareExpression():Promise<void>;onState(listener:(state:ControllerState)=>void):()=>void;
+}
+export interface BelkaBridge extends PreferencesBridge {
+ openController():Promise<ControllerState>;controllerState():Promise<ControllerState>;onAim(listener:(aim:AimTransition)=>void):()=>void;onControllerState(listener:(state:ControllerState)=>void):()=>void;onLookControlRequest(listener:()=>void):()=>void;prepareLookControl(input:MotionPreparationInput):Promise<MotionBundle>;prepareSpeaking(input:MotionPreparationInput):Promise<MotionBundle>;prepareCameraGaze(input:MotionPreparationInput):Promise<MotionBundle>;onCameraGazeRequest(listener:()=>void):()=>void;onBodyLeanRequest(listener:()=>void):()=>void;onExpressionRequest(listener:()=>void):()=>void;prepareExpression(input:MotionPreparationInput):Promise<MotionBundle>;prepareBodyLean(input:{sourceSha256:string;neutralFrameSha256:string;background:Uint8Array;mask:Uint8Array}):Promise<MotionBundle>;bodyRenderingStatus(input:{sourceSha256:string;ready:boolean;reason?:string}):Promise<void>;
  componentStorage():Promise<ComponentStorageSnapshot>;releaseComponents(target:'unused'|'all'):Promise<{removedBytes:number}>;onComponentStorageProgress(listener:(progress:ComponentStorageProgress)=>void):()=>void;
  storageLocation():Promise<StorageLocation>;openStorageFolder(target:'app'|'data'):Promise<void>;manageCamera():Promise<SetupSnapshot>;
  accelerationStatus():Promise<AccelerationSnapshot>;setAcceleration(mode:AccelerationMode):Promise<AccelerationSnapshot>;

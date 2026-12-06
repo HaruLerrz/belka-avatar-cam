@@ -1,18 +1,19 @@
 import {test} from 'node:test';
-import {SPEAKING_VERSION,FOREGROUND_TEXTURE_VERSION} from '../src/motion-clips.js';
+import {SPEAKING_VERSION,FOREGROUND_TEXTURE_VERSION,EXPRESSION_IDLE_FRAMES} from '../src/motion-clips.js';
 import {zipSync} from 'fflate';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {lookCameraFixture} from './motion-look-camera-fixtures.js';
+import {expressionAddonFixture} from './motion-expression-fixtures.js';
 import {decodeRgbaPng,encodeRgbaPng,compositeForegroundRgba} from '../src/rgba-png.js';
 import {createLayeredMotionBundle,foregroundTextureGate,createOpaqueMotionReference,convertForegroundAddon} from '../src/layered-motion.js';
-import {importMotionBundle,motionBundleFiles,attachSpeakingBundle,type MotionBundle,type MotionManifest} from '../src/motion-bundle.js';
+import {importMotionBundle,motionBundleFiles,attachSpeakingBundle,attachExpressionBundle,type MotionBundle,type MotionManifest} from '../src/motion-bundle.js';
 const hash=(b:Uint8Array)=>createHash('sha256').update(b).digest('hex'),W=1280,H=720;
 const codecs={decodePng:decodeRgbaPng,encodePng:encodeRgbaPng};
 let fixture:ReturnType<typeof make>|undefined,result:MotionBundle|undefined;
-function make(){const manifest=structuredClone(lookCameraFixture().fullManifest()) as any,F=new Uint8Array(W*H*4),B=new Uint8Array(F.length);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4,a=x>=140&&x<1140&&y>=30?(x<148?128:255):0;F.set(a?[70+x%80,90+y%70,110,a]:[19,21,23,0],i);B.set([30+x%17,60+y%13,95,255],i);}const source=compositeForegroundRgba(F,B) as Uint8Array,CN=source.slice();for(let i=0;i<CN.length;i+=4){CN[i]=Math.min(255,CN[i]!+2);}
+function make(solidAlpha=255){const manifest=structuredClone(lookCameraFixture().fullManifest()) as any,F=new Uint8Array(W*H*4),B=new Uint8Array(F.length);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4,a=x>=140&&x<1140&&y>=30?(x<148?128:solidAlpha):0;F.set(a?[70+x%80,90+y%70,110,a]:[19,21,23,0],i);B.set([30+x%17,60+y%13,95,255],i);}const source=compositeForegroundRgba(F,B) as Uint8Array,CN=source.slice();for(let i=0;i<CN.length;i+=4){CN[i]=Math.min(255,CN[i]!+2);}
  const images:Record<string,Uint8Array>={'source.png':encodeRgbaPng({width:W,height:H,rgba:source}),'neutral.png':encodeRgbaPng({width:W,height:H,rgba:CN})};manifest.source.source_sha256=hash(images['source.png']!);manifest.source.source_id='layered-authoring-test';manifest.neutral_frame_sha256=hash(CN);manifest.composition.neutral.sha256=hash(images['neutral.png']!);
- for(const c of manifest.clips){if(c.id==='speaking'){c.columns=7;c.rows=7;manifest.preparation.speaking_version=SPEAKING_VERSION;}const r=c.region,anchor=new Uint8Array(r.width*r.height*4);for(let y=0;y<r.height;y++)anchor.set(CN.subarray(((r.y+y)*W+r.x)*4,((r.y+y)*W+r.x+r.width)*4),y*r.width*4);c.neutral_frame_sha256=hash(anchor);const width=c.columns*r.width,height=c.rows*r.height,p=new Uint8Array(width*height*4);for(let cell=0;cell<c.columns*c.rows;cell++){for(let y=0;y<r.height;y++)p.set(anchor.subarray(y*r.width*4,(y+1)*r.width*4),((Math.floor(cell/c.columns)*r.height+y)*width+cell%c.columns*r.width)*4);if(cell>0&&cell<c.frame_count-1&&!(c.id==='speaking'&&[0,12,24,36,48].includes(cell))){let sx=-1,sy=-1;for(let yy=0;yy<r.height&&sx<0;yy++)for(let xx=0;xx<r.width;xx++)if(F[((r.y+yy)*W+r.x+xx)*4+3]===255){sx=xx;sy=yy;break;}if(sx<0)throw Error('Noopaque fixture pixel');const at=((Math.floor(cell/c.columns)*r.height+sy)*width+cell%c.columns*r.width+sx)*4;p[at]=p[at]!^((cell%15)+1);}}images[c.file]=encodeRgbaPng({width,height,rgba:p});c.sha256=hash(images[c.file]!);}
+ for(const c of manifest.clips){if(c.id==='speaking'){c.columns=7;c.rows=7;manifest.preparation.speaking_version=SPEAKING_VERSION;}const r=c.region,anchor=new Uint8Array(r.width*r.height*4);for(let y=0;y<r.height;y++)anchor.set(CN.subarray(((r.y+y)*W+r.x)*4,((r.y+y)*W+r.x+r.width)*4),y*r.width*4);c.neutral_frame_sha256=hash(anchor);const width=c.columns*r.width,height=c.rows*r.height,p=new Uint8Array(width*height*4);for(let cell=0;cell<c.columns*c.rows;cell++){for(let y=0;y<r.height;y++)p.set(anchor.subarray(y*r.width*4,(y+1)*r.width*4),((Math.floor(cell/c.columns)*r.height+y)*width+cell%c.columns*r.width)*4);if(cell>0&&cell<c.frame_count-1&&!(c.id==='speaking'&&[0,12,24,36,48].includes(cell))){let sx=-1,sy=-1;for(let yy=0;yy<r.height&&sx<0;yy++)for(let xx=0;xx<r.width;xx++)if(F[((r.y+yy)*W+r.x+xx)*4+3]!>=250){sx=xx;sy=yy;break;}if(sx<0)throw Error('Noopaque fixture pixel');const at=((Math.floor(cell/c.columns)*r.height+sy)*width+cell%c.columns*r.width+sx)*4;p[at]=p[at]!^((cell%15)+1);}}images[c.file]=encodeRgbaPng({width,height,rgba:p});c.sha256=hash(images[c.file]!);}
  manifest.look_camera.base_look_sha256=manifest.clips.find((c:any)=>c.id==='look-control').sha256;const files=[{name:'motion.json',bytes:new TextEncoder().encode(JSON.stringify(manifest))},...Object.entries(images).map(([name,bytes])=>({name,bytes}))];return {base:importMotionBundle(files,{decodePng:decodeRgbaPng}),layers:{foregroundPng:encodeRgbaPng({width:W,height:H,rgba:F}),backgroundPng:encodeRgbaPng({width:W,height:H,rgba:B})},F,B,source,CN};}
 const get=()=>fixture??=make();const merged=()=>result??=createLayeredMotionBundle(get().base,get().layers,codecs);
 test('LP neutral delta is applied only in opaque true foreground; no inferred old scene survives outside alpha',()=>{const f=get(),m=merged(),d=decodeRgbaPng(m.neutral!.png);assert.equal(m.manifest.composition?.mode,'foreground-patches-v2');for(let i=0;i<d.rgba.length;i+=4){const a=f.F[i+3]!;assert.equal(d.rgba[i+3],a);if(a===0)assert.deepEqual([...d.rgba.subarray(i,i+4)],[0,0,0,0]);else if(a===128)assert.equal(d.rgba[i],f.F[i]);else assert.equal(d.rgba[i],f.F[i]!+2);}assert.notEqual(hash(d.rgba),hash(f.F));assert.deepEqual(m.sourcePng,f.base.sourcePng);});
@@ -66,4 +67,24 @@ test('legacy foreground stays importable but cannot be partially upgraded throug
  const current=merged(),{foreground_texture_version:discarded,...preparation}=current.manifest.preparation,manifest={...current.manifest,preparation};
  const legacy=importMotionBundle(motionBundleFiles(current).map(file=>file.name==='motion.json'?{name:file.name,bytes:new TextEncoder().encode(JSON.stringify(manifest))}:file),{decodePng:decodeRgbaPng});
  assert.equal(legacy.manifest.composition!.mode,'foreground-patches-v2');assert.throws(()=>convertForegroundAddon(legacy,[],codecs),/先更新完整動態/);
+});
+
+test('expression addon preserves four authoritative FG idle cells and rebinds both opaque and FG idle hashes',()=>{
+ const f=make(253),base=createLayeredMotionBundle(f.base,f.layers,codecs),reference=createOpaqueMotionReference(base,codecs),fixture=expressionAddonFixture({base:reference,decode:decodeRgbaPng});
+ // The generic opaque fixture can animate a background pixel. Put its expression
+ // change inside the actual FG, while the idle blink varies a separate channel.
+ fixture.edit((pixels,width)=>{const r=fixture.addon.clip.region!;let local=-1;for(let y=0;y<r.height&&local<0;y++)for(let x=0;x<r.width;x++)if(f.F[((r.y+y)*W+r.x+x)*4+3]!>=250){local=y*r.width+x;break;}assert.ok(local>=0);const x=local%r.width,y=Math.floor(local/r.width);for(let row=1;row<3;row++)for(let col=0;col<4;col++){const at=((row*r.height+y)*width+col*r.width+x)*4;pixels[at+1]=pixels[at+1]!^(row*37);}});
+ const converted=convertForegroundAddon(base,fixture.files(),codecs),updated=attachExpressionBundle(base,converted,decodeRgbaPng);
+ assert.equal(updated.manifest.expression!.base_idle_sha256,base.manifest.clips.find(c=>c.id==='idle')!.sha256);
+ for(const c of base.manifest.clips)assert.deepEqual(updated.atlases[c.id]!.png,base.atlases[c.id]!.png);
+ assert.deepEqual(updated.neutral!.png,base.neutral!.png);assert.deepEqual(updated.sourcePng,base.sourcePng);assert.deepEqual(updated.bodyLean!.background.png,base.bodyLean!.background.png);
+ const expression=updated.manifest.clips.find(c=>c.id==='expression')!,r=expression.region!,atlas=decodeRgbaPng(updated.atlases.expression!.png),idle=base.manifest.clips.find(c=>c.id==='idle')!,h=idle.region!,pixels=decodeRgbaPng(base.atlases.idle.png);
+ for(let col=0;col<4;col++){const index=EXPRESSION_IDLE_FRAMES[col]!;for(let y=0;y<r.height;y++){const from=((Math.floor(index/idle.columns)*h.height+r.y-h.y+y)*pixels.width+index%idle.columns*h.width+r.x-h.x)*4,to=(y*atlas.width+col*r.width)*4;assert.deepEqual(atlas.rgba.subarray(to,to+r.width*4),pixels.rgba.subarray(from,from+r.width*4));}}
+ const opaque=createOpaqueMotionReference(updated,codecs);assert.equal(opaque.manifest.expression!.base_idle_sha256,opaque.manifest.clips.find(c=>c.id==='idle')!.sha256);assert.notEqual(opaque.manifest.expression!.base_idle_sha256,updated.manifest.expression!.base_idle_sha256);
+ const layeredAgain=createLayeredMotionBundle(opaque,f.layers,codecs);assert.equal(layeredAgain.manifest.expression!.base_idle_sha256,layeredAgain.manifest.clips.find(c=>c.id==='idle')!.sha256);assert.ok(layeredAgain.stats.decodedBytes<=96*1024*1024);
+});
+test('expression converter validates raw idle binding before restoring trusted FG row0',()=>{
+ const base=merged(),reference=createOpaqueMotionReference(base,codecs),f=expressionAddonFixture({base:reference,decode:decodeRgbaPng}),files=f.files(),manifest=JSON.parse(new TextDecoder().decode(files[0]!.bytes));manifest.base_idle_sha256='0'.repeat(64);
+ assert.throws(()=>convertForegroundAddon(base,[{...files[0]!,bytes:new TextEncoder().encode(JSON.stringify(manifest))},files[1]!],codecs),/idle/);
+ f.edit(pixels=>{pixels[0]=pixels[0]!^1;});assert.throws(()=>convertForegroundAddon(base,f.files(),codecs),/中性|idle|錨點/);
 });
