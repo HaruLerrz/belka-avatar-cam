@@ -49,7 +49,7 @@
 <ol class="workflow-path" aria-label="使用步驟">
   <li id="scene-step"><span class="step-number" aria-hidden="true">1</span>確認完整場景</li>
   <li id="layers-step"><span class="step-number" aria-hidden="true">2</span>拆出人物與房間</li>
-  <li id="motion-step"><span class="step-number" aria-hidden="true">3</span>取景、製作與輸出</li>
+  <li id="motion-step"><span class="step-number" aria-hidden="true">3</span>製作人物、取景與輸出</li>
 </ol>
 <section class="panel photo-panel">
   <div class="photo-row">
@@ -220,6 +220,6 @@
 </details>
 <footer>照片與人物素材預設儲存在本機。交給自己的 AI 前，會先由你儲存附件。</footer>
 </main>
-<dialog id="scene-framing" class="scene-framing" aria-labelledby="framing-heading"><div class="framing-heading"><div><h2 id="framing-heading">調整鏡頭取景</h2><p>拖動取景框、調整大小，右側立即預覽。完整原素材會保留。</p></div><button id="framing-cancel" aria-label="取消取景調整">取消</button></div><div class="framing-panes"><figure><figcaption>完整場景（鏡像顯示）</figcaption><canvas id="framing-source" class="framing-source" tabindex="0" aria-label="取景框，拖曳或按方向鍵移動，加減鍵縮放"></canvas></figure><figure><figcaption>實際輸出範圍（取景預覽）</figcaption><canvas id="framing-output" width="640" height="360"></canvas></figure></div><div class="framing-controls"><label for="framing-zoom">取景大小 <output id="framing-zoom-value">1.00×</output></label><input id="framing-zoom" type="range" min="1" max="3" step="0.01" value="1"><button id="framing-reset">顯示最寬範圍</button></div><p id="framing-note" class="muted">方向鍵可微調，按住 Shift 可加快。取景會同時作用於人物與房間。</p><p id="framing-status" role="status" aria-live="polite"></p><div class="framing-actions"><button id="framing-expand">空間不夠，讓 AI 補大場景</button><button id="framing-apply" class="primary">套用取景</button></div><p class="muted">確認完整場景後，還需完成第 2 階段拆圖；三張備妥後才製作動態。已安裝模型可沿用。取景只能使用原圖範圍；廣角透視與額外空間會由 AI 在完整場景一起準備。</p></dialog>
+<dialog id="scene-framing" class="scene-framing" aria-labelledby="framing-heading"><div class="framing-heading"><div><h2 id="framing-heading">調整鏡頭取景</h2><p id="framing-description">人物做好後再調整取景，完整原素材會保留。</p></div><button id="framing-cancel" aria-label="取消取景調整">取消</button></div><div class="framing-panes"><figure><figcaption>完整場景（鏡像顯示）</figcaption><canvas id="framing-source" class="framing-source" tabindex="0" aria-label="取景框，拖曳或按方向鍵移動，加減鍵縮放"></canvas></figure><figure><figcaption>實際輸出範圍（取景預覽）</figcaption><canvas id="framing-output" width="640" height="360"></canvas></figure></div><div id="framing-controls" class="framing-controls"><label for="framing-zoom">取景大小 <output id="framing-zoom-value">1.00×</output></label><input id="framing-zoom" type="range" min="1" max="3" step="0.01" value="1"><button id="framing-reset">顯示最寬範圍</button></div><p id="framing-note" class="muted">方向鍵可微調，按住 Shift 可加快。取景會同時作用於人物與房間。</p><p id="framing-status" role="status" aria-live="polite"></p><div class="framing-actions"><button id="framing-expand">空間不夠，讓 AI 補大場景</button><button id="framing-apply" class="primary">套用取景</button></div><p class="muted">完整素材先製作人物，完成後才調整取景；調整不需重新製作。已安裝模型可沿用。取景只能使用原圖範圍；廣角透視與額外空間會由 AI 在完整場景一起準備。</p></dialog>
 </body>
 </html>

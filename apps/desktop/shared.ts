@@ -66,7 +66,7 @@ export interface MeshAvatarDocument extends AvatarBase {kind?:'mesh';rig:Rig;ass
 export interface ClipAvatarDocument extends AvatarBase {kind:'clips';motionBundle:MotionBundle}
 export type AvatarDocument=MeshAvatarDocument|ClipAvatarDocument;
 export function avatarSourcePng(document:AvatarDocument):Uint8Array|undefined{return document.kind==='clips'?document.motionBundle.sourcePng:document.composition?.original;}
-export interface MotionProgress {event?:string;stage?:string;message?:string;progress?:number;phase?:string;clip?:string;frame?:number;total?:number;completed?:number;estimatedRemainingSeconds?:number}
+export interface MotionProgress {diagnostic?:{id:string;code:string;stage?:string;reason:string;saved:boolean};event?:string;stage?:string;message?:string;progress?:number;phase?:string;clip?:string;frame?:number;total?:number;completed?:number;estimatedRemainingSeconds?:number}
 export interface MotionPreparationInput {landmarks:readonly Readonly<{x:number;y:number;z:number}>[];sourceSha256:string;sourceId:string;scene?:SourceSceneReference;layers?:{foregroundPng:Uint8Array;backgroundPng:Uint8Array}}
 
 export interface SelectedPhoto {name:string;bytes:Uint8Array}
