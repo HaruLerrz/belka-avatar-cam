@@ -6,27 +6,46 @@ import native_math as m
 import native_worker as w
 from PIL import Image
 class NativeMotionTests(unittest.TestCase):
- def test_expression_controls_keep_twelve_states_and_original_blink_mapping(self):
-  self.assertEqual(m.EXPRESSION_AMOUNTS,(0.,.25,.60));self.assertEqual(m.EXPRESSION_IDLE_FRAMES,(0,5,2,6))
-  for index in range(12):
+ def test_expression_controls_keep_sixteen_states_and_original_blink_mapping(self):
+  self.assertEqual(m.EXPRESSION_AMOUNTS,(0.,.25,.60,-.30));self.assertEqual(m.EXPRESSION_IDLE_FRAMES,(0,5,2,6))
+  for index in range(16):
    p=m.expression_controls(index);self.assertEqual(p['smile'],m.EXPRESSION_AMOUNTS[index//4]);self.assertEqual(p['eyeClosure'],m.EXPRESSION_CLOSURES[index%4])
    for key in ('pitchDegrees','yawDegrees','rollDegrees','eyeballX','eyeballY','wink','eyebrow'):self.assertEqual(p[key],0.)
-  for value in (-1,12,True,.5):
+  for value in (-1,16,True,.5):
    with self.assertRaises(ValueError):m.expression_controls(value)
  def test_expression_delta_is_small_source_relative_official_smile_and_cannot_mix_actions(self):
   class Delta(dict):
    def __getitem__(self,key):return self.get(key,0.)
-  d=Delta();self.assertIs(w.apply_smile_expression(d,{'smile':.08}),d);self.assertEqual(len(d),8);self.assertAlmostEqual(d[0,14,1],-.0016);self.assertAlmostEqual(d[0,17,2],.00024)
-  for control in ({'smile':.601},{'smile':float('nan')},{'smile':-.01},{'smile':.04,'yawDegrees':1},{'smile':.04,'lipExpressionDelta18':[0]*18}):
+  d=Delta();self.assertIs(w.apply_smile_expression(d,{'smile':.08}),d);self.assertEqual(len(d),8);self.assertAlmostEqual(d[0,14,1],-.0016);self.assertAlmostEqual(d[0,17,2],.00024);negative=Delta();w.apply_smile_expression(negative,{'smile':-.3});self.assertAlmostEqual(negative[0,14,1],.006);self.assertAlmostEqual(negative[0,17,2],-.0009)
+  for control in ({'smile':.601},{'smile':float('nan')},{'smile':-.301},{'smile':.04,'yawDegrees':1},{'smile':.04,'lipExpressionDelta18':[0]*18}):
    with self.assertRaises(ValueError):w.apply_smile_expression(Delta(),control)
- def test_expression_pack_preserves_all_twelve_states_without_wrong_endpoint_neutral_requirement(self):
+ def test_expression_pack_preserves_all_sixteen_states_without_wrong_endpoint_neutral_requirement(self):
   neutral=Image.new('RGBA',(20,12),(80,90,100,255));region={'x':8,'y':4,'width':4,'height':4};frames=[neutral]
-  for index in range(1,12):
+  for index in range(1,16):
    image=neutral.copy();image.putpixel((9,5),(80+index,90,100,255));frames.append(image)
   with tempfile.TemporaryDirectory(prefix='belka-expression-pack-')as directory:
    root=pathlib.Path(directory)
-   with self.assertRaises(w.NativeDecodedBudgetError):w.pack_expression(root,frames,neutral,region,m,767)
-   self.assertEqual(list(root.iterdir()),[]);clip,decoded=w.pack_expression(root,frames,neutral,region,m,768);self.assertEqual(decoded,768);self.assertEqual((clip['frame_count'],clip['columns'],clip['rows']),(12,4,3));atlas=Image.open(root/'expression.png');self.assertEqual(atlas.crop((0,0,4,4)).tobytes(),w.crop_region(neutral,region).tobytes());self.assertEqual(atlas.crop((12,8,16,12)).tobytes(),w.crop_region(frames[11],region).tobytes())
+   with self.assertRaises(w.NativeDecodedBudgetError):w.pack_expression(root,frames,neutral,region,m,1023)
+   self.assertEqual(list(root.iterdir()),[]);clip,decoded=w.pack_expression(root,frames,neutral,region,m,1024);self.assertEqual(decoded,1024);self.assertEqual((clip['frame_count'],clip['columns'],clip['rows']),(16,4,4));atlas=Image.open(root/'expression.png');self.assertEqual(atlas.crop((0,0,4,4)).tobytes(),w.crop_region(neutral,region).tobytes());self.assertEqual(atlas.crop((12,12,16,16)).tobytes(),w.crop_region(frames[15],region).tobytes())
+ def test_expression_reuse_checks_v1_sha_layout_and_trusted_idle_before_copying_twelve_cells(self):
+  neutral=Image.new('RGBA',(20,12),(80,90,100,255));region={'x':8,'y':4,'width':4,'height':4};idle=Image.new('RGBA',(16,8),(80,90,100,255))
+  for index in range(1,7):idle.putpixel((index%4*4+1,index//4*4+1),(80+index,90,100,255))
+  atlas=Image.new('RGBA',(16,12))
+  for row in range(3):
+   for col,index in enumerate(m.EXPRESSION_IDLE_FRAMES):
+    cell=idle.crop((index%4*4,index//4*4,index%4*4+4,index//4*4+4))
+    if row:cell.putpixel((2,2),(80+row*20,90,100,255))
+    atlas.paste(cell,(col*4,row*4))
+  with tempfile.TemporaryDirectory(prefix='belka-expression-reuse-')as directory:
+   root=pathlib.Path(directory);file=root/'expression.png';atlas.save(file);digest=w.sha(file);loaded,actual=w.load_base_expression(root,file,digest,list(region.values()),idle,region,4,neutral,m);self.assertEqual(loaded.tobytes(),atlas.tobytes());self.assertEqual(actual,region)
+   frames=[w.reconstruct_idle(loaded,region,4,i,neutral)for i in range(12)]
+   for i in range(4):
+    frame=neutral.copy();frame.putpixel((9,5),(60-i,90,100,255));frames.append(frame)
+   output=root/'output';output.mkdir();clip,total=w.pack_expression(output,frames,neutral,region,m,1024);packed=Image.open(output/'expression.png');self.assertEqual(packed.crop((0,0,16,12)).tobytes(),atlas.tobytes());self.assertEqual(w.sha(file),digest);self.assertEqual(total,1024)
+   with self.assertRaisesRegex(ValueError,'SHA'):w.load_base_expression(root,file,'0'*64,list(region.values()),idle,region,4,neutral,m)
+   atlas.putpixel((5,1),(1,2,3,255));atlas.save(file)
+   with self.assertRaisesRegex(ValueError,'blink row'):w.load_base_expression(root,file,w.sha(file),list(region.values()),idle,region,4,neutral,m)
+   with self.assertRaisesRegex(ValueError,'inside'):w.load_base_expression(root,file,w.sha(file),[0,0,4,4],idle,region,4,neutral,m)
  def test_progress_wire_survives_legacy_windows_stdout_encoding(self):
   expected='輕量製作使用 相容顯示卡（NVIDIA GeForce RTX 2080 Super with Max-Q Design）／顯示器™ 🖥'
   buffer=io.BytesIO();stream=io.TextIOWrapper(buffer,encoding='cp950',errors='strict')

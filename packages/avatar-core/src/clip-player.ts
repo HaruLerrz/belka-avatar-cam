@@ -2,7 +2,7 @@ import {sampleAim,createAimTransition,validateAimTransition,type AimTransition,t
 import {NaturalSpeech,SPEECH_PHRASE_ANCHORS} from './natural-speech.js';
 import {NaturalIdle} from './natural-idle.js';
 import type {MotionBundle,MotionClipManifest} from './motion-bundle.js';
-import {BASE_MOTION_CLIP_IDS,MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,hasExpression as bundleHasExpression,type ExpressionLevel,hasLookControl as bundleHasLookControl,hasCameraGaze as bundleHasCameraGaze,LOOK_CONTROL_GRID,type MotionClipId} from './motion-clips.js';
+import {BASE_MOTION_CLIP_IDS,MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,hasExpression as bundleHasExpression,hasCurrentExpression as bundleHasCurrentExpression,EXPRESSION_VERSION,type ExpressionLevel,hasLookControl as bundleHasLookControl,hasCameraGaze as bundleHasCameraGaze,LOOK_CONTROL_GRID,type MotionClipId} from './motion-clips.js';
 export {hasSpeaking} from './motion-clips.js';
 
 export type ClipAction='nod'|'look-left'|'look-right'|'neutral'|'talk';
@@ -55,7 +55,7 @@ export class ClipPlayer {
  private blinkEnabled:boolean;private readonly nativePatches:boolean;private readonly nativeSpeakingV3:boolean;private readonly nativeSpeakingV4:boolean;private readonly naturalSpeech:NaturalSpeech;private readonly idleSeed:number;private naturalIdle:NaturalIdle;private idleEpochSeconds:number;
  private state:State;
  private lastSampleSeconds:number;
- private lastEventSeconds=-Infinity;private aimSnapshot:AimTransition|null=null;private lastAimSeq=-1;private readonly lookControlAvailable:boolean;private readonly cameraGazeAvailable:boolean;private eyesFollowHead:boolean;private readonly expressionAvailable:boolean;private desiredExpression:ExpressionLevel=0;
+ private lastEventSeconds=-Infinity;private aimSnapshot:AimTransition|null=null;private lastAimSeq=-1;private readonly lookControlAvailable:boolean;private readonly cameraGazeAvailable:boolean;private eyesFollowHead:boolean;private readonly expressionAvailable:boolean;private readonly currentExpressionAvailable:boolean;private desiredExpression:ExpressionLevel=0;
  constructor(bundle:Pick<MotionBundle,'manifest'>,options:ClipPlayerOptions={}){
   const {manifest}=bundle;
   if(manifest.kind!=='belka-motion-bundle'||manifest.schema_version!=='1.0.0')throw new Error('Unsupported motion bundle.');
@@ -66,11 +66,11 @@ export class ClipPlayer {
    if(!ids.includes(clip.id)||this.clips.has(clip.id)||!Number.isInteger(clip.frame_count)||clip.frame_count<3||clip.frame_count>240
     ||!Number.isInteger(clip.fps)||clip.fps<1||clip.fps>30||!Number.isInteger(clip.columns)||clip.columns<1
     ||!Number.isInteger(clip.rows)||clip.rows<1||clip.frame_count>clip.columns*clip.rows)throw new Error('Invalid clip timing or layout.');
-   if(this.nativePatches){const region=(clip as typeof clip&{region?:{x:number;y:number;width:number;height:number}}).region;if(!region||Object.values(region).some(value=>!Number.isInteger(value))||region.x<0||region.y<0||region.width<1||region.height<1||region.x+region.width>this.width||region.y+region.height>this.height)throw new Error('Invalid native patch region.');if(clip.id==='idle'&&clip.frame_count!==8)throw new Error('Native idle requires eight authored states.');const expected=clip.id==='idle'?[8,12]:clip.id==='speaking'?[49,12]:clip.id==='expression'?[12,12]:(clip.id==='look-control'||clip.id==='look-camera')?[16,12]:[17,8];if(clip.frame_count!==expected[0]||clip.fps!==expected[1])throw new Error('Invalid native camera clip recipe.');}
+   if(this.nativePatches){const region=(clip as typeof clip&{region?:{x:number;y:number;width:number;height:number}}).region;if(!region||Object.values(region).some(value=>!Number.isInteger(value))||region.x<0||region.y<0||region.width<1||region.height<1||region.x+region.width>this.width||region.y+region.height>this.height)throw new Error('Invalid native patch region.');if(clip.id==='idle'&&clip.frame_count!==8)throw new Error('Native idle requires eight authored states.');const expected=clip.id==='idle'?[8,12]:clip.id==='speaking'?[49,12]:clip.id==='expression'?[manifest.preparation.expression_version===EXPRESSION_VERSION?16:12,12]:(clip.id==='look-control'||clip.id==='look-camera')?[16,12]:[17,8];if(clip.frame_count!==expected[0]||clip.fps!==expected[1])throw new Error('Invalid native camera clip recipe.');}
    this.clips.set(clip.id,clip);
   }
   if((this.nativePatches?BASE_MOTION_CLIP_IDS:REQUIRED_MOTION_CLIP_IDS).some(id=>!this.clips.has(id)))throw new Error('Missing motion clip.');
-  this.expressionAvailable=bundleHasExpression(bundle);this.setExpression(options.expressionLevel??0);
+  this.expressionAvailable=bundleHasExpression(bundle);this.currentExpressionAvailable=bundleHasCurrentExpression(bundle);this.setExpression(options.expressionLevel??0);
   this.lookControlAvailable=this.nativePatches&&bundleHasLookControl(bundle);if(this.clips.has('look-control')&&!this.lookControlAvailable)throw new Error('Invalid authored look-control metadata.');
   this.cameraGazeAvailable=bundleHasCameraGaze(bundle);if(this.clips.has('look-camera')&&!this.cameraGazeAvailable)throw new Error('Invalid camera-gaze metadata.');this.eyesFollowHead=options.eyesFollowHead??false;if(typeof this.eyesFollowHead!=='boolean')throw new TypeError('Eyes-follow-head must be boolean.');
   const returnMs=options.returnToNeutralMs??350;
@@ -84,8 +84,8 @@ export class ClipPlayer {
  get hasLookControl():boolean{return this.lookControlAvailable;}
  get hasExpression():boolean{return this.expressionAvailable;}
  get expressionLevel():ExpressionLevel{return this.desiredExpression;}
- get effectiveExpressionLevel():ExpressionLevel{return this.expressionAvailable?this.desiredExpression:0;}
- setExpression(level:ExpressionLevel):void{if(level!==0&&level!==1&&level!==2)throw new RangeError('Expression level must be0,1or2.');this.desiredExpression=level;}
+ get effectiveExpressionLevel():ExpressionLevel{return this.expressionAvailable&&(this.desiredExpression!==3||this.currentExpressionAvailable)?this.desiredExpression:0;}
+ setExpression(level:ExpressionLevel):void{if(level!==0&&level!==1&&level!==2&&level!==3)throw new RangeError('Expression level must be0,1,2or3.');this.desiredExpression=level;}
  get isAiming():boolean{return this.state.phase==='aim';}
  get hasSpeaking():boolean{return this.clips.has('speaking');}
  /** Desired toggle state, including a speaking intent waiting for its shared neutral anchor. */
@@ -178,7 +178,7 @@ export class ClipPlayer {
    // Physical elapsed time keeps independent views and low-FPS consumers in sync.
    index=state.phase==='speaking'&&this.nativeSpeakingV4?this.naturalSpeech.sample(elapsed).frameIndex:state.phase==='speaking'&&this.nativeSpeakingV3?v3SpeechFrame(elapsed):state.phase==='idle'||state.phase==='speaking'?frame%(clip.frame_count-1):Math.min(clip.frame_count-1,frame);
   }
-  if(state.phase==='idle'&&this.expressionAvailable&&this.desiredExpression!==0){const column=index===5?1:index===2?2:index===6||index===1?3:0;clipId='expression';clip=this.clips.get(clipId)!;index=this.desiredExpression*4+column;}
+  const expression=this.effectiveExpressionLevel;if(state.phase==='idle'&&expression!==0){const column=index===5?1:index===2?2:index===6||index===1?3:0;clipId='expression';clip=this.clips.get(clipId)!;index=expression*4+column;}
   const region=this.nativePatches?(clip as typeof clip&{region:{x:number;y:number;width:number;height:number}}).region:undefined,width=region?.width??this.width,height=region?.height??this.height;
   const eyeClip=state.phase==='aim'&&clipId==='look-control'&&this.cameraGazeAvailable&&!this.eyesFollowHead?this.clips.get('look-camera'):undefined,eye=eyeClip?.region;
   const overlay:ClipSample['overlay']=eyeClip&&eye?{clipId:'look-camera',frameIndex:index,sourceRect:{x:index%eyeClip.columns*eye.width,y:Math.floor(index/eyeClip.columns)*eye.height,width:eye.width,height:eye.height},destinationRect:eye}:undefined;

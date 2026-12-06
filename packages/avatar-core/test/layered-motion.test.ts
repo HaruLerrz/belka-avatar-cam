@@ -73,7 +73,7 @@ test('expression addon preserves four authoritative FG idle cells and rebinds bo
  const f=make(253),base=createLayeredMotionBundle(f.base,f.layers,codecs),reference=createOpaqueMotionReference(base,codecs),fixture=expressionAddonFixture({base:reference,decode:decodeRgbaPng});
  // The generic opaque fixture can animate a background pixel. Put its expression
  // change inside the actual FG, while the idle blink varies a separate channel.
- fixture.edit((pixels,width)=>{const r=fixture.addon.clip.region!;let local=-1;for(let y=0;y<r.height&&local<0;y++)for(let x=0;x<r.width;x++)if(f.F[((r.y+y)*W+r.x+x)*4+3]!>=250){local=y*r.width+x;break;}assert.ok(local>=0);const x=local%r.width,y=Math.floor(local/r.width);for(let row=1;row<3;row++)for(let col=0;col<4;col++){const at=((row*r.height+y)*width+col*r.width+x)*4;pixels[at+1]=pixels[at+1]!^(row*37);}});
+ fixture.edit((pixels,width)=>{const r=fixture.addon.clip.region!;let local=-1;for(let y=0;y<r.height&&local<0;y++)for(let x=0;x<r.width;x++)if(f.F[((r.y+y)*W+r.x+x)*4+3]!>=250){local=y*r.width+x;break;}assert.ok(local>=0);const x=local%r.width,y=Math.floor(local/r.width);for(let row=1;row<fixture.addon.clip.rows;row++)for(let col=0;col<4;col++){const at=((row*r.height+y)*width+col*r.width+x)*4;pixels[at+1]=pixels[at+1]!^(row*37);}});
  const converted=convertForegroundAddon(base,fixture.files(),codecs),updated=attachExpressionBundle(base,converted,decodeRgbaPng);
  assert.equal(updated.manifest.expression!.base_idle_sha256,base.manifest.clips.find(c=>c.id==='idle')!.sha256);
  for(const c of base.manifest.clips)assert.deepEqual(updated.atlases[c.id]!.png,base.atlases[c.id]!.png);
@@ -87,4 +87,36 @@ test('expression converter validates raw idle binding before restoring trusted F
  const base=merged(),reference=createOpaqueMotionReference(base,codecs),f=expressionAddonFixture({base:reference,decode:decodeRgbaPng}),files=f.files(),manifest=JSON.parse(new TextDecoder().decode(files[0]!.bytes));manifest.base_idle_sha256='0'.repeat(64);
  assert.throws(()=>convertForegroundAddon(base,[{...files[0]!,bytes:new TextEncoder().encode(JSON.stringify(manifest))},files[1]!],codecs),/idle/);
  f.edit(pixels=>{pixels[0]=pixels[0]!^1;});assert.throws(()=>convertForegroundAddon(base,f.files(),codecs),/中性|idle|錨點/);
+});
+
+
+test('v1 expression upgrade preserves all twelve trusted FG cells and converts only the new relaxed row',()=>{
+ const f=make(253),rawFixture=expressionAddonFixture({base:f.base,decode:decodeRgbaPng});
+ // Give every expression row a textured FG pixel, independent of the blink's red channel.
+ const region=rawFixture.addon.clip.region!;let local=-1;
+ for(let y=0;y<region.height&&local<0;y++)for(let x=0;x<region.width;x++)if(f.F[((region.y+y)*W+region.x+x)*4+3]!>=250){local=y*region.width+x;break;}
+ assert.ok(local>=0);const x=local%region.width,y=Math.floor(local/region.width);
+ rawFixture.edit((pixels,width)=>{for(let row=1;row<rawFixture.addon.clip.rows;row++)for(let col=0;col<4;col++){const at=((row*region.height+y)*width+col*region.width+x)*4;pixels[at+1]=pixels[at+1]!^(row*37);}});
+ const rawFiles=rawFixture.files(),raw=decodeRgbaPng(rawFiles[1]!.bytes),legacyPng=encodeRgbaPng({width:raw.width,height:region.height*3,rgba:raw.rgba.slice(0,raw.width*region.height*3*4)});
+ const legacyManifest={...f.base.manifest,preparation:{...f.base.manifest.preparation,expression_version:'lp-expression-v1'},expression:{base_idle_sha256:f.base.manifest.clips.find(c=>c.id==='idle')!.sha256},clips:[...f.base.manifest.clips,{...rawFixture.addon.clip,sha256:hash(legacyPng),frame_count:12,rows:3}]};
+ const opaqueLegacy=importMotionBundle([...motionBundleFiles(f.base).filter(file=>file.name!=='motion.json'),{name:'motion.json',bytes:new TextEncoder().encode(JSON.stringify(legacyManifest))},{name:'expression.png',bytes:legacyPng}],{decodePng:decodeRgbaPng});
+ const base=createLayeredMotionBundle(opaqueLegacy,f.layers,codecs),reference=createOpaqueMotionReference(base,codecs),nextFixture=expressionAddonFixture({base:reference,decode:decodeRgbaPng}),trustedOpaque=decodeRgbaPng(reference.atlases.expression!.png),trustedFg=decodeRgbaPng(base.atlases.expression!.png);
+ assert.equal(nextFixture.addon.clip.frame_count,16);
+ nextFixture.edit((pixels,width)=>{pixels.set(trustedOpaque.rgba);for(let col=0;col<4;col++){const at=((3*region.height+y)*width+col*region.width+x)*4;pixels[at+1]=pixels[at+1]!^111;}});
+ const before=hash(base.atlases.expression!.png),converted=convertForegroundAddon(base,nextFixture.files(),codecs),updated=attachExpressionBundle(base,converted,decodeRgbaPng),result=decodeRgbaPng(updated.atlases.expression!.png);
+ assert.deepEqual(result.rgba.subarray(0,trustedFg.rgba.length),trustedFg.rgba);
+ assert.equal(hash(base.atlases.expression!.png),before,'upgrade does not mutate its input');
+ for(const c of base.manifest.clips.filter(c=>c.id!=='expression'))assert.deepEqual(updated.atlases[c.id]!.png,base.atlases[c.id]!.png);
+ assert.deepEqual(updated.neutral!.png,base.neutral!.png);assert.deepEqual(updated.sourcePng,base.sourcePng);assert.deepEqual(updated.bodyLean!.background.png,base.bodyLean!.background.png);
+ assert.equal(updated.manifest.preparation.expression_version,'lp-expression-v2');
+ assert.equal(updated.stats.decodedBytes-base.stats.decodedBytes,region.width*region.height*4*4);
+ assert.ok(updated.stats.decodedBytes<=96*1024*1024);
+ const last=(3*region.height+y)*result.width*4+x*4;
+ assert.notDeepEqual(result.rgba.subarray(last,last+4),trustedFg.rgba.subarray(y*trustedFg.width*4+x*4,y*trustedFg.width*4+x*4+4));
+ const roundtrip=createLayeredMotionBundle(createOpaqueMotionReference(updated,codecs),f.layers,codecs);
+ assert.equal(roundtrip.manifest.preparation.expression_version,'lp-expression-v2');
+ assert.equal(roundtrip.manifest.clips.find(c=>c.id==='expression')!.frame_count,16);
+ // Reusing old pixels cannot hide a mismatched worker result: reject before copying.
+ nextFixture.edit((pixels,width)=>{const at=((region.height+y)*width+x)*4;pixels[at+1]=pixels[at+1]!^1;});
+ assert.throws(()=>convertForegroundAddon(base,nextFixture.files(),codecs));
 });
