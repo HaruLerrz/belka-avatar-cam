@@ -101,7 +101,7 @@ export interface BelkaBridge {
  onOutputStatus(listener:(status:OutputStatus)=>void):()=>void;configureShortcuts(mapping:Record<Action,string>|null):Promise<string[]>;
  setupStatus():Promise<SetupSnapshot>;launchSetup():Promise<SetupSnapshot>;openOBSHost():Promise<SetupSnapshot>;openCameraSettings():Promise<SetupSnapshot>;cancelCameraSetup():Promise<SetupSnapshot>;onSetupProgress(listener:(snapshot:SetupSnapshot)=>void):()=>void;getOutputDocument():Promise<{document:AvatarDocument;settings:OutputSettings;fps:number;motionEpoch:number;speakingSince:number|null;aim?:AimTransition|null}>;
  outputReady():void;outputError(message:string):void;
- reportAssetIssue(issue:'generated-alignment'|'closed-eyes-not-closed'):Promise<string>;getAssetInstructions():Promise<string>;copyInstructions():Promise<void>;exportWorkPackage():Promise<string|null>;importWorkPackage():Promise<GeneratedInputs|null>;
+ reportAssetIssue(issue:'generated-alignment'|'closed-eyes-not-closed'):Promise<string>;getAssetInstructions():Promise<string>;copyInstructions():Promise<void>;getBodyLayerInstructions(role:'person'|'room'):Promise<string>;copyBodyLayerInstructions(role:'person'|'room'):Promise<string>;exportWorkPackage():Promise<string|null>;importWorkPackage():Promise<GeneratedInputs|null>;
  importAssetFiles(files:readonly{name:string;bytes:Uint8Array}[]):Promise<GeneratedInputs>;
 }
 declare global {interface Window{belka:BelkaBridge;remote:ControllerBridge}}

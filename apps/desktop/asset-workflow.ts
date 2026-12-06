@@ -6,6 +6,7 @@ import {
   AssetBundleError, BUNDLE_LIMITS, assetInstructions, assetCorrectionInstructions, buildAssetWorkpack, importPreparedPhotoResult,
   validateWorkflowSource, type DecodeImage, type GeneratedInputs, type NamedBytes, type WorkflowSource,
 } from '../../packages/avatar-core/src/prepared-bundle.js';
+import {bodyLayerPersonInstructions,bodyLayerRoomInstructions} from '../../packages/avatar-core/src/body-layer-instructions.js';
 export type { GeneratedInputs } from '../../packages/avatar-core/src/prepared-bundle.js';
 
 export interface AssetWorkflowOptions {
@@ -28,7 +29,7 @@ const decodeImage: DecodeImage = bytes => {
   }
   return { ...size, hasTransparentPixel, hasVisiblePixel };
 };
-const channels = ['assets:instructions', 'assets:copy-instructions', 'assets:export', 'assets:import', 'assets:import-files', 'assets:report-issue'] as const;
+const channels = ['assets:instructions', 'assets:copy-instructions', 'assets:body-instructions', 'assets:copy-body-instructions', 'assets:export', 'assets:import', 'assets:import-files', 'assets:report-issue'] as const;
 
 /** Register once in trusted main. No network calls, native-path IPC, or implicit image upload. */
 export function registerAssetWorkflow(options: AssetWorkflowOptions): () => void {
@@ -103,6 +104,16 @@ export function registerAssetWorkflow(options: AssetWorkflowOptions): () => void
     trusted(event);
     await clipboard.writeText(instructionsFor(sourceSnapshot()));
     return '已複製指令；請再儲存參考照片，將照片一起附給 AI。';
+  });
+  const bodyInstructionsFor=(source:WorkflowSource,role:unknown):string=>{
+    if(source.goal!=='body-layer')throw new AssetBundleError('請先確認完整場景，進入第 2 階段後再複製拆圖指令。');
+    if(role!=='person'&&role!=='room')throw new AssetBundleError('不支援的拆圖指令。');
+    return role==='person'?bodyLayerPersonInstructions(source.metadata):bodyLayerRoomInstructions(source.metadata);
+  };
+  ipcMain.handle('assets:body-instructions',(event,role:unknown)=>{trusted(event);return bodyInstructionsFor(sourceSnapshot(),role);});
+  ipcMain.handle('assets:copy-body-instructions',async(event,role:unknown)=>{
+    trusted(event);const source=sourceSnapshot(),text=bodyInstructionsFor(source,role);stillCurrent(source);
+    await clipboard.writeText(text);stillCurrent(source);return text;
   });
   ipcMain.handle('assets:export', async event => {
     const window = trusted(event);

@@ -1,3 +1,7 @@
+# Role-specific stage-two prompt buttons
+
+`node tools/three-asset-ui-proof/run.mjs --execute-layer-prompts` is a focused hidden source-renderer mode. It checks that stage one hides the two split buttons, stage two enables separate person/room copy actions and hides combined copy, both copied strings come from the actual production prompt exports bound to the approved full scene, and final import guidance still requires the pair together. Clipboard and main IPC are explicit mocks; no OS clipboard, new image, model, camera, microphone or actual AI output is exercised. It stops before photo/model preparation. A source fingerprint and exact source/tool hashes are recorded; this is not acceptance of a later built package.
+
 # Full-scene model followed by independent output framing
 
 Current focused modes:

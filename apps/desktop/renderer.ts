@@ -170,7 +170,7 @@ async function mount(documentData:AvatarDocument,width:number,height:number,fps:
  paused=false;updatePreviewLabel();schedule();
 }
 function hasTransparentBackground(canvas:HTMLCanvasElement):boolean{const pixels=context(canvas).getImageData(0,0,canvas.width,canvas.height).data;for(let i=3;i<pixels.length;i+=4)if(pixels[i]!<255)return true;return false;}
-function highlightAiAction(id:string,reveal=false):void{for(const name of ['copy-instructions','export-package','import-package'])element(name).classList.toggle('primary',name===id);if(reveal)requestAnimationFrame(()=>element(id).scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));}
+function highlightAiAction(id:string,reveal=false):void{for(const name of ['copy-instructions','copy-person-instructions','copy-room-instructions','export-package','import-package'])element(name).classList.toggle('primary',name===id);if(reveal)requestAnimationFrame(()=>element(id).scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));}
 function workflowStep(text:string,reason?:string):void{const step=element('photo-workflow-step');step.textContent=text;if(reason)step.dataset.preparationReason=reason;else delete step.dataset.preparationReason;}
 function drawOriginalPhoto():void{
  if(!currentSource)return;
@@ -207,7 +207,7 @@ async function beginSceneWorkflow(source:SourceSceneDocument,name:string,stage:'
  element('repair-reason').textContent=stage==='scene'?'把原照片和指令交給自己的 AI，先取得一張人物與房間同光線、近距離廣角透視的完整圖。保留四周空間，匯入後可調取景；不需要自行裁切。已有完整圖也可直接匯入確認。':'把已確認的完整圖和這份新指令交給 AI，取得真正透明的人物 PNG 與沒有人的房間 PNG。保留原構圖、光線和人物外觀，椅子與桌子留在房間。兩張一起匯入。';
  workflowStep(stage==='scene'?'第 1／2 階段：完整場景 → 匯入後確認取景與空間。':'第 2／2 階段：從剛才確認的同一張圖拆出人物與房間。','required-'+stage);
  element('retry-preparation').hidden=true;element('cancel-scene-workflow').hidden=!bodyWorkflowSaved;
- try{await window.belka.markPhotoNeedsRepair(true,activeSourceHash,stage==='scene'?'photo-repair':'body-layer',source.id);element<HTMLTextAreaElement>('ai-instructions').value=await window.belka.getAssetInstructions();aiInstructionsReady=true;highlightAiAction('copy-instructions');}
+ try{await window.belka.markPhotoNeedsRepair(true,activeSourceHash,stage==='scene'?'photo-repair':'body-layer',source.id);element<HTMLTextAreaElement>('ai-instructions').value=stage==='layers'?await window.belka.getBodyLayerInstructions('person'):await window.belka.getAssetInstructions();aiInstructionsReady=true;highlightAiAction(stage==='layers'?'copy-person-instructions':'copy-instructions');}
  catch(error){element('repair-status').textContent='指令準備未完成：'+message(error);element('retry-preparation').hidden=false;element('retry-preparation').textContent='重新載入這一步';}
  setButtons();
 }
@@ -230,8 +230,8 @@ async function prepareRepairPackage():Promise<void>{
  try{
   file=await window.belka.exportWorkPackage();
   if(!file){element('repair-status').textContent='已取消儲存，原照片仍保留。';return;}
-  await window.belka.copyInstructions();element<HTMLDetailsElement>('asset-help').open=true;
-  const text='修正包已儲存：'+file+'，指令已複製。把 ZIP 上傳到自己的 AI，貼上指令；取得結果後按「匯入結果」。';
+  if(aiGoal==='body-layer')element<HTMLTextAreaElement>('ai-instructions').value=await window.belka.copyBodyLayerInstructions('person');else await window.belka.copyInstructions();element<HTMLDetailsElement>('asset-help').open=true;
+  const text='參考照片已儲存：'+file+(aiGoal==='body-layer'?'，人物去背指令已複製。將同一張完整圖附給 AI，先取得透明人物；再複製空房間指令另做一次，最後一起匯入兩張 PNG。':'，指令已複製。將這張 PNG 直接附給自己的 AI，再貼上指令；取得完整圖後匯回這裡。');
   element('repair-status').textContent=text;element('asset-status').textContent=text;
  }catch(error){element('repair-status').textContent=(file?'修正包已儲存，請再按下方「複製照片修正指令」。':'修正包準備失敗，請重試。')+' '+message(error);if(file)element<HTMLDetailsElement>('asset-help').open=true;}
  finally{repairBusy=false;setButtons();}
@@ -261,7 +261,7 @@ function setButtons():void{
  for(const button of document.querySelectorAll<HTMLButtonElement>('[data-action]'))button.disabled=!ready||componentsInstalling||['starting','stopping'].includes(outputState)||(button.dataset.action==='talk'&&!speakingAvailable()&&!['stopped','error'].includes(outputState));updateSpeakingControls();componentReleaseButtons();
  const framing=element<HTMLButtonElement>('adjust-framing');framing.hidden=!ready;framing.textContent=currentDocument?.scene?.modelSpace==='full-scene-v1'?'調整輸出取景':'改用完整人物取景（需重做一次）';framing.disabled=editingFraming||preparing||repairBusy||componentsInstalling||componentsReleasing||!['stopped','error'].includes(outputState);
  updateSceneSteps();const optionalAi=element<HTMLButtonElement>('optional-ai-repair');optionalAi.hidden=!hasSource||!element('photo-repair-card').hidden;optionalAi.disabled=editingFraming||!hasSource||preparing||componentsInstalling||componentsReleasing||repairBusy||!activeSourceHash||!['stopped','error'].includes(outputState);
- for(const id of ['copy-instructions','export-package','import-package','prepare-repair'])element<HTMLButtonElement>(id).disabled=!hasSource||!aiInstructionsReady||preparing||componentsInstalling||componentsReleasing||repairBusy||!['stopped','error'].includes(outputState);
+ for(const id of ['copy-instructions','copy-person-instructions','copy-room-instructions','export-package','import-package','prepare-repair'])element<HTMLButtonElement>(id).disabled=!hasSource||!aiInstructionsReady||preparing||componentsInstalling||componentsReleasing||repairBusy||!['stopped','error'].includes(outputState);
  element('cancel-scene-workflow').hidden=!bodyWorkflowSaved;element<HTMLButtonElement>('cancel-scene-workflow').disabled=editingFraming||preparing||repairBusy||componentsInstalling||!['stopped','error'].includes(outputState);
  element<HTMLButtonElement>('retry-preparation').disabled=!currentSource||preparing||componentsInstalling||componentsReleasing||repairBusy||!['stopped','error'].includes(outputState);
  for(const id of ['quality','camera-texture','natural-blink','signal-artifacts','buffer','fps-min','fps-max'])element<HTMLInputElement>(id).disabled=preparing||componentsInstalling||componentsReleasing||!['stopped','error'].includes(outputState);
@@ -384,7 +384,18 @@ function configureBody(doc:ClipAvatarDocument):void{
  }catch(error){reportBodyFailure(error);}
 }
 function configureAiCard(goal:'photo-repair'|'body-layer'):void{
- aiGoal=goal;const body=goal==='body-layer';element('ai-card-heading').textContent=body?'第 2 階段：拆出人物與房間':'第 1 階段：準備完整鏡頭場景';element('ai-step-help').textContent=body?'這次附上剛才確認的完整圖；只拆圖，不重畫人物或更換機位。帶回透明人物 PNG 與完整無人房間 PNG，兩張一起匯入，也可用 ZIP，檔名不限。':'指令＋原照片交給自己的 AI，帶回一張完整不透明 PNG。先確認廣角透視、人物大小和四周空間，再進第 2 階段。';element('ai-import-help').textContent=body?'一起選人物、房間兩張 PNG；程式會檢查透明度、比例並顯示共同取景。':'選一張完整場景 PNG，接著會讓你確認。';element('copy-instructions').textContent='1. 複製這一階段指令';element('export-package').textContent=body?'2. 儲存已確認完整圖':'2. 儲存原照片附件';element('import-package').textContent=body?'3. 匯入人物與房間':'3. 匯入完整場景';
+ aiGoal=goal;const body=goal==='body-layer';element('ai-card-heading').textContent=body?'第 2 階段：分別取得人物與空房間':'第 1 階段：準備完整鏡頭場景';
+ element('ai-step-help').textContent=body?'分兩次影像操作，每次都附上剛才確認的同一張完整圖：先做人物去背，再另做空房間。只拆圖，不重畫人物或更換機位。兩張都做好後一起匯入 PNG 或 ZIP，檔名不限。':'指令＋原照片交給自己的 AI，帶回一張完整不透明 PNG。先確認廣角透視、人物大小和四周空間，再進第 2 階段。';
+ element('ai-copy-help').textContent=body?'兩個按鈕各複製一份指令，一次只要求一張圖。先保留第一張結果，最後一起匯入。':'貼到自己的 AI 對話中。';
+ element('ai-import-help').textContent=body?'人物與房間兩張都備妥後，一起選兩張 PNG 或 ZIP；這裡不會累積單張結果。':'選一張完整場景 PNG，接著會讓你確認。';
+ element('copy-instructions').hidden=body;element('copy-person-instructions').hidden=!body;element('copy-room-instructions').hidden=!body;
+ element('copy-instructions').textContent='1. 複製這一階段指令';element('export-package').textContent=body?'儲存已確認完整圖':'2. 儲存原照片附件';element('import-package').textContent=body?'一起匯入兩張結果':'3. 匯入完整場景';
+}
+async function copyBodyInstruction(role:'person'|'room'):Promise<void>{
+ if(aiGoal!=='body-layer'||!hasSource||!aiInstructionsReady)return;const sourceHash=activeSourceHash;
+ try{const text=await window.belka.copyBodyLayerInstructions(role);if(aiGoal!=='body-layer'||activeSourceHash!==sourceHash)return;element<HTMLTextAreaElement>('ai-instructions').value=text;highlightAiAction('export-package',true);
+  element('asset-status').textContent=role==='person'?'人物去背指令已複製。附上已確認完整圖，請 AI 本次只做透明人物 PNG。先保存這張，再複製空房間指令，用同一張完整圖另做一次；最後兩張一起匯入。':'空房間指令已複製。仍附上同一張已確認完整圖，請 AI 本次只移除人物、保留椅桌。保留先前的透明人物，兩張都做好後一起匯入。';
+ }catch(error){element('asset-status').textContent=message(error);}
 }
 async function prepareBodyLean(cameraRepair=false):Promise<void>{
  const saved=currentDocument;if(saved?.kind!=='clips'||preparing||componentsInstalling||repairBusy||!['stopped','error'].includes(outputState))return;
@@ -569,8 +580,10 @@ async function start():Promise<void>{
  element('mac-open-settings').addEventListener('click',()=>void window.belka.openCameraSettings().then(showSetup).catch(error=>{element('setup-status').textContent=message(error);}));
  element('mac-cancel-setup').addEventListener('click',()=>{element<HTMLButtonElement>('mac-cancel-setup').disabled=true;element('setup-status').textContent='正在取消 OBS 下載，照片與素材保留。';void window.belka.cancelCameraSetup().then(showSetup).catch(error=>{element('setup-status').textContent=message(error);}).finally(()=>{element<HTMLButtonElement>('mac-cancel-setup').disabled=false;});});
  element('launch-setup').addEventListener('click',()=>void window.belka.launchSetup().then(showSetup).catch(error=>{element('setup-status').textContent=message(error);}));
+ element('copy-person-instructions').addEventListener('click',()=>void copyBodyInstruction('person'));
+ element('copy-room-instructions').addEventListener('click',()=>void copyBodyInstruction('room'));
  element('copy-instructions').addEventListener('click',()=>void window.belka.copyInstructions().then(()=>{highlightAiAction('export-package',true);element('asset-status').textContent='第 1 步完成：指令已複製。接著按「儲存 AI 附件」，將照片附件上傳自己的 AI，貼上指令。';}).catch(error=>{element('asset-status').textContent=message(error);}));
- element('export-package').addEventListener('click',()=>void window.belka.exportWorkPackage().then(name=>{if(name){highlightAiAction('import-package',true);element('asset-status').textContent='第 2 步完成，參考照片已儲存：'+name+'。將這張照片附給自己的 AI，完成後按「匯入 AI 結果」。';}}).catch(error=>{element('asset-status').textContent=message(error);}));
+ element('export-package').addEventListener('click',()=>void window.belka.exportWorkPackage().then(name=>{if(name){highlightAiAction('import-package',true);element('asset-status').textContent='參考照片已儲存：'+name+(aiGoal==='body-layer'?'。兩次 AI 操作都使用這張已確認完整圖，分別貼人物去背與空房間指令；保存兩張結果後一起匯入。':'。將這張照片附給自己的 AI，完成後按「匯入 AI 結果」。');}}).catch(error=>{element('asset-status').textContent=message(error);}));
  element('import-package').addEventListener('click',()=>void importPackage());
  const drop=element('drop-zone');drop.addEventListener('click',()=>void importPackage());drop.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();void importPackage();}});
  drop.addEventListener('dragover',event=>{event.preventDefault();drop.classList.add('dragging');});drop.addEventListener('dragleave',()=>drop.classList.remove('dragging'));

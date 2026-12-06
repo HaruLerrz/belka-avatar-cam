@@ -12,6 +12,7 @@ importMotionPackage:async()=>{log('importMotionPackage',{mocked:true});return ip
 saveCanonical:async bytes=>{const r=await ipcRenderer.invoke('body-ui:canonical',bytes);log('saveCanonical',r);return r;},
 markPhotoNeedsRepair:async(required,sourceSha256,goal,sceneId)=>{log('markPhotoNeedsRepair',{required,sourceSha256,goal:goal??'photo-repair',sceneId});return ipcRenderer.invoke('body-ui:mark',{required,sourceSha256,goal,sceneId});},
 getAssetInstructions:async()=>{log('getAssetInstructions');return ipcRenderer.invoke('body-ui:instructions');},
+getBodyLayerInstructions:async role=>{log('getBodyLayerInstructions',{role});return ipcRenderer.invoke('body-ui:layer-instructions',role,'get');},copyBodyLayerInstructions:async role=>{log('copyBodyLayerInstructions',{role,clipboard:false});return ipcRenderer.invoke('body-ui:layer-instructions',role,'copy');},
 copyInstructions:async()=>log('copyInstructions',{clipboard:false}),exportWorkPackage:async()=>{log('exportWorkPackage',{fileWritten:false});return 'source.png';},
 importWorkPackage:async()=>{log('importWorkPackage',{mocked:true,actualParser:true});return ipcRenderer.invoke('body-ui:import',resultKind);},importAssetFiles:forbidden('importAssetFiles'),reportAssetIssue:forbidden('reportAssetIssue'),
 setAvatar:async doc=>{log('setAvatar',{sourceSha256:doc.source.source_sha256});return ipcRenderer.invoke('body-ui:avatar',doc);},
