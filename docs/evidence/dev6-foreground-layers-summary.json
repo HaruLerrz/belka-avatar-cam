@@ -121,5 +121,7 @@
   "releaseConservativePeakUpperBoundBytes": 1107057966,
   "retiredPackageBytes": 721037743,
   "retiredMetadataBytes": 321811,
-  "detailEvidence": "artifacts/local/native-renderer-proof/2026-12-05T19-02-02-374Z/evidence.json"
+  "detailEvidence": "artifacts/local/native-renderer-proof/2026-12-05T19-02-02-374Z/evidence.json",
+  "supersededBy": "dev6-three-assets-framing-v4-summary.json",
+  "postDeliveryFeedback": "Single-cycle speaking and optional layers did not meet generic camera preparation; replaced by mandatory full scene plus two layers and four-phrase speaking."
 }
