@@ -22,3 +22,19 @@ lp-expression-v2為16格4×4，前三列保留v1的0/.25/.60，末列-.30。每�
 - artifacts/local/expression-relax-proof/final-20261206T064808Z/evidence.json
 
 未操作使用者已安裝程式、資料、攝影機、麥克風或Webex；未下載模型、使用付費CI/API或訓練照片。單一公開QA樣片不代表所有照片的自然度驗收。Mac封裝與真機驗收分列。
+
+## 實際圖集與本機交付
+
+正式codec從公開QA來源建立可信opaque v1參照，套用真實v2 addon、嚴格attach並序列化重匯入通過。原前三列6,571,200 bytes逐RGBA差異0，其餘9個檔案的PNG、來源與中性圖保持原bytes。opaque圖集合計63,977,600 bytes；含前景背景預留的估計為上述67,664,000 bytes。證據：artifacts/local/expression-relax-v2-proof/actual-codec-2026-12-06T06-51-04-235Z/evidence.json。模型端最終來源與4個新姿勢：artifacts/local/expression-relax-proof/final-20261206T064808Z/final-model-evidence.json。
+
+App 0.1.0-dev.6 · c90765812263，128個production來源；sourceRevision 6f8fbb1493d05dde9776a31b6d13ad75e9c0fbb3。三平台使用相同App來源，後續僅補交文件。
+
+- Windows完整SetupUI2：198,548,224 bytes；SHA256 5cd4d5a3235d37ca81e9e2265e0ed83a8bf36aaa1dc5658280d7575a03b13520；336檔驗包通過，未執行安裝。
+- Apple Mac候選：160,669,133 bytes；SHA256 e98bda5e194799d1dd2b8d875845e19d860ac5b3ec1192d5c26319cf80558dac。
+- Intel Mac候選：165,124,791 bytes；SHA256 d85b1e8bd10c15128893e866f2315b01ca2ccdd7bc0dad750c9875aa1cfa234e。
+
+Mac各392entries、架構、逐檔SHA與14個相對符號連結通過；仍未簽章、公證或真機驗收。不能以封裝檢查代表Mac正式可用。Light原檔沿用。
+
+release現在只有各平台最新主包、必要Light與入口／小收據，總906,379,174 bytes；本輪峰值1,104,891,587 bytes，低於1.2GB上限。替換包驗證後，三個舊主包與本輪中間ZIP共722,737,730 bytes已精確刪除，歷史小收據保存；退役統計包含本輪新產中間檔，更新前後總量同為約906MB。沒有搬移舊二進位隱藏用量。
+
+必要check-release：PASS／issues空／stalePackageBytes=0。結果與完整檔名：artifacts/local/release-refresh-c90765812263/result.json、release-check.json。三份入口同步c907，指引說明既有v1按「更新表情，加入嘴角放鬆」，完成後自行選「嘴角放鬆（減少笑意）」；保留原三段選擇與偏好。UTF-8指令文字已核對。沒有新模型下載或付費流程。
