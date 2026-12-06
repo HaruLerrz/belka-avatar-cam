@@ -6,7 +6,7 @@ import {execFile} from 'node:child_process';
 const hash=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 const fixedFiles=['package.json','package-lock.json','tsconfig.json','tools/build.mjs','tools/build-fingerprint.mjs',
  'tools/light-motion/light_renderer.py','tools/light-motion/component-manifest-win32-x64.json',
- 'tools/native-motion/native_worker.py','tools/native-motion/native_math.py','tools/native-motion/speech-motion-v3.json',
+ 'tools/native-motion/native_worker.py','tools/native-motion/native_math.py','tools/native-motion/speech-motion-v3.json','tools/native-motion/speech-motion-v4.json','tools/native-motion/speech-motion-v4-provenance.json',
  'schemas/motion-bundle.schema.json',
  'tools/speaking-motion/speaking_worker.py','tools/speaking-motion/speaking_math.py',
  'tools/runtime-bootstrap/installer.py','tools/runtime-bootstrap/installer-cuda.py','tools/runtime-bootstrap/runtime-manifest-win32-x64.json','tools/runtime-bootstrap/runtime-manifest-win32-x64-cuda.json',
