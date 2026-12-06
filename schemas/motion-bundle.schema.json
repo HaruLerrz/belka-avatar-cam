@@ -119,7 +119,8 @@
         "speaking_version": {
           "enum": [
             "lp-speaking-shapes-v2",
-            "lp-speaking-motion-v3"
+            "lp-speaking-motion-v3",
+            "lp-speaking-phrases-v4"
           ]
         },
         "look_gaze_version": {
