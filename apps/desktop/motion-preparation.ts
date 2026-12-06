@@ -129,7 +129,7 @@ export function createMotionPreparation(config: MotionPreparationConfig): Motion
   if (!Number.isInteger(timeoutMs) || timeoutMs < 100 || timeoutMs > MAX_DURATION || !['auto','cpu','cuda','directml'].includes(device)) throw new Error('本機備料設定無效。');
   const required = [paths.pythonPath, paths.scriptPath, paths.sourceReceipt, paths.modelsReceipt,
     ...['bank_math.py','neutral_math.py','proof.py','render_core.py'].map(file => join(coreRoot, file)),
-    ...(config.nativeCamera?[join(coreRoot,'bank.py'),join(dirname(paths.scriptPath),'native_math.py'),join(dirname(paths.scriptPath),'speech-motion-v3.json')]:[]),
+    ...(config.nativeCamera?[join(coreRoot,'bank.py'),join(dirname(paths.scriptPath),'native_math.py'),join(dirname(paths.scriptPath),'speech-motion-v3.json'),join(dirname(paths.scriptPath),'speech-motion-v4.json'),join(dirname(paths.scriptPath),'speech-motion-v4-provenance.json')]:[]),
     join(paths.sourceRoot, 'src', 'live_portrait_wrapper.py'), join(paths.sourceRoot, 'src', 'config', 'models.yaml'),
     ...(config.engine==='onnx'?['appearance','motion','stitch','eye','lip','warping','generator'].map(role=>join(paths.modelsRoot,role+'.onnx')):MODEL_FILES.map(file => join(paths.modelsRoot, file)))];
   let current: Job | undefined;
