@@ -8,7 +8,12 @@ export interface MotionFailureDiagnostic {id:string;code:string;stage?:string;re
 const MAX_FILE=65536,MAX_STDERR=32768,FILE='last-motion-error.json',KIND='belka-motion-diagnostic';
 const text=(v:unknown,n:number)=>typeof v==='string'?v.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,' ').slice(0,n):'';
 const token=(v:unknown,n=100)=>text(v,n).replace(/[^\w.-]/g,'_');
-function privatePayloads(v:unknown,n:number):string{return text(v,n).replace(/data:image\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=\s]+/gi,'[image omitted]').replace(/[A-Za-z0-9+/=]{256,}/g,'[binary omitted]').replace(/(?:landmarks(?:478)?|pixels|rgba)\s*[:=]\s*\[[^\n]*(?:\]|$)/gi,'[pixel/landmark data omitted]');}
+function privatePayloads(v:unknown,n:number):string{
+ const value=text(v,n).replace(/data:image\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=\s]+/gi,'[image omitted]').replace(/[A-Za-z0-9+/=]{256,}/g,'[binary omitted]'),key=/["']?(?:landmarks(?:478)?|pixels|rgba)["']?\s*[:=]\s*\[/gi;let cursor=0,out='',match:RegExpExecArray|null;
+ while((match=key.exec(value))){out+=value.slice(cursor,match.index)+'[pixel/landmark data omitted]';let end=key.lastIndex,depth=1,quote='';for(;end<value.length&&depth;end++){const c=value[end]!;if(quote){if(c==='\\')end++;else if(c===quote)quote='';}else if(c==='"'||c==="'")quote=c;else if(c==='[')depth++;else if(c===']')depth--;}
+  cursor=end;key.lastIndex=end;
+ }return out+value.slice(cursor);
+}
 function reasonFor(message:string,workerMessage:string,stderr:string,code:string,workerCode:string):string{
  const actual=workerMessage||stderr.trim().split(/[\r\n]+/).filter(Boolean).at(-1)||message;
  if(workerCode==='NativeDecodedBudgetError'||/decoded.{0,80}(budget|96\s*MiB)|96\s*MiB.{0,40}(budget|解碼)/i.test(actual+' '+stderr))return '這張場景產生的動態素材超過 96 MiB 解碼容量，已停止製作；原人物仍保留。';
