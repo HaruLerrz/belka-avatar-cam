@@ -52,7 +52,7 @@ MB／GB 採十進位計算。每份主程式硬上限200MB，依平台只拿一�
 
 Windows 原生鏡頭曾完成系統接收端及 Webex 個人預覽的歷史檢查，詳見 [原生驗證紀錄](docs/verification-native-2026-12-04.md)。這些紀錄不代表 dev.6 新安裝包、完整本人照片流程或自然度已完成驗收。Mac 候選改用官方預編譯 OBS Camera Extension 與 pyvirtualcam，不必編譯自有 camera producer；Belka App 仍未簽章或公證，Gatekeeper、Finder、CPU 生成與 Webex 都待真機。Windows 10 與 Windows ARM 亦未列入本版交付範圍。
 
-本輪三平台 build 身份、SHA 及驗證範圍見 [兩階段三素材與說話 v4 驗證](docs/verification-three-assets-framing-v4.md)；前輪成像紀錄保留在 [控制與成像返修紀錄](docs/verification-puppet-webcam.md)；Mac先前路線與限制見[Mac紀錄](docs/verification-macos-candidate.md)。只下載自己平台那一份，首次大型元件另由程式揭露及安裝。
+本輪三平台 build 身份、SHA 及驗證範圍見 [完整人物先製作與取景修復紀錄](docs/verification-full-scene-view.md)；前輪成像紀錄保留在 [控制與成像返修紀錄](docs/verification-puppet-webcam.md)；Mac先前路線與限制見[Mac紀錄](docs/verification-macos-candidate.md)。只下載自己平台那一份，首次大型元件另由程式揭露及安裝。
 
 ## 5. 開發與建置
 

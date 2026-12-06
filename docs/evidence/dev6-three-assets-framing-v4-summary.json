@@ -153,5 +153,7 @@
   "releaseBytes": 905800962,
   "releaseFileCount": 13,
   "releasePeakUpperBoundBytes": 1107501222,
-  "removedMetadataBytes": 322074
+  "removedMetadataBytes": 322074,
+  "supersededBy": "dev6-full-scene-view-summary.json",
+  "postDeliveryFeedback": "Actual full generation exceeded decoded budget and failures lost details; fixed full-scene-before-view generation, exact packing, early budget checks and persistence reuse."
 }

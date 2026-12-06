@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED_LOCAL_CANDIDATE",
+  "build": {
+    "schemaVersion": 1,
+    "version": "0.1.0-dev.6",
+    "buildHash": "64237c9daa5a",
+    "sourceFingerprint": "64237c9daa5a4a990c3f6560d2a9eb423f06b89014ea7e386602034ec0b5f856",
+    "sourceRevision": "e333dd7bb3d193d66a3799563cee323c5fee3928",
+    "productionFiles": 127
+  },
+  "compiled": {
+    "main.cjs": {
+      "bytes": 962588,
+      "sha256": "2c9879ef67ac1900b4d661a96aadc39c89a415d70d68e64def561484e4b9fd23"
+    },
+    "preload.cjs": {
+      "bytes": 6048,
+      "sha256": "1a78651d94eef96eb4ae3e622030fda0e29219a24c7ee3507d3256f101eaa6aa"
+    },
+    "controller-preload.cjs": {
+      "bytes": 2062,
+      "sha256": "af7361b1fe044105d999dd690bf41dc773de52b37c2a98314810ad0c28cd1c3d"
+    },
+    "renderer/renderer.js": {
+      "bytes": 632670,
+      "sha256": "1d5f41718739db854a0e449f687297f63d5424ac345e6330d610d671431630f2"
+    },
+    "renderer/controller.js": {
+      "bytes": 15326,
+      "sha256": "925ed7b14df84da698a777cf21b75ba4e9531a02291ba56fbcc24a9df3a24bc5"
+    },
+    "renderer/index.html": {
+      "bytes": 20219,
+      "sha256": "d7fbd95a7fc09bdba185fe6dc25c61fe5e17da8449cb2aa64a7996917685be01"
+    },
+    "renderer/controller.html": {
+      "bytes": 3632,
+      "sha256": "ec0bb94d53018ca0dee969a19b3229383180d3f7eb4773ecb237ff049c23686c"
+    },
+    "build-info.json": {
+      "bytes": 265,
+      "sha256": "bb2a590597b3cf08eff722fe9dac3cabd945aa6043a66d28aa9469bc69ee5787"
+    },
+    "native-motion/native_worker.py": {
+      "bytes": 50757,
+      "sha256": "6927bb0d2c3f7b51ce586696e97c37beeb24fc5472e690d031abc85de498763a"
+    },
+    "native-motion/native_math.py": {
+      "bytes": 5957,
+      "sha256": "25cfcddb53596265c3856ac655cfeb3561aa0d01f92adf1d6f254765c2ede1ca"
+    },
+    "native-motion/speech-motion-v4.json": {
+      "bytes": 11056,
+      "sha256": "8dc64513e7879a71609c57568929f3311e8af100cb26aa25212ff46953903478"
+    },
+    "native-motion/speech-motion-v4-provenance.json": {
+      "bytes": 2337,
+      "sha256": "61728252f5425158613d7056a4a466617d447337dd379223db470883b29744d7"
+    },
+    "light-motion/light_renderer.py": {
+      "bytes": 31791,
+      "sha256": "876aa04268a30df229d80cad1b566d367c35ba133b2c68eb72d5599f65938538"
+    }
+  },
+  "tests": {
+    "status": "PASS",
+    "build": {
+      "schemaVersion": 1,
+      "version": "0.1.0-dev.6",
+      "buildHash": "64237c9daa5a",
+      "sourceFingerprint": "64237c9daa5a4a990c3f6560d2a9eb423f06b89014ea7e386602034ec0b5f856",
+      "sourceRevision": "e333dd7bb3d193d66a3799563cee323c5fee3928",
+      "productionFiles": 127
+    },
+    "nodePassed": 555,
+    "nodeFailed": 0,
+    "nodeSkipped": 0,
+    "nodeLogSha256": "22345ccaa5ee849b826c9d63461cda5f4608604c59dd6e30ba2f752a732beec2",
+    "sourceUiChecks": 23,
+    "exactCompiledViewChecks": 17,
+    "fullGeneration": {
+      "neuralCalls": 124,
+      "resources": 140,
+      "foregroundFiles": 11,
+      "decodedBytes": 63055616,
+      "limit": 100663296,
+      "seconds": 119.371,
+      "sameUserInputReproduced": true,
+      "personalParametersFitted": false
+    },
+    "pythonNativeMath": 30,
+    "mainDiagnosticsFocused": 21,
+    "sourceSceneStorage": 15,
+    "newGeometry": 8,
+    "geometryDomSmoke": 11,
+    "noNewModels": true,
+    "Webex": "NOT_RUN",
+    "macOSExecution": "NOT_RUN",
+    "nodeLog": "artifacts/local/full-scene-view-final-checks/full-node-bank-reuse.log",
+    "avatarPersistenceFocused": 20,
+    "viewChangeAddsNewBank": false,
+    "exactCompiledViewEvidence": "artifacts/local/three-asset-ui-proof/2026-12-06T02-12-20-761Z-e5D3nr/evidence.json",
+    "exactCompiledViewSha256": "004b13abf103944d0c9e7be4bf768b46795c93da393a3a06e8549e3a9fc108cb",
+    "previousSourceUiBuild": "19b53464a381",
+    "sourceUiRendererBytesIdentical": true
+  },
+  "packages": [
+    {
+      "file": "Belka-Avatar-Cam-0.1.0-dev.6-64237c9daa5a-win32-x64-Setup.exe",
+      "bytes": 198414649,
+      "sha256": "3de442488822b3410c860350353d5cccc23fec0c4a6c87210297d96ce6bb88e8",
+      "target": "win32-x64",
+      "kind": "desktop-setup"
+    },
+    {
+      "file": "belka-avatar-cam-0.1.0-dev.6-64237c9daa5a-macOS-Apple-arm64-candidate.zip",
+      "bytes": 160537544,
+      "sha256": "0468d76a6a13ecdab58c3d3d01749f534bfb7ac330540412d9a6973077ea6727",
+      "target": "darwin-arm64",
+      "kind": "desktop-candidate"
+    },
+    {
+      "file": "belka-avatar-cam-0.1.0-dev.6-64237c9daa5a-macOS-Intel-x64-candidate.zip",
+      "bytes": 164993177,
+      "sha256": "63a7143ff365cfa98bd8519830e6ee2dab4ce7c5db998cdcc65aafa6ae5866cf",
+      "target": "darwin-x64",
+      "kind": "desktop-candidate"
+    },
+    {
+      "file": "Belka-Light-win32-x64-onnx-v1-8d95d0d36c26.zip",
+      "bytes": 381790103,
+      "sha256": "2fb27d701b634da979dc174d97f6a1b5f7ab5a9718770e581f0f7812028fb338",
+      "target": "win32-x64",
+      "kind": "optional-light-components",
+      "expandedBytes": 580705648
+    }
+  ],
+  "windowsFreshMainAndLightDownloadBytes": 580204752,
+  "oldPackageBytesRemoved": 722068864,
+  "lightUnchanged": true,
+  "noPaidCI": true,
+  "training": false,
+  "privateIdentityFitted": false,
+  "newModelInstalled": false,
+  "viewChangeCreatesNewBank": false,
+  "avatarPersistenceFocused": 20,
+  "naturalnessAcceptedForAllPeople": false,
+  "macOSExecution": "NOT_RUN",
+  "Webex": "NOT_RUN",
+  "packagingEvidence": "artifacts\\local\\offline-package-preparation\\20261206T021744Z-64237-view-bank-reuse\\evidence.json",
+  "rendererEvidence": "artifacts\\local\\full-scene-view-final-checks\\compiled-view-binding-64237.json",
+  "releaseBytes": 905979966,
+  "releaseFileCount": 13,
+  "releasePeakUpperBoundBytes": 1155358192,
+  "metadataDeletedBytes": 0,
+  "directlyAuthorizedBinaryCleanup": {
+    "old2198Bytes": 523766390,
+    "aborted19bBytes": 396694931,
+    "currentIntermediateBytes": 198302474,
+    "totalBytes": 1118763795,
+    "receiptsAndChecksumsPreserved": true
+  }
+}
