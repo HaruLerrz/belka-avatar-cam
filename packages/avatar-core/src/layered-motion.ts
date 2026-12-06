@@ -4,7 +4,7 @@
  */
 import {createHash} from 'node:crypto';
 import {importMotionBundle,motionBundleFiles,attachSpeakingBundle,attachLookControlBundle,attachLookCameraBundle,type MotionBundle,type DecodedMotionPng,type MotionClipManifest,type MotionManifest,type MotionRegion,MOTION_BUNDLE_LIMITS} from './motion-bundle.js';
-import {hasForegroundPatches,hasReliableBodyLean,hasCurrentCameraMotion,FOREGROUND_OPAQUE_THRESHOLD,BODY_LAYERS_VERSION} from './motion-clips.js';
+import {hasForegroundPatches,hasReliableBodyLean,hasCurrentCameraMotion,FOREGROUND_OPAQUE_THRESHOLD,FOREGROUND_TEXTURE_STATIC_THRESHOLD,FOREGROUND_TEXTURE_VERSION,needsForegroundTextureUpgrade,BODY_LAYERS_VERSION} from './motion-clips.js';
 import type {NamedBytes} from './prepared-bundle.js';
 import {compositeForegroundRgba} from './rgba-png.js';
 export interface LayeredMotionSource {readonly foregroundPng:Uint8Array;readonly backgroundPng:Uint8Array}
@@ -13,12 +13,15 @@ export class LayeredMotionError extends Error {constructor(message:string){super
 const fail=(s:string):never=>{throw new LayeredMotionError(s);};
 const sha=(p:Uint8Array)=>createHash('sha256').update(p).digest('hex');
 const W=1280,H=720,N=W*H*4;
-export function foregroundTextureGate(alpha:number):number {if(!Number.isInteger(alpha)||alpha<0||alpha>255)throw new RangeError('Alpha must be RGBA8.');const t=Math.max(0,Math.min(1,(alpha/255-FOREGROUND_OPAQUE_THRESHOLD)/(1-FOREGROUND_OPAQUE_THRESHOLD)));return t*t*(3-2*t);}
+// Matte alpha describes coverage, not a request to keep the source face texture.
+// The existing solid-foreground acceptance boundary is also the full-texture
+// boundary; a narrow smooth ramp below it preserves genuinely soft hair.
+export function foregroundTextureGate(alpha:number):number {if(!Number.isInteger(alpha)||alpha<0||alpha>255)throw new RangeError('Alpha must be RGBA8.');const t=Math.max(0,Math.min(1,(alpha/255-FOREGROUND_TEXTURE_STATIC_THRESHOLD)/(FOREGROUND_OPAQUE_THRESHOLD-FOREGROUND_TEXTURE_STATIC_THRESHOLD)));return t*t*(3-2*t);}
 function cropHash(image:DecodedMotionPng,r:MotionRegion):string {const hash=createHash('sha256');for(let y=0;y<r.height;y++){const at=((r.y+y)*image.width+r.x)*4;hash.update(image.rgba.subarray(at,at+r.width*4));}return hash.digest('hex');}
 function full(image:DecodedMotionPng,label:string):void {if(image.width!==W||image.height!==H||!(image.rgba instanceof Uint8Array)||image.rgba.length!==N)fail(label+' 必須是完整同畫布 1280×720 RGBA。');}
 function opaque(image:DecodedMotionPng,label:string):void {for(let i=3;i<image.rgba.length;i+=4)if(image.rgba[i]!==255)fail(label+' 必須完整不透明。');}
 function encoded(image:DecodedMotionPng,codecs:LayeredMotionCodecs):Uint8Array {const bytes=codecs.encodePng(image);if(!(bytes instanceof Uint8Array)||!bytes.length||bytes.length>32*1024*1024)fail('前景 PNG 編碼大小不符。');const back=codecs.decodePng(bytes);if(back.width!==image.width||back.height!==image.height||back.rgba.length!==image.rgba.length||!back.rgba.every((v,i)=>v===image.rgba[i]))fail('前景 PNG 編碼未保留 straight RGBA 像素。');return bytes;}
-function deltaPixel(out:Uint8Array,to:number,current:Uint8Array,from:number,foreground:Uint8Array,scene:Uint8Array,global:number):void {const a=foreground[global+3]!,gate=foregroundTextureGate(a);out[to+3]=a;for(let c=0;c<3;c++)out[to+c]=a===0?0:Math.max(0,Math.min(255,Math.round(foreground[global+c]!+(current[from+c]!-scene[global+c]!)*gate)));}
+function deltaPixel(out:Uint8Array,to:number,current:Uint8Array,from:number,foreground:Uint8Array,scene:Uint8Array,global:number):void {const a=foreground[global+3]!,gate=foregroundTextureGate(a),gain=gate===0?0:gate*255/a;out[to+3]=a;for(let c=0;c<3;c++)out[to+c]=a===0?0:Math.max(0,Math.min(255,Math.round(foreground[global+c]!+(current[from+c]!-scene[global+c]!)*gain)));}
 export function createLayeredMotionBundle(base:MotionBundle,layers:LayeredMotionSource,codecs:LayeredMotionCodecs):MotionBundle {
  if(typeof codecs?.decodePng!=='function'||typeof codecs?.encodePng!=='function')return fail('缺少保留透明度的本機 PNG 編解碼器。');
  if(!base||base.manifest.composition?.mode!=='native-patches-v1'||!hasCurrentCameraMotion(base)||!base.neutral)return fail('請先製作完整的 720p 原生動作，再建立真前景圖層。');
@@ -33,7 +36,7 @@ export function createLayeredMotionBundle(base:MotionBundle,layers:LayeredMotion
  const neutralRgba=new Uint8Array(N);for(let i=0;i<N;i+=4)deltaPixel(neutralRgba,i,neutral.rgba,i,foreground,source.rgba,i);
  const fgNeutral:DecodedMotionPng={width:W,height:H,rgba:neutralRgba},neutralPng=encoded(fgNeutral,codecs),backgroundPng=encoded(b,codecs),neutralHash=sha(neutralRgba),clips:MotionClipManifest[]=[],images=new Map<string,Uint8Array>();
  for(const clip of validated.manifest.clips){const atlas=codecs.decodePng(validated.atlases[clip.id]!.png),r=clip.region!,out=new Uint8Array(atlas.rgba.length);opaque(atlas,'模型圖集');for(let cell=0;cell<clip.columns*clip.rows;cell++){const ox=cell%clip.columns*r.width,oy=Math.floor(cell/clip.columns)*r.height;for(let y=0;y<r.height;y++)for(let x=0;x<r.width;x++){const at=((oy+y)*atlas.width+ox+x)*4,global=((r.y+y)*W+r.x+x)*4;deltaPixel(out,at,atlas.rgba,at,foreground,source.rgba,global);}}const png=encoded({width:atlas.width,height:atlas.height,rgba:out},codecs);images.set(clip.file,png);clips.push({...clip,sha256:sha(png),neutral_frame_sha256:cropHash(fgNeutral,r)});}
- const manifest:MotionManifest={...validated.manifest,neutral_frame_sha256:neutralHash,composition:{mode:'foreground-patches-v2',neutral:{file:'neutral.png',sha256:sha(neutralPng)},direction_semantics:'subject-relative'},body_lean:{version:BODY_LAYERS_VERSION,neutral_frame_sha256:neutralHash,foreground:{file:'neutral.png',sha256:sha(neutralPng),width:W,height:H},background:{file:'body-background.png',sha256:sha(backgroundPng),width:W,height:H}},...(validated.manifest.look_camera?{look_camera:{base_look_sha256:clips.find(c=>c.id==='look-control')!.sha256}}:{}),clips};
+ const manifest:MotionManifest={...validated.manifest,preparation:{...validated.manifest.preparation,foreground_texture_version:FOREGROUND_TEXTURE_VERSION},neutral_frame_sha256:neutralHash,composition:{mode:'foreground-patches-v2',neutral:{file:'neutral.png',sha256:sha(neutralPng)},direction_semantics:'subject-relative'},body_lean:{version:BODY_LAYERS_VERSION,neutral_frame_sha256:neutralHash,foreground:{file:'neutral.png',sha256:sha(neutralPng),width:W,height:H},background:{file:'body-background.png',sha256:sha(backgroundPng),width:W,height:H}},...(validated.manifest.look_camera?{look_camera:{base_look_sha256:clips.find(c=>c.id==='look-control')!.sha256}}:{}),clips};
  const files=[{name:'motion.json',bytes:new TextEncoder().encode(JSON.stringify(manifest))},{name:'source.png',bytes:validated.sourcePng},{name:'neutral.png',bytes:neutralPng},{name:'body-background.png',bytes:backgroundPng},...[...images].map(([name,bytes])=>({name,bytes}))];
  return importMotionBundle(files,{decodePng:codecs.decodePng,expectedSource:validated.manifest.source});
 }
@@ -46,7 +49,7 @@ export function createOpaqueMotionReference(base:MotionBundle,codecs:LayeredMoti
  const verified=importMotionBundle(motionBundleFiles(base),{decodePng:codecs.decodePng,expectedSource:base.manifest.source}),background=codecs.decodePng(verified.bodyLean!.background.png),fg=codecs.decodePng(verified.neutral!.png);full(background,'獨立房間');full(fg,'真前景');opaque(background,'獨立房間');
  const rgba=compositeForegroundRgba(fg.rgba,background.rgba) as Uint8Array,neutral:DecodedMotionPng={width:W,height:H,rgba},neutralPng=encoded(neutral,codecs),clips:MotionClipManifest[]=[],images=new Map<string,Uint8Array>();
  for(const c of verified.manifest.clips){const image=codecs.decodePng(verified.atlases[c.id]!.png),r=c.region!,out=new Uint8Array(image.rgba.length);for(let cell=0;cell<c.columns*c.rows;cell++){const ox=cell%c.columns*r.width,oy=Math.floor(cell/c.columns)*r.height;for(let y=0;y<r.height;y++)for(let x=0;x<r.width;x++){const at=((oy+y)*image.width+ox+x)*4,global=((r.y+y)*W+r.x+x)*4,a=image.rgba[at+3]!;for(let k=0;k<3;k++)out[at+k]=Math.floor((image.rgba[at+k]!*a+background.rgba[global+k]!*(255-a)+127)/255);out[at+3]=255;}}const png=encoded({...image,rgba:out},codecs);images.set(c.file,png);clips.push({...c,sha256:sha(png),neutral_frame_sha256:cropHash(neutral,r)});}
- const {body_lean:discarded,...old}=verified.manifest;const manifest:MotionManifest={...old,composition:{mode:'native-patches-v1',direction_semantics:'subject-relative',neutral:{file:'neutral.png',sha256:sha(neutralPng)}},neutral_frame_sha256:sha(rgba),clips,...(old.look_camera?{look_camera:{base_look_sha256:clips.find(c=>c.id==='look-control')!.sha256}}:{})};
+ const {body_lean:discarded,...old}=verified.manifest,{foreground_texture_version:discardedTexture,...preparation}=old.preparation;const manifest:MotionManifest={...old,preparation,composition:{mode:'native-patches-v1',direction_semantics:'subject-relative',neutral:{file:'neutral.png',sha256:sha(neutralPng)}},neutral_frame_sha256:sha(rgba),clips,...(old.look_camera?{look_camera:{base_look_sha256:clips.find(c=>c.id==='look-control')!.sha256}}:{})};
  return importMotionBundle([{name:'motion.json',bytes:new TextEncoder().encode(JSON.stringify(manifest))},{name:'source.png',bytes:verified.sourcePng},{name:'neutral.png',bytes:neutralPng},...[...images].map(([name,bytes])=>({name,bytes}))],{decodePng:codecs.decodePng,expectedSource:verified.manifest.source});
 }
 /** Addon controls are first checked by the SAME production strict attach parser
@@ -54,6 +57,7 @@ export function createOpaqueMotionReference(base:MotionBundle,codecs:LayeredMoti
  * bind back to the original FG bank; unrelated original PNG bytes stay intact.
  */
 export function convertForegroundAddon(base:MotionBundle,input:readonly NamedBytes[],codecs:LayeredMotionCodecs):NamedBytes[] {
+ if(needsForegroundTextureUpgrade(base))fail('這份舊前景人物需先更新完整動態，才能補製新動作；原照片與分層仍保留。');
  if(!Array.isArray(input)||input.length!==2)fail('補製動作必須恰含一份 JSON 與一張 PNG。');
  const id=input.some(f=>f.name==='speaking.json')?'speaking':input.some(f=>f.name==='look-control.json')?'look-control':input.some(f=>f.name==='look-camera.json')?'look-camera':fail('不支援這份補製動作。');
  const reference=createOpaqueMotionReference(base,codecs);if(id==='speaking')attachSpeakingBundle(reference,input,codecs.decodePng);else if(id==='look-control')attachLookControlBundle(reference,input,codecs.decodePng);else attachLookCameraBundle(reference,input,codecs.decodePng);

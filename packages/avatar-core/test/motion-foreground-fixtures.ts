@@ -5,13 +5,14 @@ import {png,hash} from './motion-bundle-fixtures.js';
 import {BODY_LAYERS_VERSION,SPEAKING_VERSION,SPEAKING_NEUTRAL_FRAMES} from '../src/motion-clips.js';
 import type {MotionManifest,MotionClipId} from '../src/motion-bundle.js';
 /** Synthetic exactRGBA foreground/room pair; transport tests, not photo-quality evidence. */
-export function foregroundFixture(){
+export function foregroundFixture(editForeground?:(foreground:Uint8Array,background:Uint8Array,source:Uint8Array,manifest:MotionManifest)=>void){
  const camera=lookCameraFixture(),manifest=structuredClone(camera.fullManifest()),foreground=new Uint8Array(1280*720*4),background=new Uint8Array(foreground.length),source=new Uint8Array(foreground.length);
  for(let y=0;y<720;y++)for(let x=0;x<1280;x++){
   const i=(y*1280+x)*4,a=x>=140&&x<1140&&y>=30&&y<700?(x<148?128:255):0,f=[70+x%80,90+y%70,110],b=[30+x%17,60+y%13,95];
   foreground.set(a?[...f,a]:[0,0,0,0],i);background.set([...b,255],i);source.set(f.map((c,k)=>Math.round(c*a/255+b[k]!*(1-a/255))).concat(255),i);
   if(a===255)foreground[i]=foreground[i]!+2; // Allowed LP neutral texture change, with fixedtruealpha.
  }
+ editForeground?.(foreground,background,source,manifest);
  const images:Record<string,Uint8Array>={'source.png':png(1280,720,source),'neutral.png':png(1280,720,foreground),'body-background.png':png(1280,720,background)};
  (manifest.source as any).source_sha256=hash(images['source.png']!);(manifest.source as any).source_id='foreground-source';
  (manifest as any).neutral_frame_sha256=hash(foreground);(manifest as any).composition={mode:'foreground-patches-v2',neutral:{file:'neutral.png',sha256:hash(images['neutral.png']!)},direction_semantics:'subject-relative'};

@@ -17,6 +17,12 @@ export const LOOK_CAMERA_VERSION='lp-look-camera-v1' as const;
 export const BODY_LEAN_VERSION='body-lean-v1' as const;
 export const BODY_LAYERS_VERSION='body-layers-v2' as const;
 export const FOREGROUND_OPAQUE_THRESHOLD=.98;
+/** Static RGB belongs to soft edges; accepted solid pixels keep their separate.98 validity gate. */
+export const FOREGROUND_TEXTURE_STATIC_THRESHOLD=.94;
+export const FOREGROUND_TEXTURE_VERSION='fg-texture-delta-v2' as const;
+export function foregroundTextureStaticThreshold(manifest:{readonly preparation:{readonly foreground_texture_version?:string}}):number {
+ const version=manifest.preparation.foreground_texture_version;if(version===undefined)return FOREGROUND_OPAQUE_THRESHOLD;if(version===FOREGROUND_TEXTURE_VERSION)return FOREGROUND_TEXTURE_STATIC_THRESHOLD;throw new Error('不支援的前景紋理版本。');
+}
 export interface BodyLeanV1Metadata {readonly version:typeof BODY_LEAN_VERSION;readonly neutral_frame_sha256:string;readonly background:{readonly file:'body-background.png';readonly sha256:string;readonly width:320;readonly height:180};readonly mask:{readonly file:'body-mask.png';readonly sha256:string;readonly width:320;readonly height:180}}
 export interface BodyLayersMetadata {readonly version:typeof BODY_LAYERS_VERSION;readonly neutral_frame_sha256:string;readonly foreground:{readonly file:'neutral.png';readonly sha256:string;readonly width:1280;readonly height:720};readonly background:{readonly file:'body-background.png';readonly sha256:string;readonly width:1280;readonly height:720}}
 export type BodyLeanMetadata=BodyLeanV1Metadata|BodyLayersMetadata;
@@ -37,7 +43,7 @@ export function isLookControlMetadata(value:unknown):value is LookControlMetadat
 }
 interface Region {readonly x:number;readonly y:number;readonly width:number;readonly height:number}
 interface CameraMotionLike {
- readonly manifest:{readonly frame?:{readonly width:number;readonly height:number};readonly composition?:{readonly mode:string;readonly direction_semantics:string;readonly neutral?:{readonly file:string;readonly sha256:string}};readonly preparation:{readonly recipe_version:string;readonly look_control_version?:string;readonly speaking_version?:string;readonly look_gaze_version?:string};readonly look_control?:unknown;readonly look_camera?:unknown;readonly neutral_frame_sha256?:string;readonly body_lean?:unknown;readonly clips:readonly {readonly id:string;readonly sha256?:string;readonly frame_count:number;readonly fps:number;readonly columns:number;readonly rows:number;readonly region?:Region;readonly neutral_frame_sha256?:string}[]};
+ readonly manifest:{readonly frame?:{readonly width:number;readonly height:number};readonly composition?:{readonly mode:string;readonly direction_semantics:string;readonly neutral?:{readonly file:string;readonly sha256:string}};readonly preparation:{readonly recipe_version:string;readonly look_control_version?:string;readonly speaking_version?:string;readonly look_gaze_version?:string;readonly foreground_texture_version?:string};readonly look_control?:unknown;readonly look_camera?:unknown;readonly neutral_frame_sha256?:string;readonly body_lean?:unknown;readonly clips:readonly {readonly id:string;readonly sha256?:string;readonly frame_count:number;readonly fps:number;readonly columns:number;readonly rows:number;readonly region?:Region;readonly neutral_frame_sha256?:string}[]};
 }
 /** Identifies the app's quiet-idle generation recipe, not human acceptance of realism. */
 export const CALM_MOTION_RECIPE='lp-neutral-speaking-v3' as const;
@@ -74,6 +80,8 @@ function bodyMetadata(m:CameraMotionLike['manifest']):boolean {
 }
 /** Identifies the declared foreground representation; import still validates every pixel/hash. */
 export function hasForegroundPatches(bundle:CameraMotionLike):boolean{return nativeV5(bundle.manifest)&&bundle.manifest.composition?.mode==='foreground-patches-v2';}
+/** Legacy foreground remains playable, but needs explicit full-source reconstruction for the new texture contract. */
+export function needsForegroundTextureUpgrade(bundle:CameraMotionLike):boolean{return hasForegroundPatches(bundle)&&bundle.manifest.preparation.foreground_texture_version!==FOREGROUND_TEXTURE_VERSION;}
 /** Legacy estimated masks remain readable, without being called known foreground layers. */
 export function hasBodyLean(bundle:CameraMotionLike):boolean{return hasCurrentCameraMotion(bundle)&&bodyMetadata(bundle.manifest);}
 export function hasReliableBodyLean(bundle:CameraMotionLike):boolean{return hasForegroundPatches(bundle)&&hasBodyLean(bundle);}
@@ -82,6 +90,7 @@ function speakingShape(m:CameraMotionLike['manifest'],currentOnly=false):boolean
 export function hasCurrentSpeaking(bundle:CameraMotionLike):boolean{return hasCurrentCameraMotion(bundle)&&speakingShape(bundle.manifest,true);}
 export function hasCurrentCameraMotion(bundle:CameraMotionLike):boolean {
  const m=bundle.manifest;if(!nativeV5(m)||![5,6,7].includes(m.clips.length))return false;
+ if(m.preparation.foreground_texture_version!==undefined&&(m.preparation.foreground_texture_version!==FOREGROUND_TEXTURE_VERSION||m.composition?.mode!=='foreground-patches-v2'))return false;
  if((m.body_lean!==undefined&&!bodyMetadata(m))||(m.composition?.mode==='foreground-patches-v2'&&!bodyMetadata(m)))return false;
  if(m.preparation.speaking_version!==undefined&&!speakingShape(m))return false;
  if(m.clips.length>=6?!hasLookControl(bundle):m.preparation.look_control_version!==undefined||m.look_control!==undefined)return false;

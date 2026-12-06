@@ -5,8 +5,8 @@ import {BUNDLE_LIMITS,extractPreparedZip,validateWorkflowSource,type NamedBytes}
 import type {SourceMetadata} from './asset-plan.js';
 
 export {motionBundleSchema};
-import {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,hasCurrentCameraMotion,hasCurrentSpeaking,hasLookControl,hasCameraGaze,hasBodyLean,hasForegroundPatches,hasReliableBodyLean,BODY_LEAN_VERSION,BODY_LAYERS_VERSION,BODY_LEAN_DECODED_BYTES,BODY_LAYERS_ADDITIONAL_DECODED_BYTES,FOREGROUND_OPAQUE_THRESHOLD,LOOK_CONTROL_VERSION,LOOK_CAMERA_VERSION,SPEAKING_VERSION,PREVIOUS_SPEAKING_VERSION,LEGACY_SPEAKING_VERSION,SPEAKING_NEUTRAL_FRAMES,speakingNeutralFrames,type LookControlMetadata,type LookCameraMetadata,type BodyLeanMetadata,type BodyLeanV1Metadata,type BodyLayersMetadata,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
-export {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,BASE_MOTION_CLIP_IDS,hasSpeaking,hasLookControl,hasCurrentSpeaking,hasCameraGaze,hasBodyLean,hasForegroundPatches,hasReliableBodyLean,BODY_LEAN_VERSION,BODY_LAYERS_VERSION,BODY_LEAN_DECODED_BYTES,BODY_LAYERS_ADDITIONAL_DECODED_BYTES,FOREGROUND_OPAQUE_THRESHOLD,LOOK_CONTROL_VERSION,LOOK_CAMERA_VERSION,SPEAKING_VERSION,PREVIOUS_SPEAKING_VERSION,LEGACY_SPEAKING_VERSION,SPEAKING_NEUTRAL_FRAMES,speakingNeutralFrames,LOOK_CONTROL_GRID,type LookControlMetadata,type LookCameraMetadata,type BodyLeanMetadata,type BodyLeanV1Metadata,type BodyLayersMetadata,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
+import {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,hasCurrentCameraMotion,hasCurrentSpeaking,hasLookControl,hasCameraGaze,hasBodyLean,hasForegroundPatches,hasReliableBodyLean,BODY_LEAN_VERSION,BODY_LAYERS_VERSION,BODY_LEAN_DECODED_BYTES,BODY_LAYERS_ADDITIONAL_DECODED_BYTES,FOREGROUND_OPAQUE_THRESHOLD,FOREGROUND_TEXTURE_VERSION,FOREGROUND_TEXTURE_STATIC_THRESHOLD,foregroundTextureStaticThreshold,needsForegroundTextureUpgrade,LOOK_CONTROL_VERSION,LOOK_CAMERA_VERSION,SPEAKING_VERSION,PREVIOUS_SPEAKING_VERSION,LEGACY_SPEAKING_VERSION,SPEAKING_NEUTRAL_FRAMES,speakingNeutralFrames,type LookControlMetadata,type LookCameraMetadata,type BodyLeanMetadata,type BodyLeanV1Metadata,type BodyLayersMetadata,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
+export {MOTION_CLIP_IDS,REQUIRED_MOTION_CLIP_IDS,BASE_MOTION_CLIP_IDS,hasSpeaking,hasLookControl,hasCurrentSpeaking,hasCameraGaze,hasBodyLean,hasForegroundPatches,hasReliableBodyLean,BODY_LEAN_VERSION,BODY_LAYERS_VERSION,BODY_LEAN_DECODED_BYTES,BODY_LAYERS_ADDITIONAL_DECODED_BYTES,FOREGROUND_OPAQUE_THRESHOLD,FOREGROUND_TEXTURE_VERSION,FOREGROUND_TEXTURE_STATIC_THRESHOLD,foregroundTextureStaticThreshold,needsForegroundTextureUpgrade,LOOK_CONTROL_VERSION,LOOK_CAMERA_VERSION,SPEAKING_VERSION,PREVIOUS_SPEAKING_VERSION,LEGACY_SPEAKING_VERSION,SPEAKING_NEUTRAL_FRAMES,speakingNeutralFrames,LOOK_CONTROL_GRID,type LookControlMetadata,type LookCameraMetadata,type BodyLeanMetadata,type BodyLeanV1Metadata,type BodyLayersMetadata,type MotionClipId,type RequiredMotionClipId} from './motion-clips.js';
 type ClipValues<T>=Record<RequiredMotionClipId,T>&Partial<Record<'speaking'|'look-control'|'look-camera',T>>;
 export interface MotionRegion {readonly x:number;readonly y:number;readonly width:number;readonly height:number}
 export interface MotionNativeComposition {
@@ -26,7 +26,7 @@ export interface MotionManifest {
  readonly look_control?:LookControlMetadata;
  readonly look_camera?:LookCameraMetadata;
  readonly body_lean?:BodyLeanMetadata;
- readonly preparation:{readonly engine:'LivePortrait';readonly source_revision:string;readonly model_manifest_sha256:string;readonly recipe_version:string;readonly look_control_version?:typeof LOOK_CONTROL_VERSION;readonly speaking_version?:typeof SPEAKING_VERSION|typeof PREVIOUS_SPEAKING_VERSION|typeof LEGACY_SPEAKING_VERSION;readonly look_gaze_version?:typeof LOOK_CAMERA_VERSION};
+ readonly preparation:{readonly engine:'LivePortrait';readonly source_revision:string;readonly model_manifest_sha256:string;readonly recipe_version:string;readonly look_control_version?:typeof LOOK_CONTROL_VERSION;readonly speaking_version?:typeof SPEAKING_VERSION|typeof PREVIOUS_SPEAKING_VERSION|typeof LEGACY_SPEAKING_VERSION;readonly look_gaze_version?:typeof LOOK_CAMERA_VERSION;readonly foreground_texture_version?:typeof FOREGROUND_TEXTURE_VERSION};
  readonly clips:readonly MotionClipManifest[];
 }
 export interface DecodedMotionPng {readonly width:number;readonly height:number;readonly rgba:Uint8Array}
@@ -93,7 +93,7 @@ export function importMotionBundle(input:readonly NamedBytes[],options:MotionBun
  let value:unknown;try{value=JSON.parse(textDecoder.decode(json));}catch{return fail('motion.json 無法解析。');}
  if(!validate(value))fail('動態 manifest 格式不符：'+(validate.errors?.[0]?.instancePath||'/')+' '+(validate.errors?.[0]?.message||''));
  const manifest=value as MotionManifest;
- const native=manifest.composition,foreground=native?.mode==='foreground-patches-v2',body=manifest.body_lean;
+ const native=manifest.composition,foreground=native?.mode==='foreground-patches-v2',body=manifest.body_lean,staticThreshold=foregroundTextureStaticThreshold(manifest);
  const hasLookMetadata=manifest.look_control!==undefined||manifest.preparation.look_control_version!==undefined||manifest.clips.some(c=>c.id==='look-control');
  if(hasLookMetadata&&!hasLookControl({manifest}))fail('視線控制必須完整包含原生 v5、固定控制格、版本及第六段 16 格圖集。');
  const hasGazeMetadata=manifest.look_camera!==undefined||manifest.preparation.look_gaze_version!==undefined||manifest.clips.some(c=>c.id==='look-camera');
@@ -150,7 +150,7 @@ export function importMotionBundle(input:readonly NamedBytes[],options:MotionBun
    for(let i=0;i<background.rgba.length;i+=4){
     if(background.rgba[i+3]!==255)fail('獨立房間背景必須是完整不透明的 1280×720 PNG。');
     const alpha=fg.rgba[i+3]!/255;
-    if(alpha<=FOREGROUND_OPAQUE_THRESHOLD)for(let c=0;c<3;c++){
+    if(alpha<=staticThreshold)for(let c=0;c<3;c++){
      const composite=Math.round(fg.rgba[i+c]!*alpha+background.rgba[i+c]!*(1-alpha)),delta=Math.abs(sourceDecoded.rgba[i+c]!-composite);
      if(delta>(alpha===0?0:1))fail('真前景與空房間背景不屬於同一來源合成，或半透明人物外緣已被修改。');
     }
@@ -177,7 +177,7 @@ export function importMotionBundle(input:readonly NamedBytes[],options:MotionBun
    for(let index=0;index<clip.columns*clip.rows;index++)for(let y=0;y<region.height;y++)for(let x=0;x<region.width;x++){
     const i=((Math.floor(index/clip.columns)*region.height+y)*width+(index%clip.columns)*region.width+x)*4,j=((region.y+y)*1280+region.x+x)*4,a=neutralDecoded!.rgba[j+3]!;
     if(decoded.rgba[i+3]!==a)fail(id+' 的真前景 alpha 輪廓與中性前景不一致。');
-    if(a/255<=FOREGROUND_OPAQUE_THRESHOLD&&(decoded.rgba[i]!==neutralDecoded!.rgba[j]||decoded.rgba[i+1]!==neutralDecoded!.rgba[j+1]||decoded.rgba[i+2]!==neutralDecoded!.rgba[j+2]))fail(id+' 修改了半透明髮絲／前景外部；模型只能修改實心人物內部。');
+    if(a/255<=staticThreshold&&(decoded.rgba[i]!==neutralDecoded!.rgba[j]||decoded.rgba[i+1]!==neutralDecoded!.rgba[j+1]||decoded.rgba[i+2]!==neutralDecoded!.rgba[j+2]))fail(id+' 修改了半透明髮絲／前景外部；模型只能修改實心人物內部。');
    }
   }else for(let i=3;i<decoded.rgba.length;i+=4)if(decoded.rgba[i]!==255)fail('動態圖集必須是不透明的完整影格，不能有透明缺口。');
   const unique=new Set<string>(),frameDigests:string[]=[],closedFrames=id==='speaking'?speakingNeutralFrames(manifest.preparation.speaking_version):[];
@@ -222,16 +222,17 @@ export function motionBundleFiles(bundle:MotionBundle):NamedBytes[]{
 export interface LookControlAddonManifest {
  readonly schema_version:'1.0.0';readonly kind:'belka-look-control-addon';readonly source:SourceMetadata;
  readonly frame:{readonly width:1280;readonly height:720};readonly neutral_frame_sha256:string;
- readonly preparation:MotionManifest['preparation']&{readonly recipe_version:'lp-native-camera-v5';readonly look_control_version:typeof LOOK_CONTROL_VERSION};
+ readonly preparation:Omit<MotionManifest['preparation'],'foreground_texture_version'>&{readonly recipe_version:'lp-native-camera-v5';readonly look_control_version:typeof LOOK_CONTROL_VERSION};
  readonly clip:MotionClipManifest;readonly look_control:LookControlMetadata;
 }
+const {foreground_texture_version:_foregroundTextureVersion,...lookAddonPreparationProperties}=motionBundleSchema.properties.preparation.properties;
 const validateLookAddon=new Ajv2020({strict:true,allErrors:true,ownProperties:true}).compile<LookControlAddonManifest>({
  $schema:motionBundleSchema.$schema,type:'object',additionalProperties:false,
  required:['schema_version','kind','source','frame','neutral_frame_sha256','preparation','clip','look_control'],
  $defs:motionBundleSchema.$defs,
  properties:{schema_version:{const:'1.0.0'},kind:{const:'belka-look-control-addon'},source:motionBundleSchema.properties.source,
   frame:{type:'object',additionalProperties:false,required:['width','height'],properties:{width:{const:1280},height:{const:720}}},
-  neutral_frame_sha256:{$ref:'#/$defs/sha256'},preparation:{...motionBundleSchema.properties.preparation,required:[...motionBundleSchema.properties.preparation.required,'look_control_version'],properties:{...motionBundleSchema.properties.preparation.properties,recipe_version:{const:'lp-native-camera-v5'}}},
+  neutral_frame_sha256:{$ref:'#/$defs/sha256'},preparation:{...motionBundleSchema.properties.preparation,required:[...motionBundleSchema.properties.preparation.required,'look_control_version'],properties:{...lookAddonPreparationProperties,recipe_version:{const:'lp-native-camera-v5'}}},
   clip:{allOf:[{$ref:'#/$defs/nativeClip'},{type:'object',properties:{id:{const:'look-control'},file:{const:'look-control.png'},frame_count:{const:16},fps:{const:12},columns:{const:4},rows:{const:4}}}]},
   look_control:{$ref:'#/$defs/lookControl'},
  },

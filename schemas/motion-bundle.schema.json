@@ -125,6 +125,9 @@
         },
         "look_gaze_version": {
           "const": "lp-look-camera-v1"
+        },
+        "foreground_texture_version": {
+          "const": "fg-texture-delta-v2"
         }
       }
     },
@@ -1061,6 +1064,43 @@
         "properties": {
           "body_lean": {
             "$ref": "#/$defs/bodyLeanV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": [
+          "preparation"
+        ],
+        "properties": {
+          "preparation": {
+            "type": "object",
+            "required": [
+              "foreground_texture_version"
+            ],
+            "properties": {
+              "foreground_texture_version": {}
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "composition"
+        ],
+        "properties": {
+          "composition": {
+            "type": "object",
+            "required": [
+              "mode"
+            ],
+            "properties": {
+              "mode": {
+                "const": "foreground-patches-v2"
+              }
+            }
           }
         }
       }

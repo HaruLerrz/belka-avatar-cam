@@ -91,6 +91,12 @@
     <p class="muted">完成後會保存結果；之後上課直接播放，不必每次重做。處理時可取消。</p>
     <p id="motion-install-status" role="status" aria-live="polite"></p><button id="prepare-motion" class="primary" disabled>製作人物動態</button><div id="motion-progress-slot" class="progress-slot"></div>
   </div>
+  <div id="foreground-upgrade-card" class="local-preparation" hidden>
+    <h2>更新既有人物</h2>
+    <p class="muted">這份人物使用較早的臉部混合方式。沿用已保存的完整場景、透明人物、房間與已安裝元件，重新製作動態；不需要重新生圖、下載模型或對齊。完成前原人物仍保留。</p>
+    <button id="upgrade-foreground" class="primary" disabled>更新人物，修正殘影</button>
+    <p id="foreground-upgrade-status" role="status" aria-live="polite"></p><div id="foreground-upgrade-progress-slot" class="progress-slot"></div>
+  </div>
   <p id="required-assets-status" class="muted" role="status">每個人物都需要：完整場景、透明人物、無人房間。</p>
   <details id="body-layer-preview" class="body-layer-preview" open hidden><summary>三張必備素材</summary><p class="muted">完整場景用來確認機位與構圖；人物和房間由同一張圖拆出，使用同一取景。椅子與桌子留在房間。</p><div class="body-layer-pair required-assets"><figure><canvas id="approved-scene-preview" width="640" height="360"></canvas><figcaption>1. 已確認完整場景</figcaption></figure><figure><canvas id="body-person-preview" width="640" height="360"></canvas><figcaption>2. 透明人物（不含椅桌）</figcaption></figure><figure><canvas id="body-background-preview" width="640" height="360"></canvas><figcaption>3. 無人房間（保留椅桌）</figcaption></figure></div></details>
   <div class="preview-tools">

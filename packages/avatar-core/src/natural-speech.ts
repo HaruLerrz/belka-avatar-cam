@@ -4,16 +4,23 @@
  */
 export const SPEECH_PHRASE_ANCHORS=Object.freeze([0,12,24,36,48] as const);
 export const SPEECH_SCHEDULE_BLOCK_SECONDS=18;
+/** Twelve authored samples from the24000/1001Hz reference, without whole-block time stretching. */
+export const SPEECH_REFERENCE_MOTION_SECONDS=12/(24000/1001);
+const PHRASE_ROUNDS=6,MIN_PAUSE_SECONDS=.18;
 export interface SpeechPhraseSample {readonly frameIndex:number;readonly phrase:number;readonly phase:'motion'|'pause';readonly phraseStartSeconds:number;readonly motionEndSeconds:number;readonly phraseEndSeconds:number}
 interface Span {phrase:number;start:number;motionEnd:number;end:number}
 function mix(n:number):number{let x=n>>>0;x^=x>>>16;x=Math.imul(x,0x7feb352d);x^=x>>>15;x=Math.imul(x,0x846ca68b);return(x^(x>>>16))>>>0;}
 function unit(seed:number,block:number,index:number):number{return mix(seed^Math.imul(block>>>0,0x9e3779b9)^Math.imul(index+1,0x85ebca6b))/4294967296;}
 function plan(seed:number,block:number):Span[]{
- const order:number[]=[];for(let round=0;round<2;round++){const p=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(unit(seed,block,round*16+i)*(i+1));[p[i],p[j]]=[p[j]!,p[i]!];}if(order.length&&p[0]===order[order.length-1])[p[0],p[1]]=[p[1]!,p[0]!];order.push(...p);}
- const weights=order.map((phrase,i)=>({phrase,motion:.8+unit(seed,block,40+i*2)*.45,pause:.27+unit(seed,block,41+i*2)*.23})),scale=SPEECH_SCHEDULE_BLOCK_SECONDS/weights.reduce((n,v)=>n+v.motion+v.pause,0);let at=0;
- return weights.map((p,i)=>{const start=at,motionEnd=start+p.motion*scale;at=motionEnd+p.pause*scale;return{phrase:p.phrase,start,motionEnd,end:i===weights.length-1?SPEECH_SCHEDULE_BLOCK_SECONDS:at};});
+ const order:number[]=[];for(let round=0;round<PHRASE_ROUNDS;round++){const p=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(unit(seed,block,round*16+i)*(i+1));[p[i],p[j]]=[p[j]!,p[i]!];}if(order.length&&p[0]===order[order.length-1])[p[0],p[1]]=[p[1]!,p[0]!];order.push(...p);}
+ const phrases=order.map((phrase,i)=>({phrase,motion:SPEECH_REFERENCE_MOTION_SECONDS*(.92+unit(seed,block,256+i*2)*.16),pauseWeight:.8+unit(seed,block,257+i*2)*.4}));
+ // Keep every mouth path near its half-second reference. Only distribute the
+ // short pause budget; never multiply motion duration to fill the seek block.
+ // Across all seeds the pause stays between.1999 and.3410seconds.
+ const remainingPause=SPEECH_SCHEDULE_BLOCK_SECONDS-phrases.reduce((n,p)=>n+p.motion+MIN_PAUSE_SECONDS,0),weight=phrases.reduce((n,p)=>n+p.pauseWeight,0);let at=0;
+ return phrases.map((p,i)=>{const start=at,motionEnd=start+p.motion;at=motionEnd+MIN_PAUSE_SECONDS+remainingPause*p.pauseWeight/weight;return{phrase:p.phrase,start,motionEnd,end:i===phrases.length-1?SPEECH_SCHEDULE_BLOCK_SECONDS:at};});
 }
-/** Eight bounded spans per block. Directly seeking hours ahead does not replay
+/** Twenty-four bounded spans per block. Directly seeking hours ahead does not replay
  * earlier speech events. A different plan is derived for each block and seed.
  */
 export class NaturalSpeech {
