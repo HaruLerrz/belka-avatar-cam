@@ -186,7 +186,7 @@ def lip_shape_values(p):
 
 def apply_smile_expression(delta,p):
  smile=p.get('smile',0)
- if type(smile) not in (int,float) or not math.isfinite(smile) or not 0<=smile<=.60:raise ValueError('Idle expression smile exceeds bound')
+ if type(smile) not in (int,float) or not math.isfinite(smile) or not -.30<=smile<=.60:raise ValueError('Idle expression smile exceeds bound')
  if smile and (any(p.get(k,0)!=0 for k in ('pitchDegrees','yawDegrees','rollDegrees','eyeballX','eyeballY','wink','eyebrow','lipPouting','lipPursing','lipCloseOpen')) or p.get('lipTargetRatio') is not None or 'lipExpressionDelta18' in p):raise ValueError('Idle expression cannot mix with head, gaze or speech')
  # LivePortrait9b294b3d0536135442ea73cb01e6cb3ca7029dd3, src/gradio_pipeline.py
  # update_delta_new_smile L61-71; existing upstream license applies, source-relative.
@@ -231,6 +231,7 @@ def validate_controls(p,lip_target,baseline):
  for name,bound in (("pitchDegrees",4),("yawDegrees",3),("rollDegrees",0),("eyeballX",14),("eyeballY",0),("smile",.60),("wink",0),("eyebrow",0)):
   value=p.get(name,0)
   if type(value) not in (int,float) or not math.isfinite(value) or abs(value)>bound:raise ValueError("Light native control exceeds bound: "+name)
+ if p.get("smile",0)<-.30:raise ValueError("Idle expression smile below official lower bound")
  lip_shape_values(p)
  if lip_expression_values(p) is not None and lip_target is not None:raise ValueError("Lip motion cannot use a scalar retarget")
  closure=p.get("eyeClosure",0)

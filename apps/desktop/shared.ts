@@ -85,7 +85,7 @@ export interface AppPreferences {
  outputSettings:Required<OutputSettings>;
  globalEnabled:boolean;
  shortcuts:Record<Action,string>|null;
- controller:{pinned:boolean;eyesFollowHead:boolean;hold:boolean;mode:'head'|'body';expressionLevel:0|1|2};
+ controller:{pinned:boolean;eyesFollowHead:boolean;hold:boolean;mode:'head'|'body';expressionLevel:0|1|2|3};
 }
 export interface PreferencesPatch {
  outputSettings?:Partial<Required<OutputSettings>>;
@@ -98,7 +98,7 @@ export interface PreferencesBridge {
  updatePreferences(patch:PreferencesPatch):Promise<AppPreferences>;
  onPreferencesChanged(listener:(preferences:AppPreferences)=>void):()=>void;
 }
-export interface ControllerState {revision:number;session:string|null;aim:AimTransition|null;speakingSince:number|null;lastAction:{name:Action;atSeconds:number}|null;ready:boolean;lookControl:boolean;cameraGaze:boolean;eyesFollowHead:boolean;expressionReady:boolean;expressionLevel:0|1|2;body:AimTransition|null;bodyLean:boolean;bodyStatus:string;busy:boolean;pinned:boolean;visible:boolean;output:OutputStatus['state'];shortcutLabel:string;shortcutAvailable:boolean;motionEpoch:number;buildHash:string}
+export interface ControllerState {revision:number;session:string|null;aim:AimTransition|null;speakingSince:number|null;lastAction:{name:Action;atSeconds:number}|null;ready:boolean;lookControl:boolean;cameraGaze:boolean;eyesFollowHead:boolean;expressionReady:boolean;expressionCurrent:boolean;expressionLevel:0|1|2|3;body:AimTransition|null;bodyLean:boolean;bodyStatus:string;busy:boolean;pinned:boolean;visible:boolean;output:OutputStatus['state'];shortcutLabel:string;shortcutAvailable:boolean;motionEpoch:number;buildHash:string}
 export interface ControllerBridge extends PreferencesBridge {
  state():Promise<ControllerState>;clock():Promise<number>;setAim(x:number,y:number,session:string):Promise<ControllerState>;holdDirection(x:number,y:number,session:string):Promise<ControllerState>;release(session:string):Promise<ControllerState>;keepAlive(session:string):void;
  setPinned(pinned:boolean):Promise<ControllerState>;setEyesFollowHead(enabled:boolean):Promise<ControllerState>;setBodyLean(sideways:number,forward:number,session:string):Promise<ControllerState>;holdBodyLean(sideways:number,forward:number,session:string):Promise<ControllerState>;releaseBodyLean(session:string):Promise<ControllerState>;action(action:Action):Promise<ControllerState>;setTalking(talking:boolean):Promise<ControllerState>;close():Promise<void>;prepareDirections():Promise<void>;prepareCameraGaze():Promise<void>;prepareBodyLean():Promise<void>;prepareExpression():Promise<void>;onState(listener:(state:ControllerState)=>void):()=>void;

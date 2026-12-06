@@ -130,7 +130,10 @@
           "const": "fg-texture-delta-v2"
         },
         "expression_version": {
-          "const": "lp-expression-v1"
+          "enum": [
+            "lp-expression-v1",
+            "lp-expression-v2"
+          ]
         }
       }
     },
@@ -1188,7 +1191,10 @@
                 "const": "lp-native-camera-v5"
               },
               "expression_version": {
-                "const": "lp-expression-v1"
+                "enum": [
+                  "lp-expression-v1",
+                  "lp-expression-v2"
+                ]
               }
             }
           },
@@ -1197,36 +1203,136 @@
             "contains": {
               "type": "object",
               "required": [
-                "id",
-                "file",
-                "frame_count",
-                "fps",
-                "columns",
-                "rows"
+                "id"
               ],
               "properties": {
                 "id": {
                   "const": "expression"
-                },
-                "file": {
-                  "const": "expression.png"
-                },
-                "frame_count": {
-                  "const": 12
-                },
-                "fps": {
-                  "const": 12
-                },
-                "columns": {
-                  "const": 4
-                },
-                "rows": {
-                  "const": 3
                 }
               }
             }
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "type": "object",
+              "required": [
+                "preparation"
+              ],
+              "properties": {
+                "preparation": {
+                  "type": "object",
+                  "required": [
+                    "expression_version"
+                  ],
+                  "properties": {
+                    "expression_version": {
+                      "const": "lp-expression-v1"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "clips": {
+                  "type": "array",
+                  "contains": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "file",
+                      "frame_count",
+                      "fps",
+                      "columns",
+                      "rows"
+                    ],
+                    "properties": {
+                      "id": {
+                        "const": "expression"
+                      },
+                      "file": {
+                        "const": "expression.png"
+                      },
+                      "frame_count": {
+                        "const": 12
+                      },
+                      "fps": {
+                        "const": 12
+                      },
+                      "columns": {
+                        "const": 4
+                      },
+                      "rows": {
+                        "const": 3
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "type": "object",
+              "required": [
+                "preparation"
+              ],
+              "properties": {
+                "preparation": {
+                  "type": "object",
+                  "required": [
+                    "expression_version"
+                  ],
+                  "properties": {
+                    "expression_version": {
+                      "const": "lp-expression-v2"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "clips": {
+                  "type": "array",
+                  "contains": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "file",
+                      "frame_count",
+                      "fps",
+                      "columns",
+                      "rows"
+                    ],
+                    "properties": {
+                      "id": {
+                        "const": "expression"
+                      },
+                      "file": {
+                        "const": "expression.png"
+                      },
+                      "frame_count": {
+                        "const": 16
+                      },
+                      "fps": {
+                        "const": 12
+                      },
+                      "columns": {
+                        "const": 4
+                      },
+                      "rows": {
+                        "const": 4
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
       }
     }
   ]

@@ -66,8 +66,16 @@ export function convertForegroundAddon(base:MotionBundle,input:readonly NamedByt
  // Row0 was verified against the opaque idle before conversion. Preserve the
  // authoritative FG idle bytes, avoiding premultiply/unpremultiply rounding.
  if(id==='expression'){
-  const idle=base.manifest.clips.find(c=>c.id==='idle')!,head=idle.region!,pixels=codecs.decodePng(base.atlases.idle.png);
-  for(let col=0;col<4;col++){const index=EXPRESSION_IDLE_FRAMES[col]!,sx=index%idle.columns*head.width+r.x-head.x,sy=Math.floor(index/idle.columns)*head.height+r.y-head.y;for(let y=0;y<r.height;y++){const from=((sy+y)*pixels.width+sx)*4,to=(y*image.width+col*r.width)*4;out.set(pixels.rgba.subarray(from,from+r.width*4),to);}}
+  const previous=base.manifest.clips.find(c=>c.id==='expression');
+  if(previous?.frame_count===12&&addon.clip.frame_count===16){
+   // Strict attach above checked the complete opaque v1 prefix and matching ROI.
+   // Reuse its authoritative FG bytes rather than round-tripping existing faces.
+   const pixels=codecs.decodePng(base.atlases.expression!.png);
+   out.set(pixels.rgba);
+  }else{
+   const idle=base.manifest.clips.find(c=>c.id==='idle')!,head=idle.region!,pixels=codecs.decodePng(base.atlases.idle.png);
+   for(let col=0;col<4;col++){const index=EXPRESSION_IDLE_FRAMES[col]!,sx=index%idle.columns*head.width+r.x-head.x,sy=Math.floor(index/idle.columns)*head.height+r.y-head.y;for(let y=0;y<r.height;y++){const from=((sy+y)*pixels.width+sx)*4,to=(y*image.width+col*r.width)*4;out.set(pixels.rgba.subarray(from,from+r.width*4),to);}}
+  }
  }
  const foregroundPng=encoded({...image,rgba:out},codecs),converted={...addon,neutral_frame_sha256:base.manifest.neutral_frame_sha256,clip:{...addon.clip,sha256:sha(foregroundPng),neutral_frame_sha256:cropHash(f,r)},...(id==='look-camera'?{base_look_sha256:base.manifest.clips.find(c=>c.id==='look-control')!.sha256}:{}),...(id==='expression'?{base_idle_sha256:base.manifest.clips.find(c=>c.id==='idle')!.sha256}:{})},files=[{name:id+'.json',bytes:new TextEncoder().encode(JSON.stringify(converted))},{name:id+'.png',bytes:foregroundPng}];
  attach(base,files,codecs.decodePng);return files;
