@@ -88,8 +88,43 @@ namespace BelkaAvatarCam.BootstrapSetup {
                     Installation.Install(bundle, target, CancellationToken.None, null, false, null);
                     string note = Path.Combine(target, "personal-note.txt"); File.WriteAllText(note, "keep this private note");
                     try { Installation.Install(bundle, target, CancellationToken.None, null, false, null); throw new Exception("Expected unknown-file refusal"); }
-                    catch (SetupFailure error) { Assert(error.Code == "unknown_file", "Wrong refusal"); }
+                    catch (SetupFailure error) { Assert(error.Code == "unknown_file", "Wrong refusal"); Assert(error.Message.Contains("personal-note.txt") && error.Message.Contains("瀏覽") && error.Message.Contains("保留"), "Unknown-file recovery does not identify the relative file and safe next step"); }
                     Assert(File.ReadAllText(note) == "keep this private note", "Personal file changed");
+                }
+            });
+            Case("known Chromium root log is preserved without retaining the old application or touching data", () => {
+                string target = Path.Combine(Root, "runtime-log"); const string log = "[1206/122634.891:ERROR:third_party/crashpad/test.cc:136] runtime diagnostic\r\n";
+                using (Bundle bundle = Bundle.Open(Path.Combine(Root, "good.exe"))) {
+                    Installation.Install(bundle, target, CancellationToken.None, null, false, null);
+                    Directory.CreateDirectory(Path.Combine(target, "data")); File.WriteAllText(Path.Combine(target, "data", "private.txt"), "keep private data"); File.WriteAllText(Path.Combine(target, "debug.log"), log, new UTF8Encoding(false));
+                    string[] before = Directory.GetDirectories(Root, Policy.BackupPrefix + "*"); Installation.Existing(target, CancellationToken.None);
+                    string outcome = Installation.Install(bundle, target, CancellationToken.None, null, false, null);
+                    string[] added = Array.FindAll(Directory.GetDirectories(Root, Policy.BackupPrefix + "*"), value => Array.IndexOf(before, value) < 0);
+                    Assert(added.Length == 1, "Expected one small preserved log folder");
+                    Assert(File.ReadAllText(Path.Combine(added[0], "debug.log")) == log && Directory.GetFileSystemEntries(added[0]).Length == 1, "Log was changed/deleted or old payload retained");
+                    Assert(!File.Exists(Path.Combine(target, "debug.log")) && File.ReadAllText(Path.Combine(target, "data", "private.txt")) == "keep private data", "Runtime log entered new payload or data changed");
+                    Assert(outcome.Contains(added[0]) && outcome.Contains("安裝完成"), "Success did not report the preserved log path"); Installation.Existing(target, CancellationToken.None);
+                    // This fixture has verified the single preserved file. Remove
+                    // only its own test log so later global rollback-leak checks remain strict.
+                    File.Delete(Path.Combine(added[0], "debug.log")); Directory.Delete(added[0], false);
+                }
+            });
+            Case("arbitrary or oversized files called debug.log remain unknown and are preserved", () => {
+                using (Bundle bundle = Bundle.Open(Path.Combine(Root, "good.exe"))) {
+                    foreach (string content in new[] { "my private note", new string('x', 4 * 1024 * 1024 + 1) }) {
+                        string target = Path.Combine(Root, content.Length > 100 ? "large-log" : "private-log"); Installation.Install(bundle, target, CancellationToken.None, null, false, null); string file = Path.Combine(target, "debug.log"); File.WriteAllText(file, content, new UTF8Encoding(false));
+                        try { Installation.Install(bundle, target, CancellationToken.None, null, false, null); throw new Exception("Accepted unknown debug.log"); } catch (SetupFailure error) { Assert(error.Code == "unknown_file" && error.Message.Contains("debug.log"), "Wrong unknown log refusal"); }
+                        Assert(File.ReadAllText(file) == content, "Unknown log was changed");
+                    }
+                }
+            });
+            Case("new staging never accepts runtime logs and activation rollback restores the original log", () => {
+                string target = Path.Combine(Root, "runtime-log-rollback"),log = "[1206/122634.891:ERROR:crashpad/test.cc:1] preserved rollback\n";
+                using (Bundle bundle = Bundle.Open(Path.Combine(Root, "good.exe"))) {
+                    Installation.Install(bundle, target, CancellationToken.None, null, false, null); File.WriteAllText(Path.Combine(target, "debug.log"), log, new UTF8Encoding(false));
+                    try { Installation.Inventory(target, bundle.Manifest, true, true, CancellationToken.None); throw new Exception("A fresh stage accepted an unexpected log"); } catch (SetupFailure error) { Assert(error.Code == "unknown_file", "Wrong strict stage refusal"); }
+                    try { Installation.Install(bundle, target, CancellationToken.None, null, false, point => { if (point == "after-old-moved") throw new IOException("Injected log rollback"); }); throw new Exception("Expected rollback"); } catch (IOException error) { Assert(error.Message == "Injected log rollback", "Wrong rollback error"); }
+                    Assert(File.ReadAllText(Path.Combine(target, "debug.log")) == log, "Rollback lost the original runtime log"); Installation.Existing(target, CancellationToken.None);
                 }
             });
             Case("footer out-of-bounds rejected", () => {

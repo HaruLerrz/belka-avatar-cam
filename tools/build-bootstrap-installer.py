@@ -31,6 +31,7 @@ MAX_MANIFEST = 1024 * 1024
 FIRST_USE = {'firstUseDownloadBytes': 789_711_373, 'firstUseExpandedBytes': 1_395_437_567, 'firstUsePeakDiskBytes': 2_189_343_244}
 PREFIX = 'Belka Avatar Cam-win32-x64/'
 VERSION = '0.1.0-dev.6'
+INSTALLER_UI_REVISION = '2'
 PORTABLE_MARKER = b'{"schemaVersion":1,"kind":"belka-portable","dataDirectory":"data"}\n'
 CHUNK = 1024 * 1024
 
@@ -95,6 +96,24 @@ def compile_stub(destination, *, selftest=False):
     if not destination.is_file() or not 4096 <= destination.stat().st_size <= 2_097_152:
         raise ValueError('Unexpected installer stub size')
     return {'compiler': str(compiler()), 'stubBytes': destination.stat().st_size, 'stubSha256': digest(destination), 'diagnostics': result.stdout.strip()}
+
+def installer_metadata():
+    return {'installerUiRevision': INSTALLER_UI_REVISION,
+            'installerSources': {name: digest(SOURCE / name) for name in ('Setup.cs', 'SelfTest.cs')}}
+
+
+def app_payload_identity(receipt):
+    # This identity belongs to the existing application payload, not this setup
+    # source revision or the current checkout/build-info on the packaging machine.
+    value = receipt.get('buildIdentity')
+    if receipt.get('kind') != 'windows-bootstrap-app' or receipt.get('version') != VERSION or receipt.get('target') != 'win32-x64' or not isinstance(value, dict):
+        raise ValueError('An explicit verified app payload receipt with buildIdentity is required; use the main builder with that receipt')
+    fingerprint = value.get('sourceFingerprint')
+    revision = value.get('sourceRevision')
+    if value.get('schemaVersion') != 1 or value.get('version') != VERSION or not isinstance(fingerprint, str) or not re.fullmatch('[a-f0-9]{64}', fingerprint) or value.get('buildHash') != fingerprint[:12] or revision is not None and (not isinstance(revision, str) or not re.fullmatch('[a-f0-9]{40}', revision)):
+        raise ValueError('Payload receipt application identity is invalid')
+    return {'buildIdentity': json.loads(json.dumps(value)), 'appBuildHash': value['buildHash'], 'appSourceRevision': revision}
+
 
 def validate_payload(payload, receipt):
     normal_path(payload)
@@ -352,7 +371,9 @@ def main():
     receipt_file = normal_path(args.receipt)
     if receipt_file.stat().st_size > 4 * 1024 * 1024:
         raise ValueError('Payload receipt exceeds 4 MiB')
-    manifest = validate_payload(payload, json.loads(receipt_file.read_text(encoding='utf-8-sig')))
+    payload_receipt = json.loads(receipt_file.read_text(encoding='utf-8-sig'))
+    manifest = validate_payload(payload, payload_receipt)
+    app_identity = app_payload_identity(payload_receipt)
     destination = normal_path(args.output, missing=True)
     cache = normal_path(CACHE, missing=True)
     if not destination.is_relative_to(cache) or destination.suffix.lower() != '.exe':
@@ -367,7 +388,7 @@ def main():
     verification = invoke_verifier(stub, partial)
     partial.rename(destination)
     receipt = {'schemaVersion': 1, 'kind': 'windows-bootstrap-installer', 'file': destination.name, 'version': manifest['version'], 'target': 'win32-x64', 'createdUtc': dt.datetime.now(dt.timezone.utc).isoformat(),
-        **measured, 'inputReceiptSha256': digest(receipt_file), 'compiler': compiled, 'verification': verification, 'signedByProject': False, 'productExecuted': False, 'guiOpened': False,
+        **measured, **installer_metadata(), **app_identity, 'inputReceiptSha256': digest(receipt_file), 'compiler': compiled, 'verification': verification, 'signedByProject': False, 'productExecuted': False, 'guiOpened': False,
         'portable': True, 'dataDirectory': 'data', 'defaultCreatesShortcuts': False, 'registersApplicationUninstaller': False,
         'applicationStaged': False, 'firstUseInstall': 'not-tested', 'realOSConsumer': 'not-tested', 'Webex': 'not-tested',
         'storagePolicy': 'Candidate remains in dedicated cache. Source ZIP is preserved; root must retire the intermediate ZIP before publishing EXE plus receipt under the release budget.'}
