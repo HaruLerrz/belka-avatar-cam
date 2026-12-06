@@ -7,7 +7,7 @@ import {MAX_PHOTO_INPUT_BYTES} from './photo-input.js';
 import {decodeRgbaPng,encodeRgbaPng,compositeForegroundRgba} from '../../packages/avatar-core/src/rgba-png.js';
 import {createLayeredMotionBundle,createOpaqueMotionReference,convertForegroundAddon,type LayeredMotionSource} from '../../packages/avatar-core/src/layered-motion.js';
 import {extractPreparedZip,type WorkflowSource} from '../../packages/avatar-core/src/prepared-bundle.js';
-import {createSourceSceneStorage,sourceSceneAspectMatches,validateSourceSceneReference,packSourceSceneProject,unpackSourceSceneProject,SOURCE_SCENE_LIMITS,type SourceSceneDocument,type SourceSceneReference,type SourceSceneInspector} from './source-scene-storage.js';
+import {createSourceSceneStorage,buildSourceSceneWorkflowReference,validateSourceSceneReference,packSourceSceneProject,unpackSourceSceneProject,SOURCE_SCENE_LIMITS,type SourceSceneDocument,type SourceSceneReference,type SourceSceneInspector} from './source-scene-storage.js';
 import {createMotionPreparation} from './motion-preparation.js';
 import {hasSpeaking,hasLookControl,hasCameraGaze,hasReliableBodyLean,hasForegroundPatches,hasCurrentSpeaking,FOREGROUND_OPAQUE_THRESHOLD} from '../../packages/avatar-core/src/motion-clips.js';
 import {hasCurrentCameraMotion} from '../../packages/avatar-core/src/motion-clips.js';
@@ -229,15 +229,12 @@ const scenePngInspector:SourceSceneInspector=png=>{
 };
 const sourceScenes=createSourceSceneStorage({root:path.join(app.getPath('userData'),'source-scenes'),inspectPng:scenePngInspector});
 async function sceneWorkflowSource(id:string,goal:'photo-repair'|'body-layer'):Promise<WorkflowSource>{
- const scene=await sourceScenes.get(id);if(!scene)throw new Error('原始完整場景不存在，目前只能使用已裁畫面。');let png:Uint8Array;
- if(scene.kind==='photo')png=scene.photoPng;else{
-  const fg=scenePngInspector(scene.foregroundPng),bg=scenePngInspector(scene.backgroundPng);if(!sourceSceneAspectMatches(fg,bg))throw new Error('人物與背景完整畫布比例不同，請回 AI 取得相同取景比例的兩張圖。');
-  const foreground=fg.width===bg.width&&fg.height===bg.height?scene.foregroundPng:new Uint8Array(nativeImage.createFromBuffer(Buffer.from(scene.foregroundPng)).resize({width:bg.width,height:bg.height,quality:'best'}).toPNG());const f=decodeMotionPng(foreground),b=decodeMotionPng(scene.backgroundPng);png=encodeRgbaPng({width:bg.width,height:bg.height,rgba:Uint8Array.from(compositeForegroundRgba(f.rgba,b.rgba))});
- }
- const info=scenePngInspector(png);return{png,metadata:{source_id:'scene-'+id.slice(0,32),source_sha256:createHash('sha256').update(png).digest('hex'),canonical:{width:info.width,height:info.height}},goal};
+ const scene=await sourceScenes.get(id);if(!scene)throw new Error('原始完整場景不存在，目前只能使用已裁畫面。');
+ return buildSourceSceneWorkflowReference(scene,goal,{inspect:scenePngInspector,resize:(png,width,height)=>new Uint8Array(nativeImage.createFromBuffer(Buffer.from(png)).resize({width,height,quality:'best'}).toPNG()),composite:(foreground,background,width,height)=>{const f=decodeMotionPng(foreground),b=decodeMotionPng(background);return encodeRgbaPng({width,height,rgba:Uint8Array.from(compositeForegroundRgba(f.rgba,b.rgba))});}});
 }
+async function requireCompleteSourceScene(reference:unknown):Promise<SourceSceneReference>{if(!await sourceScenes.hasComplete(reference))throw new Error('請先完成完整場景與分層：確認全景，再從同一張圖取得透明人物與空房間。');return validateSourceSceneReference(reference);}
 async function restoredScene(value:unknown):Promise<{scene?:SourceSceneReference;warning?:string}>{
- if(value===undefined)return{};let scene:SourceSceneReference;try{scene=validateSourceSceneReference(value);}catch{return{warning:'原始全景參照無效；目前只保留已裁好的畫面，可繼續播放。'};}try{if(!await sourceScenes.get(scene.id))throw new Error('missing');return{scene};}catch{return{scene,warning:'原始全景無法讀取；目前只保留已裁好的畫面，可繼續播放；完整備份需先找回原圖。'};}
+ if(value===undefined)return{warning:'這份人物尚未完成已確認全景與分層，請先補齊三張圖。'};let scene:SourceSceneReference;try{scene=validateSourceSceneReference(value);}catch{return{warning:'原始全景參照無效；目前只保留已裁好的畫面，可繼續播放。'};}try{if(!await sourceScenes.get(scene.id))throw new Error('missing');if(!await sourceScenes.hasComplete(scene))return{scene,warning:'這份人物尚未完成已確認全景與分層，請先補齊三張圖。'};return{scene};}catch{return{scene,warning:'原始全景無法讀取；目前只保留已裁好的畫面，可繼續播放；完整備份需先找回原圖。'};}
 }
 const validateDocument=(value:AvatarDocument):AvatarDocument=>{
  if(!value||typeof value!=='object'||typeof value.sourceLabel!=='string'||value.sourceLabel.length>256||!Number.isInteger(value.seed))throw new Error('人物資料無效，請重新準備照片。');
@@ -304,6 +301,7 @@ async function startOutput(requested:OutputSettings):Promise<void>{
  if(starting||outputWindow)throw new Error('鏡頭正在處理上一個操作，請稍候。');
  if(!avatar)throw new Error('請先選擇照片，完成預覽。');
  if(avatar.kind!=='clips')throw new Error('這份舊素材需要重新準備人物動態，請重新選擇照片。');
+ const sceneDocument=avatar,sceneGeneration=canonicalGeneration,outputGeneration=generation;await requireCompleteSourceScene(sceneDocument.scene);if(avatar!==sceneDocument||canonicalGeneration!==sceneGeneration||generation!==outputGeneration||starting||outputWindow||closing)throw new Error('人物已更新或啟動已取消，未開啟鏡頭。');
  if(avatar.kind!=='clips'||!hasCurrentCameraMotion(avatar.motionBundle))throw new Error('這份素材需要更新安靜待機，請按製作人物動態。');
  if(!hasCurrentNeutralAnalysis(avatar)||canonicalSource?.needsRepair===true||canonicalSource?.metadata.source_sha256!==avatar.source.source_sha256)throw new Error('照片仍待本機中性表情檢查或主要人像修復，請先完成照片準備。');
  const settings=validateOutputSettings(requested);motionEpoch=Number(process.hrtime.bigint()/1000n)/1e6;lastControllerAction=null;speakingSince=speakingSince===null?null:motionEpoch;mainWindow?.webContents.send('motion:epoch',{atSeconds:motionEpoch,speakingSince});
@@ -451,6 +449,9 @@ app.whenReady().then(async()=>{
  ipcMain.handle('avatar:restore',event=>{fromMain(event);return avatar;});
  ipcMain.handle('scene:save',async(event,input)=>{fromMain(event);return sourceScenes.save(input);});
  ipcMain.handle('scene:get',async(event,id)=>{fromMain(event);return sourceScenes.get(id);});
+ ipcMain.handle('scene:complete',async(event,reference)=>{fromMain(event);return sourceScenes.hasComplete(reference);});
+ ipcMain.handle('scene:workflow-save',async(event,draft)=>{fromMain(event);return sourceScenes.saveWorkflow(draft);});
+ ipcMain.handle('scene:workflow-load',async event=>{fromMain(event);return sourceScenes.loadWorkflow();});
  ipcMain.handle('photo:mark-repair',async(event,required:unknown,expectedSourceHash:unknown,goal:unknown,sceneId:unknown)=>{
   fromMain(event);if(componentStorageBusy||componentInstallBusy||motionOperation)throw new Error('請等目前工作完成，再更新照片準備流程。');
   const source=canonicalSource,generation=canonicalGeneration;if(typeof required!=='boolean'||!source||expectedSourceHash!==source.metadata.source_sha256||goal!==undefined&&goal!=='photo-repair'&&goal!=='body-layer'||sceneId!==undefined&&(typeof sceneId!=='string'||!/^[a-f0-9]{64}$/.test(sceneId)))throw new Error('請先選擇目前照片。');
@@ -480,10 +481,12 @@ app.whenReady().then(async()=>{
   fromMain(event);if(componentStorageBusy||selectionBusy||componentInstallBusy||outputWindow||starting)throw new Error('請先停止鏡頭輸出或切換運算方式，再準備動態。');if(motionPreparationBusy||motionOperation)throw new Error('目前已在製作人物動態。');
   const source=canonicalSource;if(!source||source.needsRepair===true||input?.sourceSha256!==source.metadata.source_sha256||input.sourceId!==source.metadata.source_id)throw new Error('照片已更新或仍需修復，請完成目前照片的準備。');
   // Reject malformed/mismatched layers before component probing or a Python job.
+  if(!input.scene?.approvedSceneId||!input.layers)throw new Error('請先完成完整場景與分層，再製作人物。');
   const layers=checkedMotionLayers(input.layers,source),operation=new AbortController(),sourceGeneration=canonicalGeneration;
   const current=()=>{if(operation.signal.aborted||canonicalGeneration!==sourceGeneration||canonicalSource!==source)throw new Error('照片已更新或作業已取消，原人物仍保留。');};
   motionOperation=operation;publishController();
   try{
+   await requireCompleteSourceScene(input.scene);current();
    const readiness=await componentSnapshot();current();if(!readiness.ready)throw new Error(readiness.reason??'請先完成目前選定的運算元件。');
    if(!motionPreparation)throw new Error('動態程式尚未備妥，請使用完整新版。');const owner=motionPreparation;motionPreparationBusy=true;publishController();
    const keep=avatar?.kind==='clips'?avatar.motionBundle:motionReuseCandidate;
@@ -515,7 +518,7 @@ app.whenReady().then(async()=>{
   const selected=await dialog.showSaveDialog(mainWindow!,{title:'備份人物、動態與原始全景',defaultPath:'Belka-avatar-backup.zip',filters:[{name:'Belka 人物備份',extensions:['zip']}]});if(selected.canceled||!selected.filePath)return null;
   if(avatar!==document)throw new Error('人物已更新，請重新儲存目前的動態。');
   const motion=zipSync(Object.fromEntries(motionFiles(document.motionBundle).map(file=>[file.name,file.bytes])),{level:6});if(motion.length>MOTION_BUNDLE_LIMITS.compressedBytes)throw new Error('動態備份超過 32 MiB 安全上限。');let packed:Uint8Array=motion;
-  if(document.scene){const scene=await sourceScenes.get(document.scene.id);if(!scene)throw new Error('找不到原始全景，未匯出會遺失原圖的備份。');packed=packSourceSceneProject(motion,scene,document.scene,scenePngInspector);}
+  if(document.scene){const scene=await sourceScenes.get(document.scene.id);if(!scene)throw new Error('找不到原始全景，未匯出會遺失原圖的備份。');const approved=document.scene.approvedSceneId?await sourceScenes.get(document.scene.approvedSceneId):undefined;if(document.scene.approvedSceneId&&!approved)throw new Error('找不到已確認的完整全景，未省略原圖。');packed=packSourceSceneProject(motion,scene,document.scene,scenePngInspector,approved??undefined);}
   if(avatar!==document)throw new Error('人物已更新，尚未寫入備份。');await saveUserFile(selected.filePath,packed);return selected.filePath;
  });
  ipcMain.handle('motion:import',async event=>{
@@ -524,13 +527,14 @@ app.whenReady().then(async()=>{
   if((await stat(file)).size>MOTION_BUNDLE_LIMITS.compressedBytes)throw new Error('人物備份超過 32 MiB，請重新匯出。');const data=new Uint8Array(await readFile(file));if(data.length>MOTION_BUNDLE_LIMITS.compressedBytes)throw new Error('人物備份超過 32 MiB。');
   const project=unpackSourceSceneProject(data,scenePngInspector),bundle=importMotionBundle([{name:'motion.zip',bytes:project?.motionZip??data}],{decodePng:decodeMotionPng});
   if(generation!==canonicalGeneration||componentStorageBusy||componentInstallBusy||motionOperation||outputWindow||starting)throw new Error('目前照片或操作已更新，原人物仍保留。');
+  if(project?.approvedScene){const full=await sourceScenes.save(project.approvedScene);if(full.id!==project.reference.approvedSceneId)throw new Error('還原的完整全景來源不符。');if(generation!==canonicalGeneration)throw new Error('還原已取消，原人物仍保留。');}
   if(project){const scene=await sourceScenes.save(project.scene);if(scene.id!==project.reference.id)throw new Error('還原的原始場景來源不符。');}
   if(generation!==canonicalGeneration||componentStorageBusy||componentInstallBusy||motionOperation||outputWindow||starting)throw new Error('還原已取消或照片已更新，原人物仍保留。');
   canonicalGeneration++;speakingSince=null;motionReuseCandidate=bundle;canonicalSource={png:bundle.sourcePng,metadata:bundle.manifest.source,goal:'photo-repair',needsRepair:false};return{motionBundle:bundle,...(project?{scene:project.reference}:{})};
  });
  ipcMain.handle('avatar:set',async(event,document:AvatarDocument)=>{
-  fromMain(event);if(componentStorageBusy||componentInstallBusy||outputWindow||starting)throw new Error('請先停止輸出，再更換照片。');if(document.kind!=='clips')throw new Error('舊版素材需要重新準備動態，無法直接套用。');if(canonicalSource&&canonicalSource.metadata.source_sha256!==document.source.source_sha256)throw new Error('照片已更新，請等候目前照片完成準備。');if(!hasCurrentNeutralAnalysis(document))throw new Error('照片尚未完成目前版本的中性表情檢查，請重新分析。');
-  const validationGeneration=canonicalGeneration,validationSource=canonicalSource,next=validateDocument(document);if(next.scene&&!await sourceScenes.get(next.scene.id))throw new Error('原始場景尚未保存，請重新套用取景。');if(validationGeneration!==canonicalGeneration||canonicalSource!==validationSource||componentStorageBusy||componentInstallBusy||outputWindow||starting)throw new Error('照片已更新或已取消，原人物仍保留。');const previous=avatar,previousCanonical=canonicalSource,previousReuse=motionReuseCandidate,sourceGeneration=canonicalGeneration;
+  fromMain(event);if(componentStorageBusy||componentInstallBusy||outputWindow||starting)throw new Error('請先停止輸出，再更換照片。');if(document.kind!=='clips')throw new Error('舊版素材需要重新準備動態，無法直接套用。');if(!document.scene?.approvedSceneId)throw new Error('請先完成完整場景與分層，再套用人物。');if(canonicalSource&&canonicalSource.metadata.source_sha256!==document.source.source_sha256)throw new Error('照片已更新，請等候目前照片完成準備。');if(!hasCurrentNeutralAnalysis(document))throw new Error('照片尚未完成目前版本的中性表情檢查，請重新分析。');
+  const validationGeneration=canonicalGeneration,validationSource=canonicalSource,next=validateDocument(document);await requireCompleteSourceScene(next.scene);if(validationGeneration!==canonicalGeneration||canonicalSource!==validationSource||componentStorageBusy||componentInstallBusy||outputWindow||starting)throw new Error('照片已更新或已取消，原人物仍保留。');const previous=avatar,previousCanonical=canonicalSource,previousReuse=motionReuseCandidate,sourceGeneration=canonicalGeneration;
   releasePuppet(undefined,true);bodyState=null;bodyRendererAvailable=undefined;bodyRendererReason='';avatar=next;motionReuseCandidate=undefined;speakingSince=null;lastControllerAction=null;const original=avatarSourcePng(next);if(original)canonicalSource={png:original,metadata:next.source,goal:'photo-repair',needsRepair:false};const nextCanonical=canonicalSource;publishController();
   const persistence=persistAvatar(next);latestPersistence=persistence;
   try{await persistence;}catch(error){
