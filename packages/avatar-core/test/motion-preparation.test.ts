@@ -15,6 +15,7 @@ p=argparse.ArgumentParser()
 for key in ['source-root','source-receipt','models-root','models-receipt','input-root','image','landmarks','source-id','source-sha256','output-root','output','device','threads']:
  p.add_argument('--'+key,required=True)
 p.add_argument('--core-root',required=False)
+p.add_argument('--decoded-reserve-bytes',type=int,default=0)
 p.add_argument('--phase',choices=['look-control','look-camera','speaking'],required=False)
 p.add_argument('--base-neutral',required=False)
 p.add_argument('--base-neutral-rgba-sha256',required=False)
@@ -31,6 +32,7 @@ assert os.environ.get('PYTHONNOUSERSITE')=='1' and 'PYTHONPATH' not in os.enviro
 (input_root/'worker.pid').write_text(str(os.getpid()))
 print(json.dumps({'event':'progress','stage':'fixture-running','message':'fixture lifecycle only, no inference','progress':0.1}),flush=True)
 mode=MODE
+if mode=='native-reserve':assert a.decoded_reserve_bytes==3686400
 if mode=='native-encoding':
  assert sys.flags.isolated==1 and sys.flags.utf8_mode==1
  text=json.dumps({'event':'progress','stage':'light-device','message':'輕量製作使用 相容顯示卡（測試顯示卡）','progress':0.2},ensure_ascii=False).encode('utf-8')+b'\n'
@@ -39,6 +41,11 @@ if mode=='native-encoding':
 if mode=='sleep': time.sleep(30)
 if mode=='flood': print('x'*18000,flush=True);time.sleep(30)
 if mode=='failed': print(json.dumps({'event':'failed','code':'fixture','message':'intentional'}),flush=True);raise SystemExit(1)
+if mode=='failed-detail':
+ text=('x'*40000+'worker fixture: 人物來源尺寸不符\n').encode('utf-8');cut=text.index('人'.encode('utf-8'))+1
+ sys.stderr.buffer.write(text[:cut]);sys.stderr.buffer.flush();time.sleep(.01);sys.stderr.buffer.write(text[cut:]);sys.stderr.buffer.flush()
+ print(json.dumps({'event':'failed','code':'ValueError','message':'source dimensions mismatch\u0000; bounded fixture reason'}),flush=True);time.sleep(30)
+
 out=pathlib.Path(a.output);out.mkdir()
 pack=out/'motion.zip'
 with zipfile.ZipFile(pack,'w',zipfile.ZIP_DEFLATED) as archive:
@@ -205,4 +212,19 @@ test('native availability requires both v4 template and provenance before creati
   const worker=createMotionPreparation({...config,nativeCamera:true,coreRoot:root,device:'cpu'});assert.deepEqual(await worker.available(),{available:true});
   await rm(join(root,missing));assert.equal((await worker.available()).available,false);await assert.rejects(worker.prepare(input()),(e:unknown)=>e instanceof MotionPreparationError&&e.code==='unavailable');await assert.rejects(readdir(config.workRoot));
  }
+});
+
+
+test('a failed receipt retains bounded stage, reason and complete UTF-8 stderr after owned cleanup',async t=>{
+ const {root,config}=await setup('failed-detail');t.after(()=>remove(root));const worker=createMotionPreparation({...config,keepJobFiles:false});let failure:MotionPreparationError|undefined;
+ await assert.rejects(worker.prepare(input()),(e:unknown)=>{assert(e instanceof MotionPreparationError);failure=e;return e.code==='worker-failed';});
+ assert.equal(failure!.details?.stage,'fixture-running');assert.equal(failure!.details?.workerCode,'ValueError');assert.match(failure!.details?.workerMessage??'',/source dimensions mismatch/);assert(!failure!.details?.workerMessage?.includes('\u0000'));assert.match(failure!.details?.stderr??'',/人物來源尺寸不符/);assert(!failure!.details?.stderr.includes('\ufffd'));assert((failure!.details?.stderr.length??0)<=32768);assert.deepEqual(await readdir(config.workRoot),[]);await worker.cancel();
+});
+
+
+test('full native preparation forwards only the fixed foreground decode reserve',async t=>{
+ const {root,config}=await setup('native-reserve');t.after(()=>remove(root));await writeFile(join(root,'native_math.py'),'fixture');
+ const fixed={...config,nativeCamera:true,coreRoot:root,device:'cpu' as const,decodedReserveBytes:3686400 as const};
+ const worker=createMotionPreparation(fixed);assert.equal((await worker.prepare(input()))[0]?.name,'motion.zip');
+ assert.throws(()=>createMotionPreparation({...fixed,decodedReserveBytes:96*1024*1024 as 3686400}),/解碼預留/);
 });
