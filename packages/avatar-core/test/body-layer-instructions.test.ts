@@ -7,13 +7,13 @@ const source:SourceMetadata={source_id:'local-layer-fixture',source_sha256:'a'.r
 
 test('body layer prompt is one aligned true-alpha person plus an opaque fixed empty room without manual files work',()=>{
  const s=bodyLayerInstructions(source);assert.equal(assetInstructions(source,'body-layer'),s);
- for(const text of ['兩張','真正的 alpha 透明通道','每個像素都必須不透明','相同的完整畫布','相同像素尺寸','不要把人物緊邊裁切','人物層不得包含椅背','椅子、桌子、家具','背景原位置','不需要 JSON','任何正常檔名','平面 ZIP','使用者無須手動調整'])assert(s.includes(text),text);
+ for(const text of ['兩張','真正的 alpha 透明通道','每個像素都必須不透明','相同的完整畫布','相同像素尺寸','不要把人物緊邊裁切','人物層不得包含椅背','椅子、桌子、家具','背景原位置','不需要 JSON','任何正常檔名','平面 ZIP','不需要手工對齊'])assert(s.includes(text),text);
  assert(!s.includes('schema_version'));assert(!s.includes('result.json'));assert(!s.includes(source.source_sha256));
 });
 test('layer preparation preserves neutral ordinary shared lighting and all missing scene work in one round',()=>{
  const s=bodyLayerInstructions(source);
- for(const text of ['同一位本人','中性閉嘴','不微笑','不露齒','不做收唇親吻表情','自然髮絲','穿戴配件','髮絲或衣物本身的顏色','普通固定焦筆電鏡頭','共用主要光源方向','同一次交付','透明、去背、純色','不要共用套版背景','不能保留人形透明洞','無法還原','保存重用'])assert(s.includes(text),text);
- assert(s.includes('不要拆成第二輪'));assert(s.includes('不從示範人物推測'));
+ for(const text of ['同一位本人','中性閉嘴','不微笑','不露齒','不做收唇親吻表情','自然髮絲','穿戴配件','髮絲或衣物本身的顏色','普通筆電內建固定焦鏡頭','共用同一主要光源方向','同一次交付','透明、去背、純色','不要共用套版背景','不能保留人形透明洞','無法還原','保存重用'])assert(s.includes(text),text);
+ assert(s.includes('不要拆成第二輪'));assert(s.includes('不從任何示範人物推測'));
 });
 test('body instructions stay generic across identities and keep existing goal dispatch separate',()=>{
  const other={...source,source_id:'another-person',source_sha256:'b'.repeat(64)};assert.equal(bodyLayerInstructions(source),bodyLayerInstructions(other));
