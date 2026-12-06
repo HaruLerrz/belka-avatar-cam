@@ -34,8 +34,22 @@
 
 初期幅度樣片差異太小，保留為未採用候選。核對固定上游官方 smile 控制單位後，以公開QA驗證泛用值0／0.25／0.60；原照仍是預設，沒有個人臉部參數或牙齒貼圖。最終12格（包括眨眼）樣片已實際檢視，嘴角與臉頰可辨但沒有新加大張口；這只驗證小幅表情控制，不代表所有人照片的自然度。
 
-最終公開QA證據：artifacts/local/expression-motion-proof/final-visible-20261206T062436Z/evidence.json；兩次張眼推論後確認幅度，再補六次閉眼推論，共八次。原照四格沿用可信idle，保留先前小幅候選及來源相容性記錄。core／coordinator29/29，native Python33/33與既有Light Python13/13；初次以系統Python跑Light測試缺少cv2，保留該環境失敗，重驗沒有安裝套件。轉換、介面與模型測試各自分組，不重複加總。最終全TypeScript與diff檢查通過。
+最終公開QA證據：artifacts/local/expression-motion-proof/final-visible-20261206T062436Z/final-evidence.json；兩次張眼推論後確認幅度，再補六次閉眼推論，最終共八次；連同兩批未採用的小幅候選，本輪總計24次本機神經推論。原照四格沿用可信idle，保留先前小幅候選及來源相容性記錄。core／coordinator29/29，native Python33/33與既有Light Python13/13；初次以系統Python跑Light測試缺少cv2，保留該環境失敗，重驗沒有安裝套件。轉換、介面與模型測試各自分組，不重複加總。最終全TypeScript與diff檢查通過。
 
 ## 範圍
 
 不操作已安裝程式、照片與模型資料，不測攝影機、麥克風或 Webex，不加入會議。Mac 封裝與實機／簽章驗收分列；Windows 的控制與模型測試不代替 Mac 實機驗收。所有真人 QA 圖片與大型輸出留在忽略的本機證據，不提交。
+
+## 本機封裝與整理
+
+App：0.1.0-dev.6 · b6491ac9367a；sourceRevision bc6187834c112d5be30f4ecc20f1c43b6c209bdc，128個production來源。後續補交測試／文件不改App來源指紋。
+
+- Windows完整Setup：Belka-Avatar-Cam-0.1.0-dev.6-b6491ac9367a-SetupUI2-win32-x64-Setup.exe，198,535,449 bytes；SHA256 815652eb5ebf115ff3102ea4c9102a19dbc35cfa284063e63ac141e9ae34f90f。安裝介面2沿用；嵌入payload逐336檔驗證通過，不執行安裝。
+- Apple Mac候選：belka-avatar-cam-0.1.0-dev.6-b6491ac9367a-macOS-Apple-arm64-candidate.zip，160,656,312 bytes；SHA256 174377bc55ddf06caca272a69d4801afaa34265ae746a4bf6c6cd939bb06bf23。
+- Intel Mac候選：belka-avatar-cam-0.1.0-dev.6-b6491ac9367a-macOS-Intel-x64-candidate.zip，165,111,969 bytes；SHA256 dad683121086b9f1d90df4087691b6d434d4ef8b8f45882672e43f277cc94224。
+
+兩Mac包各392entries的CRC／逐檔SHA／MachO架構／14個相對符號連結驗證通過，App來源同Windows。無Mac執行、簽章、公證、Gatekeeper、模型或Webex真機驗收；仍是候選，沒有宣稱跨平台正式版完成。
+
+各替換包驗證後刪除對應舊主包，並刪除已驗證嵌入Setup的中間ZIP，保存小收據與原入口。Light沿用，模型、照片、人物、設定與已安裝資料均未修改。退役3個舊主包＋1個本輪中間ZIP；最終release 906,340,564 bytes，與更新前同為約906MB；未以搬移舊二進位檔隱藏用量。
+
+必要的唯讀 python -B tools/check-release.py --json：PASS，issues空、stalePackageBytes=0。入口delivery.json、開始使用.txt、先選平台.txt同步指向當前檔案。完整收據：artifacts/local/release-refresh-b6491ac9367a/result.json、release-check.json。沒有付費CI、API或新模型下載。
