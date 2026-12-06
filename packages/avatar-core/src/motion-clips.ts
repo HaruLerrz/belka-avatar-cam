@@ -18,6 +18,13 @@ export const LEGACY_EXPRESSION_VERSION='lp-expression-v1' as const;
 export const EXPRESSION_VERSION='lp-expression-v2' as const;
 export const EXPRESSION_AMOUNTS=Object.freeze([0,.25,.60,-.30] as const);
 export type ExpressionLevel=0|1|2|3;
+export const EXPRESSION_PROFILE_VERSION='lp-expression-profile-v1' as const;
+export interface ExpressionProfileMetadata {readonly version:typeof EXPRESSION_PROFILE_VERSION;readonly level:1|2|3;readonly base_bundle_sha256:string;readonly base_neutral_sha256:string}
+export function isExpressionProfileMetadata(value:unknown):value is ExpressionProfileMetadata {
+ if(!value||typeof value!=='object'||Array.isArray(value))return false;const p=value as Record<string,unknown>;
+ return Object.keys(p).sort().join(',')==='base_bundle_sha256,base_neutral_sha256,level,version'&&p.version===EXPRESSION_PROFILE_VERSION&&[1,2,3].includes(p.level as number)&&typeof p.base_bundle_sha256==='string'&&/^[a-f0-9]{64}$/.test(p.base_bundle_sha256)&&typeof p.base_neutral_sha256==='string'&&/^[a-f0-9]{64}$/.test(p.base_neutral_sha256);
+}
+
 export const EXPRESSION_IDLE_FRAMES=Object.freeze([0,5,2,6] as const);
 export interface ExpressionMetadata {readonly base_idle_sha256:string}
 export const BODY_LEAN_VERSION='body-lean-v1' as const;
@@ -49,7 +56,7 @@ export function isLookControlMetadata(value:unknown):value is LookControlMetadat
 }
 interface Region {readonly x:number;readonly y:number;readonly width:number;readonly height:number}
 interface CameraMotionLike {
- readonly manifest:{readonly frame?:{readonly width:number;readonly height:number};readonly composition?:{readonly mode:string;readonly direction_semantics:string;readonly neutral?:{readonly file:string;readonly sha256:string}};readonly preparation:{readonly recipe_version:string;readonly look_control_version?:string;readonly speaking_version?:string;readonly look_gaze_version?:string;readonly foreground_texture_version?:string;readonly expression_version?:string};readonly look_control?:unknown;readonly look_camera?:unknown;readonly expression?:unknown;readonly neutral_frame_sha256?:string;readonly body_lean?:unknown;readonly clips:readonly {readonly id:string;readonly sha256?:string;readonly frame_count:number;readonly fps:number;readonly columns:number;readonly rows:number;readonly region?:Region;readonly neutral_frame_sha256?:string}[]};
+ readonly manifest:{readonly frame?:{readonly width:number;readonly height:number};readonly composition?:{readonly mode:string;readonly direction_semantics:string;readonly neutral?:{readonly file:string;readonly sha256:string}};readonly preparation:{readonly recipe_version:string;readonly look_control_version?:string;readonly speaking_version?:string;readonly look_gaze_version?:string;readonly foreground_texture_version?:string;readonly expression_version?:string;readonly expression_profile?:unknown};readonly look_control?:unknown;readonly look_camera?:unknown;readonly expression?:unknown;readonly neutral_frame_sha256?:string;readonly body_lean?:unknown;readonly clips:readonly {readonly id:string;readonly sha256?:string;readonly frame_count:number;readonly fps:number;readonly columns:number;readonly rows:number;readonly region?:Region;readonly neutral_frame_sha256?:string}[]};
 }
 /** Identifies the app's quiet-idle generation recipe, not human acceptance of realism. */
 export const CALM_MOTION_RECIPE='lp-neutral-speaking-v3' as const;
@@ -105,8 +112,11 @@ function expressionShape(m:CameraMotionLike['manifest'],currentOnly=false):boole
 export function hasExpression(bundle:CameraMotionLike):boolean{return hasCurrentCameraMotion(bundle)&&expressionShape(bundle.manifest);}
 /** The current table includes a separate relaxed-mouth row. */
 export function hasCurrentExpression(bundle:CameraMotionLike):boolean{return hasCurrentCameraMotion(bundle)&&expressionShape(bundle.manifest,true);}
+/** A whole-motion bias, never a lookup table or a second overlaid face. */
+export function hasExpressionProfile(bundle:CameraMotionLike,level?:1|2|3):boolean {const p=bundle.manifest.preparation.expression_profile;return isExpressionProfileMetadata(p)&&(level===undefined||p.level===level)&&hasCurrentCameraMotion(bundle);}
 export function hasCurrentCameraMotion(bundle:CameraMotionLike):boolean {
- const m=bundle.manifest,clips=m.clips.filter(c=>c.id!=='expression');if(!nativeV5(m)||![5,6,7].includes(clips.length)||m.clips.length>8)return false;
+ const m=bundle.manifest,profile=m.preparation.expression_profile,clips=m.clips.filter(c=>c.id!=='expression');
+ if(profile!==undefined&&(!isExpressionProfileMetadata(profile)||m.clips.length!==7||m.clips.some(c=>c.id==='expression')||m.expression!==undefined||m.preparation.expression_version!==undefined||m.preparation.speaking_version!==SPEAKING_VERSION||m.preparation.look_gaze_version!==LOOK_CAMERA_VERSION))return false;if(!nativeV5(m)||![5,6,7].includes(clips.length)||m.clips.length>8)return false;
  const expression=m.preparation.expression_version!==undefined||m.expression!==undefined||clips.length!==m.clips.length;if(expression&&!expressionShape(m))return false;
  if(m.clips.some(c=>!(MOTION_CLIP_IDS as readonly string[]).includes(c.id)))return false;
  if(m.preparation.foreground_texture_version!==undefined&&(m.preparation.foreground_texture_version!==FOREGROUND_TEXTURE_VERSION||m.composition?.mode!=='foreground-patches-v2'))return false;

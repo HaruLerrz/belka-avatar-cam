@@ -104,3 +104,9 @@ EXPRESSION_FRAMES,EXPRESSION_FPS=16,12
 def expression_controls(index):
  if type(index) is not int or not 0<=index<EXPRESSION_FRAMES:raise ValueError('Invalid expression lookup index')
  p=zero();p.update(smile=EXPRESSION_AMOUNTS[index//4],eyeClosure=EXPRESSION_CLOSURES[index%4]);return p
+
+
+EXPRESSION_PROFILE_VERSION='lp-expression-profile-v1'
+def expression_profile_bias(level):
+ if type(level)is not int or level not in (1,2,3):raise ValueError('Expression profile level must be1,2or3')
+ return EXPRESSION_AMOUNTS[level]

@@ -194,6 +194,17 @@ def apply_smile_expression(delta,p):
   delta[0,index,axis]+=smile*coefficient
  return delta
 
+def apply_profile_expression(delta,p,profile_bias,lip_target=None):
+ """Trusted baked profile channel, independent of the legacy idle smile input.
+ Source expression, source-relative lip motion and this fixed profile delta are
+ summed before a single stitching/warping/decoding pass. Shared lip indices are
+ intentional; no RGB/pose overlay is used.
+ """
+ if type(profile_bias)not in(int,float)or not math.isfinite(profile_bias)or profile_bias not in (0.,.25,.60,-.30):raise ValueError('Unknown fixed expression profile bias')
+ if profile_bias==0:return delta
+ if lip_target is not None or p.get('lipTargetRatio')is not None or any(p.get(k,0)!=0 for k in ('smile','wink','eyebrow','lipPouting','lipPursing','lipCloseOpen')):raise ValueError('Baked profile cannot mix idle smile, scalar or manual lip shapes')
+ return apply_smile_expression(delta,{'smile':profile_bias})
+
 def apply_lip_shape(delta,p):
  """Edit caller-owned expression clone using pinned official gradio rules L93-116.
  No grin, teeth paint, personal tracking or inferred phoneme controls.
@@ -391,9 +402,9 @@ class LightRenderer:
   if tuple(full.shape[:2])==(720,1280) and [sx,sy,cw,ch]==[0,0,1280,720]:return Image.fromarray(full).convert("RGBA")
   return Image.fromarray(full).transform((1280,720),Image.Transform.EXTENT,(sx,sy,sx+cw,sy+ch),resample=Image.Resampling.BICUBIC).convert("RGBA")
 
- def native(self,p,lip_target=None):
+ def native(self,p,lip_target=None,*,profile_bias=0.):
   np,cv2,Image=self.np,self.cv2,self.Image;closure=validate_controls(p,lip_target,self.lip_baseline);before=time.perf_counter();info=self.info
-  delta=apply_smile_expression(apply_lip_expression(apply_lip_shape(info["exp"].copy(),p),p),p);gx=p.get("eyeballX",0);delta[0,11,0]+=gx*(.0007 if gx>0 else .001);delta[0,15,0]+=gx*(.001 if gx>0 else .0007)
+  delta=apply_profile_expression(apply_smile_expression(apply_lip_expression(apply_lip_shape(info["exp"].copy(),p),p),p),p,profile_bias,lip_target);gx=p.get("eyeballX",0);delta[0,11,0]+=gx*(.0007 if gx>0 else .001);delta[0,15,0]+=gx*(.001 if gx>0 else .0007)
   driving=(info["scale"][...,None]*(info["kp"]@rotation(np,info["pitch"]+p.get("pitchDegrees",0),info["yaw"]+p.get("yawDegrees",0),info["roll"]+p.get("rollDegrees",0))+delta)+info["t"][:,None,:]).astype(np.float32)
   if closure>0:
    ratio=np.array([[*self.ratios["eyeRatios"],self.ratios["targetOpenEyeRatio"]*(1-closure)]],dtype=np.float32)
@@ -407,7 +418,7 @@ class LightRenderer:
   if float(raw.mean())<3:raise ValueError("Invalid black light neural result")
   full=np.clip(self.mask_orig*cv2.warpAffine(raw,self.inverse[:2],(self.original.shape[1],self.original.shape[0]),flags=cv2.INTER_LINEAR)+(1-self.mask_orig)*self.original,0,255).astype(np.uint8)
   output=self.native_from_full(full);self.render_calls+=1;_assert_no_heavy_imports()
-  return output,Image.fromarray(raw),{"renderSeconds":time.perf_counter()-before,"rawNeuralSize":[512,512],"nativeFromOriginalPasteBack":True,"resized320Used":False,"lipTargetRatio":lip_target,"engine":"onnxruntime","actualDevice":self.device,"fallbackReason":self.fallback_reason,"computeDtype":"float32"}
+  return output,Image.fromarray(raw),{"renderSeconds":time.perf_counter()-before,"rawNeuralSize":[512,512],"nativeFromOriginalPasteBack":True,"resized320Used":False,"lipTargetRatio":lip_target,"profileBias":profile_bias,"engine":"onnxruntime","actualDevice":self.device,"fallbackReason":self.fallback_reason,"computeDtype":"float32"}
 
  def provenance(self):
   _assert_no_heavy_imports()

@@ -60,8 +60,8 @@ export function hasCurrentNeutralAnalysis(value:{source:SourceMetadata;neutralAn
  return Boolean(review&&review.source_sha256===value.source.source_sha256
   &&isCurrentSourceExpressionAssessment(assessment)&&assessment.requiresRepair===false);
 }
-export interface ImportedMotionPackage {motionBundle:MotionBundle;scene?:SourceSceneReference}
-interface AvatarBase {scene?:SourceSceneReference;neutralAnalysis?:NeutralAnalysis;derivedFrom?:SourceMetadata;sourceLabel:string;warnings:string[];seed:number;source:SourceMetadata}
+export interface ImportedMotionPackage {motionBundle:MotionBundle;scene?:SourceSceneReference;expressionFamilyId?:string}
+interface AvatarBase {expressionFamilyId?:string;scene?:SourceSceneReference;neutralAnalysis?:NeutralAnalysis;derivedFrom?:SourceMetadata;sourceLabel:string;warnings:string[];seed:number;source:SourceMetadata}
 export interface MeshAvatarDocument extends AvatarBase {kind?:'mesh';rig:Rig;assets:Record<string,Uint8Array>;blinkEnabled:boolean;regions:readonly PhotoRegion[];composition?:{original:Uint8Array;mask:Uint8Array}}
 export interface ClipAvatarDocument extends AvatarBase {kind:'clips';motionBundle:MotionBundle}
 export type AvatarDocument=MeshAvatarDocument|ClipAvatarDocument;
@@ -98,22 +98,28 @@ export interface PreferencesBridge {
  updatePreferences(patch:PreferencesPatch):Promise<AppPreferences>;
  onPreferencesChanged(listener:(preferences:AppPreferences)=>void):()=>void;
 }
-export interface ControllerState {revision:number;session:string|null;aim:AimTransition|null;speakingSince:number|null;lastAction:{name:Action;atSeconds:number}|null;ready:boolean;lookControl:boolean;cameraGaze:boolean;eyesFollowHead:boolean;expressionReady:boolean;expressionCurrent:boolean;expressionLevel:0|1|2|3;body:AimTransition|null;bodyLean:boolean;bodyStatus:string;busy:boolean;pinned:boolean;visible:boolean;output:OutputStatus['state'];shortcutLabel:string;shortcutAvailable:boolean;motionEpoch:number;buildHash:string}
-export interface ControllerBridge extends PreferencesBridge {
+export type ExpressionFamilyLevel=0|1|2|3;
+export interface ExpressionFamilyState {desiredLevel:ExpressionFamilyLevel;activeLevel:ExpressionFamilyLevel;availableLevels:ExpressionFamilyLevel[];needsPreparation:boolean;busy:boolean;revision:number;sourceId:string}
+export type AvatarChange={revision:number;phase:'prepare'|'rollback';document:AvatarDocument;controller:ControllerState}|{revision:number;phase:'commit';controller:ControllerState};
+export interface AvatarChangeAcknowledgement {revision:number;ok:boolean;error?:string}
+export interface ExpressionFamilyBridge {getExpressionFamily():Promise<ExpressionFamilyState>;selectExpression(level:ExpressionFamilyLevel):Promise<ExpressionFamilyState>}
+export interface ControllerState {revision:number;session:string|null;aim:AimTransition|null;speakingSince:number|null;lastAction:{name:Action;atSeconds:number}|null;ready:boolean;lookControl:boolean;cameraGaze:boolean;eyesFollowHead:boolean;expressionReady:boolean;expressionCurrent:boolean;expressionLevel:0|1|2|3;expressionFamily:ExpressionFamilyState;body:AimTransition|null;bodyLean:boolean;bodyStatus:string;busy:boolean;pinned:boolean;visible:boolean;output:OutputStatus['state'];shortcutLabel:string;shortcutAvailable:boolean;motionEpoch:number;buildHash:string}
+export interface ControllerBridge extends PreferencesBridge,ExpressionFamilyBridge {
  state():Promise<ControllerState>;clock():Promise<number>;setAim(x:number,y:number,session:string):Promise<ControllerState>;holdDirection(x:number,y:number,session:string):Promise<ControllerState>;release(session:string):Promise<ControllerState>;keepAlive(session:string):void;
  setPinned(pinned:boolean):Promise<ControllerState>;setEyesFollowHead(enabled:boolean):Promise<ControllerState>;setBodyLean(sideways:number,forward:number,session:string):Promise<ControllerState>;holdBodyLean(sideways:number,forward:number,session:string):Promise<ControllerState>;releaseBodyLean(session:string):Promise<ControllerState>;action(action:Action):Promise<ControllerState>;setTalking(talking:boolean):Promise<ControllerState>;close():Promise<void>;prepareDirections():Promise<void>;prepareCameraGaze():Promise<void>;prepareBodyLean():Promise<void>;prepareExpression():Promise<void>;onState(listener:(state:ControllerState)=>void):()=>void;
 }
-export interface BelkaBridge extends PreferencesBridge {
+export interface BelkaBridge extends PreferencesBridge,ExpressionFamilyBridge {
  openController():Promise<ControllerState>;controllerState():Promise<ControllerState>;onAim(listener:(aim:AimTransition)=>void):()=>void;onControllerState(listener:(state:ControllerState)=>void):()=>void;onLookControlRequest(listener:()=>void):()=>void;prepareLookControl(input:MotionPreparationInput):Promise<MotionBundle>;prepareSpeaking(input:MotionPreparationInput):Promise<MotionBundle>;prepareCameraGaze(input:MotionPreparationInput):Promise<MotionBundle>;onCameraGazeRequest(listener:()=>void):()=>void;onBodyLeanRequest(listener:()=>void):()=>void;onExpressionRequest(listener:()=>void):()=>void;prepareExpression(input:MotionPreparationInput):Promise<MotionBundle>;prepareBodyLean(input:{sourceSha256:string;neutralFrameSha256:string;background:Uint8Array;mask:Uint8Array}):Promise<MotionBundle>;bodyRenderingStatus(input:{sourceSha256:string;ready:boolean;reason?:string}):Promise<void>;
  componentStorage():Promise<ComponentStorageSnapshot>;releaseComponents(target:'unused'|'all'):Promise<{removedBytes:number}>;onComponentStorageProgress(listener:(progress:ComponentStorageProgress)=>void):()=>void;
  storageLocation():Promise<StorageLocation>;openStorageFolder(target:'app'|'data'):Promise<void>;manageCamera():Promise<SetupSnapshot>;
  accelerationStatus():Promise<AccelerationSnapshot>;setAcceleration(mode:AccelerationMode):Promise<AccelerationSnapshot>;
  componentStatus():Promise<ComponentSnapshot>;installComponents(mode:AccelerationMode):Promise<ComponentSnapshot>;cancelComponents():Promise<void>;onComponentProgress(listener:(progress:import('./component-installation.js').ComponentProgress)=>void):()=>void;
  environment():Promise<Environment>;clock():Promise<number>;restoreAvatar():Promise<AvatarDocument|null>;
+ prepareExpressionProfile(input:MotionPreparationInput):Promise<ExpressionFamilyState>;onAvatarChanged(listener:(change:AvatarChange)=>void):()=>void;acknowledgeAvatarChange(value:AvatarChangeAcknowledgement):Promise<void>;
  prepareMotion(input:MotionPreparationInput):Promise<MotionBundle>;cancelMotion():Promise<void>;onMotionProgress(listener:(progress:MotionProgress)=>void):()=>void;importMotionPackage():Promise<ImportedMotionPackage|null>;exportMotionPackage():Promise<string|null>;
  saveSourceScene(input:SourceSceneInput):Promise<SourceSceneDocument>;getSourceScene(id:string):Promise<SourceSceneDocument|null>;hasCompleteSourceScene(reference:SourceSceneReference):Promise<boolean>;saveSceneWorkflow(draft:SceneWorkflowDraft|null):Promise<SceneWorkflowDraft|null>;loadSceneWorkflow():Promise<SceneWorkflowDraft|null>;
  selectPhoto():Promise<SelectedPhoto|null>;markPhotoNeedsRepair(required:boolean,sourceSha256:string,goal?:'photo-repair'|'body-layer',sceneId?:string):Promise<void>;saveCanonical(bytes:Uint8Array):Promise<{hash:string;width:number;height:number}>;
- setAvatar(document:AvatarDocument):Promise<void>;startOutput(settings:OutputSettings):Promise<void>;stopOutput():Promise<void>;
+ setAvatar(document:AvatarDocument):Promise<void|{warning?:string}>;startOutput(settings:OutputSettings):Promise<void>;stopOutput():Promise<void>;
  action(action:Action):void;onAction(listener:(action:Action,atSeconds:number)=>void):()=>void;
  onMotionEpoch(listener:(atSeconds:number,speakingSince?:number|null)=>void):()=>void;
  onOutputStatus(listener:(status:OutputStatus)=>void):()=>void;configureShortcuts(mapping:Record<Action,string>|null):Promise<string[]>;

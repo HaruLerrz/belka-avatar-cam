@@ -4,8 +4,8 @@ import argparse,contextlib,datetime,hashlib,json,math,os,re,shutil,stat,sys,time
 from pathlib import Path
 sys.dont_write_bytecode=True
 MODULE_ROOT=Path(os.path.abspath(__file__)).parent
-LIGHT_RENDERER_SHA256='bd29ad6b729fed4787b20d2a91ef63c7408ac96f90605f5ccb5360d6e36ed9f7'
-NATIVE_MATH_SHA256='c13bca6e9417977bd247d197ec16868189e8f8b69e492690c99f8e9f5861b436'
+LIGHT_RENDERER_SHA256='5420b8f718494f71a0020dce11afb545ec6353bb1b5c14d1b37c5b3c41f314db'
+NATIVE_MATH_SHA256='390341dc7b1b66e8241302d1d68a29f796357da82a9a0f6dfdfe623d8858705d'
 SPEECH_TEMPLATE_SHA256='8dc64513e7879a71609c57568929f3311e8af100cb26aa25212ff46953903478'
 SPEECH_TEMPLATE_BYTES=11056
 CORE_PINS={'bank.py':'9e45cabd0597f1f0eaf183b5a8bfcf13ce1fde0d44c95da79815d77ed56cc098','bank_math.py':'b54192edc1a00f9c0e0870804df7436e7ad99bcf6de5e210f131cafc7ba94d27','neutral_math.py':'5c1c140fbcd4e0e56cf7eafe584abfc10dc54377eeaafd37d08f75a435ad8adc','proof.py':'a92bb09fed64eda98c2d7c47ffa516c506c4fdca9254483263110c1e70eba781','render_core.py':'6bc77b62a33642fbf9a7ce4b3764b9e102570977e99ac6aab62588a818384001'}
@@ -56,6 +56,17 @@ def apply_smile_expression(delta,p):
  for index,axis,coefficient in ((20,1,-.01),(14,1,-.02),(17,1,.0065),(17,2,.003),(13,1,-.00275),(16,1,-.00275),(3,1,-.0035),(7,1,-.0035)):
   delta[0,index,axis]+=smile*coefficient
  return delta
+
+def apply_profile_expression(delta,p,profile_bias,lip_target=None):
+ """Trusted baked profile channel, independent of the legacy idle smile input.
+ Source expression, source-relative lip motion and this fixed profile delta are
+ summed before a single stitching/warping/decoding pass. Shared lip indices are
+ intentional; no RGB/pose overlay is used.
+ """
+ if type(profile_bias)not in(int,float)or not math.isfinite(profile_bias)or profile_bias not in (0.,.25,.60,-.30):raise ValueError('Unknown fixed expression profile bias')
+ if profile_bias==0:return delta
+ if lip_target is not None or p.get('lipTargetRatio')is not None or any(p.get(k,0)!=0 for k in ('smile','wink','eyebrow','lipPouting','lipPursing','lipCloseOpen')):raise ValueError('Baked profile cannot mix idle smile, scalar or manual lip shapes')
+ return apply_smile_expression(delta,{'smile':profile_bias})
 
 def apply_lip_shape(delta,p):
  """Edit caller-owned expression clone using pinned official gradio rules L93-116.
@@ -324,21 +335,30 @@ def main():
  for key in ('core-root','source-root','source-receipt','models-root','models-receipt','input-root','image','landmarks','output-root','output'):ap.add_argument('--'+key,type=Path,required=True)
  ap.add_argument('--source-id',required=True);ap.add_argument('--source-sha256',required=True);ap.add_argument('--device',choices=('cpu','cuda','directml'),required=True);ap.add_argument('--engine',choices=('torch','onnx'),default='torch');ap.add_argument('--device-id',default='auto')
  ap.add_argument('--decoded-reserve-bytes',type=int,choices=(0,1280*720*4),default=0)
- ap.add_argument('--threads',type=int,default=4);ap.add_argument('--phase',choices=('proof','calibrate','blink-calibrate','look-control-proof','look-control','look-camera','speaking','expression','generate'),default='generate');ap.add_argument('--neutral-anchor',choices=('source','neural'),default='neural')
+ ap.add_argument('--threads',type=int,default=4);ap.add_argument('--phase',choices=('proof','calibrate','blink-calibrate','look-control-proof','look-control','look-camera','speaking','expression','profile','generate'),default='generate');ap.add_argument('--neutral-anchor',choices=('source','neural'),default='neural')
  ap.add_argument('--with-look-control',action='store_true');ap.add_argument('--with-look-camera',action='store_true');ap.add_argument('--base-look-control',type=Path);ap.add_argument('--base-look-sha256');ap.add_argument('--base-look-region',nargs=4,type=int);ap.add_argument('--base-neutral',type=Path);ap.add_argument('--base-neutral-rgba-sha256')
+ ap.add_argument('--expression-profile-level',type=int,choices=(1,2,3));ap.add_argument('--base-bundle-sha256');ap.add_argument('--base-neutral-sha256')
  ap.add_argument('--base-expression',type=Path);ap.add_argument('--base-expression-sha256');ap.add_argument('--base-expression-region',nargs=4,type=int)
  ap.add_argument('--base-idle',type=Path);ap.add_argument('--base-idle-sha256');ap.add_argument('--base-idle-region',nargs=4,type=int);ap.add_argument('--base-idle-columns',type=int);ap.add_argument('--available-decoded-bytes',type=int)
  args=ap.parse_args();out=None;e=None;started=time.perf_counter()
  try:
   limits=load_math()
-  speech_template=load_speech_template(limits) if args.phase in ('speaking','generate') else None
+  speech_template=load_speech_template(limits) if args.phase in ('speaking','generate','profile') else None
   validate_source_binding(args.source_id,args.source_sha256)
+  profile_phase=args.phase=='profile';profile_inputs=(args.expression_profile_level is not None,args.base_bundle_sha256 is not None,args.base_neutral_sha256 is not None)
+  if profile_phase!=all(profile_inputs)or not profile_phase and any(profile_inputs):raise ValueError('Profile phase requires exactly level and two trusted parent hashes')
+  profile_meta=None;profile_bias=0.
+  if profile_phase:
+   if any(not isinstance(v,str)or not re.fullmatch('[a-f0-9]{64}',v)for v in (args.base_bundle_sha256,args.base_neutral_sha256)):raise ValueError('Profile parent SHA format differs')
+   if not args.with_look_control or not args.with_look_camera or args.neutral_anchor!='neural':raise ValueError('Profile requires full7clip and neural biased neutral')
+   profile_bias=limits.expression_profile_bias(args.expression_profile_level);profile_meta={'version':limits.EXPRESSION_PROFILE_VERSION,'level':args.expression_profile_level,'base_bundle_sha256':args.base_bundle_sha256,'base_neutral_sha256':args.base_neutral_sha256}
+
   if not 1<=args.threads<=16:raise ValueError('Invalid native thread count')
   look_phase=args.phase in ('look-control','look-control-proof');speaking_phase=args.phase=='speaking';camera_phase=args.phase=='look-camera';expression_phase=args.phase=='expression';addon_phase=look_phase or speaking_phase or camera_phase or expression_phase
-  if args.with_look_camera and (args.phase!='generate' or not args.with_look_control):raise ValueError('with-look-camera requires full generation with-look-control')
+  if args.with_look_camera and (args.phase not in ('generate','profile') or not args.with_look_control):raise ValueError('with-look-camera requires full generation with-look-control')
   look_inputs=(args.base_look_control is not None,args.base_look_sha256 is not None,args.base_look_region is not None)
   if camera_phase!=all(look_inputs) or not camera_phase and any(look_inputs):raise ValueError('Look-camera phase requires exactly bound base look PNG, SHA and region')
-  if args.with_look_control and args.phase!='generate':raise ValueError('with-look-control is only for full generation')
+  if args.with_look_control and args.phase not in ('generate','profile'):raise ValueError('with-look-control is only for full generation')
   if addon_phase!=(args.base_neutral is not None and args.base_neutral_rgba_sha256 is not None) or not addon_phase and (args.base_neutral is not None or args.base_neutral_rgba_sha256 is not None):raise ValueError('Native addon phase requires exactly the bound base neutral inputs')
   bound_neutral=load_base_neutral(args.input_root,args.base_neutral,args.base_neutral_rgba_sha256) if addon_phase else None
   base_look_atlas,base_look_region=load_base_look(args.input_root,args.base_look_control,args.base_look_sha256,args.base_look_region,bound_neutral) if camera_phase else (None,None)
@@ -380,13 +400,13 @@ def main():
     sx,sy,cw,ch=self.geometry['outputViewport']
     if tuple(full.shape[:2])==(720,1280) and [sx,sy,cw,ch]==[0,0,1280,720]:return Image.fromarray(full).convert('RGBA')
     return Image.fromarray(full).transform((1280,720),Image.Transform.EXTENT,(sx,sy,sx+cw,sy+ch),resample=Image.Resampling.BICUBIC).convert('RGBA')
-   def native(self,p,lip_target=None):
+   def native(self,p,lip_target=None,*,profile_bias=0.):
     if any(p.get(k,0)!=0 for k in ('wink','eyebrow')):raise ValueError('Native expression control forbidden')
     torch,info=self.torch,self.info;before=time.perf_counter()
     with torch.inference_mode():
      rotation=self.rotation(info['pitch']+p.get('pitchDegrees',0),info['yaw']+p.get('yawDegrees',0),info['roll']+p.get('rollDegrees',0))
      if lip_expression_values(p) is not None and lip_target is not None:raise ValueError('Lip motion cannot use a scalar retarget')
-     delta=apply_smile_expression(apply_lip_expression(apply_lip_shape(info['exp'].clone(),p),p),p);gx,gy=p.get('eyeballX',0),p.get('eyeballY',0)
+     delta=apply_profile_expression(apply_smile_expression(apply_lip_expression(apply_lip_shape(info['exp'].clone(),p),p),p),p,profile_bias,lip_target);gx,gy=p.get('eyeballX',0),p.get('eyeballY',0)
      if abs(gx)>14 or gy!=0:raise ValueError('Native gaze control exceeds bound')
      delta[0,11,0]+=gx*(.0007 if gx>0 else .001);delta[0,15,0]+=gx*(.001 if gx>0 else .0007)
      driven=info['scale'][...,None]*(info['kp']@rotation+delta)+info['t'][:,None,:]
@@ -404,7 +424,7 @@ def main():
     if self.device=='cuda':torch.cuda.synchronize()
     if raw.shape!=(512,512,3) or float(raw.mean())<3:raise ValueError('Invalid native raw512 result')
     full=self.paste_back(raw,self.inverse,self.original,self.mask_orig);output=self.native_from_full(full);self.render_calls+=1
-    return output,Image.fromarray(raw),{'renderSeconds':time.perf_counter()-before,'rawNeuralSize':[512,512],'nativeFromOriginalPasteBack':True,'resized320Used':False,'lipTargetRatio':lip_target}
+    return output,Image.fromarray(raw),{'renderSeconds':time.perf_counter()-before,'rawNeuralSize':[512,512],'nativeFromOriginalPasteBack':True,'resized320Used':False,'lipTargetRatio':lip_target,'profileBias':profile_bias}
   with contextlib.redirect_stdout(sys.stderr):
    if args.engine=='onnx':
     light_root=normal(MODULE_ROOT.parent/'light-motion')
@@ -419,22 +439,23 @@ def main():
   if args.engine=='onnx':emit('progress',stage='light-device',message='輕量製作使用 '+str(getattr(renderer,'device_label',renderer.device))+('。'+renderer.fallback_reason if getattr(renderer,'fallback_reason',None) else ''),progress=.01)
   original=renderer.native_from_full(renderer.original)
   eyes,mouth,regions=local_masks(renderer)
-  if args.phase=='generate':
+  if args.phase in ('generate','profile'):
    plan=full_decoded_plan(renderer,eyes,mouth,limits,args.with_look_control,args.with_look_camera,args.decoded_reserve_bytes);e['decodedBudgetPlan']=plan;write_json(out/'evidence.json',e)
    if not plan['fits']:raise NativeDecodedBudgetError('Native complete decoded budget exceeds96MiB before rendering: requiredUpperBoundBytes='+str(plan['requiredUpperBoundBytes'])+' limitBytes='+str(plan['limitBytes'])+' reservedLayerBytes='+str(plan['reservedLayerBytes']))
    emit('progress',stage='budget-checked',message='完整動作與分層資料容量已檢查，開始製作人物…',progress=.015)
   if addon_phase:
    neutral=bound_neutral;neural_neutral=bound_neutral;e['baseNeutral']={'pngSha256':sha(args.base_neutral),'rgbaSha256':rgba_hash(neutral),'preservedOriginalBytes':True};e['neutralAnchor']='trusted-base-neutral'
   else:
-   with contextlib.redirect_stdout(sys.stderr):neural_neutral,neutral_raw,details=renderer.native(limits.zero())
+   with contextlib.redirect_stdout(sys.stderr):neural_neutral,neutral_raw,details=renderer.native(limits.zero(),profile_bias=profile_bias)
    neutral=select_neutral_anchor(original,neural_neutral,args.neutral_anchor)
    original.save(out/'source-anchor-1280.png');neural_neutral.save(out/'neural-neutral-1280.png');neutral_raw.save(out/'neutral-raw512.png');neutral.save(out/'neutral.png')
   eyes.save(out/'eye-mask.png');mouth.save(out/'mouth-mask.png')
   e.update(maskRegions=regions,fullNeutralRgbaSha256=rgba_hash(neutral),sourceAnchorRgbaSha256=rgba_hash(original),neuralNeutralRgbaSha256=rgba_hash(neural_neutral),sourceCanonicalSize=list(renderer.source.size),nativePipeline='raw512 -> original-size paste_back -> original viewport1280x720; no320 intermediate',mouthPolicy={'sourceLipRatio':renderer.lip_baseline,'peakTargetRatio':limits.photo_lip_peak(renderer.lip_baseline),'cap':limits.PHOTO_PEAK_CAP,'delta':limits.PHOTO_PEAK_DELTA,'noAutomaticHeadEyeBlink':True,'manualTeethTextureOrPainting':False,'neuralAppearanceRequiresReview':True})
+  if profile_meta is not None:e['expressionProfile']={**profile_meta,'bias':profile_bias,'singleJointLatentPass':True,'neutralHeadSpeechGazeSameBias':True,'idleExpressionAtlasIncluded':False,'neutralRender':details}
   if speech_template is not None:e['mouthPolicy']={'sourceLipRatio':renderer.lip_baseline,'version':limits.SPEAKING_VERSION,'templateSha256':SPEECH_TEMPLATE_SHA256,'control':'source-relative18D-lip-only-expression','lipIndices':list(limits.SPEECH_LIP_INDICES),'maxRawTemplateDelta':limits.SPEECH_DELTA_BOUND,'gain':limits.SPEECH_GAIN,'driverPrefixSeconds':[0,64*1001/24000],'phraseWindows':speech_template['phrase_windows'],'neutralFrames':speech_template['neutral_frames'],'personSpecificTuning':False,'driverPoseEyesAppearanceTransferred':False,'pouting':0,'pursing':0,'grin':0,'audioSynchronized':False,'manualTeethTextureOrPainting':False,'neuralAppearanceRequiresReview':True}
   def render(p,kind,lip_target=None):
    if lip_target is not None:validate_lip_target(p,renderer.lip_baseline,lip_target,limits.photo_lip_peak(renderer.lip_baseline),args.phase=='calibrate')
-   with contextlib.redirect_stdout(sys.stderr):frame,raw,diag=renderer.native(p,lip_target)
+   with contextlib.redirect_stdout(sys.stderr):frame,raw,diag=renderer.native(p,lip_target,profile_bias=profile_bias)
    if kind=='eye':frame=composite_local(frame,neutral,eyes)
    elif kind=='mouth':frame=composite_local(frame,neutral,mouth)
    e['frames'].append(dict(kind=kind,control=p,**diag));return frame,raw
@@ -586,6 +607,7 @@ def main():
    shutil.copyfile(image,out/'source.png')
    from neutral_math import SOURCE_REVISION
    manifest={'schema_version':'1.0.0','kind':'belka-motion-bundle','source':{'source_id':args.source_id,'source_sha256':args.source_sha256,'canonical':{'width':renderer.source.width,'height':renderer.source.height}},'frame':{'width':1280,'height':720},'neutral_frame_sha256':rgba_hash(neutral),'composition':{'mode':'native-patches-v1','neutral':{'file':'neutral.png','sha256':sha(out/'neutral.png')},'direction_semantics':'subject-relative'},'preparation':{'engine':'LivePortrait','source_revision':SOURCE_REVISION,'model_manifest_sha256':renderer.model_manifest_sha256,'recipe_version':limits.RECIPE_VERSION,'speaking_version':limits.SPEAKING_VERSION},'clips':clips}
+   if profile_meta is not None:manifest['preparation']['expression_profile']=profile_meta
    if args.with_look_control:manifest['preparation']['look_control_version']=limits.LOOK_CONTROL_VERSION;manifest['look_control']=limits.look_control_grid()
    if args.with_look_camera:manifest['preparation']['look_gaze_version']=limits.LOOK_GAZE_VERSION;manifest['look_camera']={'base_look_sha256':sha(out/'look-control.png')}
    write_json(out/'motion.json',manifest);write_json(out/'controls.json',curves)
@@ -599,7 +621,7 @@ def main():
    e['sourcePixelPreservation']={'actualUnionChangedBBox':source_bbox,'changedPixelCount':int(np.count_nonzero(source_changes)),'totalPixelCount':1280*720,'allPixelsOutsideBBoxExactOriginal':True,'meaning':'Measured union across neutral and every generated frame; bounds include source-to-neural reconstruction. Not a semantic background detector.'}
    e.update(status='generated-awaiting-visual-review',decodedRGBABytes=decoded,decodedReservedLayerBytes=args.decoded_reserve_bytes,package={'path':str(pack),'bytes':pack.stat().st_size,'sha256':sha(pack),'members':names},clips=clips,neutralEndpointsAndPaddingVerified=True)
   e.update(totalProcessSeconds=time.perf_counter()-started,finishedUtc=datetime.datetime.now(datetime.timezone.utc).isoformat(),preparation=renderer.provenance(),workerInputs=[{'name':f,'sha256':sha(MODULE_ROOT/f)} for f in ('native_worker.py','native_math.py')]+([{'name':'../light-motion/light_renderer.py','sha256':sha(MODULE_ROOT.parent/'light-motion'/'light_renderer.py')}] if args.engine=='onnx' else []));write_json(out/'evidence.json',e)
-  emit('complete',packPath=str(out/'motion.zip') if args.phase in ('generate','look-control','look-camera','speaking','expression') else None,evidencePath=str(out/'evidence.json'),sourceId=args.source_id,sourceSha256=args.source_sha256,manifestPath=str(out/'motion.json') if args.phase=='generate' else str(out/'look-control.json') if args.phase=='look-control' else str(out/'look-camera.json') if args.phase=='look-camera' else str(out/'speaking.json') if args.phase=='speaking' else str(out/'expression.json') if args.phase=='expression' else None);return 0
+  emit('complete',packPath=str(out/'motion.zip') if args.phase in ('generate','profile','look-control','look-camera','speaking','expression') else None,evidencePath=str(out/'evidence.json'),sourceId=args.source_id,sourceSha256=args.source_sha256,manifestPath=str(out/'motion.json') if args.phase in ('generate','profile') else str(out/'look-control.json') if args.phase=='look-control' else str(out/'look-camera.json') if args.phase=='look-camera' else str(out/'speaking.json') if args.phase=='speaking' else str(out/'expression.json') if args.phase=='expression' else None);return 0
  except BaseException as error:
   if out is not None and e is not None:e.update(status='failed',error={'type':type(error).__name__,'message':str(error),'traceback':traceback.format_exc()});write_json(out/'evidence.json',e)
   print(traceback.format_exc(),file=sys.stderr);emit('failed',code=type(error).__name__,message=str(error));return 1

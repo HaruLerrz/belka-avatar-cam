@@ -4,7 +4,7 @@
  */
 import {createHash} from 'node:crypto';
 import {importMotionBundle,motionBundleFiles,attachSpeakingBundle,attachLookControlBundle,attachLookCameraBundle,attachExpressionBundle,type MotionBundle,type DecodedMotionPng,type MotionClipManifest,type MotionManifest,type MotionRegion,MOTION_BUNDLE_LIMITS} from './motion-bundle.js';
-import {hasForegroundPatches,hasReliableBodyLean,hasCurrentCameraMotion,FOREGROUND_OPAQUE_THRESHOLD,FOREGROUND_TEXTURE_STATIC_THRESHOLD,FOREGROUND_TEXTURE_VERSION,needsForegroundTextureUpgrade,EXPRESSION_IDLE_FRAMES,BODY_LAYERS_VERSION} from './motion-clips.js';
+import {hasForegroundPatches,hasReliableBodyLean,hasCurrentCameraMotion,FOREGROUND_OPAQUE_THRESHOLD,FOREGROUND_TEXTURE_STATIC_THRESHOLD,FOREGROUND_TEXTURE_VERSION,needsForegroundTextureUpgrade,hasExpressionProfile,EXPRESSION_IDLE_FRAMES,BODY_LAYERS_VERSION} from './motion-clips.js';
 import type {NamedBytes} from './prepared-bundle.js';
 import {compositeForegroundRgba} from './rgba-png.js';
 export interface LayeredMotionSource {readonly foregroundPng:Uint8Array;readonly backgroundPng:Uint8Array}
@@ -34,7 +34,7 @@ export function createLayeredMotionBundle(base:MotionBundle,layers:LayeredMotion
  if(min!==0||max<250||sum/(W*H*255)<.02||sum/(W*H*255)>.90)fail('需要真正透明的人物輪廓與實心人物，不能使用含椅子的合照或空白圖。');
  const scene=compositeForegroundRgba(foreground,b.rgba);for(let i=0;i<N;i++)if(Math.abs(scene[i]!-source.rgba[i]!)>(foreground[(i&~3)+3]===0?0:1))fail('人物與房間不是這次動作的同一來源合成，請重新製作。');
  const neutralRgba=new Uint8Array(N);for(let i=0;i<N;i+=4)deltaPixel(neutralRgba,i,neutral.rgba,i,foreground,source.rgba,i);
- const fgNeutral:DecodedMotionPng={width:W,height:H,rgba:neutralRgba},neutralPng=encoded(fgNeutral,codecs),backgroundPng=encoded(b,codecs),neutralHash=sha(neutralRgba),clips:MotionClipManifest[]=[],images=new Map<string,Uint8Array>();
+ const fgNeutral:DecodedMotionPng={width:W,height:H,rgba:neutralRgba},neutralPng=encoded(fgNeutral,codecs),backgroundPng=layers.backgroundPng.slice(),neutralHash=sha(neutralRgba),clips:MotionClipManifest[]=[],images=new Map<string,Uint8Array>();
  for(const clip of validated.manifest.clips){const atlas=codecs.decodePng(validated.atlases[clip.id]!.png),r=clip.region!,out=new Uint8Array(atlas.rgba.length);opaque(atlas,'模型圖集');for(let cell=0;cell<clip.columns*clip.rows;cell++){const ox=cell%clip.columns*r.width,oy=Math.floor(cell/clip.columns)*r.height;for(let y=0;y<r.height;y++)for(let x=0;x<r.width;x++){const at=((oy+y)*atlas.width+ox+x)*4,global=((r.y+y)*W+r.x+x)*4;deltaPixel(out,at,atlas.rgba,at,foreground,source.rgba,global);}}const png=encoded({width:atlas.width,height:atlas.height,rgba:out},codecs);images.set(clip.file,png);clips.push({...clip,sha256:sha(png),neutral_frame_sha256:cropHash(fgNeutral,r)});}
  const manifest:MotionManifest={...validated.manifest,preparation:{...validated.manifest.preparation,foreground_texture_version:FOREGROUND_TEXTURE_VERSION},neutral_frame_sha256:neutralHash,composition:{mode:'foreground-patches-v2',neutral:{file:'neutral.png',sha256:sha(neutralPng)},direction_semantics:'subject-relative'},body_lean:{version:BODY_LAYERS_VERSION,neutral_frame_sha256:neutralHash,foreground:{file:'neutral.png',sha256:sha(neutralPng),width:W,height:H},background:{file:'body-background.png',sha256:sha(backgroundPng),width:W,height:H}},...(validated.manifest.look_camera?{look_camera:{base_look_sha256:clips.find(c=>c.id==='look-control')!.sha256}}:{}),...(validated.manifest.expression?{expression:{base_idle_sha256:clips.find(c=>c.id==='idle')!.sha256}}:{}),clips};
  const files=[{name:'motion.json',bytes:new TextEncoder().encode(JSON.stringify(manifest))},{name:'source.png',bytes:validated.sourcePng},{name:'neutral.png',bytes:neutralPng},{name:'body-background.png',bytes:backgroundPng},...[...images].map(([name,bytes])=>({name,bytes}))];
@@ -57,6 +57,7 @@ export function createOpaqueMotionReference(base:MotionBundle,codecs:LayeredMoti
  * bind back to the original FG bank; unrelated original PNG bytes stay intact.
  */
 export function convertForegroundAddon(base:MotionBundle,input:readonly NamedBytes[],codecs:LayeredMotionCodecs):NamedBytes[] {
+ if(hasExpressionProfile(base))fail('全動作表情需由同一原人物更新完整動作，不能混用原照的局部補件。');
  if(needsForegroundTextureUpgrade(base))fail('這份舊前景人物需先更新完整動態，才能補製新動作；原照片與分層仍保留。');
  if(!Array.isArray(input)||input.length!==2)fail('補製動作必須恰含一份 JSON 與一張 PNG。');
  const id=input.some(f=>f.name==='speaking.json')?'speaking':input.some(f=>f.name==='look-control.json')?'look-control':input.some(f=>f.name==='look-camera.json')?'look-camera':input.some(f=>f.name==='expression.json')?'expression':fail('不支援這份補製動作。');

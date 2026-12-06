@@ -16,12 +16,15 @@ for key in ['source-root','source-receipt','models-root','models-receipt','input
  p.add_argument('--'+key,required=True)
 p.add_argument('--core-root',required=False)
 p.add_argument('--decoded-reserve-bytes',type=int,default=0)
-p.add_argument('--phase',choices=['look-control','look-camera','speaking','expression'],required=False)
+p.add_argument('--phase',choices=['look-control','look-camera','speaking','expression','profile'],required=False)
 p.add_argument('--base-neutral',required=False)
 p.add_argument('--base-neutral-rgba-sha256',required=False)
 p.add_argument('--base-expression',required=False)
 p.add_argument('--base-expression-sha256',required=False)
 p.add_argument('--base-expression-region',nargs=4,type=int,required=False)
+p.add_argument('--expression-profile-level',type=int,required=False)
+p.add_argument('--base-bundle-sha256',required=False)
+p.add_argument('--base-neutral-sha256',required=False)
 p.add_argument('--base-idle',required=False)
 p.add_argument('--base-idle-sha256',required=False)
 p.add_argument('--base-idle-region',nargs=4,type=int,required=False)
@@ -46,7 +49,7 @@ if mode=='native-encoding':
  text=json.dumps({'event':'progress','stage':'light-device','message':'輕量製作使用 相容顯示卡（測試顯示卡）','progress':0.2},ensure_ascii=False).encode('utf-8')+b'\n'
  split=text.index('輕'.encode('utf-8'))+1
  sys.stdout.buffer.write(text[:split]);sys.stdout.buffer.flush();time.sleep(.01);sys.stdout.buffer.write(text[split:]);sys.stdout.buffer.flush()
-if mode=='sleep': time.sleep(30)
+if mode in ('sleep','native-profile-sleep'): time.sleep(30)
 if mode=='flood': print('x'*18000,flush=True);time.sleep(30)
 if mode=='failed': print(json.dumps({'event':'failed','code':'fixture','message':'intentional'}),flush=True);raise SystemExit(1)
 if mode=='failed-detail':
@@ -67,13 +70,22 @@ with zipfile.ZipFile(pack,'w',zipfile.ZIP_DEFLATED) as archive:
   else:assert a.available_decoded_bytes==1000000
  if a.phase=='look-camera':
   q=pathlib.Path(a.base_look_control);assert q.parent==input_root and hashlib.sha256(q.read_bytes()).hexdigest()==a.base_look_sha256 and a.base_look_region==[400,200,64,32]
- if a.phase:
+ if a.phase and a.phase!='profile':
   assert pathlib.Path(a.base_neutral).parent==input_root and pathlib.Path(a.base_neutral).is_file() and a.base_neutral_rgba_sha256=='a'*64
   names=[a.phase+'.json',a.phase+'.png']
   if mode=='native-addon-wrong': names[-1]='look-control.png' if a.phase=='speaking' else 'speaking.png'
  if mode=='native-wrong-name': names[-1]='unexpected.png'
  if a.core_root: assert pathlib.Path(a.core_root).is_absolute()
- for name in names: archive.writestr(name,'fixture data')
+ for name in names:
+  if name=='motion.json' and a.phase=='profile':
+   data=source.read_bytes();profile={'version':'lp-expression-profile-v1','level':a.expression_profile_level,'base_bundle_sha256':a.base_bundle_sha256,'base_neutral_sha256':a.base_neutral_sha256}
+   manifest={'schema_version':'1.0.0','kind':'belka-motion-bundle','source':{'source_id':a.source_id,'source_sha256':a.source_sha256,'canonical':{'width':int.from_bytes(data[16:20],'big'),'height':int.from_bytes(data[20:24],'big')}},'frame':{'width':1280,'height':720},'preparation':{'engine':'LivePortrait','source_revision':'9b294b3d0536135442ea73cb01e6cb3ca7029dd3','model_manifest_sha256':hashlib.sha256(pathlib.Path(a.models_receipt).read_bytes()).hexdigest(),'recipe_version':'lp-native-camera-v5','expression_profile':profile},'clips':[{'id':key}for key in ['idle','nod','look-left','look-right','speaking','look-control','look-camera']]}
+   if mode=='native-profile-wrong-parent':profile['base_bundle_sha256']='0'*64
+   if mode=='native-profile-wrong-model':manifest['preparation']['model_manifest_sha256']='0'*64
+   if mode=='native-profile-wrong-source':manifest['source']['source_sha256']='0'*64
+   if mode=='native-profile-wrong-level':profile['level']=1
+   archive.writestr(name,json.dumps(manifest))
+  else:archive.writestr(name,'fixture data')
 if mode=='escape': pack=source
 print(json.dumps({'event':'complete','packPath':str(pack.resolve()),'sourceId':a.source_id,'sourceSha256':('b'*64 if mode=='wrong-source' else a.source_sha256)}),flush=True)
 `;
@@ -250,3 +262,8 @@ test('expression cancellation waits for its own child and leaves no partial addo
 function expressionUpgradeRequest():MotionPreparationInput{const png=pngHeader(128,48);return{...expressionRequest(),baseExpression:{png,sha256:createHash('sha256').update(png).digest('hex'),region:{x:416,y:208,width:32,height:16}},availableDecodedBytes:32768};}
 test('expression upgrade snapshots a trusted v1 atlas and budgets16cells of its exact smaller region',async t=>{const {root,config}=await setup('native-addon-success');t.after(()=>remove(root));await writeFile(join(root,'native_math.py'),'fixture');const worker=createMotionPreparation({...config,nativeCamera:true,coreRoot:root,device:'cpu',expressionAddon:true}),request=expressionUpgradeRequest(),result=await worker.prepare(request);assert.equal(Buffer.from(result[0]!.bytes).readUInt16LE(result[0]!.bytes.length-14),2);});
 test('expression upgrade rejects wrong SHA, non-v1 layout, escaping region and budget before worker startup',async t=>{const {root,config}=await setup('native-addon-success');t.after(()=>remove(root));await writeFile(join(root,'native_math.py'),'fixture');const worker=createMotionPreparation({...config,nativeCamera:true,coreRoot:root,device:'cpu',expressionAddon:true}),good=expressionUpgradeRequest();for(const bad of[{...good,availableDecodedBytes:32767},{...good,baseExpression:{...good.baseExpression!,sha256:'a'.repeat(64)}},{...good,baseExpression:{...good.baseExpression!,png:pngHeader(128,64)}},{...good,baseExpression:{...good.baseExpression!,region:{x:399,y:208,width:32,height:16}}}])await assert.rejects(worker.prepare(bad),(e:unknown)=>e instanceof MotionPreparationError&&e.code==='invalid-input');const other=createMotionPreparation({...config,nativeCamera:true,coreRoot:root,device:'cpu',speakingAddon:true});await assert.rejects(other.prepare(good),(e:unknown)=>e instanceof MotionPreparationError&&e.code==='invalid-input');await assert.rejects(readdir(config.workRoot));});
+
+const profileConfig=(config:MotionPreparationConfig,root:string)=>({...config,nativeCamera:true,coreRoot:root,device:'cpu' as const,withLookControl:true,withLookCamera:true,decodedReserveBytes:3686400 as const,expressionProfile:{level:3 as const,baseBundleSha256:'a'.repeat(64),baseNeutralSha256:'b'.repeat(64)}});
+test('baked expression profile forwards immutable parent hashes and validates full7clip source/model binding',async t=>{const {root,config}=await setup('native-profile-success');t.after(()=>remove(root));await writeFile(join(root,'native_math.py'),'fixture');const c=profileConfig(config,root),worker=createMotionPreparation(c);(c.expressionProfile as {level:number}).level=1;const result=await worker.prepare(input());assert.equal(Buffer.from(result[0]!.bytes).readUInt16LE(result[0]!.bytes.length-14),10);for(const edit of[(c:any)=>c.expressionProfile.level=0,(c:any)=>c.expressionProfile.baseBundleSha256='x',(c:any)=>c.withLookCamera=false,(c:any)=>c.speakingAddon=true]){const bad=profileConfig(config,root);edit(bad);assert.throws(()=>createMotionPreparation(bad),/完整表情/);}});
+test('baked profile rejects wrong source, model, level and parent output rather than publishing a different family',async t=>{for(const mode of['native-profile-wrong-parent','native-profile-wrong-model','native-profile-wrong-source','native-profile-wrong-level']){const {root,config}=await setup(mode);t.after(()=>remove(root));await writeFile(join(root,'native_math.py'),'fixture');const worker=createMotionPreparation(profileConfig(config,root));await assert.rejects(worker.prepare(input()),(e:unknown)=>e instanceof MotionPreparationError&&e.code==='invalid-output');}});
+test('baked profile cancel stops only its owned worker and preserves no partial bank',async t=>{const {root,config}=await setup('native-profile-sleep');await writeFile(join(root,'native_math.py'),'fixture');const worker=createMotionPreparation({...profileConfig(config,root),keepJobFiles:false});t.after(async()=>{await worker.cancel();await remove(root);});let ready!:()=>void;const began=new Promise<void>(yes=>{ready=yes;}),job=worker.prepare({...input(),onProgress:()=>ready()}),rejected=assert.rejects(job,(e:unknown)=>e instanceof MotionPreparationError&&e.code==='cancelled');await began;await worker.cancel();await rejected;assert.deepEqual(await readdir(config.workRoot),[]);});
