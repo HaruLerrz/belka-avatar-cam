@@ -1,5 +1,7 @@
 # 真圖層身體與小幅說話返修
 
+本文件為舊 0f8 範圍。單一說話循環與可選分層已由[兩階段三素材與說話 v4](verification-three-assets-framing-v4.md)取代；下列舊 PASS 不作新版或自然度驗收。
+
 日期：2026-12-06（Asia/Taipei）。本輪App **0f8f810bab82**，production source `c47526e97daca6f18937ada85f135982cb4b14b9`，118 inputs；fingerprint `0f8f810bab8210384492ef5de38edfb821600436a28792c60e440b67d2e0517d`。
 
 ## 1. 問題與結果
