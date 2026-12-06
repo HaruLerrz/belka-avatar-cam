@@ -82,6 +82,30 @@ class NativeMotionTests(unittest.TestCase):
    for i in range(clip['columns']*clip['rows']):
     x=(i%clip['columns'])*4;y=(i//clip['columns'])*4;patch=atlas.crop((x,y,x+4,y+4));reconstructed=neutral.copy();reconstructed.paste(patch,(8,4))
     expected=frames[i] if i<len(frames) else neutral;self.assertEqual(reconstructed.tobytes(),expected.tobytes())
+ def test_exact_cell_layout_removes_only_unused_padding_and_keeps_fixed_control_grids(self):
+  self.assertEqual(w.atlas_layout('idle',8,556,554,m),(2,4))
+  self.assertEqual(w.atlas_layout('nod',17,556,554,m),(1,17))
+  for name,count,expected in [('speaking',49,(7,7)),('look-control',16,(4,4)),('look-camera',16,(4,4))]:self.assertEqual(w.atlas_layout(name,count,100,80,m),expected)
+  # A full-width action must select the tall layout rather than exceed16384.
+  self.assertEqual(w.atlas_layout('nod',17,1280,720,m),(1,17))
+  self.assertEqual(17*556*554*4,20945632);self.assertLess(17*556*554*4,20*556*554*4)
+ def test_native_remaining_budget_rejects_before_allocating_or_writing_an_atlas(self):
+  neutral=Image.new('RGBA',(20,12),(80,90,100,255));changed=neutral.copy();changed.paste((0,10,20,255),(8,4,12,8));frames=[neutral]+[changed]*15+[neutral]
+  with tempfile.TemporaryDirectory(prefix='belka-native-remaining-')as directory:
+   out=pathlib.Path(directory)
+   with self.assertRaisesRegex(w.NativeDecodedBudgetError,'clip=nod requiredBytes=1088 availableBytes=1087'):w.pack_clip(out,'nod',frames,8,neutral,m,remaining_decoded=1087)
+   self.assertEqual(list(out.iterdir()),[])
+   clip,decoded=w.pack_clip(out,'nod',frames,8,neutral,m,remaining_decoded=1088);self.assertEqual(decoded,1088);self.assertEqual(clip['columns']*clip['rows'],17)
+ def test_complete_decode_preflight_includes_every_clip_and_layer_background_without_inference(self):
+  from types import SimpleNamespace
+  import numpy as np
+  source=Image.new('RGB',(1280,720));mask=np.zeros((720,1280,1),dtype=np.float32);mask[120:320,500:700]=1
+  renderer=SimpleNamespace(source=source,original=np.zeros((720,1280,3),dtype=np.uint8),mask_orig=mask,geometry={'outputViewport':[0,0,1280,720]})
+  eyes=Image.new('L',(1280,720));eyes.paste(255,(540,180,650,200));mouth=Image.new('L',(1280,720));mouth.paste(255,(560,240,620,280))
+  plan=w.full_decoded_plan(renderer,eyes,mouth,m,True,True,1280*720*4);self.assertTrue(plan['fits']);self.assertTrue(plan['beforeFirstNeuralFrame']);self.assertEqual(plan['reservedLayerBytes'],3686400);self.assertEqual(len(plan['clips']),7);self.assertEqual(plan['requiredUpperBoundBytes'],3*3686400+sum(c['decodedUpperBoundBytes']for c in plan['clips']))
+  renderer.mask_orig=np.repeat(renderer.mask_orig,3,axis=2);self.assertEqual(w.full_decoded_plan(renderer,eyes,mouth,m,True,True,3686400),plan)
+  renderer.mask_orig[:]=1;oversized=w.full_decoded_plan(renderer,eyes,mouth,m,True,True,3686400);self.assertFalse(oversized['fits']);self.assertEqual(oversized['limitBytes'],96*1024*1024)
+  with self.assertRaisesRegex(ValueError,'reserve'):w.full_decoded_plan(renderer,eyes,mouth,m,True,True,96*1024*1024)
  def test_no_changed_pixels_rejected(self):
   neutral=Image.new('RGBA',(8,8),(0,0,0,255))
   with self.assertRaisesRegex(ValueError,'no actual changed'):w.changed_region(neutral,[neutral])

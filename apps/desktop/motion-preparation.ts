@@ -11,7 +11,7 @@ export interface MotionPreparationConfig {
   modelsRoot: string; workRoot: string; modelsReceipt?: string;
   device?: 'auto' | 'cpu' | 'cuda' | 'directml'; engine?: 'torch'|'onnx'; timeoutMs?: number;
   /** App-bound native patch generator; fixed core remains in the installed runtime. */
-  nativeCamera?: boolean; coreRoot?: string;withLookControl?:boolean;withLookCamera?:boolean;lookControlAddon?:boolean;lookCameraAddon?:boolean;speakingAddon?:boolean;
+  nativeCamera?: boolean; coreRoot?: string;decodedReserveBytes?:0|3686400;withLookControl?:boolean;withLookCamera?:boolean;lookControlAddon?:boolean;lookCameraAddon?:boolean;speakingAddon?:boolean;
   /** Development fixtures only. Normal users retain the finished avatar, not per-frame work folders. */
   keepJobFiles?: boolean;
 }
@@ -31,7 +31,7 @@ export interface MotionPreparation {
 }
 export class MotionPreparationError extends Error {
   constructor(readonly code: 'unavailable' | 'invalid-input' | 'busy' | 'cancelled' | 'timeout' | 'worker-failed' | 'invalid-output',
-    message: string, readonly details?: Readonly<{ stderr: string; exitCode?: number }>) {
+    message: string, readonly details?: Readonly<{ stderr: string; exitCode?: number;stage?:string;workerCode?:string;workerMessage?:string }>) {
     super(message); this.name = 'MotionPreparationError';
   }
 }
@@ -125,6 +125,7 @@ export function createMotionPreparation(config: MotionPreparationConfig): Motion
   if(config.nativeCamera&&(!config.coreRoot||!(config.engine==='onnx'?['cpu','directml']:['cpu','cuda']).includes(config.device??'')))throw new Error('720p 動態必須使用已確認的本機運算元件。');
   if(config.withLookCamera&&!config.withLookControl)throw new Error('視線素材需要對應的方向素材。');
   if([config.lookControlAddon,config.lookCameraAddon,config.speakingAddon].filter(Boolean).length>1)throw new Error('一次只能更新一種人物動態。');
+  if(config.decodedReserveBytes!==undefined&&![0,3686400].includes(config.decodedReserveBytes))throw new Error('本機動作解碼預留設定無效。');
   const timeoutMs = config.timeoutMs ?? MAX_DURATION, device = config.device ?? 'auto';
   if (!Number.isInteger(timeoutMs) || timeoutMs < 100 || timeoutMs > MAX_DURATION || !['auto','cpu','cuda','directml'].includes(device)) throw new Error('本機備料設定無效。');
   const required = [paths.pythonPath, paths.scriptPath, paths.sourceReceipt, paths.modelsReceipt,
@@ -185,14 +186,16 @@ export function createMotionPreparation(config: MotionPreparationConfig): Motion
         check(job);
         const env: NodeJS.ProcessEnv = { ...process.env, PYTHONNOUSERSITE: '1', PYTHONUTF8: '1', PYTHONUNBUFFERED: '1', PYTHONDONTWRITEBYTECODE: '1', MPLBACKEND: 'Agg' };
         for (const key of ['PYTHONPATH','PYTHONHOME','PYTHONSTARTUP','PYTHONINSPECT','PYTHONBREAKPOINT']) delete env[key];
-        const child = spawn(paths.pythonPath, [...(config.nativeCamera?['-I','-B','-X','utf8']:[]),'-u', paths.scriptPath,...(baseNeutral?['--phase',config.speakingAddon?'speaking':config.lookCameraAddon?'look-camera':'look-control','--base-neutral',join(inputRoot,'base-neutral.png'),'--base-neutral-rgba-sha256',baseNeutral.rgbaSha256]:config.withLookControl?['--with-look-control']:[]), ...(baseLook?['--base-look-control',join(inputRoot,'base-look.png'),'--base-look-sha256',baseLook.sha256,'--base-look-region',...['x','y','width','height'].map(k=>String(baseLook!.region[k as keyof typeof baseLook.region]))]:[]),...(config.withLookCamera?['--with-look-camera']:[]), ...(config.nativeCamera?['--core-root',coreRoot]:[]),...(config.engine==='onnx'?['--engine','onnx','--device-id','auto']:[]), '--source-root', paths.sourceRoot, '--source-receipt', paths.sourceReceipt,
+        const child = spawn(paths.pythonPath, [...(config.nativeCamera?['-I','-B','-X','utf8']:[]),'-u', paths.scriptPath,...(baseNeutral?['--phase',config.speakingAddon?'speaking':config.lookCameraAddon?'look-camera':'look-control','--base-neutral',join(inputRoot,'base-neutral.png'),'--base-neutral-rgba-sha256',baseNeutral.rgbaSha256]:config.withLookControl?['--with-look-control']:[]), ...(baseLook?['--base-look-control',join(inputRoot,'base-look.png'),'--base-look-sha256',baseLook.sha256,'--base-look-region',...['x','y','width','height'].map(k=>String(baseLook!.region[k as keyof typeof baseLook.region]))]:[]),...(config.withLookCamera?['--with-look-camera']:[]), ...(config.nativeCamera?['--core-root',coreRoot,'--decoded-reserve-bytes',String(config.decodedReserveBytes??0)]:[]),...(config.engine==='onnx'?['--engine','onnx','--device-id','auto']:[]), '--source-root', paths.sourceRoot, '--source-receipt', paths.sourceReceipt,
           '--models-root', paths.modelsRoot, '--models-receipt', paths.modelsReceipt, '--input-root', inputRoot, '--image', join(inputRoot, 'source.png'),
           '--landmarks', join(inputRoot, 'landmarks.json'), '--source-id', snapshot.sourceId, '--source-sha256', snapshot.sourceSha256,
           '--output-root', folder, '--output', outputRoot, '--device', device, '--threads', '4'],
           { shell: false, windowsHide: true, cwd: folder, env, stdio: ['ignore','pipe','pipe'] });
         job.child = child;
         let line = '', stdoutBytes = 0, stderrBytes = 0, stderr = '', completed: { packPath: string } | undefined;
-        const decoder = new StringDecoder('utf8');
+        const decoder = new StringDecoder('utf8'),stderrDecoder=new StringDecoder('utf8');
+        let lastStage='starting-worker',workerFailure:{code:string;message:string}|undefined;
+        const failureDetails=(error:MotionPreparationError,exitCode:number|null):MotionPreparationError=>new MotionPreparationError(error.code,error.message,{...error.details,stderr:clean(stderr,STDERR_TAIL),...(exitCode===null?{}:{exitCode}),stage:lastStage,...(workerFailure?{workerCode:workerFailure.code,workerMessage:workerFailure.message}:{})});
         const receipt = (raw: string): void => {
           if (job.failure || !raw.trim()) return;
           let value: unknown; try { value = JSON.parse(raw); } catch { throw new Error('invalid JSON'); }
@@ -211,11 +214,14 @@ export function createMotionPreparation(config: MotionPreparationConfig): Motion
             for (const key of ['frame','total','completed'] as const) {
               if (event[key] !== undefined) { if (!Number.isSafeInteger(event[key]) || (event[key] as number) < 0 || (event[key] as number) > 1000000) throw new Error('invalid count'); progress[key] = event[key] as number; }
             }
+            lastStage=progress.stage;
             try { input.onProgress?.(progress); } catch { /* UI teardown must not interrupt child cleanup. */ }
           } else if (event.event === 'complete') {
             if (event.sourceSha256 !== snapshot.sourceSha256 || event.sourceId !== snapshot.sourceId || typeof event.packPath !== 'string' || event.packPath.length > 32768 || !isAbsolute(event.packPath)) throw new Error('invalid completion');
             completed = { packPath: event.packPath };
           } else if (event.event === 'failed') {
+            if(typeof event.code!=='string'||!/^[A-Za-z][A-Za-z0-9._-]{0,127}$/.test(event.code)||typeof event.message!=='string'||event.message.length>12000)throw new Error('invalid failure receipt');
+            workerFailure={code:clean(event.code,128),message:clean(event.message,2048)};
             stop(job, new MotionPreparationError('worker-failed', '本機動作備料失敗，請保留診斷資訊後重試。'));
           } else throw new Error('unknown receipt');
         };
@@ -230,13 +236,14 @@ export function createMotionPreparation(config: MotionPreparationConfig): Motion
             try { stdoutBytes += chunk.length; if (stdoutBytes > MAX_STDOUT) throw new Error('stdout limit'); consume(decoder.write(chunk)); }
             catch { stop(job, new MotionPreparationError('invalid-output', '本機備料程序回覆不完整，已停止；請重新準備。')); }
           });
-          child.stderr.on('data', (chunk: Buffer) => { stderrBytes += chunk.length; stderr = (stderr + chunk.toString('utf8')).slice(-STDERR_TAIL); if (stderrBytes > MAX_STDERR) stop(job, new MotionPreparationError('worker-failed', '本機備料程序回報過多錯誤，已停止；請檢查診斷資訊。')); });
-          child.once('error', () => { stop(job, new MotionPreparationError('worker-failed', '本機備料程序無法啟動，請檢查完整安裝包後重試。')); });
+          child.stderr.on('data', (chunk: Buffer) => { stderrBytes += chunk.length; stderr = (stderr + stderrDecoder.write(chunk)).slice(-STDERR_TAIL); if (stderrBytes > MAX_STDERR) stop(job, new MotionPreparationError('worker-failed', '本機備料程序回報過多錯誤，已停止；請檢查診斷資訊。')); });
+          child.once('error', error => { workerFailure={code:'SpawnError',message:clean(error.message,2048)};stop(job, new MotionPreparationError('worker-failed', '本機備料程序無法啟動，請檢查完整安裝包後重試。')); });
           child.once('close', code => {
             if (job.killTimer) clearTimeout(job.killTimer);
+            stderr=(stderr+stderrDecoder.end()).slice(-STDERR_TAIL);
             try { consume(decoder.end()); if (line.trim()) receipt(line); } catch { job.failure ??= new MotionPreparationError('invalid-output', '本機備料程序回覆不完整，請重新準備。'); }
-            if (job.failure) no(job.failure);
-            else if (code !== 0 || !completed) no(new MotionPreparationError('worker-failed', '本機動作備料未完成，請保留診斷資訊後重試。', { stderr: clean(stderr, STDERR_TAIL), ...(code === null ? {} : { exitCode: code }) }));
+            if (job.failure) {job.failure=failureDetails(job.failure,code);no(job.failure);}
+            else if (code !== 0 || !completed) no(failureDetails(new MotionPreparationError('worker-failed', '本機動作備料未完成，請保留診斷資訊後重試。'),code));
             else yes();
           });
         });

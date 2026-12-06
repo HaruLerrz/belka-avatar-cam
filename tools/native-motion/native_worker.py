@@ -160,15 +160,64 @@ def crop_region(image,region):
  x,y,w,h=(region[k] for k in ('x','y','width','height'))
  return image.crop((x,y,x+w,y+h)).convert('RGBA')
 
-def pack_clip(out,name,frames,fps,neutral,limits,*,region_override=None):
+class NativeDecodedBudgetError(ValueError):
+ pass
+
+def atlas_layout(name,count,width,height,limits):
+ if type(count) is not int or not 1<=count<=240 or min(width,height)<1:raise ValueError('Invalid native atlas layout inputs')
+ fixed={('speaking',49):(7,7),('look-control',16):(4,4),('look-camera',16):(4,4)}.get((name,count))
+ grids=[fixed] if fixed else [(columns,math.ceil(count/columns))for columns in range(1,count+1)]
+ candidates=[]
+ for columns,rows in grids:
+  aw,ah=columns*width,rows*height
+  if max(aw,ah)<=16384 and aw*ah<=limits.ATLAS_PIXELS_LIMIT:candidates.append((columns*rows-count,max(aw,ah),abs(aw-ah),-columns,columns,rows))
+ if not candidates:raise ValueError('Native atlas pixel bound exceeded')
+ # Prefer lossless exact-cell layouts. Prime17-action frames previously occupied
+ # twenty large cells; no neural pixels, frame counts or authored timing change.
+ *_,columns,rows=min(candidates)
+ return columns,rows
+
+def full_decoded_plan(renderer,eyes,mouth,limits,with_look_control,with_look_camera,reserve_bytes=0):
+ import numpy as np
+ if type(reserve_bytes)is not int or reserve_bytes not in (0,1280*720*4):raise ValueError('Invalid fixed layered decode reserve')
+ mask=np.asarray(renderer.mask_orig)
+ if mask.ndim==3 and mask.shape[2]in(1,3):
+  if mask.shape[2]==3 and (not np.array_equal(mask[:,:,0],mask[:,:,1]) or not np.array_equal(mask[:,:,0],mask[:,:,2])):raise ValueError('Native pasteback support must be grayscale')
+  mask=mask[:,:,0]
+ if mask.ndim!=2 or mask.shape!=renderer.original.shape[:2] or not np.all(np.isfinite(mask)):raise ValueError('Invalid native pasteback support')
+ ys,xs=np.nonzero(mask>0)
+ if not len(xs):raise ValueError('Empty native pasteback support')
+ sx,sy,cw,ch=renderer.geometry['outputViewport']
+ # All generated head changes stay within the one immutable pasteback mask.
+ # Four native pixels cover the bicubic viewport kernel and even-bound rounding.
+ x0=max(0,int(math.floor((int(xs.min())-sx)*1280/cw))-4)//2*2
+ y0=max(0,int(math.floor((int(ys.min())-sy)*720/ch))-4)//2*2
+ x1=min(1280,(int(math.ceil((int(xs.max())+1-sx)*1280/cw))+5)//2*2)
+ y1=min(720,(int(math.ceil((int(ys.max())+1-sy)*720/ch))+5)//2*2)
+ head={'x':x0,'y':y0,'width':x1-x0,'height':y1-y0}
+ if head['width']<1 or head['height']<1:raise ValueError('Native pasteback is outside viewport')
+ def region_for(mask):
+  box=mask.getbbox()
+  if box is None:raise ValueError('Empty native local mask')
+  return {'width':min(1280,(box[2]+1)//2*2)-box[0]//2*2,'height':min(720,(box[3]+1)//2*2)-box[1]//2*2}
+ specs=[('idle',limits.IDLE_FRAMES,head),('nod',limits.ACTION_FRAMES,head),('look-left',limits.ACTION_FRAMES,head),('look-right',limits.ACTION_FRAMES,head),('speaking',limits.SPEAKING_FRAMES,region_for(mouth))]
+ if with_look_control:specs.append(('look-control',limits.LOOK_CONTROL_FRAMES,head))
+ if with_look_camera:specs.append(('look-camera',16,eye_overlay_region(eyes,head,limits)))
+ source_bytes=renderer.source.width*renderer.source.height*4;total=source_bytes+1280*720*4+reserve_bytes;clips=[]
+ for name,count,region in specs:
+  columns,rows=atlas_layout(name,count,region['width'],region['height'],limits);decoded=columns*rows*region['width']*region['height']*4;total+=decoded;clips.append({'id':name,'frameCount':count,'columns':columns,'rows':rows,'regionUpperBound':region,'decodedUpperBoundBytes':decoded})
+ return {'method':'immutable-pasteback-support-upper-bound-v1','beforeFirstNeuralFrame':True,'sourceBytes':source_bytes,'neutralBytes':1280*720*4,'reservedLayerBytes':reserve_bytes,'clips':clips,'requiredUpperBoundBytes':total,'limitBytes':limits.DECODED_LIMIT,'fits':total<=limits.DECODED_LIMIT}
+
+def pack_clip(out,name,frames,fps,neutral,limits,*,region_override=None,remaining_decoded=None):
  from PIL import Image
  if rgba_hash(frames[0])!=rgba_hash(neutral) or rgba_hash(frames[-1])!=rgba_hash(neutral):raise ValueError('Native clip endpoints must be exact neutral')
  if region_override is not None and (name!='look-camera' or len(frames)!=16 or fps!=12):raise ValueError('Fixed eye overlay region is only for look-camera16@12')
  region=changed_region(neutral,frames) if region_override is None else validate_head_region([region_override[k]for k in ('x','y','width','height')]);anchor=crop_region(neutral,region);count=len(frames)
  if name=='look-camera' and (region['width']>limits.LOOK_CAMERA_MAX_WIDTH or region['height']>limits.LOOK_CAMERA_MAX_HEIGHT or region['width']*region['height']>limits.LOOK_CAMERA_MAX_AREA or region['width']*region['height']*16*4>limits.LOOK_CAMERA_MAX_DECODED):raise ValueError('Look-camera atlas exceeds4MiB eye budget')
- columns=min(count,max(1,math.ceil(math.sqrt(count))));rows=math.ceil(count/columns)
+ columns,rows=atlas_layout(name,count,region['width'],region['height'],limits)
  aw,ah=columns*region['width'],rows*region['height'];decoded=aw*ah*4
  if max(aw,ah)>16384 or aw*ah>limits.ATLAS_PIXELS_LIMIT:raise ValueError('Native atlas pixel bound exceeded')
+ if remaining_decoded is not None and (type(remaining_decoded)is not int or decoded>remaining_decoded):raise NativeDecodedBudgetError('Native decoded atlas budget exceeds96MiB: clip='+name+' requiredBytes='+str(decoded)+' availableBytes='+str(remaining_decoded)+' limitBytes='+str(limits.DECODED_LIMIT))
  atlas=Image.new('RGBA',(aw,ah))
  for i in range(columns*rows):atlas.paste(crop_region(frames[i],region) if i<count else anchor,((i%columns)*region['width'],(i//columns)*region['height']))
  digest=rgba_hash(anchor)
@@ -216,6 +265,7 @@ def main():
  ap=argparse.ArgumentParser(description=__doc__)
  for key in ('core-root','source-root','source-receipt','models-root','models-receipt','input-root','image','landmarks','output-root','output'):ap.add_argument('--'+key,type=Path,required=True)
  ap.add_argument('--source-id',required=True);ap.add_argument('--source-sha256',required=True);ap.add_argument('--device',choices=('cpu','cuda','directml'),required=True);ap.add_argument('--engine',choices=('torch','onnx'),default='torch');ap.add_argument('--device-id',default='auto')
+ ap.add_argument('--decoded-reserve-bytes',type=int,choices=(0,1280*720*4),default=0)
  ap.add_argument('--threads',type=int,default=4);ap.add_argument('--phase',choices=('proof','calibrate','blink-calibrate','look-control-proof','look-control','look-camera','speaking','generate'),default='generate');ap.add_argument('--neutral-anchor',choices=('source','neural'),default='neural')
  ap.add_argument('--with-look-control',action='store_true');ap.add_argument('--with-look-camera',action='store_true');ap.add_argument('--base-look-control',type=Path);ap.add_argument('--base-look-sha256');ap.add_argument('--base-look-region',nargs=4,type=int);ap.add_argument('--base-neutral',type=Path);ap.add_argument('--base-neutral-rgba-sha256')
  args=ap.parse_args();out=None;e=None;started=time.perf_counter()
@@ -298,13 +348,18 @@ def main():
    renderer.initialize_lips()
   if args.engine=='onnx':emit('progress',stage='light-device',message='輕量製作使用 '+str(getattr(renderer,'device_label',renderer.device))+('。'+renderer.fallback_reason if getattr(renderer,'fallback_reason',None) else ''),progress=.01)
   original=renderer.native_from_full(renderer.original)
+  eyes,mouth,regions=local_masks(renderer)
+  if args.phase=='generate':
+   plan=full_decoded_plan(renderer,eyes,mouth,limits,args.with_look_control,args.with_look_camera,args.decoded_reserve_bytes);e['decodedBudgetPlan']=plan;write_json(out/'evidence.json',e)
+   if not plan['fits']:raise NativeDecodedBudgetError('Native complete decoded budget exceeds96MiB before rendering: requiredUpperBoundBytes='+str(plan['requiredUpperBoundBytes'])+' limitBytes='+str(plan['limitBytes'])+' reservedLayerBytes='+str(plan['reservedLayerBytes']))
+   emit('progress',stage='budget-checked',message='完整動作與分層資料容量已檢查，開始製作人物…',progress=.015)
   if addon_phase:
    neutral=bound_neutral;neural_neutral=bound_neutral;e['baseNeutral']={'pngSha256':sha(args.base_neutral),'rgbaSha256':rgba_hash(neutral),'preservedOriginalBytes':True};e['neutralAnchor']='trusted-base-neutral'
   else:
    with contextlib.redirect_stdout(sys.stderr):neural_neutral,neutral_raw,details=renderer.native(limits.zero())
    neutral=select_neutral_anchor(original,neural_neutral,args.neutral_anchor)
    original.save(out/'source-anchor-1280.png');neural_neutral.save(out/'neural-neutral-1280.png');neutral_raw.save(out/'neutral-raw512.png');neutral.save(out/'neutral.png')
-  eyes,mouth,regions=local_masks(renderer);eyes.save(out/'eye-mask.png');mouth.save(out/'mouth-mask.png')
+  eyes.save(out/'eye-mask.png');mouth.save(out/'mouth-mask.png')
   e.update(maskRegions=regions,fullNeutralRgbaSha256=rgba_hash(neutral),sourceAnchorRgbaSha256=rgba_hash(original),neuralNeutralRgbaSha256=rgba_hash(neural_neutral),sourceCanonicalSize=list(renderer.source.size),nativePipeline='raw512 -> original-size paste_back -> original viewport1280x720; no320 intermediate',mouthPolicy={'sourceLipRatio':renderer.lip_baseline,'peakTargetRatio':limits.photo_lip_peak(renderer.lip_baseline),'cap':limits.PHOTO_PEAK_CAP,'delta':limits.PHOTO_PEAK_DELTA,'noAutomaticHeadEyeBlink':True,'manualTeethTextureOrPainting':False,'neuralAppearanceRequiresReview':True})
   if speech_template is not None:e['mouthPolicy']={'sourceLipRatio':renderer.lip_baseline,'version':limits.SPEAKING_VERSION,'templateSha256':SPEECH_TEMPLATE_SHA256,'control':'source-relative18D-lip-only-expression','lipIndices':list(limits.SPEECH_LIP_INDICES),'maxRawTemplateDelta':limits.SPEECH_DELTA_BOUND,'gain':limits.SPEECH_GAIN,'driverPrefixSeconds':[0,64*1001/24000],'phraseWindows':speech_template['phrase_windows'],'neutralFrames':speech_template['neutral_frames'],'personSpecificTuning':False,'driverPoseEyesAppearanceTransferred':False,'pouting':0,'pursing':0,'grin':0,'audioSynchronized':False,'manualTeethTextureOrPainting':False,'neuralAppearanceRequiresReview':True}
   def render(p,kind,lip_target=None):
@@ -429,7 +484,7 @@ def main():
      source_changes|=np.any(np.asarray(frame)!=original_pixels,axis=2)
      frames.append(frame);curve.append(p);completed+=1
      emit('progress',stage='rendering',message='正在製作原生720p局部動態…',progress=.05+.85*completed/total,clip=name,frame=i,total=total,completed=completed)
-    clip,clip_decoded=pack_clip(out,name,frames,fps,neutral,limits);decoded+=clip_decoded
+    clip,clip_decoded=pack_clip(out,name,frames,fps,neutral,limits,remaining_decoded=limits.DECODED_LIMIT-decoded-args.decoded_reserve_bytes);decoded+=clip_decoded
     if decoded>limits.DECODED_LIMIT:raise ValueError('Native complete decoded budget exceeds96MiB')
     clips.append(clip);curves[name]=curve
     if name=='look-control':base_look_frames=frames
@@ -438,7 +493,7 @@ def main():
     for index in range(1,15):
      p=limits.look_camera_controls(index);neural,_=render(p,'head');camera_frames.append(composite_local(neural,base_look_frames[index],eyes));curve.append(p);completed+=1
      emit('progress',stage='look-camera',message='正在製作轉頭時保持原照片視線的眼區素材…',progress=.05+.85*completed/total,frame=index,total=total,completed=completed)
-    camera_frames.append(neutral);curve.append(limits.look_camera_controls(15));clip,extra=pack_clip(out,'look-camera',camera_frames,12,neutral,limits,region_override=region);decoded+=extra
+    camera_frames.append(neutral);curve.append(limits.look_camera_controls(15));clip,extra=pack_clip(out,'look-camera',camera_frames,12,neutral,limits,region_override=region,remaining_decoded=limits.DECODED_LIMIT-decoded-args.decoded_reserve_bytes);decoded+=extra
     if decoded>limits.DECODED_LIMIT:raise ValueError('Native complete decoded budget exceeds96MiB')
     clips.append(clip);curves['look-camera']=curve;e['gaze']={'version':limits.LOOK_GAZE_VERSION,'mode':'preserve-source-gaze-eyeX0-eyeY0','calibrated3DCameraGaze':False,'outsideEyeMaskExactOriginalHeadEveryFrame':True}
    shutil.copyfile(image,out/'source.png')
@@ -455,7 +510,7 @@ def main():
     if set(z.namelist())!=set(names) or len(z.namelist())!=len(names) or z.testzip() is not None:raise ValueError('Native ZIP contents invalid')
    ys,xs=np.nonzero(source_changes);source_bbox=[int(xs.min()),int(ys.min()),int(xs.max())+1,int(ys.max())+1] if len(xs) else None
    e['sourcePixelPreservation']={'actualUnionChangedBBox':source_bbox,'changedPixelCount':int(np.count_nonzero(source_changes)),'totalPixelCount':1280*720,'allPixelsOutsideBBoxExactOriginal':True,'meaning':'Measured union across neutral and every generated frame; bounds include source-to-neural reconstruction. Not a semantic background detector.'}
-   e.update(status='generated-awaiting-visual-review',decodedRGBABytes=decoded,package={'path':str(pack),'bytes':pack.stat().st_size,'sha256':sha(pack),'members':names},clips=clips,neutralEndpointsAndPaddingVerified=True)
+   e.update(status='generated-awaiting-visual-review',decodedRGBABytes=decoded,decodedReservedLayerBytes=args.decoded_reserve_bytes,package={'path':str(pack),'bytes':pack.stat().st_size,'sha256':sha(pack),'members':names},clips=clips,neutralEndpointsAndPaddingVerified=True)
   e.update(totalProcessSeconds=time.perf_counter()-started,finishedUtc=datetime.datetime.now(datetime.timezone.utc).isoformat(),preparation=renderer.provenance(),workerInputs=[{'name':f,'sha256':sha(MODULE_ROOT/f)} for f in ('native_worker.py','native_math.py')]+([{'name':'../light-motion/light_renderer.py','sha256':sha(MODULE_ROOT.parent/'light-motion'/'light_renderer.py')}] if args.engine=='onnx' else []));write_json(out/'evidence.json',e)
   emit('complete',packPath=str(out/'motion.zip') if args.phase in ('generate','look-control','look-camera','speaking') else None,evidencePath=str(out/'evidence.json'),sourceId=args.source_id,sourceSha256=args.source_sha256,manifestPath=str(out/'motion.json') if args.phase=='generate' else str(out/'look-control.json') if args.phase=='look-control' else str(out/'look-camera.json') if args.phase=='look-camera' else str(out/'speaking.json') if args.phase=='speaking' else None);return 0
  except BaseException as error:
