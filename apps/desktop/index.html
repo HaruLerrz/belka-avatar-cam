@@ -6,6 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' blob:; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Belka Avatar Cam</title>
 <link rel="stylesheet" href="/style.css">
+
 <script type="module" src="/renderer.js"></script>
 </head>
 <body>
@@ -46,24 +47,26 @@
 
 </details>
 <ol class="workflow-path" aria-label="使用步驟">
-  <li><span class="step-number" aria-hidden="true">1</span>選一張照片</li>
-  <li><span class="step-number" aria-hidden="true">2</span>需要時交給 AI 協助</li>
-  <li><span class="step-number" aria-hidden="true">3</span>預覽並開始輸出</li>
+  <li id="scene-step"><span class="step-number" aria-hidden="true">1</span>確認完整場景</li>
+  <li id="layers-step"><span class="step-number" aria-hidden="true">2</span>拆出人物與房間</li>
+  <li id="motion-step"><span class="step-number" aria-hidden="true">3</span>取景、製作與輸出</li>
 </ol>
 <section class="panel photo-panel">
   <div class="photo-row">
     <div>
       <h2 id="photo-name">先選一張你的照片</h2>
-      <p id="preparation" class="muted" role="status" aria-live="polite">正面、側面或去背照片都可以先選。需要背景時，程式會協助準備。</p>
+      <p id="preparation" class="muted" role="status" aria-live="polite">先選原照片，依序取得完整場景、透明人物與無人房間。指令與附件都由程式備妥。</p>
     </div>
     <div class="button-row">
       <button id="select-photo" class="primary">選擇照片</button>
       <button id="retry-preparation" hidden>再試一次</button>
-      <button id="optional-ai-repair" hidden>請 AI 整理人物與背景</button>
+      <button id="cancel-scene-workflow" hidden>取消，回到原人物</button>
+      <button id="adjust-framing" hidden>調整鏡頭取景</button>
+      <button id="optional-ai-repair" hidden>讓 AI 重整鏡頭畫面</button>
 
     </div>
   </div>
-  <p id="photo-workflow-step" class="workflow-status" role="status" aria-live="polite">程式會先嘗試準備；需要 AI 協助時，操作步驟會出現在這裡。</p>
+  <p id="photo-workflow-step" class="workflow-status" role="status" aria-live="polite">第一步：選擇照片，先準備完整鏡頭場景。</p>
   <div id="photo-progress-slot" class="progress-slot">
    <div id="preparation-progress" class="preparation-progress" role="status" aria-live="polite" hidden>
     <div class="progress-heading"><strong id="progress-title">正在處理</strong><span id="progress-percent"></span></div>
@@ -78,7 +81,7 @@
     <div id="empty-state">
       <span class="frame-icon" aria-hidden="true">＋</span>
       <p>選好照片，就會顯示在這裡</p>
-      <p class="muted">去背照片也可以先選；程式會協助準備背景，再接著處理人物。</p>
+      <p class="muted">側面或去背照也可以先選；接著由完整場景開始，分兩階段準備三張圖。</p>
     </div>
     <span class="preview-badge" id="preview-label" hidden>鏡像預覽 · 1280 × 720 · 6 FPS · 輕量成像噪點</span>
   </div>
@@ -88,7 +91,8 @@
     <p class="muted">完成後會保存結果；之後上課直接播放，不必每次重做。處理時可取消。</p>
     <p id="motion-install-status" role="status" aria-live="polite"></p><button id="prepare-motion" class="primary" disabled>製作人物動態</button><div id="motion-progress-slot" class="progress-slot"></div>
   </div>
-  <details id="body-layer-preview" class="body-layer-preview" hidden><summary>確認人物與固定房間</summary><p class="muted">左圖應只有人物，透明處顯示棋盤格；椅子、桌子留在右圖。主預覽是合成後的畫面。</p><div class="body-layer-pair"><figure><canvas id="body-person-preview" width="640" height="360"></canvas><figcaption>透明人物：不含椅子、桌子</figcaption></figure><figure><canvas id="body-background-preview" width="640" height="360"></canvas><figcaption>固定房間：椅子完整保留</figcaption></figure></div></details>
+  <p id="required-assets-status" class="muted" role="status">每個人物都需要：完整場景、透明人物、無人房間。</p>
+  <details id="body-layer-preview" class="body-layer-preview" open hidden><summary>三張必備素材</summary><p class="muted">完整場景用來確認機位與構圖；人物和房間由同一張圖拆出，使用同一取景。椅子與桌子留在房間。</p><div class="body-layer-pair required-assets"><figure><canvas id="approved-scene-preview" width="640" height="360"></canvas><figcaption>1. 已確認完整場景</figcaption></figure><figure><canvas id="body-person-preview" width="640" height="360"></canvas><figcaption>2. 透明人物（不含椅桌）</figcaption></figure><figure><canvas id="body-background-preview" width="640" height="360"></canvas><figcaption>3. 無人房間（保留椅桌）</figcaption></figure></div></details>
   <div class="preview-tools">
     <p id="quality-note" class="muted">人物準備好後，先確認表情、眼睛與動作，再開始輸出。預覽為鏡像，鏡頭輸出維持原方向。</p>
     <button id="pause-preview" disabled>暫停預覽</button>
@@ -151,7 +155,7 @@
     <button data-action="neutral" disabled>回到待機 <kbd>4</kbd></button>
     <button id="talk-action" data-action="talk" aria-pressed="false" disabled><span id="talk-label">開始說話</span> <kbd>5</kbd></button>
   </div>
-  <button id="prepare-speaking" hidden>更新說話嘴型</button><p id="speech-update-status" role="status" aria-live="polite"></p><div id="speaking-progress-slot" class="progress-slot"></div>
+  <button id="prepare-speaking" hidden>更新多種說話嘴型</button><p id="speech-update-status" role="status" aria-live="polite"></p><div id="speaking-progress-slot" class="progress-slot"></div>
   <p id="speaking-status" class="muted" role="status">說話嘴型採手動切換，沒有聲音同步；再按一次或按 4 可停止。</p>
   <p class="muted">在這個視窗按 1–5 即可操作；切到會議視窗後，使用下方「在其他視窗中操作」的組合鍵。</p>
 </section>
@@ -216,5 +220,6 @@
 </details>
 <footer>照片與人物素材預設儲存在本機。交給自己的 AI 前，會先由你儲存附件。</footer>
 </main>
+<dialog id="scene-framing" class="scene-framing" aria-labelledby="framing-heading"><div class="framing-heading"><div><h2 id="framing-heading">調整鏡頭取景</h2><p>拖動取景框、調整大小，右側立即預覽。完整原素材會保留。</p></div><button id="framing-cancel" aria-label="取消取景調整">取消</button></div><div class="framing-panes"><figure><figcaption>完整場景（鏡像顯示）</figcaption><canvas id="framing-source" class="framing-source" tabindex="0" aria-label="取景框，拖曳或按方向鍵移動，加減鍵縮放"></canvas></figure><figure><figcaption>實際輸出範圍（取景預覽）</figcaption><canvas id="framing-output" width="640" height="360"></canvas></figure></div><div class="framing-controls"><label for="framing-zoom">取景大小 <output id="framing-zoom-value">1.00×</output></label><input id="framing-zoom" type="range" min="1" max="3" step="0.01" value="1"><button id="framing-reset">顯示最寬範圍</button></div><p id="framing-note" class="muted">方向鍵可微調，按住 Shift 可加快。取景會同時作用於人物與房間。</p><p id="framing-status" role="status" aria-live="polite"></p><div class="framing-actions"><button id="framing-expand">空間不夠，讓 AI 補大場景</button><button id="framing-apply" class="primary">套用取景</button></div><p class="muted">確認完整場景後，還需完成第 2 階段拆圖；三張備妥後才製作動態。已安裝模型可沿用。取景只能使用原圖範圍；廣角透視與額外空間會由 AI 在完整場景一起準備。</p></dialog>
 </body>
 </html>

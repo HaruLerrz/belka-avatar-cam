@@ -1,5 +1,11 @@
 # 架構與選型
 
+## 本輪資料流修訂（2026-12-06）
+
+來源照片完整保存至內容定址的 source-scenes，再以完整場景參考執行兩階段 AI 工作流。階段 1 只取得完整不透明場景、由使用者確認；階段 2 只從已確認場景拆出 F/B。SceneReference 同時指向 layers scene ID、approved photo ID 與共用 FrameView。模型 canonical C/F/B 是共同取景的 1280×720 衍生品，不覆蓋原圖；AI PNG 參考只在必要時縮小整張，不 crop。
+
+主程序在 motion:prepare、avatar:set、output:start 都查三張原圖，不以介面按鈕停用作唯一門檻。固定位置的 WORKFLOW.json 保存 scene/layers 階段，重啟可續作。人物備份包含 motion.zip、完整場景、透明人物、無人房間與取景參照，來源 SHA 逐張驗證。舊 zip 可讀，缺 approved scene 不能冒充新流程完成。下方早期單照片／遮罩架構保留為歷史背景。
+
 狀態：工程設計；候選元件的單獨能力已查官方文件，完整組合尚待實作與目標平台驗證。
 
 ## 1. 共用核心
