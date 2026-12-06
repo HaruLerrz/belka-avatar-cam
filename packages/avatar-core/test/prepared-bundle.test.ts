@@ -300,7 +300,7 @@ test('photo-repair prompt and template request a usable portrait while preservin
   assert.match(instructions, /嘴巴自然閉合/);
   assert.match(instructions, /允許修正姿態、頭部朝向、構圖/);
   assert.match(instructions, /1280×720/);
-  assert.match(instructions, /16:9 橫向完整畫面/);
+  assert.match(instructions, /較大原生完整 PNG/);
   assert.doesNotMatch(instructions, /請盡量沿用 2×2|或相同長寬比的完整畫布/);
   assert.match(instructions, /不要自行計算或猜測 SHA-256/);
   assert.match(instructions, /不能只交閉眼圖/);
@@ -341,16 +341,16 @@ test('source preparation does neutral pose and missing-background completion in 
   const original = repair.png.slice(), originalMetadata = structuredClone(repair.metadata);
   const exported = new Map(extractPreparedZip(buildAssetWorkpack(repair, decode)).map(file => [file.name, file.bytes]));
   const instructions = new TextDecoder().decode(exported.get('instructions.txt'));
-  assert.match(instructions, /同一次交付完成同一人物、中性閉嘴、自然的 16:9 普通筆電鏡頭構圖與完整自然房間背景/);
-  assert.match(instructions, /透明、去背、白底、純色或缺少可辨認場景時/);
-  assert.match(instructions, /先決定合理的普通居家房間、機位與主光，再依上述光線共同重建人物與背景/);
-  assert.match(instructions, /為此人一次補成可信、固定、清楚的普通居家室內背景/);
+  assert.match(instructions, /同一次完成可辨識的同一人物、中性閉嘴、普通筆電鏡頭構圖與完整自然房間/);
+  assert.match(instructions, /透明、去背、白底、純色或沒有可辨認場景時/);
+  assert.match(instructions, /先從房間.*選擇可用光，再共同重建人物與房間/);
+  assert.match(instructions, /在同一輪建立為此人獨立設計的整潔、日常、實用而有人居住的室內空間/);
   assert.match(instructions, /不要共用套版背景/);
   assert.match(instructions, /不要人像景深、bokeh、背景虛化/);
-  assert.match(instructions, /保存這張成品持續使用/);
-  assert.match(instructions, /已有完整室內場景時，保留現有合理空間、家具配置與人物構圖/);
-  assert.match(instructions, /不要要求使用者找背景、手動合成或另開第二輪處理/);
-  assert.match(instructions, /不要猜造身份或任意選人/);
+  assert.match(instructions, /固定場景持續使用/);
+  assert.match(instructions, /原圖已有合理房間時，保留空間、家具配置與本人指定風格/);
+  assert.match(instructions, /人物與背景在同一次交付完成，使用者無須先補背景或自行合成/);
+  assert.match(instructions, /無法辨識本人時請要求可辨識參照，不猜造另一個人/);
   assert.deepEqual(exported.get('source.png'), original); assert.deepEqual(repair.metadata, originalMetadata);
   const template = JSON.parse(new TextDecoder().decode(exported.get('result.template.json'))) as PreparedManifest;
   assert.deepEqual(template.source, originalMetadata); assert.deepEqual(template.assets, [{ slot_id: 'portrait', file: 'portrait.png' }]);
@@ -421,47 +421,47 @@ test('simple repair instructions allow a PNG directly and keep JSON as a tool-ma
 
 test('camera repair uses ordinary laptop framing without a private reference pose specification',()=>{
  const before=JSON.stringify(source.metadata),prompt=assetInstructions(source.metadata,'photo-repair');
- assert.match(prompt,/普通筆電內建固定焦鏡頭、略廣角/);assert.match(prompt,/坐在螢幕前的上半身與房間/);
+ assert.match(prompt,/普通筆電內建固定焦鏡頭、略廣角/);assert.match(prompt,/人物自然坐在螢幕前/);
  assert.match(prompt,/頭頂上方的自然留白、肩膀與胸前/);assert.match(prompt,/人物不要填滿畫面/);
  assert.match(prompt,/不指定固定的臉部位置、大小百分比或坐姿/);
  assert.doesNotMatch(prompt,/22–26%|39–46%|56–62%|55–65%|15–25%|人物偏下|人物更小且偏下/);
  assert.match(prompt,/不是所有人的人物比例、頭部位置、坐姿或光線規格/);
- assert.match(prompt,/不要人像景深、bokeh、背景虛化/);assert.match(prompt,/保留同一人的五官、自然膚色與真實皮膚質感/);assert.match(prompt,/人物與背景應共用同一主要光源方向、色溫、曝光與白平衡/);assert.match(prompt,/不鎖死原圖的打光方式/);
- assert.match(prompt,/明亮原照可保持明亮/);assert.match(prompt,/不需模仿參考影片的暗房/);
- assert.match(prompt,/原生固定解析度.*原生 PNG/);assert.match(prompt,/程式轉為 16:9 後仍不近拍或裁頭/);
+ assert.match(prompt,/不要人像景深、bokeh、背景虛化/);assert.match(prompt,/保留同一人的五官、自然膚色與真實皮膚質感/);assert.match(prompt,/人物與背景應共用同一主要光源方向、色溫、曝光與白平衡/);assert.match(prompt,/身份保留不等於保留原照片的打光/);
+ assert.match(prompt,/明亮場景可以保持明亮/);assert.match(prompt,/不一律壓暗/);
+ assert.match(prompt,/原生固定解析度.*完整畫布/);assert.match(prompt,/在程式中拖曳與縮放選取鏡頭取景/);
  assert.match(prompt,/source.canonical 永遠描述原始 source.png/);assert.equal(JSON.stringify(source.metadata),before);assert.deepEqual(preparedManifestTemplate(source.metadata,'photo-repair').source,source.metadata);
- assert.match(prompt,/一張完整不透明 PNG.*由程式自動關聯至目前原圖/);assert.match(prompt,/無須另製 result.json 或 ZIP/);assert.match(prompt,/不要要求使用者手動縮放、裁切、對齊或編輯 JSON/);
+ assert.match(prompt,/一張完整不透明 PNG.*由程式自動關聯至目前原圖/);assert.match(prompt,/無須另製 result.json 或 ZIP/);assert.match(prompt,/不需要使用外部工具手動縮放、裁切、對齊或編輯 JSON/);
 });
 
 
 test('background defaults are tidy everyday rooms and never inherit clutter from a private camera reference',()=>{
  const prompt=assetInstructions(source.metadata,'photo-repair');
  assert.match(prompt,/背景以使用者指定的空間與整潔程度為優先/);
- assert.match(prompt,/未指定時，預設整潔、日常、簡單而有人居住的室內空間/);
- assert.match(prompt,/不把其居家陳設、紙箱、雜物或倉庫感當作背景風格範本/);
+ assert.match(prompt,/在同一輪建立為此人獨立設計的整潔、日常、實用而有人居住的室內空間/);
+ assert.doesNotMatch(prompt,/倉庫|紙箱/);
  assert.match(prompt,/真實感來自一致的機位、透視、光線與成像，不靠凌亂/);
  assert.match(prompt,/不要共用套版背景/);
- assert.match(prompt,/不是樣品屋、室內設計雜誌、旅宿廣告或網紅攝影棚/);
- assert.match(prompt,/乾淨不等於精心布景/);
+ assert.match(prompt,/不把乾淨房間排成展示空間/);
+ assert.match(prompt,/普通使用狀態/);
  assert.match(prompt,/普通筆電內建固定焦鏡頭、略廣角/);
 });
 
 
 test('photo repair sets room lighting first and reconstructs identity under that shared light, without preserving studio lighting',()=>{
  const before=JSON.stringify(source.metadata),prompt=assetInstructions(source.metadata,'photo-repair');
- assert.match(prompt,/保留可辨識的身份、髮型、服裝、年齡特徵及自然皺紋/);
+ assert.match(prompt,/保留可辨識身份、髮型、衣著、年齡特徵及自然皺紋/);
  assert.match(prompt,/身份保留不等於保留原照片的打光/);
- assert.match(prompt,/先依本次房間的窗戶或燈具決定主要光源方向、色溫、強弱與陰影柔硬度，再在這個房間光線下重新建立臉部、頭髮、衣服、配件及其陰影/);
- assert.match(prompt,/若原照有眼鏡，鏡片與鏡框反射也須服從同一光源/);
- assert.match(prompt,/不要保留原棚拍的正面柔光箱、補光或輪廓光/);
- assert.match(prompt,/不要反過來遷就人物原光/);assert.doesNotMatch(prompt,/請根據人物原有光線/);
- assert.match(prompt,/人物與房間共用色調、白平衡、細節柔和程度、銳利度、雜訊及動態範圍/);
- assert.match(prompt,/不要用人像磨皮或大片模糊掩蓋光影不一致/);
- assert.match(prompt,/明亮原照可保持明亮/);assert.equal(JSON.stringify(source.metadata),before);
+ assert.match(prompt,/先從房間.*選擇可用光，再共同重建人物與房間/);
+ assert.match(prompt,/穿戴配件的反射與陰影也服從同一場景/);
+ assert.match(prompt,/不用棚拍補光、修容輪廓或磨皮美化/);
+ assert.match(prompt,/若仍像肖像貼進房間，回到場景與相機投影重新建立/);assert.doesNotMatch(prompt,/請根據人物原有光線/);
+ assert.match(prompt,/整場景共用相機視角、透視、普通視訊的細節與色彩反應/);
+ assert.match(prompt,/不能用加噪點、全圖壓暗或大片模糊冒充完成/);
+ assert.match(prompt,/明亮場景可以保持明亮/);assert.equal(JSON.stringify(source.metadata),before);
 });
 test('tidy room prompt has ordinary use and individual context without a shared decorated or personal-reference template',()=>{
  const prompt=assetInstructions(source.metadata,'photo-repair');
- assert.match(prompt,/有人日常使用的生活痕跡/);assert.match(prompt,/依房間用途放少量真正會用的物件，位置自然、有輕微個人化與正常使用狀態/);
+ assert.match(prompt,/普通使用狀態/);assert.match(prompt,/依房間用途保留少量真正會用的物件及普通使用狀態/);
  assert.match(prompt,/不要求固定物件、興趣或家具樣式/);assert.match(prompt,/不從任何示範人物推測所有使用者的嗜好/);
  assert.match(prompt,/不要共用套版背景/);assert.match(prompt,/不靠增加雜物製造真實感/);
  assert.doesNotMatch(prompt,/窗光下的動漫工作室|統一長髮|固定眼鏡款式|每人都.*書櫃|每人都.*動漫/);
