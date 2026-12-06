@@ -1,5 +1,7 @@
 # 兩階段三素材、共同取景與說話 v4
 
+本文件為舊 2198 範圍。完整製作的 96 MiB 故障、製作後取景及生圖指令精簡，改見[最新修復紀錄](verification-full-scene-view.md)。原 528 項／addon／UI PASS 不代表完整生成已涵蓋此次案例。
+
 本輪建置 **2198d7a41d4d**，production source `249db37a006316455ab4c27a8675fbff3246b958`，125 份來源。這是本機 Windows 安裝候選與 Mac 雙架構候選；不把技術檢查視為全班自然度、Mac 真機或 Webex 驗收。
 
 ## 1. 現行流程
