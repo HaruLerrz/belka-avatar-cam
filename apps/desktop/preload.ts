@@ -9,7 +9,7 @@ const api:BelkaBridge={
  componentStatus:()=>ipcRenderer.invoke('components:status'),installComponents:mode=>ipcRenderer.invoke('components:install',mode),cancelComponents:()=>ipcRenderer.invoke('components:cancel'),onComponentProgress:listener=>listen('components:progress',listener),
  environment:()=>ipcRenderer.invoke('environment'),clock:()=>ipcRenderer.invoke('clock'),restoreAvatar:()=>ipcRenderer.invoke('avatar:restore'),
  prepareMotion:input=>ipcRenderer.invoke('motion:prepare',input),cancelMotion:()=>ipcRenderer.invoke('motion:cancel'),onMotionProgress:listener=>listen('motion:progress',listener),importMotionPackage:()=>ipcRenderer.invoke('motion:import'),exportMotionPackage:()=>ipcRenderer.invoke('motion:export'),
- saveSourceScene:input=>ipcRenderer.invoke('scene:save',input),getSourceScene:id=>ipcRenderer.invoke('scene:get',id),
+ saveSourceScene:input=>ipcRenderer.invoke('scene:save',input),getSourceScene:id=>ipcRenderer.invoke('scene:get',id),hasCompleteSourceScene:reference=>ipcRenderer.invoke('scene:complete',reference),saveSceneWorkflow:draft=>ipcRenderer.invoke('scene:workflow-save',draft),loadSceneWorkflow:()=>ipcRenderer.invoke('scene:workflow-load'),
  selectPhoto:()=>ipcRenderer.invoke('photo:select'),markPhotoNeedsRepair:(required,sourceSha256,goal,sceneId)=>ipcRenderer.invoke('photo:mark-repair',required,sourceSha256,goal,sceneId),saveCanonical:bytes=>ipcRenderer.invoke('photo:cache',bytes),
  setAvatar:(doc:AvatarDocument)=>ipcRenderer.invoke('avatar:set',doc),startOutput:(settings:OutputSettings)=>ipcRenderer.invoke('output:start',settings),stopOutput:()=>ipcRenderer.invoke('output:stop'),
  action:action=>ipcRenderer.send('action',action),
