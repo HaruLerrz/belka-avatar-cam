@@ -8,7 +8,9 @@ import { verifiedCameraInstaller } from '../../../apps/desktop/camera-installer.
 
 test('installer launch requires the fixed basename, complete size and exact digest', async t => {
   const folder = await mkdtemp(join(tmpdir(), 'belka-installer-validation-'));
-  t.after(() => rm(folder, { recursive: true, force: true }));
+  // Windows can briefly retain the read/scan handle after hashing. Retry only
+  // this freshly owned TEMP fixture; production installer checks stay strict.
+  t.after(() => rm(folder, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 }));
   const payload = Buffer.from('test fixture only, never executed');
   const file = join(folder, 'BelkaAvatarCamCameraSetup.exe');
   const manifest = { protocolVersion: 1, installerName: 'BelkaAvatarCamCameraSetup.exe', installerSha256: createHash('sha256').update(payload).digest('hex'), installerBytes: payload.length };
