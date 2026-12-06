@@ -67,8 +67,11 @@ async function setup(mode='success'):Promise<{root:string;config:MotionPreparati
  const root=await mkdtemp(join(tmpdir(),'belka-motion-worker-test-')),sourceRoot=join(root,'source'),modelsRoot=join(root,'models');
  const scriptPath=join(root,'bank.py'),sourceReceipt=join(root,'source-receipt.json'),modelsReceipt=join(root,'models-receipt.json');
  const files=[...['bank_math.py','neutral_math.py','proof.py','render_core.py'].map(name=>join(root,name)),sourceReceipt,modelsReceipt,join(sourceRoot,'src','live_portrait_wrapper.py'),join(sourceRoot,'src','config','models.yaml'),...models.map(name=>join(modelsRoot,'liveportrait',name))];
- files.push(join(root,'speech-motion-v3.json'));
  for(const file of files){await mkdir(dirname(file),{recursive:true});await writeFile(file,'fixture, not real source/model');}
+ // Lifecycle fake worker never parses or runs the production motion templates.
+ // Keep every current app-bound JSON present; availability must still fail when
+ // one is missing rather than bypassing the production fixed-file gate.
+ for(const name of ['speech-motion-v3.json','speech-motion-v4.json','speech-motion-v4-provenance.json'])await writeFile(join(root,name),JSON.stringify({fixtureOnly:true,noInference:true,kind:name.includes('provenance')?'fixture-provenance':'fixture-lip-template',version:name.includes('v4')?'lp-speaking-phrases-v4':'lp-speaking-motion-v3'}));
  await writeFile(scriptPath,fixture.replace('mode=MODE','mode='+JSON.stringify(mode)));
  return{root,config:{pythonPath,scriptPath,sourceRoot,sourceReceipt,modelsRoot,modelsReceipt,workRoot:join(root,'jobs'),timeoutMs:5000,keepJobFiles:true}};
 }
@@ -193,4 +196,13 @@ test('camera-gaze addon rejects missing or changed head data before creating a j
 test('a full new native bank accepts exactly ten declared files when both direction modes are requested',async t=>{
  const {root,config}=await setup('native-success');t.after(()=>remove(root));await writeFile(join(root,'native_math.py'),'fixture');
  const worker=createMotionPreparation({...config,nativeCamera:true,coreRoot:root,device:'cpu',withLookControl:true,withLookCamera:true});const result=await worker.prepare(input());assert.equal(Buffer.from(result[0]!.bytes).readUInt16LE(result[0]!.bytes.length-14),10);
+});
+
+
+test('native availability requires both v4 template and provenance before creating any job',async t=>{
+ for(const missing of ['speech-motion-v4.json','speech-motion-v4-provenance.json']){
+  const {root,config}=await setup('native-success');t.after(()=>remove(root));await writeFile(join(root,'native_math.py'),'fixture math, no inference');
+  const worker=createMotionPreparation({...config,nativeCamera:true,coreRoot:root,device:'cpu'});assert.deepEqual(await worker.available(),{available:true});
+  await rm(join(root,missing));assert.equal((await worker.available()).available,false);await assert.rejects(worker.prepare(input()),(e:unknown)=>e instanceof MotionPreparationError&&e.code==='unavailable');await assert.rejects(readdir(config.workRoot));
+ }
 });
