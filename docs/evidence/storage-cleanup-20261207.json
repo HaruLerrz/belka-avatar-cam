@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "userDate": "2026-12-07",
+  "status": "PASS",
+  "sourceHeadBeforeDocumentationCommit": "5da6eb33fc36c398f96c8de52cc8d198c880832d",
+  "appBuild": "94b07fb411ad",
+  "scope": "Explicitly confirmed rebuildable development dependencies, caches and derived test outputs; source and latest delivery retained",
+  "deletedFiles": 33058,
+  "deletedLogicalBytes": 6250580730,
+  "lastLinkContentBytes": 6090280112,
+  "projectLogicalBytesBefore": 7753880997,
+  "projectLogicalBytesAfter": 1509319607,
+  "remainingTopLevelBytes": {
+    ".cache": 140284458,
+    "artifacts": 410927044,
+    "local-data": 30022764,
+    "release": 906665601
+  },
+  "releaseFilesUnchanged": 13,
+  "releaseBytesUnchanged": 906665601,
+  "releaseAudit": "PASS, issues=[], stalePackageBytes=0",
+  "protected": "Original and unique private inputs, source, retained provenance/representative evidence and installed application data",
+  "cloudBoundary": "Tracked source/docs verified pushed at start; GitHub Releases and Actions artifacts returned zero. Local release packages and raw/private evidence are not claimed uploaded.",
+  "restorationCost": "Further development/QA/packaging requires restoring dependencies and generated fixtures from preserved source/version pins. Historical NN pixels are not guaranteed bit-identical.",
+  "localDetailedReceipt": "artifacts/local/deep-cleanup-20261207/result.json",
+  "noNNGenerationBuildTestSuiteOrLargeDownloadDuringCleanup": true
+}
