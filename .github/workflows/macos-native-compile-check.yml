@@ -1,0 +1,141 @@
+name: Mac native unsigned compile check
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: 'Exact reviewed 40-character commit SHA; validation only, no installable app'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-native-compile-check
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    # Zero additional budget: do not allocate any hosted runner, even after manual dispatch.
+    if: ${{ false }}
+    name: Compile APIs and protocol (${{ matrix.arch }})
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x64
+    runs-on: ${{ matrix.runner }}
+    env:
+      BELKA_ARCH: ${{ matrix.arch }}
+      EXPECTED_SOURCE_SHA: ${{ inputs.source_sha }}
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - name: Check out the explicitly reviewed commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.source_sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Use pinned developer Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+
+      - name: Bind source, runner and validation scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import { mkdirSync, writeFileSync } from 'node:fs';
+          import { execFileSync } from 'node:child_process';
+          const sha = process.env.EXPECTED_SOURCE_SHA;
+          if (!/^[0-9a-f]{40}$/.test(sha ?? '')) throw new Error('source_sha must be an exact lowercase commit SHA');
+          const actual = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+          if (actual !== sha) throw new Error('Checkout does not match the approved source SHA');
+          const folder = `artifacts/local/macos-compile-check/${process.env.BELKA_ARCH}`;
+          mkdirSync(folder, { recursive: true });
+          const record = {
+            sourceSHA: actual, arch: process.env.BELKA_ARCH, node: process.version,
+            imageOS: process.env.ImageOS, imageVersion: process.env.ImageVersion,
+            macOS: execFileSync('sw_vers', [], { encoding: 'utf8' }).trim(),
+            xcode: execFileSync('xcodebuild', ['-version'], { encoding: 'utf8' }).trim(),
+            purpose: 'UNSIGNED_API_VALIDATION_ONLY', unshippable: true,
+            signing: 'NOT_RUN', activation: 'NOT_RUN', appLaunch: 'NOT_RUN', Webex: 'NOT_RUN'
+          };
+          writeFileSync(`${folder}/runner-and-scope.json`, JSON.stringify(record, null, 2));
+          console.log(JSON.stringify(record));
+          NODE
+
+      - name: Fetch only the pinned official Electron headers
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import hashlib, io, pathlib, tarfile, urllib.request
+          url = 'https://artifacts.electronjs.org/headers/dist/v45.6.1/node-v45.6.1-headers.tar.gz'
+          expected = 'd8770b151d5c252ba2808c19cca3caefc38e862df02bfba6b0b187e932127989'
+          with urllib.request.urlopen(url, timeout=30) as response:
+              data = response.read(350613)
+          if len(data) != 350612 or hashlib.sha256(data).hexdigest() != expected:
+              raise ValueError('Official Electron 45.6.1 header archive integrity mismatch')
+          folder = pathlib.Path('.cache/mac-compile-check/electron-45.6.1/include/node')
+          folder.mkdir(parents=True, exist_ok=False)
+          wanted = {'config.gypi', 'js_native_api.h', 'js_native_api_types.h', 'node_api.h', 'node_api_types.h', 'node_version.h'}
+          found = set()
+          with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as archive:
+              for member in archive.getmembers():
+                  prefix = 'node_headers/include/node/'
+                  if not member.name.startswith(prefix):
+                      continue
+                  name = member.name[len(prefix):]
+                  if name not in wanted:
+                      continue
+                  if not member.isfile() or name in found or member.size > 1024 * 1024:
+                      raise ValueError('Unexpected header archive entry')
+                  with archive.extractfile(member) as source:
+                      (folder / name).write_bytes(source.read())
+                  found.add(name)
+          if found != wanted:
+              raise ValueError('Pinned header archive is incomplete')
+          print('Verified official header archive SHA-256:', expected)
+          PY
+          node tools/build-native-macos.mjs --verify-headers --headers .cache/mac-compile-check/electron-45.6.1/include/node
+
+      - name: Check mode boundaries and protocol fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check tools/build-native-macos.mjs
+          python3 -B native/macos/tests/test_static.py
+          BELKA_TEST_HEADERS="$PWD/.cache/mac-compile-check/electron-45.6.1/include/node" python3 -B native/macos/tests/test_validation_mode.py
+
+      - name: Compile unsigned camera APIs and run Foundation-only protocol tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tools/build-native-macos.mjs --validate-api \
+            --arch "$BELKA_ARCH" \
+            --headers .cache/mac-compile-check/electron-45.6.1/include/node \
+            --out "build/native-macos-validation-$BELKA_ARCH" \
+            --build-version "$GITHUB_RUN_NUMBER" \
+            2>&1 | tee "artifacts/local/macos-compile-check/$BELKA_ARCH/compile.log"
+
+      - name: Retain evidence only for one day
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: macos-native-compile-evidence-${{ matrix.arch }}-${{ github.run_id }}
+          path: |
+            artifacts/local/macos-compile-check/${{ matrix.arch }}/
+            build/native-macos-validation-${{ matrix.arch }}/BUILD-RECEIPT-*.json
+          retention-days: 1
+          compression-level: 6
+          if-no-files-found: warn
+          include-hidden-files: false

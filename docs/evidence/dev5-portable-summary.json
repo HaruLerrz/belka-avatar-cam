@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "d9141a5f53b4751f88b2c474b53be71909eb5667",
+  "file": "Belka-Avatar-Cam-0.1.0-dev.5-20261205T025825Z-win32-x64-Portable.exe",
+  "bytes": 195100819,
+  "sha256": "8359efbf314b1821215ea5e5e28ff12836cb658e779b446d2343634b27cdff64",
+  "portable": true,
+  "dataDirectory": "data",
+  "defaultCreatesShortcuts": false,
+  "registersApplicationUninstaller": false,
+  "appExpandedBytes": 433346372,
+  "firstUseDownloadBytes": 789711373,
+  "releaseBytes": 195104337,
+  "checks": {
+    "node": 153,
+    "sfx": 29,
+    "fullExtractionFiles": 318,
+    "actualPortableStartMoveIsolation": 32,
+    "actualPhotoProduct": 14,
+    "uiMock": 45,
+    "nativeLifecycleMock": 25,
+    "nativeAclMock": 11
+  },
+  "actualNativeInstallUninstallTested": false,
+  "macPackageAvailable": false,
+  "paidCiDispatched": false,
+  "reference": "verification-dev5-portable.md"
+}

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' blob:; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Belka Avatar Cam</title>
+<link rel="stylesheet" href="/style.css">
+
+<script type="module" src="/renderer.js"></script>
+</head>
+<body>
+<main id="app">
+<header>
+  <div>
+    <p class="eyebrow">BELKA AVATAR CAM</p>
+    <h1>從一張照片開始。</h1>
+    <p class="muted">選照片，依畫面指引完成準備，再開鏡頭。</p>
+  </div>
+  <div class="build-badges"><span id="platform" class="badge">正在檢查環境</span><span id="build-version" class="badge">正在讀取版本</span></div>
+</header>
+<details class="panel" id="component-setup">
+  <summary id="component-summary">第一次製作動態需要的本機 AI 元件</summary>
+  <p id="component-plan">正在計算下載量與所需空間…</p>
+  <div class="acceleration-settings"><label for="acceleration-mode">人物動態的運算方式</label><select id="acceleration-mode" disabled><option value="light">輕量模式（建議，支援多種顯示卡）</option><option value="cuda">原版 · NVIDIA 顯示卡加速（容量較大）</option><option value="cpu">原版 · CPU（較慢）</option></select><p id="acceleration-status" class="muted">正在檢查可用的加速裝置…</p></div>
+  <p class="muted">使用現成模型，不會訓練你的照片。這裡列出目前選擇的元件、下載量與空間需求，確認後才開始安裝。</p>
+  <div id="component-progress-slot" class="progress-slot"></div>
+  <div class="button-row"><button id="install-components" disabled>下載並安裝本機 AI 元件</button><button id="check-components">重新檢查</button></div>
+  <p id="component-status" role="status" aria-live="polite">正在檢查這台電腦的元件…</p>
+</details>
+<details class="panel storage-panel" id="storage-settings">
+  <summary id="storage-summary">資料位置與移除</summary>
+  <p id="storage-description" class="muted">正在確認程式與資料位置…</p>
+  <dl class="storage-paths"><dt>程式資料夾</dt><dd id="app-folder"></dd><dt>模型、照片與設定</dt><dd id="data-folder"></dd></dl>
+  <div class="button-row"><button id="open-app-folder" disabled>開啟程式資料夾</button><button id="open-data-folder" disabled>開啟資料資料夾</button></div>
+  <p id="camera-removal-note" class="muted">不再使用時，先用下方按鈕移除 Windows 的鏡頭元件，再關閉程式、刪除整個程式資料夾。程式內的照片與模型也會一起刪除。</p>
+  <div class="button-row"><button id="manage-camera" disabled>管理／移除系統鏡頭</button></div>
+  <p id="storage-status" role="status" aria-live="polite"></p>
+  <div id="component-storage" class="component-storage" hidden>
+    <h3>釋放原版製作元件</h3>
+    <p class="muted">可移除原版 CPU／NVIDIA 元件，保留已做好的人物。下次使用原版製作需重新下載；輕量元件包會保留。</p>
+    <p id="component-storage-size" class="muted"></p>
+    <p id="component-release-note" class="muted">先完成目前照片的人物動態，再釋放製作元件。</p>
+    <div class="button-row"><button id="release-unused-components" disabled>釋放未選用的原版元件</button><button id="release-all-components" disabled>釋放全部原版元件</button></div>
+    <p id="component-storage-status" role="status" aria-live="polite"></p>
+  </div>
+
+</details>
+<ol class="workflow-path" aria-label="使用步驟">
+  <li id="scene-step"><span class="step-number" aria-hidden="true">1</span>確認完整場景</li>
+  <li id="layers-step"><span class="step-number" aria-hidden="true">2</span>拆出人物與房間</li>
+  <li id="motion-step"><span class="step-number" aria-hidden="true">3</span>製作人物、取景與輸出</li>
+</ol>
+<section class="panel photo-panel">
+  <div class="photo-row">
+    <div>
+      <h2 id="photo-name">先選一張你的照片</h2>
+      <p id="preparation" class="muted" role="status" aria-live="polite">先選原照片，依序取得完整場景、透明人物與無人房間。指令與附件都由程式備妥。</p>
+    </div>
+    <div class="button-row">
+      <button id="select-photo" class="primary">選擇照片</button>
+      <button id="retry-preparation" hidden>再試一次</button>
+      <button id="cancel-scene-workflow" hidden>取消，回到原人物</button>
+      <button id="adjust-framing" hidden>調整鏡頭取景</button>
+      <button id="optional-ai-repair" hidden>讓 AI 重整鏡頭畫面</button>
+
+    </div>
+  </div>
+  <p id="photo-workflow-step" class="workflow-status" role="status" aria-live="polite">第一步：選擇照片，先準備完整鏡頭場景。</p>
+  <div id="photo-progress-slot" class="progress-slot">
+   <div id="preparation-progress" class="preparation-progress" role="status" aria-live="polite" hidden>
+    <div class="progress-heading"><strong id="progress-title">正在處理</strong><span id="progress-percent"></span></div>
+    <progress id="preparation-meter" max="100" aria-label="目前處理進度"></progress>
+    <p id="progress-eta" class="progress-eta">正在估算剩餘時間</p><p id="progress-detail" class="muted"></p>
+    <div class="progress-actions"><button id="cancel-components" hidden>取消安裝</button><button id="cancel-preparation" hidden>取消準備</button></div>
+   </div>
+  </div>
+  <div class="photo-workspace"><div class="photo-preview-column">
+  <div class="preview">
+    <canvas id="preview" class="preview-mirrored" width="1280" height="720" aria-label="照片與人物動態預覽"></canvas>
+    <div id="empty-state">
+      <span class="frame-icon" aria-hidden="true">＋</span>
+      <p>選好照片，就會顯示在這裡</p>
+      <p class="muted">側面或去背照也可以先選；接著由完整場景開始，分兩階段準備三張圖。</p>
+    </div>
+    <span class="preview-badge" id="preview-label" hidden>鏡像預覽 · 1280 × 720 · 6 FPS · 輕量成像噪點</span>
+  </div>
+  <div id="local-preparation" class="local-preparation" hidden>
+    <h2>製作這張照片的人物動態</h2>
+    <p id="motion-device-note">正在檢查適合這台電腦的運算方式。</p><button id="change-acceleration" class="secondary">更換運算方式</button>
+    <p class="muted">完成後會保存結果；之後上課直接播放，不必每次重做。處理時可取消。</p>
+    <p id="motion-install-status" role="status" aria-live="polite"></p><button id="prepare-motion" class="primary" disabled>製作人物動態</button><div id="motion-progress-slot" class="progress-slot"></div>
+  </div>
+  <div id="foreground-upgrade-card" class="local-preparation" hidden>
+    <h2>更新既有人物</h2>
+    <p class="muted">這份人物使用較早的臉部混合方式。沿用已保存的完整場景、透明人物、房間與已安裝元件，重新製作動態；不需要重新生圖、下載模型或對齊。完成前原人物仍保留。</p>
+    <button id="upgrade-foreground" class="primary" disabled>更新人物，修正殘影</button>
+    <p id="foreground-upgrade-status" role="status" aria-live="polite"></p><div id="foreground-upgrade-progress-slot" class="progress-slot"></div>
+  </div>
+  <p id="required-assets-status" class="muted" role="status">每個人物都需要：完整場景、透明人物、無人房間。</p>
+  <details id="body-layer-preview" class="body-layer-preview" open hidden><summary>三張必備素材</summary><p class="muted">完整場景用來確認機位與構圖；人物和房間由同一張圖拆出，使用同一取景。椅子與桌子留在房間。</p><div class="body-layer-pair required-assets"><figure><canvas id="approved-scene-preview" width="640" height="360"></canvas><figcaption>1. 已確認完整場景</figcaption></figure><figure><canvas id="body-person-preview" width="640" height="360"></canvas><figcaption>2. 透明人物（不含椅桌）</figcaption></figure><figure><canvas id="body-background-preview" width="640" height="360"></canvas><figcaption>3. 無人房間（保留椅桌）</figcaption></figure></div></details>
+  <div class="preview-tools">
+    <p id="quality-note" class="muted">人物準備好後，先確認表情、眼睛與動作，再開始輸出。預覽為鏡像，鏡頭輸出維持原方向。</p>
+    <button id="pause-preview" disabled>暫停預覽</button>
+  </div>
+  </div>
+  <div id="photo-repair-card" class="repair-card" hidden>
+    <h2 id="ai-card-heading">讓自己的 AI 協助準備照片</h2>
+    <p id="repair-reason"></p>
+    <p id="ai-step-help" class="muted">把下方指令和附件交給你平常使用的 AI，取得結果後回到這裡匯入。程式會整理好需要的資料。</p>
+    <details class="ai-prompt-details"><summary>查看已整理的 AI 指令</summary><label class="ai-instructions-label" for="ai-instructions">給 AI 的指令
+      <textarea id="ai-instructions" rows="6" readonly spellcheck="false" aria-describedby="ai-step-help" placeholder="程式整理完成後，指令會顯示在這裡。"></textarea>
+    </label></details>
+    <div class="ai-workflow-actions">
+      <div>
+        <button id="copy-instructions" class="primary" disabled>1. 複製 AI 指令</button>
+        <button id="copy-person-instructions" disabled hidden>複製人物去背指令</button>
+        <button id="copy-room-instructions" disabled hidden>複製空房間指令</button>
+        <p id="ai-copy-help" class="muted">貼到自己的 AI 對話中。</p>
+      </div>
+      <div>
+        <button id="export-package" disabled>2. 儲存參考照片</button>
+        <p class="muted">直接把這張 PNG 附給 AI，不必解壓縮。</p>
+      </div>
+      <div>
+        <button id="import-package" disabled>3. 匯入 AI 結果</button>
+        <p id="ai-import-help" class="muted">程式檢查後會接著準備預覽。</p>
+      </div>
+    </div>
+    <button id="confirm-existing-scene" class="secondary" aria-describedby="confirm-existing-scene-help" disabled hidden>這張已是完整場景，直接確認</button>
+    <p id="confirm-existing-scene-help" class="muted" hidden></p>
+    <div id="drop-zone" tabindex="0" role="button" aria-label="選取或拖入 AI 回傳的結果">也可以把 AI 回傳的結果檔案拖到這裡</div>
+    <p id="asset-status" role="status" aria-live="polite"></p>
+    <p id="repair-status" role="status" aria-live="polite"></p>
+    <button id="prepare-repair" disabled hidden>準備 AI 附件與指令</button>
+    <details id="asset-help" class="ai-help">
+      <summary>查看 AI 操作步驟</summary>
+      <ol>
+        <li>複製指令，儲存附件，將兩者交給自己的 AI。</li>
+        <li>下載 AI 回傳的完整結果，保留原本的檔案組合。</li>
+        <li>按「匯入 AI 結果」或直接拖入檔案；程式會檢查並接著處理。</li>
+      </ol>
+    </details>
+  </div>
+  </div>
+</section>
+<section class="panel output-panel">
+  <div>
+    <h2>確認預覽，開始輸出</h2>
+    <p id="output-status" role="status" aria-live="polite">人物準備完成後，就可以開始。</p>
+    <p id="webex-note" class="muted">開始後，在 Webex 的攝影機設定選擇名稱以「Belka Avatar Cam」開頭的鏡頭。</p>
+  </div>
+  <button id="output" class="primary" disabled>開始輸出</button>
+</section>
+<section class="panel">
+  <h2>動作與說話嘴型</h2>
+  <div class="button-row"><button id="open-controller">開啟小控制窗</button><button id="prepare-directions" hidden>補上上下與斜向控制</button><button id="prepare-camera-gaze" hidden>準備視線切換</button><button id="prepare-body" hidden>準備穩定身體</button></div>
+  <p class="muted">小控制窗可置頂，用滑鼠或方向鍵調整視線。啟用全域快捷鍵後，Ctrl／⌘ + Alt + 0 可開關小窗。</p>
+  <p id="body-status" role="status" aria-live="polite"></p><div id="body-progress-slot" class="progress-slot"></div>
+  <p id="direction-status" role="status" aria-live="polite"></p><div id="direction-progress-slot" class="progress-slot"></div>
+  <div class="settings-grid"><label>人物表情<select id="expression-level" disabled><option id="expression-relax" value="3" disabled>嘴角放鬆（減少笑意）</option><option value="0" selected>原照</option><option value="1">嘴角稍揚</option><option value="2">微笑</option></select></label><button id="prepare-expression" hidden>準備完整表情動作（一次）</button></div>
+  <p id="expression-status" class="muted" role="status">選好表情後，準備一次完整動作；轉頭、眨眼與說話都會沿用。</p><div id="expression-progress-slot" class="progress-slot"></div>
+  <div id="actions" class="actions">
+    <button data-action="nod" disabled>點頭 <kbd>1</kbd></button>
+    <button data-action="look-left" disabled>向左看（你的左側） <kbd>2</kbd></button>
+    <button data-action="look-right" disabled>向右看（你的右側） <kbd>3</kbd></button>
+    <button data-action="neutral" disabled>回到待機 <kbd>4</kbd></button>
+    <button id="talk-action" data-action="talk" aria-pressed="false" disabled><span id="talk-label">開始說話</span> <kbd>5</kbd></button>
+  </div>
+  <button id="prepare-speaking" hidden>更新多種說話嘴型</button><p id="speech-update-status" role="status" aria-live="polite"></p><div id="speaking-progress-slot" class="progress-slot"></div>
+  <p id="speaking-status" class="muted" role="status">說話嘴型採手動切換，沒有聲音同步；再按一次或按 4 可停止。</p>
+  <p class="muted">在這個視窗按 1–5 即可操作；切到會議視窗後，使用下方「在其他視窗中操作」的組合鍵。</p>
+</section>
+<details class="panel" id="backup-restore">
+  <summary>備份與還原</summary>
+  <p class="muted">人物準備好後，可以儲存一份備份，之後還原使用。第一次使用請從上方「選擇照片」開始。</p>
+  <div class="button-row">
+    <button id="export-motion" disabled>儲存人物備份</button>
+    <button id="import-motion">還原人物備份</button>
+  </div>
+</details>
+<details class="panel">
+  <summary>畫質與畫面更新速度</summary>
+  <div class="settings-grid">
+    <label>畫質<select id="quality"><option value="economy">節省資源 · 320 × 180 · 4–8 FPS</option><option value="standard">標準輸出 · 640 × 360 · 6–11 FPS</option><option value="clear" selected>原生 720p · 4–8 FPS</option></select></label>
+    <label>鏡頭質感<select id="camera-texture"><option value="off">關閉 · 原畫面</option><option value="webcam" selected>舊筆電鏡頭 · 柔化、彩噪與壓縮感</option><option value="standard">輕微 · 數位雜訊</option><option value="strong">較強 · 更明顯的鏡頭顆粒</option></select></label>
+    <label>影像緩衝<select id="buffer"><option value="0">關閉 · 0 ms</option><option value="100">100 ms</option><option value="200">200 ms</option></select></label>
+    <label>畫面更新率下限（FPS）<input id="fps-min" type="number" min="4" max="24" value="4"></label>
+    <label>畫面更新率上限（FPS）<input id="fps-max" type="number" min="4" max="24" value="8"></label>
+  </div>
+  <label class="check"><input id="natural-blink" type="checkbox" checked>自然眨眼</label>
+  <label class="check"><input id="signal-artifacts" type="checkbox">訊號不穩 · 偶爾短暫卡格與局部壞圖</label>
+  <p id="preferences-status" class="muted" role="status">偏好會自動儲存在資料資料夾，重開後沿用。</p>
+  <p class="muted">訊號不穩為可選的視覺效果，預設關閉；不會改動網路連線。</p>
+  <p class="muted">每次開始時，會在範圍內獨立選取更新速度。預設為每秒更新 4–8 次；調低更新率時，動作速度維持一致。</p>
+</details>
+<details class="panel">
+  <summary>在其他視窗中操作</summary>
+  <label class="check"><input id="global-enabled" type="checkbox" checked>切到會議視窗也能控制動作</label>
+  <p id="shortcut-help" class="muted"></p>
+  <div class="settings-grid" id="shortcut-settings"></div>
+  <button id="save-shortcuts">套用組合鍵</button>
+  <p id="shortcut-status" role="status" aria-live="polite"></p>
+</details>
+<details class="panel" id="setup">
+  <summary>第一次設定與鏡頭問題</summary>
+  <div id="native-setup-guide"><ol><li>按下方按鈕，安裝或啟用 Belka 鏡頭元件。</li><li>依 Windows 的系統提示完成授權，再按「重新檢查」。</li><li>開始輸出後，在 Webex 的攝影機設定選擇名稱以「Belka Avatar Cam」開頭的鏡頭。</li></ol><p class="muted">首次安裝或啟用需要你在系統提示中允許。完成後即可在會議軟體中選擇這個鏡頭。</p></div>
+  <div id="mac-setup-guide" hidden>
+    <h2>Mac 第一次設定：官方 OBS 鏡頭</h2>
+    <p>這個 Mac 版本借用官方 OBS 的相機延伸功能。第一次需要本人開啟一次 OBS 與允許系統提示；日常由 Belka 傳送照片動態，不需保持 OBS 開著。</p>
+    <ol class="mac-setup-steps">
+      <li><strong>安裝官方 OBS。</strong>按下方下載按鈕，核對完成後開啟安裝映像，將 OBS 拖入「應用程式」。</li>
+      <li><strong>開啟一次 OBS。</strong>按 <span lang="en">Start Virtual Camera</span>，再按 <span lang="en">Stop Virtual Camera</span>，最後由你關閉 OBS；不需新增場景。若跳出系統阻擋提示，先完成下一步，再重開 OBS 完成開始／停止。</li>
+      <li><strong>由本人允許相機延伸功能。</strong><span id="mac-approval-location">macOS 13／14：隱私權與安全性 → 安全性；macOS 15 起：一般 → 登入項目與延伸功能 → 相機延伸功能，允許 OBS。</span>程式不會代你按允許。</li>
+      <li><strong>回來按「重新檢查」。</strong>前置設定完成後，按「開始輸出」，再到 Webex 選 <span lang="en">OBS Virtual Camera</span> 並確認個人預覽。</li>
+    </ol>
+    <p class="muted">首次開啟 OBS 會沿用它原有的設定，可能啟動其中的實體攝影機或麥克風來源；請本人先確認或停用那些來源。Belka 日常照片輸出不需要實體鏡頭或麥克風，也不會替你關閉既有 OBS 程序。</p>
+    <p class="muted">本 Mac 候選版尚未公證，Gatekeeper 可能阻止開啟；程式不會繞過系統安全設定。官方 OBS 的簽章會另行核對。</p>
+    <div id="mac-obs-download" class="mac-obs-download" hidden><label for="mac-obs-meter">官方 OBS 安裝檔下載</label><progress id="mac-obs-meter" max="1"></progress><p id="mac-obs-download-detail" class="muted"></p></div>
+    <div class="button-row"><button id="mac-open-settings">開啟系統設定</button><button id="mac-cancel-setup" hidden>取消 OBS 下載</button></div>
+  </div>
+  <p id="setup-status" role="status" aria-live="polite">正在檢查 Belka 鏡頭元件…</p>
+  <div class="button-row"><button id="launch-setup" disabled>安裝鏡頭元件</button><button id="check-setup">重新檢查</button></div>
+  <p id="mac-host-caution" class="muted" hidden>開啟 OBS 會沿用它既有的場景與來源，可能啟動實體攝影機或麥克風；請本人先確認或停用那些來源。Belka 不會自動開啟 OBS、修改它的設定或替你關閉既有程序。</p>
+  <p class="muted">開始輸出後，仍請本人在 Webex 個人預覽確認畫面；組織或網站政策可能限制鏡頭。</p>
+</details>
+<details class="panel">
+  <summary>診斷資訊</summary>
+  <div id="mac-camera-details" hidden><h3>Mac 本機輸出檢查</h3><ul id="mac-camera-evidence" class="mac-camera-evidence" aria-label="本機輸出與接收端驗證狀態" aria-live="polite"></ul></div>
+  <pre id="diagnostics">正在檢查…</pre>
+  <ul id="warnings"></ul>
+  <p class="muted">「正在輸出」代表本機送幀成功。請在 Webex 個人預覽確認收到畫面。</p>
+</details>
+<footer>照片與人物素材預設儲存在本機。交給自己的 AI 前，會先由你儲存附件。</footer>
+</main>
+<dialog id="scene-framing" class="scene-framing" aria-labelledby="framing-heading"><div class="framing-heading"><div><h2 id="framing-heading">調整鏡頭取景</h2><p id="framing-description">人物做好後再調整取景，完整原素材會保留。</p></div><button id="framing-cancel" aria-label="取消取景調整">取消</button></div><div class="framing-panes"><figure><figcaption>完整場景（鏡像顯示）</figcaption><canvas id="framing-source" class="framing-source" tabindex="0" aria-label="取景框，拖曳或按方向鍵移動，加減鍵縮放"></canvas></figure><figure><figcaption>實際輸出範圍（取景預覽）</figcaption><canvas id="framing-output" width="640" height="360"></canvas></figure></div><div id="framing-controls" class="framing-controls"><label for="framing-zoom">取景大小 <output id="framing-zoom-value">1.00×</output></label><input id="framing-zoom" type="range" min="1" max="3" step="0.01" value="1"><button id="framing-reset">顯示最寬範圍</button></div><p id="framing-note" class="muted">方向鍵可微調，按住 Shift 可加快。取景會同時作用於人物與房間。</p><p id="framing-status" role="status" aria-live="polite"></p><div class="framing-actions"><button id="framing-expand">空間不夠，讓 AI 補大場景</button><button id="framing-apply" class="primary">套用取景</button></div><p class="muted">完整素材先製作人物，完成後才調整取景；調整不需重新製作。已安裝模型可沿用。取景只能使用原圖範圍；廣角透視與額外空間會由 AI 在完整場景一起準備。</p></dialog>
+</body>
+</html>

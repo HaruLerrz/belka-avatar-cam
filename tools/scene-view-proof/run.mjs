@@ -1,0 +1,18 @@
+/** Private source-bundled UI proof. No product main/preload, ML, OS keys or media. */
+import fs from 'node:fs/promises';import path from 'node:path';import os from 'node:os';import {spawn} from 'node:child_process';import {createRequire} from 'node:module';import {fileURLToPath} from 'node:url';
+const require=createRequire(import.meta.url),root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+if(!['--check','--execute'].includes(process.argv[2])||process.argv.length!==3)throw Error('Use --check or --execute');
+for(const name of ['main.cjs','browser.js']){const result=await new Promise((resolve,reject)=>{const p=spawn(process.execPath,['--check',path.join(root,'tools/scene-view-proof',name)],{windowsHide:true,stdio:'inherit'});p.once('error',reject);p.once('exit',resolve);});if(result!==0)throw Error('Syntax check failed '+name);}
+if(process.argv[2]==='--check'){console.log('Full-scene canvas smoke syntax PASS; no app started.');process.exit(0);}
+const parent=path.join(root,'artifacts/local/scene-view-proof');await fs.mkdir(parent,{recursive:true});const out=await fs.mkdtemp(path.join(parent,new Date().toISOString().replace(/[:.]/g,'-')+'-'));
+const tmp=await fs.realpath(os.tmpdir()),profile=await fs.mkdtemp(path.join(tmp,'BelkaSceneViewProof-'));
+const env=Object.fromEntries(Object.entries(process.env).filter(([k])=>!['ELECTRON_RUN_AS_NODE','NODE_OPTIONS'].includes(k)));
+const child=spawn(require('electron'),[path.join(root,'tools/scene-view-proof/main.cjs'),out,profile],{cwd:root,windowsHide:true,env,stdio:['ignore','pipe','pipe']});let used=0,stdout='',stderr='',timedOut=false;
+for(const [stream,key] of [[child.stdout,'stdout'],[child.stderr,'stderr']])stream.on('data',b=>{used+=b.length;if(used>4*1024*1024){child.kill();return;}if(key==='stdout')stdout+=b.toString('utf8');else stderr+=b.toString('utf8');});
+const timer=setTimeout(()=>{timedOut=true;child.kill();},120000),code=await new Promise(resolve=>{child.once('error',()=>resolve(-1));child.once('exit',resolve);});clearTimeout(timer);
+await fs.writeFile(path.join(out,'stdout.txt'),stdout);await fs.writeFile(path.join(out,'stderr.txt'),stderr);
+let cleanup={status:'RETAINED'};try{const real=await fs.realpath(profile);if(path.dirname(real).toLowerCase()!==tmp.toLowerCase()||real.toLowerCase()!==profile.toLowerCase()||!/^BelkaSceneViewProof-[A-Za-z0-9]+$/.test(path.basename(real)))throw Error('Profile scope');
+const dirs=[real],owned=[];let bytes=0;while(dirs.length){const d=dirs.pop(),s=await fs.lstat(d);if(s.isSymbolicLink())throw Error('Reparse profile');owned.push([d,true]);for(const n of await fs.readdir(d)){const p=path.join(d,n),v=await fs.lstat(p);if(v.isSymbolicLink()||owned.length>4000)throw Error('Profile inventory');if(v.isDirectory())dirs.push(p);else if(v.isFile()){bytes+=v.size;if(bytes>64*1024*1024)throw Error('Profile bound');owned.push([p,false]);}else throw Error('Profile special');}}
+for(const [p,isDir]of owned.filter(v=>!v[1]))await fs.unlink(p);for(const[p]of owned.filter(v=>v[1]).sort((a,b)=>b[0].length-a[0].length))await fs.rmdir(p);cleanup={status:'PASS',bytes,entries:owned.length};}catch(e){cleanup={status:'RETAINED',reason:String(e)};}
+let status='MISSING';try{status=JSON.parse(await fs.readFile(path.join(out,'evidence.json'),'utf8')).status;}catch{}
+await fs.writeFile(path.join(out,'launcher.json'),JSON.stringify({code,timedOut,cleanup,status},null,2)+'\n');console.log(JSON.stringify({status:code===0&&status==='PASS'&&!timedOut&&cleanup.status==='PASS'?'PASS':'FAIL',out,code,timedOut,cleanup}));process.exitCode=code===0&&status==='PASS'&&!timedOut&&cleanup.status==='PASS'?0:1;

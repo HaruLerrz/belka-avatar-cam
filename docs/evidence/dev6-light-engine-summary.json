@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "kind": "dev6-light-engine-verification-summary",
+  "createdUtc": "2026-12-05T14:02:45.896197+00:00",
+  "build": {
+    "schemaVersion": 1,
+    "version": "0.1.0-dev.6",
+    "buildHash": "de358f06474d",
+    "sourceFingerprint": "de358f06474dd768ca0a0829b2bfa73b616bd30a36f252f338e1c84dd3eba3ce",
+    "sourceRevision": "16c2dc953051732a2940cd96f3a17b4cb96dc0cd",
+    "productionFiles": 102
+  },
+  "productionHashes": {
+    "main.cjs": "54a02e3a850b3faec79f1d0cabed8f7c321d39cf9688476074bf961f6d0a29fd",
+    "renderer/renderer.js": "707b8e7aa4bd80f43c7589f36fc1b4d71eb34a3e8b348a55cfdd2af5e69c8e6e",
+    "native-motion/native_worker.py": "2d650a6388d688f0ca139d461b91eb100697f4b44cc639fe07efcef9cd523999",
+    "light-motion/light_renderer.py": "0e80c0787b48c4680b0a65b7776793c1566aa8b04a422b4f3795dee821adb325"
+  },
+  "files": [
+    {
+      "target": "win32-x64",
+      "kind": "desktop-setup",
+      "file": "Belka-Avatar-Cam-0.1.0-dev.6-de358f06474d-SetupUI1-win32-x64-Setup.exe",
+      "bytes": 197789299,
+      "sha256": "30693ef796c367add7508a7af38ceb66cdda660d04cffa379dfb332286c6d4bf",
+      "installerUiRevision": "1"
+    },
+    {
+      "target": "darwin-arm64",
+      "kind": "desktop-candidate",
+      "file": "belka-avatar-cam-0.1.0-dev.6-de358f06474d-macOS-Apple-arm64-candidate.zip",
+      "bytes": 159914669,
+      "sha256": "fcc7047a14b61dfac369f2cd08684cc6e586059ee7df820414115c354cb9fc35"
+    },
+    {
+      "target": "darwin-x64",
+      "kind": "desktop-candidate",
+      "file": "belka-avatar-cam-0.1.0-dev.6-de358f06474d-macOS-Intel-x64-candidate.zip",
+      "bytes": 164370363,
+      "sha256": "9ec545a293d3ecf93964c41d41bc51e4f908eadd6986d36e654af316c5723f06"
+    },
+    {
+      "target": "win32-x64",
+      "kind": "optional-light-components",
+      "file": "Belka-Light-win32-x64-onnx-v1-8d95d0d36c26.zip",
+      "bytes": 381790103,
+      "sha256": "2fb27d701b634da979dc174d97f6a1b5f7ab5a9718770e581f0f7812028fb338",
+      "expandedBytes": 580705648,
+      "peakDiskBytes": 1029604615
+    }
+  ],
+  "tests": {
+    "node": {
+      "pass": 349,
+      "fail": 0,
+      "skip": 0
+    },
+    "nativeWorkerTiny": 14,
+    "lightRendererTiny": 10,
+    "lightInstallerTiny": 19,
+    "lightPackageBuilderTiny": 5,
+    "realProofGuardsTiny": 9,
+    "typeScript": "PASS",
+    "productionBuild": "PASS",
+    "hiddenRenderer": {
+      "pass": 77,
+      "actual720pSamples": 33,
+      "mockBridge": true,
+      "productMain": false,
+      "screenshotsViewed": 2,
+      "scope": "Isolated existing settings cards; no full-page visual acceptance"
+    }
+  },
+  "realLightInstallation": {
+    "status": "PASS",
+    "installSeconds": 82.1024452,
+    "inferenceSeconds": 83.4915208,
+    "workerSeconds": 82.48372260000906,
+    "neuralCalls": 99,
+    "resourceCells": 108,
+    "onnxruntime": "1.24.4",
+    "actualDevice": "DirectML",
+    "hardware": "NVIDIA GeForce RTX 2080 Super with Max-Q Design",
+    "CPUNodeFallbackAllowed": true,
+    "TorchImported": false,
+    "InsightFaceImported": false,
+    "landmark203ModelLoaded": false,
+    "decodedBytes": 76740288,
+    "motionZipBytes": 18477161,
+    "motionZipSha256": "a20a0c4a421461edc36010556e956358e2f3f18e7171b1c493207dd3468f23b5",
+    "strictPngParser": "PASS",
+    "cleanup": {
+      "status": "PASS",
+      "removedBytes": 622897097,
+      "files": 2793,
+      "directories": 308,
+      "guardRemaining": false
+    },
+    "privateEvidence": "artifacts/local/light-real-package-proof/2026-12-05T13-52-02-952Z-aeb68f8d/evidence.json"
+  },
+  "packageValidation": {
+    "windows": {
+      "files": 327,
+      "expandedBytes": 439684384,
+      "archiveEverySHA256": "PASS",
+      "noGuiInstallerVerifier": "PASS",
+      "applicationExecuted": false
+    },
+    "macOS": {
+      "perTargetEntries": 383,
+      "perTargetRelativeSymlinks": 14,
+      "CRCAndEverySHA256": "PASS",
+      "MachOAndMode": "PASS",
+      "realOSExecution": "NOT_RUN"
+    }
+  },
+  "releaseCleanup": {
+    "removedOldAndIntermediateBytes": 718284251,
+    "removedUniqueBytes": 718284251,
+    "largeBackupCopiesRetained": false,
+    "privateEvidence": "artifacts/local/release-de358-retirement/20261205T140030Z/evidence.json"
+  },
+  "acceptance": {
+    "naturalness": "PENDING user review",
+    "windowsNewBuildCameraWebex": "NOT_RUN",
+    "macOSFinderGatekeeperInferenceCMIOWebex": "NOT_RUN",
+    "amdIntelFullInference": "NOT_RUN",
+    "completeCrossPlatformDelivery": false
+  },
+  "costAndPrivacy": {
+    "newHostedJobs": 0,
+    "newPaidServices": 0,
+    "privateImagesOrVideosCommitted": false,
+    "cameraOrMicrophoneOpened": false,
+    "userRuntimeModified": false,
+    "GitHubReleaseUploaded": false
+  },
+  "designReferences": {
+    "awesome-design-md": "Existing DESIGN.md Raycast hierarchy",
+    "awesome-design-systems": "Existing Apple HIG keyboard and explicit state",
+    "open-design": "Existing Traditional Chinese typography and progressive guidance"
+  },
+  "installerUiFix": {
+    "revision": "1",
+    "sourceCommit": "11e8236",
+    "appPayloadUnchanged": true,
+    "offscreenContrastProbes": 66,
+    "simulatedDpi": [
+      96,
+      120
+    ],
+    "setupSourceSha256": "48efd81d82a22003d42f9ebe8941079ae6547d7bc3a2bc4b5825a0e71db6a3f1",
+    "verification": "docs/verification-installer-ui1.md",
+    "oldSetupRemoved": true
+  }
+}

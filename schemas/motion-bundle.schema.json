@@ -1,0 +1,1370 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:belka-avatar-cam:motion-bundle:1.0.0",
+  "title": "Belka portable pre-generated motion atlas bundle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "source",
+    "frame",
+    "neutral_frame_sha256",
+    "preparation",
+    "clips"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "kind": {
+      "const": "belka-motion-bundle"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "source_sha256",
+        "canonical"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "source_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "canonical": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "width",
+            "height"
+          ],
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16384
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16384
+            }
+          }
+        }
+      }
+    },
+    "frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height"
+      ],
+      "properties": {
+        "width": {
+          "enum": [
+            320,
+            640,
+            1280
+          ]
+        },
+        "height": {
+          "enum": [
+            180,
+            360,
+            720
+          ]
+        }
+      }
+    },
+    "neutral_frame_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "preparation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine",
+        "source_revision",
+        "model_manifest_sha256",
+        "recipe_version"
+      ],
+      "properties": {
+        "engine": {
+          "const": "LivePortrait"
+        },
+        "source_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "model_manifest_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "recipe_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "look_control_version": {
+          "const": "lp-look-control-v1"
+        },
+        "speaking_version": {
+          "enum": [
+            "lp-speaking-shapes-v2",
+            "lp-speaking-motion-v3",
+            "lp-speaking-phrases-v4"
+          ]
+        },
+        "look_gaze_version": {
+          "const": "lp-look-camera-v1"
+        },
+        "foreground_texture_version": {
+          "const": "fg-texture-delta-v2"
+        },
+        "expression_version": {
+          "enum": [
+            "lp-expression-v1",
+            "lp-expression-v2"
+          ]
+        },
+        "expression_profile": {
+          "$ref": "#/$defs/expressionProfile"
+        }
+      }
+    },
+    "clips": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/clip"
+      }
+    },
+    "composition": {
+      "$ref": "#/$defs/nativeComposition"
+    },
+    "look_control": {
+      "$ref": "#/$defs/lookControl"
+    },
+    "look_camera": {
+      "$ref": "#/$defs/lookCamera"
+    },
+    "body_lean": {
+      "$ref": "#/$defs/bodyLean"
+    },
+    "expression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base_idle_sha256"
+      ],
+      "properties": {
+        "base_idle_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "clip": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/legacyClip"
+        },
+        {
+          "$ref": "#/$defs/nativeClip"
+        }
+      ]
+    },
+    "legacyClip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "file",
+        "sha256",
+        "frame_count",
+        "fps",
+        "columns",
+        "rows"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "idle",
+            "nod",
+            "look-left",
+            "look-right",
+            "speaking"
+          ]
+        },
+        "file": {
+          "enum": [
+            "idle.png",
+            "nod.png",
+            "look-left.png",
+            "look-right.png",
+            "speaking.png"
+          ]
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "frame_count": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 240
+        },
+        "fps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        }
+      }
+    },
+    "nativeClip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "file",
+        "sha256",
+        "frame_count",
+        "fps",
+        "columns",
+        "rows",
+        "region",
+        "neutral_frame_sha256"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "idle",
+            "nod",
+            "look-left",
+            "look-right",
+            "speaking",
+            "look-control",
+            "look-camera",
+            "expression"
+          ]
+        },
+        "file": {
+          "enum": [
+            "idle.png",
+            "nod.png",
+            "look-left.png",
+            "look-right.png",
+            "speaking.png",
+            "look-control.png",
+            "look-camera.png",
+            "expression.png"
+          ]
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "frame_count": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 240
+        },
+        "fps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        },
+        "region": {
+          "$ref": "#/$defs/region"
+        },
+        "neutral_frame_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1279
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 719
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1280
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 720
+        }
+      }
+    },
+    "nativeComposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "neutral",
+        "direction_semantics"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "native-patches-v1",
+            "foreground-patches-v2"
+          ]
+        },
+        "direction_semantics": {
+          "const": "subject-relative"
+        },
+        "neutral": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file",
+            "sha256"
+          ],
+          "properties": {
+            "file": {
+              "const": "neutral.png"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            }
+          }
+        }
+      }
+    },
+    "lookControl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "frame_indices"
+      ],
+      "properties": {
+        "x": {
+          "const": [
+            -1,
+            -0.5,
+            0,
+            0.5,
+            1
+          ]
+        },
+        "y": {
+          "const": [
+            -1,
+            0,
+            1
+          ]
+        },
+        "frame_indices": {
+          "const": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              6,
+              7,
+              0,
+              8,
+              9
+            ],
+            [
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          ]
+        }
+      }
+    },
+    "lookCamera": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base_look_sha256"
+      ],
+      "properties": {
+        "base_look_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "bodyLean": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/bodyLeanV1"
+        },
+        {
+          "$ref": "#/$defs/bodyLayersV2"
+        }
+      ]
+    },
+    "bodyLeanV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "neutral_frame_sha256",
+        "background",
+        "mask"
+      ],
+      "properties": {
+        "version": {
+          "const": "body-lean-v1"
+        },
+        "neutral_frame_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "background": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file",
+            "sha256",
+            "width",
+            "height"
+          ],
+          "properties": {
+            "file": {
+              "const": "body-background.png"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "width": {
+              "const": 320
+            },
+            "height": {
+              "const": 180
+            }
+          }
+        },
+        "mask": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file",
+            "sha256",
+            "width",
+            "height"
+          ],
+          "properties": {
+            "file": {
+              "const": "body-mask.png"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "width": {
+              "const": 320
+            },
+            "height": {
+              "const": 180
+            }
+          }
+        }
+      }
+    },
+    "bodyLayersV2": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "neutral_frame_sha256",
+        "foreground",
+        "background"
+      ],
+      "properties": {
+        "version": {
+          "const": "body-layers-v2"
+        },
+        "neutral_frame_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "foreground": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file",
+            "sha256",
+            "width",
+            "height"
+          ],
+          "properties": {
+            "file": {
+              "const": "neutral.png"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "width": {
+              "const": 1280
+            },
+            "height": {
+              "const": 720
+            }
+          }
+        },
+        "background": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file",
+            "sha256",
+            "width",
+            "height"
+          ],
+          "properties": {
+            "file": {
+              "const": "body-background.png"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "width": {
+              "const": 1280
+            },
+            "height": {
+              "const": 720
+            }
+          }
+        }
+      }
+    },
+    "expressionProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "level",
+        "base_bundle_sha256",
+        "base_neutral_sha256"
+      ],
+      "properties": {
+        "version": {
+          "const": "lp-expression-profile-v1"
+        },
+        "level": {
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        },
+        "base_bundle_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "base_neutral_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "type": "object",
+        "properties": {
+          "composition": {}
+        },
+        "required": [
+          "composition"
+        ]
+      },
+      "then": {
+        "properties": {
+          "frame": {
+            "type": "object",
+            "properties": {
+              "width": {
+                "const": 1280
+              },
+              "height": {
+                "const": 720
+              }
+            }
+          },
+          "preparation": {
+            "type": "object",
+            "properties": {
+              "recipe_version": {
+                "enum": [
+                  "lp-native-camera-v4",
+                  "lp-native-camera-v5"
+                ]
+              }
+            }
+          },
+          "clips": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/nativeClip"
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "preparation": {
+            "type": "object",
+            "properties": {
+              "recipe_version": {
+                "not": {
+                  "enum": [
+                    "lp-native-camera-v4",
+                    "lp-native-camera-v5"
+                  ]
+                }
+              }
+            }
+          },
+          "clips": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/legacyClip"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "properties": {
+              "look_control": {}
+            },
+            "required": [
+              "look_control"
+            ]
+          },
+          {
+            "properties": {
+              "preparation": {
+                "type": "object",
+                "properties": {
+                  "look_control_version": {}
+                },
+                "required": [
+                  "look_control_version"
+                ]
+              }
+            }
+          },
+          {
+            "properties": {
+              "clips": {
+                "type": "array",
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "const": "look-control"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "required": [
+          "composition",
+          "look_control"
+        ],
+        "properties": {
+          "preparation": {
+            "type": "object",
+            "required": [
+              "look_control_version"
+            ],
+            "properties": {
+              "recipe_version": {
+                "const": "lp-native-camera-v5"
+              },
+              "look_control_version": {
+                "const": "lp-look-control-v1"
+              }
+            }
+          },
+          "clips": {
+            "type": "array",
+            "minItems": 6,
+            "maxItems": 8,
+            "allOf": [
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "const": "idle"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "const": "nod"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "const": "look-left"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "const": "look-right"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "const": "speaking"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "const": "look-control"
+                    },
+                    "frame_count": {
+                      "const": 16
+                    },
+                    "fps": {
+                      "const": 12
+                    },
+                    "columns": {
+                      "const": 4
+                    },
+                    "rows": {
+                      "const": 4
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "frame_count",
+                    "fps",
+                    "columns",
+                    "rows"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "preparation": {
+            "type": "object",
+            "required": [
+              "speaking_version"
+            ],
+            "properties": {
+              "speaking_version": {}
+            }
+          }
+        },
+        "required": [
+          "preparation"
+        ]
+      },
+      "then": {
+        "required": [
+          "composition"
+        ],
+        "properties": {
+          "preparation": {
+            "type": "object",
+            "properties": {
+              "recipe_version": {
+                "const": "lp-native-camera-v5"
+              }
+            }
+          },
+          "clips": {
+            "type": "array",
+            "contains": {
+              "type": "object",
+              "required": [
+                "id",
+                "frame_count",
+                "fps",
+                "columns",
+                "rows"
+              ],
+              "properties": {
+                "id": {
+                  "const": "speaking"
+                },
+                "frame_count": {
+                  "const": 49
+                },
+                "fps": {
+                  "const": 12
+                },
+                "columns": {
+                  "const": 7
+                },
+                "rows": {
+                  "const": 7
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "properties": {
+              "look_camera": {}
+            },
+            "required": [
+              "look_camera"
+            ]
+          },
+          {
+            "properties": {
+              "preparation": {
+                "properties": {
+                  "look_gaze_version": {}
+                },
+                "required": [
+                  "look_gaze_version"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "preparation"
+            ]
+          },
+          {
+            "properties": {
+              "clips": {
+                "type": "array",
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "id"
+                  ],
+                  "properties": {
+                    "id": {
+                      "const": "look-camera"
+                    }
+                  }
+                }
+              }
+            },
+            "required": [
+              "clips"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "required": [
+          "composition",
+          "look_control",
+          "look_camera"
+        ],
+        "properties": {
+          "preparation": {
+            "type": "object",
+            "required": [
+              "look_control_version",
+              "look_gaze_version"
+            ],
+            "properties": {
+              "recipe_version": {
+                "const": "lp-native-camera-v5"
+              },
+              "look_gaze_version": {
+                "const": "lp-look-camera-v1"
+              },
+              "look_control_version": {
+                "const": "lp-look-control-v1"
+              }
+            }
+          },
+          "clips": {
+            "type": "array",
+            "minItems": 7,
+            "maxItems": 8,
+            "contains": {
+              "type": "object",
+              "required": [
+                "id",
+                "file",
+                "frame_count",
+                "fps",
+                "columns",
+                "rows"
+              ],
+              "properties": {
+                "id": {
+                  "const": "look-camera"
+                },
+                "file": {
+                  "const": "look-camera.png"
+                },
+                "frame_count": {
+                  "const": 16
+                },
+                "fps": {
+                  "const": 12
+                },
+                "columns": {
+                  "const": 4
+                },
+                "rows": {
+                  "const": 4
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "body_lean"
+        ],
+        "properties": {
+          "body_lean": {}
+        }
+      },
+      "then": {
+        "required": [
+          "composition"
+        ],
+        "properties": {
+          "frame": {
+            "type": "object",
+            "properties": {
+              "width": {
+                "const": 1280
+              },
+              "height": {
+                "const": 720
+              }
+            }
+          },
+          "preparation": {
+            "type": "object",
+            "properties": {
+              "recipe_version": {
+                "const": "lp-native-camera-v5"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": [
+          "composition"
+        ],
+        "properties": {
+          "composition": {
+            "type": "object",
+            "required": [
+              "mode"
+            ],
+            "properties": {
+              "mode": {
+                "const": "foreground-patches-v2"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "body_lean"
+        ],
+        "properties": {
+          "body_lean": {
+            "$ref": "#/$defs/bodyLayersV2"
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "canonical": {
+                "type": "object",
+                "properties": {
+                  "width": {
+                    "const": 1280
+                  },
+                  "height": {
+                    "const": 720
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "body_lean": {
+            "$ref": "#/$defs/bodyLeanV1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": [
+          "preparation"
+        ],
+        "properties": {
+          "preparation": {
+            "type": "object",
+            "required": [
+              "foreground_texture_version"
+            ],
+            "properties": {
+              "foreground_texture_version": {}
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "composition"
+        ],
+        "properties": {
+          "composition": {
+            "type": "object",
+            "required": [
+              "mode"
+            ],
+            "properties": {
+              "mode": {
+                "const": "foreground-patches-v2"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "properties": {
+              "preparation": {
+                "type": "object",
+                "required": [
+                  "expression_version"
+                ],
+                "properties": {
+                  "expression_version": {}
+                }
+              }
+            },
+            "required": [
+              "preparation"
+            ]
+          },
+          {
+            "properties": {
+              "clips": {
+                "type": "array",
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "const": "expression"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "clips"
+            ]
+          },
+          {
+            "properties": {
+              "expression": {}
+            },
+            "required": [
+              "expression"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "required": [
+          "composition",
+          "expression"
+        ],
+        "properties": {
+          "preparation": {
+            "type": "object",
+            "required": [
+              "expression_version"
+            ],
+            "properties": {
+              "recipe_version": {
+                "const": "lp-native-camera-v5"
+              },
+              "expression_version": {
+                "enum": [
+                  "lp-expression-v1",
+                  "lp-expression-v2"
+                ]
+              }
+            }
+          },
+          "clips": {
+            "type": "array",
+            "contains": {
+              "type": "object",
+              "required": [
+                "id"
+              ],
+              "properties": {
+                "id": {
+                  "const": "expression"
+                }
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "type": "object",
+              "required": [
+                "preparation"
+              ],
+              "properties": {
+                "preparation": {
+                  "type": "object",
+                  "required": [
+                    "expression_version"
+                  ],
+                  "properties": {
+                    "expression_version": {
+                      "const": "lp-expression-v1"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "clips": {
+                  "type": "array",
+                  "contains": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "file",
+                      "frame_count",
+                      "fps",
+                      "columns",
+                      "rows"
+                    ],
+                    "properties": {
+                      "id": {
+                        "const": "expression"
+                      },
+                      "file": {
+                        "const": "expression.png"
+                      },
+                      "frame_count": {
+                        "const": 12
+                      },
+                      "fps": {
+                        "const": 12
+                      },
+                      "columns": {
+                        "const": 4
+                      },
+                      "rows": {
+                        "const": 3
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "type": "object",
+              "required": [
+                "preparation"
+              ],
+              "properties": {
+                "preparation": {
+                  "type": "object",
+                  "required": [
+                    "expression_version"
+                  ],
+                  "properties": {
+                    "expression_version": {
+                      "const": "lp-expression-v2"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "clips": {
+                  "type": "array",
+                  "contains": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "file",
+                      "frame_count",
+                      "fps",
+                      "columns",
+                      "rows"
+                    ],
+                    "properties": {
+                      "id": {
+                        "const": "expression"
+                      },
+                      "file": {
+                        "const": "expression.png"
+                      },
+                      "frame_count": {
+                        "const": 16
+                      },
+                      "fps": {
+                        "const": 12
+                      },
+                      "columns": {
+                        "const": 4
+                      },
+                      "rows": {
+                        "const": 4
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

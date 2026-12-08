@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleIdentifier</key><string>tw.belka.avatar-cam.camera-extension</string>
+  <key>CFBundleName</key><string>Belka Avatar Cam Camera Extension</string>
+  <key>CFBundleDisplayName</key><string>Belka Avatar Cam</string>
+  <key>CFBundleExecutable</key><string>BelkaCameraExtension</string>
+  <key>CFBundlePackageType</key><string>SYSX</string>
+  <key>CFBundleShortVersionString</key><string>@VERSION@</string>
+  <key>CFBundleVersion</key><string>@BUILD_VERSION@</string>
+  <key>LSMinimumSystemVersion</key><string>13.0</string>
+  <key>NSSystemExtensionUsageDescription</key><string>讓 Belka Avatar Cam 的本機動畫成為可在視訊軟體選取的鏡頭。</string>
+  <key>CMIOExtension</key><dict>
+    <key>CMIOExtensionMachServiceName</key><string>@TEAM_ID@.tw.belka.avatar-cam.camera-extension</string>
+  </dict>
+</dict></plist>

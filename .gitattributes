@@ -1,0 +1,25 @@
+# Runtime worker receipts bind exact source bytes across Windows/Mac checkouts.
+tools/offline-neutral-motion/*.py text eol=lf
+# This pinned Windows artifact manifest is also hashed inside the runtime receipt.
+tools/motion-runtime-artifacts.json text eol=crlf
+
+# Bootstrap integrity pins must survive a Windows/macOS Git checkout.
+tools/runtime-bootstrap/*.py text eol=lf
+tools/runtime-bootstrap/runtime-manifest-*.json text eol=lf
+tools/runtime-bootstrap/assets/** -text
+
+# App-bound speaking addon integrity pins must remain byte-identical.
+tools/speaking-motion/*.py text eol=lf
+
+# Mac camera helper source pins are shared by the installer and isolated runner.
+helpers/virtualcam/virtualcam_helper.py text eol=lf
+helpers/virtualcam/frame_protocol.py text eol=lf
+tools/runtime-bootstrap/mac-assets/** -text
+
+# App-bound lightweight renderer and catalog must preserve their pinned bytes.
+tools/light-motion/*.py text eol=lf
+tools/light-motion/component-manifest-*.json text eol=lf
+
+# App-bound motion code and tiny generic expression templates use exact byte pins.
+tools/native-motion/*.py text eol=lf
+tools/native-motion/*.json text eol=lf

@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "kind": "dev6-puppet-webcam-signal-centered-speech-verification",
+  "createdUtc": "2026-12-05T15:24:01.698784+00:00",
+  "build": {
+    "schemaVersion": 1,
+    "version": "0.1.0-dev.6",
+    "buildHash": "6b06c08cc45e",
+    "sourceFingerprint": "6b06c08cc45e76da25866953a4038b3f056fd96ed241fa106197e73a6640352f",
+    "sourceRevision": "753c581ffece9ed862d8e6cf572e508b2be9b2a2",
+    "productionFiles": 109
+  },
+  "productionHashes": {
+    "main.cjs": "a556d2618a7a0407c0d8becf72ee3390a5b6d05af23279cc961bea2d95cd0488",
+    "preload.cjs": "0ecef4df6ed056abdacab5f4f5a62508dcdb2444972cf1b255a5c25ce6f4179d",
+    "controller-preload.cjs": "b295f29a692deab82abc963f751000c57d5bd2a66d9b58e277adf20632712640",
+    "renderer/renderer.js": "90c0e5f888c42c24525390da03c2244d53808b0ea165c308f823aa738e99f5ef",
+    "renderer/controller.js": "bc681063fc2021576bc4f219890093a49ff32cbfde5fd68b7d7d627d9be313c4",
+    "native-motion/native_worker.py": "e7097fffa2b78f559bd1bd693f5beef6bbe3dcae785b661f693e2413fc532794",
+    "native-motion/native_math.py": "723e395ce60a18f5efeddf14b3d8d844a2d36dd67c7764da0af23872e071aa32",
+    "light-motion/light_renderer.py": "fd9755934fe7d78e3b0d43486cfe2bfaf43b784b239924f31ee898c0877d89b5"
+  },
+  "verification": {
+    "typescript": "PASS",
+    "node": {
+      "passed": 398,
+      "failed": 0,
+      "skipped": 0,
+      "concurrency": 2,
+      "initialHighConcurrency": {
+        "passed": 397,
+        "failed": 1,
+        "failure": "existing Mac isolated install fixture five-second timeout; original log retained",
+        "separateMacFixtureRecheck": {
+          "passed": 15,
+          "failed": 0
+        }
+      }
+    },
+    "nativePython": {
+      "passed": 20,
+      "finalPoutingZero": true
+    },
+    "lightPython": {
+      "passed": 12
+    },
+    "controllerHiddenMock": {
+      "passed": 15,
+      "productMainExecuted": false,
+      "sourceControllerShaUnchanged": true
+    },
+    "actualRendererAimWebcam": {
+      "passed": 79,
+      "samples": 30,
+      "productMainExecuted": false,
+      "build": "2810d8de91a2"
+    },
+    "actualRendererSignal": {
+      "passed": 104,
+      "samples": 30,
+      "productMainExecuted": false,
+      "build": "b57cb8ab360f",
+      "sameFinalRendererSha256": "90c0e5f888c42c24525390da03c2244d53808b0ea165c308f823aa738e99f5ef"
+    },
+    "signalModule": {
+      "focusedPassed": 9,
+      "hiddenChromiumPassed": 15
+    },
+    "finalSpeaking": {
+      "speakingVersion": "lp-speaking-shapes-v2",
+      "productionPouting": 0,
+      "completeNativeAtlas": {
+        "identities": 1,
+        "frames": 49,
+        "neuralCalls": 47,
+        "seconds": 52.35,
+        "distinctFrames": 39,
+        "maskOutsideExact": true,
+        "neutralEndpointsExact": true
+      },
+      "otherIdentity": {
+        "noPoutingCandidates": 2,
+        "fullCorrected49FrameBankVerified": false
+      },
+      "strictAttachAndPlayer": {
+        "status": "PASS",
+        "decodedBytes": 92392496,
+        "fps": [
+          4,
+          6,
+          8
+        ],
+        "samples": 108,
+        "newInferenceCalls": 0,
+        "artifact": "artifacts/local/mouth-atlas-player-proof/2026-12-05T15-21-26-671Z-50d850b8/evidence.json"
+      }
+    },
+    "mouthCenterCorrection": {
+      "qaIdentities": 2,
+      "beforePixels": [
+        7.17,
+        11.26,
+        12.05,
+        18.19
+      ],
+      "afterPixels": [
+        0.065,
+        0.185,
+        0.33,
+        0.799
+      ],
+      "newModelCalls": 4,
+      "individualFaceCompensation": false
+    }
+  },
+  "boundaries": {
+    "physicalCameraOpened": false,
+    "microphoneOpened": false,
+    "foregroundOrOSKeysUsed": false,
+    "WebexExecutedThisRound": false,
+    "macRealMachineTested": false,
+    "macPackages": "candidate, unsigned/unnotarized, CPU plus one-time official OBS host setup",
+    "amdIntelGpuFullFlow": "not tested",
+    "lipSync": "manual speech loop; no audio or phoneme sync",
+    "naturalness": "still requires personal preview; no indistinguishability claim",
+    "newModelDownload": false,
+    "newModelTraining": false,
+    "paidCIorAPI": false,
+    "existingAvatarDiskCommitFailure": "Existing memory-before-disk commit can leave new main avatar with old UI after a persistence error; old on-disk avatar remains. Not an atomic rollback guarantee."
+  },
+  "files": [
+    {
+      "target": "win32-x64",
+      "kind": "desktop-setup",
+      "file": "Belka-Avatar-Cam-0.1.0-dev.6-6b06c08cc45e-win32-x64-Setup.exe",
+      "bytes": 197950551,
+      "sha256": "f82be5fba665ea003b61ec50dbb73344810303bc1aff884bdc765fd29c60fca0"
+    },
+    {
+      "target": "darwin-arm64",
+      "kind": "desktop-candidate",
+      "file": "belka-avatar-cam-0.1.0-dev.6-6b06c08cc45e-macOS-Apple-arm64-candidate.zip",
+      "bytes": 160075766,
+      "sha256": "f968ba1d3be1fc47c9cbe7dc11813efc0e81ae73fcf788c9b44d0e635b65cc80"
+    },
+    {
+      "target": "darwin-x64",
+      "kind": "desktop-candidate",
+      "file": "belka-avatar-cam-0.1.0-dev.6-6b06c08cc45e-macOS-Intel-x64-candidate.zip",
+      "bytes": 164533432,
+      "sha256": "eb78af7b91b78ee78fa5055187f0157765a5a397efd6f182c8c28ecd3539f80b"
+    },
+    {
+      "file": "Belka-Light-win32-x64-onnx-v1-8d95d0d36c26.zip",
+      "bytes": 381790103,
+      "sha256": "2fb27d701b634da979dc174d97f6a1b5f7ab5a9718770e581f0f7812028fb338",
+      "target": "win32-x64",
+      "kind": "optional-light-components",
+      "expandedBytes": 580705648,
+      "peakDiskBytes": 1029604615
+    }
+  ],
+  "windowsFreshMainAndLightDownloadBytes": 579740654,
+  "releaseCleanup": {
+    "removedPackageBytes": 720272561,
+    "lightUnchanged": true,
+    "binaryCount": 4,
+    "peakUpperBoundBytes": 1104402223,
+    "releaseBytesAtPackageVerification": 904592259,
+    "receipt": "artifacts/local/offline-package-preparation/20261205T1521-await-speaking-fix/evidence.json"
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED_LOCAL_CANDIDATE",
+  "build": {
+    "schemaVersion": 1,
+    "version": "0.1.0-dev.6",
+    "buildHash": "2198d7a41d4d",
+    "sourceFingerprint": "2198d7a41d4dcbc1f57cde038d5ed787f97140a98bcf6bc79bdfb3518512100d",
+    "sourceRevision": "249db37a006316455ab4c27a8675fbff3246b958",
+    "productionFiles": 125
+  },
+  "compiled": {
+    "main.cjs": {
+      "bytes": 949308,
+      "sha256": "770ba3d4f8881c6d114b17120aba506782ef79fda1f503dcbb51d3c1c1791630"
+    },
+    "preload.cjs": {
+      "bytes": 6048,
+      "sha256": "1a78651d94eef96eb4ae3e622030fda0e29219a24c7ee3507d3256f101eaa6aa"
+    },
+    "controller-preload.cjs": {
+      "bytes": 2062,
+      "sha256": "af7361b1fe044105d999dd690bf41dc773de52b37c2a98314810ad0c28cd1c3d"
+    },
+    "renderer/renderer.js": {
+      "bytes": 621052,
+      "sha256": "a7d17f814705eefb50e77c18bba9b6f32d37d7e0b6180369ab31ec940270a309"
+    },
+    "renderer/controller.js": {
+      "bytes": 15326,
+      "sha256": "925ed7b14df84da698a777cf21b75ba4e9531a02291ba56fbcc24a9df3a24bc5"
+    },
+    "renderer/index.html": {
+      "bytes": 20193,
+      "sha256": "13de8a3199af3505381864bd73400da95b72cad09360c102d3a05dbb69b5c03e"
+    },
+    "renderer/controller.html": {
+      "bytes": 3632,
+      "sha256": "ec0bb94d53018ca0dee969a19b3229383180d3f7eb4773ecb237ff049c23686c"
+    },
+    "build-info.json": {
+      "bytes": 265,
+      "sha256": "1dc53bcf82e178e7b76cfdac1dfd276ef024f3a9874c6771de4f9e72bf47ca6c"
+    },
+    "native-motion/native_worker.py": {
+      "bytes": 45878,
+      "sha256": "905f7e0da7599936586b332042a187a8193a9f097a2cd32f8501e4b8c8e9b244"
+    },
+    "native-motion/native_math.py": {
+      "bytes": 5957,
+      "sha256": "25cfcddb53596265c3856ac655cfeb3561aa0d01f92adf1d6f254765c2ede1ca"
+    },
+    "native-motion/speech-motion-v4.json": {
+      "bytes": 11056,
+      "sha256": "8dc64513e7879a71609c57568929f3311e8af100cb26aa25212ff46953903478"
+    },
+    "native-motion/speech-motion-v4-provenance.json": {
+      "bytes": 2337,
+      "sha256": "61728252f5425158613d7056a4a466617d447337dd379223db470883b29744d7"
+    },
+    "light-motion/light_renderer.py": {
+      "bytes": 31791,
+      "sha256": "876aa04268a30df229d80cad1b566d367c35ba133b2c68eb72d5599f65938538"
+    }
+  },
+  "tests": {
+    "status": "PASS",
+    "typecheck": "PASS",
+    "productionBuild": "2198d7a41d4d",
+    "node": {
+      "passed": 528,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 121790.0692,
+      "path": "artifacts/local/framing-speech-v4-final-checks/full-node-r3.log",
+      "sha256": "6ed240bf71403383b57ade13818c6d4d01384b118372fe4d659da8837983bbc1",
+      "earlierFailuresPreserved": [
+        "full-node.log",
+        "full-node-r2.log"
+      ]
+    },
+    "mainAndStorage": {
+      "path": "artifacts/local/source-scene-proof/evidence.json",
+      "sha256": "5954a989060378422d7a433bde1c3fe0b95827671429c3806ed282698cfacb74"
+    },
+    "sourceUi": {
+      "path": "artifacts/local/three-asset-ui-proof/2026-12-06T01-05-10-095Z-oXUopb/evidence.json",
+      "sha256": "f3979dcd1bdefa1be0f15951d1233a0850416cc0997a35b08b15e614ef730db9",
+      "checks": 27
+    },
+    "finalDistWizard": {
+      "path": "artifacts/local/three-asset-ui-proof/2026-12-06T01-08-14-413Z-V2WRCE/evidence.json",
+      "sha256": "c48e843ce0314ad42b7e92bf71f6d1323e921a986ac453e50c42d76260c82f46",
+      "checks": 21
+    },
+    "finalDistRenderer": {
+      "path": "artifacts/local/native-renderer-proof/2026-12-06T01-04-07-182Z/evidence.json",
+      "sha256": "0fb1a7a1b71ae46d79dae0a4a41b9fa25220e9ccc5d039ae906d6d319e4490d5",
+      "checks": 1250
+    },
+    "finalDistSamples": 417,
+    "scope": [
+      "Source UI uses explicit mock photo analysis and generation; actual production scene storage in isolated profile",
+      "Final dist wizard uses exact built bytes, zero model/WASM loads, stops before final photo analysis",
+      "Actual dist speech render uses real public FGv2 bank and mocked read-only scene bridge",
+      "No product app, foreground, physical camera, microphone, Webex or Mac execution"
+    ],
+    "writtenUtc": "2026-12-06T01:11:56.719342+00:00"
+  },
+  "packages": [
+    {
+      "file": "Belka-Avatar-Cam-0.1.0-dev.6-2198d7a41d4d-win32-x64-Setup.exe",
+      "bytes": 198352028,
+      "sha256": "cb62675f8a576d927f00e13d96f2c060a50f7af8656cb8b48ffd3c5f11ff4a69",
+      "target": "win32-x64",
+      "kind": "desktop-setup"
+    },
+    {
+      "file": "belka-avatar-cam-0.1.0-dev.6-2198d7a41d4d-macOS-Apple-arm64-candidate.zip",
+      "bytes": 160479350,
+      "sha256": "e7671a320d54cf7a6badf0632ab00c5cbe6929e62c4c8fb255b9d587e8b254f4",
+      "target": "darwin-arm64",
+      "kind": "desktop-candidate"
+    },
+    {
+      "file": "belka-avatar-cam-0.1.0-dev.6-2198d7a41d4d-macOS-Intel-x64-candidate.zip",
+      "bytes": 164935012,
+      "sha256": "d63289d1cefc858def0b9ff74739f08c344d27ad2a724dc38d210913dff8fa28",
+      "target": "darwin-x64",
+      "kind": "desktop-candidate"
+    },
+    {
+      "file": "Belka-Light-win32-x64-onnx-v1-8d95d0d36c26.zip",
+      "bytes": 381790103,
+      "sha256": "2fb27d701b634da979dc174d97f6a1b5f7ab5a9718770e581f0f7812028fb338",
+      "target": "win32-x64",
+      "kind": "optional-light-components",
+      "expandedBytes": 580705648
+    }
+  ],
+  "windowsFreshMainAndLightDownloadBytes": 580142131,
+  "oldPackageBytesRemoved": 721610701,
+  "lightUnchanged": true,
+  "noPaidCI": true,
+  "training": false,
+  "privateIdentityFitted": false,
+  "newModelInstalled": false,
+  "naturalnessAcceptedForAllPeople": false,
+  "macOSExecution": "NOT_RUN",
+  "Webex": "NOT_RUN",
+  "packagingEvidence": "artifacts\\local\\offline-package-preparation\\20261206T010021Z-three-stage-framing-v4\\evidence.json",
+  "rendererEvidence": "artifacts\\local\\native-renderer-proof\\2026-12-06T01-04-07-182Z\\evidence.json",
+  "releaseBytes": 905800962,
+  "releaseFileCount": 13,
+  "releasePeakUpperBoundBytes": 1107501222,
+  "removedMetadataBytes": 322074,
+  "supersededBy": "dev6-full-scene-view-summary.json",
+  "postDeliveryFeedback": "Actual full generation exceeded decoded budget and failures lost details; fixed full-scene-before-view generation, exact packing, early budget checks and persistence reuse."
+}

@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED_LOCAL_CANDIDATE",
+  "build": {
+    "schemaVersion": 1,
+    "version": "0.1.0-dev.6",
+    "buildHash": "0f8f810bab82",
+    "sourceFingerprint": "0f8f810bab8210384492ef5de38edfb821600436a28792c60e440b67d2e0517d",
+    "sourceRevision": "c47526e97daca6f18937ada85f135982cb4b14b9",
+    "productionFiles": 118
+  },
+  "compiled": {
+    "main.cjs": {
+      "bytes": 919199,
+      "sha256": "f95dfe246937e729b53f2a7b70cb1af7e42dbf6bdd503a199720f6451f469314"
+    },
+    "preload.cjs": {
+      "bytes": 5574,
+      "sha256": "1fbe26e7fb100cba206ca0c1bf19696e927d51c30c934299d81c8b061aa0c01b"
+    },
+    "controller-preload.cjs": {
+      "bytes": 2062,
+      "sha256": "af7361b1fe044105d999dd690bf41dc773de52b37c2a98314810ad0c28cd1c3d"
+    },
+    "renderer/renderer.js": {
+      "bytes": 599320,
+      "sha256": "5ddc2becd9dbe6e9aa50cbe1d05acdc3c0c87aa5bf116e427e4fde492323ac86"
+    },
+    "renderer/controller.js": {
+      "bytes": 15326,
+      "sha256": "925ed7b14df84da698a777cf21b75ba4e9531a02291ba56fbcc24a9df3a24bc5"
+    },
+    "renderer/index.html": {
+      "bytes": 18306,
+      "sha256": "ef487e9aeb50fa3f48f0ccafed18fcf299626251b3b79036e9f5e52b71f8926b"
+    },
+    "renderer/controller.html": {
+      "bytes": 3632,
+      "sha256": "ec0bb94d53018ca0dee969a19b3229383180d3f7eb4773ecb237ff049c23686c"
+    },
+    "build-info.json": {
+      "bytes": 265,
+      "sha256": "ee6090cbd9145179a637b1f35091a6725c40527909597b2c74ec4683fa469e43"
+    },
+    "native-motion/native_worker.py": {
+      "bytes": 45727,
+      "sha256": "0b76a7a02766f509eff5bf1c281775e1be83555e6393eab62a5bc5092110c6bc"
+    },
+    "native-motion/native_math.py": {
+      "bytes": 5632,
+      "sha256": "36e33bd1cf2130a341061cc46ebfeb8b3fc3a73083faec146a39f04bc49d9923"
+    },
+    "native-motion/speech-motion-v3.json": {
+      "bytes": 6543,
+      "sha256": "c85fae03ae1fb6c0e3adaf48061c422317c942b89218c24305b3b98fd34bd51d"
+    },
+    "light-motion/light_renderer.py": {
+      "bytes": 31791,
+      "sha256": "876aa04268a30df229d80cad1b566d367c35ba133b2c68eb72d5599f65938538"
+    }
+  },
+  "tests": {
+    "nodePassed": 475,
+    "nodeFailed": 0,
+    "nodeSkipped": 0,
+    "selectedMainHandlers": 14,
+    "sourceSnapshotUiChecks": 26,
+    "finalDistRendererChecks": 478,
+    "finalDistSamples": 216,
+    "nativeHairChairAndProcessingDetailChecks": 78
+  },
+  "realPublicGeneration": {
+    "seconds": 177.47059120000898,
+    "files": 11,
+    "decodedBytes": 58902400,
+    "training": false,
+    "newModelInstalled": false
+  },
+  "packages": [
+    {
+      "file": "Belka-Avatar-Cam-0.1.0-dev.6-0f8f810bab82-win32-x64-Setup.exe",
+      "bytes": 198222526,
+      "sha256": "562412e1a93bdf6eab363552e271cc34073d15d0fa357e8e0e027140d6b2b3bd",
+      "target": "win32-x64",
+      "kind": "desktop-setup"
+    },
+    {
+      "file": "belka-avatar-cam-0.1.0-dev.6-0f8f810bab82-macOS-Apple-arm64-candidate.zip",
+      "bytes": 160346328,
+      "sha256": "21667c50b37ab9c9e3546ba6b6652bb71dfd8790b87a109095ed6982a6b458c7",
+      "target": "darwin-arm64",
+      "kind": "desktop-candidate"
+    },
+    {
+      "file": "belka-avatar-cam-0.1.0-dev.6-0f8f810bab82-macOS-Intel-x64-candidate.zip",
+      "bytes": 164801994,
+      "sha256": "a234b34a23633368aba65c04f5192a415bad47ea2843648a88fa9f3c36669132",
+      "target": "darwin-x64",
+      "kind": "desktop-candidate"
+    },
+    {
+      "file": "Belka-Light-win32-x64-onnx-v1-8d95d0d36c26.zip",
+      "bytes": 381790103,
+      "sha256": "2fb27d701b634da979dc174d97f6a1b5f7ab5a9718770e581f0f7812028fb338",
+      "target": "win32-x64",
+      "kind": "optional-light-components",
+      "expandedBytes": 580705648,
+      "peakDiskBytes": 1029604615
+    }
+  ],
+  "windowsFreshMainAndLightDownloadBytes": 580012629,
+  "oldPackageBytesRemoved": 721037743,
+  "lightUnchanged": true,
+  "noPaidCI": true,
+  "naturalnessAcceptedForAllPeople": false,
+  "macOSExecution": "NOT_RUN",
+  "Webex": "NOT_RUN",
+  "packagingEvidence": "artifacts\\local\\offline-package-preparation\\20261205T185750Z-0f8-layered-body\\evidence.json",
+  "rendererEvidence": "artifacts\\local\\native-renderer-proof\\2026-12-05T18-59-32-065Z\\evidence.json",
+  "releaseFinalBytes": 905404070,
+  "releaseConservativePeakUpperBoundBytes": 1107057966,
+  "retiredPackageBytes": 721037743,
+  "retiredMetadataBytes": 321811,
+  "detailEvidence": "artifacts/local/native-renderer-proof/2026-12-05T19-02-02-374Z/evidence.json",
+  "supersededBy": "dev6-three-assets-framing-v4-summary.json",
+  "postDeliveryFeedback": "Single-cycle speaking and optional layers did not meet generic camera preparation; replaced by mandatory full scene plus two layers and four-phrase speaking."
+}
