@@ -39,7 +39,7 @@
 
 候選套件內的 `SOURCE-CODE.zip` 包含本次 app/helper 對應原始碼；`resources/licenses/sources/` 同時放入 pyvirtualcam 固定 commit 與 libyuv 固定子模組的完整來源封存檔。重建 pyvirtualcam 時，先解開 pyvirtualcam 來源，再將 libyuv 來源放入其 `external/libyuv/`，依上游的建置設定編譯。上游 wheel 維持原樣，沒有修改原生程式碼。
 
-本 repo 的專案自身授權仍待作者指定；此紀錄及附帶原始碼不代表所有相依元件改採相同條款，也不代表正式發佈授權審核已完成。
+本 repo 的原創專案程式碼由作者選定 MIT License，授權全文見根目錄 `LICENSE`。這項授權不會改變第三方程式碼、模型權重、素材與隨附二進位檔各自的授權義務；正式散布前仍需逐項核對並保留必要的來源與授權文件。
 
 ## 4. 套件邊界與已知限制
 
@@ -68,7 +68,7 @@
 
 Mac Camera Extension／producer／host bridge 為依 Apple 官方介面撰寫的自有來源，不嵌入 OBS 的識別碼或二進位。正式 Mac 散布仍需有效的同團隊簽章、profile、公證與實機驗收，不能由 Windows ZIP 的結構檢查代替。
 
-前述第 3–5 節只記錄舊 OBS 原型及其保留的候選 ZIP。新原生套件的授權與輸入以個別封裝收據為準；專案自身授權仍待作者指定。
+前述第 3–5 節只記錄舊 OBS 原型及其保留的候選 ZIP。新原生套件的授權與輸入以個別封裝收據為準；本專案原創程式碼採 MIT License，第三方授權仍須各自遵守。
 
 ## 2026-12-05 本機人像備料
 
