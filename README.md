@@ -10,6 +10,10 @@
 
 一般使用者依平台看 [Windows 使用指南](docs/windows-dev6-guide.zh-TW.md)或 [Mac 首次使用指南](docs/mac-candidate-guide.zh-TW.md)；各版驗證範圍見下方文件。安裝與照片準備都由介面完成，不需要自行安裝 Python、Node.js、處理命令列。
 
+下載：[dev.6 安裝包與 Mac 候選](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-94b07fb411ad)。Windows 選完整 Setup；Mac 依 Apple Silicon／Intel 選對應候選 ZIP，仍待真機驗收。Windows 輕量模式首次另下載 Light 元件 ZIP，由程式安裝；已有同版元件可沿用。GitHub 的 Source code ZIP 供查看與建置原始碼，不能直接當作安裝包使用。
+
+原始碼入口：[桌面程式](apps/desktop) · [動畫核心](packages/avatar-core) · [平台鏡頭元件](native)。
+
 ## 2. 從照片到 Webex
 
 1. 按「選擇照片」。正面、側面、去背或白底照片都能先選，原照會先顯示。
@@ -52,7 +56,7 @@ MB／GB 採十進位計算。每份主程式硬上限200MB，依平台只拿一�
 
 Windows 原生鏡頭曾完成系統接收端及 Webex 個人預覽的歷史檢查，詳見 [原生驗證紀錄](docs/verification-native-2026-12-04.md)。這些紀錄不代表 dev.6 新安裝包、完整本人照片流程或自然度已完成驗收。Mac 候選改用官方預編譯 OBS Camera Extension 與 pyvirtualcam，不必編譯自有 camera producer；Belka App 仍未簽章或公證，Gatekeeper、Finder、CPU 生成與 Webex 都待真機。Windows 10 與 Windows ARM 亦未列入本版交付範圍。
 
-本輪三平台 build 身份、SHA 及驗證範圍見 [完整人物先製作與取景修復紀錄](docs/verification-full-scene-view.md)；前輪成像紀錄保留在 [控制與成像返修紀錄](docs/verification-puppet-webcam.md)；Mac先前路線與限制見[Mac紀錄](docs/verification-macos-candidate.md)。只下載自己平台那一份，首次大型元件另由程式揭露及安裝。
+最新三平台 build 身份、SHA 及驗證範圍見 [完整表情圖包的一致性驗證](docs/verification-expression-profile-consistency.md)；先前的完整人物與取景修復見 [完整人物先製作與取景修復紀錄](docs/verification-full-scene-view.md)；前輪成像紀錄保留在 [控制與成像返修紀錄](docs/verification-puppet-webcam.md)；Mac先前路線與限制見[Mac紀錄](docs/verification-macos-candidate.md)。只下載自己平台那一份，首次大型元件另由程式揭露及安裝。
 
 ## 5. 開發與建置
 
