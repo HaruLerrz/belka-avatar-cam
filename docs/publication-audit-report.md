@@ -230,3 +230,36 @@ GitHub Support 請求草稿已備妥，尚未送出。依第 10 節的最新判�
 **最新結果：已核原始碼與指定四候選包的安全／授權範圍為 GO_WITH_NOTES。** 保留「舊 PR／SHA 物件仍可讀、未完全 server purge」的事實；不再以該既公開信箱或已核低風險路徑作為必須等待 Support、重建 Repo 或阻擋公開的理由。第 1–8 節原始 BLOCKED 為當時快照，由本節的新判定更新，不刪除原稽核證據。
 
 Repo 仍維持 Private，PR 未合併，候選包與 source revision 不變；本節只更新稽核取捨。Windows／Mac 安裝執行、Gatekeeper 及 Webex 的本輪實機驗收仍為 NOT_RUN，這不代表正式版產品驗收完成，也不是無條件安全保證。
+
+## 11. 2026-12-09 一般使用者預覽版整合與公開收尾
+
+本節為第 9、10 節之後的實際操作回執，前述歷史快照不改寫。Repo 已在 2026-12-09 13:17（Asia/Taipei）切換 Public，並以未登入請求確認 repository 可讀、`private: false` 與 MIT 授權識別。這是開發預覽版公開，並非跨平台正式第一版驗收。
+
+### 原始碼與 PR 狀態
+
+公開前修補已透過獨立單親提交 `54f2d72ce0dd0ee5256737694edfcd6083d659e5` 整合進 `main`；PR #3 的原 head 不在該提交祖先中，沒有呼叫 GitHub merge endpoint。PR #3 依維護者指定保持開啟、未合併；PR #2、#4 已結案，分支與歷史保留。介面、AI 指令與現行指南使用一般使用者及會議情境；早期單圖流程保留為歷史紀錄並連到現行指南。另修正 README 三處與核對文件一處 Markdown 粗體結尾的空白。
+
+### 新版下載與來源身分
+
+[dev.6 · 75eb2d3e1ba6 下載頁](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-75eb2d3e1ba6) 已發布，14 個附件共 901,958,215 bytes，逐件與 GitHub server digest／大小比對通過。三份主程式均小於 200 MB；Windows Light 為另行取得的元件，不是每次更新都要重裝。
+
+| 項目 | bytes | SHA-256 |
+| --- | --- | --- |
+| Windows x64 Setup | 198,701,029 | `696450649dbcb18412931e0608506494096ed683f6980de0284cadc3b0f31083` |
+| Mac Apple arm64 候選 | 158,235,346 | `55cbfe5c03caa02aff4acc56faa484204f82d21ca5d1b93a01ea5eba6770f170` |
+| Mac Intel x64 候選 | 162,690,993 | `ea66014ec6958b2e6751e9b821b157f745063bc81b9000723228841b9c9898b6` |
+| Windows Light（沿用同一份） | 381,796,438 | `2e381d5d48ad5b130e67241495254779e8bffc8e9674cb09e327f619825aa2db` |
+
+三主程式的封裝來源均為 `54f2d72ce0dd0ee5256737694edfcd6083d659e5`，production fingerprint 為 `75eb2d3e1ba6da55b1de87e395490677e980369a1cf7f5633efb7e633d8d2cf5`。共同 `SOURCE-CODE.zip` 為 3,476,023 bytes、533 個 ZIP 項目（含目錄），SHA-256 `0521ef1aa77745d60d51f57345de697bc6cf7819154a5e45aa3cb4ca69ed5807`。後續文件修正不改變此封裝來源身分。
+
+Node 22.23.5 實際重建桌面程式，三包完整替換全部 28 個 dist 檔案與 sourcemaps；範圍外 runtime、原生元件、必要第三方來源與 notices 逐 entry SHA／metadata 核對保留。Mac 每包 14 個 framework links 保留；指南僅做核准的一處一般化詞句替換。Windows SFX 重組後通過既有唯讀 payload verifier，未執行安裝介面。
+
+### 本輪驗證與界線
+
+- 型別檢查通過；相同 643 項核心測試逐檔執行全數通過，沒有略過、取消或失敗。預設平行測試曾因 Mac 搬移 fixture 的 5 秒磁碟作業期限逾時，串行全套保留相同斷言與期限後通過；這不是 Mac 真機驗收。
+- 新整合提交的 Gitleaks 8.30.1 掃描為零發現。四包靜態掃描共 5,893 entries、1,727,508,311 展開 bytes，CRC／SHA 通過；指定 token、私鑰、私人影像檔名及已知本機帳號 ASCII／UTF-16 路徑規則零命中。四個單獨 PNG 均符合既有上游 mask，沒有新增私人圖片。這次未重新導出舊聯絡信箱 literal，歷史取捨仍依第 10 節。
+- MIT source 與四包 notices、來源及 Light 的 DirectML 指定條款核對通過；其餘保留內容沿用已核 byte 身分。指定靜態安全／授權結論為 GO_WITH_NOTES，不擴張為任意秘密偵測、惡意軟體或所有模型用途的保證。
+- 舊 `28a4942d4d10` 的 14 個附件已退役，剩餘 0；`28a` 與 `94b` 版本頁及原標籤保留，導向新版。GitHub 仍保留舊 PR／SHA 物件，不宣稱完全清除。
+- 本輪沒有執行新版 Windows 安裝、人物製作、Mac 啟動／Gatekeeper、攝影機或 Webex 端到端驗收；Mac 未由專案簽章／公證。沒有執行付費 CI。
+
+去識別化本機回執 SHA-256：靜態包稽核 `38614ba48c2c5e28160cdced17760ccab62b959388835c3ac55089f49aa5bef1`。公開附件的收據與 `SHA256SUMS.txt` 可核對本次下載身分；完整原始診斷與私人歷史備份不隨套件散布。
