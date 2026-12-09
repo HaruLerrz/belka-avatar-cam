@@ -2,6 +2,8 @@
 
 日期：2026-12-06。此輪只調整通用指令、受信任的複製操作及現有介面的階段顯示，沒有生成圖片或製作新人物動態。
 
+> 歷史驗證摘要：原始收據與隱藏介面測試檔未納入 repository，不能從 GitHub 下載。本頁保留當時的去識別摘要與驗證範圍；下列本機證據名稱不是公開下載連結，公開測試來源供檢視檢查方式，不代表本輪重新執行或最新版已通過。
+
 ## 1. 操作與相容性
 
 第1階段沿用完整場景指令。批准完整圖後，第2階段顯示「複製人物去背指令」與「複製空房間指令」；每個按鈕只要求一次影像操作、交付一張圖，兩次都使用同一張已確認完整圖。
@@ -18,9 +20,9 @@
 
 | 檢查 | 數量 | 實際證據與範圍 |
 | --- | ---: | --- |
-| 通用指令與匯入解析 | 50 | [evidence.json](../artifacts/local/alpha-prompt-focused/2026-12-06T03-19-08-540Z/evidence.json)、[test-output.txt](../artifacts/local/alpha-prompt-focused/2026-12-06T03-19-08-540Z/test-output.txt)：單圖要求、成對指令相容、透明度／來源與雙圖解析限制 |
-| 受信任的實際素材 IPC handlers | 16 | [evidence.json](../artifacts/local/asset-reference-export-proof/2026-12-06T03-21-01-096Z/evidence.json)：角色分流、階段與呼叫來源限制、錯誤與來源變更；原生對話框、解碼邊界及剪貼簿使用替身，未寫系統剪貼簿 |
-| 隱藏介面的來源快照 | 21 | [evidence.json](../artifacts/local/three-asset-ui-proof/2026-12-06T03-21-22-434Z-fT0JJQ/evidence.json)：第1階段隱藏新按鈕、第2階段啟用兩鈕且隱藏成對複製鈕、正確角色內容與批准來源綁定、最終雙圖匯入說明 |
+| 通用指令與匯入解析 | 50 | 未公開本機證據：`alpha-prompt-focused/2026-12-06T03-19-08-540Z/evidence.json` 與 `test-output.txt`。當時 50 項通過、0 失敗，涵蓋單圖要求、成對指令相容、透明度／來源與雙圖解析限制。公開來源：[拆圖指令檢查](../packages/avatar-core/test/body-layer-instructions.test.ts)、[完整場景檢查](../packages/avatar-core/test/camera-scene-instructions.test.ts)、[匯入解析檢查](../packages/avatar-core/test/prepared-bundle.test.ts) |
+| 受信任的實際素材 IPC handlers | 16 | 未公開本機收據：`asset-reference-export-proof/2026-12-06T03-21-01-096Z/evidence.json`。當時 16 項通過，涵蓋角色分流、階段與呼叫來源限制、錯誤與來源變更；原生對話框、解碼邊界及剪貼簿使用替身，未寫系統剪貼簿。公開來源：[IPC 檢查程式](../tools/asset-reference-export-proof.cjs) |
+| 隱藏介面的來源快照 | 21 | 未公開本機收據：`three-asset-ui-proof/2026-12-06T03-21-22-434Z-fT0JJQ/evidence.json`。當時 21 項通過，包括 10 項介面行為與 11 項來源未變核對：第1階段隱藏新按鈕、第2階段啟用兩鈕且隱藏成對複製鈕、正確角色內容與批准來源綁定、最終雙圖匯入說明。公開來源：[介面檢查案例](../tools/three-asset-ui-proof/layer-prompts-cases.cjs) |
 
 隱藏介面使用既有公開素材、目前 renderer 來源快照與模擬橋接；照片分析及神經製作均為替身。它不載入產品主程序，不開可見視窗，也不是正式安裝包或未修改 compiled renderer 的驗收。上述數量不能當作87次外部生成實驗。
 
