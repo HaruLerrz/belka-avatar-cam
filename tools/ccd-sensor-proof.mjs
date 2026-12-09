@@ -11,6 +11,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const [source, expectedHash,...flags] = process.argv.slice(2);
 const v2Mode=flags.includes('--v2-camera'),noVideo=flags.includes('--no-video');
 if (!source || !path.isAbsolute(source) || !/^[a-f0-9]{64}$/.test(expectedHash ?? '') || flags.some(f=>!['--v2-camera','--no-video'].includes(f)) || (!v2Mode&&flags.length)) throw Error('Usage: node tools/ccd-sensor-proof.mjs <absolute-source.png> <sha256> [--v2-camera [--no-video]]');
+// Video encoding is opt-in through an explicit local executable, never a personal-profile default.
+const ffmpeg=process.env.BELKA_FFMPEG;
+if(v2Mode&&!noVideo&&(!ffmpeg||!path.isAbsolute(ffmpeg)))throw Error('Video proof requires BELKA_FFMPEG set to an absolute ffmpeg executable path; use --v2-camera --no-video to skip encoding.');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const inputPng = await readFile(source); if (sha(inputPng) !== expectedHash) throw Error('Source SHA mismatch');
 const out = path.join(root, 'artifacts', 'local', 'ccd-sensor-proof', new Date().toISOString().replace(/[:.]/g, '-'));
@@ -120,7 +123,7 @@ d.text((9,899),'Static neutral source: texture comparison only; no animation or 
  const drawn=spawnSync('python',['-X','utf8','-B','-c',contactScript,contact],{input:Buffer.concat([...native,...thumbs].map(a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength))),windowsHide:true,maxBuffer:1024*1024,timeout:20000});if(drawn.status!==0)throw Error('Contact failed: '+drawn.stderr);
  let video=null;
  if(!noVideo){
-  const ffmpeg=String.raw`PRIVATE_REFERENCE_INPUT`,file=path.join(out,'camera-v2-preview.mp4');
+  const file=path.join(out,'camera-v2-preview.mp4');
   const label=spawnSync('python',['-X','utf8','-B','-c',`from PIL import Image,ImageDraw,ImageFont
 import sys
 im=Image.new('RGB',(1060,648),(23,23,25));d=ImageDraw.Draw(im);f=ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf',17)
