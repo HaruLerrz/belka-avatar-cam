@@ -18,17 +18,17 @@
 
 ## 目前能下載嗎？
 
-**2026 年 12 月 9 日核對：[dev.6 下載頁](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-94b07fb411ad)已提供主程式、輕量元件與指南，共 14 個附件。**只下載自己平台的一份主程式；其他收據與核對檔不必全部下載。
+**2026 年 12 月 9 日核對：[新版 dev.6 下載頁](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-28a4942d4d10)已發布修補預覽版，共 14 個附件，大小與伺服器 hash 核對一致。**只下載自己平台的一份主程式；其他收據與核對檔不必全部下載。
 
 | 你的電腦 | 應選檔案與目前狀態 |
 | --- | --- |
-| Windows 11（x64） | 完整 Setup，約 199 MB；開發預覽版，安裝包與內含檔案已核對，本輪未重新實測安裝與 Webex |
-| Mac（Apple M 系列） | Apple-arm64 候選 ZIP，約 161 MB；未簽章／公證，尚待真機啟動與 Webex 驗證 |
-| Mac（Intel） | Intel-x64 候選 ZIP，約 165 MB；未簽章／公證，尚待真機啟動與 Webex 驗證 |
+| Windows 11（x64） | 完整 Setup，約 198.7 MB；新候選已做靜態核對，本輪未重新實測安裝、啟動與 Webex |
+| Mac（Apple M 系列） | Apple-arm64 候選 ZIP，約 158.2 MB；未簽章／公證，尚待真機啟動與 Webex 驗證 |
+| Mac（Intel） | Intel-x64 候選 ZIP，約 162.7 MB；未簽章／公證，尚待真機啟動與 Webex 驗證 |
 
-Windows 第一次選用輕量製作、尚未安裝元件時，另需下載約 **382 MB** 的 Light ZIP，由程式引導安裝，不必自己解壓縮；全新下載合計約 **580 MB**。已有同版元件可沿用。Mac 不使用這份 Windows Light 包，首次元件依程式與平台指南取得，並需設定官方 OBS 與系統權限。
+Windows 第一次選用輕量製作、尚未安裝元件時，另需下載約 **381.8 MB** 的 Light ZIP，由程式引導安裝，不必自己解壓縮；全新下載合計約 **580.5 MB**。已有同版元件可沿用。Mac 不使用這份 Windows Light 包，首次元件依程式與平台指南取得，並需設定官方 OBS 與系統權限。
 
-Repo 目前仍是私人，下載者需要存取權。[公開前稽核](docs/publication-audit-report.md)仍有隱私與第三方授權處理項目；檔案已上傳不代表已獲公開放行，也不代表所有平台實測完成。
+Repo 目前仍是私人，下載者需要存取權。新候選的靜態隱私與指定授權項目已通過，但 GitHub 仍可讀取部分舊 PR 歷史，**公開放行仍為 BLOCKED**。詳見[最新修復與待辦](docs/publication-audit-report.md#9-授權後修復)；靜態通過不代表完成 Windows／Mac 安裝、Gatekeeper 或 Webex 實測。
 
 **GitHub 的「Code → Download ZIP」下載的是程式原始碼，無法直接當成安裝程式。**
 

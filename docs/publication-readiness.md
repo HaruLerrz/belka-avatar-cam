@@ -1,7 +1,7 @@
 # Belka Avatar Cam｜公開前檢查與 Codex 稽核工單
 
-核對日期：2026-12-08（Asia/Taipei）
-起始工單狀態：**唯讀稽核與 README 可讀性修正；尚未核准切換 Public。** 後續修復授權見第 7 節。
+起始核對日期：2026-12-08；修復更新：2026-12-09（Asia/Taipei）
+起始工單狀態：**唯讀稽核與 README 可讀性修正；尚未核准切換 Public。** 後續修復授權見第 7 節，最新結果見第 8 節。第 2、6 節保留當時快照，不代表修復後現況。
 
 ## 1. 公開目標與界線
 
@@ -80,12 +80,12 @@ GitHub 主樹的檔名查詢、部分文字檔閱讀、PR 留言樣式檢查，�
 
 這次 PR 僅調整 README 資訊順序，並加入公開前核對與施工規格。現有技術文件及可疑歷史沒有被刪改。原 README 的進階細節仍可由 Windows／Mac 使用指南、架構、依賴及各項驗證文件追溯。
 
-**工單建立時尚未取得 Codex 完整稽核回執；2026-12-09 回執與目前放行狀態見第 6 節。**
+**工單建立時尚未取得 Codex 完整稽核回執；第一階段回執見第 6 節，目前修復與放行狀態見第 8 節。**
 
 
-## 6. 2026-12-09 稽核回執
+## 6. 2026-12-09 第一階段稽核回執（修復前快照）
 
-[完整公開前稽核報告](publication-audit-report.md)已整理全 refs／歷史、GitHub 可讀討論與編輯、Release 實體內容及授權證據。**公開放行判定為 BLOCKED，部分查核項目另標 INCOMPLETE。**
+[完整公開前稽核報告](publication-audit-report.md)已整理全 refs／歷史、GitHub 可讀討論與編輯、Release 實體內容及授權證據。**當時公開放行判定為 BLOCKED，部分查核項目另標 INCOMPLETE；修復後結果見第 8 節。**
 
 - 現有 dev.6 是已發布的 prerelease，共 14 附件，合計 906,666,225 bytes；上方只有文字指南／標籤 404 是上傳途中的歷史結果。
 - 平行 PR #4 已記錄原創程式採 MIT 的批准並備有授權檔，尚未整合至本 PR／main，不再要求作者重選；第三方條款仍須逐項對應。
@@ -98,3 +98,15 @@ GitHub 主樹的檔名查詢、部分文字檔閱讀、PR 留言樣式檢查，�
 使用者在收到稽核發現及歷史改寫／重包需要授權的說明後，明確批准處理。範圍包含私人信箱與本機路徑清理、對應 Git 歷史、受影響安裝包、原創 MIT 整合及第三方條款補齊；維持 repo Private，不以此視為合併 PR 或切換 Public 的授權。
 
 第 3–5 節保留最初工單邊界，後續明確授權優先。修復結果與仍需 GitHub 端處理的唯讀 PR refs／快取，另記在[報告第 9 節](publication-audit-report.md#9-授權後修復)。
+
+## 8. 2026-12-09 修復回執與目前放行狀態
+
+**公開放行仍為 BLOCKED。** 使用者授權後，已完成六個 owner refs（五分支、一標籤）的精確歷史更新、171 個提交的清理及本機同步。已知私人信箱與家目錄在清理副本中為零命中；七個歷史 blob 的十處完整路徑及 157 份 author／157 份 committer 聯絡資料已處理。獨立檢查確認提交拓樸與範圍外檔案內容保留，未刪提交或合併 PR。
+
+新候選 build 為 `28a4942d4d10`，包內 source revision 為 `0de3f21352c8affc8df88e8af580430f88f80cd1`；後續文件提交不會改寫此封裝身分。四包的靜態隱私與 LIC-01–03 指定來源／散布項目已獲 scoped GO，不是整體公開許可。Windows 約 198.7 MB、Mac Apple 約 158.2 MB、Mac Intel 約 162.7 MB、Windows Light 約 381.8 MB；精確 hash、證據及界線見[完整報告第 9 節](publication-audit-report.md#9-授權後修復)。
+
+- [新版預覽版下載入口](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-28a4942d4d10)：已發布，14 附件合計 901,594,392 bytes，逐一與 server digest／大小比對通過；repo 仍為 Private。舊雲端 14 附件已退役、剩餘 0；本機替換及舊包退役亦已驗證完成，沒有動到照片、模型或已安裝資料。
+- GitHub 仍保留舊 PR #1 head、PR #2 merge，且可透過舊 SHA 讀取已知受影響物件；Support 草稿已備妥、未送出，是否協助清除由 GitHub 決定。
+- 新候選的 Windows／Mac 執行、安裝、Gatekeeper 與 Webex 驗證均為 `NOT_RUN`；本輪沒有啟動產品、模型、鏡頭或付費 CI。
+
+Repo 維持 Private，沒有切換 Public 或合併 PR。舊備份僅私下保留，不提交或隨新包散布。

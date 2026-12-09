@@ -2,9 +2,9 @@
 
 日期：2026-12-09（Asia/Taipei）
 工單：[PR #3 指定留言](https://github.com/HaruLerrz/belka-avatar-cam/pull/3#issuecomment-7510414490)
-**公開放行：BLOCKED。部分遠端實體下載與第三方散布查核另列 INCOMPLETE。**
+**公開放行：BLOCKED。修補預覽版已發布；靜態隱私與指定授權項目 scoped GO。GitHub 保留的舊歷史尚未清除；舊附件與本機舊包退役完成，實機驗收 NOT_RUN。**
 
-第 1–8 節為第一階段稽核快照；第 9 節記錄使用者後續授權的修復。稽核與修復均不構成公開許可。沒有確認到真正憑證或作者／同學私人照片，但確認到個人聯絡資料及本機路徑；三份已發布主程式內附來源亦受影響。報告僅列類型、相對檔名與數量，沒有複製地址、家目錄值或私人影像。
+第 1–8 節為修復前的第一階段稽核快照，其 170 commits、舊包大小及 INCOMPLETE 結論按當時證據保留；第 9 節記錄使用者後續授權的修復與目前狀態。稽核與修復均不構成公開許可。沒有確認到真正憑證或作者／同學私人照片，但確認到個人聯絡資料及本機路徑；三份已發布主程式內附來源亦受影響。報告僅列類型、相對檔名與數量，沒有複製地址、家目錄值或私人影像。
 
 ## 1. 版本與範圍
 
@@ -154,10 +154,67 @@ README 沿用三個設計技能的既有方向：awesome-design-md 的 Raycast �
 
 ## 9. 授權後修復
 
-2026-12-09 使用者明確批准處理私人信箱／家目錄、Git 歷史、受影響套件與授權文件。已建立並驗證約 3 MB 的私有 Git bundle 備份，不上傳至 GitHub；以官方 git-filter-repo 2.47.0 準備在私有副本精確清理，保留程式及提交順序，原提交 hash 會改變。
+以下為 2026-12-09 修復回執，與第 1–8 節修復前快照分開。使用者已明確批准清理個人信箱／家目錄、相關 Git 歷史、受影響套件及授權文件；repo 維持 Private，此授權不包含切換 Public 或合併 PR。
 
-當前原始碼已把四工具的六處個人路徑預設改為明確環境輸入；語法 4/4、純輸入守衛 18/18 通過，沒有讀取私人圖片或執行產品。原創 MIT 已整合，其文本與 PR #4 批准版逐 byte 一致；DirectML 1.15.4 官方完整條款與 provenance 也已保存。
+### 9-1. 歷史與本機同步：指定範圍 PASS
 
-Light 本機候選已驗證：原 2,771 個檔案內容逐 byte 保留，增加三份授權／來源文件，共 2,774 檔；模型與原生 runtime bytes 不變。新 catalog 為 production fingerprint 輸入，三份主程式將使用新的 build 身分重包。重包與遠端 refs 更新仍在進行，未把本機候選標成已公開交付。
+已驗證並私下保留約 3 MB 的 Git bundle 備份。使用官方 git-filter-repo 2.47.0，在獨立副本清理七個歷史 blob、十處完整個人路徑，將 157 份 author 及 157 份 committer 聯絡資料改為既有 GitHub noreply／公開 alias。修復驗證快照的提交數前後皆為 171；獨立檢查 884 個歷史 trees，確認所有提交的 parent 對應及檔案 tree，除七個允許的 blob 轉換外完全保留。後續文件提交不計入這份固定快照。
 
-GitHub 的 PR refs 是唯讀；分支與標籤重寫後，舊 PR 或 commit 快取仍可能保留原資料。需重新讀取驗證殘留，必要時請 GitHub Support 處理，不能用一次 force push 宣稱全站清除。[官方歷史清理說明](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
+遠端更新僅包含五個分支與一個標籤，以單次 atomic push 及每 ref 的精確舊值 lease 完成；未推送唯讀 PR refs、未新增分支、刪除 ref 或合併 PR。清理副本的 1,309 個可達 blobs 與 metadata 中，已知個人家目錄／聯絡資料為零命中；Gitleaks 仍是同四個 SHA-256 pins 誤報。
+
+本機同步回執為 PASS：23 個 local refs 已同步，四個 worktrees 保持 clean，正常遠端 heads 已重取，舊 reflogs／不可達原物件已清理，私有備份保留；未重新拉入伺服器的舊 PR refs。這不代表其他人的 clone 或 GitHub 端物件已清除。
+
+當前四工具的六處個人路徑預設改為明確環境輸入；語法 4/4、純輸入守衛 18/18 通過，沒有讀取私人圖片或執行產品。
+
+### 9-2. 四份新候選：靜態隱私與指定授權 scoped GO
+
+封裝 build 為 `28a4942d4d10`，包內來源 revision 為 `0de3f21352c8affc8df88e8af580430f88f80cd1`。三主程式內相同的 `SOURCE-CODE.zip` 共 532 個 ZIP 項目（含目錄），SHA-256 為 `e25a0dd397d0f207ce4243e9e509805262a9ee1482c499d8d48ee6228d7ec87d`；後續文件提交不改變這份封裝來源身分。
+
+| 新候選 | bytes（十進位約 MB） | SHA-256 |
+| --- | --- | --- |
+| Windows x64 Setup | 198,675,937（198.7 MB） | `34c371adf46542a5ba144a5ff9dc7ff1bfeee8ece90c0e844b94df59c923a5a2` |
+| Mac Apple arm64 候選 | 158,208,208（158.2 MB） | `e88816d9a96c5176fb70f880a942be4fca1030aa5bd6856d20e0acc477c6c582` |
+| Mac Intel x64 候選 | 162,663,857（162.7 MB） | `71cd7053bba5b254b566e358715e65ceae040d0cf12cf5656316438992b99870` |
+| Windows Light `5fb05699f03f` | 381,796,438（381.8 MB） | `2e381d5d48ad5b130e67241495254779e8bffc8e9674cb09e327f619825aa2db` |
+
+靜態隱私回執實讀 5,888 個遞迴檔案 entries、1,727,271,394 展開 bytes，完成 CRC／SHA 讀取；已知個人信箱與路徑字串零命中。額外 bare-profile-prefix 檢查涵蓋 ASCII／UTF-16 及不帶尾斜線的家目錄前綴，同為零命中。原精確 literal sample 為當前六處路徑，不把它冒充全部十處歷史 literal 的精確比對。
+
+已移除 18 個上游 demo／test 媒體 occurrences；剩餘四個單獨 raster members 皆為相同已核對上游 mask PNG。來源封存中未觀察到私人照片。此結論限上述實包及可解析的 ZIP／TAR／DOCX 成員，不含任意混淆、PAK、PDF 壓縮物件、native sections 或模型 tensors 的語意反向工程，也不是惡意軟體保證。
+
+| 原發現 | 修復後指定範圍結果 |
+| --- | --- |
+| LIC-01 | 已批准的原創 MIT 文本已整合 clean source、三份來源快照及四包 notices，逐 byte 一致；不再要求重新選擇授權 |
+| LIC-02 | Light 中 DirectML 1.15.4 的實際 DLL hash 已綁定官方完整 EULA 及 provenance；29 份既有 notices 原樣保留。適用獨立的 Windows 應用元件條款，不是改授 MIT |
+| LIC-03 | 兩 Mac 包的 pyvirtualcam 70 檔、libyuv 171 檔非媒體來源及建置／授權檔逐 byte 保留；僅移除並記錄 4 demo GIF＋5 test JPEG。來源保存與未釐清 artwork 問題在這兩候選的範圍內已處理 |
+
+四包未內含可選 CPU／CUDA／Mac wheels 或 pyvirtualcam native extension；首次使用仍從固定官方來源取得，沒有在本輪新增再散布。未重跑來源重建本身不當成此項條款核對的阻擋；日後若改為預裝或重新託管這些元件，須另核實際散布物。本項是已核來源／條款／實包對照的 scoped GO，不是法律意見、所有未來依賴的保證或整體公開許可。
+
+### 9-3. Release 與仍未關閉的公開阻擋
+
+[修補預覽版 Release](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-28a4942d4d10)已發布，回執為 `PUBLISHED_VERIFIED`，14 個附件合計 901,594,392 bytes，逐一 server digest／bytes 與上傳計畫一致；repo 維持 Private，這不是公開可見性變更。此為發布及伺服器 metadata 核對，不冒充全部新包 fresh-download；第 4 節的舊包 3/14 下載結果不套用到新包。**舊雲端附件與本機舊包退役已完成並取得 PASS 回執。** 舊 Release 的 14 個附件均已刪除，剩餘 0；舊頁面保留完整版本身分並引導新版，新版 14 個 server digest 仍全部符合。
+
+本機發行資料夾已替換為新 14 檔、901,594,392 bytes，檔名／大小／SHA 全部核對通過；四個新二進位檔以同磁碟搬移，四個舊二進位檔共 906,418,499 bytes 已刪除。舊九個小型 metadata 檔共 247,102 bytes 私下封存，不隨新包散布；照片、模型、已安裝資料與歷史 bundle 未動。另已刪除 198,561,569 bytes 的自有封裝中間 payload，最終 Setup 的唯讀驗證 PASS，收據保留。
+
+**整體公開 gate 仍為 BLOCKED：** GitHub 已更新六個 owner refs，但唯讀 PR #1 head 與 PR #2 merge 仍指向舊歷史，已知舊 commits／受影響 blobs 經私人 repo 的授權查詢仍可讀取。PR #3／#4 merge refs 已由 GitHub 重建，不列為仍未處理的舊 refs。此處不列舊受影響 blob 的 locator，也不把私人授權可讀誤稱為已公開外洩。
+
+GitHub Support 請求草稿已備妥，尚未送出；是否符合協助清理資格、是否接受及何時完成，由 GitHub 判定。完成後仍需重新核對，不能僅以 force push 成功宣稱全站清除。[官方歷史清理說明](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
+
+新候選的 Windows 安裝／執行、Mac 啟動／Gatekeeper、實際攝影機與 Webex 驗收均為 `NOT_RUN`；Mac 仍未簽章／公證。這些靜態修復未啟動產品、鏡頭、麥克風、模型或付費 CI，也不取代實機使用驗收。
+
+### 9-4. 修復回執
+
+以下回執留在本機稽核資料夾；公開文件只記錄去識別化名稱與內容 hash，不提交備份、私人值或舊受影響 blob locator。
+
+| 回執 | SHA-256 |
+| --- | --- |
+| `read-only-review.json` | `f87196d86e2a4d97cd5074acf30ec16f9068301ef316194782525abe83d02502` |
+| `remote-history-push.json` | `fa5e7c51a9293cd71d0263a87dde084d62142fe4ebfb33ba317091eab826d830` |
+| `post-rewrite-github-summary.json` | `d0aab1726530eaf81ec2e9bbeecb2a57d9e5a055654e003c85d2268015b6f4cb` |
+| `local-resync-result.json` | `26a557d4f18892a11fdf9a10713e46d31be422a47f45b227914785aa9cdde762` |
+| `post-binary-privacy.json` | `f37eaeaa2eb9ac2859b5890b2101b48cc7bd98ec8905803e202417c44a3131ad` |
+| `post-personal-prefix-privacy.json` | `3c7816edd4d31a6e21a89b3aa3278533e0718aae28f7a4056186d316e9fafedb` |
+| `post-license-summary.json` | `f85d54351ffe747e7fd0821bccb16e5fe3e0418f58c0caa9f5a2beeb79ae5f80` |
+| `github-publish/publication-receipt.json` | `adb92ffd5fda356043601a379e31891e70b90faa0a97bb142419eb3346f8e3b3` |
+| `old-cloud-retirement.json` | `0508a38f67fd4af781c1a762966a253f27796b72ff07c7f95a515079eaf49d3e` |
+| `local-replacement-receipt.json` | `1dc3fa01a651035ef1c79a68acc7dea180fa7f30ce6a442f9a730f7d2bf8067a` |
+| `owned-middle-payload-cleanup.json` | `4def17662446f57baabb94197a0ad6bb0e929a04cacb9a0b7a9294f21e828c02` |
