@@ -28,7 +28,7 @@
 
 Windows 第一次選用輕量製作、尚未安裝元件時，另需下載約 **381.8 MB** 的 Light ZIP，由程式引導安裝，不必自己解壓縮；全新下載合計約 **580.5 MB**。已有同版元件可沿用。Mac 不使用這份 Windows Light 包，首次元件依程式與平台指南取得，並需設定官方 OBS 與系統權限。
 
-Repo 目前仍是私人，下載者需要存取權。新候選的靜態隱私與指定授權項目已通過，但 GitHub 仍可讀取部分舊 PR 歷史，**公開放行仍為 BLOCKED**。詳見[最新修復與待辦](docs/publication-audit-report.md#9-授權後修復)；靜態通過不代表完成 Windows／Mac 安裝、Gatekeeper 或 Webex 實測。
+Repo 目前仍是私人，下載者需要存取權。原始碼與指定候選包的隱私、授權稽核為附註通過；既公開的聯絡資料與低風險舊路徑列為非阻擋備註。詳見[最新公開前判定](docs/publication-audit-report.md#10-公開資料確認與最新風險取捨)；實際 Windows／Mac 安裝、Gatekeeper 與 Webex 驗收仍未完成。
 
 **GitHub 的「Code → Download ZIP」下載的是程式原始碼，無法直接當成安裝程式。**
 

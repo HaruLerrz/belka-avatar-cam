@@ -2,9 +2,9 @@
 
 日期：2026-12-09（Asia/Taipei）
 工單：[PR #3 指定留言](https://github.com/HaruLerrz/belka-avatar-cam/pull/3#issuecomment-7510414490)
-**公開放行：BLOCKED。修補預覽版已發布；靜態隱私與指定授權項目 scoped GO。GitHub 保留的舊歷史尚未清除；舊附件與本機舊包退役完成，實機驗收 NOT_RUN。**
+**公開前稽核（已核原始碼與指定四候選包）：GO_WITH_NOTES，附註通過。既公開聯絡資料及低風險舊路徑不再列為阻擋；舊物件仍保留，尚未執行 Public 切換，實機驗收 NOT_RUN。最新取捨見第 10 節。**
 
-第 1–8 節為修復前的第一階段稽核快照，其 170 commits、舊包大小及 INCOMPLETE 結論按當時證據保留；第 9 節記錄使用者後續授權的修復與目前狀態。稽核與修復均不構成公開許可。沒有確認到真正憑證或作者／同學私人照片，但確認到個人聯絡資料及本機路徑；三份已發布主程式內附來源亦受影響。報告僅列類型、相對檔名與數量，沒有複製地址、家目錄值或私人影像。
+第 1–8 節為修復前的第一階段稽核快照，其 170 commits、舊包大小及 INCOMPLETE 結論按當時證據保留；第 9 節記錄使用者後續授權的修復，第 10 節記錄公開資料核對及最新風險取捨。稽核與修復均不構成公開許可。沒有確認到真正憑證或作者／同學私人照片，但確認到個人聯絡資料及本機路徑；三份已發布主程式內附來源亦受影響。報告僅列類型、相對檔名與數量，沒有複製地址、家目錄值或私人影像。
 
 ## 1. 版本與範圍
 
@@ -189,15 +189,15 @@ README 沿用三個設計技能的既有方向：awesome-design-md 的 Raycast �
 
 四包未內含可選 CPU／CUDA／Mac wheels 或 pyvirtualcam native extension；首次使用仍從固定官方來源取得，沒有在本輪新增再散布。未重跑來源重建本身不當成此項條款核對的阻擋；日後若改為預裝或重新託管這些元件，須另核實際散布物。本項是已核來源／條款／實包對照的 scoped GO，不是法律意見、所有未來依賴的保證或整體公開許可。
 
-### 9-3. Release 與仍未關閉的公開阻擋
+### 9-3. Release 與保留的歷史資料
 
 [修補預覽版 Release](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-28a4942d4d10)已發布，回執為 `PUBLISHED_VERIFIED`，14 個附件合計 901,594,392 bytes，逐一 server digest／bytes 與上傳計畫一致；repo 維持 Private，這不是公開可見性變更。此為發布及伺服器 metadata 核對，不冒充全部新包 fresh-download；第 4 節的舊包 3/14 下載結果不套用到新包。**舊雲端附件與本機舊包退役已完成並取得 PASS 回執。** 舊 Release 的 14 個附件均已刪除，剩餘 0；舊頁面保留完整版本身分並引導新版，新版 14 個 server digest 仍全部符合。
 
 本機發行資料夾已替換為新 14 檔、901,594,392 bytes，檔名／大小／SHA 全部核對通過；四個新二進位檔以同磁碟搬移，四個舊二進位檔共 906,418,499 bytes 已刪除。舊九個小型 metadata 檔共 247,102 bytes 私下封存，不隨新包散布；照片、模型、已安裝資料與歷史 bundle 未動。另已刪除 198,561,569 bytes 的自有封裝中間 payload，最終 Setup 的唯讀驗證 PASS，收據保留。
 
-**整體公開 gate 仍為 BLOCKED：** GitHub 已更新六個 owner refs，但唯讀 PR #1 head 與 PR #2 merge 仍指向舊歷史，已知舊 commits／受影響 blobs 經私人 repo 的授權查詢仍可讀取。PR #3／#4 merge refs 已由 GitHub 重建，不列為仍未處理的舊 refs。此處不列舊受影響 blob 的 locator，也不把私人授權可讀誤稱為已公開外洩。
+GitHub 已更新六個 owner refs，但唯讀 PR #1 head 與 PR #2 merge 仍指向舊歷史，已知舊 commits／受影響 blobs 經私人 repo 的授權查詢仍可讀取。PR #3／#4 merge refs 已由 GitHub 重建。這些保留物件的事實未變；其聯絡資訊與路徑的最新非阻擋判定見第 10 節，不宣稱伺服器已完全清除，也不把私人授權可讀誤稱為已公開外洩。
 
-GitHub Support 請求草稿已備妥，尚未送出；是否符合協助清理資格、是否接受及何時完成，由 GitHub 判定。完成後仍需重新核對，不能僅以 force push 成功宣稱全站清除。[官方歷史清理說明](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
+GitHub Support 請求草稿已備妥，尚未送出。依第 10 節的最新判定，完全清除這些伺服器舊物件屬可選後續，不再是公開前必要條件；是否受理仍由 GitHub 判定。若日後申請清除，完成後仍需重新核對，不能僅以 force push 成功宣稱全站清除。[官方歷史清理說明](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
 
 新候選的 Windows 安裝／執行、Mac 啟動／Gatekeeper、實際攝影機與 Webex 驗收均為 `NOT_RUN`；Mac 仍未簽章／公證。這些靜態修復未啟動產品、鏡頭、麥克風、模型或付費 CI，也不取代實機使用驗收。
 
@@ -218,3 +218,15 @@ GitHub Support 請求草稿已備妥，尚未送出；是否符合協助清理�
 | `old-cloud-retirement.json` | `0508a38f67fd4af781c1a762966a253f27796b72ff07c7f95a515079eaf49d3e` |
 | `local-replacement-receipt.json` | `1dc3fa01a651035ef1c79a68acc7dea180fa7f30ce6a442f9a730f7d2bf8067a` |
 | `owned-middle-payload-cleanup.json` | `4def17662446f57baabb94197a0ad6bb0e929a04cacb9a0b7a9294f21e828c02` |
+
+## 10. 公開資料確認與最新風險取捨
+
+2026-12-09，使用者表示：若網路上本來已有其帳號與同一聯絡信箱的公開對應途徑，就不再要求以該信箱殘留阻擋公開。這是針對自己既公開聯絡資訊的條件式取捨，不是全面接受所有私人資料，也不是切換 Public 的操作授權。
+
+已透過未登入的公開 web 讀取[作者另一個公開 Repo 的簡歷頁](https://github.com/HaruLerrz/belka-field-notes/blob/main/profile/resume-lite.md)；同頁標示 repo 為 Public、自述 Jack／HaruLerrz，Contact 列出與舊 commit 相同的信箱。可確認該 GitHub 帳號與信箱在本專案公開之前已存在公開對應；未推論其最初公開日期，也未另外驗證所有平台帳號拼法。本報告不重刊信箱或其他簡歷資料。依使用者上述指示，PRIV-01 改列「既公開且使用者接受，非阻擋」。
+
+另重新讀取七個受影響歷史 blob 的十處本機路徑。內容為個人電腦上的 Python／ffmpeg 工具、QA 圖片參照及已安裝 motion 資料位置；圖片檔名或本機路徑本身不等於圖片已上傳，也不是可直接存取檔案的網址或憑證。這些資料仍可透露本機帳號與檔案配置，不能稱為毫無隱私影響；本輪依其實際內容評為低風險、非阻擋備註。這是稽核嚴重度判斷，沒有把使用者對信箱的取捨擴張成所有私人路徑均已取得同意。PRIV-02 的新來源及新包修復仍保留，無須復原私人預設值。
+
+**最新結果：已核原始碼與指定四候選包的安全／授權範圍為 GO_WITH_NOTES。** 保留「舊 PR／SHA 物件仍可讀、未完全 server purge」的事實；不再以該既公開信箱或已核低風險路徑作為必須等待 Support、重建 Repo 或阻擋公開的理由。第 1–8 節原始 BLOCKED 為當時快照，由本節的新判定更新，不刪除原稽核證據。
+
+Repo 仍維持 Private，PR 未合併，候選包與 source revision 不變；本節只更新稽核取捨。Windows／Mac 安裝執行、Gatekeeper 及 Webex 的本輪實機驗收仍為 NOT_RUN，這不代表正式版產品驗收完成，也不是無條件安全保證。
