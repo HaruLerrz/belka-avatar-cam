@@ -28,7 +28,7 @@
 
 Windows 第一次選用輕量製作、尚未安裝元件時，另需下載約 **381.8 MB** 的 Light ZIP，由程式引導安裝，不必自己解壓縮；全新下載合計約 **580.5 MB**。已有同版元件可沿用。Mac 不使用這份 Windows Light 包，首次元件依程式與平台指南取得，並需設定官方 OBS 與系統權限。
 
-Repo 目前仍是私人，下載者需要存取權。原始碼與指定候選包的隱私、授權稽核為附註通過；既公開的聯絡資料與低風險舊路徑列為非阻擋備註。詳見[最新公開前判定](docs/publication-audit-report.md#10-公開資料確認與最新風險取捨)；實際 Windows／Mac 安裝、Gatekeeper 與 Webex 驗收仍未完成。
+此版本已完成指定原始碼與安裝包的公開前檢查，仍屬開發預覽版。完整檢查結果與待驗證項目見[公開前核對報告](docs/publication-audit-report.md#10-公開資料確認與最新風險取捨)。下載若無法開啟，請確認該版本及其附件是否仍可取得。
 
 **GitHub 的「Code → Download ZIP」下載的是程式原始碼，無法直接當成安裝程式。**
 
@@ -59,9 +59,10 @@ Repo 目前仍是私人，下載者需要存取權。原始碼與指定候選包
 這裡也保留了使用 **ChatGPT 討論／監工、Codex 實作、GitHub Pull Request 記錄工單與驗收** 的協作過程：
 
 - [PR #1：從需求規格到實際實作的開發紀錄](https://github.com/HaruLerrz/belka-avatar-cam/pull/1)
+- [PR #3：公開前安全檢查、修正與驗收紀錄](https://github.com/HaruLerrz/belka-avatar-cam/pull/3)
 - [公開前核對紀錄與驗收條件](docs/publication-readiness.md)
 
-本分支已依 [PR #4](https://github.com/HaruLerrz/belka-avatar-cam/pull/4)記錄的作者決定整合[原創程式 MIT 授權](LICENSE)，尚待審查整合至 main。第三方程式、模型與二進位元件各有條款；公開前處理範圍見[稽核報告](docs/publication-audit-report.md)。
+本專案的原創程式碼採 [MIT 授權](LICENSE)；其他使用的程式、模型與素材可能適用不同條款，詳見[第三方依賴與授權](docs/dependencies.md)。
 
 <details>
 <summary>給開發者：原始碼與技術文件</summary>
