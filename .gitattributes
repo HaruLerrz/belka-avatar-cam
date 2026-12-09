@@ -23,3 +23,10 @@ tools/light-motion/component-manifest-*.json text eol=lf
 # App-bound motion code and tiny generic expression templates use exact byte pins.
 tools/native-motion/*.py text eol=lf
 tools/native-motion/*.json text eol=lf
+
+# Distribution license/catalog pins must survive Windows/macOS checkouts.
+LICENSE text eol=lf
+tools/licenses/*.txt text eol=lf
+tools/licenses/*.provenance.json text eol=lf
+# Preserve the unabridged upstream EULA, including its two original trailing spaces.
+tools/licenses/Microsoft-DirectML-1.15.4.txt whitespace=-blank-at-eol

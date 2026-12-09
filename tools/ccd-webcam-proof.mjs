@@ -9,6 +9,11 @@ import path from 'node:path';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 if(process.argv.slice(2).some(x=>x!=='--check'))throw Error('Usage: node tools/ccd-webcam-proof.mjs [--check]');
 if(process.argv.includes('--check')){console.log('CCD webcam proof syntax/entrypoint PASS; no files processed.');process.exit(0);}
+// These two comparison images are supplied deliberately; no local user photo is guessed.
+const qaImage=process.env.BELKA_QA_IMAGE,cameraReference=process.env.BELKA_CAMERA_REFERENCE;
+for(const [name,value] of [['BELKA_QA_IMAGE',qaImage],['BELKA_CAMERA_REFERENCE',cameraReference]]){
+ if(!value||!path.isAbsolute(value))throw Error('Set '+name+' to an explicit absolute reference image path before running this proof; --check processes no images.');
+}
 const python=path.join(root,'local-data/motion-runtime/win32-x64/python/python.exe');
 const out=path.join(root,'artifacts/local/ccd-webcam-proof',new Date().toISOString().replace(/[:.]/g,'-'));
 await mkdir(out,{recursive:true});
@@ -17,8 +22,8 @@ const sources=[
  {id:'nasa-astronaut',path:'artifacts/local/photo-proof/nasa-KSC-99pp0310.jpg',sha256:'2d788df3539acb098bfa33a9f1b2c2d8ea229395d0905237f26a010b98ada8e6',licenseReceipt:'artifacts/local/photo-proof/SOURCE.json'},
  {id:'pexels-8499301',path:'artifacts/local/neutral-motion-proof/source-neutral-8499301/pexels-ivan-s-8499301.jpg',sha256:'f0f1bf4a9a89d2faba4dc9ac12d57c5fa8e6bdd30072807e55e0dddd612bb9f5',licenseReceipt:'artifacts/local/neutral-motion-proof/source-neutral-8499301/SOURCE.json'},
  {id:'pexels-15326033',path:'artifacts/local/neutral-motion-proof/source/pexels-oscarcwilliams-15326033.jpg',sha256:'761ff545eb6b07ab393a1857e749cd4c4f0cec737896dffb16dde860acc287f6',licenseReceipt:'artifacts/local/neutral-motion-proof/source/SOURCE.json'},
- {id:'user-ai-qa-only',path:String.raw`PRIVATE_REFERENCE_INPUT`,privateLocalOnly:true},
- {id:'real-camera-reference-qa-only',path:String.raw`PRIVATE_REFERENCE_INPUT`,privateLocalOnly:true},
+ {id:'user-ai-qa-only',path:qaImage,privateLocalOnly:true},
+ {id:'real-camera-reference-qa-only',path:cameraReference,privateLocalOnly:true},
 ];
 const compiled=path.join(out,'ccd-sensor.mjs');
 await build({entryPoints:[path.join(root,'packages/avatar-core/src/ccd-sensor.ts')],outfile:compiled,bundle:true,platform:'node',format:'esm'});
