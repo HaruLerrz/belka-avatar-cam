@@ -1,5 +1,11 @@
 # 固定依賴、來源與散布紀錄
 
+## 0. 專案原創授權與第三方邊界
+
+專案原創程式碼依作者已確認的決策採根目錄 [MIT License](../LICENSE)；本次採用的文本與 PR #4 的已批准 MIT 完全相同。第三方程式、模型、原生函式庫及素材保留各自條款，根目錄 MIT 不會重新授權這些內容。套件的 `SOURCE-CODE.zip` 亦須含原創 MIT 文本；repo 中新增 LICENSE 不會自動改變先前已封裝的附件。
+
+原始碼可公開閱讀、原創程式採 MIT、模型使用條件與二進位散布是分開的核對項目；實際封裝內容與驗證範圍以新封裝收據為準。
+
 ## 1. 應用程式與建置工具
 
 | 元件 | 固定版本／revision | 授權與來源 |
@@ -39,7 +45,7 @@
 
 候選套件內的 `SOURCE-CODE.zip` 包含本次 app/helper 對應原始碼；`resources/licenses/sources/` 同時放入 pyvirtualcam 固定 commit 與 libyuv 固定子模組的完整來源封存檔。重建 pyvirtualcam 時，先解開 pyvirtualcam 來源，再將 libyuv 來源放入其 `external/libyuv/`，依上游的建置設定編譯。上游 wheel 維持原樣，沒有修改原生程式碼。
 
-本 repo 的專案自身授權仍待作者指定；此紀錄及附帶原始碼不代表所有相依元件改採相同條款，也不代表正式發佈授權審核已完成。
+專案原創程式碼採根目錄 MIT；此紀錄及附帶原始碼不會改變各相依元件的原有條款，也不代表正式發佈授權審核已完成。
 
 ## 4. 套件邊界與已知限制
 
@@ -68,7 +74,7 @@
 
 Mac Camera Extension／producer／host bridge 為依 Apple 官方介面撰寫的自有來源，不嵌入 OBS 的識別碼或二進位。正式 Mac 散布仍需有效的同團隊簽章、profile、公證與實機驗收，不能由 Windows ZIP 的結構檢查代替。
 
-前述第 3–5 節只記錄舊 OBS 原型及其保留的候選 ZIP。新原生套件的授權與輸入以個別封裝收據為準；專案自身授權仍待作者指定。
+前述第 3–5 節記錄舊 OBS 原型及保留的候選 ZIP；dev.6 Mac 候選另見下方固定依賴與 GPL 核對。新原生套件的授權與輸入以個別封裝收據為準；原創 MIT 不取代第三方條款。
 
 ## 2026-12-05 本機人像備料
 
@@ -100,3 +106,27 @@ Mac 新路線使用官方 OBS33.0.3 Camera Extension，保留其官方身份及�
 `speech-motion-v3.json` 為 6,543 bytes 的嘴部相對運動資料，來源為 OJjnr 自作並以 CC0-1.0 提供的 [Wikimedia.webm](https://commons.wikimedia.org/wiki/File:Wikimedia.webm)。只取前 0–1.5015 秒的 37 個姿勢，透過上述固定 LivePortrait motion 模型擷取官方 lip-only 索引 6、12、14、17、19、20；只保留 18 維相對表情差、六位小數、gain 0.65。來源、原影片 SHA、模型 revision／manifest／motion graph SHA 及取樣參數均保存在 JSON。
 
 App 不攜帶該影片、音訊或人物影像，也不使用使用者提供的影片作出貨動作。套用時保留目前照片的身份、姿態與非嘴部區域；這是本機模型推論，沒有訓練、錄音或語音同步。正式模型及相依套件授權仍依上方各項分別處理。
+
+## 2026-12-09 輕量元件與 DirectML 二進位條款
+
+Windows Light 元件包使用 CPython 3.11.18、NumPy 1.26.4、OpenCV Python Headless 4.10.0.84、Pillow 13.0.0 與 ONNX Runtime DirectML 1.24.4。原包中的 `onnxruntime/capi/DirectML.dll` 產品版本為 **1.15.4+241025-1615.1.dml-1.15.fac7597**；這個 DLL 適用 [Microsoft DirectML 1.15.4 二進位授權](https://www.nuget.org/packages/Microsoft.AI.DirectML/1.15.4/License)。ONNX Runtime 的 MIT，以及 DirectML GitHub 原始碼／範例的 MIT，都不取代這份二進位條款。
+
+- 未刪節條款保存於 [Microsoft-DirectML-1.15.4.txt](../tools/licenses/Microsoft-DirectML-1.15.4.txt)，來源、精確 DLL 身分及取得／正規化方式見 [provenance](../tools/licenses/Microsoft-DirectML-1.15.4.provenance.json)。
+- 條款第 1 節允許在 Windows／Xbox 上使用，並在開發的機器學習應用程式及服務中散布；第 3 節保留其用途、不得獨立提供、不得移除 Microsoft／供應者 notices 等限制。條款全文亦包含資料、出口及其他規定；此處摘要不增減任何權利。
+- Belka 將它作為 Windows 人物動畫元件的一部分；不把 DirectML 當成獨立通用軟體提供。Light 重新封裝須將上述條款與 provenance 放入 ZIP 的 `licenses/`，保留 ONNX Runtime `LICENSE`、`ThirdPartyNotices.txt`，以及各 Python 套件的 dist-info／第三方 notices。
+- 新增 repo 文件與條款不會自動修好舊 ZIP。新元件包必須有新檔名、完整 catalog 與 SHA-256；主程式須使用相符 catalog。封裝收據通過前，不宣稱二進位散布條件已全部核對完成。
+
+輕量模型由固定 LivePortrait MIT core 與上述五個官方 human weights 轉為 ONNX。`models/model-manifest.json` 記錄原權重、來源 revision 與每份圖的 hash；FP16 只作有損儲存、計算回 FP32。保留 LivePortrait MIT 與官方模型卡，且不加入非商業研究限定的 InsightFace 偵測模型。這些條件不能概括套用到上游 repo 內的所有 artwork 或其他模型。
+
+## 2026-12-09 Mac GPL 對應來源與示範素材
+
+Mac 首次元件會下載固定 pyvirtualcam 0.15.0 wheel；其上游固定 revision 的 [GPLv2](https://github.com/letmaik/pyvirtualcam/blob/dbac4732168c21f1337e30182957130f678aa058/LICENSE) 與 native 子元件條款均須保留。`helpers/virtualcam/virtualcam_helper.py` 在獨立 BVC1 process 中載入 pyvirtualcam；原創程式 MIT 與這個部署邊界不會取消 GPL 相依元件本身的義務，也不能單靠 process 分離就宣稱已完成所有組合關係的法律判定。
+
+散布 GPL 可執行物時，須按其第 2、3 節提供完整相符的可機器讀取來源與編譯／安裝腳本，或符合條款的其他來源提供方式。候選包已保存 pyvirtualcam 固定 commit 與 libyuv 固定子模組的來源封存；重建時將 libyuv 放入 `external/libyuv/`，保留 pyvirtualcam 的 setup／native 來源、上游與子元件 LICENSE，以及建置依賴與版本的可追溯紀錄。封存存在及 SHA 相符可證明內容身分；尚未執行的獨立重建須另外標示，不以這兩項代替重建證據。OBS 由使用者明確取得官方安裝程式，其本身及虛擬鏡頭條件另依官方 GPL 與附帶第三方條款處理。
+
+上游 source archives 原本帶有示範 GIF 與測試 JPEG；上游程式授權不能直接證明每份示範 artwork 的獨立權利。為避免將未核清的示範素材一起再散布，重新封裝採以下界線：
+
+1. 僅略去 pyvirtualcam 的 `examples/nyancat.gif`、`examples/screencasts/{latency,simple,video}.gif`，以及 libyuv 的 `unit_test/testdata/test{0..4}.jpg`。前四檔只供文件或範例播放；後五檔供圖像測試，核心 native 函式庫編譯不依賴這些媒體。
+2. 所有其餘程式、標頭、編譯／安裝腳本、LICENSE、AUTHORS 與子模組資訊保留原始位元組；附上被略去項目的相對路徑、理由、原始上游 tar 身分與新封存 hash。保留測試程式不表示在缺少測試媒體時已執行或通過該組測試。
+3. 篩選後的封存須明確命名及標註「略去示範／測試媒體的對應來源」，不能沿用原始 tar 的 hash，或稱其為未修改的完整上游壓縮檔。必要的 native 建置來源不能為縮小容量或移除媒體而刪去。
+4. 這個處理只改善附件範圍；原創 MIT、GPL 對應來源、模型及 Microsoft 二進位條款仍各自核對。真正的新附件清單與結果由封裝收據及公開前稽核報告記錄。

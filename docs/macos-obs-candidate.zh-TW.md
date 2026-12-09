@@ -17,7 +17,7 @@ Mac 鏡頭使用官方 OBS Camera Extension，以及已預先編譯的 pyvirtual
 
 這個一次性 App 拖放步驟參考 [Apple 的 App Translocation 示範](https://developer.apple.com/forums/thread/724969)，移動的是 App 本身；不能宣稱只搬父資料夾就會解除系統隔離。相關行為因 macOS 版本可能不同，仍待真機確認；程式不猜測原始隔離前路徑。
 
-候選 App 尚未由專案簽章或公證。原始 Electron arm64 主程式保留 linker ad-hoc 簽章，Intel 主程式原本未簽章；這不等於 Gatekeeper 核准。若系統拒絕開啟，請先保留錯誤交給協助測試者，參考 [Apple 開啟 App 說明](https://support.apple.com/en-us/102445)。程式不自動移除 quarantine、不更改系統安全設定，也不要求同學執行終端機指令。
+候選 App 尚未由專案簽章或公證。原始 Electron arm64 主程式保留 linker ad-hoc 簽章，Intel 主程式原本未簽章；這不等於 Gatekeeper 核准。若系統拒絕開啟，請先保留錯誤交給協助測試者，參考 [Apple 開啟 App 說明](https://support.apple.com/en-us/102445)。程式不自動移除 quarantine、不更改系統安全設定，也不要求使用者執行終端機指令。
 
 ## 3. 第一次允許官方鏡頭元件
 

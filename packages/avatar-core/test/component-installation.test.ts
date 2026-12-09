@@ -154,7 +154,10 @@ test('startup has its own bounded deadline beginning at the first startup event 
 
 test('a successful startup closes its phase timer instead of terminating an already installed runtime',async t=>{
  const f=await fixture();f.setMode('startup-success');const service=createComponentInstallation({...f.config,startupTimeoutMs:300});t.after(async()=>{await service.cancel();await cleanup(f.root);});
- await service.install();await new Promise(resolve=>setTimeout(resolve,350));assert.equal((await service.installedReady()).ready,true);assert.deepEqual(f.children[0]!.kills,[]);
+ // Fixture disk I/O must not consume the simulated startup deadline under parallel test load.
+ t.mock.timers.enable({apis:['setTimeout']});const scheduled=t.mock.method(globalThis,'setTimeout'),cleared=t.mock.method(globalThis,'clearTimeout');
+ try{await service.install();const startupTimer=scheduled.mock.calls.find(call=>call.arguments[1]===300)?.result;assert.notEqual(startupTimer,undefined);assert(cleared.mock.calls.some(call=>call.arguments[0]===startupTimer),'successful startup must clear its phase timer');t.mock.timers.tick(350);assert.equal((await service.installedReady()).ready,true);assert.deepEqual(f.children[0]!.kills,[]);}
+ finally{scheduled.mock.restore();cleared.mock.restore();t.mock.timers.reset();}
 });
 
 test('cancelling after atomic publication rejects the requested flow, keeps installed components, and never continues to motion preparation',async t=>{

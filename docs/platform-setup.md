@@ -14,7 +14,7 @@ Windows 10 的自有 DirectShow fallback 尚未實作，不能把 Windows 11 通
 
 目標 macOS 13+、Apple Silicon／arm64 與 Intel／x64。依[Mac 一般使用指南](mac-candidate-guide.zh-TW.md)完整解壓縮，使用 Finder 將 App 本身拖入旁邊的 BelkaAvatarCam 資料夾，再開啟。照片、模型及設定保存在同層 data，沒有默默改用 App Support 的大型資料位置。
 
-首次依介面取得官方 OBS，完成一次 Start Virtual Camera／Stop 及 macOS 本人允許相機延伸功能，之後關閉 OBS，由 Belka 直接傳送畫面；不需設定場景。已有舊版或不完整 OBS 會引導更新。Webex 選 OBS Virtual Camera，學校／組織仍可能禁止虛擬鏡頭。
+首次依介面取得官方 OBS，完成一次 Start Virtual Camera／Stop 及 macOS 本人允許相機延伸功能，之後關閉 OBS，由 Belka 直接傳送畫面；不需設定場景。已有舊版或不完整 OBS 會引導更新。Webex 選 OBS Virtual Camera，所屬組織仍可能禁止虛擬鏡頭。
 
 這條路沿用官方已簽章的鏡頭元件，不需自行簽署本專案 source-only extension；Belka App 自身尚未開發者簽章／公證。候選的 Finder／Gatekeeper、CPU 推論、真正送幀與 Webex 仍需 Mac 實機驗證。
 

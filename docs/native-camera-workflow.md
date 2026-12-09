@@ -2,7 +2,7 @@
 
 ## 1. 2026-12-04 使用者決策
 
-Windows 11 x64 取消 OBS 依賴，使用 Belka 自有原生攝影機元件。Mac dev.6 候選改用免費官方 OBS Camera Extension＋pyvirtualcam0.15.0，首次由介面引導一次啟用，日常 OBS 可關閉；不需同學學習場景。自有 Mac extension 來源保留為歷史 source-only 路線，沒有當成可用產品。
+Windows 11 x64 取消 OBS 依賴，使用 Belka 自有原生攝影機元件。Mac dev.6 候選改用免費官方 OBS Camera Extension＋pyvirtualcam0.15.0，首次由介面引導一次啟用，日常 OBS 可關閉；不需使用者學習 OBS 場景設定。自有 Mac extension 來源保留為歷史 source-only 路線，沒有當成可用產品。
 
 `0.1.0-dev.1` 舊 ZIP、其 RAW 測試及安裝指引保留作歷史原型證據。它們不代表新的原生元件已安裝或通過驗收。`0.1.0-dev.2` 是原生路徑施工版本；原生元件建置、安裝、OS 接收及 Webex 顯示分開記錄。
 

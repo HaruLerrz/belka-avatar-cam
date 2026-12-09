@@ -89,6 +89,6 @@ Apple Developer Program 若尚未加入，官方目前一般年費為 US$99／�
 
 Windows 上只執行 `--check` 與 8 項 archive／host／Mach-O metadata fixture。這不能證明 Mac CPU 推論、Camera Extension、簽章或 Webex 已通過。工具只在相符原生 Mac、拒絕錯架構／Rosetta 後允許 stage／prove；CPU 真正產生影格才寫 RUNTIME.json。預設只讀既有 cache，缺資產需由建置者明確指定 `--download` 才取固定公開來源。
 
-下一個真正需要外部資源的步驟：借到可用 Mac／Xcode，先完成 unsigned API 編譯及 CPU 實際影格；正式對同學分發還需要既有且合法授權的 Developer ID 團隊在自己的環境簽章、公證，以及系統啟用／會議接收實測。不要傳私鑰或密碼。若能免費借用既有資源，可不新增會員付款；目前沒有確認這些資源存在，也不自動申請付費會員。
+下一個真正需要外部資源的步驟：借到可用 Mac／Xcode，先完成 unsigned API 編譯及 CPU 實際影格；正式對外分發還需要既有且合法授權的 Developer ID 團隊在自己的環境簽章、公證，以及系統啟用／會議接收實測。不要傳私鑰或密碼。若能免費借用既有資源，可不新增會員付款；目前沒有確認這些資源存在，也不自動申請付費會員。
 
 Apple 對外分發路線的要求參考：[System Extensions](https://developer.apple.com/documentation/systemextensions)、[Camera Extension](https://developer.apple.com/documentation/coremediaio/creating-a-camera-extension-with-core-media-i-o)、[Notarization](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)。教育機構的 fee waiver 需由合資格法律實體申請核准，學生個人不自動適用：[官方減免資格](https://developer.apple.com/help/account/membership/fee-waivers)。
