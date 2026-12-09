@@ -60,7 +60,6 @@ Windows 第一次選用輕量製作、尚未安裝元件時，另需下載約 **
 
 - [PR #1：從需求規格到實際實作的開發紀錄](https://github.com/HaruLerrz/belka-avatar-cam/pull/1)
 - [PR #3：公開前安全檢查、修正與驗收紀錄](https://github.com/HaruLerrz/belka-avatar-cam/pull/3)
-- [交接案例：四張 PR 如何接續同一項工作](docs/pr-handoff-case.zh-TW.md)
 - [公開前核對紀錄與驗收條件](docs/publication-readiness.md)
 
 本專案的原創程式碼採 [MIT 授權](LICENSE)；其他使用的程式、模型與素材可能適用不同條款，詳見[第三方依賴與授權](docs/dependencies.md)。
