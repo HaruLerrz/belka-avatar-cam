@@ -30,6 +30,8 @@ Windows 第一次選用輕量製作、尚未安裝元件時，另需下載約 **
 
 b6 先顯示可操作介面，再背景還原已保存人物與檢查製作元件；驗證及預覽完成前，仍不開放輸出。此版本完成限定靜態核對，仍是開發預覽，Windows 新包實裝、Mac 真機及 Webex 尚未驗收。詳見[三平台交付與驗證範圍](docs/verification-pr5-local-installers.md)；[較早的公開前稽核](docs/publication-audit-report.md#11-2026-12-09-一般使用者預覽版整合與公開收尾)保留歷史。
 
+另有**尚未發布的 BAC-02 Windows 本機候選**：新增安裝後磁碟最佳化，並修正低 FPS 可能漏過閉眼峰值的問題。背景隔離安裝與同包重裝升級已通過，未驗收既有真人資料、前景操作或 Webex；Mac 免 OBS 仍缺編譯、簽章及真機。詳見[本輪修補與驗證範圍](docs/verification-bac02-first-version-20261211.md)。上方 b6 下載不包含這輪新修改。
+
 **GitHub 的「Code → Download ZIP」下載的是程式原始碼，無法直接當成安裝程式。**
 
 ## 第一次使用怎麼做？

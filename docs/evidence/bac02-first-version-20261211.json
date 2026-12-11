@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 1,
+  "createdUtc": "2026-12-11T06:03:53.028951+00:00",
+  "status": "SCOPED_BACKGROUND_VERIFIED_FIRST_VERSION_INCOMPLETE",
+  "authorization": {
+    "foreground": "DEFERRED_BY_USER",
+    "MacAndSigningResources": "UNAVAILABLE",
+    "merge": false,
+    "publication": false,
+    "paidCI": false
+  },
+  "refs": {
+    "main": "2f41154ab6d99ead61cae034cde3b73b7abb8cbb",
+    "PR5Base": "2f41154ab6d99ead61cae034cde3b73b7abb8cbb",
+    "PR5Head": "dc591759bca913939f1366057ed60a0536327047",
+    "historicalSourceOnlyHandoff": "c6c2144bbaec9360d086f773fae5bbf94a46ffd0",
+    "historicalPublishedHandoff": "49f48da82b9f5b9f85a8edd2ad6d7571ad5073df",
+    "publishedB6Source": "e53515ed04f76e8a90d40cb88095c458fdb55a45",
+    "newPackagedSource": "c8e027f27283f8065db47c485cac2398a6d50f22"
+  },
+  "host": {
+    "system": "Windows",
+    "version": "10.0.26300",
+    "architecture": "AMD64",
+    "node": "v24.23.0",
+    "electron": "45.6.1"
+  },
+  "appBuild": {
+    "schemaVersion": 1,
+    "version": "0.1.0-dev.6",
+    "buildHash": "2c3a777098d5",
+    "sourceFingerprint": "2c3a777098d57eff121c6403e98736ee1a47dfdc44c223103089b98fc0d4dff6",
+    "sourceRevision": "c8e027f27283f8065db47c485cac2398a6d50f22",
+    "productionFiles": 136
+  },
+  "compiled": {
+    "main.cjs": "009ead55c1281fd38ae2cfcb5c895e44ec1ad508334d46ae78139a6748793133",
+    "preload.cjs": "6dfd2f967b76a5f7493262866891333c937619fcddf1c0265544bf8deb77ef36",
+    "renderer/renderer.js": "201752083aec7d96c293bdb8f570ce0b22edd715a96a9c9572070d86aa55084e"
+  },
+  "windowsSetup": {
+    "file": "belka-avatar-cam-0.1.0-dev.6-2c3a777098d5-win32-x64-Setup.exe",
+    "bytes": 198114755,
+    "sha256": "3ca84fb107ee34d093378fd3150bd54917d315ed0b6f20e929d8b6c0c081e71e",
+    "manifestBytes": 53130,
+    "manifestSha256": "1d8debefcef045d0e621cb5ba8e75e0cb3ea1b564a15eb6928c4e0a116cbd296",
+    "payloadBytes": 197992393,
+    "payloadSha256": "d5529faa01a8945fd5cab639c355b452bb27026a6dd9e8236b2e628da17c65dd",
+    "appExpandedBytes": 438639973,
+    "entryCount": 332,
+    "installerUiRevision": "3",
+    "signedByProject": false,
+    "installerSources": {
+      "Setup.cs": "bf37cb56bf30dd59b891787e15933f2a2691b20b3cc83fb1bf02edb6087a12eb",
+      "SelfTest.cs": "d031ca4efd1a6de090678189c7e717e68e8e2615822012285f47b2131845ddc6"
+    }
+  },
+  "verification": {
+    "coreSerial": {
+      "passed": 683,
+      "failed": 0,
+      "skipped": 0,
+      "receipt": {
+        "path": "artifacts/local/bac02-20261211/core-serial-bac02-accepted.log.receipt.json",
+        "bytes": 437,
+        "sha256": "2a071e9fff32803b478fe8ef4921ba1e772fb81ca7e0fec4d9e74538ed2840a6"
+      },
+      "rawLog": {
+        "path": "artifacts/local/bac02-20261211/core-serial-bac02-accepted.log",
+        "bytes": 73628,
+        "sha256": "6fa7636b6877527db6dd60de8999a7ce9f1cb38ca5fe07e50317551c93bb5f23"
+      }
+    },
+    "typecheck": {
+      "nodeVersion": "v24.23.0",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "exitCode": 0,
+      "startedUtc": "2026-12-11T06:01:30.868893+00:00",
+      "finishedUtc": "2026-12-11T06:01:32.330707+00:00",
+      "log": "typecheck-committed-bac02.log",
+      "logBytes": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "foreground": false,
+      "nodeModeOnly": true
+    },
+    "build": {
+      "nodeVersion": "v24.23.0",
+      "args": [
+        "tools/build.mjs"
+      ],
+      "exitCode": 0,
+      "startedUtc": "2026-12-11T05:36:56.417531+00:00",
+      "finishedUtc": "2026-12-11T05:36:57.815136+00:00",
+      "log": "committed-build-bac02.log",
+      "logBytes": 110,
+      "logSha256": "7754dd6a588a4c36bd4d567fd3ba5a5a8374a1aae94d2bce6dec6550c6f9f33e",
+      "foreground": false,
+      "nodeModeOnly": true
+    },
+    "startupGuards": {
+      "passed": 14,
+      "failed": 0,
+      "evidence": {
+        "path": "artifacts/local/bac02-20261211/startup-guards-bac02.log",
+        "bytes": 118,
+        "sha256": "5187e1e1c9ec65312e46538eede706abe6cda0fb0cdb28bd48a7c94675a120a0"
+      }
+    },
+    "packagerFixtures": {
+      "passed": 22,
+      "failed": 0,
+      "evidence": {
+        "path": "artifacts/local/bac02-20261211/packager-fixtures-final.log",
+        "bytes": 126,
+        "sha256": "e3a1ad61d98a0ad085815296ab8a907844babcb22848c37faf1f67817ab19f5a"
+      }
+    },
+    "proofLifecycleMocks": {
+      "passed": 5,
+      "failed": 0,
+      "evidence": {
+        "path": "artifacts/local/bac02-20261211/proof-lifecycle-fixtures-final.log",
+        "bytes": 108,
+        "sha256": "67a1a4ec3ac20114c4940b8ccb9ab8a397b48a4e9c042547eefe5eb0576c6971"
+      }
+    },
+    "nativeMacStagerFixtures": {
+      "passed": 10,
+      "failed": 0,
+      "evidence": {
+        "path": "artifacts/local/bac02-20261211/native-macos-stage-fixtures-v2.log",
+        "bytes": 1171,
+        "sha256": "e1600ac46ddabb36a5240b199f3632ef7c08d805011aba91851826986444a209"
+      }
+    },
+    "nativeMacBuildPreflight": {
+      "result": "BLOCKED_EXPECTED_NO_MAC_SDK_OR_XCODE",
+      "rawLog": {
+        "path": "artifacts/local/bac02-20261211/native-macos-preflight-v2.log",
+        "bytes": 156,
+        "sha256": "44fc967eb2c1696c3195eccbde93532757ddf3f5bea0f28d1afa1736cf8bd01a"
+      }
+    },
+    "installerFixtures": {
+      "passed": 44,
+      "failed": 0,
+      "evidence": {
+        "path": "artifacts/local/bootstrap-installer-proof/20261211T053206Z/evidence.json",
+        "bytes": 8088,
+        "sha256": "c40dfe2bfb523e7745431e6c1c4fe7756c409df8899bb5215cccccf7e2e549a8"
+      }
+    },
+    "fullProofSmallFixture": {
+      "passed": 7,
+      "failed": 0,
+      "evidence": {
+        "path": "artifacts/local/bootstrap-full-package-proof/20261211T051839Z-1d7d753f/evidence.json",
+        "bytes": 17604,
+        "sha256": "361b787d0356ea60db3e9517d9a09cbe868c4ab90ed1dfc1ef98925403103f89"
+      }
+    },
+    "offscreenInstallerText": {
+      "checks": 78,
+      "evidence": {
+        "path": "artifacts/local/bac02-footprint-ui/ui-contrast-87788862a820/evidence.json",
+        "bytes": 17044,
+        "sha256": "4f6d6d8bd42cb478b82c4d46ea4ea851135d83991a275e4ae7f42b5aaa15d6cb"
+      },
+      "limit": "Offscreen text/contrast checks, not physical DPI or interactive acceptance"
+    },
+    "completeProductionPackageInstall": {
+      "evidence": {
+        "path": "artifacts/local/bootstrap-full-package-proof/20261211T054536Z-ff51e756/evidence.json",
+        "bytes": 40532,
+        "sha256": "f1841e30cc8996971fa194b2ecf2701605b19b69e8514668cb83f658c76a277d"
+      },
+      "mode": "isolated-install-and-optimized-upgrade",
+      "entryCount": 332,
+      "everyInstalledFileSha256Verified": true,
+      "archiveContentsSha256Verified": true,
+      "syntheticDataPreserved": true,
+      "syntheticFileIdentityPreserved": true,
+      "guiOpened": false,
+      "shortcutsCreated": false,
+      "applicationExecuted": false,
+      "cameraUsed": false,
+      "networkUsed": false,
+      "realLocalAppDataUsed": false,
+      "ownedProcessTreeExitConfirmed": true
+    },
+    "storage": {
+      "metric": "GetCompressedFileSizeW per-file sum; not disk free-space delta, excludes filesystem metadata/cluster rounding",
+      "before": 438639973,
+      "after": 248154600,
+      "logicalBytes": 438639973,
+      "compressionAlgorithm": "XPRESS8K",
+      "attemptedFiles": 95,
+      "failedFiles": 0,
+      "independentAllocationFollowup": {
+        "path": "artifacts/local/bac02-footprint-allocation-proof/final-summary.json",
+        "bytes": 3752,
+        "sha256": "398bc621ba98b77de6426bebb85359da80eeac7891bcef5140bb751db520f077"
+      }
+    },
+    "preciseFileAllocation": {
+      "allocationMetric": "Sum of FILE_STANDARD_INFO.AllocationSize for manifest payload files; excludes directory/filesystem metadata and global free-space attribution",
+      "allocatedBytesBefore": 439315064,
+      "allocatedBytesAfter": 248650360,
+      "allocatedBytesSaved": 190664704,
+      "percentSaved": 43.40044756580439,
+      "exe": {
+        "logicalBytes": 250806784,
+        "allocatedBytesBefore": 250810368,
+        "allocatedBytesAfter": 140255232,
+        "sha256": "31ad458e4d8d04164652574f4cbf9cf05e3e661975110e58585bbdcd1b035f32"
+      },
+      "allPayloadBytesAndFileIDsPreserved": true,
+      "additionalRuntimeCopiesInAllocationCheck": 0,
+      "environment": {
+        "windowsVersion": [
+          10,
+          0,
+          26300,
+          2,
+          ""
+        ],
+        "architecture": "x64",
+        "processor": "Intel(R) Core(TM) i7-10875H CPU @ 2.30GHz",
+        "processorEvidence": "Read fixed hardware registry ProcessorNameString; CIM unavailable in sandbox"
+      },
+      "syntheticData": {
+        "file": "data/BAC02-SYNTHETIC-PRESERVATION.txt",
+        "bytes": 81,
+        "sha256": "41c511a435c3b92320d23aec11077251bd5f692619b0a6eb8832ff706c811a11",
+        "sameFileIdentity": true,
+        "isPhotograph": false,
+        "isRealUserSettings": false
+      },
+      "receipt": {
+        "path": "artifacts/local/bac02-footprint-allocation-proof/final-summary.json",
+        "bytes": 3752,
+        "sha256": "398bc621ba98b77de6426bebb85359da80eeac7891bcef5140bb751db520f077"
+      },
+      "detailedReceipt": {
+        "path": "artifacts/local/bac02-footprint-allocation-proof/evidence.json",
+        "bytes": 624909,
+        "sha256": "29561c3ab10bd1d7b58c95caa651b5775f85e4cb554aac6a0831114b7d287a05"
+      }
+    },
+    "independentStaticSfxAudit": {
+      "status": "PASS_SCOPED_STATIC_WITH_12_EXACT_HEURISTIC_NOTES",
+      "receipt": {
+        "path": "artifacts/local/bac02-20261211/independent-sfx-audit-2c3a777098d5-v4-final.json",
+        "bytes": 11897,
+        "sha256": "5479fb53b93b92a78a8aeca1bdbac23119362e69d9e8f07646d5b578da587fdd"
+      },
+      "source": {
+        "files": 524,
+        "bytes": 12259650,
+        "snapshotSha256": "6268abc897e3dbe44be4b970bfbaba58e9369e0603db4e606d42457d2115c40f",
+        "rawCheckoutExact": true,
+        "normalizedGitBlobsExact": true,
+        "credentialMatchesAdded": 0
+      },
+      "noticesVsB6": {
+        "allPackagedNoticeFiles": 35,
+        "rawByteIdenticalToB6": true,
+        "historicalThreeWindowsEOLNotes": [
+          {
+            "path": "resources/licenses/Microsoft-Windows-Camera-MIT.txt",
+            "bytes": 1183,
+            "sha256": "dea9265341829002e2c23a7372393eb2ed6e26085fb623f38a4ba0af833f30a6",
+            "rawByteIdenticalToB6": true
+          },
+          {
+            "path": "resources/licenses/native/CppWinRT-MIT.txt",
+            "bytes": 1162,
+            "sha256": "9906940f61b1f0b533fa7d99baf55178b2808fbe113ea51dfbfad8572ccd5f2b",
+            "rawByteIdenticalToB6": true
+          },
+          {
+            "path": "resources/licenses/native/WIL-MIT.txt",
+            "bytes": 1183,
+            "sha256": "dea9265341829002e2c23a7372393eb2ed6e26085fb623f38a4ba0af833f30a6",
+            "rawByteIdenticalToB6": true
+          }
+        ],
+        "historicalMeaning": "The three LF-to-CRLF differences were accepted for the b6 release relative to its earlier baseline. This candidate retains those exact b6 bytes. No claim that every notice equals raw Git blob bytes.",
+        "allNoticesRawGitBlobEqual": "NOT_CLAIMED"
+      },
+      "privacyReview": {
+        "supplement": "artifacts/local/bac02-20261211/independent-sfx-token-supplement-2c3a777098d5-v1.json",
+        "sha256": "d1569c3d6abf2e5e877ddac0fce88117c7a79a3346e221cd383abdc76fcc88ac",
+        "reviewedExactCandidates": 12,
+        "unreviewedCandidates": 0,
+        "newSourceCredentialPatternMatches": 0,
+        "privateKeyGithubKnownHomePatternCounts": {
+          "private-key": 0,
+          "github-pat": 0,
+          "known-local-home": 0
+        },
+        "noGeneralSecretAbsenceClaim": true
+      },
+      "supplement": {
+        "path": "artifacts/local/bac02-20261211/independent-sfx-token-supplement-2c3a777098d5-v1.json",
+        "bytes": 15047,
+        "sha256": "d1569c3d6abf2e5e877ddac0fce88117c7a79a3346e221cd383abdc76fcc88ac"
+      },
+      "retainedEarlyReaderFailures": [
+        {
+          "path": "artifacts/local/bac02-20261211/independent-sfx-audit-2c3a777098d5-v1.json",
+          "bytes": 4673,
+          "sha256": "d049b197b485d9857ce991bd848cbe39dcaaf35089df796ef8975b294e8ac312"
+        },
+        {
+          "path": "artifacts/local/bac02-20261211/independent-sfx-audit-2c3a777098d5-v2.json",
+          "bytes": 1106,
+          "sha256": "b1cde283f249ee522ff535a80e41cc5111dfb03a2e091fbb21db393da535ea59"
+        },
+        {
+          "path": "artifacts/local/bac02-20261211/independent-sfx-audit-2c3a777098d5-v3.json",
+          "bytes": 9117,
+          "sha256": "1543c480850e5455dcf464b39513b0920a87798e073c4c81e12a16982411a3b3"
+        }
+      ]
+    },
+    "localDeliveryCheck": {
+      "status": "PASS",
+      "releaseFileCount": 14,
+      "checkedPackageArtifacts": 4,
+      "releaseBytes": 901417731,
+      "stalePackageBytes": 0,
+      "issues": [],
+      "checkReceipt": {
+        "path": "artifacts/local/bac02-local-delivery-2c3a777098d5-20261211/final-root-release-check.json",
+        "bytes": 339,
+        "sha256": "66f88071b52338d95ff35a8d79ed9d6d69f333b0f06b9bc4bde0770c9a90bfd1"
+      },
+      "reversiblePreservationAndAll14FileHashReceipt": {
+        "path": "artifacts/local/bac02-local-delivery-2c3a777098d5-20261211/final-delivery-swap-receipt.json",
+        "bytes": 12005,
+        "sha256": "dbb66a0f5c98ffc374a4430108facb6a67e7fadbf9371c6110b343f9e92528dc"
+      },
+      "spaceFreedClaimed": 0
+    }
+  },
+  "publicPhotoQA": {
+    "status": "PASS_SCOPED_BACKGROUND_CHECKS_PRODUCT_ACCEPTANCE_PENDING",
+    "productionNaturalIdleSha256": "163dece06043f31867fdea5ec9d4c6b293a328a33cec8263e8c8e86564e30824",
+    "receipt": {
+      "path": "artifacts/local/bac02-public-quality-20261211/quality-review.json",
+      "bytes": 9680,
+      "sha256": "317ee65d5e11ed1d5ee55de25d377de3d520cbe728d6fdb0d5a632a824a3c470"
+    },
+    "actualNeuralModelRenderCalls": 124,
+    "actualInferenceSeconds": 142.3513183000013,
+    "sameStageAIWorkflow": false,
+    "foregroundProduct": false,
+    "newMotionBankFiles": 11,
+    "clips": 7,
+    "changedIdleFramesAcrossAB": 6,
+    "nonIdleFramesUnchanged": true,
+    "afterGPUVideos": [
+      {
+        "path": "artifacts/local/bac02-public-quality-20261211/public-after-blink-gpu-4fps-32s.mp4",
+        "bytes": 389928,
+        "sha256": "837f41d6ce2a354d47d84e81079d53f37a516ee42619be02d9acad7134183412"
+      },
+      {
+        "path": "artifacts/local/bac02-public-quality-20261211/public-after-blink-gpu-6fps-32s.mp4",
+        "bytes": 381093,
+        "sha256": "289765f04126bd6d87a51c28d3ac5dfa07b9ace376672e35ced33552c3677ece"
+      },
+      {
+        "path": "artifacts/local/bac02-public-quality-20261211/public-after-blink-gpu-8fps-32s.mp4",
+        "bytes": 598003,
+        "sha256": "75c6e1b9b7b99151b513879da80304ae11ce85697b08a1071754d9ddddfae43e"
+      }
+    ],
+    "limits": [
+      "Public person and room are separate photos; composite lighting/scale is not same-scene naturalness acceptance",
+      "Custom hidden QA WebGL, not product GUI or virtual-camera consumer",
+      "No audio synchronization or all-photo quality claim",
+      "Historical QA receipt predates code commit; production source hash independently matches packaged c8e027f"
+    ]
+  },
+  "preservedFailedRuns": [
+    {
+      "path": "artifacts/local/bac02-20261211/core-serial-bac02.log",
+      "bytes": 130298,
+      "sha256": "530dfcff8d06bfb23fdb17fca50f4bcc0d7f3dacb3dd64e81c930d9105eecb9e"
+    },
+    {
+      "path": "artifacts/local/bac02-20261211/core-serial-bac02-final.log",
+      "bytes": 74427,
+      "sha256": "6e28c29f55f1c055c3b21c0363186579904d2153b15b589069dd39e5164e7af7"
+    },
+    {
+      "path": "artifacts/local/bac02-20261211/build-bac02-initial.log",
+      "bytes": 581,
+      "sha256": "d6ebaab36fc8be16da371d39f1647d683b8c461640153d0cc7b56bf862270ebe"
+    }
+  ],
+  "notRun": [
+    "Product foreground and upgraded-product startup performance",
+    "Windows minimize/global shortcuts/conflicts",
+    "Real-user photo/settings upgrade acceptance",
+    "Windows MF camera and Webex consumer",
+    "Mac native compilation/signing/notarization/arm64 and Intel device acceptance",
+    "First-use runtime/model installation using new Setup",
+    "Full first-version naturalness acceptance"
+  ],
+  "cloud": {
+    "changed": false,
+    "latestObservedPublishedRelease": "v0.1.0-dev.6-b6e7b2a5ead7",
+    "releaseId": 477626135,
+    "publishedAssets": 14,
+    "publishedAssetBytes": 902133743,
+    "newLocalCandidateUploaded": false,
+    "mainChanged": false,
+    "historicalBinaryRecoveryPerformed": false
+  },
+  "evidenceScope": "Only named project outputs and newly owned isolated fixtures. No private directories scanned. Large ignored logs/media/installers remain local; tracked evidence contains hashes and sanitized relative pointers only."
+}
