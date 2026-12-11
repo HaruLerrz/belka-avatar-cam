@@ -96,8 +96,34 @@
 
 機器可讀摘要：[bac02-first-version-20261211.json](evidence/bac02-first-version-20261211.json)。大型原始 log、公開照片衍生媒體、隔離 runtime、安裝包與逐檔清單保留在 ignored `artifacts/local/`／本機交付目錄，不加入 Git。小收據的相對路徑、bytes、SHA、時間與限定結果在摘要中提供；沒有上傳私人內容。
 
-本機 `release/delivery.json`、`START-HERE-zh-TW.txt`、`CHOOSE-PLATFORM-zh-TW.txt` 與 SHA256SUMS 已同步：14 檔、901,417,731 bytes。Windows 使用上述新候選；兩個 Mac 明示沿用 e535／FPb6 的 OBS 候選，沒有新 native Mac 成品；Light 原包不變。清單標為 `BACKGROUND_VERIFIED_FIRST_VERSION_INCOMPLETE`／`LOCAL_ONLY_NOT_UPLOADED`，沒有新的已發布 tag。
+首次交付（文件 head `6bfb7535bb56a62740e5123db76b97a07de26dd9`）的本機 `release/delivery.json`、`START-HERE-zh-TW.txt`、`CHOOSE-PLATFORM-zh-TW.txt` 與 SHA256SUMS 已同步：14 檔、901,417,731 bytes。Windows 使用上述新候選；兩個 Mac 明示沿用 e535／FPb6 的 OBS 候選，沒有新 native Mac 成品；Light 原包不變。清單標為 `BACKGROUND_VERIFIED_FIRST_VERSION_INCOMPLETE`／`LOCAL_ONLY`（未上傳），沒有新的已發布 tag。後續僅補 metadata 的新快照見第 7 節。
 
 正式執行 `python -B tools/check-release.py --json`：PASS，核四份主包／元件、`stalePackageBytes=0`、`issues=[]`；另以交付 receipt 核完整 14 檔 SHA。check receipt SHA `66f88071b52338d95ff35a8d79ed9d6d69f333b0f06b9bc4bde0770c9a90bfd1`，換入 receipt SHA `dbb66a0f5c98ffc374a4430108facb6a67e7fadbf9371c6110b343f9e92528dc`。
 
 原 root release 的 17 檔（75eb 交付與本輪中間 ZIP／小收據）依逐檔 bytes／SHA／file ID 可逆保存在新建 `artifacts/local/bac02-preserved-75eb-before-2c3a777098d5-20261211/`；不回寫歷史 b6／75eb 上傳前快照。沒有刪除，搬移不計為釋放容量，沒有以本機 1.2GB 規則刪除任何雲端版本。沒有驗收前景、Mac 真機或 Webex，不能把本次背景 PASS 視為第一版已全部完成。
+
+## 7. 背景補驗：舊 b6 格式升級與壓縮 EXE 載入
+
+總監要求改名對話後繼續可在背景做的工作。本次只補驗證，沒有改 production code、重打包或重跑既有 683 項回歸；包內 source 仍為 c8e027f／FP2c3，不能把後續文件 head 當新 App 來源。監工對原 head 的 [第一輪程式複審](https://github.com/HaruLerrz/belka-avatar-cam/pull/6#issuecomment-7612035617) 為 `SCOPED_CODE_REVIEW_PASS_WITH_UAT_GATES`，未代替其親跑測試或真機驗收。
+
+### 舊格式與跨版本受控 fixture
+
+實讀固定 e535 與 c8 的 `Setup.cs`：歷史 installed receipt 僅 `schemaVersion`、`kind`、`manifestSha256`、`package` 四欄；新版本多一個選用 `diskOptimization`。`PackageManifest`、canonical `ManifestIdentity`、`ValidateManifest` 與 `Existing` 的文字相同；外層封裝收據的 `installerUiRevision` 不屬於 installed receipt。
+
+專用 harness 限定先前建立的唯一 owned Temp app、其完整 332 檔清單與原合成資料 ID；新舊 SFX、sidecar、計畫檔、runner 及五份 source 均綁定精確 SHA。正常環境唯讀 preflight 通過，再以目前受控引擎建立真 b6 payload，使用相同 serializer 投影 e535 的精確四欄收據，讓 `diskOptimization` **真正缺席**，再升級至新候選。沒有執行舊 SFX／GUI，沒有使用真人資料，不能稱為真正舊版使用者安裝的完整升級驗收。
+
+實跑 `PASS_SCOPED_CROSS_VERSION_FIXTURE`：舊 337 檔至新 332 檔的完整清單／SHA 通過；五個已知 sourcemap 正確退役，合計 3,304,665 bytes。原 81-byte 合成文字的 SHA、內容與 file ID 在四個 snapshot 都相同；最後回到新 2c3 候選，95 檔壓縮、零失敗，payload 配置量仍為 248,650,360 bytes。一般程式檔經交易重建，其 file ID 不作跨版本不變的宣稱。
+
+owned process tree 已退出，成功 snapshot 的固定 root 守衛只准 `app` 與原 guard，沒有交易殘留。兩份交易 payload 加 16MiB reserve 的邏輯估算為 897,320,114 bytes；這是階段預算，不能稱為 OS 內部壓縮暫存、metadata 或磁碟配置的硬性上限。永久新增 runtime 副本為零。Sandbox Temp 映射拒絕、早期計畫檔信任守衛修訂及 preflight 紀錄均保留；沒有放寬一般 proof 的 fresh-root 限制。
+
+### 壓縮 EXE 無視窗載入
+
+以 `ELECTRON_RUN_AS_NODE=1` 執行內建 stdin gate／版本查詢，升級前與升級後均通過；最終觀測 Node 24.23.0／Electron 45.6.1、exit 0、owned tree 退出。每次 probe 內 EXE bytes／file ID／配置量及合成資料均不變，沒有載入產品 entry point、renderer、相機或 Webex。
+
+首次測試 helper 的 LF 門控遭 Windows text stdin 轉成 CRLF 而 exit 72；改以明確 ASCII `G` 門控後通過，原始失敗 source／log／receipt 保留。這是 helper 協定問題，不是 App 失敗。SHA 預讀已暖化檔案快取，**不以測時宣稱冷啟動、GUI 可互動或完整輸出準備的效能**。
+
+### 後續交付快照與保留缺口
+
+本機四份 metadata 已補以上限定結果；14 檔新總量為 901,425,297 bytes，十份包／收據／sidecar 的 bytes、SHA 與 file ID 未變，舊 metadata 與第 6 節快照保留。新 `check-release.py` PASS／`stalePackageBytes=0`／`issues=[]`。 [補驗證據](evidence/bac02-background-followup-20261211.json) 提供精確收據／source pins；cross-version raw receipt SHA `ca0a604500402094ed276bc7963dc193ac79a818962c448b86b82355b4a7f060`，最終 loader SHA `a92f6c9a02e33b570c91f8f3ca518f5e75b2b630c72c0fb3449a519244772e72`。
+
+前景操作、真人資料、完整自然度、虛擬鏡頭／Webex、壓縮前後產品效能及 Mac 真機門檻仍保留。後續 [28a／94b 歷史 Release 安全恢復工單](https://github.com/HaruLerrz/belka-avatar-cam/pull/5#issuecomment-7612045926) 為獨立分支／PR，不混入本工程與 UAT，也沒有因本次版本升級測試而恢復或發布歷史包。
