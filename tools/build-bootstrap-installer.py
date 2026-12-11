@@ -31,7 +31,7 @@ MAX_MANIFEST = 1024 * 1024
 FIRST_USE = {'firstUseDownloadBytes': 789_711_373, 'firstUseExpandedBytes': 1_395_437_567, 'firstUsePeakDiskBytes': 2_189_343_244}
 PREFIX = 'Belka Avatar Cam-win32-x64/'
 VERSION = '0.1.0-dev.6'
-INSTALLER_UI_REVISION = '2'
+INSTALLER_UI_REVISION = '3'
 PORTABLE_MARKER = b'{"schemaVersion":1,"kind":"belka-portable","dataDirectory":"data"}\n'
 CHUNK = 1024 * 1024
 

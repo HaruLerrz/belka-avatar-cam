@@ -38,12 +38,18 @@ namespace BelkaAvatarCam.BootstrapSetup {
                 throw new SetupFailure("guard", "Proof root must contain only its exact guard; an existing target is never replaced or cleaned.");
             return root;
         }
+        private static void WaitForOwnedParent() {
+            string name = Environment.GetEnvironmentVariable("BELKA_PROOF_START_GATE");
+            if (!Regex.IsMatch(name ?? "", "^Local\\\\BelkaBootstrapProof-[a-f0-9]{32}$", RegexOptions.CultureInvariant)) throw new SetupFailure("proof_process_gate", "Launch this proof through tools/bootstrap-full-package-proof.py so its complete process tree is owned.");
+            using (var gate = EventWaitHandle.OpenExisting(name)) if (!gate.WaitOne(30000)) throw new SetupFailure("proof_process_gate", "Owned proof parent did not release its start gate; no disk or child work started.");
+        }
         [STAThread] private static int Main(string[] args) {
             Console.OutputEncoding = new UTF8Encoding(false);
             try {
-                if (args.Length != 7 || (args[0] != "--inspect" && args[0] != "--install") || args[1] != "--setup" || args[3] != "--sha256" || args[5] != "--root" || !Policy.HashPattern.IsMatch(args[4]))
-                    throw new SetupFailure("arguments", "Use --inspect|--install --setup <absolute Setup.exe> --sha256 <lowercase SHA256> --root <fresh guarded Temp folder>.");
-                bool install = args[0] == "--install"; string setup = Absolute(args[2]), root = GuardedRoot(args[6]);
+                WaitForOwnedParent();
+                if (args.Length != 7 || (args[0] != "--inspect" && args[0] != "--install" && args[0] != "--install-upgrade-optimized") || args[1] != "--setup" || args[3] != "--sha256" || args[5] != "--root" || !Policy.HashPattern.IsMatch(args[4]))
+                    throw new SetupFailure("arguments", "Use --inspect|--install|--install-upgrade-optimized --setup <absolute Setup.exe> --sha256 <lowercase SHA256> --root <fresh guarded Temp folder>.");
+                bool optimizeUpgrade = args[0] == "--install-upgrade-optimized", install = args[0] != "--inspect"; string setup = Absolute(args[2]), root = GuardedRoot(args[6]);
                 long setupBytes = new FileInfo(setup).Length;
                 if (setupBytes < 4096 + Policy.FooterBytes || setupBytes > Policy.MaxSetupBytes) throw new SetupFailure("setup_size", "Setup must be a complete SFX below 200,000,000 bytes.");
                 using (var pinnedInput = new FileStream(setup, FileMode.Open, FileAccess.Read, FileShare.Read)) using (var cancellation = new CancellationTokenSource()) {
@@ -52,24 +58,42 @@ namespace BelkaAvatarCam.BootstrapSetup {
                     if (actualSha != args[4]) throw new SetupFailure("setup_sha", "Whole Setup.exe SHA256 does not match the explicit trusted value.");
                     using (Bundle bundle = Bundle.Open(setup)) {
                         PackageManifest manifest = bundle.Manifest;
-                        if (manifest.version != Policy.CurrentVersion || manifest.target != "win32-x64" || manifest.expandedBytes + ReserveBytes >= NewDataCap)
+                        long newDataUpperBound = checked(manifest.expandedBytes * (optimizeUpgrade ? 2 : 1) + ReserveBytes);
+                        if (manifest.version != Policy.CurrentVersion || manifest.target != "win32-x64" || newDataUpperBound >= NewDataCap)
                             throw new SetupFailure("proof_budget", "Proof accepts only dev.6 folder-install Windows x64 with new payload plus reserve strictly below 1 GB.");
-                        long newDataUpperBound = manifest.expandedBytes + ReserveBytes;
                         if (new DriveInfo(Path.GetPathRoot(root)).AvailableFreeSpace < newDataUpperBound) throw new SetupFailure("proof_disk", "Insufficient free disk space for the bounded proof payload.");
-                        string target = Policy.Under(root, "app"); string outcome = null;
+                        string target = Policy.Under(root, "app"); string outcome = null; long allocatedBefore = 0, allocatedAfter = 0; bool syntheticDataPreserved = false, syntheticFileIdentityPreserved = false; DiskOptimizationReceipt optimization = null;
                         if (install) {
                             // No shortcuts, application launch, camera registration or product code execution.
                             outcome = Installation.Install(bundle, target, cancellation.Token, Progress, false, null);
                             PackageManifest existing = Installation.Existing(target, cancellation.Token); // inventory + each file SHA256
                             if (Policy.ManifestIdentity(existing) != Policy.ManifestIdentity(manifest)) throw new SetupFailure("proof_receipt", "Installed receipt differs from the exact input package.");
+                            if (optimizeUpgrade) {
+                                foreach (FileRow row in manifest.files) allocatedBefore = checked(allocatedBefore + DiskOptimization.AllocatedBytes(Policy.Under(target, row.path)));
+                                string data = Policy.Under(target, "data"); Directory.CreateDirectory(data);
+                                string fixture = Policy.Under(target, "data/BAC02-SYNTHETIC-PRESERVATION.txt");
+                                byte[] synthetic = Encoding.UTF8.GetBytes("Belka synthetic user data preservation proof; no private photograph or settings.\n");
+                                using (var output = new FileStream(fixture, FileMode.CreateNew, FileAccess.Write, FileShare.None)) { output.Write(synthetic, 0, synthetic.Length); output.Flush(true); }
+                                Native.FileInformation before, after;
+                                using (var input = new FileStream(fixture, FileMode.Open, FileAccess.Read, FileShare.Read)) if (!Native.GetFileInformationByHandle(input.SafeFileHandle, out before)) throw new SetupFailure("proof_file_id", "Cannot identify synthetic preservation file");
+                                outcome = Installation.Install(bundle, target, cancellation.Token, Progress, false, true, null);
+                                Installation.Existing(target, cancellation.Token);
+                                syntheticDataPreserved = File.ReadAllBytes(fixture).SequenceEqual(synthetic);
+                                using (var input = new FileStream(fixture, FileMode.Open, FileAccess.Read, FileShare.Read)) if (!Native.GetFileInformationByHandle(input.SafeFileHandle, out after)) throw new SetupFailure("proof_file_id", "Cannot identify preserved synthetic file");
+                                syntheticFileIdentityPreserved = before.volume == after.volume && before.indexHigh == after.indexHigh && before.indexLow == after.indexLow;
+                                if (!syntheticDataPreserved || !syntheticFileIdentityPreserved) throw new SetupFailure("proof_data", "Synthetic private data was changed or copied instead of preserved");
+                                optimization = Policy.Json.Deserialize<InstallReceipt>(File.ReadAllText(Policy.Under(target, Policy.Receipt), Encoding.UTF8)).diskOptimization;
+                                foreach (FileRow row in manifest.files) allocatedAfter = checked(allocatedAfter + DiskOptimization.AllocatedBytes(Policy.Under(target, row.path)));
+                            }
                         } else bundle.VerifyArchive(cancellation.Token, Progress, true);
-                        Write(new { eventType = "result", status = "PASS", mode = install ? "isolated-full-package-install" : "read-only-package-inspect", setupPath = setup,
+                        Write(new { eventType = "result", status = "PASS", mode = optimizeUpgrade ? "isolated-install-and-optimized-upgrade" : install ? "isolated-full-package-install" : "read-only-package-inspect", setupPath = setup,
                             setupBytes = setupBytes, setupSha256 = actualSha, payloadSha256 = manifest.payloadSha256, manifestSha256 = bundle.ManifestSha256,
                             version = manifest.version, target = manifest.target, entryCount = manifest.files.Length, appExpandedBytes = manifest.expandedBytes,
                             newPhysicalBytesUpperBound = newDataUpperBound, newPhysicalBytesCap = NewDataCap, proofRoot = root, installedTarget = install ? target : null,
                             existingReceiptVerified = install, everyInstalledFileSha256Verified = install, archiveContentsSha256Verified = true,
                             targetPreservedForParentSmoke = install, runnerFilesWritten = install, guiOpened = false, shortcutsCreated = false,
                             applicationExecuted = false, cameraUsed = false, networkUsed = false, realLocalAppDataUsed = false,
+                            requestedOptimizedUpgrade = optimizeUpgrade, syntheticDataPreserved, syntheticFileIdentityPreserved, allocatedBytesBefore = allocatedBefore, allocatedBytesAfter = allocatedAfter, diskReductionObserved = optimizeUpgrade && allocatedAfter < allocatedBefore, diskOptimization = optimization,
                             note = install ? "Only the application was installed into the guarded Temp folder; first-use runtime/model installation and product smoke are separate." : "Input was read and hashed; no application files were extracted." });
                         return 0;
                     }

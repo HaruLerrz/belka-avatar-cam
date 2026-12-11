@@ -12,7 +12,7 @@ interface MacRequestReceipt { state: string; operation: string; requestId: strin
 interface MacHostBridge { status(): MacHostStatus; request(operation: 'activate' | 'deactivate', callback: (value: MacRequestReceipt) => void): {requestId: string; operation: string; accepted: boolean} }
 const run = promisify(execFile);
 const errorMessage = (error: unknown): string => (error instanceof Error ? error.message : String(error)).slice(0, 1500);
-export interface NativeSetupOptions { getWindow: () => BrowserWindow | null; canChange: () => boolean; locations: CameraLocations }
+export interface NativeSetupOptions { getWindow: () => BrowserWindow | null; canChange: () => boolean; locations: CameraLocations; cameraConfigurationError?:string }
 
 export function registerNativeSetup(options: NativeSetupOptions): { inspect: () => Promise<CameraSetupSnapshot>; command: () => NativeCameraCommand | null } {
   let snapshot: CameraSetupSnapshot = { state: 'checking', backend: null, cameraName: 'Belka Avatar Cam', message: '正在檢查 Belka 鏡頭元件…', canInstall: false };
@@ -21,7 +21,7 @@ export function registerNativeSetup(options: NativeSetupOptions): { inspect: () 
   let windowsInstallerLaunchedAt: number | undefined;
   let activationLaunch: Promise<CameraSetupSnapshot> | undefined;
   let macBridge: MacHostBridge | undefined;
-  const command = (): NativeCameraCommand | null => resolveNativeCamera(options.locations);
+  const command = (): NativeCameraCommand | null => options.cameraConfigurationError?null:resolveNativeCamera(options.locations);
   const emit = (value: CameraSetupSnapshot): CameraSetupSnapshot => { snapshot = value; options.getWindow()?.webContents.send('setup:progress', value); return value; };
   const trusted = (event: IpcMainInvokeEvent): void => {
     if (event.sender !== options.getWindow()?.webContents || !event.senderFrame?.url.startsWith('belka://app/')) throw new Error('無效的操作來源。');
@@ -36,6 +36,7 @@ export function registerNativeSetup(options: NativeSetupOptions): { inspect: () 
     return macBridge;
   };
   const inspectNow = async (): Promise<CameraSetupSnapshot> => {
+    if(options.cameraConfigurationError)return emit({state:'error',backend:null,cameraName:'Belka Avatar Cam',canInstall:false,message:options.cameraConfigurationError});
     const camera = command();
     if (!camera) return emit({ state: 'unsupported', backend: null, cameraName: 'Belka Avatar Cam', message: '這一版尚未支援這個作業系統或 CPU，請使用對應的 Windows／Mac 安裝包。', canInstall: false });
     if (!nativeFilesPresent(camera)) return emit({ state: 'component-missing', backend: camera.backend, cameraName: camera.cameraName, message: '這個版本缺少 Belka 鏡頭元件，請使用包含原生鏡頭元件的完整安裝包。', canInstall: false });

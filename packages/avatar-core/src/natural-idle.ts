@@ -14,7 +14,11 @@ export function shortBlinkClosure(elapsedSeconds:number):number {
  if(elapsedSeconds<=0||elapsedSeconds>=.25)return 0;
  return .7*(elapsedSeconds<.07?elapsedSeconds/.07:1-(elapsedSeconds-.07)/.18);
 }
-/** Event starts use milliseconds, independent of producer FPS. Low FPS may miss a brief peak or a whole visible blink. */
+/** Event starts use milliseconds, independent of producer FPS. Each output slot
+ * preserves an authored closure peak that occurred since the preceding slot.
+ * The peak slot selects the existing most-closed authored pose. Neural controls
+ * and the continuous blink duration are unchanged; no new image is generated.
+ */
 export class NaturalIdle {
  readonly seed:number;readonly outputFps:number;readonly blinkEnabled:boolean;
  constructor(options:NaturalIdleOptions={}) {
@@ -41,6 +45,15 @@ export class NaturalIdle {
   const result=(frameIndex:NaturalIdleSample['frameIndex'],phase:NaturalIdleSample['phase'],start:number|null):NaturalIdleSample=>({frameIndex,phase,contentTick:tick,eventStartTick:start===null?null:Math.floor(start*this.outputFps/1000),eventStartSeconds:start===null?null:start/1000});
   if(this.blinkEnabled)for(const start of this.blinkNear(milliseconds)){
    if(start<notBefore)continue;const closure=shortBlinkClosure((milliseconds-start)/1000);
+   // Sampling only the instant at a low-rate tick could show a half-open eye and
+   // omit the whole closure. Represent that peak with the existing most-closed
+   // cell1 in its first causal slot, once per event. This is a common authored
+   // pose choice, not photo-specific calibration. Skipped draws are not replayed.
+   const peakTick=Math.ceil((start+70)*this.outputFps/1000-1e-8);
+   if(tick===peakTick)return result(1,'closed',start);
+   // At4/6FPS one closure sample already occupies167–250ms. Adding a leading
+   // half-open sample would lengthen a short blink into a visible slow squint.
+   if(this.outputFps<=6)continue;
    if(closure<=0)continue;let nearest:typeof EYE_STATES[number]=EYE_STATES[0];for(const state of EYE_STATES)if(Math.abs(state.closure-closure)<Math.abs(nearest.closure-closure))nearest=state;
    if(nearest.frame!==0)return result(nearest.frame,nearest.frame===1||nearest.frame===6?'closed':'half-open',start);
   }

@@ -40,6 +40,7 @@ namespace BelkaAvatarCam.BootstrapSetup {
         }
         [STAThread] private static int Main(string[] args) {
             try {
+                Console.OutputEncoding = new UTF8Encoding(false);
                 Assert(args.Length == 1 && Path.IsPathRooted(args[0]), "Pass one exact owned proof directory");
                 string root = Policy.Full(args[0]), parent = Policy.Full(Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), "."));
                 Assert(root == parent && Path.GetFileName(root).StartsWith("ui-contrast-", StringComparison.Ordinal), "Proof may only write beside its own scoped executable"); Policy.NoReparse(root);
@@ -52,20 +53,20 @@ namespace BelkaAvatarCam.BootstrapSetup {
                         using (var form = new Ui(fake)) {
                             form.AutoScaleMode = AutoScaleMode.None; float scale = dpi / 96f; if (dpi != 96) form.Scale(new SizeF(scale, scale)); form.Font = new Font("Microsoft JhengHei UI", 10 * scale); form.ClientSize = new Size((int)(680 * scale), (int)(720 * scale));
                             Handles(form); form.PerformLayout();
-                            var shortcuts = (DarkCheckBox)Find(form, "create-shortcuts"); var launch = (DarkCheckBox)Find(form, "launch-after-install"); var browse = (DarkButton)Find(form, "browse-destination"); var install = (DarkButton)Find(form, "install-action"); var cancel = (DarkButton)Find(form, "cancel-action"); var destination = (TextBox)Find(form, "destination");
+                            var shortcuts = (DarkCheckBox)Find(form, "create-shortcuts"); var launch = (DarkCheckBox)Find(form, "launch-after-install"); var optimize = (DarkCheckBox)Find(form, "optimize-disk"); var browse = (DarkButton)Find(form, "browse-destination"); var install = (DarkButton)Find(form, "install-action"); var cancel = (DarkButton)Find(form, "cancel-action"); var destination = (TextBox)Find(form, "destination"); destination.Text = "C:\\BelkaAvatarCam";
                             bool ready = state == "ready", completed = state == "completed";
-                            shortcuts.Enabled = ready; shortcuts.Checked = !ready; browse.Enabled = ready; install.Enabled = ready || completed; cancel.Enabled = ready || completed; destination.ReadOnly = !ready; launch.Enabled = true;
+                            shortcuts.Enabled = ready; shortcuts.Checked = !ready; optimize.Enabled = ready; browse.Enabled = ready; install.Enabled = ready || completed; cancel.Enabled = ready || completed; destination.ReadOnly = !ready; launch.Enabled = true;
                             if (completed) { install.Text = "完成並開啟(&F)"; cancel.Text = "關閉(&C)"; }
-                            Assert(form.Text.Contains("安裝介面 1"), "Installer UI identity missing"); Assert(!form.Visible, "The proof must never show a form"); Assert(shortcuts.AutoCheck && launch.AutoCheck && shortcuts.AccessibleRole == AccessibleRole.CheckButton && launch.AccessibleRole == AccessibleRole.CheckButton, "Native checkbox behavior/accessibility changed"); Assert(destination.Enabled && destination.ReadOnly == !ready && browse.Enabled == ready, "Destination edit/readonly contract changed"); Assert(!shortcuts.Checked || !shortcuts.Enabled, "Probe state invalid");
+                            Assert(form.Text.Contains("安裝介面 3"), "Installer UI identity missing"); Assert(!form.Visible, "The proof must never show a form"); Assert(shortcuts.AutoCheck && launch.AutoCheck && optimize.AutoCheck && shortcuts.AccessibleRole == AccessibleRole.CheckButton && launch.AccessibleRole == AccessibleRole.CheckButton && optimize.AccessibleRole == AccessibleRole.CheckButton, "Native checkbox behavior/accessibility changed"); Assert(optimize.Checked && optimize.Enabled == ready && destination.Enabled && destination.ReadOnly == !ready && browse.Enabled == ready, "Destination or optimization edit contract changed"); Assert(!shortcuts.Checked || !shortcuts.Enabled, "Probe state invalid");
                             using (var full = new Bitmap(form.Width, form.Height)) form.DrawToBitmap(full, new Rectangle(Point.Empty, full.Size));
                             int column = dpi == 96 ? 0 : 1, row = index % 3, left = column * 850, top = row * 260;
                             using (var label = new Font("Segoe UI", 10)) using (var brush = new SolidBrush(Color.White)) graphics.DrawString(state + " / simulated " + dpi + "dpi (" + (dpi == 96 ? "100%" : "125%") + ")", label, brush, left + 10, top + 6);
                             int y = top + 34;
-                            foreach (Control c in new Control[] { shortcuts, launch }) using (Bitmap image = Snapshot(c, state, dpi, false)) { graphics.DrawImageUnscaled(image, left + 10, y); y += image.Height + 5; }
+                            foreach (Control c in new Control[] { optimize, shortcuts, launch }) using (Bitmap image = Snapshot(c, state, dpi, false)) { graphics.DrawImageUnscaled(image, left + 10, y); y += image.Height + 5; }
                             int x = left + 10; foreach (Control c in new Control[] { browse, install, cancel }) using (Bitmap image = Snapshot(c, state, dpi, false)) { graphics.DrawImageUnscaled(image, x, y); x += image.Width + 12; }
                             y += Math.Max(browse.Height, Math.Max(install.Height, cancel.Height)) + 8;
                             using (Bitmap image = Snapshot(destination, state, dpi, false)) graphics.DrawImageUnscaled(image, left + 10, y);
-                            foreach (Control c in new Control[] { shortcuts, launch, browse, install, cancel }) using (Bitmap ignored = Snapshot(c, state, dpi, true)) { }
+                            foreach (Control c in new Control[] { optimize, shortcuts, launch, browse, install, cancel }) using (Bitmap ignored = Snapshot(c, state, dpi, true)) { }
                             Assert(!form.Visible, "Snapshot unexpectedly showed the installer"); index++;
                         }
                         // fake has no opened stream and is deliberately not disposed.
@@ -73,7 +74,7 @@ namespace BelkaAvatarCam.BootstrapSetup {
                     Assert(index == 6, "Expected six state/scale combinations"); contact.Save(Path.Combine(root, "installer-text-contact.png"), ImageFormat.Png);
                 }
                 string imagePath = Path.Combine(root, "installer-text-contact.png"); Assert(new FileInfo(imagePath).Length < 500000, "UI proof image bound");
-                string evidence = Policy.Json.Serialize(new { schemaVersion = 1, status = "PASS", kind = "installer-dark-text-offscreen", UIRevision = "安裝介面 2", simulatedDpi = new[] { 96, 120 }, scaleMeaning = "Offscreen font/layout simulation, not changing OS DPI or certifying a real125percent monitor", states = new[] { "ready", "installing", "completed" }, checks = Results, image = new { file = "installer-text-contact.png", bytes = new FileInfo(imagePath).Length, sha256 = Policy.Hash(File.ReadAllBytes(imagePath)) }, boundaries = new { formShown = false, buttonsInvoked = false, installationRun = false, payloadRead = false, cameraOrMicrophone = false, modelInference = false, OSSettingsChanged = false } });
+                string evidence = Policy.Json.Serialize(new { schemaVersion = 1, status = "PASS", kind = "installer-dark-text-offscreen", UIRevision = "安裝介面 3", simulatedDpi = new[] { 96, 120 }, scaleMeaning = "Offscreen font/layout simulation, not changing OS DPI or certifying a real125percent monitor", states = new[] { "ready", "installing", "completed" }, checks = Results, image = new { file = "installer-text-contact.png", bytes = new FileInfo(imagePath).Length, sha256 = Policy.Hash(File.ReadAllBytes(imagePath)) }, boundaries = new { formShown = false, buttonsInvoked = false, installationRun = false, payloadRead = false, cameraOrMicrophone = false, modelInference = false, OSSettingsChanged = false } });
                 File.WriteAllText(Path.Combine(root, "evidence.json"), evidence + "\n", new UTF8Encoding(false)); Console.WriteLine(evidence); return 0;
             } catch (Exception error) { Console.Error.WriteLine(error); return 1; }
         }

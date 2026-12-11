@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "kind": "bac02-background-followup-v1",
+  "status": "PASS_SCOPED_BACKGROUND_FOLLOWUP_PRODUCT_UAT_PENDING",
+  "createdUtc": "2026-12-11T06:38:45.984234+00:00",
+  "previousEvidenceDocumentHead": "6bfb7535bb56a62740e5123db76b97a07de26dd9",
+  "packagedSource": "c8e027f27283f8065db47c485cac2398a6d50f22",
+  "fingerprint": "2c3a777098d57eff121c6403e98736ee1a47dfdc44c223103089b98fc0d4dff6",
+  "productionCodeChanged": false,
+  "binariesRebuilt": false,
+  "published": false,
+  "legacyReceiptStaticComparison": {
+    "path": "artifacts/local/bac02-background-followup-20261211/receipt-compatibility-static.json",
+    "bytes": 2690,
+    "sha256": "212ea76dbee90224d06e215ea2539410a6aea771f479302310604447549d4a9f"
+  },
+  "crossVersion": {
+    "status": "PASS_SCOPED_CROSS_VERSION_FIXTURE",
+    "from": "b6e7b2a5ead7",
+    "to": "2c3a777098d5",
+    "oldEntries": 337,
+    "newEntries": 332,
+    "retiredMaps": [
+      "resources/app/dist/main.cjs.map",
+      "resources/app/dist/preload.cjs.map",
+      "resources/app/dist/controller-preload.cjs.map",
+      "resources/app/dist/renderer/renderer.js.map",
+      "resources/app/dist/renderer/controller.js.map"
+    ],
+    "allNewPayloadFileSha256Verified": true,
+    "legacyFourFieldReceiptWithoutDiskOptimizationAccepted": true,
+    "syntheticData": {
+      "bytes": 81,
+      "sha256": "41c511a435c3b92320d23aec11077251bd5f692619b0a6eb8832ff706c811a11",
+      "allFourSnapshotsSameIdentityAndBytes": true,
+      "realUserData": false
+    },
+    "baselineMethod": "Current pinned Installation engine + real b6 payload + e535 four-field receipt projection",
+    "legacyInstallerExecuted": false,
+    "ownedProcessTreeExitConfirmed": true,
+    "temporaryTransactionalSecondPayload": true,
+    "additionalPermanentRuntimeCopies": 0,
+    "finalOptimization": {
+      "status": "completed",
+      "algorithm": "XPRESS8K",
+      "logicalBytes": 438639973,
+      "allocatedBytesBefore": 438639973,
+      "allocatedBytesAfter": 248154600,
+      "attemptedFiles": 95,
+      "failedFiles": 0
+    },
+    "snapshots": [
+      {
+        "step": "initial-new2c3",
+        "fileCount": 332,
+        "logicalBytes": 438639973,
+        "allocatedBytes": 248650360,
+        "canonicalManifestIdentity": "62ddbce12b327f77151943649f2b9a4bebc7923e782bfb9f41f0c4801d124b00",
+        "receiptSha256": "9073b34b482c85191bf89a8443d9a2f2eee3cc32ceeb3e93191bd1f1ca902919",
+        "receiptKeys": [
+          "schemaVersion",
+          "kind",
+          "manifestSha256",
+          "package",
+          "diskOptimization"
+        ],
+        "legacyShape": false
+      },
+      {
+        "step": "baseline-current-engine",
+        "fileCount": 337,
+        "logicalBytes": 441902925,
+        "allocatedBytes": 442587768,
+        "canonicalManifestIdentity": "6eba8809c6ea8f84443ce12251e5b8f3cfe3deffb0819009715d50b5744cef4a",
+        "receiptSha256": "abecfa9f4619d30083d17d928e587e8fa4769b2d964ac85038632b7bc007497a",
+        "receiptKeys": [
+          "schemaVersion",
+          "kind",
+          "manifestSha256",
+          "package",
+          "diskOptimization"
+        ],
+        "legacyShape": false
+      },
+      {
+        "step": "baseline-legacy-four-field",
+        "fileCount": 337,
+        "logicalBytes": 441902925,
+        "allocatedBytes": 442587768,
+        "canonicalManifestIdentity": "6eba8809c6ea8f84443ce12251e5b8f3cfe3deffb0819009715d50b5744cef4a",
+        "receiptSha256": "d919049a3eae8ffec1bdbb382cd56a1a04ca96050b39a7867cf5cfbd47144c81",
+        "receiptKeys": [
+          "schemaVersion",
+          "kind",
+          "manifestSha256",
+          "package"
+        ],
+        "legacyShape": true
+      },
+      {
+        "step": "final-new2c3",
+        "fileCount": 332,
+        "logicalBytes": 438639973,
+        "allocatedBytes": 248650360,
+        "canonicalManifestIdentity": "62ddbce12b327f77151943649f2b9a4bebc7923e782bfb9f41f0c4801d124b00",
+        "receiptSha256": "9073b34b482c85191bf89a8443d9a2f2eee3cc32ceeb3e93191bd1f1ca902919",
+        "receiptKeys": [
+          "schemaVersion",
+          "kind",
+          "manifestSha256",
+          "package",
+          "diskOptimization"
+        ],
+        "legacyShape": false
+      }
+    ],
+    "rawEvidence": {
+      "path": "artifacts/local/bac02-background-followup-20261211/cross-version-upgrade-v2-evidence.json",
+      "bytes": 4286,
+      "sha256": "ca0a604500402094ed276bc7963dc193ac79a818962c448b86b82355b4a7f060"
+    },
+    "rawStdout": {
+      "path": "artifacts/local/bac02-background-followup-20261211/cross-version-upgrade-v2-evidence.stdout.jsonl",
+      "bytes": 633079,
+      "sha256": "774c380cf74d6934cbc8d8f1c81cdfa81ad69b13b40c15bcf683e21619e5c6c0"
+    },
+    "summary": {
+      "path": "artifacts/local/bac02-background-followup-20261211/cross-version-final-summary.json",
+      "bytes": 8099,
+      "sha256": "d43903cf9782762c2f88bb82e49c6c1a7f4692982c3d7b84ec798292b3ddc34b"
+    },
+    "plan": {
+      "path": "artifacts/local/bac02-background-followup-20261211/cross-version-plan-v2.json",
+      "bytes": 2166,
+      "sha256": "474a04196fd13791408f38f371cababb200e107c53e89d36c26ffdc67af584e5"
+    },
+    "sourcePins": {
+      "native/windows/bootstrap-installer/Setup.cs": "bf37cb56bf30dd59b891787e15933f2a2691b20b3cc83fb1bf02edb6087a12eb",
+      "tools/bootstrap-full-package-proof.py": "64669000cc488d812962cb826aae9ad88addd79306a6b59851441ab607728fd3",
+      "artifacts/local/bac02-20261211/independent-sfx-audit-2c3a777098d5-v4-final.json": "5479fb53b93b92a78a8aeca1bdbac23119362e69d9e8f07646d5b578da587fdd",
+      "artifacts/local/bac02-background-followup-20261211/CrossVersionUpgradeProof.cs": "527e366a27aeae07573bd5aaa672513233e86069e6faf4f56bc97f206de9e1db",
+      "artifacts/local/bac02-background-followup-20261211/cross-version-upgrade.py": "db7943ee9b75b2487ea3fb7e0ff448f4220ad1c8d45917db04cc7c9e7e416908"
+    }
+  },
+  "compressedExeLoader": {
+    "status": "PASS_NODE_MODE_LOADER_ONLY",
+    "mode": "ELECTRON_RUN_AS_NODE=1; builtin fs stdin gate and process.versions only",
+    "runtimeVersions": {
+      "mode": "RUN_AS_NODE",
+      "node": "24.23.0",
+      "electron": "45.6.1"
+    },
+    "exeSha256": "31ad458e4d8d04164652574f4cbf9cf05e3e661975110e58585bbdcd1b035f32",
+    "fileStorage": {
+      "logicalBytes": 250806784,
+      "allocatedBytes": 140255232,
+      "hardlinks": 1
+    },
+    "ownedProcessTreeExitConfirmed": true,
+    "exeAndDataUnchangedWithinProbe": true,
+    "appFileIDsAcrossVersionUpgrade": "NOT_CLAIMED; payload files are reconstructed, only data original ID is preserved",
+    "productEntryPointLoaded": false,
+    "performance": "NOT_MEASURED; SHA pre-read warms file cache",
+    "rawEvidence": {
+      "path": "artifacts/local/bac02-background-followup-20261211/loader-evidence-v3-final.json",
+      "bytes": 1693,
+      "sha256": "a92f6c9a02e33b570c91f8f3ca518f5e75b2b630c72c0fb3449a519244772e72"
+    },
+    "earlierSuccessfulProbe": {
+      "path": "artifacts/local/bac02-background-followup-20261211/loader-evidence-v2.json",
+      "bytes": 1693,
+      "sha256": "58c219753623daaae51d8a6bad8b106400265fe1454713f06dc638e8e316f7ab"
+    },
+    "retainedFailedHelperGateProbe": {
+      "path": "artifacts/local/bac02-background-followup-20261211/loader-evidence.json",
+      "bytes": 1672,
+      "sha256": "72277d7b1a5883a9a4cf00d2df3525fe7f4126241160912998c396cd6f578de8"
+    },
+    "failedProbeReason": "Initial helper expected LF, Windows text stdin translated to CRLF; explicit ASCII G gate fixed the harness. Exit72 was not an App failure."
+  },
+  "localDelivery": {
+    "fileCount": 14,
+    "status": "PASS",
+    "checkedArtifacts": 4,
+    "releaseBytes": 901425297,
+    "stalePackageBytes": 0,
+    "issues": [],
+    "receipt": {
+      "path": "artifacts/local/bac02-background-followup-20261211/delivery-metadata-followup-v1/final-root-release-check-followup-v1.json",
+      "bytes": 339,
+      "sha256": "ca2af5d2c674b13e52370e825e2ff01a2aa33da55ee95a7c0f8d1ba0932340a7"
+    },
+    "metadataChangeReceipt": {
+      "path": "artifacts/local/bac02-background-followup-20261211/delivery-metadata-followup-v1/metadata-followup-result-v1.json",
+      "bytes": 6112,
+      "sha256": "77528c1b8a7c26f0f0b3e4adfa7dcccaf7ce49c4ebe685ee4ccba20b9eb79ab3"
+    },
+    "historicalMetadataAndBefore14FileSnapshotPreserved": true
+  },
+  "limits": [
+    "Current engine constructs real b6 payload then projects e535 exact four-field installed receipt; legacy SFX/GUI itself was not executed",
+    "81-byte synthetic text is not real photos, settings, or an existing user installation",
+    "No product GUI, renderer, WebGL, camera, Webex, cold/warm performance or real-user upgrade acceptance",
+    "Two transactional payloads plus16MiB reserve are897320114 logical bytes; no claim of a hard filesystem/OS-internal allocation ceiling",
+    "The same binary/source remains c8; this document is a later evidence snapshot",
+    "Historical Release restoration is a separate work order, not a result of this upgrade test"
+  ],
+  "foreground": false,
+  "MacNativeCompilation": "NOT_RUN",
+  "Webex": "NOT_RUN",
+  "coreRegression": "Existing683/683 preserved; not rerun for this evidence-only followup"
+}

@@ -5,7 +5,9 @@ using System.Reflection;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Imaging;
+using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -15,6 +17,7 @@ namespace BelkaAvatarCam.BootstrapSetup {
     internal static class SelfTest {
         private static readonly List<object> Results = new List<object>();
         private static string Root;
+        [System.Runtime.InteropServices.DllImport("kernel32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode, SetLastError = true)] private static extern bool CreateHardLink(string file, string existing, IntPtr security);
         private static void CreateHiddenHandles(Control control) { IntPtr handle = control.Handle; foreach (Control child in control.Controls) CreateHiddenHandles(child); control.PerformLayout(); }
         private static void Assert(bool value, string message) { if (!value) throw new Exception(message); }
         private static void Case(string name, Action body) { try { body(); Results.Add(new { name = name, status = "pass" }); } catch (Exception error) { Results.Add(new { name = name, status = "failed", error = error.ToString() }); } }
@@ -39,6 +42,96 @@ namespace BelkaAvatarCam.BootstrapSetup {
                     Installation.Existing(target, CancellationToken.None);
                     Installation.Install(bundle, target, CancellationToken.None, null, false, null);
                     Installation.Existing(target, CancellationToken.None);
+                }
+            });
+            Case("optional disk optimization preserves every payload byte and opaque existing data", () => {
+                string target = Path.Combine(Root, "optimized-update");
+                using (Bundle bundle = Bundle.Open(Path.Combine(Root, "good.exe"))) {
+                    Installation.Install(bundle, target, CancellationToken.None, null, false, null);
+                    Directory.CreateDirectory(Path.Combine(target, "data")); File.WriteAllText(Path.Combine(target, "data", "keep.txt"), "opaque private fixture");
+                    Installation.Install(bundle, target, CancellationToken.None, null, false, true, null);
+                    Installation.Existing(target, CancellationToken.None);
+                    var receipt = Policy.Json.Deserialize<InstallReceipt>(File.ReadAllText(Path.Combine(target, Policy.Receipt)));
+                    Assert(receipt.diskOptimization != null && receipt.diskOptimization.logicalBytes == bundle.Manifest.expandedBytes, "Optimization result was not recorded");
+                    Assert(File.ReadAllText(Path.Combine(target, "data", "keep.txt")) == "opaque private fixture", "Private data changed");
+                }
+            });
+            Case("disk optimization is skipped when its option is off", () => {
+                string target = Path.Combine(Root, "not-optimized");
+                using (Bundle bundle = Bundle.Open(Path.Combine(Root, "good.exe"))) {
+                    Installation.Install(bundle, target, CancellationToken.None, null, false, false, null);
+                    var receipt = Policy.Json.Deserialize<InstallReceipt>(File.ReadAllText(Path.Combine(target, Policy.Receipt)));
+                    Assert(receipt.diskOptimization.status == "not-requested" && receipt.diskOptimization.attemptedFiles == 0, "Disabled option still performed optimization");
+                }
+            });
+            Case("optimization cancellation preserves the previous program and data", () => {
+                string target = Path.Combine(Root, "optimization-cancel");
+                using (Bundle bundle = Bundle.Open(Path.Combine(Root, "good.exe"))) using (var cancel = new CancellationTokenSource()) {
+                    Installation.Install(bundle, target, CancellationToken.None, null, false, null);
+                    Directory.CreateDirectory(Path.Combine(target, "data")); File.WriteAllText(Path.Combine(target, "data", "keep.txt"), "original data");
+                    try { Installation.Install(bundle, target, cancel.Token, null, false, true, point => { if (point == "before-optimize") cancel.Cancel(); }); throw new Exception("Cancellation was ignored"); }
+                    catch (OperationCanceledException) { }
+                    Installation.Existing(target, CancellationToken.None); Assert(File.ReadAllText(Path.Combine(target, "data", "keep.txt")) == "original data", "Cancel changed private data");
+                }
+            });
+            Case("optimization rejects a shared hardlink before changing storage", () => {
+                string target = Path.Combine(Root, "optimization-hardlink"), outside = Path.Combine(Root, "owned-hardlink-reference.txt");
+                using (Bundle bundle = Bundle.Open(Path.Combine(Root, "good.exe"))) {
+                    try { Installation.Install(bundle, target, CancellationToken.None, null, false, true, point => {
+                        if (point != "before-optimize") return;
+                        string stage = Directory.GetDirectories(Root, Policy.StagePrefix + "*").Single();
+                        Assert(CreateHardLink(outside, Path.Combine(stage, "resources", "fixture.txt"), IntPtr.Zero), "Cannot create same-fixture hardlink");
+                    }); throw new Exception("Shared hardlink accepted"); }
+                    catch (SetupFailure error) { Assert(error.Code == "optimization_file", "Wrong hardlink refusal"); }
+                    Assert(File.ReadAllText(outside) == "tiny local fixture\n" && !Directory.Exists(target), "Hardlink refusal changed the referenced file or activated a target");
+                }
+            });
+            Case("optimization refuses an existing installed root", () => {
+                using (Bundle bundle = Bundle.Open(Path.Combine(Root, "good.exe"))) {
+                    try { DiskOptimization.Apply(Root, bundle.Manifest, CancellationToken.None, null); throw new Exception("Non-stage scope accepted"); }
+                    catch (SetupFailure error) { Assert(error.Code == "optimization_scope", "Wrong scope refusal"); }
+                }
+            });
+            Case("optimization timeout waits for the owned process to exit before fallback", () => {
+                bool stopped = false;
+                bool completed = DiskOptimization.WaitForCompletion(milliseconds => milliseconds == 5000 && stopped, () => stopped = true, CancellationToken.None, () => true);
+                Assert(stopped && !completed, "Timeout continued without terminating and joining its process");
+            });
+            Case("failed termination cannot become a successful timeout fallback", () => {
+                try { DiskOptimization.WaitForCompletion(milliseconds => false, () => { throw new System.ComponentModel.Win32Exception(5); }, CancellationToken.None, () => true); throw new Exception("Unconfirmed process was ignored"); }
+                catch (SetupFailure error) { Assert(error.Code == "optimization_process_preserved", "Wrong unconfirmed timeout failure"); }
+            });
+            Case("optimization cancellation joins its owned process before reporting cancelled", () => {
+                bool stopped = false;
+                using (var cancel = new CancellationTokenSource()) {
+                    cancel.Cancel();
+                    try { DiskOptimization.WaitForCompletion(milliseconds => milliseconds == 5000 && stopped, () => stopped = true, cancel.Token, () => false); throw new Exception("Cancellation ignored"); }
+                    catch (OperationCanceledException) { Assert(stopped, "Cancelled without stopping the process"); }
+                }
+            });
+            Case("unconfirmed cancellation preserves stage instead of cleanup", () => {
+                using (var cancel = new CancellationTokenSource()) {
+                    cancel.Cancel();
+                    try { DiskOptimization.WaitForCompletion(milliseconds => false, () => { }, cancel.Token, () => false); throw new Exception("Unconfirmed cancellation ignored"); }
+                    catch (SetupFailure error) { Assert(error.Code == "optimization_process_preserved", "Wrong unconfirmed cancellation failure"); }
+                }
+            });
+            Case("owned Windows job terminates its hidden helper and confirms zero active processes", () => {
+                using (var job = new Native.OwnedJob()) using (var process = new Process { StartInfo = new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "WindowsPowerShell", "v1.0", "powershell.exe"), "-NoProfile -NonInteractive -Command Start-Sleep -Seconds 60") { UseShellExecute = false, CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden } }) {
+                    bool started = false;
+                    try { started = process.Start(); Assert(started, "Cannot start owned hidden helper"); job.Assign(process); Assert(!job.WaitEmpty(0), "Running owned helper absent from job"); job.Stop(); Assert(process.WaitForExit(5000) && job.WaitEmpty(5000), "Owned helper/job did not exit"); }
+                    finally { if (started && !process.HasExited) { try { process.Kill(); } catch { } Assert(process.WaitForExit(5000), "Owned fixture helper remained running"); } }
+                }
+            });
+            Case("unconfirmed optimization preserves the staged copy and original installation", () => {
+                string parent = Path.Combine(Root, "process-preservation"); Directory.CreateDirectory(parent); string target = Path.Combine(parent, "app");
+                using (Bundle bundle = Bundle.Open(Path.Combine(Root, "good.exe"))) {
+                    Installation.Install(bundle, target, CancellationToken.None, null, false, null);
+                    Directory.CreateDirectory(Path.Combine(target, "data")); File.WriteAllText(Path.Combine(target, "data", "keep.txt"), "original synthetic data");
+                    try { Installation.Install(bundle, target, CancellationToken.None, null, false, true, point => { if (point == "before-optimize") throw new SetupFailure("optimization_process_preserved", "Injected unconfirmed process"); }); throw new Exception("Expected stage preservation"); }
+                    catch (SetupFailure error) { Assert(error.Code == "optimization_process_preserved", "Wrong staged failure"); }
+                    Assert(Directory.GetDirectories(parent, Policy.StagePrefix + "*").Length == 1, "Unconfirmed process stage was removed");
+                    Installation.Existing(target, CancellationToken.None); Assert(File.ReadAllText(Path.Combine(target, "data", "keep.txt")) == "original synthetic data", "Original data changed");
                 }
             });
             Case("ZIP traversal rejected", () => Reject("traversal", "unsafe_path"));
@@ -174,11 +267,14 @@ namespace BelkaAvatarCam.BootstrapSetup {
             Case("offscreen installer wording and progress stay beside actions at minimum size", () => {
                 using (Bundle bundle = Bundle.Open(Path.Combine(Root, "good.exe"))) using (var form = new Ui(bundle)) {
                     form.Text += "（離屏小型測試，未安裝）";
+                    ((TextBox)form.Controls.Find("destination", true)[0]).Text = "C:\\BelkaAvatarCam";
                     CreateHiddenHandles(form); form.PerformLayout();
                     var action = (Button)form.Controls.Find("install-action", true)[0];
                     var stage = (Label)form.Controls.Find("install-stage", true)[0];
                     var meter = (ProgressBar)form.Controls.Find("install-meter", true)[0];
                     var detail = (TextBox)form.Controls.Find("install-progress-detail", true)[0];
+                    var optimize = (CheckBox)form.Controls.Find("optimize-disk", true)[0];
+                    Assert(optimize.Checked && optimize.Enabled && optimize.TabStop && optimize.AccessibleName == "減少主程式的磁碟占用", "Optimization option lacks an accessible, selectable default");
                     Assert(action.Text == "安裝(&I)" && form.Text.Contains("安裝") && !form.Text.Contains("綠色"), "User wording must describe installation");
                     using (var bitmap = new Bitmap(form.Width, form.Height)) {
                         form.DrawToBitmap(bitmap, new Rectangle(0, 0, bitmap.Width, bitmap.Height));
