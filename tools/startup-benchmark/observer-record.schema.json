@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One record after stripping BELKA_BENCH plus one space",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "event",
+    "ms"
+  ],
+  "properties": {
+    "kind": {
+      "const": "belka-startup-observer-v1"
+    },
+    "event": {
+      "enum": [
+        "first-js",
+        "electron-module-bound",
+        "observer-error",
+        "main-handlers-bound",
+        "environment-request",
+        "environment-returned",
+        "avatar-restore-request",
+        "avatar-restore-returned",
+        "observed-ipc-rejected",
+        "electron-ready",
+        "electron-ready-already-passed",
+        "before-quit",
+        "quit",
+        "window-created",
+        "window-show",
+        "window-ready-to-show",
+        "first-window-visible",
+        "webcontents-dom-ready",
+        "webcontents-finish-load",
+        "webcontents-first-nonempty-paint",
+        "renderer-process-gone",
+        "renderer-prefix-start",
+        "renderer-dom-ready",
+        "ui-listeners-bound",
+        "ui-interactive",
+        "preview-content-written",
+        "avatar-preview",
+        "start-output-enabled",
+        "renderer-observer-timeout",
+        "renderer-observer-error",
+        "observer-main-validated",
+        "product-main-required",
+        "bench-exit-scheduled",
+        "probe-complete",
+        "bench-auto-quit",
+        "storage-check-start",
+        "storage-check-end",
+        "restore-avatar-start",
+        "restore-avatar-end",
+        "expression-family-start",
+        "expression-family-end",
+        "acceleration-start",
+        "acceleration-end"
+      ]
+    },
+    "ms": {
+      "type": "number"
+    },
+    "window": {
+      "type": "number"
+    },
+    "visible": {
+      "type": "number"
+    },
+    "rendererMs": {
+      "type": "number"
+    },
+    "n1": {
+      "type": "number"
+    },
+    "n2": {
+      "type": "number"
+    },
+    "n3": {
+      "type": "number"
+    },
+    "n4": {
+      "type": "number"
+    },
+    "n5": {
+      "type": "number"
+    },
+    "count": {
+      "type": "number"
+    },
+    "code": {
+      "type": "number"
+    },
+    "resultCode": {
+      "type": "number"
+    },
+    "outcome": {
+      "type": "number"
+    },
+    "scenarioCode": {
+      "type": "number"
+    },
+    "autoExit": {
+      "type": "number"
+    },
+    "settleMs": {
+      "type": "number"
+    },
+    "quitDelayMs": {
+      "type": "number"
+    },
+    "startupSettled": {
+      "type": "number"
+    },
+    "uiObserved": {
+      "type": "number"
+    },
+    "previewObserved": {
+      "type": "number"
+    },
+    "outputEligibleObserved": {
+      "type": "number"
+    }
+  }
+}

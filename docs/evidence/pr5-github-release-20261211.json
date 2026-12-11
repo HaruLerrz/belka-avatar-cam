@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "kind": "belka-github-prerelease-publication-evidence-v1",
+  "status": "PUBLISHED_VERIFIED",
+  "publicationVerified": true,
+  "independentAnonymousVerification": "PASS_PUBLIC_DOWNLOADS_AND_OLD_RELEASE_RETENTION",
+  "repository": "HaruLerrz/belka-avatar-cam",
+  "release": {
+    "id": 477626135,
+    "tag": "v0.1.0-dev.6-b6e7b2a5ead7",
+    "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-b6e7b2a5ead7",
+    "targetCommit": "e53515ed04f76e8a90d40cb88095c458fdb55a45",
+    "draft": false,
+    "prerelease": true,
+    "publishedUtc": "2026-12-11T03:23:09Z",
+    "independentlyVerifiedUtc": "2026-12-11T03:23:59.545179+00:00",
+    "canonicalReleaseNotesSha256": "65c7ae5222cb0e9db7523cd014236ba9a627d2eaeb1e276db0257ec77e663f39"
+  },
+  "packagedBuild": {
+    "buildHash": "b6e7b2a5ead7",
+    "sourceFingerprint": "b6e7b2a5ead75350454945407fd8297c2eac63340e91a49e36545c71c193777a",
+    "sourceRevision": "e53515ed04f76e8a90d40cb88095c458fdb55a45",
+    "productionFiles": 135
+  },
+  "assets": [
+    {
+      "id": 863509614,
+      "file": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Apple-arm64-candidate.receipt.json",
+      "bytes": 116548,
+      "sha256": "185d8415b0d311f430c8a6db7def7822f3d20685de58eb3e441eb69e23cbbf85",
+      "downloadUrl": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Apple-arm64-candidate.receipt.json"
+    },
+    {
+      "id": 863502059,
+      "file": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Apple-arm64-candidate.zip",
+      "bytes": 158388930,
+      "sha256": "88b5935c387189fcdc3b81f8524d72f1f6504dea187950587c26ada7578e5c71",
+      "downloadUrl": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Apple-arm64-candidate.zip"
+    },
+    {
+      "id": 863509755,
+      "file": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Intel-x64-candidate.receipt.json",
+      "bytes": 115701,
+      "sha256": "e30c0d6e0a392a73ef67c715bb2c0639c65b77c48b69c9abfc4a6cea92d8e781",
+      "downloadUrl": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Intel-x64-candidate.receipt.json"
+    },
+    {
+      "id": 863503652,
+      "file": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Intel-x64-candidate.zip",
+      "bytes": 162844580,
+      "sha256": "aadeb6e35441d1c3f1267e05efe84b372458239e2f26dd31b04647a14c270b15",
+      "downloadUrl": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Intel-x64-candidate.zip"
+    },
+    {
+      "id": 863500520,
+      "file": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-win32-x64-Setup.exe",
+      "bytes": 198855274,
+      "sha256": "346298a6fc32313edf89a219c85019440d8ff37b7b25cafe6b2064094d9e1ea1",
+      "downloadUrl": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-win32-x64-Setup.exe"
+    },
+    {
+      "id": 863509891,
+      "file": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-win32-x64-Setup.exe.sha256",
+      "bytes": 128,
+      "sha256": "0b020ba325ba09423a5ec458be0e4950f4ddadfc74983f91678dd30fa3acffac",
+      "downloadUrl": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-win32-x64-Setup.exe.sha256"
+    },
+    {
+      "id": 863509982,
+      "file": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-win32-x64-Setup.receipt.json",
+      "bytes": 2408,
+      "sha256": "4d4c57c5dcc094c2f937dda28a6c601e148a3fb897d58d5f4e5b1e7bbc9d05bc",
+      "downloadUrl": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-win32-x64-Setup.receipt.json"
+    },
+    {
+      "id": 863504971,
+      "file": "Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip",
+      "bytes": 381796438,
+      "sha256": "2e381d5d48ad5b130e67241495254779e8bffc8e9674cb09e327f619825aa2db",
+      "downloadUrl": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip"
+    },
+    {
+      "id": 863510060,
+      "file": "Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip.evidence.json",
+      "bytes": 1756,
+      "sha256": "ba01e191ff1a4a66c7647c4160b86142a57228ebad6fa6e3c24d06a22923f0c3",
+      "downloadUrl": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip.evidence.json"
+    },
+    {
+      "id": 863510182,
+      "file": "Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip.sha256",
+      "bytes": 113,
+      "sha256": "e9bde9cf3809052fe40e93bfe6ae3fe359732218278065d37299b975af7b034b",
+      "downloadUrl": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip.sha256"
+    },
+    {
+      "id": 863510295,
+      "file": "CHOOSE-PLATFORM-zh-TW.txt",
+      "bytes": 715,
+      "sha256": "84c5ac34f454f15e9adf4c933d701d2fcfe87d42fe328c4a5e833ae623c3184e",
+      "downloadUrl": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/CHOOSE-PLATFORM-zh-TW.txt"
+    },
+    {
+      "id": 863510423,
+      "file": "delivery.json",
+      "bytes": 7381,
+      "sha256": "900a54c825a052de171e7b4dcfd952bcbdfea847d8de72d48215d716ad4e566b",
+      "downloadUrl": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/delivery.json"
+    },
+    {
+      "id": 863510511,
+      "file": "SHA256SUMS.txt",
+      "bytes": 519,
+      "sha256": "fca584127efa96198137ddc16b4581b9afa31601c961ceb5749341865fcf40b5",
+      "downloadUrl": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/SHA256SUMS.txt"
+    },
+    {
+      "id": 863510651,
+      "file": "START-HERE-zh-TW.txt",
+      "bytes": 3252,
+      "sha256": "ad79f339e0e2070b14f48d0a7f4185ef2f2276d516cc9346dbb2274ac91851fa",
+      "downloadUrl": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/START-HERE-zh-TW.txt"
+    }
+  ],
+  "assetCount": 14,
+  "totalBytes": 902133743,
+  "downloadVerification": {
+    "anonymous": true,
+    "readOnly": true,
+    "serverSizeStateAndSHA256ComparedForAssets": 14,
+    "smallFilesFullyDownloadedAndSHA256Compared": 10,
+    "largeFilesHead200AndLengthChecked": 4,
+    "largeFilesRange206Checked": 4,
+    "rangeBytesEach": 4096,
+    "largeWholeBinaryRedownloaded": false
+  },
+  "uploadedCatalogSnapshot": {
+    "file": "delivery.json",
+    "publicationStatus": "GITHUB_RELEASE_PUBLICATION_PREPARED",
+    "meaning": "Immutable before-upload catalog; the published API and this later evidence establish successful publication; no published asset overwritten"
+  },
+  "staticAudit": {
+    "status": "PASS_SCOPED_STATIC_WITH_THREE_EOL_NOTES",
+    "receiptSha256": "5aa654af1908a84783f59a8009250d226ff988d5876de52676c4e739257cbcdf",
+    "noticeEolExceptions": 3,
+    "allNoticesRawByteIdentical": false
+  },
+  "oldReleaseRetention": [
+    {
+      "releaseId": 474699740,
+      "tag": "v0.1.0-dev.6-75eb2d3e1ba6",
+      "assetCount": 14,
+      "allPriorIdsSizesDigestsPreserved": true
+    },
+    {
+      "releaseId": 474580723,
+      "tag": "v0.1.0-dev.6-28a4942d4d10",
+      "assetCount": 0,
+      "allPriorIdsSizesDigestsPreserved": true
+    },
+    {
+      "releaseId": 473385866,
+      "tag": "v0.1.0-dev.6-94b07fb411ad",
+      "assetCount": 0,
+      "allPriorIdsSizesDigestsPreserved": true
+    }
+  ],
+  "oldTagsUnchanged": true,
+  "sourceAndBranchSnapshotAtVerification": {
+    "mainUnchanged": "2f41154ab6d99ead61cae034cde3b73b7abb8cbb",
+    "pr5": {
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "33f4addc8b7b5af317a590b9159a47077767dd13"
+    },
+    "scope": "Dated snapshot before this subsequent documentation-only commit, not a promise of future head identity"
+  },
+  "execution": {
+    "newWindowsInstaller": "NOT_RUN",
+    "visibleAppUI": "NOT_RUN",
+    "MacArm64": "NOT_RUN",
+    "MacIntel": "NOT_RUN",
+    "projectSigningNotarization": "NOT_DONE",
+    "Gatekeeper": "NOT_RUN",
+    "cameraAndWebex": "NOT_RUN",
+    "paidCI": false,
+    "mainBranchOrPRMerge": false
+  },
+  "receiptBindings": {
+    "publisherStateSha256": "e9cdf54626eec3038a4d5a8b9521bb848c0dcf70211c043e1d9044d512f9fe6a",
+    "publishedApiResponseSha256": "c8f4e3a84bf9cccdb234af77b3e11276d07e01d898e2b2d7426b6bb4c26a5dab",
+    "independentAnonymousVerificationSha256": "609c2760233e410f13fdf9b45b653b756d3322a20ed5dac838ead95e1b81c657"
+  },
+  "limitations": [
+    "Specified package/archive/pattern/notice static scope; no universal security or legal guarantee.",
+    "Four large files checked by server digests plus HEAD and bounded range, not a fresh full anonymous download.",
+    "Publication does not establish installation, device, Mac, Gatekeeper, Webex or appearance acceptance."
+  ]
+}

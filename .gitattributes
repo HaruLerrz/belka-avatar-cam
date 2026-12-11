@@ -5,7 +5,11 @@ tools/motion-runtime-artifacts.json text eol=crlf
 
 # Bootstrap integrity pins must survive a Windows/macOS Git checkout.
 tools/runtime-bootstrap/*.py text eol=lf
+# Keep the published Windows CPU installer byte pin (CRLF) on every platform.
+tools/runtime-bootstrap/installer.py text eol=crlf
 tools/runtime-bootstrap/runtime-manifest-*.json text eol=lf
+# CUDA provenance binds the published CPU catalog bytes (CRLF).
+tools/runtime-bootstrap/runtime-manifest-win32-x64.json text eol=crlf
 tools/runtime-bootstrap/assets/** -text
 
 # App-bound speaking addon integrity pins must remain byte-identical.

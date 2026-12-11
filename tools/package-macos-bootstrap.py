@@ -8,6 +8,7 @@ import argparse,datetime as dt,hashlib,io,json,os,plistlib,re,stat,subprocess,sy
 from dataclasses import dataclass
 from pathlib import Path,PurePosixPath
 from package import ROOT,MANIFEST,MODELS,sha256,native_architecture,source_snapshot,zip_info
+from publication_inputs import publication_notice_inputs,tar_without_demo,source_omission_index,OMISSIONS
 sys.dont_write_bytecode=True
 LIMIT=200_000_000
 RELEASE_LIMIT=1_200_000_000
@@ -191,8 +192,17 @@ def make_plan(target,shared,timestamp):
     for name,(digest,size) in MODELS.items():add(resources+'models/'+name,file=pinned([ROOT,shared],'local-data/models/'+name,size,digest),digest=digest)
     for name,file,digest in assets:add(resources+'runtime-bootstrap/'+name,file=file,digest=digest)
     source,revision,status=source_snapshot(timestamp);add(destination+'SOURCE-CODE.zip',data=source)
+    for relative, notice, digest in publication_notice_inputs(ROOT):
+        add(resources+relative,file=notice,digest=digest)
+    source_reports=[]
     for spec in MANIFEST['sources']:
-        add(resources+'licenses/sources/'+spec['name'],file=pinned([ROOT,shared],'.cache/package-downloads/'+spec['name'],spec['size'],spec['sha256']),digest=spec['sha256'])
+        original=pinned([ROOT,shared],'.cache/package-downloads/'+spec['name'],spec['size'],spec['sha256'])
+        if spec['name'] in OMISSIONS:
+            filtered,newname,report=tar_without_demo(original.read_bytes(),spec['name']);source_reports.append(report)
+            add(resources+'licenses/sources/'+newname,data=filtered)
+        else:
+            add(resources+'licenses/sources/'+spec['name'],file=original,digest=spec['sha256'])
+    add(resources+'licenses/sources/BELKA-SOURCE-OMISSIONS.json',data=source_omission_index(source_reports))
     modules=normal(Path(shared)/'node_modules')
     dependencies=[]
     for item in sorted(modules.iterdir()):
