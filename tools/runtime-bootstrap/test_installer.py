@@ -1,7 +1,7 @@
 """Small synthetic installer fixtures: no actual model/runtime downloads or neural inference."""
 import sys
 sys.dont_write_bytecode=True
-import copy,hashlib,importlib.util,io,json,stat,tempfile,unittest,zipfile
+import ast,copy,hashlib,importlib.util,io,json,shutil,stat,subprocess,tempfile,unittest,zipfile
 from pathlib import Path
 from unittest.mock import patch
 spec=importlib.util.spec_from_file_location('runtime_installer',Path(__file__).with_name('installer.py'))
@@ -47,6 +47,44 @@ class Fixture:
   return module.Installer(self.request,emit=self.events.append,cancel=self.cancel,opener=self.open,probe=probe or (lambda:{'cpuModulesImported':True,'torchCudaBuild':None,'cudaAvailable':False,'cpuNeuralFrame':'NOT_RUN'}))
  def assert_payload(self,test):
   for name,data in self.files.items():test.assertEqual((self.target/name).read_bytes(),data)
+
+class RepositoryInstallerBindings(unittest.TestCase):
+ """Actual checkout bytes, separate from the self-consistent synthetic fixtures below."""
+ def test_cpu_cuda_entrypoints_match_exact_catalog_pins(self):
+  here=Path(__file__).resolve().parent
+  cpu=json.loads((here/'runtime-manifest-win32-x64.json').read_bytes())
+  cuda=json.loads((here/'runtime-manifest-win32-x64-cuda.json').read_bytes())
+  for name,row in [('installer.py',cpu['installer']),('installer-cuda.py',cuda['installer'])]:
+   with self.subTest(entrypoint=name):
+    raw=(here/name).read_bytes()
+    self.assertEqual(row['input'],'tools/runtime-bootstrap/'+name)
+    self.assertEqual(row['bundlePath'],name)
+    self.assertEqual(len(raw),row['size'],'Checkout newline conversion changed a byte-pinned entrypoint')
+    self.assertEqual(sha(raw),row['sha256'])
+  self.assertEqual(cuda['baseInstaller'],cpu['installer'])
+  tree=ast.parse((here/'installer-cuda.py').read_text(encoding='utf-8'))
+  pins=[node.value.value for node in tree.body if isinstance(node,ast.Assign) and any(isinstance(target,ast.Name) and target.id=='CPU_BASE_SHA256' for target in node.targets) and isinstance(node.value,ast.Constant)]
+  self.assertEqual(pins,[sha((here/'installer.py').read_bytes())])
+ def test_shared_cpu_manifest_provenance_matches_actual_bytes(self):
+  here=Path(__file__).resolve().parent
+  raw=(here/'runtime-manifest-win32-x64.json').read_bytes();cpu=json.loads(raw)
+  cuda=json.loads((here/'runtime-manifest-win32-x64-cuda.json').read_bytes())
+  self.assertEqual(cuda['gpuProvenance']['sharedCpuManifestSha256'],sha(raw),'Shared manifest provenance must bind shipped raw bytes, including newlines')
+  for key in ('python','models','sourceRevision'):
+   with self.subTest(shared=key):self.assertEqual(cuda[key],cpu[key])
+  assets={row['bundlePath']:row for row in cpu['bundledFiles']}
+  for row in cuda['bundledFiles']:
+   with self.subTest(shared_asset=row['bundlePath']):self.assertEqual(row,assets[row['bundlePath']])
+ def test_git_pins_windows_cpu_bound_inputs_to_crlf(self):
+  root=Path(__file__).resolve().parents[2]
+  if not (root/'.git').exists() or not shutil.which('git'):self.skipTest('Git checkout required to verify applied eol attributes')
+  for relative in ('tools/runtime-bootstrap/installer.py','tools/runtime-bootstrap/runtime-manifest-win32-x64.json'):
+   with self.subTest(input=relative):
+    result=subprocess.run(['git','-C',str(root),'check-attr','-z','text','eol','--',relative],check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=5)
+    fields=result.stdout.decode('utf-8').rstrip('\0').split('\0')
+    self.assertEqual(len(fields),6)
+    attributes={fields[index+1]:fields[index+2] for index in range(0,len(fields),3)}
+    self.assertEqual(attributes,{'text':'set','eol':'crlf'})
 
 class InstallerTests(unittest.TestCase):
  def test_success_separate_ready_receipt_no_neural_claim_and_no_final_rename(self):
