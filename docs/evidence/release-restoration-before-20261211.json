@@ -1,0 +1,399 @@
+{
+  "schemaVersion": 1,
+  "kind": "historical-release-restoration-before-v1",
+  "recordedUtc": "2026-12-11T06:50:41.683687+00:00",
+  "status": "PLANNED_NOT_BUILT_NOT_PUBLISHED",
+  "workOrder": "https://github.com/HaruLerrz/belka-avatar-cam/pull/5#issuecomment-7612045926",
+  "workOrderUpdatedAt": "2026-12-11T06:21:54Z",
+  "branchBase": "dc591759bca913939f1366057ed60a0536327047",
+  "historicalSafeSourceRefs": {
+    "28a": "0de3f21352c8affc8df88e8af580430f88f80cd1",
+    "94b": "c953ea17ecc09d0a79842f4d0f421fe5e7f83be5"
+  },
+  "sourceIdentityLimit": "94b current safe tag target differs from original package source; original unsafe source locator is intentionally not republished. Production inputs are separately compared, not inferred from tag name.",
+  "githubBefore": {
+    "schemaVersion": 1,
+    "observedThrough": "GitHub connector GET during BAC-02 restoration initialization",
+    "releases": [
+      {
+        "id": 477626135,
+        "tag": "v0.1.0-dev.6-b6e7b2a5ead7",
+        "name": "dev.6 b6｜啟動載入改善・Windows 安裝版／Mac 候選",
+        "createdAt": "2026-12-11T02:31:18Z",
+        "publishedAt": "2026-12-11T03:23:09Z",
+        "updatedAt": "2026-12-11T03:23:09Z",
+        "draft": false,
+        "prerelease": true,
+        "body": "讓已準備好的人物更快進入可操作介面：本版先顯示主畫面，再於背景還原人物、檢查製作元件。載入失敗可重試或略過改選；完整性驗證與預覽備妥前，仍不開放鏡頭輸出。\n\n這是 **開發預覽版**。請只下載自己的平台，不必取得全部附件。\n\n| 平台 | 應選檔案 | 下載大小 |\n| --- | --- | ---: |\n| Windows 11 x64 | [下載 Windows 安裝包](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-win32-x64-Setup.exe) | 198.9 MB |\n| Mac Apple Silicon／arm64 | [下載 Mac Apple Silicon 候選包](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Apple-arm64-candidate.zip) | 158.4 MB |\n| Mac Intel／x64 | [下載 Mac Intel 候選包](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Intel-x64-candidate.zip) | 162.8 MB |\n\nWindows 首次選用輕量製作、尚未安裝元件時，另取 [下載 Windows Light 元件](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip)（381.8 MB），由程式介面引導安裝，不用自行解壓。Mac 不使用這份 Light 包。日常播放可沿用已準備的人物；額外模型／運算元件的容量與時間另依畫面確認。\n\n從自己的照片開始，依兩階段圖片 AI 指引確認完整場景，再匯入透明人物與無人房間；不必手改 JSON 或組裝 runtime。說話由按鍵手動切換，尚未與聲音同步。\n\n- [Windows 使用指南](https://github.com/HaruLerrz/belka-avatar-cam/blob/e53515ed04f76e8a90d40cb88095c458fdb55a45/docs/windows-dev6-guide.zh-TW.md)\n- [Mac 候選指南](https://github.com/HaruLerrz/belka-avatar-cam/blob/e53515ed04f76e8a90d40cb88095c458fdb55a45/docs/mac-candidate-guide.zh-TW.md)\n\n請保留這些驗證界線：\n\n- 三平台包完成結構、完整性及限定靜態檢查；本批 **Windows 實際安裝／可見操作、Mac 真機／Gatekeeper、虛擬鏡頭與 Webex 均未重新驗收**。\n- Mac 包未經專案簽章／公證，仍是待真機測試的候選；不能把下載可得視為 Mac 已驗收。Windows 包亦未經專案簽章。\n- 啟動比較來自同一 Windows 裝置、公開來源綁定的隱藏測試；不是所有機型的速度保證，也沒有將 239 MiB 的 Electron EXE 瘦身。\n- 靜態結論附三個精確 EOL 註記：Microsoft Windows Camera、CppWinRT、WIL 的 MIT notice 僅由 LF 轉成 CRLF，全文與條款／版本不變；**不是全部 notice 原始 bytes 相同**。這不等同全面安全、法律或實機保證。\n\n包內 app source：`e53515ed04f76e8a90d40cb88095c458fdb55a45`；建置短碼 `b6e7b2a5ead7`。本 tag 指向這個包來源，不指向後續文件提交。完整 hash 見附件 `SHA256SUMS.txt` 與各平台收據；`delivery.json` 是上傳前固定的交付清單，實際發布狀態以此 Release 頁面為準。\n\n此版使用獨立 tag；既有 Release、tag 與現存附件保留，不因本次上傳退役舊版。GitHub 的「Source code ZIP」是原始碼，無法當成安裝程式。\n",
+        "assets": [
+          {
+            "id": 863509614,
+            "name": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Apple-arm64-candidate.receipt.json",
+            "bytes": 116548,
+            "digest": "sha256:185d8415b0d311f430c8a6db7def7822f3d20685de58eb3e441eb69e23cbbf85",
+            "state": "uploaded",
+            "contentType": "application/json"
+          },
+          {
+            "id": 863502059,
+            "name": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Apple-arm64-candidate.zip",
+            "bytes": 158388930,
+            "digest": "sha256:88b5935c387189fcdc3b81f8524d72f1f6504dea187950587c26ada7578e5c71",
+            "state": "uploaded",
+            "contentType": "application/zip"
+          },
+          {
+            "id": 863509755,
+            "name": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Intel-x64-candidate.receipt.json",
+            "bytes": 115701,
+            "digest": "sha256:e30c0d6e0a392a73ef67c715bb2c0639c65b77c48b69c9abfc4a6cea92d8e781",
+            "state": "uploaded",
+            "contentType": "application/json"
+          },
+          {
+            "id": 863503652,
+            "name": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Intel-x64-candidate.zip",
+            "bytes": 162844580,
+            "digest": "sha256:aadeb6e35441d1c3f1267e05efe84b372458239e2f26dd31b04647a14c270b15",
+            "state": "uploaded",
+            "contentType": "application/zip"
+          },
+          {
+            "id": 863500520,
+            "name": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-win32-x64-Setup.exe",
+            "bytes": 198855274,
+            "digest": "sha256:346298a6fc32313edf89a219c85019440d8ff37b7b25cafe6b2064094d9e1ea1",
+            "state": "uploaded",
+            "contentType": "application/octet-stream"
+          },
+          {
+            "id": 863509891,
+            "name": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-win32-x64-Setup.exe.sha256",
+            "bytes": 128,
+            "digest": "sha256:0b020ba325ba09423a5ec458be0e4950f4ddadfc74983f91678dd30fa3acffac",
+            "state": "uploaded",
+            "contentType": "text/plain; charset=utf-8"
+          },
+          {
+            "id": 863509982,
+            "name": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-win32-x64-Setup.receipt.json",
+            "bytes": 2408,
+            "digest": "sha256:4d4c57c5dcc094c2f937dda28a6c601e148a3fb897d58d5f4e5b1e7bbc9d05bc",
+            "state": "uploaded",
+            "contentType": "application/json"
+          },
+          {
+            "id": 863504971,
+            "name": "Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip",
+            "bytes": 381796438,
+            "digest": "sha256:2e381d5d48ad5b130e67241495254779e8bffc8e9674cb09e327f619825aa2db",
+            "state": "uploaded",
+            "contentType": "application/zip"
+          },
+          {
+            "id": 863510060,
+            "name": "Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip.evidence.json",
+            "bytes": 1756,
+            "digest": "sha256:ba01e191ff1a4a66c7647c4160b86142a57228ebad6fa6e3c24d06a22923f0c3",
+            "state": "uploaded",
+            "contentType": "application/json"
+          },
+          {
+            "id": 863510182,
+            "name": "Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip.sha256",
+            "bytes": 113,
+            "digest": "sha256:e9bde9cf3809052fe40e93bfe6ae3fe359732218278065d37299b975af7b034b",
+            "state": "uploaded",
+            "contentType": "text/plain; charset=utf-8"
+          },
+          {
+            "id": 863510295,
+            "name": "CHOOSE-PLATFORM-zh-TW.txt",
+            "bytes": 715,
+            "digest": "sha256:84c5ac34f454f15e9adf4c933d701d2fcfe87d42fe328c4a5e833ae623c3184e",
+            "state": "uploaded",
+            "contentType": "text/plain; charset=utf-8"
+          },
+          {
+            "id": 863510423,
+            "name": "delivery.json",
+            "bytes": 7381,
+            "digest": "sha256:900a54c825a052de171e7b4dcfd952bcbdfea847d8de72d48215d716ad4e566b",
+            "state": "uploaded",
+            "contentType": "application/json"
+          },
+          {
+            "id": 863510511,
+            "name": "SHA256SUMS.txt",
+            "bytes": 519,
+            "digest": "sha256:fca584127efa96198137ddc16b4581b9afa31601c961ceb5749341865fcf40b5",
+            "state": "uploaded",
+            "contentType": "text/plain; charset=utf-8"
+          },
+          {
+            "id": 863510651,
+            "name": "START-HERE-zh-TW.txt",
+            "bytes": 3252,
+            "digest": "sha256:ad79f339e0e2070b14f48d0a7f4185ef2f2276d516cc9346dbb2274ac91851fa",
+            "state": "uploaded",
+            "contentType": "text/plain; charset=utf-8"
+          }
+        ]
+      },
+      {
+        "id": 474699740,
+        "tag": "v0.1.0-dev.6-75eb2d3e1ba6",
+        "name": "Belka Avatar Cam 0.1.0-dev.6 · 75eb2d3e1ba6 開發預覽版",
+        "createdAt": "2026-12-09T04:45:32Z",
+        "publishedAt": "2026-12-09T05:09:15Z",
+        "updatedAt": "2026-12-09T05:09:15Z",
+        "draft": false,
+        "prerelease": true,
+        "body": "# Belka Avatar Cam 0.1.0-dev.6 · 75eb2d3e1ba6\n\n從照片製作可操控的人物動態，輸出為會議軟體可選用的鏡頭。這是開發預覽版；請先閱讀平台限制，再選擇下載。\n\n| 平台 | 主程式 | 下載大小 |\n| --- | --- | --- |\n| Windows 11 x64 | [Setup](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-75eb2d3e1ba6/belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-win32-x64-Setup.exe) | 198.7 MB |\n| Mac Apple Silicon | [arm64 候選](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-75eb2d3e1ba6/belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-macOS-Apple-arm64-candidate.zip) | 158.2 MB |\n| Mac Intel | [x64 候選](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-75eb2d3e1ba6/belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-macOS-Intel-x64-candidate.zip) | 162.7 MB |\n\n只需下載自己的平台。三份主程式各小於 200 MB；Windows 輕量模式另有 [Light 元件 ZIP](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-75eb2d3e1ba6/Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip)，約 381.8 MB，首次或程式要求時再取得。Mac 使用自己的 CPU 製作元件與官方 OBS Camera Extension，不使用 Windows Light 包。\n\n## 第一次使用\n\n1. 安裝並選擇自己的照片，依介面複製指令與儲存參考圖，交給你使用的影像 AI，先取得並確認完整場景。\n2. 再從同一張完整場景拆出真正透明的人物與無人房間，兩張結果一起匯入。完整場景、人物、房間共三張，不用編輯 JSON。\n3. 備妥本機元件、製作人物，確認預覽與取景後開始輸出。已完成的人物可重用。\n\n說話嘴型為手動切換，沒有即時聲音同步。程式不開啟實體攝影機或麥克風；聲音沿用會議軟體原本的設定。程式不自動上傳照片、不訓練你的照片。本機製作不需付費 API；外部影像 AI 費用依你使用的服務方案。\n\n[開始使用](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-75eb2d3e1ba6/START-HERE-zh-TW.txt) · [Windows 指南](https://github.com/HaruLerrz/belka-avatar-cam/blob/main/docs/windows-dev6-guide.zh-TW.md) · [Mac 指南](https://github.com/HaruLerrz/belka-avatar-cam/blob/main/docs/mac-candidate-guide.zh-TW.md)\n\n## 已驗證範圍與限制\n\n- 本輪完成程式建置、來源身分與安裝包靜態核對；新版 Windows 安裝、人物製作及 Webex 端到端驗證尚未執行。\n- Mac 仍為候選：未由專案簽章或公證，尚未完成真機、CPU 製作、Gatekeeper 與會議接收驗證。首次需依指南準備官方 OBS Camera Extension；不需學習 OBS 場景設定。\n- 安全／授權結論為 GO_WITH_NOTES，範圍限已核對的靜態隱私與指定授權／散布項目，不代表完整第一版驗收。舊 GitHub PR／SHA 物件仍可讀，不能宣稱歷史資料已完全清除；詳見[稽核報告](https://github.com/HaruLerrz/belka-avatar-cam/blob/main/docs/publication-audit-report.md)。\n- 原創程式採 MIT；第三方程式、模型與二進位元件遵守各自條款。\n\n可用附件中的 SHA256SUMS.txt 核對四份程式／元件包；收據與 Light evidence 記錄各自的核對範圍。GitHub 自動產生的 Source code 附件供開發使用，不能當安裝包。\n\n封裝來源：54f2d72ce0dd0ee5256737694edfcd6083d659e5；build：75eb2d3e1ba6。\n",
+        "assets": [
+          {
+            "id": 853780841,
+            "name": "belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-macOS-Apple-arm64-candidate.receipt.json",
+            "bytes": 261348,
+            "digest": "sha256:c38427688b12f4e9922d0a493c71f6779837cb34bfdee821f7913658dbc33659",
+            "state": "uploaded",
+            "contentType": "application/json"
+          },
+          {
+            "id": 853783234,
+            "name": "belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-macOS-Apple-arm64-candidate.zip",
+            "bytes": 158235346,
+            "digest": "sha256:55cbfe5c03caa02aff4acc56faa484204f82d21ca5d1b93a01ea5eba6770f170",
+            "state": "uploaded",
+            "contentType": "application/zip"
+          },
+          {
+            "id": 853780912,
+            "name": "belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-macOS-Intel-x64-candidate.receipt.json",
+            "bytes": 260530,
+            "digest": "sha256:8d5d15766cb677167834f3aa9488f73a64505696e9c61ed7cdf78b0e617cadc6",
+            "state": "uploaded",
+            "contentType": "application/json"
+          },
+          {
+            "id": 853785546,
+            "name": "belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-macOS-Intel-x64-candidate.zip",
+            "bytes": 162690993,
+            "digest": "sha256:ea66014ec6958b2e6751e9b821b157f745063bc81b9000723228841b9c9898b6",
+            "state": "uploaded",
+            "contentType": "application/zip"
+          },
+          {
+            "id": 853781124,
+            "name": "belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-win32-x64-Setup.exe",
+            "bytes": 198701029,
+            "digest": "sha256:696450649dbcb18412931e0608506494096ed683f6980de0284cadc3b0f31083",
+            "state": "uploaded",
+            "contentType": "application/vnd.microsoft.portable-executable"
+          },
+          {
+            "id": 853780960,
+            "name": "belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-win32-x64-Setup.exe.sha256",
+            "bytes": 128,
+            "digest": "sha256:1c57540a409042da8241b96cacde1814348094ba86754abe6fdc61480cfdff1a",
+            "state": "uploaded",
+            "contentType": "text/plain; charset=utf-8"
+          },
+          {
+            "id": 853781040,
+            "name": "belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-win32-x64-Setup.receipt.json",
+            "bytes": 2997,
+            "digest": "sha256:553ed7d61964621356ad9249d5892234830bde4527a2a6ad8e9654fd14930cce",
+            "state": "uploaded",
+            "contentType": "application/json"
+          },
+          {
+            "id": 853787575,
+            "name": "Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip",
+            "bytes": 381796438,
+            "digest": "sha256:2e381d5d48ad5b130e67241495254779e8bffc8e9674cb09e327f619825aa2db",
+            "state": "uploaded",
+            "contentType": "application/zip"
+          },
+          {
+            "id": 853780642,
+            "name": "Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip.evidence.json",
+            "bytes": 1756,
+            "digest": "sha256:ba01e191ff1a4a66c7647c4160b86142a57228ebad6fa6e3c24d06a22923f0c3",
+            "state": "uploaded",
+            "contentType": "application/json"
+          },
+          {
+            "id": 853780700,
+            "name": "Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip.sha256",
+            "bytes": 113,
+            "digest": "sha256:e9bde9cf3809052fe40e93bfe6ae3fe359732218278065d37299b975af7b034b",
+            "state": "uploaded",
+            "contentType": "text/plain; charset=utf-8"
+          },
+          {
+            "id": 853780591,
+            "name": "CHOOSE-PLATFORM-zh-TW.txt",
+            "bytes": 793,
+            "digest": "sha256:eed2caf665d0fea467003ab8945eb3db50c4803bcb2111eaef971f0d3abd18d9",
+            "state": "uploaded",
+            "contentType": "text/plain; charset=utf-8"
+          },
+          {
+            "id": 853781090,
+            "name": "delivery.json",
+            "bytes": 3522,
+            "digest": "sha256:4bf8f510c71700e2709e84b200dbcc4cfeacb855597294621785699ebebdbcd2",
+            "state": "uploaded",
+            "contentType": "application/json"
+          },
+          {
+            "id": 853780753,
+            "name": "SHA256SUMS.txt",
+            "bytes": 519,
+            "digest": "sha256:83ca9d25d18835b885852bbdeaa9df7594a3684fb92c435a6363bca82de71aee",
+            "state": "uploaded",
+            "contentType": "text/plain; charset=utf-8"
+          },
+          {
+            "id": 853780531,
+            "name": "START-HERE-zh-TW.txt",
+            "bytes": 2703,
+            "digest": "sha256:68a0e23946e700e5a33af189e3b45b56346c69cf4e304f012da6ee15ee937eb4",
+            "state": "uploaded",
+            "contentType": "text/plain; charset=utf-8"
+          }
+        ]
+      },
+      {
+        "id": 474580723,
+        "tag": "v0.1.0-dev.6-28a4942d4d10",
+        "name": "已被新版取代 · Belka Avatar Cam 0.1.0-dev.6 · 28a4942d4d10",
+        "createdAt": "2026-12-09T01:41:51Z",
+        "publishedAt": "2026-12-09T02:23:35Z",
+        "updatedAt": "2026-12-09T05:14:25Z",
+        "draft": false,
+        "prerelease": true,
+        "body": "此版本已由較新的開發預覽版取代，舊下載附件已退役。\n\n請前往 [新版下載與使用說明](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-75eb2d3e1ba6)，依自己的平台選擇安裝包。\n\n新版仍為開發預覽；Mac 候選尚待真機驗收，完整限制請看新版頁面。此頁保留版本紀錄。\n",
+        "assets": []
+      },
+      {
+        "id": 473385866,
+        "tag": "v0.1.0-dev.6-94b07fb411ad",
+        "name": "已被取代 · Belka Avatar Cam 0.1.0-dev.6 · 94b07fb411ad",
+        "createdAt": "2026-12-08T07:26:04Z",
+        "publishedAt": "2026-12-08T08:46:57Z",
+        "updatedAt": "2026-12-09T05:14:36Z",
+        "draft": false,
+        "prerelease": true,
+        "body": "此版本已由隱私與授權修補候選取代，舊下載附件已退役。\n\n請前往 [新版下載與使用說明](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-75eb2d3e1ba6)，依自己的平台選擇安裝包。\n\n新版仍為開發預覽；Mac 候選尚待真機驗收，完整限制請看新版頁面。此頁保留版本紀錄。\n",
+        "assets": []
+      }
+    ],
+    "tags": [
+      {
+        "ref": "refs/tags/v0.1.0-dev.6-28a4942d4d10",
+        "node_id": "REF_kwDOWGirSdoAI3JlZnMvdGFncy92MC4xLjAtZGV2LjYtMjhhNDk0MmQ0ZDEw",
+        "url": "https://api.github.com/repos/HaruLerrz/belka-avatar-cam/git/refs/tags/v0.1.0-dev.6-28a4942d4d10",
+        "object": {
+          "sha": "0de3f21352c8affc8df88e8af580430f88f80cd1",
+          "type": "commit",
+          "url": "https://api.github.com/repos/HaruLerrz/belka-avatar-cam/git/commits/0de3f21352c8affc8df88e8af580430f88f80cd1"
+        }
+      },
+      {
+        "ref": "refs/tags/v0.1.0-dev.6-94b07fb411ad",
+        "node_id": "REF_kwDOWGirSdoAI3JlZnMvdGFncy92MC4xLjAtZGV2LjYtOTRiMDdmYjQxMWFk",
+        "url": "https://api.github.com/repos/HaruLerrz/belka-avatar-cam/git/refs/tags/v0.1.0-dev.6-94b07fb411ad",
+        "object": {
+          "sha": "c953ea17ecc09d0a79842f4d0f421fe5e7f83be5",
+          "type": "commit",
+          "url": "https://api.github.com/repos/HaruLerrz/belka-avatar-cam/git/commits/c953ea17ecc09d0a79842f4d0f421fe5e7f83be5"
+        }
+      }
+    ],
+    "mutation": false
+  },
+  "originalPackageMatrix": [
+    {
+      "version": "94b07fb411ad",
+      "target": "win32-x64",
+      "originalFilename": "Belka-Avatar-Cam-0.1.0-dev.6-94b07fb411ad-SetupUI2-win32-x64-Setup.exe",
+      "originalBytes": 198643674,
+      "originalSha256": "34b5181b587f90aba15a3869353e0f63dffcb8eeac290b9fa2c8790236433a3b",
+      "classification": "REBUILD_REQUIRED",
+      "publicationStatus": "NOT_PUBLISHED"
+    },
+    {
+      "version": "94b07fb411ad",
+      "target": "darwin-arm64",
+      "originalFilename": "belka-avatar-cam-0.1.0-dev.6-94b07fb411ad-macOS-Apple-arm64-candidate.zip",
+      "originalBytes": 160764530,
+      "originalSha256": "7b4433ef969998dd86e63268ef2259edd4f2e270b5c2afa737ab988a9d26357b",
+      "classification": "REBUILD_REQUIRED",
+      "publicationStatus": "NOT_PUBLISHED"
+    },
+    {
+      "version": "94b07fb411ad",
+      "target": "darwin-x64",
+      "originalFilename": "belka-avatar-cam-0.1.0-dev.6-94b07fb411ad-macOS-Intel-x64-candidate.zip",
+      "originalBytes": 165220192,
+      "originalSha256": "0ce3f25fe86e4f80279320f8f4782ad8bb7502d97ec456524e43ac877e59a5b9",
+      "classification": "REBUILD_REQUIRED",
+      "publicationStatus": "NOT_PUBLISHED"
+    },
+    {
+      "version": "28a4942d4d10",
+      "target": "win32-x64",
+      "originalFilename": "belka-avatar-cam-0.1.0-dev.6-28a4942d4d10-privacy1-win32-x64-Setup.exe",
+      "originalBytes": 198675937,
+      "originalSha256": "34c371adf46542a5ba144a5ff9dc7ff1bfeee8ece90c0e844b94df59c923a5a2",
+      "classification": "REBUILD_REQUIRED",
+      "publicationStatus": "NOT_PUBLISHED"
+    },
+    {
+      "version": "28a4942d4d10",
+      "target": "darwin-arm64",
+      "originalFilename": "belka-avatar-cam-0.1.0-dev.6-28a4942d4d10-privacy1-macOS-Apple-arm64-candidate.zip",
+      "originalBytes": 158208208,
+      "originalSha256": "e88816d9a96c5176fb70f880a942be4fca1030aa5bd6856d20e0acc477c6c582",
+      "classification": "REBUILD_REQUIRED",
+      "publicationStatus": "NOT_PUBLISHED"
+    },
+    {
+      "version": "28a4942d4d10",
+      "target": "darwin-x64",
+      "originalFilename": "belka-avatar-cam-0.1.0-dev.6-28a4942d4d10-privacy1-macOS-Intel-x64-candidate.zip",
+      "originalBytes": 162663857,
+      "originalSha256": "71cd7053bba5b254b566e358715e65ceae040d0cf12cf5656316438992b99870",
+      "classification": "REBUILD_REQUIRED",
+      "publicationStatus": "NOT_PUBLISHED"
+    }
+  ],
+  "boundedRecovery": {
+    "scopeCount": 28,
+    "regularFilesObserved": 1029,
+    "directoriesObserved": 260,
+    "originalSizeCandidates": 0,
+    "originalHashesRecomputed": false,
+    "fullOriginalShaMatches": 0,
+    "captureMethod": "Saved successful tool observations; no byte-for-byte original stdout file was retained",
+    "localReceipt": {
+      "origin": "Primary Belka workspace ignored evidence",
+      "path": "artifacts/local/bac02-release-restoration-20261211/recovery-recheck.json",
+      "bytes": 14828,
+      "sha256": "803862de44c16f4a9fd159e87de9683132c406be26c79ebde78dadefe5a0cff5"
+    }
+  },
+  "candidates": [],
+  "publication": {
+    "binaryUploadAuthorized": false,
+    "oldTagMoveAuthorized": false,
+    "releaseDeleteAuthorized": false,
+    "preserve75ebAndB6": true,
+    "requiredBeforeUpload": [
+      "Supervisor candidate/privacy/license review",
+      "Director final confirmation of specific files and SHA256"
+    ]
+  }
+}
