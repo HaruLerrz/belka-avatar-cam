@@ -29,3 +29,30 @@ NN 重算不保證歷史像素逐位元相同。過往通過紀錄是歷史證�
 程式碼已 push 不代表 ignored 證據、模型或安裝包已上傳。刪除唯一交付副本前，要實際核對遠端附件及其身份；遠端尚無附件時，保留本機最新交付包。私人照片、模型與大型產物不加入 Git 歷史。
 
 清理收據分開記錄檔案 logical bytes、file ID／hardlink 去重估計、刪前配置空間及 C 槽可用空間前後觀測。共用磁碟可能同時有其他讀寫，不能把觀測差額或 gross 刪除量直接宣稱成唯一歸因的淨釋放量。清後核對交付檔案雜湊、原始碼與必要保留資料。
+
+## 4. 2026-12-11 操作入口核對
+
+本次依工單 0003，分開檢查版控內的封裝／CI 入口，以及本機未提交的歷史一次性發布工具。沒有將本機容量守衛改成雲端刪除程序，也沒有修改既有安裝包。
+
+| 入口 | 實際行為與界線 |
+| --- | --- |
+| [本機容量守衛](../tools/release-budget.mjs)與[封裝入口](../tools/package-bootstrap.mjs) | 容量守衛把範圍固定在專案的本機 `release/`，檢查 200 MB 主包與 1.2 GB 本機目錄上限；超限時停止，不呼叫 GitHub API，也不自行刪檔。 |
+| [本機交付檢查](../tools/check-release.py) | 正常模式唯讀檢查本機清單、檔案與雜湊；`--self-test` 只處理自己建立的小型 Temp fixture。維持原工具，不擴充為雲端清理器。 |
+| [Mac 編譯工作流程](../.github/workflows/macos-native-compile-check.yml) | 只有手動觸發入口，工作另以 `if: false` 停用，權限為 `contents: read`；沒有 Release／tag／正式附件刪除步驟。CI artifact 的一天留存設定適用該工作證據，不是 GitHub Release 歷史的保存期限。 |
+| 未提交的歷史一次性退役工具 | 本機核對到兩份 `retire-old-release.py`／`retire-superseded-release.py`。它們使用明確退役選項、固定舊版本 14 個附件 ID、發布收據及舊 repository 狀態守衛，才會發出附件 DELETE；另會更新舊版頁面說明。沒有找到版控內或 CI 每次封裝後自動呼叫它們的程序。舊一次授權不延續為新一輪刪除授權，也不得把這些歷史工具納入發佈預設流程。 |
+
+上述入口核對是指定來源與呼叫路徑的查核，並非對任意外部 Agent、未提交腳本或日後程式變更的全面保證。其他工具若新增 GitHub 刪除／覆寫能力，仍須依第 1 節單獨審查。
+
+### 已發布版本的現況
+
+2026-12-11 00:45 UTC，以匿名 GitHub API GET 重新讀取三個現有 Release 的 metadata：
+
+| 版本 | 發布狀態 | 當時附件數 |
+| --- | --- | ---: |
+| [dev.6 · 94b07fb411ad](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-94b07fb411ad) | 已發布的開發預覽版 | 0 |
+| [dev.6 · 28a4942d4d10](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-28a4942d4d10) | 已發布的開發預覽版 | 0 |
+| [dev.6 · 75eb2d3e1ba6](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-75eb2d3e1ba6) | 已發布的開發預覽版 | 14，合計 901,958,215 bytes |
+
+這次只讀回 API metadata，沒有重新下載全部附件、上傳、刪除、覆寫或恢復任何版本，也不是啟動／安裝／Webex 驗收。兩個舊版頁面仍在，但目前已無可下載附件，不能稱為已恢復歷史下載。
+
+若日後需要恢復舊版，先確認是否仍持有原始安裝包、相符的來源與 SHA-256 收據，再核對隱私及散布條款並提出具體恢復方案，另行取得上傳授權。依原始碼重新建置的檔案須有自己的新版本身分，不得冒充已遺失的原始附件；本工單不執行恢復或重新上傳。

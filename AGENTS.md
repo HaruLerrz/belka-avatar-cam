@@ -32,8 +32,9 @@
 - 實測紀錄包含作業系統、CPU 架構、app／OBS／Webex 版本、設定、結果與證據。
 - Windows .cmd／.bat 使用 UTF-8 無 BOM；PowerShell 5.1 的非 ASCII .ps1 使用 UTF-8 with BOM。依實際執行環境檢查編碼。
 - 使用者下載的安裝包與證據附件採全新版本檔名；repo 的固定入口與原始碼檔案以 Git 追蹤。
-- 每次交付前更新 release/delivery.json 與兩份使用入口，依當次已確認範圍清理已被取代的主包及中間 ZIP；保留各平台唯一最新包、必要 Light、照片與共用元件，歷史小收據另存。詳見 docs/release-retention.md。
-- 交付前執行 python -B tools/check-release.py --json 並通過；檢查 release 與指定 retained 快取的舊包殘留，搬移檔案不列作已釋放容量。
+- 每次本機交付前更新 `release/delivery.json` 與兩份使用入口；依當次已確認的本機清單整理 `release/` 與中間 ZIP。每平台只保留最新主包的規則僅適用本機交付目錄；必要 Light、照片、共用元件與歷史小收據仍依保留範圍處理。詳見 `docs/release-retention.md`。
+- GitHub 上已發布的 Release、固定 tag、原始下載附件與完整性檔預設保留。本機 1.2 GB 預算、新版上傳、舊一次性退役指令及本機清理授權，都不構成雲端刪除或覆寫授權；例外須列出具體版本與安全／隱私／散布原因，重新取得使用者明確授權。
+- 交付前執行 `python -B tools/check-release.py --json` 並通過；此唯讀工具只檢查本機 `release/` 與指定 retained 快取，不授權清理 GitHub 歷史版本。搬移檔案不列作已釋放容量。
 
 
 ## 5. 視覺與互動設計參考

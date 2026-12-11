@@ -1,3 +1,6 @@
+import {startupTimeline} from './startup-timeline.js';
+import {createStartupBundleHandoff} from './startup-motion-validation.js';
+import {createStartupTask,createWindowFirstStartup,type StartupContext,type StartupSnapshot} from './startup-lifecycle.js';
 import {zipSync} from 'fflate';
 import {createExpressionFamilyStorage,assertFamilyMember,expressionProfileLevel,type ExpressionFamilyIndex} from './expression-family-storage.js';
 import {createAvatarChangeProtocol} from './avatar-change-protocol.js';
@@ -39,7 +42,9 @@ import { ACTIONS, PRESETS, DEFAULT_OUTPUT_SETTINGS, validateOutputSettings, hasC
 
 protocol.registerSchemesAsPrivileged([{ scheme:'belka', privileges:{ standard:true, secure:true, supportFetchAPI:true, corsEnabled:true, stream:true } }]);
 // Electron requires sessionData before ready and userData before the instance lock.
+startupTimeline.mark('storage-check-start');
 const storageLocation=(()=>{try{return configurePlatformStorage(app,{platform:process.platform,packaged:app.isPackaged,exePath:app.getPath('exe'),...(process.env.BELKA_TEST_USER_DATA?{testUserData:process.env.BELKA_TEST_USER_DATA}:{})});}catch(error){dialog.showErrorBox('無法開啟 Belka Avatar Cam',error instanceof Error?error.message:'無法使用程式資料夾，請把完整程式移到本機可寫入的位置。');app.exit(1);throw error;}})();
+startupTimeline.mark('storage-check-end');
 const ownsApplicationInstance=app.requestSingleInstanceLock();if(!ownsApplicationInstance)app.quit();
 const preferenceStore=createPreferencesStore({root:app.getPath('userData')});
 const initialPreferences=ownsApplicationInstance?preferenceStore.get().catch(error=>{console.error(error instanceof Error?error.message:'無法讀取偏好設定。');return defaultPreferences();}):Promise.resolve(defaultPreferences());
@@ -137,6 +142,14 @@ async function initializeAcceleration(bootstrapRoot:string):Promise<void>{
 let nativeSetup:{inspect:()=>Promise<CameraSetupSnapshot>;command:()=>NativeCameraCommand|null;dispose?:()=>void}|undefined;
 let supervisor:VirtualcamSupervisor|undefined, powerBlock:number|undefined, closing=false, starting=false;
 let quitReady=false;
+let startupAvatarTask:ReturnType<typeof createStartupTask<AvatarDocument|null>>|undefined;
+let startupComponentsTask:ReturnType<typeof createStartupTask<void>>|undefined;
+let startupWork:ReturnType<typeof createWindowFirstStartup<AvatarDocument|null,void>>|undefined;
+let startupOutputReady=false;
+function startupSnapshot():StartupSnapshot{const waiting={run:0,state:'waiting' as const,phase:'waiting' as const,canRetry:false};return{avatar:startupAvatarTask?.snapshot()??waiting,components:startupComponentsTask?.snapshot()??waiting};}
+function publishStartup():void{if(!closing&&mainWindow&&!mainWindow.isDestroyed())mainWindow.webContents.send('startup:state',startupSnapshot());}
+function startupSender(event:Electron.IpcMainInvokeEvent):void{fromMain(event);if(event.senderFrame!==mainWindow?.webContents.mainFrame)throw new Error('啟動狀態只接受主視窗。');}
+
 const pendingFileWrites=new Set<Promise<void>>();
 let canonicalGeneration=0;
 let manifestWrites:Promise<void>=Promise.resolve();
@@ -152,6 +165,7 @@ const pythonPath=app.isPackaged?path.join(process.resourcesPath,'python',process
 const helperPath=app.isPackaged?path.join(process.resourcesPath,'virtualcam','virtualcam_helper.py'):path.join(root,'helpers','virtualcam','virtualcam_helper.py');
 const macOBS=process.platform==='darwin'&&['arm64','x64'].includes(process.arch);
 async function macCameraRuntime():Promise<ComponentRuntimePaths|null>{
+ await startupWork?.components();
  const state=await componentInstallations.cpu?.installedReady();if(!state?.ready||!state.paths)return null;
  const runtimeHelper=state.paths.cameraHelperPath??helperPath;
  // These two small app-bound files are checked at camera startup, without hashing
@@ -265,6 +279,7 @@ async function requireCompleteSourceScene(reference:unknown):Promise<SourceScene
 async function restoredScene(value:unknown):Promise<{scene?:SourceSceneReference;warning?:string}>{
  if(value===undefined)return{warning:'這份人物尚未完成已確認全景與分層，請先補齊三張圖。'};let scene:SourceSceneReference;try{scene=validateSourceSceneReference(value);}catch{return{warning:'原始全景參照無效；目前只保留已裁好的畫面，可繼續播放。'};}try{if(!await sourceScenes.get(scene.id))throw new Error('missing');if(!await sourceScenes.hasComplete(scene))return{scene,warning:'這份人物尚未完成已確認全景與分層，請先補齊三張圖。'};return{scene};}catch{return{scene,warning:'原始全景無法讀取；目前只保留已裁好的畫面，可繼續播放；完整備份需先找回原圖。'};}
 }
+const startupBundleHandoff=createStartupBundleHandoff(decodeMotionPng);
 const validateDocument=(value:AvatarDocument):AvatarDocument=>{
  if(!value||typeof value!=='object'||typeof value.sourceLabel!=='string'||value.sourceLabel.length>256||!Number.isInteger(value.seed))throw new Error('人物資料無效，請重新準備照片。');
  if(!Array.isArray(value.warnings)||value.warnings.length>16||value.warnings.some(x=>typeof x!=='string'||x.length>1000))throw new Error('素材提示無效。');
@@ -272,7 +287,7 @@ const validateDocument=(value:AvatarDocument):AvatarDocument=>{
  if(value.expressionFamilyId!==undefined&&(typeof value.expressionFamilyId!=='string'||!/^[a-f0-9]{64}$/.test(value.expressionFamilyId)))throw new Error('表情家族參照不正確。');
  if(value.scene!==undefined)value={...value,scene:validateSourceSceneReference(value.scene)};
  if(value.neutralAnalysis&&JSON.stringify(value.neutralAnalysis).length>2000)throw new Error('表情分析資料無效，請重新分析。');
- if(value.kind==='clips')return {...value,motionBundle:importMotionBundle(motionFiles(value.motionBundle),{decodePng:decodeMotionPng,expectedSource:value.source})};
+ if(value.kind==='clips')return {...value,motionBundle:startupBundleHandoff.take(value.motionBundle,value.source)??importMotionBundle(motionFiles(value.motionBundle),{decodePng:decodeMotionPng,expectedSource:value.source})};
  if(!value.rig||JSON.stringify(value.rig).length>300000||!value.assets||Object.keys(value.assets).length>32)throw new Error('舊人物素材資料不完整。');
  let total=0;for(const[name,data]of Object.entries(value.assets)){if(!/^[a-zA-Z0-9_.-]+$/.test(name))throw new Error('素材名稱無效。');total+=bytes(data,20*1024*1024).byteLength;}
  if(total>64*1024*1024)throw new Error('素材太大，請縮小照片後重試。');
@@ -302,18 +317,19 @@ async function persistMotionBank(folder:string,bundle:MotionBundle):Promise<stri
  const writing=(async()=>{await checkedAvatarDirectory(folder);const bundleFolder='motion-'+randomUUID(),destination=path.join(folder,bundleFolder);await mkdir(destination);await checkedMotionBankDirectory(folder,bundleFolder);for(const file of motionFiles(bundle))await writeFile(path.join(destination,file.name),file.bytes,{flag:'wx'});await verifyPersistedMotionBank(folder,bundleFolder,bundle);return bundleFolder;})();persistedMotionBanks.set(key,writing);
  try{return await writing;}catch(error){if(persistedMotionBanks.get(key)===writing)persistedMotionBanks.delete(key);throw error;}
 }
-async function persistAvatar(document:AvatarDocument):Promise<void>{
+async function persistAvatar(document:AvatarDocument,shouldCommit:()=>boolean=()=>avatar===document):Promise<void>{
  const folder=path.join(app.getPath('userData'),'prepared-avatar');await mkdir(folder,{recursive:true});
  if(document.kind==='clips'){
   const bundleFolder=await persistMotionBank(folder,document.motionBundle);
   const meta={kind:'clips',bundleFolder,sourceLabel:document.sourceLabel,warnings:document.warnings,seed:document.seed,source:document.source,neutralAnalysis:document.neutralAnalysis,derivedFrom:document.derivedFrom,scene:document.scene,expressionFamilyId:document.expressionFamilyId};
-  const pending=path.join(folder,'manifest-'+randomUUID()+'.json');await writeFile(pending,JSON.stringify(meta));const commit=manifestWrites.catch(()=>{}).then(async()=>{if(avatar===document)await rename(pending,path.join(folder,'manifest.json'));});manifestWrites=commit;await commit;return;
+  const pending=path.join(folder,'manifest-'+randomUUID()+'.json');await writeFile(pending,JSON.stringify(meta));const commit=manifestWrites.catch(()=>{}).then(async()=>{if(shouldCommit())await rename(pending,path.join(folder,'manifest.json'));});manifestWrites=commit;try{await commit;}finally{try{await unlink(pending);}catch{/* Only this operation's random temporary manifest is eligible for cleanup. */}}return;
  }
  const assets:string[]=[];for(const[name,data]of Object.entries(document.assets)){await writeFile(path.join(folder,name),data);assets.push(name);}
  if(document.composition){await writeFile(path.join(folder,'_original.png'),document.composition.original);await writeFile(path.join(folder,'_motion-mask.png'),document.composition.mask);}
  await writeFile(path.join(folder,'manifest.json'),JSON.stringify({rig:document.rig,assets,sourceLabel:document.sourceLabel,warnings:document.warnings,seed:document.seed,source:document.source,regions:document.regions,blinkEnabled:document.blinkEnabled,neutralAnalysis:document.neutralAnalysis,derivedFrom:document.derivedFrom,scene:document.scene,composition:Boolean(document.composition)}));
 }
 async function restoreAvatar():Promise<AvatarDocument|null>{
+ startupBundleHandoff.clear();
  try{
   const folder=path.join(app.getPath('userData'),'prepared-avatar'),raw=await readFile(path.join(folder,'manifest.json'));if(raw.length>350000)return null;
   const meta=JSON.parse(raw.toString());
@@ -322,7 +338,7 @@ async function restoreAvatar():Promise<AvatarDocument|null>{
    const files=[];for(const name of ['motion.json','source.png','idle.png','nod.png','look-left.png','look-right.png','speaking.png','neutral.png','look-control.png','look-camera.png','expression.png','body-background.png','body-mask.png']){
     const file=path.join(folder,meta.bundleFolder,name);try{const info=await lstat(file);if(!info.isFile()||info.isSymbolicLink()||info.size>32*1024*1024)return null;files.push({name,bytes:new Uint8Array(await readFile(file))});}catch(error){if(['speaking.png','neutral.png','look-control.png','look-camera.png','expression.png','body-background.png','body-mask.png'].includes(name)&&(error as NodeJS.ErrnoException).code==='ENOENT')continue;throw error;}
    }
-   const motionBundle=importMotionBundle(files,{decodePng:decodeMotionPng,expectedSource:meta.source});
+   const motionBundle=startupBundleHandoff.read(files,meta.source);
    const recovered=await restoredScene(meta.scene),document=validateDocument({kind:'clips',motionBundle,source:meta.source,sourceLabel:meta.sourceLabel,warnings:recovered.warning?[...meta.warnings.slice(0,15),recovered.warning]:meta.warnings,seed:meta.seed,neutralAnalysis:meta.neutralAnalysis,...(meta.derivedFrom?{derivedFrom:meta.derivedFrom}:{}),...(recovered.scene?{scene:recovered.scene}:{}),...(meta.expressionFamilyId?{expressionFamilyId:meta.expressionFamilyId}:{})});if(document.kind==='clips'){await verifyPersistedMotionBank(folder,meta.bundleFolder,document.motionBundle);persistedMotionBanks.set(persistedMotionKey(document.motionBundle),Promise.resolve(meta.bundleFolder));}return document;
   }
   if(!Array.isArray(meta.assets)||meta.assets.length>32)return null;
@@ -331,7 +347,23 @@ async function restoreAvatar():Promise<AvatarDocument|null>{
   const doc:MeshAvatarDocument={...(recovered.scene?{scene:recovered.scene}:{}),rig:meta.rig,assets,sourceLabel:meta.sourceLabel,warnings:recovered.warning?[...meta.warnings.slice(0,15),recovered.warning]:meta.warnings,seed:meta.seed,source:meta.source,regions:meta.regions,blinkEnabled:meta.blinkEnabled,...(meta.neutralAnalysis?{neutralAnalysis:meta.neutralAnalysis}:{}),...(meta.derivedFrom?{derivedFrom:meta.derivedFrom}:{})};
   if(meta.composition)doc.composition={original:await readFile(path.join(folder,'_original.png')),mask:await readFile(path.join(folder,'_motion-mask.png'))};
   return validateDocument(doc);
- }catch{return null;}
+ }catch{startupBundleHandoff.clear();return null;}
+}
+/** Publish a restored candidate only after complete source/family validation. */
+async function restoreStartupAvatar(context:StartupContext):Promise<AvatarDocument|null>{
+ const oldAvatar=avatar,sourceGeneration=canonicalGeneration;const current=()=>{context.current();if(closing||avatar!==oldAvatar||canonicalGeneration!==sourceGeneration)throw new Error('目前人物已更新，未套用過期的啟動資料。');};
+ context.phase('restoring-avatar');startupTimeline.mark('restore-avatar-start',{run:context.run},false);let candidate:AvatarDocument|null=null;
+ try{let exists=false;try{const info=await lstat(path.join(app.getPath('userData'),'prepared-avatar','manifest.json'));exists=true;if(!info.isFile()||info.isSymbolicLink())throw new Error('Saved avatar manifest is not a regular file');}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;}current();
+  candidate=await restoreAvatar();current();if(exists&&!candidate)throw new Error('Saved avatar did not pass integrity validation');startupTimeline.mark('restore-avatar-end',{run:context.run,outcome:candidate?'ready':'empty'},false);
+ }catch(error){startupTimeline.mark('restore-avatar-end',{run:context.run,outcome:context.signal.aborted?'cancelled':'error'},false);throw error;}
+ let family:ExpressionFamilyIndex|undefined;
+ if(candidate?.kind==='clips'){
+  context.phase('checking-expression-family');startupTimeline.mark('expression-family-start',{run:context.run},false);
+  try{const bound=await bindDocumentFamily(candidate);current();if(bound.kind!=='clips'||!bound.expressionFamilyId)throw new Error('Saved expression family is incomplete');family=await familyStore.get(bound.expressionFamilyId)??undefined;current();if(!family)throw new Error('Saved expression family is missing');
+   if(candidate.expressionFamilyId!==bound.expressionFamilyId){const writing=persistAvatar(bound,()=>{current();return true;});latestPersistence=writing;await writing;current();}candidate=bound;startupTimeline.mark('expression-family-end',{run:context.run,outcome:'ready'},false);
+  }catch(error){startupTimeline.mark('expression-family-end',{run:context.run,outcome:context.signal.aborted?'cancelled':'error'},false);throw error;}
+ }
+ current();avatar=candidate;activeFamily=family;const original=candidate?avatarSourcePng(candidate):null;canonicalSource=candidate&&original?{png:original,metadata:candidate.source}:null;publishController();return candidate;
 }
 function secureWindow(win:BrowserWindow):void{
  win.webContents.setWindowOpenHandler(()=>({action:'deny'}));
@@ -402,6 +434,7 @@ async function stopOutput():Promise<void>{
 async function startOutput(requested:OutputSettings):Promise<void>{
  if(stopPromise)await stopPromise;
  if(starting||outputWindow)throw new Error('鏡頭正在處理上一個操作，請稍候。');
+ if(!startupOutputReady)throw new Error('人物仍在載入或預覽尚未完成，請先完成載入或按重新載入。');
  if(!avatar)throw new Error('請先選擇照片，完成預覽。');
  if(avatar.expressionFamilyId&&(familyBusy||avatarChanges.busy||expressionFamilyState().needsPreparation||expressionFamilyState().desiredLevel!==expressionFamilyState().activeLevel))throw new Error('所選表情尚未準備完成，請先準備或切回原照再輸出。');
  if(avatar.kind!=='clips')throw new Error('這份舊素材需要重新準備人物動態，請重新選擇照片。');
@@ -469,7 +502,7 @@ async function startOutput(requested:OutputSettings):Promise<void>{
  }finally{if(current===generation)starting=false;}
 }
 app.whenReady().then(async()=>{
- if(!ownsApplicationInstance)return;
+ if(!ownsApplicationInstance)return;startupTimeline.mark('electron-ready');
  const savedPreferences=await initialPreferences;applyPreferences(savedPreferences,false);outputSettings={...savedPreferences.outputSettings};
  const buildBytes=await readFile(path.join(root,'dist','build-info.json'));if(buildBytes.length>4096)throw new Error('Build identity file is invalid');const buildIdentity=validateBuildIdentity(JSON.parse(buildBytes.toString()),app.getVersion());controllerIdentity=buildIdentity;
  protocol.handle('belka',async request=>{
@@ -485,12 +518,18 @@ app.whenReady().then(async()=>{
    }
    try{await access(file);return await net.fetch(pathToFileURL(file).href);}catch{return new Response('Not found',{status:404});}
  });
- avatar=await restoreAvatar();
- if(avatar?.kind==='clips')try{await ensureActiveFamily();}catch(error){console.error('Expression family:',error instanceof Error?error.message:String(error));}
- if(avatar){const original=avatarSourcePng(avatar);if(original)canonicalSource={png:original,metadata:avatar.source};}
  const bootstrapRoot=app.isPackaged?path.join(process.resourcesPath,'runtime-bootstrap'):path.join(root,'tools','runtime-bootstrap');
  const componentStorageService=createComponentStorage({componentsRoot:path.join(app.getPath('userData'),'components'),bootstrapRoot,platform:process.platform});
- await initializeAcceleration(bootstrapRoot);
+ startupAvatarTask=createStartupTask({load:restoreStartupAvatar,empty:value=>value===null,failureMessage:'無法載入已保存的人物。原檔案仍保留，請按「重新載入」，或改用其他照片。',changed:publishStartup});
+ startupComponentsTask=createStartupTask<void>({load:async context=>{context.phase('checking-components');startupTimeline.mark('acceleration-start',{run:context.run},false);try{await initializeAcceleration(bootstrapRoot);context.current();startupTimeline.mark('acceleration-end',{run:context.run,outcome:'ready'},false);}catch(error){startupTimeline.mark('acceleration-end',{run:context.run,outcome:context.signal.aborted?'cancelled':'error'},false);throw error;}},empty:()=>false,failureMessage:'製作元件檢查尚未完成；已保存人物仍可播放，請按元件區的「重新檢查」。',changed:publishStartup});
+ startupWork=createWindowFirstStartup({avatar:startupAvatarTask,components:startupComponentsTask});
+ ipcMain.handle('startup:renderer-phase',(event,input:unknown)=>{startupSender(event);if(!input||typeof input!=='object'||Array.isArray(input))throw new Error('啟動階段回覆無效。');const v=input as {event:unknown;run:unknown;outcome?:unknown;durationMs?:unknown};if(Object.keys(v).some(k=>!['event','run','outcome','durationMs'].includes(k))||!['renderer-restore-start','renderer-restore-end','renderer-png-decode-start','renderer-png-decode-end','renderer-webgl-start','renderer-webgl-end'].includes(v.event as string)||v.run!==startupAvatarTask!.snapshot().run||v.outcome!==undefined&&!['ready','empty','error','cancelled','not-run','unavailable'].includes(v.outcome as string)||v.durationMs!==undefined&&(typeof v.durationMs!=='number'||!Number.isFinite(v.durationMs)||v.durationMs<0||v.durationMs>600000))throw new Error('啟動階段回覆無效。');startupTimeline.mark(v.event as import('./startup-timeline.js').StartupEvent,{run:v.run as number,...(v.outcome!==undefined?{outcome:v.outcome as import('./startup-timeline.js').StartupOutcome}:{}),...(typeof v.durationMs==='number'?{durationMs:v.durationMs}:{})},false);});
+ ipcMain.handle('startup:state',event=>{startupSender(event);return startupSnapshot();});
+ ipcMain.handle('startup:ui-ready',event=>{startupSender(event);startupTimeline.mark('ui-interactive');startupWork!.uiInteractive();return startupSnapshot();});
+ ipcMain.handle('startup:retry-avatar',async event=>{startupSender(event);if(outputWindow||starting||motionOperation)throw new Error('請先停止輸出及目前工作。');startupOutputReady=false;return startupWork!.retryAvatar();});
+ ipcMain.handle('startup:skip-avatar',event=>{startupSender(event);if(outputWindow||starting||motionOperation)throw new Error('請先停止輸出及目前工作。');canonicalGeneration++;startupAvatarTask!.replace(null);avatar=null;activeFamily=undefined;canonicalSource=null;startupOutputReady=false;publishController();return startupSnapshot();});
+ ipcMain.handle('startup:preview-ready',async(event,input:unknown)=>{startupSender(event);if(!input||typeof input!=='object'||Array.isArray(input))throw new Error('啟動預覽回覆無效。');const value=input as {run?:unknown;outputEligible?:unknown};if(Object.keys(value).some(k=>!['run','outputEligible'].includes(k))||!Number.isSafeInteger(value.run)||typeof value.outputEligible!=='boolean')throw new Error('啟動預覽回覆無效。');const snapshot=startupAvatarTask!.snapshot(),document=avatar;if(value.run!==snapshot.run||!['ready','empty'].includes(snapshot.state)||document?.kind!=='clips')throw new Error('人物預覽已更新，請重新確認。');startupTimeline.mark('avatar-preview');if(!value.outputEligible)return;await requireCompleteSourceScene(document.scene);if(avatar!==document||startupAvatarTask!.snapshot().run!==value.run||closing)throw new Error('人物已更新，尚未開放輸出。');if(!hasCurrentCameraMotion(document.motionBundle)||!hasCurrentNeutralAnalysis(document)||canonicalSource?.metadata.source_sha256!==document.source.source_sha256||canonicalSource.needsRepair===true||expressionFamilyState().desiredLevel!==expressionFamilyState().activeLevel)throw new Error('人物尚未完整準備，請依畫面指引完成。');startupOutputReady=true;startupTimeline.mark('output-eligible');});
+
  ipcMain.handle('expression:family',async event=>{preferenceSender(event);if(avatar?.kind==='clips')await ensureActiveFamily();return expressionFamilyState();});
  ipcMain.handle('expression:select',async(event,level:unknown)=>{preferenceSender(event);if(![0,1,2,3].includes(level as number))throw new Error('請選擇原照或有效表情。');return trackFamilyWork(selectExpressionFamily(level as ExpressionFamilyLevel));});
  ipcMain.handle('expression:prepare-profile',async(event,input:MotionPreparationInput)=>{fromMain(event);return trackFamilyWork(prepareExpressionFamily(input));});
@@ -519,9 +558,9 @@ app.whenReady().then(async()=>{
  ipcMain.handle('body:rendering-status',(event,input:unknown)=>{controllerReader(event);if(avatarChanges.busy)return;if(!input||typeof input!=='object')throw new Error('身體合成狀態不完整。');const v=input as {sourceSha256:unknown;ready:unknown;reason?:unknown};if(avatar?.kind!=='clips'||v.sourceSha256!==avatar.source.source_sha256||typeof v.ready!=='boolean')return;if(!hasReliableBodyLean(avatar.motionBundle)){bodyRendererAvailable=false;bodyRendererReason='身體姿勢需要透明人物與獨立房間，不能沿用估計遮罩。';releaseBody(undefined,true);}else if(!v.ready){bodyRendererAvailable=false;bodyRendererReason=typeof v.reason==='string'?v.reason.replace(/[\u0000-\u001f]/g,' ').slice(0,300):'此電腦目前無法啟動身體合成。';releaseBody(undefined,true);}else if(bodyRendererAvailable!==false||(!outputWindow&&!starting)){bodyRendererAvailable=true;bodyRendererReason='';}publishController();});
  ipcMain.handle('storage:location',event=>{fromMain(event);return {...storageLocation,storagePaths:{userData:app.getPath('userData'),sessionData:app.getPath('sessionData'),logs:app.getPath('logs'),crashDumps:app.getPath('crashDumps')}};});
  ipcMain.handle('storage:open-folder',async(event,target:unknown)=>{fromMain(event);const folder=storageFolderFor(storageLocation,target),error=await shell.openPath(folder);if(error)throw new Error('無法開啟這個資料夾，請確認資料夾仍在原本的位置。');});
- ipcMain.handle('acceleration:status',async event=>{fromMain(event);return accelerationSnapshot();});
- ipcMain.handle('acceleration:select',async(event,value:unknown)=>{fromMain(event);const mode=accelerationMode(value);canSelectAcceleration();selectionBusy=true;try{await selectAcceleration(mode);return await accelerationSnapshot();}finally{selectionBusy=false;}});
- ipcMain.handle('components:storage',async event=>{fromMain(event);return componentStorageService.inspect();});
+ ipcMain.handle('acceleration:status',async event=>{fromMain(event);if(startupComponentsTask?.snapshot().state==='error')await startupWork!.retryComponents();else await startupWork?.components();return accelerationSnapshot();});
+ ipcMain.handle('acceleration:select',async(event,value:unknown)=>{fromMain(event);await startupWork?.components();const mode=accelerationMode(value);canSelectAcceleration();selectionBusy=true;try{await selectAcceleration(mode);return await accelerationSnapshot();}finally{selectionBusy=false;}});
+ ipcMain.handle('components:storage',async event=>{fromMain(event);await startupWork?.whenInteractive();return componentStorageService.inspect();});
  ipcMain.handle('components:release',async(event,target:unknown)=>{
   fromMain(event);if(target!=='unused'&&target!=='all')throw new Error('請選擇釋放未選用元件或全部製作元件。');
   if(process.platform!=='win32')throw new Error('這個平台的鏡頭仍共用運算環境，目前不會移除它。');
@@ -542,9 +581,9 @@ app.whenReady().then(async()=>{
    return result;
   }finally{componentStorageOperation=undefined;componentStorageBusy=false;}
  });
- ipcMain.handle('components:status',async event=>{fromMain(event);return componentSnapshot();});
+ ipcMain.handle('components:status',async event=>{fromMain(event);await startupWork?.components();return componentSnapshot();});
  ipcMain.handle('components:install',async(event,value:unknown)=>{
-  fromMain(event);const mode=accelerationMode(value);canSelectAcceleration();const service=componentInstallations[mode];if(!service)throw new Error(mode==='cuda'?'GPU 元件清單尚未包含在這個版本中。':'此平台尚未提供本機 AI 元件。');
+  fromMain(event);await startupWork?.components();const mode=accelerationMode(value);canSelectAcceleration();const service=componentInstallations[mode];if(!service)throw new Error(mode==='cuda'?'GPU 元件清單尚未包含在這個版本中。':'此平台尚未提供本機 AI 元件。');
   const operation={controller:new AbortController(),service};componentOperation=operation;componentInstallBusy=true;
   try{const paths=await runAccelerationInstallation(operation.controller.signal,()=>selectAcceleration(mode),async signal=>{const paths=await service.install({signal,onProgress:(progress:ComponentProgress)=>{if(!closing&&!mainWindow?.isDestroyed())mainWindow?.webContents.send('components:progress',progress);}});ensureAccelerationNotCancelled(signal);if(mode==='cuda'){mainWindow?.webContents.send('components:progress',{phase:'gpu-probe',message:'正在檢查 NVIDIA GPU 運算是否可用'});await verifiedCuda(paths,signal);}return paths;});ensureAccelerationNotCancelled(operation.controller.signal);configureMotionRuntime(paths,mode);const snapshot=await componentSnapshot(true);ensureAccelerationNotCancelled(operation.controller.signal);return snapshot;}
   finally{if(componentOperation===operation)componentOperation=undefined;componentInstallBusy=false;}
@@ -559,8 +598,8 @@ app.whenReady().then(async()=>{
  }});
  nativeSetup=macOBS?registerMacOBSSetup({getWindow:()=>mainWindow,canChange:()=>!starting&&!outputWindow,getRuntimePaths:macCameraRuntime,helperPath}):registerNativeSetup({getWindow:()=>mainWindow,canChange:()=>!starting&&!outputWindow,locations:{platform:process.platform,arch:process.arch,packaged:app.isPackaged,root,resourcesPath:process.resourcesPath,...(process.env.ProgramFiles?{programFiles:process.env.ProgramFiles}:{})}});
  ipcMain.handle('clock',event=>{if(event.sender!==mainWindow?.webContents&&event.sender!==outputWindow?.webContents)throw new Error('無效來源');return Number(process.hrtime.bigint()/1000n)/1e6;});
- ipcMain.handle('environment',async event=>{fromMain(event);const macRuntime=macOBS?await macCameraRuntime().catch(()=>null):null;return {platform:process.platform,arch:process.arch,appVersion:app.getVersion(),buildHash:buildIdentity.buildHash,sourceFingerprint:buildIdentity.sourceFingerprint,sourceRevision:buildIdentity.sourceRevision,electronVersion:process.versions.electron,modelsReady:existsSync(path.join(modelRoot,'face_landmarker.task'))&&existsSync(path.join(modelRoot,'selfie_multiclass_256x256.tflite')),helperReady:macOBS?Boolean(macRuntime&&existsSync(macRuntime.pythonPath)&&existsSync(macRuntime.cameraHelperPath??helperPath)):!app.isPackaged&&(process.env.BELKA_SIMULATE==='1'||process.env.BELKA_CAMERA_BACKEND==='obs')?existsSync(pythonPath)&&existsSync(helperPath):nativeFilesPresent(nativeSetup?.command()??null),cameraBackend:macOBS?'obs-cmioextension':!app.isPackaged&&process.env.BELKA_SIMULATE==='1'?'simulated':nativeSetup?.command()?.backend??null};});
- ipcMain.handle('avatar:restore',event=>{fromMain(event);return avatar;});
+ ipcMain.handle('environment',async event=>{fromMain(event);const macRuntimeReady=macOBS&&Boolean(motionRuntimeConfig&&existsSync(motionRuntimeConfig.pythonPath)&&existsSync(helperPath));return {platform:process.platform,arch:process.arch,appVersion:app.getVersion(),buildHash:buildIdentity.buildHash,sourceFingerprint:buildIdentity.sourceFingerprint,sourceRevision:buildIdentity.sourceRevision,electronVersion:process.versions.electron,modelsReady:existsSync(path.join(modelRoot,'face_landmarker.task'))&&existsSync(path.join(modelRoot,'selfie_multiclass_256x256.tflite')),helperReady:macOBS?macRuntimeReady:!app.isPackaged&&(process.env.BELKA_SIMULATE==='1'||process.env.BELKA_CAMERA_BACKEND==='obs')?existsSync(pythonPath)&&existsSync(helperPath):nativeFilesPresent(nativeSetup?.command()??null),cameraBackend:macOBS?'obs-cmioextension':!app.isPackaged&&process.env.BELKA_SIMULATE==='1'?'simulated':nativeSetup?.command()?.backend??null};});
+ ipcMain.handle('avatar:restore',async event=>{fromMain(event);await startupWork?.avatar();return avatar;});
  ipcMain.handle('scene:save',async(event,input)=>{fromMain(event);return sourceScenes.save(input);});
  ipcMain.handle('scene:get',async(event,id)=>{if(outputWindow&&event.sender===outputWindow.webContents){controllerReader(event);if(typeof id!=='string'||id!==avatar?.scene?.id)throw new Error('只能讀取目前人物的完整場景。');}else fromMain(event);return sourceScenes.get(id);});
  ipcMain.handle('scene:complete',async(event,reference)=>{fromMain(event);return sourceScenes.hasComplete(reference);});
@@ -679,12 +718,13 @@ app.whenReady().then(async()=>{
    if(registered.has(controllerKey))failures.push('小控制窗：'+shortcutLabel(controllerKey,process.platform)+' 已用於另一個動作');else try{controllerShortcutReady=globalShortcut.register(controllerKey,()=>void showController(true).catch(error=>status({...outputStatus,message:String(error)})));if(!controllerShortcutReady)failures.push('小控制窗：'+shortcutLabel(controllerKey,process.platform)+' 已被其他程式占用');}catch{failures.push('小控制窗快捷鍵無法使用');}publishController();
    return failures;
  });
- mainWindow=new BrowserWindow({width:1100,height:850,minWidth:540,minHeight:480,show:process.env.BELKA_SMOKE!=='1',title:formatBuildTitle(buildIdentity),backgroundColor:'#07080A',webPreferences:{preload:path.join(root,'dist','preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,backgroundThrottling:false}});
+ mainWindow=new BrowserWindow({width:1100,height:850,minWidth:540,minHeight:480,show:false,title:formatBuildTitle(buildIdentity),backgroundColor:'#07080A',webPreferences:{preload:path.join(root,'dist','preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,backgroundThrottling:false}});
+ startupTimeline.mark('window-created');mainWindow.once('show',()=>startupTimeline.mark('first-window-visible'));mainWindow.once('ready-to-show',()=>{if(closing||!mainWindow||mainWindow.isDestroyed())return;if(process.env.BELKA_SMOKE!=='1')mainWindow.show();startupWork!.windowPainted();});
  lockBuildTitle(mainWindow,buildIdentity);secureWindow(mainWindow);const mainConsumerId=mainWindow.webContents.id;mainWindow.on('closed',()=>{mainWindow=null;avatarChanges.dropSender(mainConsumerId);app.quit();});
  await mainWindow.loadURL('belka://app/');
  if(process.env.BELKA_SMOKE==='1')console.log('BELKA_APP_READY');
 }).catch(error=>{console.error(error);app.exit(1);});
 app.on('before-quit',event=>{
  globalShortcut.unregisterAll();if(quitReady)return;event.preventDefault();if(closing)return;closing=true;
- avatarChanges.cancel();clearInterval(controllerLeaseTimer);releaseAim(undefined,true);controllerWindow?.destroy();componentOperation?.controller.abort();cudaProbeCache?.controller?.abort();motionOperation?.abort();void Promise.allSettled([stopOutput(),motionPreparation?.cancel(),addonPreparation?.cancel(),(componentOperation?.service??componentInstallation)?.cancel(),componentStorageOperation,latestPersistence,manifestWrites,preferenceStore.get(),...pendingFileWrites]).finally(()=>{quitReady=true;app.quit();});
+ startupWork?.cancel();avatarChanges.cancel();clearInterval(controllerLeaseTimer);releaseAim(undefined,true);controllerWindow?.destroy();componentOperation?.controller.abort();cudaProbeCache?.controller?.abort();motionOperation?.abort();void Promise.allSettled([startupWork?.drain(),stopOutput(),motionPreparation?.cancel(),addonPreparation?.cancel(),(componentOperation?.service??componentInstallation)?.cancel(),componentStorageOperation,latestPersistence,manifestWrites,preferenceStore.get(),...pendingFileWrites]).finally(()=>{quitReady=true;app.quit();});
 });
