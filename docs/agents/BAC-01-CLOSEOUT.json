@@ -254,5 +254,98 @@
     "cleanup_performed_for_handoff": false,
     "local_evidence_location": "Primary checkout artifacts/local/startup-footprint-20261211, ignored; not necessarily present in a new checkout"
   },
-  "pr5_readback_Taipei": "2026-12-11T10:01:19+08:00"
+  "pr5_readback_Taipei": "2026-12-11T10:01:19+08:00",
+  "initial_closeout_scope": "Historical source-only snapshot at timestamp_Taipei; original workstreams, source refs, authority and observed remote states are preserved, not rewritten as current delivery.",
+  "subsequent_local_candidate_delivery": {
+    "status": "LOCAL_CANDIDATES_SCOPED_STATIC_AND_CATALOG_VERIFIED_NOT_PUBLISHED",
+    "source_revision": "e53515ed04f76e8a90d40cb88095c458fdb55a45",
+    "production_fingerprint": "b6e7b2a5ead75350454945407fd8297c2eac63340e91a49e36545c71c193777a",
+    "production_files": 135,
+    "files": [
+      {
+        "target": "win32-x64",
+        "file": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-win32-x64-Setup.exe",
+        "bytes": 198855274,
+        "sha256": "346298a6fc32313edf89a219c85019440d8ff37b7b25cafe6b2064094d9e1ea1"
+      },
+      {
+        "target": "darwin-arm64",
+        "file": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Apple-arm64-candidate.zip",
+        "bytes": 158388930,
+        "sha256": "88b5935c387189fcdc3b81f8524d72f1f6504dea187950587c26ada7578e5c71"
+      },
+      {
+        "target": "darwin-x64",
+        "file": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Intel-x64-candidate.zip",
+        "bytes": 162844580,
+        "sha256": "aadeb6e35441d1c3f1267e05efe84b372458239e2f26dd31b04647a14c270b15"
+      }
+    ],
+    "actual_main_file_bytes_and_sha_readback": true,
+    "pass1": "REJECTED; canonical license/media omissions corrected before rebuilding; not deliverable",
+    "final_static_privacy_license_review": {
+      "status": "PASS_SCOPED_STATIC_WITH_THREE_EOL_NOTES",
+      "reviewReceiptSha256": "5aa654af1908a84783f59a8009250d226ff988d5876de52676c4e739257cbcdf",
+      "originalAuditStatusPreserved": "REVIEW_REQUIRED",
+      "noticeByteExceptions": 3,
+      "allNoticesByteIdentical": false,
+      "newNoticesMatchCleanCheckoutSource": true,
+      "criticalBlockingCandidates": 0,
+      "unexpectedMedia": 0,
+      "sourceFilesPerSnapshot": 515,
+      "scope": "Specified local packages/patterns/notices; no universal security/legal or realOS claim"
+    },
+    "cloud_publication": "NOT_RUN",
+    "Windows_installation_and_visible_UI": "NOT_RUN",
+    "Mac_arm64_execution": "NOT_RUN",
+    "Mac_Intel_execution": "NOT_RUN",
+    "project_signing_notarization": "NOT_DONE",
+    "Gatekeeper": "NOT_RUN",
+    "virtual_camera_Webex": "NOT_RUN",
+    "packaging_authority": "Subsequent explicit user request; original closeout authority remains its historical snapshot, not permanent authorization",
+    "later_documentation_commit": "Record separately from packaged source revision after root commits the final documentation",
+    "license_eol_notes": [
+      {
+        "source": "native/windows/LICENSE.microsoft.txt",
+        "oldBytes": 1162,
+        "newBytes": 1183,
+        "oldSha256": "27ebda9d51f0a56b7e281ccd8230a27236dcb51c05f64b07869ecf6e965d68b0",
+        "newSha256": "dea9265341829002e2c23a7372393eb2ed6e26085fb623f38a4ba0af833f30a6"
+      },
+      {
+        "source": "native/windows/licenses/CppWinRT-MIT.txt",
+        "oldBytes": 1141,
+        "newBytes": 1162,
+        "oldSha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+        "newSha256": "9906940f61b1f0b533fa7d99baf55178b2808fbe113ea51dfbfad8572ccd5f2b"
+      },
+      {
+        "source": "native/windows/licenses/WIL-MIT.txt",
+        "oldBytes": 1162,
+        "newBytes": 1183,
+        "oldSha256": "27ebda9d51f0a56b7e281ccd8230a27236dcb51c05f64b07869ecf6e965d68b0",
+        "newSha256": "dea9265341829002e2c23a7372393eb2ed6e26085fb623f38a4ba0af833f30a6"
+      }
+    ],
+    "catalog_checker": {
+      "status": "PASS",
+      "issues": [],
+      "asset_count": 14,
+      "binary_count": 4,
+      "binary_bytes": 901885222,
+      "small_files_count": 10,
+      "stale_package_bytes_in_checker_scope": 0,
+      "checkerReceiptSha256": "680a909698f26395a081c9385a1291cc3bc9b843a02d2d3e5e9c00492cf6ce4d",
+      "catalogReceiptSha256": "ba209ee40a1d3142f225688cc60f6846f403fe5f0570f445497e8be6392caab8",
+      "metadata_scope": "14 final local assets; exact main bytes/hashes above, guide/receipt bytes remain in dated catalog"
+    },
+    "own_rejected_outputs_cleanup": {
+      "files": 4,
+      "logical_bytes_removed": 723967728,
+      "scope": "Only four self-created rejected pass1 big outputs",
+      "small_receipts_and_source_commits_preserved": true,
+      "previous_published_delivery_touched": false,
+      "receiptSha256": "cfc1e40bc7f5b57cc631b32f012378008a8708b4f7fec17b0a9b8b3364af9446"
+    }
+  }
 }

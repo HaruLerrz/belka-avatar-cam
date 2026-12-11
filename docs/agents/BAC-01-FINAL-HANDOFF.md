@@ -2,14 +2,20 @@
 
 交接基準：2026-12-11，Asia/Taipei。對應 [PR #5](https://github.com/HaruLerrz/belka-avatar-cam/pull/5) 與[完工交接授權](https://github.com/HaruLerrz/belka-avatar-cam/pull/5#issuecomment-7605662162)。本文件供接任維護者與監工使用；一般操作入口仍是 [README](../../README.md)。
 
-**目前是已公開的開發預覽版。PR #5 的啟動修正已提交並推送，尚未合併、封裝成新下載或完成跨平台實機驗收。** 接任者先核對本文件與 GitHub 當前狀態；新的工作仍須有明確授權。
+**以下初次交接快照記錄當時已提交啟動修正、尚未封裝的狀態；其後已補製三平台本機候選，當前狀態見第 0 節。** 接任者先核對本文件與 GitHub 當前狀態；新的工作仍須有明確授權。
 
-## 1. 接任時先辨識三種版本
+## 0. 其後補做本機候選（2026-12-11）
+
+初次 source-only 交接之後，依使用者新要求完成 Windows Setup、Mac arm64 與 Intel 三份本機候選；包內 app source 固定 `e53515ed04f76e8a90d40cb88095c458fdb55a45`，production fingerprint 仍為 `b6e7b2a5ead75350454945407fd8297c2eac63340e91a49e36545c71c193777a`。第一批封裝的授權／測試媒體缺口已退回修正；其四個自建大失敗輸出已清理，只保留小收據／失敗記錄與來源提交，當前以重製後最終包的實物 hash 為準。三包尚未上傳、合併或完成 Windows／Mac 真機與 Webex 驗收；實包限定靜態審核已通過，附三項 Windows notice 僅 LF→CRLF 的精確例外；交付清單 checker 已通過：14 檔、指定範圍 stalePackageBytes=0、issues=[]；不宣稱所有 notice raw 一致。
+
+候選檔名、大小、SHA、歷史與未測範圍見[三平台本機候選補充](../verification-pr5-local-installers.md)。後續僅文件提交與上述包內程式來源分開。下列原始交接時間、API 快照、source-only closeout 與測試數字保留為歷史；不能把新包偽裝成當時已有。
+
+## 1. 初次交接時的版本快照
 
 | 對象 | 固定身分與狀態 |
 | --- | --- |
 | PR #5 已完成程式 | `implementation_code_commit`：[38743b8a318c4074afcfa318e0f4183217458bb6](https://github.com/HaruLerrz/belka-avatar-cam/commit/38743b8a318c4074afcfa318e0f4183217458bb6)；production fingerprint `b6e7b2a5ead75350454945407fd8297c2eac63340e91a49e36545c71c193777a`，視窗短碼 `b6e7b2a5ead7` |
-| 現行可下載版本 | [v0.1.0-dev.6-75eb2d3e1ba6](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-75eb2d3e1ba6)；包內來源 `54f2d72ce0dd0ee5256737694edfcd6083d659e5`；14 附件，共 901,958,215 bytes；不包含本輪啟動修正 |
+| 初次交接時的雲端下載版本 | [v0.1.0-dev.6-75eb2d3e1ba6](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-75eb2d3e1ba6)；包內來源 `54f2d72ce0dd0ee5256737694edfcd6083d659e5`；14 附件，共 901,958,215 bytes；不包含本輪啟動修正 |
 | 本輪盤點的已安裝版本 | `94b07fb411ad`；僅唯讀盤點程式與 data 聚合 metadata，沒有升級或覆寫它 |
 | 交接文件版本 | 承載本交接檔的不可變提交；完整 SHA 由最終 BAC-02 啟動提示詞提供。文件提交與上述程式提交分開追溯 |
 
@@ -25,7 +31,7 @@
 | docs/public-readiness-human-first／PR #3 | 82b5cda95dc685851c148bfa5c086212790170d4 | API base 快照 c953ea17ecc09d0a79842f4d0f421fe5e7f83be5；open Draft，未合併 |
 | perf/startup-footprint-and-release-history／PR #5 | 程式 A 38743b8a318c4074afcfa318e0f4183217458bb6；驗證文件追加 030b6f9cea3d725f8cf79d017aa5f9899e3ef4f4 已推送 | base 2f41154ab6d99ead61cae034cde3b73b7abb8cbb；open Draft，交接文件另追加 |
 
-本機主 checkout 的 main 是乾淨狀態；本輪工作位於其相鄰 PR #5 checkout（repo 相對位置 ../belka-avatar-cam-pr5）。另有三份歷史 worktree 註冊，未重做磁碟內容／清理安全核查，不得由註冊存在推定可刪。最新本機 release/ 為 14 檔、901,958,215 bytes；本輪只建一份隔離 runtime，stage 約 438.31 MB，整個本輪證據區約 692.06 MB logical（含 stage、profile、快取／build），跳過 dependency junction 計數。這些是本機測試副本，未作為安裝包上傳；沒有為交接刪除資料。
+初次交接快照中，本機主 checkout 的 main 是乾淨狀態；該輪工作位於其相鄰 PR #5 checkout（repo 相對位置 ../belka-avatar-cam-pr5）。另有三份歷史 worktree 註冊，未重做磁碟內容／清理安全核查，不得由註冊存在推定可刪。最新本機 release/ 為 14 檔、901,958,215 bytes；本輪只建一份隔離 runtime，stage 約 438.31 MB，整個本輪證據區約 692.06 MB logical（含 stage、profile、快取／build），跳過 dependency junction 計數。這些是本機測試副本，未作為安裝包上傳；沒有為交接刪除資料。
 
 
 ## 2. 產品本質與不可退回的要求
@@ -162,13 +168,13 @@ hidden 的 UI-ready 代表 listener／布局／enabled 與只讀 clock IPC；沒
 
 75eb 中 72 個 Electron 檔共 375,002,056 bytes，占展開 84.90%；兩個輕量分析模型約 20.13 MB，WASM 約 19.02 MB，55 語系約 51.19 MB。已安裝 data 的模型約 321.78 MB、製作元件約 259.35 MB、人物／來源約 47.61 MB，均與 EXE 分列。
 
-本輪 dist 從 25,163,641 增至 25,227,442 bytes（+63,801）；**沒有縮減 EXE、已安裝占用或產生新 Setup**。語系縮減理論約可省 50.01 MB，但 fallback／原生對話框與各 OS 尚未驗；source maps 等小項也未裁。不能把容量分析寫成已成功瘦身，也不能由檔案大小直接宣稱啟動瓶頸。
+啟動量測階段的 dist 從 25,163,641 增至 25,227,442 bytes（+63,801）；**當時沒有縮減 EXE、已安裝占用或產生新 Setup**。後續候選另記第 0 節，沒有把新包當成瘦身成果。語系縮減理論約可省 50.01 MB，但 fallback／原生對話框與各 OS 尚未驗；source maps 等小項也未裁。不能把容量分析寫成已成功瘦身，也不能由檔案大小直接宣稱啟動瓶頸。
 
 原則是先保留 Electron 並改善載入時序／快取。若未來評估 Tauri／系統 WebView 或兩套原生 UI，須另外驗證 WebView runtime、offscreen BGRA、快捷鍵、WebGL、資料移轉與 Mac 整合；本輪未重寫框架。
 
 ## 9. 已發布下載、保留與恢復
 
-現行 [75eb 下載頁](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-75eb2d3e1ba6) 的 14 附件包括三主包、Windows Light 和十份指南／收據／完整性 metadata。一般使用者只取自己的主包與所需元件。下列身分實讀自既有交付收據與公開稽核；本輪只讀 API metadata，沒有重新下載全部附件或改動它們。
+初次交接時已發布的 [75eb 下載頁](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-75eb2d3e1ba6) 的 14 附件包括三主包、Windows Light 和十份指南／收據／完整性 metadata。一般使用者只取自己的主包與所需元件。下列身分實讀自既有交付收據與公開稽核；本輪只讀 API metadata，沒有重新下載全部附件或改動它們。
 
 | 主附件 | bytes | SHA-256 |
 | --- | ---: | --- |
@@ -199,13 +205,13 @@ hidden 的 UI-ready 代表 listener／布局／enabled 與只讀 clock IPC；沒
 
 ## 11. 下一步與授權界線
 
-PR #5 程式工作已完成，等待監工審查與使用者實機感受；接任先核對遠端與證據，不自動開新功能、封裝、合併或清理。
+PR #5 程式工作及其後的三平台本機候選已補做；候選最終稽核、雲端狀態與未驗事項見第 0 節。接任先核對遠端與證據，不自動開新功能、發布、合併或清理。
 
 | 優先序 | 可獨立處理的工作 | 開始條件／完成界線 |
 | --- | --- | --- |
 | 1 | 審讀本交接、PR #5 的程式及驗證／公開 JSON，核對 main／head／下載身分 | 唯讀；不把 open PR 當自動派發；有實質差異就記錄 |
 | 2 | Windows 修正後的可見啟動、換照片／取消／重試、既有人物與真實按鈕操作 | 實機前景測試須先說明目的／時長並取得同意；不直接開私人 profile 或改已安裝程式 |
-| 3 | 若批准新候選，固定 source／lockfile／FP 後另建全新 Setup，核實安裝／保留 data、體積及虛擬鏡頭 | 新封裝／測試範圍明確批准；現行75eb與94b不覆寫；完成靜態驗包不等於安裝通過 |
+| 3 | 本機三平台候選已製作；後續核實新 Setup 安裝／保留 data、體積及虛擬鏡頭 | 封裝是其後新授權的工作；實機測試另依範圍處理；75eb與94b不覆寫，靜態驗包不等於安裝通過 |
 | 4 | Windows Webex 個人預覽／前景快捷鍵／背景穩定性與實際動作自然度 | 鏡頭及會議操作另確認；記錄版本、設定、相似度、嘴型、髮邊／椅子、FPS／延遲，不自動加入會議 |
 | 5 | Mac arm64 與 Intel 各自 Finder／Gatekeeper、CPU製作、OBS設定、鏡頭及Webex | 取得真機與操作者；簽章／公證及帳號另處理；無付費CI或代付款授權 |
 | 6 | 視量測需求做主程序 parse offload、語系裁剪或架構小型比較 | 新工單先固定問題、利益與等價性門檻；不能把本輪 UNKNOWN 當已有結論 |

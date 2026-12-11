@@ -6,7 +6,7 @@
 
 倉庫：<https://github.com/HaruLerrz/belka-avatar-cam>。交接依據為 [PR #5 完工後交接留言](https://github.com/HaruLerrz/belka-avatar-cam/pull/5#issuecomment-7605662162)。
 
-**交接包固定 commit：c6c2144bbaec9360d086f773fae5bbf94a46ffd0。** 操作者提供完整 SHA 後，以該 commit 讀四份文件，並另查最新 main／PR head；未取得時不得推測 SHA 或宣稱已讀固定交接包。讀到分支檔案不等於讀到固定快照。
+**交接包固定 commit：c6c2144bbaec9360d086f773fae5bbf94a46ffd0。** 操作者提供完整 SHA 後，以該 commit 讀四份文件，並另查最新 main／PR head；未取得時不得推測 SHA 或宣稱已讀固定交接包。讀到分支檔案不等於讀到固定快照。該固定包是初次 source-only 歷史；另讀最新 PR #5 head 的同名四檔與本機候選補充，逐一記錄 ref，不把 c6 快照當成永遠最新。
 
 以下是交接編寫時的定位線索，接任須經 GitHub 實核，不把它當成永遠最新的事實：
 
@@ -16,6 +16,12 @@
 - 同條件 before：`7fb258b092852dd7786eed2f7261e056c452db0b`，fingerprint `75eb2d3e1ba6da55b1de87e395490677e980369a1cf7f5633efb7e633d8d2cf5`。
 
 Git commit、production fingerprint、已發布附件與安裝中的版本是不同身分。量測當時 after 工作樹尚未提交，證據以完整 fingerprint 與編譯檔 hash 綁定；不能把 build-info 的祖先 sourceRevision 當成本輪最終程式碼。
+
+## 0. 其後補做本機候選（2026-12-11）
+
+初次 source-only 交接之後，依使用者新要求完成 Windows Setup、Mac arm64 與 Intel 三份本機候選；包內 app source 固定 `e53515ed04f76e8a90d40cb88095c458fdb55a45`，production fingerprint 仍為 `b6e7b2a5ead75350454945407fd8297c2eac63340e91a49e36545c71c193777a`。第一批封裝的授權／測試媒體缺口已退回修正；其四個自建大失敗輸出已清理，只保留小收據／失敗記錄與來源提交，當前以重製後最終包的實物 hash 為準。三包尚未上傳、合併或完成 Windows／Mac 真機與 Webex 驗收；實包限定靜態審核已通過，附三項 Windows notice 僅 LF→CRLF 的精確例外；交付清單 checker 已通過：14 檔、指定範圍 stalePackageBytes=0、issues=[]；不宣稱所有 notice raw 一致。
+
+候選檔名、大小、SHA、歷史與未測範圍見[三平台本機候選補充](../verification-pr5-local-installers.md)。後續僅文件提交與上述包內程式來源分開。下列原始交接時間、API 快照、source-only closeout 與測試數字保留為歷史；不能把新包偽裝成當時已有。
 
 ## 2. 先透過 GitHub 工具實讀
 
@@ -33,7 +39,7 @@ Git commit、production fingerprint、已發布附件與安裝中的版本是不
 
 本輪改善先建立 UI、再背景還原人物及檢查元件；完整性／來源與輸出前就緒 gate 保留。benchmark 使用同一 runtime 和公開來源綁定的 synthetic transport fixture；24 次 hidden 結果不代表實際可見操作、自然度、WebGL、私人既有人物、Mac 或 Webex 完成驗收。fresh profile 也不代表 OS cache-cold。
 
-官方 Electron EXE 為 250,806,784 bytes（239.188 MiB）；本輪未縮減該 EXE、未證明防毒個別耗時，也未產生新 Setup。啟動改善不能包裝成安裝瘦身或新發布。200 MB 是上限，不是要填滿的目標；不填充檔案、不為此全面重寫框架。
+官方 Electron EXE 為 250,806,784 bytes（239.188 MiB）；啟動量測階段未縮減該 EXE、未證明防毒個別耗時，當時也未產生新 Setup；其後已補製三平台本機候選，見第 0 節，仍未雲端發布或完成真機驗收。啟動改善不能包裝成安裝瘦身或新發布。200 MB 是上限，不是要填滿的目標；不填充檔案、不為此全面重寫框架。
 
 歷史 94b／28a 原附件在限定盤點範圍沒有找到位元組相同副本；小收據、tag、source bundle 都不是大 binary 備份。94b 有隱私歷史，禁止直接回填。未來安全重建須新身分、實包稽核與另行公開授權。最新主包／必要 Light、模型、runtime、ignored 證據及 userData 都須保護；不為交接整理或本機容量守衛擅刪資料。
 
