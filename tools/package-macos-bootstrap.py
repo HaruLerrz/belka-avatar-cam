@@ -8,6 +8,8 @@ import argparse,datetime as dt,hashlib,io,json,os,plistlib,re,stat,subprocess,sy
 from dataclasses import dataclass
 from pathlib import Path,PurePosixPath
 from package import ROOT,MANIFEST,MODELS,sha256,native_architecture,source_snapshot,zip_info
+from publication_inputs import publication_notice_inputs,tar_without_demo,source_omission_index,OMISSIONS
+from historical_rebuild import rebuild_provenance_bytes
 sys.dont_write_bytecode=True
 LIMIT=200_000_000
 RELEASE_LIMIT=1_200_000_000
@@ -140,7 +142,12 @@ def make_plan(target,shared,timestamp):
     app=json.loads(regular(ROOT/'package.json').read_text(encoding='utf-8'))
     identity=json.loads(regular(ROOT/'dist/build-info.json').read_text(encoding='utf-8'))
     if identity.get('version')!=app['version'] or not re.fullmatch('[0-9a-f]{64}',identity.get('sourceFingerprint','')) or identity.get('buildHash')!=identity['sourceFingerprint'][:12]:raise ValueError('Rebuild Mac desktop identity')
-    if current_identity()['sourceFingerprint']!=identity['sourceFingerprint']:raise ValueError('Production source changed since desktop build')
+    if current_identity()!=identity:raise ValueError('Historical source/build identity changed since desktop build')
+    source,revision,status=source_snapshot(timestamp)
+    if status:raise ValueError('Historical source must be fully committed and clean')
+    provenance=rebuild_provenance_bytes(ROOT,identity,source_zip=source)
+    if len(provenance)>16384:raise ValueError('Historical rebuild provenance exceeds its bound')
+    rebuild=json.loads(provenance)
     m,assets=bootstrap(target,shared)
     artifact=MANIFEST['targets'][target]['electron']
     electron=pinned([ROOT,shared],'.cache/package-downloads/'+artifact['name'],artifact['size'],artifact['sha256'])
@@ -190,10 +197,23 @@ def make_plan(target,shared,timestamp):
     for name in ('virtualcam_helper.py','frame_protocol.py'):add(resources+'virtualcam/'+name,file=regular(ROOT/'helpers/virtualcam'/name))
     for name,(digest,size) in MODELS.items():add(resources+'models/'+name,file=pinned([ROOT,shared],'local-data/models/'+name,size,digest),digest=digest)
     for name,file,digest in assets:add(resources+'runtime-bootstrap/'+name,file=file,digest=digest)
-    source,revision,status=source_snapshot(timestamp);add(destination+'SOURCE-CODE.zip',data=source)
+    add(destination+'SOURCE-CODE.zip',data=source)
+    add(resources+'REBUILD-PROVENANCE.json',data=provenance)
+    fixed_notices={}
+    for relative,notice,digest in publication_notice_inputs(ROOT):
+        fixed_notices[relative.casefold()]=digest
+        add(resources+relative,file=notice,digest=digest)
+    source_reports=[]
     for spec in MANIFEST['sources']:
-        add(resources+'licenses/sources/'+spec['name'],file=pinned([ROOT,shared],'.cache/package-downloads/'+spec['name'],spec['size'],spec['sha256']),digest=spec['sha256'])
-    modules=normal(Path(shared)/'node_modules')
+        file=pinned([ROOT,shared],'.cache/package-downloads/'+spec['name'],spec['size'],spec['sha256'])
+        if spec['name'] in OMISSIONS:
+            data,name,report=tar_without_demo(file.read_bytes(),spec['name']);source_reports.append(report)
+            add(resources+'licenses/sources/'+name,data=data)
+        else:add(resources+'licenses/sources/'+spec['name'],file=file,digest=spec['sha256'])
+    add(resources+'licenses/sources/BELKA-SOURCE-OMISSIONS.json',data=source_omission_index(source_reports))
+    # Shared roots supply only explicitly SHA-pinned cache/model/bootstrap assets.
+    # Notices belong to this historical checkout's lockfile, never a shared App/source.
+    modules=normal(ROOT/'node_modules')
     dependencies=[]
     for item in sorted(modules.iterdir()):
         if item.is_dir() and not item.name.startswith('.'):
@@ -203,13 +223,20 @@ def make_plan(target,shared,timestamp):
         if not dependency.is_dir():continue
         for item in sorted(dependency.iterdir()):
             if item.is_file() and item.name.lower().startswith(('license','licence','copying','notice')):
-                add(resources+'licenses/npm/'+item.relative_to(modules).as_posix(),file=normal(item))
+                relative='licenses/npm/'+item.relative_to(modules).as_posix()
+                item=normal(item)
+                if relative.casefold() in fixed_notices:
+                    if sha256(item)!=fixed_notices[relative.casefold()]:raise ValueError('Installed notice conflicts with the exact retained publication notice')
+                    continue
+                add(resources+relative,file=item)
     readme=('Belka Avatar Cam Mac 候選版（尚無 Mac 實機驗證）\n\n先完整解壓縮。使用 Finder 把外層「Belka Avatar Cam.app」本身拖進旁邊的「BelkaAvatarCam」資料夾，再開啟裡面的 App。這是一次明確安裝步驟；不要直接開啟外層待安裝的 App。\n完成後，App、belka-portable.json 與同層 data 在同一目的資料夾；關閉程式後，可把整個目的資料夾搬到本人選擇的本機可寫位置或整包移除。照片、模型與設定不會寫進 .app，也不會在缺標記時默默安裝到 App Support。\n本候選尚未由專案簽章／公證，Gatekeeper、Finder 啟動、CPU 生成與 Webex 都待 Mac 本人實測。Apple 官方示例是以 Finder 移動 App 本身，不承諾只移動父資料夾可解除隔離；程式不偵測或推算原始 translocation 位置、不移除隔離標記、不更改系統安全設定。\n\n第一次依介面下載官方 OBS，放入應用程式並開啟；本人依 macOS 允許 Camera Extension，再按 OBS Start Virtual Camera、Stop，然後關閉 OBS。不需要設定 scene。首次開 OBS 可能啟用本人既有 OBS 來源，請自行確認；Belka 不背景開啟或修改 OBS 設定。之後 Belka 直接送畫面至 OBS Virtual Camera，日常不需 OBS 開著。\nWebex 請選 OBS Virtual Camera；學校／組織管理員可能禁止 Mac 虛擬鏡頭，需另行確認。\n\n此版 Mac 使用 CPU，Apple GPU/MPS 未驗證，每張照片可能需要數十分鐘。先確認下載量再安裝；完成後沿用動態，無麥克風／攝影機驅動與聲音同步。\n'+f'完整首次 AI／鏡頭 Python 元件下載 {m["sizes"]["downloadBytes"]:,} bytes；另需官方 OBS 主程式，詳介面。展開／尖峰磁碟依保守上界列出，不是已量測實機值。\n主程式低於 200 MB 不代表完整首次下載低於 200 MB。\n')
     add(base+'START-HERE.txt',data=readme.encode('utf-8'))
     add(destination+'START-HERE.txt',data=readme.encode('utf-8'))
     inputs={'schemaVersion':1,'kind':'macos-obs-bootstrap-candidate','target':target,'version':app['version'],'buildIdentity':identity,'electron':artifact,'originalElectronMain':ORIGINAL_MAIN_PINS[target],'nestedMachOPolicy':'unchanged bytes from fixed official Electron archive; no executable editing','installation':{'method':'explicit-Finder-move-app-into-adjacent-folder','initialApp':bundle,'destinationFolder':destination,'portableMarker':destination+'belka-portable.json','dataDirectoryAfterInstall':destination+'data','FinderAndGatekeeperAcceptance':'NOT_RUN'},'runtimeManifestSha256':assets[0][2],'runtimeSizes':m['sizes'],'cameraBackend':'obs-cmioextension','embeddedPythonRuntime':False,'embeddedNeuralModels':False,'signedByProject':False,'notarized':False,'macOSExecution':'NOT_RUN','Webex':'NOT_RUN'}
+    inputs['historicalRebuild']={k:rebuild[k] for k in ('kind','family','label','historicalTag','historicalFingerprint','safeSourceRef','rebuiltSourceCommit','publicationStatus')}
+    inputs['rebuildProvenance']={'path':'REBUILD-PROVENANCE.json','sha256':hashlib.sha256(provenance).hexdigest()}
     add(resources+'BOOTSTRAP-PACKAGE-INPUTS.json',data=(json.dumps(inputs,ensure_ascii=False,indent=2)+'\n').encode())
-    return {'entries':entries,'electron':electron,'electronSha256':artifact['sha256'],'base':base,'bundle':bundle,'links':links,'inputs':inputs,'sourceRevision':revision,'sourceSnapshotSha256':hashlib.sha256(source).hexdigest()}
+    return {'entries':entries,'electron':electron,'electronSha256':artifact['sha256'],'base':base,'bundle':bundle,'links':links,'inputs':inputs,'sourceRevision':revision,'sourceSnapshotSha256':hashlib.sha256(source).hexdigest(),'rebuildProvenance':provenance}
 
 def stream(plan,sink,timestamp):
     if sha256(plan['electron'])!=plan['electronSha256']:raise ValueError('Electron cache changed')
@@ -265,15 +292,18 @@ def package(target,shared,check_only):
     current=release_usage(release)
     if current+counter.count+2*1024*1024>RELEASE_LIMIT:raise ValueError('Mac worktree release exceeds 1.2 GB')
     label='macOS-Apple-arm64' if target=='darwin-arm64' else 'macOS-Intel-x64'
-    name=f'belka-avatar-cam-{plan["inputs"]["version"]}-{plan["inputs"]["buildIdentity"]["buildHash"]}-{label}-candidate.zip';final=release/name;partial=final.with_suffix('.zip.partial')
-    if final.exists() or partial.exists():raise ValueError('Refusing to overwrite candidate')
+    rebuild_label=plan['inputs']['historicalRebuild']['label']
+    name=f'belka-avatar-cam-{plan["inputs"]["version"]}-{rebuild_label}-{plan["inputs"]["buildIdentity"]["buildHash"]}-{label}-candidate.zip';final=release/name;partial=final.with_suffix('.zip.partial');receipt_file=final.with_suffix('.receipt.json')
+    if final.exists() or partial.exists() or receipt_file.exists():raise ValueError('Refusing to overwrite candidate or receipt')
     with partial.open('xb') as destination:
         actual=Sink(LIMIT,destination);final_rows=stream(plan,actual,timestamp);destination.flush();os.fsync(destination.fileno())
-    if actual.count!=counter.count or rows!=final_rows or current_identity()['sourceFingerprint']!=plan['inputs']['buildIdentity']['sourceFingerprint']:raise ValueError('Sources changed after dry pass; preserve partial and rebuild')
+    if actual.count!=counter.count or rows!=final_rows or current_identity()!=plan['inputs']['buildIdentity']:raise ValueError('Sources changed after dry pass; preserve partial and rebuild')
+    snapshot=next(e.data for e in plan['entries'] if e.name==plan['base']+'BelkaAvatarCam/SOURCE-CODE.zip')
+    if rebuild_provenance_bytes(ROOT,plan['inputs']['buildIdentity'],source_zip=snapshot)!=plan['rebuildProvenance']:raise ValueError('Historical provenance changed; preserve partial and rebuild')
     checks=verify(partial,rows,plan['bundle'],target);partial.rename(final)
     receipt={**plan['inputs'],'file':name,'bytes':final.stat().st_size,'sha256':sha256(final),'createdUtc':stamp,'files':rows,'structuralChecks':checks,'sourceRevision':plan['sourceRevision'],'sourceSnapshotSha256':plan['sourceSnapshotSha256'],'gatekeeperActivationAndMLAcceptance':'PENDING real Mac verification; candidate is not a validated Mac release'}
-    final.with_suffix('.receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print(json.dumps({'status':'CANDIDATE-PACKAGED-NOT-MAC-VALIDATED','file':str(final),'bytes':receipt['bytes'],'sha256':receipt['sha256']}))
+    with receipt_file.open('x',encoding='utf-8',newline='\n') as output:output.write(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n')
+    print(json.dumps({'status':'CANDIDATE-PACKAGED-NOT-MAC-VALIDATED','file':final.name,'bytes':receipt['bytes'],'sha256':receipt['sha256']}))
 
 def release_usage(release):
     """Count all platform subfolders; a prior package is not invisible after being organized."""

@@ -30,3 +30,6 @@ tools/licenses/*.txt text eol=lf
 tools/licenses/*.provenance.json text eol=lf
 # Preserve the unabridged upstream EULA, including its two original trailing spaces.
 tools/licenses/Microsoft-DirectML-1.15.4.txt whitespace=-blank-at-eol
+
+# Preserve the historical Windows installer byte pin; source text is unchanged.
+tools/runtime-bootstrap/installer.py text eol=crlf

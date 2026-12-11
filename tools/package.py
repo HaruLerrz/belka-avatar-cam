@@ -22,6 +22,7 @@ import tarfile
 import time
 import urllib.request
 import zipfile
+from historical_rebuild import git_source_zip
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / '.cache' / 'package-downloads'
@@ -145,21 +146,10 @@ def zip_info(name: str, mode: int = 0o100644, timestamp=None) -> zipfile.ZipInfo
 
 
 def source_snapshot(timestamp) -> tuple[bytes, str, str]:
-    files = subprocess.check_output(['git', 'ls-files', '--cached', '--others', '--exclude-standard', '-z'], cwd=ROOT)
-    revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
-    status = subprocess.check_output(['git', 'status', '--short'], cwd=ROOT, text=True)
-    output = io.BytesIO()
-    with zipfile.ZipFile(output, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
-        for raw in sorted(set(files.split(b'\0'))):
-            if not raw:
-                continue
-            name = safe_name(raw.decode('utf-8'))
-            path = ROOT.joinpath(*PurePosixPath(name).parts)
-            if path.is_symlink():
-                raise ValueError(f'Source snapshot refuses symlinks: {name}')
-            if path.is_file():
-                archive.writestr(zip_info(name, timestamp=timestamp), path.read_bytes())
-    return output.getvalue(), revision, status
+    # Historical candidates contain only the exact clean, committed source tree.
+    # Preserve the shared three-value contract used by both platform packagers.
+    source, context = git_source_zip(ROOT)
+    return source, context['rebuiltSourceCommit'], ''
 
 
 def native_architecture(data: bytes) -> set[str]:

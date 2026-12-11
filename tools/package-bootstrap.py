@@ -21,6 +21,8 @@ import zipfile
 from dataclasses import dataclass
 sys.dont_write_bytecode = True
 from package import ROOT, RELEASE, CACHE, MANIFEST, MODELS, native_architecture, safe_name, sha256, source_snapshot, zip_info
+from publication_inputs import publication_notice_inputs
+from historical_rebuild import rebuild_provenance_bytes
 
 TARGET = 'win32-x64'
 VERSION = '0.1.0-dev.6'
@@ -265,6 +267,8 @@ def build_plan(timestamp):
     bootstrap_files += cuda_files
     electron = cached(MANIFEST['targets'][TARGET]['electron'])
     source, revision, status = source_snapshot(timestamp)
+    provenance_bytes = rebuild_provenance_bytes(ROOT, build_identity, source)
+    provenance = json.loads(provenance_bytes)
     base = 'Belka Avatar Cam-' + TARGET + '/'
     resources = base + 'resources/'
     entries, names = [], set()
@@ -295,7 +299,10 @@ def build_plan(timestamp):
             add(base + ('Belka Avatar Cam.exe' if info.filename == 'electron.exe' else info.filename),
                 electron_member=info.filename, mode=mode or 0o100644, size=info.file_size)
     add(base + 'belka-portable.json', data=(json.dumps({'schemaVersion': 1, 'kind': 'belka-portable', 'dataDirectory': 'data'}, separators=(',', ':')) + '\n').encode())
-    add(resources + 'app/package.json', data=(json.dumps({key: app[key] for key in ('name', 'version', 'description', 'main', 'private')}, ensure_ascii=False, indent=2) + '\n').encode())
+    app_package = {key: app[key] for key in ('name', 'version', 'description', 'main', 'private')}
+    app_package['belkaHistoricalRebuild'] = app['belkaHistoricalRebuild']
+    add(resources + 'app/package.json', data=(json.dumps(app_package, ensure_ascii=False, indent=2) + '\n').encode())
+    add(resources + 'REBUILD-PROVENANCE.json', data=provenance_bytes)
     dist = normal_path(ROOT / 'dist')
     required = {'main.cjs', 'preload.cjs', 'renderer/renderer.js', 'renderer/index.html', 'renderer/style.css', 'controller-preload.cjs', 'renderer/controller.js', 'renderer/controller.html', 'renderer/controller.css', 'native-motion/native_worker.py', 'native-motion/native_math.py', 'native-motion/speech-motion-v3.json','native-motion/speech-motion-v4.json','native-motion/speech-motion-v4-provenance.json', 'light-motion/light_renderer.py', 'light-motion/component-manifest-win32-x64.json'}
     actual_dist = set()
@@ -323,7 +330,7 @@ def build_plan(timestamp):
         add(resources + 'runtime-bootstrap/' + member, file=file, expected_sha=digest)
     bootstrap_manifest_sha = bootstrap_files[0][2]
     add(base + 'SOURCE-CODE.zip', data=source)
-    add(resources + 'licenses/BUILD-SOURCE-REVISION.txt', data=('Base revision: ' + revision + '\nWorking changes included in SOURCE-CODE.zip:\n' + status).encode())
+    add(resources + 'licenses/BUILD-SOURCE-REVISION.txt', data=('Source revision: ' + revision + '\nSOURCE-CODE.zip is the exact clean committed historical rebuild tree.\nSANITIZED_REBUILD; original package bytes were not recovered.\n').encode())
     add(resources + 'licenses/Microsoft-Windows-Camera-MIT.txt', file=repo_file('native/windows/LICENSE.microsoft.txt'))
     for artifact in MANIFEST['sources']:
         if artifact['name'].startswith(('mediapipe-', 'model-card-')):
@@ -343,6 +350,14 @@ def build_plan(timestamp):
         for file in sorted(dependency.iterdir()):
             if file.is_file() and file.name.lower().startswith(('license', 'licence', 'copying', 'notice')):
                 add(resources + 'licenses/npm/' + file.relative_to(modules).as_posix(), file=file)
+    for relative, notice, digest in publication_notice_inputs(ROOT):
+        name = resources + relative
+        existing = next((entry for entry in entries if entry.name.lower() == name.lower()), None)
+        if existing is not None:
+            if existing.expected_sha != digest or existing.size != notice.stat().st_size:
+                raise ValueError('Existing npm notice differs from the fixed retained publication notice')
+        else:
+            add(name, file=notice, expected_sha=digest)
     sizes = bootstrap['sizes']
     readme = ('Belka Avatar Cam Windows dev.6 安裝版\n\n'
         '1. 雙擊安裝檔，選擇目的資料夾並按「安裝」，完成後開啟 Belka Avatar Cam。\n'
@@ -364,10 +379,14 @@ def build_plan(timestamp):
         'electron': MANIFEST['targets'][TARGET]['electron'], 'native': native, 'models': MODELS,
         'buildIdentity': build_identity, 'bootstrapManifestSha256': bootstrap_manifest_sha, 'firstUseDownloadBytes': sizes['totalDownloadBytes'],
         'runtimePlans': {'cpu': sizes, 'cuda': cuda_bootstrap['sizes']}, 'cudaManifestSha256': cuda_files[0][2],
-        'embeddedPythonRuntime': False, 'embeddedNeuralModels': False, 'playbackRequiresPython': False}
+        'embeddedPythonRuntime': False, 'embeddedNeuralModels': False, 'playbackRequiresPython': False,
+        'rebuildProvenance': provenance,
+        'correspondingSourceMediaOmissions': 'NOT_APPLICABLE_TO_WINDOWS_PAYLOAD',
+        'correspondingSourceMediaOmissionsReason': 'The historical Windows payload contains neither pyvirtualcam nor libyuv corresponding-source TAR archives; no new source dependency was added.'}
     add(resources + 'BOOTSTRAP-PACKAGE-INPUTS.json', data=(json.dumps(inputs, ensure_ascii=False, indent=2) + '\n').encode())
     return {'entries': entries, 'electron': electron, 'electronSha256': MANIFEST['targets'][TARGET]['electron']['sha256'], 'base': base, 'resources': resources,
-        'buildIdentity': build_identity, 'source': {'baseRevision': revision, 'workingChanges': status, 'sourceSnapshotSha256': hashlib.sha256(source).hexdigest()},
+        'buildIdentity': build_identity, 'rebuildProvenance': provenance,
+        'source': {'baseRevision': revision, 'workingChanges': status, 'sourceSnapshotSha256': hashlib.sha256(source).hexdigest()},
         'bootstrap': {'manifestSha256': bootstrap_manifest_sha, 'sizes': sizes, 'cuda': {'manifestSha256': cuda_files[0][2], 'sizes': cuda_bootstrap['sizes']}}, 'native': native, 'policy': policy}
 
 def stream_plan(plan, sink, timestamp):
@@ -451,7 +470,9 @@ def package(check_only=False):
     lock_descriptor = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
     try:
         # No public filename exists until all byte-level checks pass.
-        final = RELEASE / f'belka-avatar-cam-{VERSION}-bootstrap-{stamp}-{TARGET}.zip'
+        label = plan['rebuildProvenance']['label']
+        build_hash = plan['buildIdentity']['buildHash']
+        final = RELEASE / f'belka-avatar-cam-{VERSION}-{label}-{build_hash}-{TARGET}.zip'
         pending = final.with_suffix('.zip.partial')
         receipt_file = final.with_suffix('.receipt.json')
         checksum_file = final.with_suffix('.sha256')
@@ -469,6 +490,9 @@ def package(check_only=False):
             'target': TARGET, 'createdUtc': stamp, 'bytes': pending.stat().st_size, 'sha256': sha256(pending),
             'budget': budget, 'buildIdentity': plan['buildIdentity'], **plan['source'], 'bootstrap': plan['bootstrap'], 'nativeInputs': plan['native'],
             'structuralChecks': checks, 'files': rows, 'signedByProject': False,
+            'rebuildProvenance': plan['rebuildProvenance'],
+            'rebuildPublicationStatusScope': 'Build-time snapshot only; later server publication evidence is recorded separately without rewriting this receipt.',
+            'correspondingSourceMediaOmissions': 'NOT_APPLICABLE_TO_WINDOWS_PAYLOAD',
             'firstUseInstall': 'not-tested', 'realOSConsumer': 'not-tested', 'Webex': 'not-tested',
             'deliveryState': 'review-candidate', 'productExecuted': False, 'applicationStaged': False}
         receipt_bytes = (json.dumps(receipt, ensure_ascii=False, indent=2) + '\n').encode()
