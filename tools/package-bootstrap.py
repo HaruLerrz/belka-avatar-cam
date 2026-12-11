@@ -22,6 +22,8 @@ from dataclasses import dataclass
 sys.dont_write_bytecode = True
 from package import ROOT, RELEASE, CACHE, MANIFEST, MODELS, native_architecture, safe_name, sha256, source_snapshot, zip_info
 
+from publication_inputs import publication_notice_inputs
+
 TARGET = 'win32-x64'
 VERSION = '0.1.0-dev.6'
 BOOTSTRAP_MANIFEST = ROOT / 'tools/runtime-bootstrap/runtime-manifest-win32-x64.json'
@@ -324,6 +326,8 @@ def build_plan(timestamp):
     bootstrap_manifest_sha = bootstrap_files[0][2]
     add(base + 'SOURCE-CODE.zip', data=source)
     add(resources + 'licenses/BUILD-SOURCE-REVISION.txt', data=('Base revision: ' + revision + '\nWorking changes included in SOURCE-CODE.zip:\n' + status).encode())
+    for relative, notice, digest in publication_notice_inputs(ROOT):
+        add(resources + relative, file=notice, expected_sha=digest)
     add(resources + 'licenses/Microsoft-Windows-Camera-MIT.txt', file=repo_file('native/windows/LICENSE.microsoft.txt'))
     for artifact in MANIFEST['sources']:
         if artifact['name'].startswith(('mediapipe-', 'model-card-')):

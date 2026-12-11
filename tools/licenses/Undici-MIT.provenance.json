@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "kind": "retained-published-public-mit-notice",
+  "sourcePackage": {
+    "file": "belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-macOS-Apple-arm64-candidate.zip",
+    "bytes": 158235346,
+    "sha256": "55cbfe5c03caa02aff4acc56faa484204f82d21ca5d1b93a01ea5eba6770f170",
+    "releaseTag": "v0.1.0-dev.6-75eb2d3e1ba6"
+  },
+  "memberPath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/undici/LICENSE",
+  "notice": {
+    "file": "Undici-MIT.txt",
+    "bytes": 1090,
+    "sha256": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27"
+  },
+  "purpose": "Preserve the complete MIT notice already distributed in the verified 75eb package; no Undici version or current runtime consumer is inferred from the notice text.",
+  "version": "NOT_INFERRED_FROM_NOTICE",
+  "newDependencyAdded": false
+}
