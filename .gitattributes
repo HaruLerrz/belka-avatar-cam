@@ -33,3 +33,6 @@ tools/licenses/Microsoft-DirectML-1.15.4.txt whitespace=-blank-at-eol
 
 # Preserve the historical Windows installer byte pin; source text is unchanged.
 tools/runtime-bootstrap/installer.py text eol=crlf
+
+# Preserve the original Windows runtime manifest identity across checkouts.
+tools/runtime-bootstrap/runtime-manifest-win32-x64.json text eol=crlf
