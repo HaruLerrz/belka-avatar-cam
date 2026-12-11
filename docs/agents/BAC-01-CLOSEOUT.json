@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "timestamp_Taipei": "2026-12-11T09:50:51.530811+08:00",
+  "source_agent": "BAC-01",
+  "target_agent": "BAC-02",
+  "repo": "https://github.com/HaruLerrz/belka-avatar-cam",
+  "main_sha": "2f41154ab6d99ead61cae034cde3b73b7abb8cbb",
+  "implementation_commit_sha": "38743b8a318c4074afcfa318e0f4183217458bb6",
+  "implementation_fingerprint": "b6e7b2a5ead75350454945407fd8297c2eac63340e91a49e36545c71c193777a",
+  "handoff_commit_sha": null,
+  "handoff_commit_locator": "Commit containing docs/agents/BAC-01-CLOSEOUT.json; immutable package commit will be pinned in a follow-up documentation commit",
+  "state_observation": "Fresh anonymous API snapshot before handoff documentation commits; re-read GitHub rather than treating this as a future live head",
+  "prs": [
+    {
+      "number": 2,
+      "state": "closed",
+      "draft": true,
+      "merged": false,
+      "baseRef": "main",
+      "baseSha": "c953ea17ecc09d0a79842f4d0f421fe5e7f83be5",
+      "headRef": "codex/macos-compile-bootstrap",
+      "headSha": "d7daf2020efe44937d3a54dcf87d08527cd3d930"
+    },
+    {
+      "number": 3,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "baseRef": "main",
+      "baseSha": "c953ea17ecc09d0a79842f4d0f421fe5e7f83be5",
+      "headRef": "docs/public-readiness-human-first",
+      "headSha": "82b5cda95dc685851c148bfa5c086212790170d4"
+    },
+    {
+      "number": 4,
+      "state": "closed",
+      "draft": true,
+      "merged": false,
+      "baseRef": "main",
+      "baseSha": "c953ea17ecc09d0a79842f4d0f421fe5e7f83be5",
+      "headRef": "docs/public-readiness-mit-license",
+      "headSha": "1c9708baf9bf05add515430196a22669c5c5bcfa"
+    },
+    {
+      "number": 5,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "baseRef": "main",
+      "baseSha": "2f41154ab6d99ead61cae034cde3b73b7abb8cbb",
+      "headRef": "perf/startup-footprint-and-release-history",
+      "headSha": "38743b8a318c4074afcfa318e0f4183217458bb6"
+    }
+  ],
+  "release_tags": [
+    {
+      "id": 474699740,
+      "tag": "v0.1.0-dev.6-75eb2d3e1ba6",
+      "sourceCommit": "54f2d72ce0dd0ee5256737694edfcd6083d659e5",
+      "draft": false,
+      "prerelease": true,
+      "assetCount": 14,
+      "assetBytes": 901958215
+    },
+    {
+      "id": 474580723,
+      "tag": "v0.1.0-dev.6-28a4942d4d10",
+      "sourceCommit": "0de3f21352c8affc8df88e8af580430f88f80cd1",
+      "draft": false,
+      "prerelease": true,
+      "assetCount": 0,
+      "assetBytes": 0
+    },
+    {
+      "id": 473385866,
+      "tag": "v0.1.0-dev.6-94b07fb411ad",
+      "sourceCommit": "c953ea17ecc09d0a79842f4d0f421fe5e7f83be5",
+      "draft": false,
+      "prerelease": true,
+      "assetCount": 0,
+      "assetBytes": 0
+    }
+  ],
+  "workstreams": {
+    "startup_implementation": {
+      "status": "done",
+      "code_commit": "38743b8a318c4074afcfa318e0f4183217458bb6"
+    },
+    "source_push": {
+      "status": "done",
+      "observed_pr5_head": "38743b8a318c4074afcfa318e0f4183217458bb6"
+    },
+    "windows_hidden_benchmark": {
+      "status": "done",
+      "before_runs": 12,
+      "after_runs": 12,
+      "accepted": 24,
+      "visible_events": 0,
+      "cache_cold_os": "NOT_RUN"
+    },
+    "full_serial_tests": {
+      "status": "done",
+      "tests": 672,
+      "pass": 672,
+      "fail": 0,
+      "skip": 0,
+      "cancel": 0
+    },
+    "typecheck_and_build": {
+      "status": "done",
+      "compiled_code_matches_measured": true
+    },
+    "benchmark_guard_tests": {
+      "status": "done",
+      "pass": 14
+    },
+    "installed_footprint_and_official_exe": {
+      "status": "done",
+      "exe_bytes": 250806784,
+      "exe_sha256": "31ad458e4d8d04164652574f4cbf9cf05e3e661975110e58585bbdcd1b035f32",
+      "installed_program_bytes": 441670883,
+      "installed_data_metadata_only_bytes": 652358338
+    },
+    "actual_exe_size_reduction": {
+      "status": "deferred",
+      "detail": "No EXE shrink. Same official runtime retained; dist increased 63801 bytes; locales/source maps are assessed candidates, not validated cuts."
+    },
+    "release_retention": {
+      "status": "done",
+      "cloud_mutations": 0
+    },
+    "historical_recovery_inventory": {
+      "status": "done",
+      "original_main_packages_found": 0,
+      "rebuild_required": 6
+    },
+    "historical_asset_restore": {
+      "status": "not_run",
+      "reason": "No complete originals in bounded inventory; new scan/rebuild/upload needs separate authorization"
+    },
+    "foreground_after_acceptance": {
+      "status": "not_run",
+      "reason": "Requires explanation of purpose/duration and explicit user agreement; no automatic foreground use"
+    },
+    "private_installed_profile_benchmark": {
+      "status": "not_run",
+      "reason": "Private data consent absent; only public synthetic fixture used"
+    },
+    "mac_arm64_real_device": {
+      "status": "not_run"
+    },
+    "mac_intel_real_device": {
+      "status": "not_run"
+    },
+    "signing_notarization": {
+      "status": "not_run"
+    },
+    "virtual_camera_output_and_webex_this_round": {
+      "status": "not_run"
+    },
+    "new_installer_release": {
+      "status": "not_run",
+      "reason": "Existing installers/releases preserved; source-only PR5 delivery"
+    },
+    "handoff_documents": {
+      "status": "done",
+      "detail": "Four complete documents authored/read back and validated; fixed package identity is the immutable containing commit until pin follow-up."
+    }
+  },
+  "evidence_paths": [
+    "docs/verification-startup-footprint.md",
+    "docs/evidence/startup-footprint-20261211.json",
+    "docs/release-retention.md",
+    "docs/release-recovery-inventory.md",
+    "tools/startup-benchmark/README.md",
+    "docs/agents/BAC-01-FINAL-HANDOFF.md",
+    "docs/agents/BAC-02-BOOTSTRAP.md",
+    "docs/agents/BAC-02-META-PROMPT.md"
+  ],
+  "local_evidence_notice": "Raw logs and reviewed public QA inputs are ignored local evidence; not in GitHub. The public evidence JSON contains sanitized times and log hashes, not private images or paths. A new clone alone cannot exactly reconstruct the retained canonical PNG/analysis.",
+  "next_actions": [
+    {
+      "owner": "monitor",
+      "priority": "P0",
+      "action": "Review PR5 implementation, verification and these handoff files",
+      "precondition": "Read fixed code and evidence; PR stays Draft until separately authorized"
+    },
+    {
+      "owner": "user-and-monitor",
+      "priority": "P1",
+      "action": "Arrange bounded foreground acceptance and decide whether to authorize a separately identified new installer",
+      "precondition": "Explicit agreement before displaying or controlling a window; no installed data overwrite"
+    },
+    {
+      "owner": "BAC-02",
+      "priority": "P1",
+      "action": "Read GitHub sources and current states; report verified scope/differences/gaps; then stand by",
+      "precondition": "Start a new chat with the final pinned meta prompt; no new work order means read-only"
+    },
+    {
+      "owner": "platform-testers",
+      "priority": "P1",
+      "action": "Test Apple Silicon and Intel Mac, signing/notarization and camera/Webex separately",
+      "precondition": "Suitable devices and explicit scope/permissions; no paid CI by default"
+    },
+    {
+      "owner": "BAC-02",
+      "priority": "P2",
+      "action": "Evaluate further main-thread parsing/scene-validation and footprint cuts under a new work order",
+      "precondition": "No unapproved framework rewrite or removal of runtime/licenses; measure before deciding"
+    },
+    {
+      "owner": "BAC-02",
+      "priority": "P3",
+      "action": "If requested, design safe historical rebuilds with new version identities",
+      "precondition": "Candidate privacy/license scanning, monitor review and renewed upload approval"
+    }
+  ],
+  "uncertainties": [
+    "Pure Windows native loader, antivirus and SmartScreen timings are not isolated.",
+    "Fresh profile is not controlled OS page-cache cold boot.",
+    "Hidden bridge/layout readiness is not visible physical interaction.",
+    "The fixture has no bodyLean WebGL initialization; GPU/WebGL device acceptance remains untested.",
+    "Raw private profile was not inspected or benchmarked.",
+    "Historical GitHub objects can remain reachable; no claim of complete history erasure.",
+    "Registered legacy worktrees exist; their on-disk contents and cleanup safety were not re-audited in this handoff."
+  ],
+  "authority": {
+    "merge": false,
+    "force_push": false,
+    "deploy": false,
+    "paid_ci": false,
+    "publish_or_restore_or_overwrite_release_assets": false,
+    "delete_existing_installers_private_photos_models_or_user_data": false,
+    "foreground_requires_fresh_explicit_agreement": true,
+    "next_agent_new_implementation_requires_new_work_order": true
+  },
+  "verification_commit_sha": "030b6f9cea3d725f8cf79d017aa5f9899e3ef4f4",
+  "local_state_snapshot": {
+    "main_head": "2f41154ab6d99ead61cae034cde3b73b7abb8cbb",
+    "main_tracked_status": "clean",
+    "active_branch": "perf/startup-footprint-and-release-history",
+    "active_head_before_handoff_docs": "030b6f9cea3d725f8cf79d017aa5f9899e3ef4f4",
+    "active_relative_location": "../belka-avatar-cam-pr5",
+    "before_handoff_status": "only four untracked handoff documents",
+    "registered_legacy_worktrees": 3,
+    "legacy_worktree_contents_validated": false,
+    "local_latest_release_files": 14,
+    "local_latest_release_bytes": 901958215,
+    "new_owned_round_logical_bytes": 692059749,
+    "new_owned_stage_logical_bytes": 438311736,
+    "single_runtime_stage": true,
+    "cleanup_performed_for_handoff": false,
+    "local_evidence_location": "Primary checkout artifacts/local/startup-footprint-20261211, ignored; not necessarily present in a new checkout"
+  }
+}
