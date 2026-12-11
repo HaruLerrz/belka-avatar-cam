@@ -6,7 +6,9 @@
 
 ## 0. 其後補做本機候選（2026-12-11）
 
-初次 source-only 交接之後，依使用者新要求完成 Windows Setup、Mac arm64 與 Intel 三份本機候選；包內 app source 固定 `e53515ed04f76e8a90d40cb88095c458fdb55a45`，production fingerprint 仍為 `b6e7b2a5ead75350454945407fd8297c2eac63340e91a49e36545c71c193777a`。第一批封裝的授權／測試媒體缺口已退回修正；其四個自建大失敗輸出已清理，只保留小收據／失敗記錄與來源提交，當前以重製後最終包的實物 hash 為準。三包尚未上傳、合併或完成 Windows／Mac 真機與 Webex 驗收；實包限定靜態審核已通過，附三項 Windows notice 僅 LF→CRLF 的精確例外；交付清單 checker 已通過：14 檔、指定範圍 stalePackageBytes=0、issues=[]；不宣稱所有 notice raw 一致。
+初次 source-only 交接之後，依使用者新要求完成 Windows Setup、Mac arm64 與 Intel 三份本機候選；包內 app source 固定 `e53515ed04f76e8a90d40cb88095c458fdb55a45`，production fingerprint 仍為 `b6e7b2a5ead75350454945407fd8297c2eac63340e91a49e36545c71c193777a`。第一批封裝的授權／測試媒體缺口已退回修正；其四個自建大失敗輸出已清理，只保留小收據／失敗記錄與來源提交，當前以重製後最終包的實物 hash 為準。三包已以 [b6 開發預覽版](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-b6e7b2a5ead7)發布，14 附件經獨立匿名 API／下載核對；仍未合併或完成 Windows／Mac 真機與 Webex 驗收；實包限定靜態審核已通過，附三項 Windows notice 僅 LF→CRLF 的精確例外；交付清單 checker 已通過：14 檔、指定範圍 stalePackageBytes=0、issues=[]；不宣稱所有 notice raw 一致。
+
+發布 ID `477626135`、時間 `2026-12-11T03:23:09Z`、tag 指向包內來源 `e53515ed…`；後續文件 head 不改寫包身分。c6 source-only 與 33f 本機候選狀態保留為各自日期快照；上傳前 delivery.json 不回寫。
 
 候選檔名、大小、SHA、歷史與未測範圍見[三平台本機候選補充](../verification-pr5-local-installers.md)。後續僅文件提交與上述包內程式來源分開。下列原始交接時間、API 快照、source-only closeout 與測試數字保留為歷史；不能把新包偽裝成當時已有。
 

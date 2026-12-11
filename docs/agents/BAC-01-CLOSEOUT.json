@@ -257,7 +257,7 @@
   "pr5_readback_Taipei": "2026-12-11T10:01:19+08:00",
   "initial_closeout_scope": "Historical source-only snapshot at timestamp_Taipei; original workstreams, source refs, authority and observed remote states are preserved, not rewritten as current delivery.",
   "subsequent_local_candidate_delivery": {
-    "status": "LOCAL_CANDIDATES_SCOPED_STATIC_AND_CATALOG_VERIFIED_NOT_PUBLISHED",
+    "status": "GITHUB_PRERELEASE_PUBLISHED_VERIFIED",
     "source_revision": "e53515ed04f76e8a90d40cb88095c458fdb55a45",
     "production_fingerprint": "b6e7b2a5ead75350454945407fd8297c2eac63340e91a49e36545c71c193777a",
     "production_files": 135,
@@ -295,7 +295,7 @@
       "sourceFilesPerSnapshot": 515,
       "scope": "Specified local packages/patterns/notices; no universal security/legal or realOS claim"
     },
-    "cloud_publication": "NOT_RUN",
+    "cloud_publication": "PUBLISHED_VERIFIED",
     "Windows_installation_and_visible_UI": "NOT_RUN",
     "Mac_arm64_execution": "NOT_RUN",
     "Mac_Intel_execution": "NOT_RUN",
@@ -346,6 +346,46 @@
       "small_receipts_and_source_commits_preserved": true,
       "previous_published_delivery_touched": false,
       "receiptSha256": "cfc1e40bc7f5b57cc631b32f012378008a8708b4f7fec17b0a9b8b3364af9446"
-    }
+    },
+    "publicationVerified": true,
+    "publication": {
+      "id": 477626135,
+      "tag": "v0.1.0-dev.6-b6e7b2a5ead7",
+      "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-b6e7b2a5ead7",
+      "targetCommit": "e53515ed04f76e8a90d40cb88095c458fdb55a45",
+      "draft": false,
+      "prerelease": true,
+      "publishedUtc": "2026-12-11T03:23:09Z",
+      "independentlyVerifiedUtc": "2026-12-11T03:23:59.545179+00:00",
+      "canonicalReleaseNotesSha256": "65c7ae5222cb0e9db7523cd014236ba9a627d2eaeb1e276db0257ec77e663f39",
+      "assetCount": 14,
+      "totalBytes": 902133743,
+      "allFourteenServerDigestsMatch": true,
+      "independentAnonymousVerification": "PASS_PUBLIC_DOWNLOADS_AND_OLD_RELEASE_RETENTION",
+      "independentReceiptSha256": "609c2760233e410f13fdf9b45b653b756d3322a20ed5dac838ead95e1b81c657"
+    },
+    "local_catalog_snapshot_scope": "The catalog_checker above is the earlier before-publication local snapshot; its own receipt identity is historical. The published inventory and current server identity are recorded separately in publication.",
+    "uploaded_delivery_metadata_kept": "GITHUB_RELEASE_PUBLICATION_PREPARED; unchanged immutable upload-time snapshot",
+    "old_releases_retained": [
+      {
+        "releaseId": 474699740,
+        "tag": "v0.1.0-dev.6-75eb2d3e1ba6",
+        "assetCount": 14,
+        "allPriorIdsSizesDigestsPreserved": true
+      },
+      {
+        "releaseId": 474580723,
+        "tag": "v0.1.0-dev.6-28a4942d4d10",
+        "assetCount": 0,
+        "allPriorIdsSizesDigestsPreserved": true
+      },
+      {
+        "releaseId": 473385866,
+        "tag": "v0.1.0-dev.6-94b07fb411ad",
+        "assetCount": 0,
+        "allPriorIdsSizesDigestsPreserved": true
+      }
+    ],
+    "publication_does_not_change_realOS_status": true
   }
 }

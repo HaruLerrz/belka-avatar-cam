@@ -19,7 +19,9 @@ Git commit、production fingerprint、已發布附件與安裝中的版本是不
 
 ## 0. 其後補做本機候選（2026-12-11）
 
-初次 source-only 交接之後，依使用者新要求完成 Windows Setup、Mac arm64 與 Intel 三份本機候選；包內 app source 固定 `e53515ed04f76e8a90d40cb88095c458fdb55a45`，production fingerprint 仍為 `b6e7b2a5ead75350454945407fd8297c2eac63340e91a49e36545c71c193777a`。第一批封裝的授權／測試媒體缺口已退回修正；其四個自建大失敗輸出已清理，只保留小收據／失敗記錄與來源提交，當前以重製後最終包的實物 hash 為準。三包尚未上傳、合併或完成 Windows／Mac 真機與 Webex 驗收；實包限定靜態審核已通過，附三項 Windows notice 僅 LF→CRLF 的精確例外；交付清單 checker 已通過：14 檔、指定範圍 stalePackageBytes=0、issues=[]；不宣稱所有 notice raw 一致。
+初次 source-only 交接之後，依使用者新要求完成 Windows Setup、Mac arm64 與 Intel 三份本機候選；包內 app source 固定 `e53515ed04f76e8a90d40cb88095c458fdb55a45`，production fingerprint 仍為 `b6e7b2a5ead75350454945407fd8297c2eac63340e91a49e36545c71c193777a`。第一批封裝的授權／測試媒體缺口已退回修正；其四個自建大失敗輸出已清理，只保留小收據／失敗記錄與來源提交，當前以重製後最終包的實物 hash 為準。三包已以 [b6 開發預覽版](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-b6e7b2a5ead7)發布，14 附件經獨立匿名 API／下載核對；仍未合併或完成 Windows／Mac 真機與 Webex 驗收；實包限定靜態審核已通過，附三項 Windows notice 僅 LF→CRLF 的精確例外；交付清單 checker 已通過：14 檔、指定範圍 stalePackageBytes=0、issues=[]；不宣稱所有 notice raw 一致。
+
+發布 ID `477626135`、時間 `2026-12-11T03:23:09Z`、tag 指向包內來源 `e53515ed…`；後續文件 head 不改寫包身分。c6 source-only 與 33f 本機候選狀態保留為各自日期快照；上傳前 delivery.json 不回寫。
 
 候選檔名、大小、SHA、歷史與未測範圍見[三平台本機候選補充](../verification-pr5-local-installers.md)。後續僅文件提交與上述包內程式來源分開。下列原始交接時間、API 快照、source-only closeout 與測試數字保留為歷史；不能把新包偽裝成當時已有。
 
@@ -39,7 +41,7 @@ Git commit、production fingerprint、已發布附件與安裝中的版本是不
 
 本輪改善先建立 UI、再背景還原人物及檢查元件；完整性／來源與輸出前就緒 gate 保留。benchmark 使用同一 runtime 和公開來源綁定的 synthetic transport fixture；24 次 hidden 結果不代表實際可見操作、自然度、WebGL、私人既有人物、Mac 或 Webex 完成驗收。fresh profile 也不代表 OS cache-cold。
 
-官方 Electron EXE 為 250,806,784 bytes（239.188 MiB）；啟動量測階段未縮減該 EXE、未證明防毒個別耗時，當時也未產生新 Setup；其後已補製三平台本機候選，見第 0 節，仍未雲端發布或完成真機驗收。啟動改善不能包裝成安裝瘦身或新發布。200 MB 是上限，不是要填滿的目標；不填充檔案、不為此全面重寫框架。
+官方 Electron EXE 為 250,806,784 bytes（239.188 MiB）；啟動量測階段未縮減該 EXE、未證明防毒個別耗時，當時也未產生新 Setup；其後已補製三平台本機候選，見第 0 節，已發布為開發預覽版，仍未完成真機驗收。這次發布保留既有安裝占用；啟動改善與實機驗收分開記錄。200 MB 是上限，不是要填滿的目標；不填充檔案、不為此全面重寫框架。
 
 歷史 94b／28a 原附件在限定盤點範圍沒有找到位元組相同副本；小收據、tag、source bundle 都不是大 binary 備份。94b 有隱私歷史，禁止直接回填。未來安全重建須新身分、實包稽核與另行公開授權。最新主包／必要 Light、模型、runtime、ignored 證據及 userData 都須保護；不為交接整理或本機容量守衛擅刪資料。
 
