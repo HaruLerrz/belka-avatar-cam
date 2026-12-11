@@ -7,9 +7,9 @@
   "main_sha": "2f41154ab6d99ead61cae034cde3b73b7abb8cbb",
   "implementation_commit_sha": "38743b8a318c4074afcfa318e0f4183217458bb6",
   "implementation_fingerprint": "b6e7b2a5ead75350454945407fd8297c2eac63340e91a49e36545c71c193777a",
-  "handoff_commit_sha": null,
-  "handoff_commit_locator": "Commit containing docs/agents/BAC-01-CLOSEOUT.json; immutable package commit will be pinned in a follow-up documentation commit",
-  "state_observation": "Fresh anonymous API snapshot before handoff documentation commits; re-read GitHub rather than treating this as a future live head",
+  "handoff_commit_sha": "c6c2144bbaec9360d086f773fae5bbf94a46ffd0",
+  "handoff_commit_locator": "Immutable package above contains all four complete files. The subsequent documentation-only pin commit supplies this exact SHA; resolve the latest PR head separately.",
+  "state_observation": "Repository/releases/other PRs are the dated anonymous API snapshot; PR5 was re-read at 2026-12-11T10:01:19+08:00 after package B. A subsequent docs-only pin commit advances head; do not treat this snapshot as future live head.",
   "prs": [
     {
       "number": 2,
@@ -49,7 +49,7 @@
       "baseRef": "main",
       "baseSha": "2f41154ab6d99ead61cae034cde3b73b7abb8cbb",
       "headRef": "perf/startup-footprint-and-release-history",
-      "headSha": "38743b8a318c4074afcfa318e0f4183217458bb6"
+      "headSha": "c6c2144bbaec9360d086f773fae5bbf94a46ffd0"
     }
   ],
   "release_tags": [
@@ -164,7 +164,8 @@
     },
     "handoff_documents": {
       "status": "done",
-      "detail": "Four complete documents authored/read back and validated; fixed package identity is the immutable containing commit until pin follow-up."
+      "package_commit": "c6c2144bbaec9360d086f773fae5bbf94a46ffd0",
+      "detail": "All four files archived; final documentation pin points at this immutable package, without changing implementation."
     }
   },
   "evidence_paths": [
@@ -252,5 +253,6 @@
     "single_runtime_stage": true,
     "cleanup_performed_for_handoff": false,
     "local_evidence_location": "Primary checkout artifacts/local/startup-footprint-20261211, ignored; not necessarily present in a new checkout"
-  }
+  },
+  "pr5_readback_Taipei": "2026-12-11T10:01:19+08:00"
 }

@@ -6,7 +6,7 @@
 
 倉庫：<https://github.com/HaruLerrz/belka-avatar-cam>。交接依據為 [PR #5 完工後交接留言](https://github.com/HaruLerrz/belka-avatar-cam/pull/5#issuecomment-7605662162)。
 
-**交接包固定 commit：本檔所在的不可變提交（完整 SHA 由最終啟動提示詞提供）。** 操作者提供完整 SHA 後，以該 commit 讀四份文件，並另查最新 main／PR head；未取得時不得推測 SHA 或宣稱已讀固定交接包。讀到分支檔案不等於讀到固定快照。
+**交接包固定 commit：c6c2144bbaec9360d086f773fae5bbf94a46ffd0。** 操作者提供完整 SHA 後，以該 commit 讀四份文件，並另查最新 main／PR head；未取得時不得推測 SHA 或宣稱已讀固定交接包。讀到分支檔案不等於讀到固定快照。
 
 以下是交接編寫時的定位線索，接任須經 GitHub 實核，不把它當成永遠最新的事實：
 
