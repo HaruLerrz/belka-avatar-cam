@@ -229,3 +229,15 @@ Native v3說話以共用物理時間取樣，兩個相同24格半段可視為同
 未快取選擇先顯示需要準備，原人物繼續預覽，不偷跑模型或先展示舊待機效果。本人明確按下準備且停止輸出後才生成；已快取表情可在輸出中切換。所選與正在使用不同時不能開始新輸出，Stop 保持可用。切換期間鎖住來源、匯入與相關選擇；保留畫面直到兩 consumer 載入同一 revision，維持共用時間、姿勢、說話與取景。失敗回原人物，準備取消與最後不可取消的保存階段分清楚。
 
 同時只持有一套圖包的解碼資源；rollback 也必須等舊非同步載入完全 settle 並關閉 bitmap 才開始下一套。備份以原照 0 為基底，包含已快取表情與原始三素材，不能只存當前表情而丟失原照。偏好存 desired，磁碟 selector 決定 active，兩者不能互相冒充成功。詳細測試範圍與未驗證平台見 [完整表情一致性驗證](docs/verification-expression-profile-consistency.md)。
+
+## 2026-12-11：安裝後磁碟最佳化候選
+
+本輪實讀三份 SKILL.md 與相關索引，沿用既有桌面風格，沒有新增框架或外部字型：
+
+- awesome-design-md：Raycast 參考的中性深色、白色主操作與表面層級；保留現有系統字體。
+- awesome-design-systems：[Fluent Checkbox](https://fluent2.microsoft.design/components/web/react/core/checkbox/usage) 的正向單一選項，勾選後要按安裝才生效；[Progress bar](https://fluent2.microsoft.design/components/web/react/core/progressbar/usage) 的階段、可計數工作與錯誤下一步；[Apple Keyboards](https://developer.apple.com/design/human-interface-guidelines/keyboards.md) 的鍵盤操作原則。
+- open-design：Raycast DESIGN／tokens、state-coverage、typography 與 accessibility-baseline；保留繁中換行、原生核取方塊焦點、取消與輸入，不顯示假 ETA。
+
+「減少主程式的磁碟占用」放在目的資料夾之後，說明會增加安裝時間，可取消勾選。只處理新解壓、驗證過的主程式；完成後才切換原安裝與 data。不支援／部分失敗、取消、程序未結束與成功各有明確結果；未能安全停止時保留暫存及原程式。顯示實際檔案配置用量的差額，與 EXE 邏輯大小、下載包大小分開。
+
+這是 BAC-02 本機候選的介面；離屏圖與控制檢查不代表前景操作或真實 DPI 裝置驗收。人物動態的品質規範維持原樣。

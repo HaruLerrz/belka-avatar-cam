@@ -33,6 +33,7 @@ import { storageFolderFor } from './portable-storage.js';
 import {configurePlatformStorage} from './mac-portable-storage.js';
 import {createMacComponentInstallation} from './mac-component-installation.js';
 import {registerMacOBSSetup} from './mac-obs-setup.js';
+import {readMacCameraRoute} from './mac-camera-backend.js';
 import type {CameraSetupSnapshot,NativeCameraCommand} from './camera-backend.js';
 import { formatBuildTitle,validateBuildIdentity,lockBuildTitle } from './build-identity.js';
 import { accelerationMode,assertAccelerationIdle,ensureAccelerationNotCancelled,runAccelerationInstallation,persistAccelerationPreference,detectNvidiaAcceleration,probeCudaRuntime,type AccelerationMode,type NvidiaDetection,type CudaProbe } from './acceleration.js';
@@ -163,7 +164,8 @@ const modelRoot=app.isPackaged?path.join(process.resourcesPath,'models'):path.jo
 const pythonPath=app.isPackaged?path.join(process.resourcesPath,'python',process.platform==='win32'?'python.exe':'bin/python3')
  : process.env.BELKA_PYTHON??path.join(root,'local-data','runtime',process.platform+'-'+process.arch,'python',process.platform==='win32'?'python.exe':'bin/python3');
 const helperPath=app.isPackaged?path.join(process.resourcesPath,'virtualcam','virtualcam_helper.py'):path.join(root,'helpers','virtualcam','virtualcam_helper.py');
-const macOBS=process.platform==='darwin'&&['arm64','x64'].includes(process.arch);
+const macCameraRoute=process.platform==='darwin'&&['arm64','x64'].includes(process.arch)?readMacCameraRoute(root,app.isPackaged):null;
+const macOBS=macCameraRoute?.backend==='obs-cmioextension';
 async function macCameraRuntime():Promise<ComponentRuntimePaths|null>{
  await startupWork?.components();
  const state=await componentInstallations.cpu?.installedReady();if(!state?.ready||!state.paths)return null;
@@ -443,7 +445,7 @@ async function startOutput(requested:OutputSettings):Promise<void>{
  if(!hasCurrentNeutralAnalysis(avatar)||canonicalSource?.needsRepair===true||canonicalSource?.metadata.source_sha256!==avatar.source.source_sha256)throw new Error('照片仍待本機中性表情檢查或主要人像修復，請先完成照片準備。');
  const settings=validateOutputSettings(requested);motionEpoch=Number(process.hrtime.bigint()/1000n)/1e6;lastControllerAction=null;speakingSince=speakingSince===null?null:motionEpoch;mainWindow?.webContents.send('motion:epoch',{atSeconds:motionEpoch,speakingSince});
  const simulate=!app.isPackaged&&process.env.BELKA_SIMULATE==='1';
- const legacy=!app.isPackaged&&process.env.BELKA_CAMERA_BACKEND==='obs';
+ const legacy=!app.isPackaged&&process.platform!=='darwin'&&process.env.BELKA_CAMERA_BACKEND==='obs';
  let nativeCommand=nativeSetup?.command();
  if(simulate||legacy){if(!existsSync(pythonPath)||!existsSync(helperPath))throw new Error('開發測試所需的 Python 鏡頭元件尚未備妥。');}
  else if(!macOBS&&(!nativeCommand||!nativeFilesPresent(nativeCommand)))throw new Error('這個版本缺少 Belka 原生鏡頭元件，請使用完整安裝包。');
@@ -596,9 +598,9 @@ app.whenReady().then(async()=>{
    const eyeMask=prepared?.assets['eye-edit-mask.png'];
    return prepared&&eyeMask&&prepared.composition?{...canonicalSource,regions:prepared.regions.map(({region_id,box,polygon})=>({region_id,box,polygon})),masks:{'eye-edit-mask.png':eyeMask,'motion-mask.png':prepared.composition.mask}}:canonicalSource;
  }});
- nativeSetup=macOBS?registerMacOBSSetup({getWindow:()=>mainWindow,canChange:()=>!starting&&!outputWindow,getRuntimePaths:macCameraRuntime,helperPath}):registerNativeSetup({getWindow:()=>mainWindow,canChange:()=>!starting&&!outputWindow,locations:{platform:process.platform,arch:process.arch,packaged:app.isPackaged,root,resourcesPath:process.resourcesPath,...(process.env.ProgramFiles?{programFiles:process.env.ProgramFiles}:{})}});
+ nativeSetup=macOBS?registerMacOBSSetup({getWindow:()=>mainWindow,canChange:()=>!starting&&!outputWindow,getRuntimePaths:macCameraRuntime,helperPath}):registerNativeSetup({getWindow:()=>mainWindow,canChange:()=>!starting&&!outputWindow,...(macCameraRoute?.backend===null?{cameraConfigurationError:macCameraRoute.error}:{}),locations:{platform:process.platform,arch:process.arch,packaged:app.isPackaged,root,resourcesPath:process.resourcesPath,...(process.env.ProgramFiles?{programFiles:process.env.ProgramFiles}:{})}});
  ipcMain.handle('clock',event=>{if(event.sender!==mainWindow?.webContents&&event.sender!==outputWindow?.webContents)throw new Error('無效來源');return Number(process.hrtime.bigint()/1000n)/1e6;});
- ipcMain.handle('environment',async event=>{fromMain(event);const macRuntimeReady=macOBS&&Boolean(motionRuntimeConfig&&existsSync(motionRuntimeConfig.pythonPath)&&existsSync(helperPath));return {platform:process.platform,arch:process.arch,appVersion:app.getVersion(),buildHash:buildIdentity.buildHash,sourceFingerprint:buildIdentity.sourceFingerprint,sourceRevision:buildIdentity.sourceRevision,electronVersion:process.versions.electron,modelsReady:existsSync(path.join(modelRoot,'face_landmarker.task'))&&existsSync(path.join(modelRoot,'selfie_multiclass_256x256.tflite')),helperReady:macOBS?macRuntimeReady:!app.isPackaged&&(process.env.BELKA_SIMULATE==='1'||process.env.BELKA_CAMERA_BACKEND==='obs')?existsSync(pythonPath)&&existsSync(helperPath):nativeFilesPresent(nativeSetup?.command()??null),cameraBackend:macOBS?'obs-cmioextension':!app.isPackaged&&process.env.BELKA_SIMULATE==='1'?'simulated':nativeSetup?.command()?.backend??null};});
+ ipcMain.handle('environment',async event=>{fromMain(event);const macRuntimeReady=macOBS&&Boolean(motionRuntimeConfig&&existsSync(motionRuntimeConfig.pythonPath)&&existsSync(helperPath));return {platform:process.platform,arch:process.arch,appVersion:app.getVersion(),buildHash:buildIdentity.buildHash,sourceFingerprint:buildIdentity.sourceFingerprint,sourceRevision:buildIdentity.sourceRevision,electronVersion:process.versions.electron,modelsReady:existsSync(path.join(modelRoot,'face_landmarker.task'))&&existsSync(path.join(modelRoot,'selfie_multiclass_256x256.tflite')),helperReady:macOBS?macRuntimeReady:!app.isPackaged&&(process.env.BELKA_SIMULATE==='1'||process.platform!=='darwin'&&process.env.BELKA_CAMERA_BACKEND==='obs')?existsSync(pythonPath)&&existsSync(helperPath):nativeFilesPresent(nativeSetup?.command()??null),cameraBackend:macOBS?'obs-cmioextension':!app.isPackaged&&process.env.BELKA_SIMULATE==='1'?'simulated':nativeSetup?.command()?.backend??null};});
  ipcMain.handle('avatar:restore',async event=>{fromMain(event);await startupWork?.avatar();return avatar;});
  ipcMain.handle('scene:save',async(event,input)=>{fromMain(event);return sourceScenes.save(input);});
  ipcMain.handle('scene:get',async(event,id)=>{if(outputWindow&&event.sender===outputWindow.webContents){controllerReader(event);if(typeof id!=='string'||id!==avatar?.scene?.id)throw new Error('只能讀取目前人物的完整場景。');}else fromMain(event);return sourceScenes.get(id);});

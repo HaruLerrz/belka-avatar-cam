@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path,PurePosixPath
 from package import ROOT,MANIFEST,MODELS,sha256,native_architecture,source_snapshot,zip_info
 from publication_inputs import publication_notice_inputs,tar_without_demo,source_omission_index,OMISSIONS
+from package_dist_policy import include_runtime_dist
 sys.dont_write_bytecode=True
 LIMIT=200_000_000
 RELEASE_LIMIT=1_200_000_000
@@ -178,14 +179,17 @@ def make_plan(target,shared,timestamp):
     for n,t in links.items():resolve_link(n,t,{e.name for e in entries},links)
     destination=base+'BelkaAvatarCam/'
     add(destination+'belka-portable.json',data=b'{"schemaVersion":1,"kind":"belka-portable","dataDirectory":"data"}\n')
-    add(resources+'app/package.json',data=(json.dumps({k:app[k] for k in ('name','version','description','main','private')},ensure_ascii=False,indent=2)+'\n').encode())
+    packaged_app={k:app[k] for k in ('name','version','description','main','private')}
+    packaged_app['belkaMacCameraBackend']='obs-cmioextension'
+    add(resources+'app/package.json',data=(json.dumps(packaged_app,ensure_ascii=False,indent=2)+'\n').encode())
     dist=normal(ROOT/'dist');required={'main.cjs','preload.cjs','renderer/renderer.js','renderer/index.html','renderer/style.css', 'controller-preload.cjs', 'renderer/controller.js', 'renderer/controller.html', 'renderer/controller.css', 'native-motion/native_worker.py', 'native-motion/native_math.py', 'native-motion/speech-motion-v3.json','native-motion/speech-motion-v4.json','native-motion/speech-motion-v4-provenance.json', 'light-motion/light_renderer.py', 'light-motion/component-manifest-win32-x64.json','speaking-motion/speaking_worker.py','speaking-motion/speaking_math.py'};actual=set();stack=[dist]
     while stack:
         for file in sorted(stack.pop().iterdir()):
             file=normal(file)
             if file.is_dir():stack.append(file)
             elif file.is_file():
-                rel=file.relative_to(dist).as_posix();actual.add(rel);add(resources+'app/dist/'+rel,file=file)
+                rel=file.relative_to(dist).as_posix();actual.add(rel)
+                if include_runtime_dist(rel):add(resources+'app/dist/'+rel,file=file)
             else:raise ValueError('Unknown desktop build input')
     if not required<=actual:raise ValueError('Missing complete desktop build')
     for name in ('virtualcam_helper.py','frame_protocol.py'):add(resources+'virtualcam/'+name,file=regular(ROOT/'helpers/virtualcam'/name))

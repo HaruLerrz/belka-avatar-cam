@@ -2,6 +2,20 @@
 
 > 歷史自有 Camera Extension／編譯方案，不是 dev.6 Mac 候選的執行路線。現行免費官方 OBS Camera Extension 路線見[Mac 使用指南](mac-candidate-guide.zh-TW.md)及[候選建置紀錄](macos-free-camera-build.md)。本輪沒有新增 hosted CI／付費簽章；下文舊方案及費用研究不構成目前的執行或收費。
 
+## 2026-12-11：BAC-02 背景工程補完範圍
+
+自有鏡頭仍是 **SOURCE_ONLY_UNCOMPILED_UNVERIFIED**，目前已發布的 b6 Mac 候選繼續使用 OBS。這次修補發現並接上原生封裝與主程序之間的缺口：主程序原先對所有 Mac 固定選擇 OBS，現在由固定 App 內的 `package.json` 明列 `belkaMacCameraBackend`（`native-cmio` 或 `obs-cmioextension`）。兩種 canonical 封裝入口各自寫入路線；未知、損壞或缺少的封裝設定回報錯誤，不推測路線。選原生後缺少元件不會回退 OBS。此欄位僅選擇執行路線，不能證明 App 簽章、extension 啟用或 Webex 已收到畫面。
+
+開發版預設原生路線；需要保留 OBS 原型時，由開發者在版控內 `package.json` 明確設定同一欄位，不接受 renderer 路徑或任意環境變數切換。一般使用者只使用對應的完整安裝包，不必編輯設定或 JSON。
+
+`stage-native-macos.py` 現已核對完整的新 GUI、控制窗、動態 worker、WASM 與 build-info，修掉只接受早期八個檔案的舊清單；沿用共用封裝規則，只排除五份本機除錯 sourcemap，保留本機建置 maps。原生 App 加入固定 Mac CPU 按需安裝器／manifest／小型資產、專案 MIT／Undici notice 及原生路線標記。CPU 製作沿用現有共同 manifest，其中仍含 pyvirtualcam 函式庫；自有原生鏡頭輸出不使用該 Python 後端，也不需要 OBS。這次沒有宣稱已移除所有 Python 依賴或驗證 Mac 推論。
+
+原生候選 ZIP 在簽章、公證與 Gatekeeper 驗證後才可建立，並附不含人物資料的 `BelkaAvatarCam` 目的資料夾。一般安裝以 Finder 先將該資料夾放進「應用程式」，再把 App 本身拖進該資料夾；相鄰資料標記與 `data` 契約維持不變。這個位置符合目前 host bridge 的檢查；Finder、權限、系統 extension 接受此位置、升級保留資料及兩種架構仍需 Mac 真機驗證，沒有改用隱藏 App Support。unsigned API validation 的收據不能進入原生 App staging。
+
+本輪背景驗證：backend 選擇／錯誤保留 6 項、原生 staging 小型 fixture 10 項、既有 Mac packager fixture 12 項通過；TypeScript noEmit 通過。staging fixture 模擬外部編譯、Mac framework symlink 及平台檢查，只驗實際複製的 GUI／bootstrap／notice 位元組、身分與拒絕行為。兩架構各 49 項小型 first-use 資產按既有 pin 檢查通過。Windows 上實際 `--preflight` 因缺少 macOS SDK／Xcode 停止；完整 `--check` 因缺少固定 Electron arm64 ZIP 快取停止，未為此重下載大型輸入。沒有原生編譯、簽章、公證、App／相機啟用或 Webex 結果；使用者目前也未提供可用 Mac／簽章資源。
+
+可在目前環境重跑本輪的小型來源驗證：`python -B tools/test_stage_native_macos.py`；真正 Mac 的建置、簽章、公證入口沿用下方第 4、6 節，使用既有合法資源，不能把上述 Windows 測試代替它們。
+
 使用者安裝 Belka Avatar Cam、依 macOS 的要求允許鏡頭 extension，之後在 Webex 選取 **Belka Avatar Cam**。此路徑不需要 OBS 主程式、OBS 驅動或 pyvirtualcam，也不讀取實體攝影機／麥克風。
 
 目前提供 `native/macos/` 的來源與 `tools/build-native-macos.mjs`，狀態為 **SOURCE_ONLY_UNCOMPILED_UNVERIFIED**。2026-12-04 在 Windows 執行的 6 項靜態檢查通過；BVC1 fixtures 亦與既有 TypeScript／Python encoder 位元組相同。Swift 編譯、Mac 原生執行、系統啟用、鏡頭接收及 Webex 均未執行。`--preflight` 在 Windows 會以缺少 macOS SDK 明確失敗。

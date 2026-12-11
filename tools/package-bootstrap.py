@@ -23,6 +23,7 @@ sys.dont_write_bytecode = True
 from package import ROOT, RELEASE, CACHE, MANIFEST, MODELS, native_architecture, safe_name, sha256, source_snapshot, zip_info
 
 from publication_inputs import publication_notice_inputs
+from package_dist_policy import include_runtime_dist
 
 TARGET = 'win32-x64'
 VERSION = '0.1.0-dev.6'
@@ -311,7 +312,8 @@ def build_plan(timestamp):
             elif file.is_file():
                 relative = file.relative_to(dist).as_posix()
                 actual_dist.add(relative)
-                add(resources + 'app/dist/' + relative, file=file)
+                if include_runtime_dist(relative):
+                    add(resources + 'app/dist/' + relative, file=file)
             else:
                 raise ValueError('Unknown desktop build entry')
     if not required <= actual_dist:
