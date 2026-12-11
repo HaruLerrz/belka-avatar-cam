@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "kind": "bac02-safe-stop-checkpoint-v1",
+  "status": "PAUSED_BY_EXPLICIT_USER_REQUEST",
+  "savedUtc": "2026-12-11T08:37:05.581950+00:00",
+  "reason": "Director requested stopping at a safe construction point before leaving; no automatic resume.",
+  "workOrder": "https://github.com/HaruLerrz/belka-avatar-cam/pull/5#issuecomment-7612045926",
+  "reviewPR": 7,
+  "source": {
+    "family": "28a",
+    "branch": "codex/bac02-rebuild-28a",
+    "localCommit": "802df7c5873b3b70c3d38d93cfec0aea3646ac28",
+    "commitPushed": false,
+    "fingerprint": "1615926eaab9ee87e9b03077cb5849e6842b70beae1ac74769198dbff3875272",
+    "label": "rebuild-28a-20261211-r2",
+    "workingTreeClean": true,
+    "historicalBase": "0de3f21352c8affc8df88e8af580430f88f80cd1"
+  },
+  "candidateState": "BUILT_LOCAL_REVIEW_REQUIRED_NOT_PUBLISHED",
+  "candidates": [
+    {
+      "target": "win32-x64",
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261211-r2-1615926eaab9-win32-x64-Setup.exe",
+      "bytes": 198707404,
+      "sha256": "006cbe8771e5c331d73af0c41d605ba03676a5815a7c3e0d7ef9d966d07c5f11"
+    },
+    {
+      "target": "darwin-arm64",
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261211-r2-1615926eaab9-macOS-Apple-arm64-candidate.zip",
+      "bytes": 158240337,
+      "sha256": "1c4be46c5237e6ad44f597e6c823b72b2a34fba4e74a7a123c0ab0e534c0401d"
+    },
+    {
+      "target": "darwin-x64",
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261211-r2-1615926eaab9-macOS-Intel-x64-candidate.zip",
+      "bytes": 162695981,
+      "sha256": "345209f418407c4c7f55fd6010ec8f429e5c8a3fb83a78f22ac9b8b2e88019e2"
+    }
+  ],
+  "candidateBytes": 519643722,
+  "producerReceipts": [
+    {
+      "origin": "primary Belka workspace ignored evidence",
+      "path": "artifacts/local/bac02-release-restoration-20261211/28a-windows-candidate-summary-v1.json",
+      "bytes": 9541,
+      "sha256": "ebc84f8d640aefc151d9a38456a5e6fb15735409fa003aca08bf4d3560223a83"
+    },
+    {
+      "origin": "primary Belka workspace ignored evidence",
+      "path": "artifacts/local/bac02-release-restoration-20261211/28a-macos-r2-producer-summary.json",
+      "bytes": 6891,
+      "sha256": "c4bc093b9b6e399fba94a53b7c21b9e0efcf556d623f8e28112f26d982d36c4b"
+    }
+  ],
+  "audit": {
+    "status": "REVIEW_REQUIRED",
+    "noCandidatePrivacyOrLicensePASS": true,
+    "pausedReceipt": {
+      "origin": "primary Belka workspace ignored evidence",
+      "path": "artifacts/local/bac02-release-restoration-20261211/audit-checkpoint-paused-20261211-v1.json",
+      "bytes": 6660,
+      "sha256": "0e6750dd5912d1a3148ac1cdf980647dbbf68052a9a02975dfe333267a87b84e"
+    },
+    "knownPending": [
+      "Windows52 raw-pattern candidates still need contextual review; not52 confirmed leaks",
+      "Mac TAR PAX path/mode representation analysis is saved, revised audit not rerun",
+      "Complete all three candidate privacy/license findings before publication readiness"
+    ],
+    "rawValuesPublished": false
+  },
+  "processes": {
+    "allCurrentOwnedAuditProcessesExited": true,
+    "allProducerProcessesAlreadyExited": true,
+    "newWorkStartedAfterStop": false
+  },
+  "preservation": {
+    "allCandidateFilesAndR1IntermediateKept": true,
+    "allIgnoredEvidenceKept": true,
+    "noCleanupOrDeletion": true,
+    "originalTagsUnchanged": true,
+    "noReleaseOrAssetMutation": true,
+    "preserve75ebAndB6": true,
+    "mainUnchanged": true
+  },
+  "notStarted": [
+    "94b source worktree and candidates",
+    "Historical Release page updates",
+    "Any new binary upload or publication"
+  ],
+  "notRun": [
+    "Product foreground",
+    "Windows actual userData upgrade acceptance",
+    "Mac App/device/signing/notarization/Gatekeeper/Webex"
+  ],
+  "resumeChecklist": [
+    "Resume only after director asks; read this checkpoint and paused audit receipt first",
+    "Confirm source802/FP1615926e plus exact candidate bytes/SHA and working-tree cleanliness",
+    "Continue pending classifications and rerun only incomplete or corrected audit stages; do not regenerate successful packages without a concrete defect",
+    "Once28a audit passes, prepare its publication review artifacts and then construct94b from its safe historical source with minimal license/privacy backports",
+    "Before any binary upload/publication, obtain supervisor review and director final confirmation of exact versions/files/SHA"
+  ]
+}
