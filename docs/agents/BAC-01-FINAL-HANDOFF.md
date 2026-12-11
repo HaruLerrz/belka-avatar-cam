@@ -12,6 +12,15 @@
 
 候選檔名、大小、SHA、歷史與未測範圍見[三平台本機候選補充](../verification-pr5-local-installers.md)。後續僅文件提交與上述包內程式來源分開。下列原始交接時間、API 快照、source-only closeout 與測試數字保留為歷史；不能把新包偽裝成當時已有。
 
+
+## 0.1 交接成品正名（2026-12-11）
+
+依[更正工單 7609683223](https://github.com/HaruLerrz/belka-avatar-cam/pull/5#issuecomment-7609683223)的 2026-12-11T04:26:04Z 修訂，工單本身稱為 Meta Prompt；BAC-01 親自產生並交付的成品稱為 [BAC-02 接任 Prompt](BAC-02-PROMPT.md)。總監將完整成品貼入一個新的 Codex 對話，BAC-02 直接唯讀初始化、回報並待命，無須再生成 Prompt 或使用第三個對話。
+
+目前四份交接資料為本文件、[closeout](BAC-01-CLOSEOUT.json)、[初始化規程](BAC-02-BOOTSTRAP.md)、[接任 Prompt](BAC-02-PROMPT.md)。最終提交 SHA 與四份固定連結由 BAC-01 的交付回覆及 PR 回執提供；最新 PR head 必須另外核對，不將文件提交當作包內程式來源。
+
+初次固定包 c6c2144bbaec9360d086f773fae5bbf94a46ffd0 與發布後正名前文件 49f48da82b9f5b9f85a8edd2ad6d7571ad5073df 均維持原樣，第四檔仍用歷史名稱 BAC-02-META-PROMPT.md。目前舊路徑只保留轉址說明。既有程式、672 項測試、24 次 hidden 量測、b6 已發布與實機待驗記錄沒有重做或改寫。此文件返修不表示 BAC-02 已在新對話完成接任；監工語意複審仍待完成。
+
 ## 1. 初次交接時的版本快照
 
 | 對象 | 固定身分與狀態 |
@@ -19,7 +28,7 @@
 | PR #5 已完成程式 | `implementation_code_commit`：[38743b8a318c4074afcfa318e0f4183217458bb6](https://github.com/HaruLerrz/belka-avatar-cam/commit/38743b8a318c4074afcfa318e0f4183217458bb6)；production fingerprint `b6e7b2a5ead75350454945407fd8297c2eac63340e91a49e36545c71c193777a`，視窗短碼 `b6e7b2a5ead7` |
 | 初次交接時的雲端下載版本 | [v0.1.0-dev.6-75eb2d3e1ba6](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-75eb2d3e1ba6)；包內來源 `54f2d72ce0dd0ee5256737694edfcd6083d659e5`；14 附件，共 901,958,215 bytes；不包含本輪啟動修正 |
 | 本輪盤點的已安裝版本 | `94b07fb411ad`；僅唯讀盤點程式與 data 聚合 metadata，沒有升級或覆寫它 |
-| 交接文件版本 | 承載本交接檔的不可變提交；完整 SHA 由最終 BAC-02 啟動提示詞提供。文件提交與上述程式提交分開追溯 |
+| 交接文件版本 | 承載本交接檔的不可變提交；完整 SHA 與固定連結由 BAC-01 的最終交付回覆及 PR 回執提供。文件提交與上述程式提交分開追溯 |
 
 2026-12-11 09:50:51 的匿名 GitHub REST 快照確認 repository 為 Public、預設分支 `main`。當時 `main` 是 `2f41154ab6d99ead61cae034cde3b73b7abb8cbb`，PR #5 分支是 `perf/startup-footprint-and-release-history`，head 為上述程式提交；PR #5 為 open／Draft／unmerged。
 
@@ -231,4 +240,4 @@ PR #5 程式工作及其後的三平台本機候選已補做；候選最終稽�
 - 目前三主包與 Light、保留的原始／唯一資料及小型必要證據不能因交接而刪。開發依賴是否仍在、能否離線還原須現查；歷史清理收據不證明當前已具備所有依賴。
 - 新的設計延用 DESIGN：awesome-design-md 的 Raycast中性層級、awesome-design-systems 的 Apple／Fluent鍵盤與狀態、open-design 的繁中／state coverage；按使用者規範實讀適用技能與資源。hegelian 方法先看核心流程，再決定檢查的存在、時間位置與關係；不把「延後檢查」誤寫成「省略檢查」。沒有實際載入的技能不得宣稱讀過。
 
-配套交接入口：[BAC-02 啟動程序](BAC-02-BOOTSTRAP.md)、[BAC-02 meta prompt](BAC-02-META-PROMPT.md)、[機器可讀 closeout](BAC-01-CLOSEOUT.json)。以最終交接提交的固定連結讀取它們；其存在不擴張授權，也不取代待完成的實機驗收。
+配套交接入口：[BAC-02 啟動程序](BAC-02-BOOTSTRAP.md)、[BAC-02 接任 Prompt](BAC-02-PROMPT.md)、[機器可讀 closeout](BAC-01-CLOSEOUT.json)。以最終交接提交的固定連結讀取它們；其存在不擴張授權，也不取代待完成的實機驗收。

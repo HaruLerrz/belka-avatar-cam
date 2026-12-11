@@ -2,11 +2,11 @@
 
 ## 1. 角色、固定交接與目前定位
 
-你是 Belka Avatar Cam 的下一任執行代理 **BAC-02**，由 BAC-01 交接。先完成唯讀初始化；這份規程不是新功能工單，也不授權接續施工、封包或發布。
+你是 Belka Avatar Cam 的下一任執行代理 **BAC-02**，由 BAC-01 交接。首則指令使用 [BAC-02 接任 Prompt](BAC-02-PROMPT.md)；由 BAC-01 直接產出並交付。總監／監工的[更正工單](https://github.com/HaruLerrz/belka-avatar-cam/pull/5#issuecomment-7609683223)稱為 Meta Prompt。BAC-02 直接依接任 Prompt 執行，不再生成 Prompt，也不需第三個對話。先完成唯讀初始化；這份規程不是新功能工單，也不授權接續施工、封包或發布。
 
 倉庫：<https://github.com/HaruLerrz/belka-avatar-cam>。交接依據為 [PR #5 完工後交接留言](https://github.com/HaruLerrz/belka-avatar-cam/pull/5#issuecomment-7605662162)。
 
-**交接包固定 commit：c6c2144bbaec9360d086f773fae5bbf94a46ffd0。** 操作者提供完整 SHA 後，以該 commit 讀四份文件，並另查最新 main／PR head；未取得時不得推測 SHA 或宣稱已讀固定交接包。讀到分支檔案不等於讀到固定快照。該固定包是初次 source-only 歷史；另讀最新 PR #5 head 的同名四檔與本機候選補充，逐一記錄 ref，不把 c6 快照當成永遠最新。
+**交接包固定 commit：c6c2144bbaec9360d086f773fae5bbf94a46ffd0。** 操作者提供完整 SHA 後，以該 commit 讀四份文件，並另查最新 main／PR head；未取得時不得推測 SHA 或宣稱已讀固定交接包。讀到分支檔案不等於讀到固定快照。該固定包是初次 source-only 歷史；歷史 c6／49f 的第四檔為 BAC-02-META-PROMPT.md；目前正名為 BAC-02-PROMPT.md。另讀最新 PR #5 head 的四份目前交接檔與交付／發布補充，逐一記錄完整 ref，不把 c6 快照當成永遠最新。
 
 以下是交接編寫時的定位線索，接任須經 GitHub 實核，不把它當成永遠最新的事實：
 
@@ -31,11 +31,11 @@ Git commit、production fingerprint、已發布附件與安裝中的版本是不
 
 依序完成：
 
-1. **固定交接包**：在操作者提供的完整 commit 讀 `docs/agents/BAC-01-FINAL-HANDOFF.md`、`BAC-01-CLOSEOUT.json`、`BAC-02-BOOTSTRAP.md`、`BAC-02-META-PROMPT.md`。核對 JSON 可解析及各檔身分；缺檔或 placeholder 保留為缺口，不自行填造。
+1. **固定交接包**：在 BAC-01 提供的目前完整 commit 讀 `docs/agents/BAC-01-FINAL-HANDOFF.md`、`BAC-01-CLOSEOUT.json`、`BAC-02-BOOTSTRAP.md`、`BAC-02-PROMPT.md`。另比較初次 c6 與發布後正名前 49f 歷史；這兩個 ref 讀取舊名 `BAC-02-META-PROMPT.md`，不在舊 commit 尋找尚不存在的新檔名。核對 JSON 可解析及各檔身分；缺檔或 placeholder 保留為缺口，不自行填造。
 2. **目前遠端身分**：查 default branch 與最新 main 完整 SHA；查 PR #5 最新 base／head、Draft／open／merged 狀態、所有最新 comments；列其他未合併 PR 的號碼、用途、base／head SHA 與狀態。PR 存在不代表已派工，PR 已開不代表 BAC-02 已開始執行。另查 Release tags 指向、附件數／版本和可得 hash，不能把 tag 存在當原安裝包備份。
 3. **必讀規範**：透過 GitHub 實讀最新 main 的 `README.md`、`AGENTS.md`、`docs/product-spec.md`、`docs/architecture.md`、`DESIGN.md`、`docs/acceptance.md`；再讀 PR #5 當前 head 的 `docs/work-orders/0003-startup-footprint-release-history.md`、`docs/verification-startup-footprint.md`、`docs/evidence/startup-footprint-20261211.json`、`docs/release-retention.md`、`docs/release-recovery-inventory.md`。記錄各自 ref；main 與 PR 不一致時保留差異，不混用。
 4. **產品與交付**：實讀相關 ref 的 `docs/asset-workflow.md`、`docs/native-camera-workflow.md`、`docs/platform-setup.md`、`docs/publication-audit-report.md`，及 README 連結的目前 Windows／Mac 指南。核對兩階段圖片 AI、一般使用者 GUI、虛擬鏡頭／Webex、Mac Apple Silicon／Intel 各自狀態。以最新 manifest／Release 實物核交付身分；不因名稱相同就當同版。
-5. **驗證交叉核對**：由公開文件／JSON核對 672／672 序列測試、14 個工具 guard、tsc／build 及 24／24 hidden 啟動的來源／日期／範圍。原始證據若只在 ignored 本機且未取得授權存取，寫「文件記錄、原始 log 未讀」；不可宣稱親跑或因初始化再跑全部測試。檢查列出的檔案與固定 SHA 是否可讀、是否仍有未填欄位。
+5. **驗證交叉核對**：由公開文件／JSON核對 672／672 序列測試、14 個工具 guard、tsc／build 及 24／24 hidden 啟動的來源／日期／範圍。原始證據若只在 ignored 本機且未取得授權存取，寫「文件記錄、原始 log 未讀」；不可宣稱親跑或因初始化再跑全部測試。檢查列出的檔案與固定 SHA 是否可讀、是否仍有未填欄位；再讀 7609683223 的最新修訂，不沿用已撤回的 BAC-02 生成 Prompt 流程。
 
 ## 3. 必須保留的事實與邊界
 
@@ -60,7 +60,7 @@ Git commit、production fingerprint、已發布附件與安裝中的版本是不
 - **已核實**：GitHub 實際讀取的範圍、ref／時間，以及未讀到的來源。
 - **目前身分**：main、固定交接 commit、PR #5 base／head 與狀態、其他活躍 PR／Release。
 - **與交接差異**：只列有證據的變更；無法比較就標未知。
-- **完成與缺口**：區分已記錄測試、本人實跑、Windows／Mac／Webex／前景待驗及未發布狀態。
+- **完成與缺口**：區分已記錄測試、本人實跑、Windows／Mac／Webex／前景待驗；b6 已發布、PR #5 未合併與歷史缺失附件尚未復原的狀態。
 - **待命／下一步前提**：無新工單則明說已完成唯讀初始化，等總監／監工派工；遇缺檔、權限或身份矛盾，列具體阻塞，仍完成其餘只讀核查。
 
 不得僅複述這份交接便宣稱已掌握 repo，也不得把此回報當成使用者驗收或 BAC-01 已退出的證據。

@@ -387,5 +387,35 @@
       }
     ],
     "publication_does_not_change_realOS_status": true
+  },
+  "handoff_prompt_naming_correction": {
+    "basis": "https://github.com/HaruLerrz/belka-avatar-cam/pull/5#issuecomment-7609683223",
+    "basis_updated_utc": "2026-12-11T04:26:04Z",
+    "status": "DOCUMENTS_READY_FOR_MONITOR_REVIEW",
+    "meta_prompt_definition": "Director/monitor work order instructing BAC-01 to produce the successor Prompt.",
+    "prompt_definition": "Complete first instruction personally produced and delivered by BAC-01 for BAC-02.",
+    "current_files": [
+      "docs/agents/BAC-01-FINAL-HANDOFF.md",
+      "docs/agents/BAC-01-CLOSEOUT.json",
+      "docs/agents/BAC-02-BOOTSTRAP.md",
+      "docs/agents/BAC-02-PROMPT.md"
+    ],
+    "current_prompt_path": "docs/agents/BAC-02-PROMPT.md",
+    "historical_prompt_path": "docs/agents/BAC-02-META-PROMPT.md",
+    "preserved_historical_refs": [
+      "c6c2144bbaec9360d086f773fae5bbf94a46ffd0",
+      "49f48da82b9f5b9f85a8edd2ad6d7571ad5073df"
+    ],
+    "historical_fields_preserved": "Original handoff_commit_sha, evidence_paths, next_actions and workstreams remain dated source-only history. Use this current index and subsequent_local_candidate_delivery for later facts.",
+    "current_next_agent_action": "Paste BAC-01's complete Prompt into one new Codex chat; BAC-02 reads fixed/latest GitHub sources, reports differences and scope, then stands by.",
+    "requires_prompt_synthesis_by_BAC02": false,
+    "requires_third_chat": false,
+    "BAC02_initialization": "NOT_STARTED_IN_NEW_CHAT",
+    "direct_delivery": "Corrected full Prompt is prepared for BAC-01's final chat reply; this record does not claim successor execution.",
+    "final_commit_locator": "Use the immutable full commit links supplied by BAC-01's final delivery and PR receipt; resolve current PR5 head separately.",
+    "implementation_tests_packages_rebuilt": false,
+    "published_release_mutations": false,
+    "main_or_merge_mutations": false,
+    "review_acceptance": "PENDING_MONITOR_REVIEW"
   }
 }
