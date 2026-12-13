@@ -14,6 +14,20 @@ LICENSE_BASE=BASES['28a'][0]
 COMMON_PATCHES={'.gitattributes','package.json','HISTORICAL-REBUILD.md','tools/package.py','tools/package-bootstrap.py','tools/package-macos-bootstrap.py','tools/build-bootstrap-installer.py','tools/publication_inputs.py','tools/historical_rebuild.py','tools/test_publication_inputs.py','tools/test_historical_macos_package.py','tools/test_historical_windows_package.py','tools/licenses/Undici-MIT.txt'}
 LEGAL_94={'LICENSE','tools/light-motion/component-manifest-win32-x64.json','tools/licenses/Microsoft-DirectML-1.15.4.txt','tools/licenses/Microsoft-DirectML-1.15.4.provenance.json'}
 
+PRIVACY_PATCHES={'docs/verification-expression-profile-consistency.md'}
+REDACTION_POLICY={
+ 'path':'docs/verification-expression-profile-consistency.md',
+ 'baselineGitBlob':'9ad3345576fface32f9c7e959399bae3170ed476',
+ 'baselineSha256':'db8f9bbdacc32806b93f70ab908a612b40f741539c4117901102e58a7d021810',
+ 'oldLineBytes':292,
+ 'oldLineSha256':'b0ea87d45978fe48c2a16cce0fd4c881a4d395ad713e9b6d04f037c910a8e440',
+ 'needleBytes':40,
+ 'needleSha256':'8942cf3f0dd85b9b5096f68421a6bb04d1c7b1a8d09b53f56b683b159a63d781',
+ 'replacement':'[REDACTED_UNSAFE_HISTORICAL_SOURCE]',
+ 'resultSha256':'5cec8fabb34e6917af5dde205f12d06f6bee75653733e2064273b08f957267e7',
+}
+
+
 def _need(ok,message):
  if not ok: raise ValueError(message)
 def _git(root,args,limit=1024*1024):
@@ -23,6 +37,20 @@ def _git(root,args,limit=1024*1024):
  return r.stdout
 def _json(data): return (json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode('utf-8')
 def _sha(data): return hashlib.sha256(data).hexdigest()
+
+def _verify_historical_privacy_doc(root,base,head):
+ r=REDACTION_POLICY; path=r['path']
+ old=_git(root,['show',base+':'+path])
+ _need(_git(root,['rev-parse',base+':'+path]).decode().strip()==r['baselineGitBlob'] and _sha(old)==r['baselineSha256'],'Historical document baseline differs')
+ lines=[line for line in old.splitlines(keepends=True) if _sha(line)==r['oldLineSha256']]
+ _need(len(lines)==1 and len(lines[0])==r['oldLineBytes'],'Historical document full-line binding differs')
+ needles=[m.group() for m in re.finditer(rb'(?<![0-9a-f])[0-9a-f]{40}(?![0-9a-f])',old) if _sha(m.group())==r['needleSha256']]
+ _need(len(needles)==1 and len(needles[0])==r['needleBytes'] and lines[0].count(needles[0])==1,'Historical locator occurrence binding differs')
+ expected=old.replace(needles[0],r['replacement'].encode('ascii'))
+ _need(_sha(expected)==r['resultSha256'],'Historical exact redaction result differs')
+ actual=_git(root,['show',head+':'+path])
+ _need(actual==expected and needles[0] not in actual,'Historical document must contain only the exact bound locator redaction')
+ return {'path':path,'baselineGitBlob':r['baselineGitBlob'],'oldLineSha256':r['oldLineSha256'],'needleSha256':r['needleSha256'],'replacement':r['replacement'],'resultSha256':r['resultSha256'],'otherDocumentBytesUnchanged':True,'originalLocatorEmitted':False}
 
 def rebuild_context(root):
  root=Path(root)
@@ -41,12 +69,13 @@ def rebuild_context(root):
  _need(pkg==original,'Rebuild must preserve every historical package field/dependency except its explicit provenance object')
  _git(root,['merge-base','--is-ancestor',base,head])
  changed=_git(root,['diff','--name-only',base,head]).decode('utf-8').splitlines()
- allowed=COMMON_PATCHES|(LEGAL_94 if family=='94b' else set())
+ allowed=COMMON_PATCHES|PRIVACY_PATCHES|(LEGAL_94 if family=='94b' else set())
  _need(set(changed)<=allowed,'Unexpected functional/source changes in historical rebuild')
+ privacy=_verify_historical_privacy_doc(root,base,head)
  if family=='94b':
   for name in LEGAL_94:
    _need(_git(root,['show',head+':'+name])==_git(root,['show',LICENSE_BASE+':'+name]),'94b license-only backport differs from reviewed 28a source')
- return {'schemaVersion':1,**mark,'rebuiltSourceCommit':head,'changedSourcePaths':changed,'functionalSourcePolicy':'No apps/packages/native/schema/worker changes; root package differs only by provenance. 94b additionally takes the exact 28a license-only catalog/notice bytes.','originalBytesRecovered':False,'publicationStatus':'NOT_PUBLISHED'}
+ return {'schemaVersion':1,**mark,'historicalPrivacyCorrection':privacy,'rebuiltSourceCommit':head,'changedSourcePaths':changed,'functionalSourcePolicy':'No apps/packages/native/schema/worker changes; root package differs only by provenance. Both fixed historical families apply one hash-bound historical locator redaction; 94b additionally takes the exact 28a license-only catalog/notice bytes.','originalBytesRecovered':False,'publicationStatus':'NOT_PUBLISHED'}
 
 def git_source_zip(root):
  context=rebuild_context(root)

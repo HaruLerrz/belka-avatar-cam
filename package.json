@@ -36,10 +36,10 @@
     "schemaVersion": 1,
     "kind": "SANITIZED_REBUILD",
     "family": "28a",
-    "label": "rebuild-28a-20261211-r2",
+    "label": "rebuild-28a-20261213-r3",
     "historicalTag": "v0.1.0-dev.6-28a4942d4d10",
     "historicalFingerprint": "28a4942d4d103c75e2d677e2e33d0e11807e64706266b291482fd49c45ae7f60",
     "safeSourceRef": "0de3f21352c8affc8df88e8af580430f88f80cd1",
-    "rebuildDate": "2026-12-11"
+    "rebuildDate": "2026-12-13"
   }
 }

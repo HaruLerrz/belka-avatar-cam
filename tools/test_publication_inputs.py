@@ -27,8 +27,9 @@ def fixture(name,missing=False,special=None):
 
 class PublicationInputsTests(unittest.TestCase):
  def test_policy_matches_the_previously_approved_repack(self):
-  spec=importlib.util.spec_from_file_location('legacy_repack_policy',ROOT/'tools/repack-publication-privacy.py');legacy=importlib.util.module_from_spec(spec);spec.loader.exec_module(legacy)
-  self.assertEqual(subject.OMISSIONS,legacy.OMISSIONS);self.assertEqual(subject.TAR_SHAS,legacy.TAR_SHAS)
+  # Exact approved policy at 0de3f21352c8affc8df88e8af580430f88f80cd1; c953 does not contain the later repack CLI.
+  self.assertEqual(subject.OMISSIONS,{'pyvirtualcam-dbac4732.tar.gz': ['examples/nyancat.gif', 'examples/screencasts/latency.gif', 'examples/screencasts/simple.gif', 'examples/screencasts/video.gif'], 'libyuv-19bbedfd.tar.gz': ['unit_test/testdata/test0.jpg', 'unit_test/testdata/test1.jpg', 'unit_test/testdata/test2.jpg', 'unit_test/testdata/test3.jpg', 'unit_test/testdata/test4.jpg']})
+  self.assertEqual(subject.TAR_SHAS,{'pyvirtualcam-dbac4732.tar.gz': 'c4a706bc192a5914b0aa02761daa755ba5d72c2724b77b207c6b17a4c6609782', 'libyuv-19bbedfd.tar.gz': 'f47c7c8757ba56fcf5b20572c034f54be33e3a49c1666265e81fbba74cb704f0'})
   self.assertEqual(sum(map(len,subject.OMISSIONS.values())),9)
  def test_changed_upstream_archive_fails_before_rewrite(self):
   with self.assertRaisesRegex(ValueError,'SHA differs'):subject.tar_without_demo(b'unpinned source','pyvirtualcam-dbac4732.tar.gz')

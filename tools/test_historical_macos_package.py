@@ -28,7 +28,8 @@ class HistoricalMacPackageTests(unittest.TestCase):
   self.parent=Path(temp.name).resolve();self.assertEqual(self.parent.parent,Path(tempfile.gettempdir()).resolve())
   self.root=self.parent/'source';self.shared=self.parent/'shared';self.root.mkdir();self.shared.mkdir()
   self.stack=contextlib.ExitStack();self.addCleanup(self.stack.close)
-  app={'name':'belka-avatar-cam','version':'0.1.0-dev.6','description':'synthetic fixture','main':'dist/main.cjs','private':True}
+  self.marker={'schemaVersion': 1, 'kind': 'SANITIZED_REBUILD', 'family': '28a', 'label': 'rebuild-28a-20261213-r3', 'historicalTag': 'v0.1.0-dev.6-28a4942d4d10', 'historicalFingerprint': '28a4942d4d103c75e2d677e2e33d0e11807e64706266b291482fd49c45ae7f60', 'safeSourceRef': '0de3f21352c8affc8df88e8af580430f88f80cd1', 'rebuildDate': '2026-12-13'}
+  app={'name':'belka-avatar-cam','version':'0.1.0-dev.6','description':'synthetic fixture','main':'dist/main.cjs','private':True,'belkaHistoricalRebuild':self.marker}
   (self.root/'package.json').write_text(json.dumps(app),encoding='utf-8')
   self.identity={'schemaVersion':1,'version':app['version'],'buildHash':'f'*12,'sourceFingerprint':'f'*64,'sourceRevision':'e'*40,'productionFiles':132}
   for name in REQUIRED|MAPS:
@@ -39,7 +40,7 @@ class HistoricalMacPackageTests(unittest.TestCase):
   source=io.BytesIO()
   with zipfile.ZipFile(source,'w') as archive:archive.writestr('README.md','synthetic committed-source fixture')
   self.source=source.getvalue()
-  self.provenance={'schemaVersion':1,'kind':'SANITIZED_REBUILD','family':'28a','label':'rebuild-28a-20261211-r1','historicalTag':'v0.1.0-dev.6-28a4942d4d10','historicalFingerprint':'28a4942d4d103c75e2d677e2e33d0e11807e64706266b291482fd49c45ae7f60','safeSourceRef':'0de3f21352c8affc8df88e8af580430f88f80cd1','rebuiltSourceCommit':'e'*40,'publicationStatus':'NOT_PUBLISHED','sourceSnapshotSha256':sha(self.source),'buildIdentity':self.identity}
+  self.provenance={**self.marker,'rebuiltSourceCommit':'e'*40,'publicationStatus':'NOT_PUBLISHED','sourceSnapshotSha256':sha(self.source),'buildIdentity':self.identity}
   self.provenance_bytes=(json.dumps(self.provenance,indent=2)+'\n').encode()
   (self.root/'LICENSE').write_bytes((TOOLS.parent/'LICENSE').read_bytes().replace(b'\r\n',b'\n'))
   notice=self.root/'tools/licenses/Undici-MIT.txt';notice.parent.mkdir(parents=True);notice.write_bytes((TOOLS/'licenses/Undici-MIT.txt').read_bytes())
@@ -68,6 +69,7 @@ class HistoricalMacPackageTests(unittest.TestCase):
  def test_complete_tiny_plan_preserves_history_and_adds_exact_privacy_publication_inputs(self):
   plan=self.plan();entries={e.name:e for e in plan['entries']};resources=plan['bundle']+'Contents/Resources/';licenses=resources+'licenses/'
   self.assertEqual(entries[resources+'REBUILD-PROVENANCE.json'].data,self.provenance_bytes)
+  self.assertEqual(json.loads(entries[resources+'app/package.json'].data)['belkaHistoricalRebuild'],self.marker)
   self.provenance_call.assert_called_once_with(self.root,self.identity,source_zip=self.source)
   self.assertEqual(entries[plan['base']+'BelkaAvatarCam/SOURCE-CODE.zip'].data,self.source)
   self.assertTrue({resources+'app/dist/'+name for name in MAPS}<=set(entries))
