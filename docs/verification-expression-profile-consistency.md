@@ -93,7 +93,7 @@ parent bundle digest：`120c863a6484d49c39eb802b0bc790e4876acfb050ed9ad15e53ea02
 
 Mac 實機、Gatekeeper、OBS／相機延伸功能及 Webex 接收未在本輪執行。完整 GUI 端到端還原／資料夾搬移與所有三表情、多人自然度也不能由以上單一照片或替身測試推論。
 
-本輪原始碼提交 `8f15aedeb5e016edc99b9c10c4f064dfd3683189`，建置 `94b07fb411ad`，完整 production fingerprint `94b07fb411ad48a8709e3420f212aec172ca4165c59156c9a8de1cb6ec5f13e3`，132 個 production source 檔案。這是來源／建置身份，不是安裝或會議接收驗收。
+本輪原始碼提交 `[REDACTED_UNSAFE_HISTORICAL_SOURCE]`，建置 `94b07fb411ad`，完整 production fingerprint `94b07fb411ad48a8709e3420f212aec172ca4165c59156c9a8de1cb6ec5f13e3`，132 個 production source 檔案。這是來源／建置身份，不是安裝或會議接收驗收。
 
 Mac 即使通過離線 ZIP／Mach-O 檢查，仍只可稱候選，不能改寫成本機已驗證的 Mac 版本。
 

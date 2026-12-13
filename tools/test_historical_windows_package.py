@@ -148,5 +148,43 @@ class WindowsHistoricalPackageTests(unittest.TestCase):
             self.assertEqual(subject.invoke_verifier(Path('not-executed.exe'), Path('not-read.exe')), {'status': 'pass'})
         self.assertEqual(run.call_args.kwargs['creationflags'], getattr(subprocess, 'CREATE_NO_WINDOW', 0))
 
+
+
+class HistoricalPrivacyGateTests(unittest.TestCase):
+    """Synthetic token fixtures only; no retired private source locator is stored here."""
+    def setUp(self):
+        self.base='a'*40;self.head='b'*40;self.path='docs/synthetic-history.md'
+        self.token=b'1'*40;self.line=b'original source: '+self.token+b'\n'
+        self.old=b'# synthetic history\n'+self.line+b'end: unchanged\n'
+        self.new=self.old.replace(self.token,b'[REDACTED_UNSAFE_HISTORICAL_SOURCE]')
+        self.policy={'path':self.path,'baselineGitBlob':'c'*40,'baselineSha256':hashlib.sha256(self.old).hexdigest(),'oldLineBytes':len(self.line),'oldLineSha256':hashlib.sha256(self.line).hexdigest(),'needleBytes':40,'needleSha256':hashlib.sha256(self.token).hexdigest(),'replacement':'[REDACTED_UNSAFE_HISTORICAL_SOURCE]','resultSha256':hashlib.sha256(self.new).hexdigest()}
+        self.addCleanup(patch.stopall)
+        patch.object(historical_rebuild,'REDACTION_POLICY',self.policy).start()
+        patch.object(historical_rebuild,'_git',side_effect=self.git).start()
+    def git(self,root,args):
+        if args==['show',self.base+':'+self.path]:return self.old
+        if args==['rev-parse',self.base+':'+self.path]:return ('c'*40+'\n').encode()
+        if args==['show',self.head+':'+self.path]:return self.new
+        raise AssertionError('Unexpected fixture Git query')
+    def verify(self):return historical_rebuild._verify_historical_privacy_doc(Path('/synthetic-not-read'),self.base,self.head)
+    def test_exact_hash_bound_locator_transform_passes(self):
+        self.assertTrue(self.verify()['otherDocumentBytesUnchanged'])
+    def test_any_other_document_byte_change_is_refused(self):
+        self.new=self.new.replace(b'end: unchanged',b'end: changed')
+        with self.assertRaisesRegex(ValueError,'only the exact'):self.verify()
+    def test_missing_redaction_marker_is_refused(self):
+        self.new=self.old
+        with self.assertRaisesRegex(ValueError,'only the exact'):self.verify()
+    def test_extra_original_token_is_refused_even_with_updated_baseline_hash(self):
+        self.old+=self.token+b'\n';self.policy['baselineSha256']=hashlib.sha256(self.old).hexdigest()
+        with self.assertRaisesRegex(ValueError,'occurrence binding'):self.verify()
+    def test_missing_original_token_is_refused(self):
+        self.old=self.old.replace(self.token,b'removed');self.line=self.line.replace(self.token,b'removed')
+        self.policy.update(baselineSha256=hashlib.sha256(self.old).hexdigest(),oldLineBytes=len(self.line),oldLineSha256=hashlib.sha256(self.line).hexdigest())
+        with self.assertRaisesRegex(ValueError,'occurrence binding'):self.verify()
+    def test_wrong_complete_old_line_binding_is_refused(self):
+        self.policy['oldLineSha256']='0'*64
+        with self.assertRaisesRegex(ValueError,'full-line binding'):self.verify()
+
 if __name__ == '__main__':
     unittest.main()

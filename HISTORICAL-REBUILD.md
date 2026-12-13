@@ -9,3 +9,5 @@
 Windows 與兩個 Mac 候選須分別核對。Mac 保留歷史 OBS Camera Extension 路線，未簽章／公證；來源或候選存在不代表 Mac 啟動、Gatekeeper、鏡頭、Webex、真人照片自然度或真用戶資料驗收通過。
 
 包內 provenance 及生成收據是建置時間快照；發布結果須另有伺服器 digest／附件核對紀錄，不回寫上傳前快照。依 [正式恢復工單](https://github.com/HaruLerrz/belka-avatar-cam/pull/5#issuecomment-7612045926)，真正 binary 上傳前仍需監工審核，以及總監對具體檔案／SHA 的最終確認。本來源準備日期為 2026-12-13；候選建置及發布結果須以另存的日期化收據判讀，這份來源不授權發布。
+
+2026-12-13 r2：歷史驗證報告中單一已退役的來源定位改為 `[REDACTED_UNSAFE_HISTORICAL_SOURCE]`。該報告其他位元組保留，不以安全來源提交冒稱原包來源；helper 以固定 baseline blob、完整行／定位 token／結果的 SHA 驗證精確轉換。r1 候選因這項定位外露而退出待發布清單，仍保留作本機稽核證據。

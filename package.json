@@ -36,7 +36,7 @@
     "schemaVersion": 1,
     "kind": "SANITIZED_REBUILD",
     "family": "94b",
-    "label": "rebuild-94b-20261213-r1",
+    "label": "rebuild-94b-20261213-r2",
     "historicalTag": "v0.1.0-dev.6-94b07fb411ad",
     "historicalFingerprint": "94b07fb411ad48a8709e3420f212aec172ca4165c59156c9a8de1cb6ec5f13e3",
     "safeSourceRef": "c953ea17ecc09d0a79842f4d0f421fe5e7f83be5",
