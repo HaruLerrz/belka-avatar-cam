@@ -19,4 +19,4 @@ reader 的 exit 3 保留驗收限制，不能改稱全面隱私 PASS。小 Windo
 
 v2 的非 atomic、未驗 server CAS、timeout 先讀實況、部分結果／新 drafts／assets／tags 保留、不得自動刪除、條件補償及 28 個既有附件保留規則不變。舊 before 僅為取證 epoch，正式執行仍需 fresh server guards。connector 缺 POST／PATCH／upload、gh absent 的能力 epoch 與其他 authenticated routes `NOT_PROBED` 不變；沒有憑證／權限／前景 fallback 授權。
 
-[v3 索引](new-publication-plan-index-20261214-v3.json)固定本版及證據依賴。[完整 delta 證據 manifest](public-clean-delta-v1/manifest.json)可配套重組原始紀錄。公開文件不新增舊敏感定位或原始歷史 PR 的直接導路；必要時僅使用 `LEGACY_PR_HEAD_A`。
+[v3 索引](new-publication-plan-index-20261214-v3.json)固定本版及證據依賴。[完整 delta 證據 manifest](../delta/manifest.json)可配套重組原始紀錄。公開文件不新增舊敏感定位或原始歷史 PR 的直接導路；必要時僅使用 `LEGACY_PR_HEAD_A`。
