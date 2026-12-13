@@ -1,0 +1,84 @@
+{
+  "kind": "ROOT_RESPONSIBLE_SCOPED_FINAL_LOCAL_SAFETY_AND_PUBLICATION_DECISION",
+  "recordedUtc": "2026-12-13T19:49:17.861098+00:00",
+  "decision": "GO_SCOPED_FOR_AUTHORIZED_PUBLICATION",
+  "operativeV3Sha256": "4dc4a29ccee008510a3d094162f62428aff3b152bd47800a0a764c99e43d8cc3",
+  "authorizationComment": 7678857590,
+  "executorSha256": "77e0086dd62f3a4fd51ea4f9fa8084231487e8a6a2fa3539fef82b9465dc53fb",
+  "evidenceBindings": [
+    {
+      "file": "role104-targeted-byte-reads-20261214.json",
+      "bytes": 38392,
+      "sha256": "6b973b3463804d5d023459503fcb4ddcd63def2027b961b28e9988d57dee02b8"
+    },
+    {
+      "file": "role104-mediapipe-official-origin-20261214.json",
+      "bytes": 1896,
+      "sha256": "09bcbf5e8e2a3594a29402a694143560446a7f1af3341d6d0018ca9c61594d6e"
+    },
+    {
+      "file": "targeted-test-image-account-credential-risk-20261214-v1.json",
+      "bytes": 15602,
+      "sha256": "ec3b1e96fc58bbd60caf20a5d46dd4b017939703ac6b784b40711fc97f1b12d8"
+    },
+    {
+      "file": "sixteen-assets-fresh-identity-20261214-v2.json",
+      "bytes": 10305,
+      "sha256": "0ec6aa1c3133eb05859b7a332aa96df95381127b566b1fbc696c3f659db8ee66"
+    },
+    {
+      "file": "executor-peer-review-20261214-final.json",
+      "bytes": 3130,
+      "sha256": "ff46f58b9b60d6decd106c38dd7052e370aa49a8921b5cf43319d37b53562022"
+    },
+    {
+      "file": "latest-publication-authority-20261214.json",
+      "bytes": 1348,
+      "sha256": "c4eaaf606e8cbd25a3083672886e81922835d8ae9bac2a7be54bf5f51647c643"
+    },
+    {
+      "file": "latest-publication-authority-body-binding-20261214.json",
+      "bytes": 980,
+      "sha256": "8822a2ec289829be44b7d2cb8c1d5f4ace282e7589af08f5d7c386e405957bb8"
+    },
+    {
+      "file": "read-only-live-preflight-20261214.json",
+      "bytes": 11168,
+      "sha256": "60261cb8e70e0e815ac6813ad807a174fcb25f9cf39bf4cb51f2916338ed0aa1"
+    },
+    {
+      "file": "executor-peer-review-20261214-resume-v2.json",
+      "bytes": 2799,
+      "sha256": "e6e6b808bc11ef0fed9856bb5a0cfe65cdb36bf15ee9a583b369cc0226c6f13e"
+    },
+    {
+      "file": "role104-final-safety-disposition-20261214.json",
+      "bytes": 2469,
+      "sha256": "2ab9ea1474a8666766485e0e5382ad6061b98b30c5029bf3e9fc965329951aa8"
+    }
+  ],
+  "noConcreteMajorPrivacyBlockerFound": true,
+  "assessment": [
+    "104 repeated findings were reduced to42 exact contexts in6 complete SHA-bound members. Targeted local reading identified vendor URL paths, attribution, public test-CA metadata, protobuf/C++ descriptors, official WASM build-location and upstream contact roles; no specific user-private data or credential blocker identified.",
+    "Two MediaPipe WASM members now also bind full bytes to the official fixed npm tarball and committed integrity. Public upstream build-location strings remain present and attributed, not falsely reported absent.",
+    "Other6 test findings are synthetic generic-role inputs, no real identity/photo loaded; sharedPNG is a blank mask, icons bind vendor archives,6 receipts contain no nonempty credential field or credential-bearing URL.",
+    "Existing six full delta known-reference zero and source/raw-pin/maps checks remain valid; no equivalent whole-scan or build rerun. Final16 full SHA identities match the exact upload plan.",
+    "All necessary legal attribution and upstream sources remain. This is bounded responsible local privacy disposition, not universal all-PII/opaque/legal certification."
+  ],
+  "remainingLimits": [
+    "Opaque PE/Mach-O/WASM/models retain semantic UNKNOWN; official byte identity does not prove every possible secret absent.",
+    "External supervisor did not personally hold six candidate bytes; accepted local-evidence method and latest direct instruction apply.",
+    "Historical Git exposure and old b6/75eb source references are separate, unchanged.",
+    "Windows install/Webex, Mac signing/notarization/real devices/OBS removal, naturalness and installed footprint are not cleared by this publication."
+  ],
+  "publicationScope": "Only two exact new SANITIZED_REBUILD prereleases/tags,8assets each; verify16 server digests plus10small whole SHA and6large HEAD/4096-range; only then append exact new entries to2history bodies, preserving originals and28oldassets/main/PRdraft.",
+  "concurrency": "No known parallel Release writer in current work; fresh guards required at phases. Server CAS unverified; on drift/unknown outcome retain partial state, no blind retry or delete.",
+  "privateValuesOrRawLogsPublished": false,
+  "executionCompatibilityCorrection": {
+    "recordedUtc": "2026-12-13T19:54:49.722241+00:00",
+    "previousGateSha256": "59fa071198b3175178ec2263348b617c70c0324ac4b6be4d50ee65c5814394a0",
+    "reason": "Owned draft uses an untagged temporary download URL. Existing exact201 asset reconciled, only missing assets may be uploaded; formal published URLs remain strict.",
+    "sameSafetyDecisionAndAssetBytes": true,
+    "noDuplicateUploadOrOverwrite": true
+  }
+}

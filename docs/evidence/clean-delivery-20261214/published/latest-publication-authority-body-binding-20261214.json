@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "kind": "LATEST_OWNER_WORKORDER_BODY_BINDING",
+  "commentId": 7678857590,
+  "commentUrl": "https://github.com/HaruLerrz/belka-avatar-cam/pull/7#issuecomment-7678857590",
+  "createdAt": "2026-12-13T19:30:38Z",
+  "updatedAt": "2026-12-13T19:30:38Z",
+  "bodyBytes": 4074,
+  "bodySha256": "5e3b49158e421d34d2b44ec191838305cd07cb6f66bd9b4eafaf4c21aa546230",
+  "snapshot": {
+    "file": "authority-7678857590.snapshot.private.json",
+    "bytes": 7461,
+    "sha256": "5b36d8ef463a491044ae727789c2d27367cc0351a01a2007276eae4580f791f9"
+  },
+  "operativePlanSha256": "4dc4a29ccee008510a3d094162f62428aff3b152bd47800a0a764c99e43d8cc3",
+  "priorExternalBytesTransferAndRepeatApprovalWait": "SUPERSEDED_BY_LATEST_EXPLICIT_USER_INSTRUCTION",
+  "privacySafetyCondition": "NOT_WAIVED; no concrete major privacy blocker may remain",
+  "localSafetyDispositionRequiredFromRoot": true,
+  "originalV3BytesAndHistoricalGateRecordsUnmodified": true,
+  "cloudMutation": false
+}

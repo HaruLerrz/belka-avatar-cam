@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "kind": "FIXED_OFFICIAL_NPM_TARBALL_AND_TWO_WASM_ORIGIN_BINDING",
+  "startedUtc": "2026-12-13T19:42:17.155587+00:00",
+  "finishedUtc": "2026-12-13T19:42:20.969469+00:00",
+  "package": "@mediapipe/tasks-vision",
+  "version": "0.10.21",
+  "registryHost": "registry.npmjs.org",
+  "metadataGetStatus": 200,
+  "tarballGetStatus": 200,
+  "metadataBytes": 1726,
+  "metadataSha256": "0532a86edf8d33b583dbe18488d7df716eeafb27d8c72d7f3c63f79d7023c7bd",
+  "tarballBytes": 6164925,
+  "tarballSha256": "343736570f433c0100ffc360dbe70f09cc502a5fc573f5cd95954692edc9cfde",
+  "registryAndCommittedLockIntegrityMatch": true,
+  "wholeTarballSha512MatchesBothIntegrityDeclarations": true,
+  "sourceLock": {
+    "sourceRoot": "538e6ccb566bd14415f6f7f5badf49bab6d0a116",
+    "rawSha256": "89f517cd07419051ee3e9761d63c73fc14a35f5c5302cf28fb22eea931a48ab0",
+    "packageVersion": "0.10.21"
+  },
+  "bindings": [
+    {
+      "archiveMember": "package/wasm/vision_wasm_internal.wasm",
+      "bytes": 9574032,
+      "sha256": "f00ec4731faa23b3e714d00e88d4d10e2df5c0a427d3a2b4ae6e3526fdd14ef7",
+      "exactFreshNewCandidateMember": "ROLE104_OBJECT_02",
+      "exactBytesAndSizeMatch": true
+    },
+    {
+      "archiveMember": "package/wasm/vision_wasm_nosimd_internal.wasm",
+      "bytes": 9448638,
+      "sha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4",
+      "exactFreshNewCandidateMember": "ROLE104_OBJECT_03",
+      "exactBytesAndSizeMatch": true
+    }
+  ],
+  "scope": "Fixed version metadata and exactly one official tarball read. Complete tarball integrity and two full WASM member SHA were checked. No npm install, dependency mutation, product execution, private data upload or general privacy assertion.",
+  "dependenciesInstalledOrModified": false,
+  "productExecuted": false,
+  "privateDataTransmitted": false,
+  "rawVendorMetadataOrTarballPublished": false
+}

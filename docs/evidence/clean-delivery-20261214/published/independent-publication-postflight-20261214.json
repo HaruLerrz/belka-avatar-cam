@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_CONNECTOR_ACTUAL_PUBLICATION_POSTFLIGHT",
+  "observedAtUTC": "2026-12-13T20:08:11.747Z",
+  "status": "PASS",
+  "operativeV3Sha256": "4dc4a29ccee008510a3d094162f62428aff3b152bd47800a0a764c99e43d8cc3",
+  "exactAssetManifestSha256": "e0e940979e017fe7781085d8057e9d41c73b278f2427c30894037d720305f0b4",
+  "channel": "GitHub connector actual GET; no credential/local auth route used",
+  "successfulMetadataGets": 32,
+  "newReleases": [
+    {
+      "id": 480751069,
+      "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-sanitized-rebuild-28a-20261214-r5-547ac3e63e51",
+      "tag": "v0.1.0-dev.6-sanitized-rebuild-28a-20261214-r5-547ac3e63e51",
+      "sourceTagTargetExact": true,
+      "publishedPrerelease": true,
+      "exactFrozenNameAndBody": true,
+      "bodySha256": "e2f888ada6b9b88a96032ae7488a0c927a3ac4073b065a2139bd380a635a1111",
+      "assetCount": 8,
+      "individualAssetGetsMatched": 8,
+      "assetIdSha256Pairs": [
+        [
+          876155329,
+          "aa9a342c8b8d3e62f8a999c8acd5aebb6575695f1f1f0001ade5ccd3c8e8180f"
+        ],
+        [
+          876152334,
+          "2cb6dece09339eb9d77e696e4e86dea2a0ec2645d43553286301e643fc989656"
+        ],
+        [
+          876158227,
+          "e7a5a91957858c61196148c8dae3c0a05a4f5bc24a104fbd6b6f8aef28404832"
+        ],
+        [
+          876155420,
+          "79f06565d719e56a2ab0afaf28b41bb720a3d0c2cbbb811f4398de3145bda4da"
+        ],
+        [
+          876158570,
+          "ce28dd1d72834dd688fa1682b019249608ef2126c43be221277b32b6824666b1"
+        ],
+        [
+          876158324,
+          "aa24cff2712ac13dd77eac0d7b874a84df58ce065337f5a57aa8599d1a74777f"
+        ],
+        [
+          876133198,
+          "3c19152a079b8c418d159acff4ada6cc813392586545ccb7b423bd1545bf1250"
+        ],
+        [
+          876152253,
+          "395f3a757078fafc1c3738afe9e67604879f3a5eca049047fef784dc0c410076"
+        ]
+      ]
+    },
+    {
+      "id": 480751112,
+      "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-sanitized-rebuild-94b-20261214-r4-89bf63e37230",
+      "tag": "v0.1.0-dev.6-sanitized-rebuild-94b-20261214-r4-89bf63e37230",
+      "sourceTagTargetExact": true,
+      "publishedPrerelease": true,
+      "exactFrozenNameAndBody": true,
+      "bodySha256": "131e78606990fead26b238ba482fab794e94bbaa2474414e8418e9a1f6595542",
+      "assetCount": 8,
+      "individualAssetGetsMatched": 8,
+      "assetIdSha256Pairs": [
+        [
+          876165374,
+          "f5d0ff6ad93f1d4785d344b02f1f44d386e0776d5e3038b17d06a888eb910272"
+        ],
+        [
+          876162505,
+          "9d82e2fbe7a05300927047078cbf73df6d045b69b969b38b435e5b395b38c46c"
+        ],
+        [
+          876168159,
+          "d984c90b8902d33fd87f2b7d5ca2e076716acef9796c3541dfa13ee0ba1ccbf6"
+        ],
+        [
+          876165490,
+          "141b6c893b2250a1b1000755500c7e98e05db3cc45f538cd30950e8d2b136f53"
+        ],
+        [
+          876168548,
+          "84f7f381144f778dda312c4f4cf4ca233b335514864eaa3acf10b284019a3f0d"
+        ],
+        [
+          876168284,
+          "cad49a715571c68e62958da0552ca9359cf4a41e9cc3b86fe2c223bb6d216c7e"
+        ],
+        [
+          876158713,
+          "d8ad6bb4f47a7e1a8ea508bb888d5543e39002a1e0c47d57ee87c2c7fb658488"
+        ],
+        [
+          876162401,
+          "0cc50414a8a256ff89afa82369a30951d045ccc3d55ad056cf55456e073e08fc"
+        ]
+      ]
+    }
+  ],
+  "historicalEntries": [
+    {
+      "releaseId": 474580723,
+      "exactFrozenAfterBody": true,
+      "afterBodySha256": "acc89fc954ed09567a564934910308804cb9f73f2af35851e07fc609cef0629c",
+      "originalPrefixAndPlannedEntry": true,
+      "oldTagTargetFlagsAndZeroAssetsPreserved": true,
+      "tagTargetIdentifierSha256": "22407d2b131afbe8449d2fc1f700a56dfdc9f6f2b0863a91e2ea5cc7a28f978f"
+    },
+    {
+      "releaseId": 473385866,
+      "exactFrozenAfterBody": true,
+      "afterBodySha256": "484dbddbfa374be29227f7eace84bea95aadb6b25b5bf186ffd08952e08c3d48",
+      "originalPrefixAndPlannedEntry": true,
+      "oldTagTargetFlagsAndZeroAssetsPreserved": true,
+      "tagTargetIdentifierSha256": "8fc9f6bad403ae8a070e4a4af73c7de4c3d8c22cf559c842948c6b3b7b763c5e"
+    }
+  ],
+  "protectedExistingReleases": [
+    {
+      "id": 477626135,
+      "assetCount": 14,
+      "idsNamesBytesDigestsStatesBodyNameTargetFlagsAndTagUnchanged": true
+    },
+    {
+      "id": 474699740,
+      "assetCount": 14,
+      "idsNamesBytesDigestsStatesBodyNameTargetFlagsAndTagUnchanged": true
+    }
+  ],
+  "newAssetDigestsMatched": 16,
+  "protectedAssetsUnchanged": 28,
+  "mainUnchanged": true,
+  "pullRequests": [
+    {
+      "number": 5,
+      "openDraftUnmerged": true
+    },
+    {
+      "number": 6,
+      "openDraftUnmerged": true
+    },
+    {
+      "number": 7,
+      "openDraftUnmerged": true
+    }
+  ],
+  "comparisonMethod": "Exact actual JSON identities/text compared to frozen v3 proposed payloads and private retained before snapshots; hashes describe the exactly equal frozen UTF-8 content. Legacy tag original values/targets/bodies omitted.",
+  "scope": "Metadata/digests only; root's ten full-small SHA downloads and six main HEAD/4KiB Range remain separate. No binary download, cloud write or universal privacy/history-erasure claim.",
+  "binaryDownloads": 0,
+  "cloudMutations": false
+}

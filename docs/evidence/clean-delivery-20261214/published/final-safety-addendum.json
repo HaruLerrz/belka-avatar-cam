@@ -1,0 +1,13 @@
+{
+  "kind": "FINAL_ROLE104_DISPOSITION_ADDED_WITHOUT_MUTATING_ORIGINAL_GATE",
+  "gateSha256": "59fa071198b3175178ec2263348b617c70c0324ac4b6be4d50ee65c5814394a0",
+  "report": {
+    "file": "role104-final-safety-disposition-20261214.json",
+    "bytes": 2469,
+    "sha256": "2ab9ea1474a8666766485e0e5382ad6061b98b30c5029bf3e9fc965329951aa8"
+  },
+  "additionalExplicitLimit": "Two Windows program-identifier-boundary interpretations retain medium confidence. Complete member identity binds official Electron; no concrete private-account evidence.",
+  "decisionUnchanged": "GO_SCOPED_FOR_AUTHORIZED_PUBLICATION",
+  "candidateBytesChanged": false,
+  "repeatedScan": false
+}
