@@ -1,0 +1,47 @@
+# Runtime worker receipts bind exact source bytes across Windows/Mac checkouts.
+tools/offline-neutral-motion/*.py text eol=lf
+# This pinned Windows artifact manifest is also hashed inside the runtime receipt.
+tools/motion-runtime-artifacts.json -text -eol
+
+# Bootstrap integrity pins must survive a Windows/macOS Git checkout.
+tools/runtime-bootstrap/*.py text eol=lf
+tools/runtime-bootstrap/runtime-manifest-*.json text eol=lf
+tools/runtime-bootstrap/assets/** -text
+
+# App-bound speaking addon integrity pins must remain byte-identical.
+tools/speaking-motion/*.py text eol=lf
+
+# Mac camera helper source pins are shared by the installer and isolated runner.
+helpers/virtualcam/virtualcam_helper.py text eol=lf
+helpers/virtualcam/frame_protocol.py text eol=lf
+tools/runtime-bootstrap/mac-assets/** -text
+
+# App-bound lightweight renderer and catalog must preserve their pinned bytes.
+tools/light-motion/*.py text eol=lf
+tools/light-motion/component-manifest-*.json text eol=lf
+
+# App-bound motion code and tiny generic expression templates use exact byte pins.
+tools/native-motion/*.py text eol=lf
+tools/native-motion/*.json text eol=lf
+
+# Distribution license/catalog pins must survive Windows/macOS checkouts.
+LICENSE text eol=lf
+tools/licenses/*.txt text eol=lf
+tools/licenses/*.provenance.json text eol=lf
+# Preserve the unabridged upstream EULA, including its two original trailing spaces.
+tools/licenses/Microsoft-DirectML-1.15.4.txt whitespace=-blank-at-eol
+
+# Preserve the historical Windows installer byte pin; source text is unchanged.
+tools/runtime-bootstrap/installer.py -text -eol
+
+# Preserve the original Windows runtime manifest identity across checkouts.
+tools/runtime-bootstrap/runtime-manifest-win32-x64.json -text -eol
+
+# Clean snapshot source-policy and helper byte pins.
+.gitattributes text eol=lf
+SOURCE-POLICY.json -text
+HISTORICAL-REBUILD.md text eol=lf
+SOURCE-CONTENTS.md text eol=lf
+README.md text eol=lf
+tools/historical_rebuild.py text eol=lf
+tools/test_clean_source_helper.py text eol=lf
