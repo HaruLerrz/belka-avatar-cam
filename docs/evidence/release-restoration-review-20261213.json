@@ -1,0 +1,3245 @@
+{
+  "schemaVersion": 1,
+  "kind": "BAC02_HISTORICAL_RESTORATION_REVIEW_DELIVERY",
+  "recordedUtc": "2026-12-13T06:08:01.864111+00:00",
+  "status": "LOCAL_CANDIDATES_SCOPED_STATIC_REVIEW_COMPLETE_PENDING_SUPERVISOR_AND_DIRECTOR",
+  "publicationStatus": "NOT_PUBLISHED",
+  "originalBytesRecovered": false,
+  "originalSixClassifications": "REBUILD_REQUIRED; historical receipt hashes are not hashes recomputed from recovered originals",
+  "sourceBranches": {
+    "schemaVersion": 1,
+    "kind": "REPAIRED_SOURCE_REVIEW_BRANCHES_READBACK",
+    "refs": [
+      {
+        "ref": "0b8608574b062692712026ac70f4ac015bc6863a",
+        "gitBlob": "27ab6f6d9d51e6681141078738bae186bfc48a80",
+        "marker": {
+          "schemaVersion": 1,
+          "kind": "SANITIZED_REBUILD",
+          "family": "28a",
+          "label": "rebuild-28a-20261213-r3",
+          "historicalTag": "v0.1.0-dev.6-28a4942d4d10",
+          "historicalFingerprint": "28a4942d4d103c75e2d677e2e33d0e11807e64706266b291482fd49c45ae7f60",
+          "safeSourceRef": "0de3f21352c8affc8df88e8af580430f88f80cd1",
+          "rebuildDate": "2026-12-13"
+        },
+        "url": "https://github.com/HaruLerrz/belka-avatar-cam/blob/0b8608574b062692712026ac70f4ac015bc6863a/package.json",
+        "redactedDocument": {
+          "path": "docs/verification-expression-profile-consistency.md",
+          "gitBlob": "22280724da17ce0be9d168ea4b00aa05c1067b4b",
+          "redactionMarkerSeen": true,
+          "url": "https://github.com/HaruLerrz/belka-avatar-cam/blob/0b8608574b062692712026ac70f4ac015bc6863a/docs/verification-expression-profile-consistency.md"
+        }
+      },
+      {
+        "ref": "883c140d353195831a94237875f338ff76aaeb1c",
+        "gitBlob": "f09c4568c56c53e132093ba57da4fc567cb6245a",
+        "marker": {
+          "schemaVersion": 1,
+          "kind": "SANITIZED_REBUILD",
+          "family": "94b",
+          "label": "rebuild-94b-20261213-r2",
+          "historicalTag": "v0.1.0-dev.6-94b07fb411ad",
+          "historicalFingerprint": "94b07fb411ad48a8709e3420f212aec172ca4165c59156c9a8de1cb6ec5f13e3",
+          "safeSourceRef": "c953ea17ecc09d0a79842f4d0f421fe5e7f83be5",
+          "rebuildDate": "2026-12-13"
+        },
+        "url": "https://github.com/HaruLerrz/belka-avatar-cam/blob/883c140d353195831a94237875f338ff76aaeb1c/package.json",
+        "redactedDocument": {
+          "path": "docs/verification-expression-profile-consistency.md",
+          "gitBlob": "22280724da17ce0be9d168ea4b00aa05c1067b4b",
+          "redactionMarkerSeen": true,
+          "url": "https://github.com/HaruLerrz/belka-avatar-cam/blob/883c140d353195831a94237875f338ff76aaeb1c/docs/verification-expression-profile-consistency.md"
+        }
+      }
+    ],
+    "method": "Fast-forward existing source review branches, then GitHub fetch_file at both full new SHA for package.json and exact repaired document lines. No force-push, tag/main changes or binary upload.",
+    "earlierSourceSnapshot": "source-branches-readback-20261213.json remains unchanged; old candidate sources are rejected for binary publication.",
+    "publicationStatus": "NO_BINARY_PUBLISHED"
+  },
+  "initialSourceReviewBranchesBeforeKnownLocatorGate": {
+    "schemaVersion": 1,
+    "kind": "source-only-review-branches-readback",
+    "refs": [
+      {
+        "ref": "802df7c5873b3b70c3d38d93cfec0aea3646ac28",
+        "gitBlob": "3d5990442046c56cdea59ea675a90f1cb2282849",
+        "marker": {
+          "schemaVersion": 1,
+          "kind": "SANITIZED_REBUILD",
+          "family": "28a",
+          "label": "rebuild-28a-20261211-r2",
+          "historicalTag": "v0.1.0-dev.6-28a4942d4d10",
+          "historicalFingerprint": "28a4942d4d103c75e2d677e2e33d0e11807e64706266b291482fd49c45ae7f60",
+          "safeSourceRef": "0de3f21352c8affc8df88e8af580430f88f80cd1",
+          "rebuildDate": "2026-12-11"
+        },
+        "url": "https://github.com/HaruLerrz/belka-avatar-cam/blob/802df7c5873b3b70c3d38d93cfec0aea3646ac28/package.json"
+      },
+      {
+        "ref": "0127ed28f47fb50d9e67b689956cdfa826b8f614",
+        "gitBlob": "af186821420c42b2ab049e858e8edb57353f8a2a",
+        "marker": {
+          "schemaVersion": 1,
+          "kind": "SANITIZED_REBUILD",
+          "family": "94b",
+          "label": "rebuild-94b-20261213-r1",
+          "historicalTag": "v0.1.0-dev.6-94b07fb411ad",
+          "historicalFingerprint": "94b07fb411ad48a8709e3420f212aec172ca4165c59156c9a8de1cb6ec5f13e3",
+          "safeSourceRef": "c953ea17ecc09d0a79842f4d0f421fe5e7f83be5",
+          "rebuildDate": "2026-12-13"
+        },
+        "url": "https://github.com/HaruLerrz/belka-avatar-cam/blob/0127ed28f47fb50d9e67b689956cdfa826b8f614/package.json"
+      }
+    ],
+    "method": "Atomic push of the two exact source commits, then GitHub fetch_file package.json at full SHA; no binary/tag/main push.",
+    "workflowCheck": {
+      "path": ".github/workflows/macos-native-compile-check.yml",
+      "readAt": "802df7c5873b3b70c3d38d93cfec0aea3646ac28",
+      "trigger": "workflow_dispatch only",
+      "jobIf": "false",
+      "pushTrigger": false
+    },
+    "publicationStatus": "NOT_PUBLISHED"
+  },
+  "githubResumeSnapshot": {
+    "schemaVersion": 1,
+    "kind": "BAC02_BACKGROUND_RESUME_SNAPSHOT",
+    "observedUtc": "2026-12-13 05:05:36 UTC",
+    "status": "RESUMED_BY_USER_BACKGROUND_ONLY",
+    "authorization": "User 2026-12-13: 望續處理 謝. Existing foreground denial and publication gates remain.",
+    "main": "2f41154ab6d99ead61cae034cde3b73b7abb8cbb",
+    "prs": [
+      {
+        "number": 5,
+        "base": "main",
+        "baseSha": "2f41154ab6d99ead61cae034cde3b73b7abb8cbb",
+        "head": "perf/startup-footprint-and-release-history",
+        "headSha": "dc591759bca913939f1366057ed60a0536327047",
+        "draft": true,
+        "state": "open",
+        "merged": false
+      },
+      {
+        "number": 6,
+        "base": "perf/startup-footprint-and-release-history",
+        "baseSha": "dc591759bca913939f1366057ed60a0536327047",
+        "head": "codex/bac02-first-version",
+        "headSha": "456b777cf204a94d8d47924dd2f3f96eafc27e44",
+        "draft": true,
+        "state": "open",
+        "merged": false
+      },
+      {
+        "number": 7,
+        "base": "perf/startup-footprint-and-release-history",
+        "baseSha": "dc591759bca913939f1366057ed60a0536327047",
+        "head": "codex/bac02-release-restoration",
+        "headSha": "a9ee21f0b9ee88b3b5c7cc685f8560ede7bbec47",
+        "draft": true,
+        "state": "open",
+        "merged": false
+      }
+    ],
+    "tags": [
+      {
+        "ref": "refs/tags/v0.1.0-dev.6-28a4942d4d10",
+        "node_id": "REF_kwDOWGirSdoAI3JlZnMvdGFncy92MC4xLjAtZGV2LjYtMjhhNDk0MmQ0ZDEw",
+        "url": "https://api.github.com/repos/HaruLerrz/belka-avatar-cam/git/refs/tags/v0.1.0-dev.6-28a4942d4d10",
+        "object": {
+          "sha": "0de3f21352c8affc8df88e8af580430f88f80cd1",
+          "type": "commit",
+          "url": "https://api.github.com/repos/HaruLerrz/belka-avatar-cam/git/commits/0de3f21352c8affc8df88e8af580430f88f80cd1"
+        }
+      },
+      {
+        "ref": "refs/tags/v0.1.0-dev.6-94b07fb411ad",
+        "node_id": "REF_kwDOWGirSdoAI3JlZnMvdGFncy92MC4xLjAtZGV2LjYtOTRiMDdmYjQxMWFk",
+        "url": "https://api.github.com/repos/HaruLerrz/belka-avatar-cam/git/refs/tags/v0.1.0-dev.6-94b07fb411ad",
+        "object": {
+          "sha": "c953ea17ecc09d0a79842f4d0f421fe5e7f83be5",
+          "type": "commit",
+          "url": "https://api.github.com/repos/HaruLerrz/belka-avatar-cam/git/commits/c953ea17ecc09d0a79842f4d0f421fe5e7f83be5"
+        }
+      }
+    ],
+    "releases": [
+      {
+        "id": 477626135,
+        "tag": "v0.1.0-dev.6-b6e7b2a5ead7",
+        "updatedAt": "2026-12-11T03:23:09Z",
+        "publishedAt": "2026-12-11T03:23:09Z",
+        "body": "讓已準備好的人物更快進入可操作介面：本版先顯示主畫面，再於背景還原人物、檢查製作元件。載入失敗可重試或略過改選；完整性驗證與預覽備妥前，仍不開放鏡頭輸出。\n\n這是 **開發預覽版**。請只下載自己的平台，不必取得全部附件。\n\n| 平台 | 應選檔案 | 下載大小 |\n| --- | --- | ---: |\n| Windows 11 x64 | [下載 Windows 安裝包](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-win32-x64-Setup.exe) | 198.9 MB |\n| Mac Apple Silicon／arm64 | [下載 Mac Apple Silicon 候選包](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Apple-arm64-candidate.zip) | 158.4 MB |\n| Mac Intel／x64 | [下載 Mac Intel 候選包](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Intel-x64-candidate.zip) | 162.8 MB |\n\nWindows 首次選用輕量製作、尚未安裝元件時，另取 [下載 Windows Light 元件](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip)（381.8 MB），由程式介面引導安裝，不用自行解壓。Mac 不使用這份 Light 包。日常播放可沿用已準備的人物；額外模型／運算元件的容量與時間另依畫面確認。\n\n從自己的照片開始，依兩階段圖片 AI 指引確認完整場景，再匯入透明人物與無人房間；不必手改 JSON 或組裝 runtime。說話由按鍵手動切換，尚未與聲音同步。\n\n- [Windows 使用指南](https://github.com/HaruLerrz/belka-avatar-cam/blob/e53515ed04f76e8a90d40cb88095c458fdb55a45/docs/windows-dev6-guide.zh-TW.md)\n- [Mac 候選指南](https://github.com/HaruLerrz/belka-avatar-cam/blob/e53515ed04f76e8a90d40cb88095c458fdb55a45/docs/mac-candidate-guide.zh-TW.md)\n\n請保留這些驗證界線：\n\n- 三平台包完成結構、完整性及限定靜態檢查；本批 **Windows 實際安裝／可見操作、Mac 真機／Gatekeeper、虛擬鏡頭與 Webex 均未重新驗收**。\n- Mac 包未經專案簽章／公證，仍是待真機測試的候選；不能把下載可得視為 Mac 已驗收。Windows 包亦未經專案簽章。\n- 啟動比較來自同一 Windows 裝置、公開來源綁定的隱藏測試；不是所有機型的速度保證，也沒有將 239 MiB 的 Electron EXE 瘦身。\n- 靜態結論附三個精確 EOL 註記：Microsoft Windows Camera、CppWinRT、WIL 的 MIT notice 僅由 LF 轉成 CRLF，全文與條款／版本不變；**不是全部 notice 原始 bytes 相同**。這不等同全面安全、法律或實機保證。\n\n包內 app source：`e53515ed04f76e8a90d40cb88095c458fdb55a45`；建置短碼 `b6e7b2a5ead7`。本 tag 指向這個包來源，不指向後續文件提交。完整 hash 見附件 `SHA256SUMS.txt` 與各平台收據；`delivery.json` 是上傳前固定的交付清單，實際發布狀態以此 Release 頁面為準。\n\n此版使用獨立 tag；既有 Release、tag 與現存附件保留，不因本次上傳退役舊版。GitHub 的「Source code ZIP」是原始碼，無法當成安裝程式。\n",
+        "assets": [
+          {
+            "id": 863509614,
+            "name": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Apple-arm64-candidate.receipt.json",
+            "bytes": 116548,
+            "digest": "sha256:185d8415b0d311f430c8a6db7def7822f3d20685de58eb3e441eb69e23cbbf85",
+            "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Apple-arm64-candidate.receipt.json"
+          },
+          {
+            "id": 863502059,
+            "name": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Apple-arm64-candidate.zip",
+            "bytes": 158388930,
+            "digest": "sha256:88b5935c387189fcdc3b81f8524d72f1f6504dea187950587c26ada7578e5c71",
+            "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Apple-arm64-candidate.zip"
+          },
+          {
+            "id": 863509755,
+            "name": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Intel-x64-candidate.receipt.json",
+            "bytes": 115701,
+            "digest": "sha256:e30c0d6e0a392a73ef67c715bb2c0639c65b77c48b69c9abfc4a6cea92d8e781",
+            "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Intel-x64-candidate.receipt.json"
+          },
+          {
+            "id": 863503652,
+            "name": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Intel-x64-candidate.zip",
+            "bytes": 162844580,
+            "digest": "sha256:aadeb6e35441d1c3f1267e05efe84b372458239e2f26dd31b04647a14c270b15",
+            "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Intel-x64-candidate.zip"
+          },
+          {
+            "id": 863500520,
+            "name": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-win32-x64-Setup.exe",
+            "bytes": 198855274,
+            "digest": "sha256:346298a6fc32313edf89a219c85019440d8ff37b7b25cafe6b2064094d9e1ea1",
+            "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-win32-x64-Setup.exe"
+          },
+          {
+            "id": 863509891,
+            "name": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-win32-x64-Setup.exe.sha256",
+            "bytes": 128,
+            "digest": "sha256:0b020ba325ba09423a5ec458be0e4950f4ddadfc74983f91678dd30fa3acffac",
+            "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-win32-x64-Setup.exe.sha256"
+          },
+          {
+            "id": 863509982,
+            "name": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-win32-x64-Setup.receipt.json",
+            "bytes": 2408,
+            "digest": "sha256:4d4c57c5dcc094c2f937dda28a6c601e148a3fb897d58d5f4e5b1e7bbc9d05bc",
+            "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-win32-x64-Setup.receipt.json"
+          },
+          {
+            "id": 863504971,
+            "name": "Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip",
+            "bytes": 381796438,
+            "digest": "sha256:2e381d5d48ad5b130e67241495254779e8bffc8e9674cb09e327f619825aa2db",
+            "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip"
+          },
+          {
+            "id": 863510060,
+            "name": "Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip.evidence.json",
+            "bytes": 1756,
+            "digest": "sha256:ba01e191ff1a4a66c7647c4160b86142a57228ebad6fa6e3c24d06a22923f0c3",
+            "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip.evidence.json"
+          },
+          {
+            "id": 863510182,
+            "name": "Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip.sha256",
+            "bytes": 113,
+            "digest": "sha256:e9bde9cf3809052fe40e93bfe6ae3fe359732218278065d37299b975af7b034b",
+            "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip.sha256"
+          },
+          {
+            "id": 863510295,
+            "name": "CHOOSE-PLATFORM-zh-TW.txt",
+            "bytes": 715,
+            "digest": "sha256:84c5ac34f454f15e9adf4c933d701d2fcfe87d42fe328c4a5e833ae623c3184e",
+            "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/CHOOSE-PLATFORM-zh-TW.txt"
+          },
+          {
+            "id": 863510423,
+            "name": "delivery.json",
+            "bytes": 7381,
+            "digest": "sha256:900a54c825a052de171e7b4dcfd952bcbdfea847d8de72d48215d716ad4e566b",
+            "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/delivery.json"
+          },
+          {
+            "id": 863510511,
+            "name": "SHA256SUMS.txt",
+            "bytes": 519,
+            "digest": "sha256:fca584127efa96198137ddc16b4581b9afa31601c961ceb5749341865fcf40b5",
+            "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/SHA256SUMS.txt"
+          },
+          {
+            "id": 863510651,
+            "name": "START-HERE-zh-TW.txt",
+            "bytes": 3252,
+            "digest": "sha256:ad79f339e0e2070b14f48d0a7f4185ef2f2276d516cc9346dbb2274ac91851fa",
+            "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-b6e7b2a5ead7/START-HERE-zh-TW.txt"
+          }
+        ]
+      },
+      {
+        "id": 474699740,
+        "tag": "v0.1.0-dev.6-75eb2d3e1ba6",
+        "updatedAt": "2026-12-09T05:09:15Z",
+        "publishedAt": "2026-12-09T05:09:15Z",
+        "body": "# Belka Avatar Cam 0.1.0-dev.6 · 75eb2d3e1ba6\n\n從照片製作可操控的人物動態，輸出為會議軟體可選用的鏡頭。這是開發預覽版；請先閱讀平台限制，再選擇下載。\n\n| 平台 | 主程式 | 下載大小 |\n| --- | --- | --- |\n| Windows 11 x64 | [Setup](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-75eb2d3e1ba6/belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-win32-x64-Setup.exe) | 198.7 MB |\n| Mac Apple Silicon | [arm64 候選](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-75eb2d3e1ba6/belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-macOS-Apple-arm64-candidate.zip) | 158.2 MB |\n| Mac Intel | [x64 候選](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-75eb2d3e1ba6/belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-macOS-Intel-x64-candidate.zip) | 162.7 MB |\n\n只需下載自己的平台。三份主程式各小於 200 MB；Windows 輕量模式另有 [Light 元件 ZIP](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-75eb2d3e1ba6/Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip)，約 381.8 MB，首次或程式要求時再取得。Mac 使用自己的 CPU 製作元件與官方 OBS Camera Extension，不使用 Windows Light 包。\n\n## 第一次使用\n\n1. 安裝並選擇自己的照片，依介面複製指令與儲存參考圖，交給你使用的影像 AI，先取得並確認完整場景。\n2. 再從同一張完整場景拆出真正透明的人物與無人房間，兩張結果一起匯入。完整場景、人物、房間共三張，不用編輯 JSON。\n3. 備妥本機元件、製作人物，確認預覽與取景後開始輸出。已完成的人物可重用。\n\n說話嘴型為手動切換，沒有即時聲音同步。程式不開啟實體攝影機或麥克風；聲音沿用會議軟體原本的設定。程式不自動上傳照片、不訓練你的照片。本機製作不需付費 API；外部影像 AI 費用依你使用的服務方案。\n\n[開始使用](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-75eb2d3e1ba6/START-HERE-zh-TW.txt) · [Windows 指南](https://github.com/HaruLerrz/belka-avatar-cam/blob/main/docs/windows-dev6-guide.zh-TW.md) · [Mac 指南](https://github.com/HaruLerrz/belka-avatar-cam/blob/main/docs/mac-candidate-guide.zh-TW.md)\n\n## 已驗證範圍與限制\n\n- 本輪完成程式建置、來源身分與安裝包靜態核對；新版 Windows 安裝、人物製作及 Webex 端到端驗證尚未執行。\n- Mac 仍為候選：未由專案簽章或公證，尚未完成真機、CPU 製作、Gatekeeper 與會議接收驗證。首次需依指南準備官方 OBS Camera Extension；不需學習 OBS 場景設定。\n- 安全／授權結論為 GO_WITH_NOTES，範圍限已核對的靜態隱私與指定授權／散布項目，不代表完整第一版驗收。舊 GitHub PR／SHA 物件仍可讀，不能宣稱歷史資料已完全清除；詳見[稽核報告](https://github.com/HaruLerrz/belka-avatar-cam/blob/main/docs/publication-audit-report.md)。\n- 原創程式採 MIT；第三方程式、模型與二進位元件遵守各自條款。\n\n可用附件中的 SHA256SUMS.txt 核對四份程式／元件包；收據與 Light evidence 記錄各自的核對範圍。GitHub 自動產生的 Source code 附件供開發使用，不能當安裝包。\n\n封裝來源：54f2d72ce0dd0ee5256737694edfcd6083d659e5；build：75eb2d3e1ba6。\n",
+        "assets": [
+          {
+            "id": 853780841,
+            "name": "belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-macOS-Apple-arm64-candidate.receipt.json",
+            "bytes": 261348,
+            "digest": "sha256:c38427688b12f4e9922d0a493c71f6779837cb34bfdee821f7913658dbc33659",
+            "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-75eb2d3e1ba6/belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-macOS-Apple-arm64-candidate.receipt.json"
+          },
+          {
+            "id": 853783234,
+            "name": "belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-macOS-Apple-arm64-candidate.zip",
+            "bytes": 158235346,
+            "digest": "sha256:55cbfe5c03caa02aff4acc56faa484204f82d21ca5d1b93a01ea5eba6770f170",
+            "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-75eb2d3e1ba6/belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-macOS-Apple-arm64-candidate.zip"
+          },
+          {
+            "id": 853780912,
+            "name": "belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-macOS-Intel-x64-candidate.receipt.json",
+            "bytes": 260530,
+            "digest": "sha256:8d5d15766cb677167834f3aa9488f73a64505696e9c61ed7cdf78b0e617cadc6",
+            "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-75eb2d3e1ba6/belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-macOS-Intel-x64-candidate.receipt.json"
+          },
+          {
+            "id": 853785546,
+            "name": "belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-macOS-Intel-x64-candidate.zip",
+            "bytes": 162690993,
+            "digest": "sha256:ea66014ec6958b2e6751e9b821b157f745063bc81b9000723228841b9c9898b6",
+            "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-75eb2d3e1ba6/belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-macOS-Intel-x64-candidate.zip"
+          },
+          {
+            "id": 853781124,
+            "name": "belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-win32-x64-Setup.exe",
+            "bytes": 198701029,
+            "digest": "sha256:696450649dbcb18412931e0608506494096ed683f6980de0284cadc3b0f31083",
+            "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-75eb2d3e1ba6/belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-win32-x64-Setup.exe"
+          },
+          {
+            "id": 853780960,
+            "name": "belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-win32-x64-Setup.exe.sha256",
+            "bytes": 128,
+            "digest": "sha256:1c57540a409042da8241b96cacde1814348094ba86754abe6fdc61480cfdff1a",
+            "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-75eb2d3e1ba6/belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-win32-x64-Setup.exe.sha256"
+          },
+          {
+            "id": 853781040,
+            "name": "belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-win32-x64-Setup.receipt.json",
+            "bytes": 2997,
+            "digest": "sha256:553ed7d61964621356ad9249d5892234830bde4527a2a6ad8e9654fd14930cce",
+            "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-75eb2d3e1ba6/belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-win32-x64-Setup.receipt.json"
+          },
+          {
+            "id": 853787575,
+            "name": "Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip",
+            "bytes": 381796438,
+            "digest": "sha256:2e381d5d48ad5b130e67241495254779e8bffc8e9674cb09e327f619825aa2db",
+            "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-75eb2d3e1ba6/Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip"
+          },
+          {
+            "id": 853780642,
+            "name": "Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip.evidence.json",
+            "bytes": 1756,
+            "digest": "sha256:ba01e191ff1a4a66c7647c4160b86142a57228ebad6fa6e3c24d06a22923f0c3",
+            "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-75eb2d3e1ba6/Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip.evidence.json"
+          },
+          {
+            "id": 853780700,
+            "name": "Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip.sha256",
+            "bytes": 113,
+            "digest": "sha256:e9bde9cf3809052fe40e93bfe6ae3fe359732218278065d37299b975af7b034b",
+            "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-75eb2d3e1ba6/Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip.sha256"
+          },
+          {
+            "id": 853780591,
+            "name": "CHOOSE-PLATFORM-zh-TW.txt",
+            "bytes": 793,
+            "digest": "sha256:eed2caf665d0fea467003ab8945eb3db50c4803bcb2111eaef971f0d3abd18d9",
+            "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-75eb2d3e1ba6/CHOOSE-PLATFORM-zh-TW.txt"
+          },
+          {
+            "id": 853781090,
+            "name": "delivery.json",
+            "bytes": 3522,
+            "digest": "sha256:4bf8f510c71700e2709e84b200dbcc4cfeacb855597294621785699ebebdbcd2",
+            "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-75eb2d3e1ba6/delivery.json"
+          },
+          {
+            "id": 853780753,
+            "name": "SHA256SUMS.txt",
+            "bytes": 519,
+            "digest": "sha256:83ca9d25d18835b885852bbdeaa9df7594a3684fb92c435a6363bca82de71aee",
+            "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-75eb2d3e1ba6/SHA256SUMS.txt"
+          },
+          {
+            "id": 853780531,
+            "name": "START-HERE-zh-TW.txt",
+            "bytes": 2703,
+            "digest": "sha256:68a0e23946e700e5a33af189e3b45b56346c69cf4e304f012da6ee15ee937eb4",
+            "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-75eb2d3e1ba6/START-HERE-zh-TW.txt"
+          }
+        ]
+      },
+      {
+        "id": 474580723,
+        "tag": "v0.1.0-dev.6-28a4942d4d10",
+        "updatedAt": "2026-12-09T05:14:25Z",
+        "publishedAt": "2026-12-09T02:23:35Z",
+        "body": "此版本已由較新的開發預覽版取代，舊下載附件已退役。\n\n請前往 [新版下載與使用說明](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-75eb2d3e1ba6)，依自己的平台選擇安裝包。\n\n新版仍為開發預覽；Mac 候選尚待真機驗收，完整限制請看新版頁面。此頁保留版本紀錄。\n",
+        "assets": []
+      },
+      {
+        "id": 473385866,
+        "tag": "v0.1.0-dev.6-94b07fb411ad",
+        "updatedAt": "2026-12-09T05:14:36Z",
+        "publishedAt": "2026-12-08T08:46:57Z",
+        "body": "此版本已由隱私與授權修補候選取代，舊下載附件已退役。\n\n請前往 [新版下載與使用說明](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-75eb2d3e1ba6)，依自己的平台選擇安裝包。\n\n新版仍為開發預覽；Mac 候選尚待真機驗收，完整限制請看新版頁面。此頁保留版本紀錄。\n",
+        "assets": []
+      }
+    ],
+    "sourceCandidate": "802df7c5873b3b70c3d38d93cfec0aea3646ac28",
+    "sourceFingerprint": "1615926eaab9ee87e9b03077cb5849e6842b70beae1ac74769198dbff3875272",
+    "notes": [
+      "Historical paused checkpoint remains unchanged.",
+      "28a existing candidates are REVIEW_REQUIRED; corrected audit resumed without repackaging.",
+      "94b source-only preparation now authorized within historical work order; no binary publication.",
+      "No foreground, product execution, camera, microphone, Webex, paid CI or cloud release changes."
+    ]
+  },
+  "githubPreservationRecheck": {
+    "schemaVersion": 1,
+    "status": "PASS_GET_METADATA_UNCHANGED",
+    "observedUtc": "2026-12-13 05:05:36 UTC",
+    "releases": [
+      {
+        "id": 477626135,
+        "tag": "v0.1.0-dev.6-b6e7b2a5ead7",
+        "assetCount": 14,
+        "sameAssetIdsNamesSizesDigests": true,
+        "sameBody": true
+      },
+      {
+        "id": 474699740,
+        "tag": "v0.1.0-dev.6-75eb2d3e1ba6",
+        "assetCount": 14,
+        "sameAssetIdsNamesSizesDigests": true,
+        "sameBody": true
+      },
+      {
+        "id": 474580723,
+        "tag": "v0.1.0-dev.6-28a4942d4d10",
+        "assetCount": 0,
+        "sameAssetIdsNamesSizesDigests": true,
+        "sameBody": true
+      },
+      {
+        "id": 473385866,
+        "tag": "v0.1.0-dev.6-94b07fb411ad",
+        "assetCount": 0,
+        "sameAssetIdsNamesSizesDigests": true,
+        "sameBody": true
+      }
+    ],
+    "tagTargetsUnchanged": true,
+    "method": "GitHub connector GET compared exact asset id/name/bytes/server digest and Release body against 2026-12-11 before snapshot; no binaries downloaded and no new full-byte attestation.",
+    "sourceFiles": [
+      {
+        "file": "github-before.json",
+        "sha256": "ba88cf8202af0da227e1a2069bd67a1db83c072aa5fdb9ca43a91674ab416153"
+      },
+      {
+        "file": "resume-snapshot-20261213.json",
+        "sha256": "8baf6ab41e63c3a113e1733559e3d90ca2ee3febd3ce337941bf50fac8b91164"
+      }
+    ]
+  },
+  "candidateSets": {
+    "28a": {
+      "schemaVersion": 1,
+      "kind": "NEW_REPAIRED_EXACT_CANDIDATE_SCOPED_STATIC_AND_KNOWN_LOCATOR_AUDIT_AGGREGATE",
+      "createdAtUTC": "2026-12-13T05:58:03.008813+00:00",
+      "status": "PASS_SCOPED_STATIC_WITH_EXACT_CONTEXT_AND_KNOWN_LOCATOR_NOT_PUBLICATION_OR_UAT",
+      "family": "28a",
+      "label": "rebuild-28a-20261213-r3",
+      "sourceCommit": "0b8608574b062692712026ac70f4ac015bc6863a",
+      "fingerprint": "17e2a663c8a44d2bef7e8250d4ac18bc2f7523784d3dab8bc2f5ec02228e0d34",
+      "productionFiles": 132,
+      "currentAuditTool": {
+        "file": "audit-historical-candidate.py",
+        "bytes": 51739,
+        "sha256": "a0127f419c4866066f452999da7deb12e8a552ef5b33cd4d30453f398825b00e"
+      },
+      "exactContextDerivationTool": {
+        "file": "derive-identical-context-notes-20261213.py",
+        "bytes": 3180,
+        "sha256": "6d920c509969a6496bbcff85311111bc63f9a1894639ca8db98a3568da72ff70"
+      },
+      "knownUnsafeLocatorProbe": {
+        "file": "known-unsafe-locator-check-28a-r3-20261213-v1.json",
+        "bytes": 928037,
+        "sha256": "9f057099d5566e87cc7e7f97838db3e9c160b592e1195bdb039693738e7272d9"
+      },
+      "knownUnsafeLocatorProbeTool": {
+        "file": "check-known-unsafe-locator-20261213.py",
+        "bytes": 6486,
+        "sha256": "b505b5bd148c7d057d3243ec14adc304d00ff7d48c3e6c7c9c71b09a08951e00"
+      },
+      "sourceReadiness": {
+        "file": "independent-28a-repaired-source-readiness-20261213-v1.json",
+        "bytes": 209187,
+        "sha256": "18bb14fef8a68980b8176175232b12878e4378f57de3208c84eb8f92a8ba0016"
+      },
+      "supersededOldSixBlocker": {
+        "file": "six-rebuild-candidates-blocked-by-source-locator-20261213-v1.json",
+        "bytes": 12789,
+        "sha256": "b7cb7a8ca07f3b0b21a4ecee1cb260e829164931537d23a7908033d232bfce7c"
+      },
+      "rows": [
+        {
+          "target": "win32-x64",
+          "candidate": {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-win32-x64-Setup.exe",
+            "sha256": "fb189bb6dcf92d878a08c8ad1ddb34370eae1fb8513cdd1c4fc031b5e8fa1987",
+            "bytes": 198710758
+          },
+          "sidecar": {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-win32-x64-Setup.receipt.json",
+            "bytes": 5742,
+            "sha256": "f684fd4337fc47c91b200ee23daaefdec5c9a115ca6ad113d51b40503b111c4f"
+          },
+          "auditReceipt": {
+            "file": "audit-28a-r3-win32-x64-20261213-v2.json",
+            "bytes": 1220685,
+            "sha256": "ab548112e37395d904fd81be4dd747837b14fd32ec0d2415dd9e6d002b9f53d7"
+          },
+          "status": "PASS_SCOPED_STATIC_CANDIDATE",
+          "entries": 338,
+          "expandedBytes": 441717383,
+          "outerScanEvidence": {
+            "file": "outer-scan-fb189bb6dcf92d87.json",
+            "reused": true,
+            "identityAnchor": "whole exact candidate SHA256 plus fresh ZIP metadata, rule set SHA and prior per-entry SHA/CRC scan",
+            "sha256": "62fcc9ef6428259b47ab695616821b60f1cefb8e61762531593c597c4ab08818"
+          },
+          "findings": 1645,
+          "unresolved": 0,
+          "classificationCounts": {
+            "PUBLIC_UPSTREAM_ATTRIBUTION_IN_EXACT_PINNED_NOTICE": 1577,
+            "PUBLIC_URL_PATH_REGEX_HOME_FALSE_MATCH": 6,
+            "PUBLIC_UPSTREAM_COPYRIGHT_ATTRIBUTION": 12,
+            "EXACT_PROTOBUF_DESCRIPTOR_REGEX_SUBSTRING": 7,
+            "PUBLIC_UPSTREAM_CERTIFICATE_AND_CA_CONTACT_DATA": 16,
+            "EXACT_OFFICIAL_BINARY_SUBSTRING_NO_LOCAL_INPUT": 4,
+            "PYTHON_MATRIX_MULTIPLICATION_EXPRESSION_IN_EXACT_WORKER": 1,
+            "UPSTREAM_EMSCRIPTEN_STANDARD_VIRTUAL_FILESYSTEM_HOME": 4,
+            "UPSTREAM_OPENCV_BUILD_METADATA_IN_FIXED_MEDIAPIPE_WASM": 2,
+            "EXPLICIT_RESERVED_EXAMPLE_DOMAIN": 1,
+            "PUBLIC_UPSTREAM_RESEARCH_CONTACT_IN_FIXED_README": 1,
+            "PLIST_TEAM_ID_SUBSTITUTION_TEMPLATE": 5,
+            "EXPLICIT_ISOLATED_TEST_PATH_FIXTURE": 8,
+            "PYTHON_MATRIX_MULTIPLICATION_EXPRESSION": 1
+          },
+          "exactContextReview": {
+            "file": "exact-context-review-28a-r3-win32-x64-20261213-v1.json",
+            "sha256": "ff9c4857f3cab190b2659839a62d420d0ea765e0ea5608b0b9fc3409045d02a0",
+            "exactNotesApplied": 52,
+            "rawValuesEmitted": false
+          },
+          "knownUnsafeLocatorProbe": {
+            "receipt": {
+              "file": "known-unsafe-locator-check-28a-r3-20261213-v1.json",
+              "bytes": 928037,
+              "sha256": "9f057099d5566e87cc7e7f97838db3e9c160b592e1195bdb039693738e7272d9"
+            },
+            "wholeCandidateMatches": 0,
+            "sidecarMatches": 0,
+            "outerEntryCount": 338,
+            "outerEntryMatches": 0,
+            "sourceFileCount": 489,
+            "sourceFileMatches": 0,
+            "retainedSourceTarFileCount": 0,
+            "retainedSourceTarFileMatches": 0,
+            "status": "PASS_EXACT_KNOWN_LOCATOR_ABSENCE"
+          },
+          "source": {
+            "snapshotSha256": "c969b7cbca7368ac802472374e00e0e77c80c503296ac018d032055a31d602cc",
+            "canonicalGitArchiveBytesExact": true,
+            "files": 489,
+            "bytes": 11602712,
+            "rawExactGitBlobFiles": 61,
+            "normalizedExactGitBlobFiles": 489,
+            "exactHistoricalPrivacyRepair": {
+              "path": "docs/verification-expression-profile-consistency.md",
+              "baselineGitBlob": "9ad3345576fface32f9c7e959399bae3170ed476",
+              "oldLineLFBytes": 292,
+              "oldLineSha256": "b0ea87d45978fe48c2a16cce0fd4c881a4d395ad713e9b6d04f037c910a8e440",
+              "newGitBlobSha256": "5cec8fabb34e6917af5dde205f12d06f6bee75653733e2064273b08f957267e7",
+              "exactlyOneSuppressed40ByteIdentifierReplaced": true,
+              "allOtherBaselineDocumentBytesPreserved": true,
+              "originalLiteralEmitted": false
+            }
+          },
+          "sourceArchiveEolNotes": 428,
+          "sourceMapCount": 5,
+          "sourcesContentBound": 168,
+          "mediaPipeWasm": {
+            "version": "0.10.21",
+            "lockIntegrity": "sha512-TuhKH+credq4zLksGbYrnvJ1aLIWMc5r0UHwzxzql4BHECJwIAoBR61ZrqwGOW6ZmSBIzU1t4VtKj8hbxFaKeA==",
+            "files": [
+              {
+                "file": "renderer/wasm/vision_wasm_internal.js",
+                "bytes": 204284,
+                "sha256": "4a97e2520ba506c680ecd6ba6acfb146888afa0e2746d57f205352bc6ebb82eb"
+              },
+              {
+                "file": "renderer/wasm/vision_wasm_internal.wasm",
+                "bytes": 9574032,
+                "sha256": "f00ec4731faa23b3e714d00e88d4d10e2df5c0a427d3a2b4ae6e3526fdd14ef7"
+              },
+              {
+                "file": "renderer/wasm/vision_wasm_nosimd_internal.js",
+                "bytes": 204137,
+                "sha256": "927def7b465c51b86e4b3060f93646aca4e27121f4b8fc0483786e407ea9cf1f"
+              },
+              {
+                "file": "renderer/wasm/vision_wasm_nosimd_internal.wasm",
+                "bytes": 9448638,
+                "sha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4"
+              }
+            ]
+          },
+          "embeddedModels": {
+            "actualFiles": [
+              {
+                "path": "Belka Avatar Cam-win32-x64/resources/models/face_landmarker.task",
+                "bytes": 3758596,
+                "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+              },
+              {
+                "path": "Belka Avatar Cam-win32-x64/resources/models/selfie_multiclass_256x256.tflite",
+                "bytes": 16371837,
+                "sha256": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0"
+              }
+            ],
+            "legacyEmbeddedNeuralModelsFlag": false,
+            "note": "Actual files were scanned and fixed-pinned. Historical false flag does not mean model-free payload or exclude these files; first-use avatar-generation model catalog is recorded separately."
+          },
+          "mediaInventory": {
+            "outerMedia": [
+              {
+                "path": "Belka Avatar Cam-win32-x64/resources/runtime-bootstrap/assets/source/src/utils/resources/mask_template.png",
+                "bytes": 3470,
+                "sha256": "4c53e64a07ae3056af2b38548ae5b6cceb04d5c3e6514c7a8d2c3aff9da1ee76",
+                "binding": "fixed-runtime-bootstrap-input",
+                "kind": "512x512-upstream-grayscale-edge-mask-visually-inspected-on-2026-12-13-no-person-or-scene"
+              }
+            ],
+            "sourceArchiveRasterAudioVideoFiles": 0,
+            "nestedTARPolicy": "Exactly four upstream GIF and five upstream JPEG removed; every retained file SHA and effective metadata checked",
+            "limits": "Opaque pinned model/runtime/PDF bytes are covered by exact source hashes, not visual personal-image recognition"
+          },
+          "licenses": {
+            "noticeFiles": 174,
+            "ownHistoricalLockfileNpmPackages": 22,
+            "legalOpinion": "Not provided; source/pin/notice coverage only"
+          },
+          "correspondingSources": {
+            "tarTransforms": [],
+            "perEntryRepresentationNoteCounts": {},
+            "metadataScope": "type, permissions, size, link, uid/gid, uname/gname, mtime unchanged. PAX redundant long path and redundant file-type mode bits have exact per-entry notes; raw metadata not universally identical."
+          },
+          "inventoryProvenance": {
+            "boundEntries": 338,
+            "unboundEntries": []
+          },
+          "boundaries": {
+            "targetExecuted": false,
+            "sourceCodeImported": false,
+            "payloadExtractedToDisk": false,
+            "fullRuntimeCreated": false,
+            "network": false,
+            "foreground": false,
+            "MacHardware": "NOT_RUN",
+            "Gatekeeper": "NOT_RUN",
+            "WindowsInstallUpgrade": "NOT_RUN",
+            "Webex": "NOT_RUN",
+            "publication": "NOT_AUTHORIZED_BY_THIS_AUDIT"
+          }
+        },
+        {
+          "target": "darwin-arm64",
+          "candidate": {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-macOS-Apple-arm64-candidate.zip",
+            "sha256": "04322c008e4b57a124930994085cab3f84c049b39910569de046b9e210a5a2eb",
+            "bytes": 158243330
+          },
+          "sidecar": {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-macOS-Apple-arm64-candidate.receipt.json",
+            "bytes": 116847,
+            "sha256": "017671a1f7c954134e701aaf4145b2d207d7856c1fbe99dea337a0bd4d8e96b9"
+          },
+          "auditReceipt": {
+            "file": "audit-28a-r3-darwin-arm64-20261213-v2.json",
+            "bytes": 543651,
+            "sha256": "156eea45de1e52520c59cd6aa4f37732d1ca109e8e57e29fd82ea9848fd0793a"
+          },
+          "status": "PASS_SCOPED_STATIC_CANDIDATE",
+          "entries": 395,
+          "expandedBytes": 327552774,
+          "outerScanEvidence": {
+            "file": "outer-scan-04322c008e4b57a1.json",
+            "reused": true,
+            "identityAnchor": "whole exact candidate SHA256 plus fresh ZIP metadata, rule set SHA and prior per-entry SHA/CRC scan",
+            "sha256": "615e700095c87cc1c67d669116a81c73a33fad191c8c8dd2e4f987a6852ae515"
+          },
+          "findings": 218,
+          "unresolved": 0,
+          "classificationCounts": {
+            "PUBLIC_UPSTREAM_COPYRIGHT_ATTRIBUTION": 9,
+            "EXACT_PROTOBUF_DESCRIPTOR_REGEX_SUBSTRING": 7,
+            "PUBLIC_UPSTREAM_CERTIFICATE_AND_CA_CONTACT_DATA": 16,
+            "PUBLIC_URL_PATH_REGEX_HOME_FALSE_MATCH": 7,
+            "EXACT_OFFICIAL_BINARY_SUBSTRING_NO_LOCAL_INPUT": 2,
+            "PUBLIC_UPSTREAM_ATTRIBUTION_IN_EXACT_PINNED_NOTICE": 154,
+            "PYTHON_MATRIX_MULTIPLICATION_EXPRESSION_IN_EXACT_WORKER": 1,
+            "UPSTREAM_EMSCRIPTEN_STANDARD_VIRTUAL_FILESYSTEM_HOME": 4,
+            "UPSTREAM_OPENCV_BUILD_METADATA_IN_FIXED_MEDIAPIPE_WASM": 2,
+            "PUBLIC_UPSTREAM_RESEARCH_CONTACT_IN_FIXED_README": 1,
+            "PYTHON_MATRIX_MULTIPLICATION_IN_FIXED_BOOTSTRAP_WORKER": 1,
+            "PLIST_TEAM_ID_SUBSTITUTION_TEMPLATE": 5,
+            "EXPLICIT_ISOLATED_TEST_PATH_FIXTURE": 8,
+            "PYTHON_MATRIX_MULTIPLICATION_EXPRESSION": 1
+          },
+          "exactContextReview": {
+            "file": "exact-context-review-28a-r3-darwin-arm64-20261213-v1.json",
+            "sha256": "58261616d18c4660c71759f642df0fcf6cf270c3baedf926ca8bb02974ee2bc9",
+            "exactNotesApplied": 49,
+            "rawValuesEmitted": false
+          },
+          "knownUnsafeLocatorProbe": {
+            "receipt": {
+              "file": "known-unsafe-locator-check-28a-r3-20261213-v1.json",
+              "bytes": 928037,
+              "sha256": "9f057099d5566e87cc7e7f97838db3e9c160b592e1195bdb039693738e7272d9"
+            },
+            "wholeCandidateMatches": 0,
+            "sidecarMatches": 0,
+            "outerEntryCount": 395,
+            "outerEntryMatches": 0,
+            "sourceFileCount": 489,
+            "sourceFileMatches": 0,
+            "retainedSourceTarFileCount": 243,
+            "retainedSourceTarFileMatches": 0,
+            "status": "PASS_EXACT_KNOWN_LOCATOR_ABSENCE"
+          },
+          "source": {
+            "snapshotSha256": "c969b7cbca7368ac802472374e00e0e77c80c503296ac018d032055a31d602cc",
+            "canonicalGitArchiveBytesExact": true,
+            "files": 489,
+            "bytes": 11602712,
+            "rawExactGitBlobFiles": 61,
+            "normalizedExactGitBlobFiles": 489,
+            "exactHistoricalPrivacyRepair": {
+              "path": "docs/verification-expression-profile-consistency.md",
+              "baselineGitBlob": "9ad3345576fface32f9c7e959399bae3170ed476",
+              "oldLineLFBytes": 292,
+              "oldLineSha256": "b0ea87d45978fe48c2a16cce0fd4c881a4d395ad713e9b6d04f037c910a8e440",
+              "newGitBlobSha256": "5cec8fabb34e6917af5dde205f12d06f6bee75653733e2064273b08f957267e7",
+              "exactlyOneSuppressed40ByteIdentifierReplaced": true,
+              "allOtherBaselineDocumentBytesPreserved": true,
+              "originalLiteralEmitted": false
+            }
+          },
+          "sourceArchiveEolNotes": 428,
+          "sourceMapCount": 5,
+          "sourcesContentBound": 168,
+          "mediaPipeWasm": {
+            "version": "0.10.21",
+            "lockIntegrity": "sha512-TuhKH+credq4zLksGbYrnvJ1aLIWMc5r0UHwzxzql4BHECJwIAoBR61ZrqwGOW6ZmSBIzU1t4VtKj8hbxFaKeA==",
+            "files": [
+              {
+                "file": "renderer/wasm/vision_wasm_internal.js",
+                "bytes": 204284,
+                "sha256": "4a97e2520ba506c680ecd6ba6acfb146888afa0e2746d57f205352bc6ebb82eb"
+              },
+              {
+                "file": "renderer/wasm/vision_wasm_internal.wasm",
+                "bytes": 9574032,
+                "sha256": "f00ec4731faa23b3e714d00e88d4d10e2df5c0a427d3a2b4ae6e3526fdd14ef7"
+              },
+              {
+                "file": "renderer/wasm/vision_wasm_nosimd_internal.js",
+                "bytes": 204137,
+                "sha256": "927def7b465c51b86e4b3060f93646aca4e27121f4b8fc0483786e407ea9cf1f"
+              },
+              {
+                "file": "renderer/wasm/vision_wasm_nosimd_internal.wasm",
+                "bytes": 9448638,
+                "sha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4"
+              }
+            ]
+          },
+          "embeddedModels": {
+            "actualFiles": [
+              {
+                "path": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/models/face_landmarker.task",
+                "bytes": 3758596,
+                "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+              },
+              {
+                "path": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/models/selfie_multiclass_256x256.tflite",
+                "bytes": 16371837,
+                "sha256": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0"
+              }
+            ],
+            "legacyEmbeddedNeuralModelsFlag": false,
+            "note": "Actual files were scanned and fixed-pinned. Historical false flag does not mean model-free payload or exclude these files; first-use avatar-generation model catalog is recorded separately."
+          },
+          "mediaInventory": {
+            "outerMedia": [
+              {
+                "path": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/electron.icns",
+                "bytes": 272259,
+                "sha256": "5a9a78d54c157f55672afea37037464858a87fd5f276fc8206787f366ed684cf",
+                "binding": "fixed-official-Electron",
+                "kind": "official-runtime-icon"
+              },
+              {
+                "path": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/runtime-bootstrap/assets/source/src/utils/resources/mask_template.png",
+                "bytes": 3470,
+                "sha256": "4c53e64a07ae3056af2b38548ae5b6cceb04d5c3e6514c7a8d2c3aff9da1ee76",
+                "binding": "fixed-runtime-bootstrap-input",
+                "kind": "512x512-upstream-grayscale-edge-mask-visually-inspected-on-2026-12-13-no-person-or-scene"
+              }
+            ],
+            "sourceArchiveRasterAudioVideoFiles": 0,
+            "nestedTARPolicy": "Exactly four upstream GIF and five upstream JPEG removed; every retained file SHA and effective metadata checked",
+            "limits": "Opaque pinned model/runtime/PDF bytes are covered by exact source hashes, not visual personal-image recognition"
+          },
+          "licenses": {
+            "noticeFiles": 280,
+            "ownHistoricalLockfileNpmPackages": 22,
+            "legalOpinion": "Not provided; source/pin/notice coverage only"
+          },
+          "correspondingSources": {
+            "tarTransforms": [
+              {
+                "originalFile": "pyvirtualcam-dbac4732.tar.gz",
+                "originalSha256": "c4a706bc192a5914b0aa02761daa755ba5d72c2724b77b207c6b17a4c6609782",
+                "newFile": "pyvirtualcam-dbac4732-source-no-demo-media.tar.gz",
+                "newSha256": "bd90a9ef5b81a2b83c50d1f12403a04d5169fffb219f42e6d86a298e98fb055f",
+                "removed": [
+                  {
+                    "path": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples/nyancat.gif",
+                    "bytes": 37758,
+                    "sha256": "b78dffa17b19b0850a3de4b9ec853c1b41d816adbfcffc5826136d42d9475bf1"
+                  },
+                  {
+                    "path": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples/screencasts/latency.gif",
+                    "bytes": 62233,
+                    "sha256": "9e5064860ddadd84201e463e44774bf126d0f233d6c036a4e5b0ccd483c0bb8e"
+                  },
+                  {
+                    "path": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples/screencasts/simple.gif",
+                    "bytes": 186173,
+                    "sha256": "8cc124183298c995e851d0b9df0bb4e14366265a66d279660d81b05eb7e0b104"
+                  },
+                  {
+                    "path": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples/screencasts/video.gif",
+                    "bytes": 2412625,
+                    "sha256": "278b3681d41aa6553536d555be6e7ba77c0067b3586f579cdf519147295229b4"
+                  }
+                ],
+                "keptRegularFiles": 70,
+                "allKeptRegularFileSHA256": "PASS",
+                "modifiedSourceNotice": "BELKA-SOURCE-OMISSIONS.json"
+              },
+              {
+                "originalFile": "libyuv-19bbedfd.tar.gz",
+                "originalSha256": "f47c7c8757ba56fcf5b20572c034f54be33e3a49c1666265e81fbba74cb704f0",
+                "newFile": "libyuv-19bbedfd-source-no-test-media.tar.gz",
+                "newSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155",
+                "removed": [
+                  {
+                    "path": "unit_test/testdata/test0.jpg",
+                    "bytes": 421,
+                    "sha256": "4e3390dc4b6d4cd972e6fee7a015ea3a9c7f21b0ac1776e871db82dd6fc1c267"
+                  },
+                  {
+                    "path": "unit_test/testdata/test1.jpg",
+                    "bytes": 735,
+                    "sha256": "1a76b6bda7d4be2545c10a708769b137161210f5dd57514586f239f75fb64e0d"
+                  },
+                  {
+                    "path": "unit_test/testdata/test2.jpg",
+                    "bytes": 685,
+                    "sha256": "f6e1f287bf372f2c38159a77f75a37292f761723b226d999a43d40d6044ec91c"
+                  },
+                  {
+                    "path": "unit_test/testdata/test3.jpg",
+                    "bytes": 704,
+                    "sha256": "b7f2eb279ab46aed255cc15c72a189c70b887f82db14fbc9ea40bd13baa66f74"
+                  },
+                  {
+                    "path": "unit_test/testdata/test4.jpg",
+                    "bytes": 701,
+                    "sha256": "7772bb7079c1180a01ea77de57a238d6b997b88da1515c9aa5e1f184cc14dd0a"
+                  }
+                ],
+                "keptRegularFiles": 171,
+                "allKeptRegularFileSHA256": "PASS",
+                "modifiedSourceNotice": "BELKA-SOURCE-OMISSIONS.json"
+              }
+            ],
+            "perEntryRepresentationNoteCounts": {
+              "pyvirtualcam-dbac4732.tar.gz": 25,
+              "libyuv-19bbedfd.tar.gz": 187
+            },
+            "metadataScope": "type, permissions, size, link, uid/gid, uname/gname, mtime unchanged. PAX redundant long path and redundant file-type mode bits have exact per-entry notes; raw metadata not universally identical."
+          },
+          "inventoryProvenance": {
+            "boundEntries": 395,
+            "unboundEntries": []
+          },
+          "boundaries": {
+            "targetExecuted": false,
+            "sourceCodeImported": false,
+            "payloadExtractedToDisk": false,
+            "fullRuntimeCreated": false,
+            "network": false,
+            "foreground": false,
+            "MacHardware": "NOT_RUN",
+            "Gatekeeper": "NOT_RUN",
+            "WindowsInstallUpgrade": "NOT_RUN",
+            "Webex": "NOT_RUN",
+            "publication": "NOT_AUTHORIZED_BY_THIS_AUDIT"
+          }
+        },
+        {
+          "target": "darwin-x64",
+          "candidate": {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-macOS-Intel-x64-candidate.zip",
+            "sha256": "18270a8afddb930229d95fd6702111a33cc90062970542afb8e123cb3dd0056d",
+            "bytes": 162698973
+          },
+          "sidecar": {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-macOS-Intel-x64-candidate.receipt.json",
+            "bytes": 115998,
+            "sha256": "9a6b4024fbeff62f06d3c8229d88e9a09e84a0147739cf451bf8b3a4c252b10b"
+          },
+          "auditReceipt": {
+            "file": "audit-28a-r3-darwin-x64-20261213-v2.json",
+            "bytes": 546410,
+            "sha256": "be6879575d02c82753447d1ad937e3469245f8801906d9fb126783eb514b1ecd"
+          },
+          "status": "PASS_SCOPED_STATIC_CANDIDATE",
+          "entries": 395,
+          "expandedBytes": 332016389,
+          "outerScanEvidence": {
+            "file": "outer-scan-18270a8afddb9302.json",
+            "reused": true,
+            "identityAnchor": "whole exact candidate SHA256 plus fresh ZIP metadata, rule set SHA and prior per-entry SHA/CRC scan",
+            "sha256": "9e79f1880a39671a8391eaeed682e67b33a8b3d9a5f0aace380ba246f64f8970"
+          },
+          "findings": 221,
+          "unresolved": 0,
+          "classificationCounts": {
+            "PUBLIC_UPSTREAM_ATTRIBUTION_IN_EXACT_PINNED_NOTICE": 154,
+            "PUBLIC_URL_PATH_REGEX_HOME_FALSE_MATCH": 7,
+            "EXACT_OFFICIAL_BINARY_SUBSTRING_NO_LOCAL_INPUT": 1,
+            "PUBLIC_UPSTREAM_COPYRIGHT_ATTRIBUTION": 13,
+            "EXACT_PROTOBUF_DESCRIPTOR_REGEX_SUBSTRING": 7,
+            "PUBLIC_UPSTREAM_CERTIFICATE_AND_CA_CONTACT_DATA": 16,
+            "PYTHON_MATRIX_MULTIPLICATION_EXPRESSION_IN_EXACT_WORKER": 1,
+            "UPSTREAM_EMSCRIPTEN_STANDARD_VIRTUAL_FILESYSTEM_HOME": 4,
+            "UPSTREAM_OPENCV_BUILD_METADATA_IN_FIXED_MEDIAPIPE_WASM": 2,
+            "PUBLIC_UPSTREAM_RESEARCH_CONTACT_IN_FIXED_README": 1,
+            "PYTHON_MATRIX_MULTIPLICATION_IN_FIXED_BOOTSTRAP_WORKER": 1,
+            "PLIST_TEAM_ID_SUBSTITUTION_TEMPLATE": 5,
+            "EXPLICIT_ISOLATED_TEST_PATH_FIXTURE": 8,
+            "PYTHON_MATRIX_MULTIPLICATION_EXPRESSION": 1
+          },
+          "exactContextReview": {
+            "file": "exact-context-review-28a-r3-darwin-x64-20261213-v1.json",
+            "sha256": "d7b00003d52b5b7cf41fa6aea087ca6be57847c82343c9c1549a51937fca850d",
+            "exactNotesApplied": 52,
+            "rawValuesEmitted": false
+          },
+          "knownUnsafeLocatorProbe": {
+            "receipt": {
+              "file": "known-unsafe-locator-check-28a-r3-20261213-v1.json",
+              "bytes": 928037,
+              "sha256": "9f057099d5566e87cc7e7f97838db3e9c160b592e1195bdb039693738e7272d9"
+            },
+            "wholeCandidateMatches": 0,
+            "sidecarMatches": 0,
+            "outerEntryCount": 395,
+            "outerEntryMatches": 0,
+            "sourceFileCount": 489,
+            "sourceFileMatches": 0,
+            "retainedSourceTarFileCount": 243,
+            "retainedSourceTarFileMatches": 0,
+            "status": "PASS_EXACT_KNOWN_LOCATOR_ABSENCE"
+          },
+          "source": {
+            "snapshotSha256": "c969b7cbca7368ac802472374e00e0e77c80c503296ac018d032055a31d602cc",
+            "canonicalGitArchiveBytesExact": true,
+            "files": 489,
+            "bytes": 11602712,
+            "rawExactGitBlobFiles": 61,
+            "normalizedExactGitBlobFiles": 489,
+            "exactHistoricalPrivacyRepair": {
+              "path": "docs/verification-expression-profile-consistency.md",
+              "baselineGitBlob": "9ad3345576fface32f9c7e959399bae3170ed476",
+              "oldLineLFBytes": 292,
+              "oldLineSha256": "b0ea87d45978fe48c2a16cce0fd4c881a4d395ad713e9b6d04f037c910a8e440",
+              "newGitBlobSha256": "5cec8fabb34e6917af5dde205f12d06f6bee75653733e2064273b08f957267e7",
+              "exactlyOneSuppressed40ByteIdentifierReplaced": true,
+              "allOtherBaselineDocumentBytesPreserved": true,
+              "originalLiteralEmitted": false
+            }
+          },
+          "sourceArchiveEolNotes": 428,
+          "sourceMapCount": 5,
+          "sourcesContentBound": 168,
+          "mediaPipeWasm": {
+            "version": "0.10.21",
+            "lockIntegrity": "sha512-TuhKH+credq4zLksGbYrnvJ1aLIWMc5r0UHwzxzql4BHECJwIAoBR61ZrqwGOW6ZmSBIzU1t4VtKj8hbxFaKeA==",
+            "files": [
+              {
+                "file": "renderer/wasm/vision_wasm_internal.js",
+                "bytes": 204284,
+                "sha256": "4a97e2520ba506c680ecd6ba6acfb146888afa0e2746d57f205352bc6ebb82eb"
+              },
+              {
+                "file": "renderer/wasm/vision_wasm_internal.wasm",
+                "bytes": 9574032,
+                "sha256": "f00ec4731faa23b3e714d00e88d4d10e2df5c0a427d3a2b4ae6e3526fdd14ef7"
+              },
+              {
+                "file": "renderer/wasm/vision_wasm_nosimd_internal.js",
+                "bytes": 204137,
+                "sha256": "927def7b465c51b86e4b3060f93646aca4e27121f4b8fc0483786e407ea9cf1f"
+              },
+              {
+                "file": "renderer/wasm/vision_wasm_nosimd_internal.wasm",
+                "bytes": 9448638,
+                "sha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4"
+              }
+            ]
+          },
+          "embeddedModels": {
+            "actualFiles": [
+              {
+                "path": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/models/face_landmarker.task",
+                "bytes": 3758596,
+                "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+              },
+              {
+                "path": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/models/selfie_multiclass_256x256.tflite",
+                "bytes": 16371837,
+                "sha256": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0"
+              }
+            ],
+            "legacyEmbeddedNeuralModelsFlag": false,
+            "note": "Actual files were scanned and fixed-pinned. Historical false flag does not mean model-free payload or exclude these files; first-use avatar-generation model catalog is recorded separately."
+          },
+          "mediaInventory": {
+            "outerMedia": [
+              {
+                "path": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/electron.icns",
+                "bytes": 272259,
+                "sha256": "5a9a78d54c157f55672afea37037464858a87fd5f276fc8206787f366ed684cf",
+                "binding": "fixed-official-Electron",
+                "kind": "official-runtime-icon"
+              },
+              {
+                "path": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/runtime-bootstrap/assets/source/src/utils/resources/mask_template.png",
+                "bytes": 3470,
+                "sha256": "4c53e64a07ae3056af2b38548ae5b6cceb04d5c3e6514c7a8d2c3aff9da1ee76",
+                "binding": "fixed-runtime-bootstrap-input",
+                "kind": "512x512-upstream-grayscale-edge-mask-visually-inspected-on-2026-12-13-no-person-or-scene"
+              }
+            ],
+            "sourceArchiveRasterAudioVideoFiles": 0,
+            "nestedTARPolicy": "Exactly four upstream GIF and five upstream JPEG removed; every retained file SHA and effective metadata checked",
+            "limits": "Opaque pinned model/runtime/PDF bytes are covered by exact source hashes, not visual personal-image recognition"
+          },
+          "licenses": {
+            "noticeFiles": 280,
+            "ownHistoricalLockfileNpmPackages": 22,
+            "legalOpinion": "Not provided; source/pin/notice coverage only"
+          },
+          "correspondingSources": {
+            "tarTransforms": [
+              {
+                "originalFile": "pyvirtualcam-dbac4732.tar.gz",
+                "originalSha256": "c4a706bc192a5914b0aa02761daa755ba5d72c2724b77b207c6b17a4c6609782",
+                "newFile": "pyvirtualcam-dbac4732-source-no-demo-media.tar.gz",
+                "newSha256": "bd90a9ef5b81a2b83c50d1f12403a04d5169fffb219f42e6d86a298e98fb055f",
+                "removed": [
+                  {
+                    "path": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples/nyancat.gif",
+                    "bytes": 37758,
+                    "sha256": "b78dffa17b19b0850a3de4b9ec853c1b41d816adbfcffc5826136d42d9475bf1"
+                  },
+                  {
+                    "path": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples/screencasts/latency.gif",
+                    "bytes": 62233,
+                    "sha256": "9e5064860ddadd84201e463e44774bf126d0f233d6c036a4e5b0ccd483c0bb8e"
+                  },
+                  {
+                    "path": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples/screencasts/simple.gif",
+                    "bytes": 186173,
+                    "sha256": "8cc124183298c995e851d0b9df0bb4e14366265a66d279660d81b05eb7e0b104"
+                  },
+                  {
+                    "path": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples/screencasts/video.gif",
+                    "bytes": 2412625,
+                    "sha256": "278b3681d41aa6553536d555be6e7ba77c0067b3586f579cdf519147295229b4"
+                  }
+                ],
+                "keptRegularFiles": 70,
+                "allKeptRegularFileSHA256": "PASS",
+                "modifiedSourceNotice": "BELKA-SOURCE-OMISSIONS.json"
+              },
+              {
+                "originalFile": "libyuv-19bbedfd.tar.gz",
+                "originalSha256": "f47c7c8757ba56fcf5b20572c034f54be33e3a49c1666265e81fbba74cb704f0",
+                "newFile": "libyuv-19bbedfd-source-no-test-media.tar.gz",
+                "newSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155",
+                "removed": [
+                  {
+                    "path": "unit_test/testdata/test0.jpg",
+                    "bytes": 421,
+                    "sha256": "4e3390dc4b6d4cd972e6fee7a015ea3a9c7f21b0ac1776e871db82dd6fc1c267"
+                  },
+                  {
+                    "path": "unit_test/testdata/test1.jpg",
+                    "bytes": 735,
+                    "sha256": "1a76b6bda7d4be2545c10a708769b137161210f5dd57514586f239f75fb64e0d"
+                  },
+                  {
+                    "path": "unit_test/testdata/test2.jpg",
+                    "bytes": 685,
+                    "sha256": "f6e1f287bf372f2c38159a77f75a37292f761723b226d999a43d40d6044ec91c"
+                  },
+                  {
+                    "path": "unit_test/testdata/test3.jpg",
+                    "bytes": 704,
+                    "sha256": "b7f2eb279ab46aed255cc15c72a189c70b887f82db14fbc9ea40bd13baa66f74"
+                  },
+                  {
+                    "path": "unit_test/testdata/test4.jpg",
+                    "bytes": 701,
+                    "sha256": "7772bb7079c1180a01ea77de57a238d6b997b88da1515c9aa5e1f184cc14dd0a"
+                  }
+                ],
+                "keptRegularFiles": 171,
+                "allKeptRegularFileSHA256": "PASS",
+                "modifiedSourceNotice": "BELKA-SOURCE-OMISSIONS.json"
+              }
+            ],
+            "perEntryRepresentationNoteCounts": {
+              "pyvirtualcam-dbac4732.tar.gz": 25,
+              "libyuv-19bbedfd.tar.gz": 187
+            },
+            "metadataScope": "type, permissions, size, link, uid/gid, uname/gname, mtime unchanged. PAX redundant long path and redundant file-type mode bits have exact per-entry notes; raw metadata not universally identical."
+          },
+          "inventoryProvenance": {
+            "boundEntries": 395,
+            "unboundEntries": []
+          },
+          "boundaries": {
+            "targetExecuted": false,
+            "sourceCodeImported": false,
+            "payloadExtractedToDisk": false,
+            "fullRuntimeCreated": false,
+            "network": false,
+            "foreground": false,
+            "MacHardware": "NOT_RUN",
+            "Gatekeeper": "NOT_RUN",
+            "WindowsInstallUpgrade": "NOT_RUN",
+            "Webex": "NOT_RUN",
+            "publication": "NOT_AUTHORIZED_BY_THIS_AUDIT"
+          }
+        }
+      ],
+      "sourceStatusClean": true,
+      "ownedAuditSessionsRemaining": [],
+      "sessionScope": "Completed family only; another family can still have independent audits running",
+      "publicationStatus": "NOT_PUBLISHED",
+      "notes": [
+        "New source identity and mandatory exact historical single-token redaction independently checked; all other original document bytes preserved. Old six candidates remain BLOCKED and were not altered.",
+        "Every new whole candidate SHA freshly read. Full expanded outer CRC/SHA/pattern scan evidence may be reused only under exact same whole candidate SHA, fresh ZIP metadata and same scanner/rules revision; no package PASS inherited.",
+        "Exact context notes transferred only when complete entry bytes/size and exact encoding/offset/match/context match the individually reviewed baseline, then rebound to this new candidate. New or modified findings fail.",
+        "Known-locator probe independently read whole file, each expanded outer entry, nested SOURCE-CODE.zip files, every retained source TAR file and actual sidecar; ASCII and UTF16LE exact needle all zero. This one-needle absence does not prove all private data absent.",
+        "Canonical Git source archive exact; CRLF/LF-only source normalization proof per file, never universal raw-Git equality.",
+        "Two actual MediaPipe models and fixed grayscale mask scanned/pinned regardless of legacy embeddedNeuralModels=false ambiguity.",
+        "Upstream OpenCV build path, public contact/attribution and exact official binary opaque substrings remain with precise notes; full binary semantic decoding and universal secret absence are not claimed.",
+        "Historical functionality and OBS Mac route retained; no b6/PR6 features added. Mac unsigned, no Gatekeeper/signing/notarization/hardware/Webex acceptance.",
+        "No product/installer GUI, camera/microphone, real userData install/upgrade, paidCI, downloads, upload, release/tag mutation or publication. Supervisor review and director exact-file approval still required."
+      ]
+    },
+    "94b": {
+      "schemaVersion": 1,
+      "kind": "NEW_REPAIRED_EXACT_CANDIDATE_SCOPED_STATIC_AND_KNOWN_LOCATOR_AUDIT_AGGREGATE",
+      "createdAtUTC": "2026-12-13T05:54:34.075365+00:00",
+      "status": "PASS_SCOPED_STATIC_WITH_EXACT_CONTEXT_AND_KNOWN_LOCATOR_NOT_PUBLICATION_OR_UAT",
+      "family": "94b",
+      "label": "rebuild-94b-20261213-r2",
+      "sourceCommit": "883c140d353195831a94237875f338ff76aaeb1c",
+      "fingerprint": "38e085f4429ee98a87569ca98126513eebfe85999e24beb1ba1609384a39620c",
+      "productionFiles": 132,
+      "currentAuditTool": {
+        "file": "audit-historical-candidate.py",
+        "bytes": 51739,
+        "sha256": "a0127f419c4866066f452999da7deb12e8a552ef5b33cd4d30453f398825b00e"
+      },
+      "exactContextDerivationTool": {
+        "file": "derive-identical-context-notes-20261213.py",
+        "bytes": 3180,
+        "sha256": "6d920c509969a6496bbcff85311111bc63f9a1894639ca8db98a3568da72ff70"
+      },
+      "knownUnsafeLocatorProbe": {
+        "file": "known-unsafe-locator-check-94b-r2-20261213-v1.json",
+        "bytes": 925121,
+        "sha256": "80ea338e2a323dad623d24a008d3b393971ff69acfc737492a129c4152bc9a43"
+      },
+      "knownUnsafeLocatorProbeTool": {
+        "file": "check-known-unsafe-locator-20261213.py",
+        "bytes": 6486,
+        "sha256": "b505b5bd148c7d057d3243ec14adc304d00ff7d48c3e6c7c9c71b09a08951e00"
+      },
+      "sourceReadiness": {
+        "file": "independent-94b-repaired-source-readiness-20261213-v1.json",
+        "bytes": 208145,
+        "sha256": "e4d372e9d4cba58b316a2b5ebd9f1b131473874d695d1b2e792bc6d3693060be"
+      },
+      "supersededOldSixBlocker": {
+        "file": "six-rebuild-candidates-blocked-by-source-locator-20261213-v1.json",
+        "bytes": 12789,
+        "sha256": "b7cb7a8ca07f3b0b21a4ecee1cb260e829164931537d23a7908033d232bfce7c"
+      },
+      "rows": [
+        {
+          "target": "win32-x64",
+          "candidate": {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-win32-x64-Setup.exe",
+            "sha256": "53afdce173546e0f495db44142aa44e482d4c104b83fa0ae776bd3009ab4749b",
+            "bytes": 198684916
+          },
+          "sidecar": {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-win32-x64-Setup.receipt.json",
+            "bytes": 5945,
+            "sha256": "d269ca669bea508f283e0617686b516e62ee908fe3eb952b913a117c6b499997"
+          },
+          "auditReceipt": {
+            "file": "audit-94b-r2-win32-x64-20261213-v2.json",
+            "bytes": 1219609,
+            "sha256": "0c923aa1dc77ed555fbf7b5349a4136562c15303ee875e65d949e51b275df31f"
+          },
+          "status": "PASS_SCOPED_STATIC_CANDIDATE",
+          "entries": 338,
+          "expandedBytes": 441691759,
+          "outerScanEvidence": {
+            "file": "outer-scan-53afdce173546e0f.json",
+            "reused": true,
+            "identityAnchor": "whole exact candidate SHA256 plus fresh ZIP metadata, rule set SHA and prior per-entry SHA/CRC scan",
+            "sha256": "e3449591677a8d5f9c340bc045cb6c0b45853f575eb11af57bf01691c015c797"
+          },
+          "findings": 1645,
+          "unresolved": 0,
+          "classificationCounts": {
+            "PUBLIC_UPSTREAM_ATTRIBUTION_IN_EXACT_PINNED_NOTICE": 1577,
+            "PUBLIC_URL_PATH_REGEX_HOME_FALSE_MATCH": 6,
+            "PUBLIC_UPSTREAM_COPYRIGHT_ATTRIBUTION": 12,
+            "EXACT_PROTOBUF_DESCRIPTOR_REGEX_SUBSTRING": 7,
+            "PUBLIC_UPSTREAM_CERTIFICATE_AND_CA_CONTACT_DATA": 16,
+            "EXACT_OFFICIAL_BINARY_SUBSTRING_NO_LOCAL_INPUT": 4,
+            "PYTHON_MATRIX_MULTIPLICATION_EXPRESSION_IN_EXACT_WORKER": 1,
+            "UPSTREAM_EMSCRIPTEN_STANDARD_VIRTUAL_FILESYSTEM_HOME": 4,
+            "UPSTREAM_OPENCV_BUILD_METADATA_IN_FIXED_MEDIAPIPE_WASM": 2,
+            "EXPLICIT_RESERVED_EXAMPLE_DOMAIN": 1,
+            "PUBLIC_UPSTREAM_RESEARCH_CONTACT_IN_FIXED_README": 1,
+            "PLIST_TEAM_ID_SUBSTITUTION_TEMPLATE": 5,
+            "EXPLICIT_ISOLATED_TEST_PATH_FIXTURE": 8,
+            "PYTHON_MATRIX_MULTIPLICATION_EXPRESSION": 1
+          },
+          "exactContextReview": {
+            "file": "exact-context-review-94b-r2-win32-x64-20261213-v1.json",
+            "sha256": "f18af58faa726df5d49d52d464def6d5e1381fae0d05f45df99bbf5be995edf8",
+            "exactNotesApplied": 52,
+            "rawValuesEmitted": false
+          },
+          "knownUnsafeLocatorProbe": {
+            "receipt": {
+              "file": "known-unsafe-locator-check-94b-r2-20261213-v1.json",
+              "bytes": 925121,
+              "sha256": "80ea338e2a323dad623d24a008d3b393971ff69acfc737492a129c4152bc9a43"
+            },
+            "wholeCandidateMatches": 0,
+            "sidecarMatches": 0,
+            "outerEntryCount": 338,
+            "outerEntryMatches": 0,
+            "sourceFileCount": 485,
+            "sourceFileMatches": 0,
+            "retainedSourceTarFileCount": 0,
+            "retainedSourceTarFileMatches": 0,
+            "status": "PASS_EXACT_KNOWN_LOCATOR_ABSENCE"
+          },
+          "source": {
+            "snapshotSha256": "504902ad3743b51cb614621dfb32a9b80da99bc0bc9837e65c52810fd04cdbef",
+            "canonicalGitArchiveBytesExact": true,
+            "files": 485,
+            "bytes": 11546896,
+            "rawExactGitBlobFiles": 60,
+            "normalizedExactGitBlobFiles": 485,
+            "exactHistoricalPrivacyRepair": {
+              "path": "docs/verification-expression-profile-consistency.md",
+              "baselineGitBlob": "9ad3345576fface32f9c7e959399bae3170ed476",
+              "oldLineLFBytes": 292,
+              "oldLineSha256": "b0ea87d45978fe48c2a16cce0fd4c881a4d395ad713e9b6d04f037c910a8e440",
+              "newGitBlobSha256": "5cec8fabb34e6917af5dde205f12d06f6bee75653733e2064273b08f957267e7",
+              "exactlyOneSuppressed40ByteIdentifierReplaced": true,
+              "allOtherBaselineDocumentBytesPreserved": true,
+              "originalLiteralEmitted": false
+            }
+          },
+          "sourceArchiveEolNotes": 425,
+          "sourceMapCount": 5,
+          "sourcesContentBound": 168,
+          "mediaPipeWasm": {
+            "version": "0.10.21",
+            "lockIntegrity": "sha512-TuhKH+credq4zLksGbYrnvJ1aLIWMc5r0UHwzxzql4BHECJwIAoBR61ZrqwGOW6ZmSBIzU1t4VtKj8hbxFaKeA==",
+            "files": [
+              {
+                "file": "renderer/wasm/vision_wasm_internal.js",
+                "bytes": 204284,
+                "sha256": "4a97e2520ba506c680ecd6ba6acfb146888afa0e2746d57f205352bc6ebb82eb"
+              },
+              {
+                "file": "renderer/wasm/vision_wasm_internal.wasm",
+                "bytes": 9574032,
+                "sha256": "f00ec4731faa23b3e714d00e88d4d10e2df5c0a427d3a2b4ae6e3526fdd14ef7"
+              },
+              {
+                "file": "renderer/wasm/vision_wasm_nosimd_internal.js",
+                "bytes": 204137,
+                "sha256": "927def7b465c51b86e4b3060f93646aca4e27121f4b8fc0483786e407ea9cf1f"
+              },
+              {
+                "file": "renderer/wasm/vision_wasm_nosimd_internal.wasm",
+                "bytes": 9448638,
+                "sha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4"
+              }
+            ]
+          },
+          "embeddedModels": {
+            "actualFiles": [
+              {
+                "path": "Belka Avatar Cam-win32-x64/resources/models/face_landmarker.task",
+                "bytes": 3758596,
+                "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+              },
+              {
+                "path": "Belka Avatar Cam-win32-x64/resources/models/selfie_multiclass_256x256.tflite",
+                "bytes": 16371837,
+                "sha256": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0"
+              }
+            ],
+            "legacyEmbeddedNeuralModelsFlag": false,
+            "note": "Actual files were scanned and fixed-pinned. Historical false flag does not mean model-free payload or exclude these files; first-use avatar-generation model catalog is recorded separately."
+          },
+          "mediaInventory": {
+            "outerMedia": [
+              {
+                "path": "Belka Avatar Cam-win32-x64/resources/runtime-bootstrap/assets/source/src/utils/resources/mask_template.png",
+                "bytes": 3470,
+                "sha256": "4c53e64a07ae3056af2b38548ae5b6cceb04d5c3e6514c7a8d2c3aff9da1ee76",
+                "binding": "fixed-runtime-bootstrap-input",
+                "kind": "512x512-upstream-grayscale-edge-mask-visually-inspected-on-2026-12-13-no-person-or-scene"
+              }
+            ],
+            "sourceArchiveRasterAudioVideoFiles": 0,
+            "nestedTARPolicy": "Exactly four upstream GIF and five upstream JPEG removed; every retained file SHA and effective metadata checked",
+            "limits": "Opaque pinned model/runtime/PDF bytes are covered by exact source hashes, not visual personal-image recognition"
+          },
+          "licenses": {
+            "noticeFiles": 174,
+            "ownHistoricalLockfileNpmPackages": 22,
+            "legalOpinion": "Not provided; source/pin/notice coverage only"
+          },
+          "correspondingSources": {
+            "tarTransforms": [],
+            "perEntryRepresentationNoteCounts": {},
+            "metadataScope": "type, permissions, size, link, uid/gid, uname/gname, mtime unchanged. PAX redundant long path and redundant file-type mode bits have exact per-entry notes; raw metadata not universally identical."
+          },
+          "inventoryProvenance": {
+            "boundEntries": 338,
+            "unboundEntries": []
+          },
+          "boundaries": {
+            "targetExecuted": false,
+            "sourceCodeImported": false,
+            "payloadExtractedToDisk": false,
+            "fullRuntimeCreated": false,
+            "network": false,
+            "foreground": false,
+            "MacHardware": "NOT_RUN",
+            "Gatekeeper": "NOT_RUN",
+            "WindowsInstallUpgrade": "NOT_RUN",
+            "Webex": "NOT_RUN",
+            "publication": "NOT_AUTHORIZED_BY_THIS_AUDIT"
+          }
+        },
+        {
+          "target": "darwin-arm64",
+          "candidate": {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-macOS-Apple-arm64-candidate.zip",
+            "sha256": "a3711f8057be0961232bdddda6c8755e13788be9e6c7852c9267331abd7e38db",
+            "bytes": 158217435
+          },
+          "sidecar": {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-macOS-Apple-arm64-candidate.receipt.json",
+            "bytes": 116847,
+            "sha256": "d2998391b7f4498eb51618526a354a87ac118b4078f137c7dc440e2f7dcf2c11"
+          },
+          "auditReceipt": {
+            "file": "audit-94b-r2-darwin-arm64-20261213-v2.json",
+            "bytes": 542575,
+            "sha256": "9de3ed13714b7566a666486b06276f4b817545fec52f79541d3a215fc3e4c260"
+          },
+          "status": "PASS_SCOPED_STATIC_CANDIDATE",
+          "entries": 395,
+          "expandedBytes": 327526951,
+          "outerScanEvidence": {
+            "file": "outer-scan-a3711f8057be0961.json",
+            "reused": true,
+            "identityAnchor": "whole exact candidate SHA256 plus fresh ZIP metadata, rule set SHA and prior per-entry SHA/CRC scan",
+            "sha256": "3e7a7467f4a796589428c995287915be09a8baa8ea04729884b6dd2ca44fa562"
+          },
+          "findings": 218,
+          "unresolved": 0,
+          "classificationCounts": {
+            "PUBLIC_UPSTREAM_COPYRIGHT_ATTRIBUTION": 9,
+            "EXACT_PROTOBUF_DESCRIPTOR_REGEX_SUBSTRING": 7,
+            "PUBLIC_UPSTREAM_CERTIFICATE_AND_CA_CONTACT_DATA": 16,
+            "PUBLIC_URL_PATH_REGEX_HOME_FALSE_MATCH": 7,
+            "EXACT_OFFICIAL_BINARY_SUBSTRING_NO_LOCAL_INPUT": 2,
+            "PUBLIC_UPSTREAM_ATTRIBUTION_IN_EXACT_PINNED_NOTICE": 154,
+            "PYTHON_MATRIX_MULTIPLICATION_EXPRESSION_IN_EXACT_WORKER": 1,
+            "UPSTREAM_EMSCRIPTEN_STANDARD_VIRTUAL_FILESYSTEM_HOME": 4,
+            "UPSTREAM_OPENCV_BUILD_METADATA_IN_FIXED_MEDIAPIPE_WASM": 2,
+            "PUBLIC_UPSTREAM_RESEARCH_CONTACT_IN_FIXED_README": 1,
+            "PYTHON_MATRIX_MULTIPLICATION_IN_FIXED_BOOTSTRAP_WORKER": 1,
+            "PLIST_TEAM_ID_SUBSTITUTION_TEMPLATE": 5,
+            "EXPLICIT_ISOLATED_TEST_PATH_FIXTURE": 8,
+            "PYTHON_MATRIX_MULTIPLICATION_EXPRESSION": 1
+          },
+          "exactContextReview": {
+            "file": "exact-context-review-94b-r2-darwin-arm64-20261213-v1.json",
+            "sha256": "d03619237034fa34b3b10354b86ee9010d03a6022e601d36a3a9b607e6f92f1d",
+            "exactNotesApplied": 49,
+            "rawValuesEmitted": false
+          },
+          "knownUnsafeLocatorProbe": {
+            "receipt": {
+              "file": "known-unsafe-locator-check-94b-r2-20261213-v1.json",
+              "bytes": 925121,
+              "sha256": "80ea338e2a323dad623d24a008d3b393971ff69acfc737492a129c4152bc9a43"
+            },
+            "wholeCandidateMatches": 0,
+            "sidecarMatches": 0,
+            "outerEntryCount": 395,
+            "outerEntryMatches": 0,
+            "sourceFileCount": 485,
+            "sourceFileMatches": 0,
+            "retainedSourceTarFileCount": 243,
+            "retainedSourceTarFileMatches": 0,
+            "status": "PASS_EXACT_KNOWN_LOCATOR_ABSENCE"
+          },
+          "source": {
+            "snapshotSha256": "504902ad3743b51cb614621dfb32a9b80da99bc0bc9837e65c52810fd04cdbef",
+            "canonicalGitArchiveBytesExact": true,
+            "files": 485,
+            "bytes": 11546896,
+            "rawExactGitBlobFiles": 60,
+            "normalizedExactGitBlobFiles": 485,
+            "exactHistoricalPrivacyRepair": {
+              "path": "docs/verification-expression-profile-consistency.md",
+              "baselineGitBlob": "9ad3345576fface32f9c7e959399bae3170ed476",
+              "oldLineLFBytes": 292,
+              "oldLineSha256": "b0ea87d45978fe48c2a16cce0fd4c881a4d395ad713e9b6d04f037c910a8e440",
+              "newGitBlobSha256": "5cec8fabb34e6917af5dde205f12d06f6bee75653733e2064273b08f957267e7",
+              "exactlyOneSuppressed40ByteIdentifierReplaced": true,
+              "allOtherBaselineDocumentBytesPreserved": true,
+              "originalLiteralEmitted": false
+            }
+          },
+          "sourceArchiveEolNotes": 425,
+          "sourceMapCount": 5,
+          "sourcesContentBound": 168,
+          "mediaPipeWasm": {
+            "version": "0.10.21",
+            "lockIntegrity": "sha512-TuhKH+credq4zLksGbYrnvJ1aLIWMc5r0UHwzxzql4BHECJwIAoBR61ZrqwGOW6ZmSBIzU1t4VtKj8hbxFaKeA==",
+            "files": [
+              {
+                "file": "renderer/wasm/vision_wasm_internal.js",
+                "bytes": 204284,
+                "sha256": "4a97e2520ba506c680ecd6ba6acfb146888afa0e2746d57f205352bc6ebb82eb"
+              },
+              {
+                "file": "renderer/wasm/vision_wasm_internal.wasm",
+                "bytes": 9574032,
+                "sha256": "f00ec4731faa23b3e714d00e88d4d10e2df5c0a427d3a2b4ae6e3526fdd14ef7"
+              },
+              {
+                "file": "renderer/wasm/vision_wasm_nosimd_internal.js",
+                "bytes": 204137,
+                "sha256": "927def7b465c51b86e4b3060f93646aca4e27121f4b8fc0483786e407ea9cf1f"
+              },
+              {
+                "file": "renderer/wasm/vision_wasm_nosimd_internal.wasm",
+                "bytes": 9448638,
+                "sha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4"
+              }
+            ]
+          },
+          "embeddedModels": {
+            "actualFiles": [
+              {
+                "path": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/models/face_landmarker.task",
+                "bytes": 3758596,
+                "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+              },
+              {
+                "path": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/models/selfie_multiclass_256x256.tflite",
+                "bytes": 16371837,
+                "sha256": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0"
+              }
+            ],
+            "legacyEmbeddedNeuralModelsFlag": false,
+            "note": "Actual files were scanned and fixed-pinned. Historical false flag does not mean model-free payload or exclude these files; first-use avatar-generation model catalog is recorded separately."
+          },
+          "mediaInventory": {
+            "outerMedia": [
+              {
+                "path": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/electron.icns",
+                "bytes": 272259,
+                "sha256": "5a9a78d54c157f55672afea37037464858a87fd5f276fc8206787f366ed684cf",
+                "binding": "fixed-official-Electron",
+                "kind": "official-runtime-icon"
+              },
+              {
+                "path": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/runtime-bootstrap/assets/source/src/utils/resources/mask_template.png",
+                "bytes": 3470,
+                "sha256": "4c53e64a07ae3056af2b38548ae5b6cceb04d5c3e6514c7a8d2c3aff9da1ee76",
+                "binding": "fixed-runtime-bootstrap-input",
+                "kind": "512x512-upstream-grayscale-edge-mask-visually-inspected-on-2026-12-13-no-person-or-scene"
+              }
+            ],
+            "sourceArchiveRasterAudioVideoFiles": 0,
+            "nestedTARPolicy": "Exactly four upstream GIF and five upstream JPEG removed; every retained file SHA and effective metadata checked",
+            "limits": "Opaque pinned model/runtime/PDF bytes are covered by exact source hashes, not visual personal-image recognition"
+          },
+          "licenses": {
+            "noticeFiles": 280,
+            "ownHistoricalLockfileNpmPackages": 22,
+            "legalOpinion": "Not provided; source/pin/notice coverage only"
+          },
+          "correspondingSources": {
+            "tarTransforms": [
+              {
+                "originalFile": "pyvirtualcam-dbac4732.tar.gz",
+                "originalSha256": "c4a706bc192a5914b0aa02761daa755ba5d72c2724b77b207c6b17a4c6609782",
+                "newFile": "pyvirtualcam-dbac4732-source-no-demo-media.tar.gz",
+                "newSha256": "bd90a9ef5b81a2b83c50d1f12403a04d5169fffb219f42e6d86a298e98fb055f",
+                "removed": [
+                  {
+                    "path": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples/nyancat.gif",
+                    "bytes": 37758,
+                    "sha256": "b78dffa17b19b0850a3de4b9ec853c1b41d816adbfcffc5826136d42d9475bf1"
+                  },
+                  {
+                    "path": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples/screencasts/latency.gif",
+                    "bytes": 62233,
+                    "sha256": "9e5064860ddadd84201e463e44774bf126d0f233d6c036a4e5b0ccd483c0bb8e"
+                  },
+                  {
+                    "path": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples/screencasts/simple.gif",
+                    "bytes": 186173,
+                    "sha256": "8cc124183298c995e851d0b9df0bb4e14366265a66d279660d81b05eb7e0b104"
+                  },
+                  {
+                    "path": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples/screencasts/video.gif",
+                    "bytes": 2412625,
+                    "sha256": "278b3681d41aa6553536d555be6e7ba77c0067b3586f579cdf519147295229b4"
+                  }
+                ],
+                "keptRegularFiles": 70,
+                "allKeptRegularFileSHA256": "PASS",
+                "modifiedSourceNotice": "BELKA-SOURCE-OMISSIONS.json"
+              },
+              {
+                "originalFile": "libyuv-19bbedfd.tar.gz",
+                "originalSha256": "f47c7c8757ba56fcf5b20572c034f54be33e3a49c1666265e81fbba74cb704f0",
+                "newFile": "libyuv-19bbedfd-source-no-test-media.tar.gz",
+                "newSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155",
+                "removed": [
+                  {
+                    "path": "unit_test/testdata/test0.jpg",
+                    "bytes": 421,
+                    "sha256": "4e3390dc4b6d4cd972e6fee7a015ea3a9c7f21b0ac1776e871db82dd6fc1c267"
+                  },
+                  {
+                    "path": "unit_test/testdata/test1.jpg",
+                    "bytes": 735,
+                    "sha256": "1a76b6bda7d4be2545c10a708769b137161210f5dd57514586f239f75fb64e0d"
+                  },
+                  {
+                    "path": "unit_test/testdata/test2.jpg",
+                    "bytes": 685,
+                    "sha256": "f6e1f287bf372f2c38159a77f75a37292f761723b226d999a43d40d6044ec91c"
+                  },
+                  {
+                    "path": "unit_test/testdata/test3.jpg",
+                    "bytes": 704,
+                    "sha256": "b7f2eb279ab46aed255cc15c72a189c70b887f82db14fbc9ea40bd13baa66f74"
+                  },
+                  {
+                    "path": "unit_test/testdata/test4.jpg",
+                    "bytes": 701,
+                    "sha256": "7772bb7079c1180a01ea77de57a238d6b997b88da1515c9aa5e1f184cc14dd0a"
+                  }
+                ],
+                "keptRegularFiles": 171,
+                "allKeptRegularFileSHA256": "PASS",
+                "modifiedSourceNotice": "BELKA-SOURCE-OMISSIONS.json"
+              }
+            ],
+            "perEntryRepresentationNoteCounts": {
+              "pyvirtualcam-dbac4732.tar.gz": 25,
+              "libyuv-19bbedfd.tar.gz": 187
+            },
+            "metadataScope": "type, permissions, size, link, uid/gid, uname/gname, mtime unchanged. PAX redundant long path and redundant file-type mode bits have exact per-entry notes; raw metadata not universally identical."
+          },
+          "inventoryProvenance": {
+            "boundEntries": 395,
+            "unboundEntries": []
+          },
+          "boundaries": {
+            "targetExecuted": false,
+            "sourceCodeImported": false,
+            "payloadExtractedToDisk": false,
+            "fullRuntimeCreated": false,
+            "network": false,
+            "foreground": false,
+            "MacHardware": "NOT_RUN",
+            "Gatekeeper": "NOT_RUN",
+            "WindowsInstallUpgrade": "NOT_RUN",
+            "Webex": "NOT_RUN",
+            "publication": "NOT_AUTHORIZED_BY_THIS_AUDIT"
+          }
+        },
+        {
+          "target": "darwin-x64",
+          "candidate": {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-macOS-Intel-x64-candidate.zip",
+            "sha256": "2516d323f5fbebaea217a7fae457d3f88f0267e2230d83c9c27caf7cca56420f",
+            "bytes": 162673078
+          },
+          "sidecar": {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-macOS-Intel-x64-candidate.receipt.json",
+            "bytes": 115998,
+            "sha256": "b90bf410c70ab1b2708b356894684f32e21e75588f8bd4918975e1adb892fd74"
+          },
+          "auditReceipt": {
+            "file": "audit-94b-r2-darwin-x64-20261213-v2.json",
+            "bytes": 545334,
+            "sha256": "d02075a28e3051ba41fd51dba3f1d7e00ce4dc4b6316a377b9692053fb8c0013"
+          },
+          "status": "PASS_SCOPED_STATIC_CANDIDATE",
+          "entries": 395,
+          "expandedBytes": 331990566,
+          "outerScanEvidence": {
+            "file": "outer-scan-2516d323f5fbebae.json",
+            "reused": true,
+            "identityAnchor": "whole exact candidate SHA256 plus fresh ZIP metadata, rule set SHA and prior per-entry SHA/CRC scan",
+            "sha256": "3c6c67d6a2c490188d58dcee6d5c1d81a3a284f4b8807e3179cbaa0ad1e80f1c"
+          },
+          "findings": 221,
+          "unresolved": 0,
+          "classificationCounts": {
+            "PUBLIC_UPSTREAM_ATTRIBUTION_IN_EXACT_PINNED_NOTICE": 154,
+            "PUBLIC_URL_PATH_REGEX_HOME_FALSE_MATCH": 7,
+            "EXACT_OFFICIAL_BINARY_SUBSTRING_NO_LOCAL_INPUT": 1,
+            "PUBLIC_UPSTREAM_COPYRIGHT_ATTRIBUTION": 13,
+            "EXACT_PROTOBUF_DESCRIPTOR_REGEX_SUBSTRING": 7,
+            "PUBLIC_UPSTREAM_CERTIFICATE_AND_CA_CONTACT_DATA": 16,
+            "PYTHON_MATRIX_MULTIPLICATION_EXPRESSION_IN_EXACT_WORKER": 1,
+            "UPSTREAM_EMSCRIPTEN_STANDARD_VIRTUAL_FILESYSTEM_HOME": 4,
+            "UPSTREAM_OPENCV_BUILD_METADATA_IN_FIXED_MEDIAPIPE_WASM": 2,
+            "PUBLIC_UPSTREAM_RESEARCH_CONTACT_IN_FIXED_README": 1,
+            "PYTHON_MATRIX_MULTIPLICATION_IN_FIXED_BOOTSTRAP_WORKER": 1,
+            "PLIST_TEAM_ID_SUBSTITUTION_TEMPLATE": 5,
+            "EXPLICIT_ISOLATED_TEST_PATH_FIXTURE": 8,
+            "PYTHON_MATRIX_MULTIPLICATION_EXPRESSION": 1
+          },
+          "exactContextReview": {
+            "file": "exact-context-review-94b-r2-darwin-x64-20261213-v1.json",
+            "sha256": "1f8d3f9e0badf3a14ef9668748ace180e00f987f3bbbdbbd208da742e60446be",
+            "exactNotesApplied": 52,
+            "rawValuesEmitted": false
+          },
+          "knownUnsafeLocatorProbe": {
+            "receipt": {
+              "file": "known-unsafe-locator-check-94b-r2-20261213-v1.json",
+              "bytes": 925121,
+              "sha256": "80ea338e2a323dad623d24a008d3b393971ff69acfc737492a129c4152bc9a43"
+            },
+            "wholeCandidateMatches": 0,
+            "sidecarMatches": 0,
+            "outerEntryCount": 395,
+            "outerEntryMatches": 0,
+            "sourceFileCount": 485,
+            "sourceFileMatches": 0,
+            "retainedSourceTarFileCount": 243,
+            "retainedSourceTarFileMatches": 0,
+            "status": "PASS_EXACT_KNOWN_LOCATOR_ABSENCE"
+          },
+          "source": {
+            "snapshotSha256": "504902ad3743b51cb614621dfb32a9b80da99bc0bc9837e65c52810fd04cdbef",
+            "canonicalGitArchiveBytesExact": true,
+            "files": 485,
+            "bytes": 11546896,
+            "rawExactGitBlobFiles": 60,
+            "normalizedExactGitBlobFiles": 485,
+            "exactHistoricalPrivacyRepair": {
+              "path": "docs/verification-expression-profile-consistency.md",
+              "baselineGitBlob": "9ad3345576fface32f9c7e959399bae3170ed476",
+              "oldLineLFBytes": 292,
+              "oldLineSha256": "b0ea87d45978fe48c2a16cce0fd4c881a4d395ad713e9b6d04f037c910a8e440",
+              "newGitBlobSha256": "5cec8fabb34e6917af5dde205f12d06f6bee75653733e2064273b08f957267e7",
+              "exactlyOneSuppressed40ByteIdentifierReplaced": true,
+              "allOtherBaselineDocumentBytesPreserved": true,
+              "originalLiteralEmitted": false
+            }
+          },
+          "sourceArchiveEolNotes": 425,
+          "sourceMapCount": 5,
+          "sourcesContentBound": 168,
+          "mediaPipeWasm": {
+            "version": "0.10.21",
+            "lockIntegrity": "sha512-TuhKH+credq4zLksGbYrnvJ1aLIWMc5r0UHwzxzql4BHECJwIAoBR61ZrqwGOW6ZmSBIzU1t4VtKj8hbxFaKeA==",
+            "files": [
+              {
+                "file": "renderer/wasm/vision_wasm_internal.js",
+                "bytes": 204284,
+                "sha256": "4a97e2520ba506c680ecd6ba6acfb146888afa0e2746d57f205352bc6ebb82eb"
+              },
+              {
+                "file": "renderer/wasm/vision_wasm_internal.wasm",
+                "bytes": 9574032,
+                "sha256": "f00ec4731faa23b3e714d00e88d4d10e2df5c0a427d3a2b4ae6e3526fdd14ef7"
+              },
+              {
+                "file": "renderer/wasm/vision_wasm_nosimd_internal.js",
+                "bytes": 204137,
+                "sha256": "927def7b465c51b86e4b3060f93646aca4e27121f4b8fc0483786e407ea9cf1f"
+              },
+              {
+                "file": "renderer/wasm/vision_wasm_nosimd_internal.wasm",
+                "bytes": 9448638,
+                "sha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4"
+              }
+            ]
+          },
+          "embeddedModels": {
+            "actualFiles": [
+              {
+                "path": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/models/face_landmarker.task",
+                "bytes": 3758596,
+                "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+              },
+              {
+                "path": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/models/selfie_multiclass_256x256.tflite",
+                "bytes": 16371837,
+                "sha256": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0"
+              }
+            ],
+            "legacyEmbeddedNeuralModelsFlag": false,
+            "note": "Actual files were scanned and fixed-pinned. Historical false flag does not mean model-free payload or exclude these files; first-use avatar-generation model catalog is recorded separately."
+          },
+          "mediaInventory": {
+            "outerMedia": [
+              {
+                "path": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/electron.icns",
+                "bytes": 272259,
+                "sha256": "5a9a78d54c157f55672afea37037464858a87fd5f276fc8206787f366ed684cf",
+                "binding": "fixed-official-Electron",
+                "kind": "official-runtime-icon"
+              },
+              {
+                "path": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/runtime-bootstrap/assets/source/src/utils/resources/mask_template.png",
+                "bytes": 3470,
+                "sha256": "4c53e64a07ae3056af2b38548ae5b6cceb04d5c3e6514c7a8d2c3aff9da1ee76",
+                "binding": "fixed-runtime-bootstrap-input",
+                "kind": "512x512-upstream-grayscale-edge-mask-visually-inspected-on-2026-12-13-no-person-or-scene"
+              }
+            ],
+            "sourceArchiveRasterAudioVideoFiles": 0,
+            "nestedTARPolicy": "Exactly four upstream GIF and five upstream JPEG removed; every retained file SHA and effective metadata checked",
+            "limits": "Opaque pinned model/runtime/PDF bytes are covered by exact source hashes, not visual personal-image recognition"
+          },
+          "licenses": {
+            "noticeFiles": 280,
+            "ownHistoricalLockfileNpmPackages": 22,
+            "legalOpinion": "Not provided; source/pin/notice coverage only"
+          },
+          "correspondingSources": {
+            "tarTransforms": [
+              {
+                "originalFile": "pyvirtualcam-dbac4732.tar.gz",
+                "originalSha256": "c4a706bc192a5914b0aa02761daa755ba5d72c2724b77b207c6b17a4c6609782",
+                "newFile": "pyvirtualcam-dbac4732-source-no-demo-media.tar.gz",
+                "newSha256": "bd90a9ef5b81a2b83c50d1f12403a04d5169fffb219f42e6d86a298e98fb055f",
+                "removed": [
+                  {
+                    "path": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples/nyancat.gif",
+                    "bytes": 37758,
+                    "sha256": "b78dffa17b19b0850a3de4b9ec853c1b41d816adbfcffc5826136d42d9475bf1"
+                  },
+                  {
+                    "path": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples/screencasts/latency.gif",
+                    "bytes": 62233,
+                    "sha256": "9e5064860ddadd84201e463e44774bf126d0f233d6c036a4e5b0ccd483c0bb8e"
+                  },
+                  {
+                    "path": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples/screencasts/simple.gif",
+                    "bytes": 186173,
+                    "sha256": "8cc124183298c995e851d0b9df0bb4e14366265a66d279660d81b05eb7e0b104"
+                  },
+                  {
+                    "path": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples/screencasts/video.gif",
+                    "bytes": 2412625,
+                    "sha256": "278b3681d41aa6553536d555be6e7ba77c0067b3586f579cdf519147295229b4"
+                  }
+                ],
+                "keptRegularFiles": 70,
+                "allKeptRegularFileSHA256": "PASS",
+                "modifiedSourceNotice": "BELKA-SOURCE-OMISSIONS.json"
+              },
+              {
+                "originalFile": "libyuv-19bbedfd.tar.gz",
+                "originalSha256": "f47c7c8757ba56fcf5b20572c034f54be33e3a49c1666265e81fbba74cb704f0",
+                "newFile": "libyuv-19bbedfd-source-no-test-media.tar.gz",
+                "newSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155",
+                "removed": [
+                  {
+                    "path": "unit_test/testdata/test0.jpg",
+                    "bytes": 421,
+                    "sha256": "4e3390dc4b6d4cd972e6fee7a015ea3a9c7f21b0ac1776e871db82dd6fc1c267"
+                  },
+                  {
+                    "path": "unit_test/testdata/test1.jpg",
+                    "bytes": 735,
+                    "sha256": "1a76b6bda7d4be2545c10a708769b137161210f5dd57514586f239f75fb64e0d"
+                  },
+                  {
+                    "path": "unit_test/testdata/test2.jpg",
+                    "bytes": 685,
+                    "sha256": "f6e1f287bf372f2c38159a77f75a37292f761723b226d999a43d40d6044ec91c"
+                  },
+                  {
+                    "path": "unit_test/testdata/test3.jpg",
+                    "bytes": 704,
+                    "sha256": "b7f2eb279ab46aed255cc15c72a189c70b887f82db14fbc9ea40bd13baa66f74"
+                  },
+                  {
+                    "path": "unit_test/testdata/test4.jpg",
+                    "bytes": 701,
+                    "sha256": "7772bb7079c1180a01ea77de57a238d6b997b88da1515c9aa5e1f184cc14dd0a"
+                  }
+                ],
+                "keptRegularFiles": 171,
+                "allKeptRegularFileSHA256": "PASS",
+                "modifiedSourceNotice": "BELKA-SOURCE-OMISSIONS.json"
+              }
+            ],
+            "perEntryRepresentationNoteCounts": {
+              "pyvirtualcam-dbac4732.tar.gz": 25,
+              "libyuv-19bbedfd.tar.gz": 187
+            },
+            "metadataScope": "type, permissions, size, link, uid/gid, uname/gname, mtime unchanged. PAX redundant long path and redundant file-type mode bits have exact per-entry notes; raw metadata not universally identical."
+          },
+          "inventoryProvenance": {
+            "boundEntries": 395,
+            "unboundEntries": []
+          },
+          "boundaries": {
+            "targetExecuted": false,
+            "sourceCodeImported": false,
+            "payloadExtractedToDisk": false,
+            "fullRuntimeCreated": false,
+            "network": false,
+            "foreground": false,
+            "MacHardware": "NOT_RUN",
+            "Gatekeeper": "NOT_RUN",
+            "WindowsInstallUpgrade": "NOT_RUN",
+            "Webex": "NOT_RUN",
+            "publication": "NOT_AUTHORIZED_BY_THIS_AUDIT"
+          }
+        }
+      ],
+      "sourceStatusClean": true,
+      "ownedAuditSessionsRemaining": [],
+      "sessionScope": "Completed family only; another family can still have independent audits running",
+      "publicationStatus": "NOT_PUBLISHED",
+      "notes": [
+        "New source identity and mandatory exact historical single-token redaction independently checked; all other original document bytes preserved. Old six candidates remain BLOCKED and were not altered.",
+        "Every new whole candidate SHA freshly read. Full expanded outer CRC/SHA/pattern scan evidence may be reused only under exact same whole candidate SHA, fresh ZIP metadata and same scanner/rules revision; no package PASS inherited.",
+        "Exact context notes transferred only when complete entry bytes/size and exact encoding/offset/match/context match the individually reviewed baseline, then rebound to this new candidate. New or modified findings fail.",
+        "Known-locator probe independently read whole file, each expanded outer entry, nested SOURCE-CODE.zip files, every retained source TAR file and actual sidecar; ASCII and UTF16LE exact needle all zero. This one-needle absence does not prove all private data absent.",
+        "Canonical Git source archive exact; CRLF/LF-only source normalization proof per file, never universal raw-Git equality.",
+        "Two actual MediaPipe models and fixed grayscale mask scanned/pinned regardless of legacy embeddedNeuralModels=false ambiguity.",
+        "Upstream OpenCV build path, public contact/attribution and exact official binary opaque substrings remain with precise notes; full binary semantic decoding and universal secret absence are not claimed.",
+        "Historical functionality and OBS Mac route retained; no b6/PR6 features added. Mac unsigned, no Gatekeeper/signing/notarization/hardware/Webex acceptance.",
+        "No product/installer GUI, camera/microphone, real userData install/upgrade, paidCI, downloads, upload, release/tag mutation or publication. Supervisor review and director exact-file approval still required."
+      ]
+    }
+  },
+  "candidateMainFilesFreshlyRehashedByAssembler": [
+    {
+      "family": "28a",
+      "target": "win32-x64",
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-win32-x64-Setup.exe",
+      "sha256": "fb189bb6dcf92d878a08c8ad1ddb34370eae1fb8513cdd1c4fc031b5e8fa1987",
+      "bytes": 198710758
+    },
+    {
+      "family": "28a",
+      "target": "darwin-arm64",
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-macOS-Apple-arm64-candidate.zip",
+      "sha256": "04322c008e4b57a124930994085cab3f84c049b39910569de046b9e210a5a2eb",
+      "bytes": 158243330
+    },
+    {
+      "family": "28a",
+      "target": "darwin-x64",
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-macOS-Intel-x64-candidate.zip",
+      "sha256": "18270a8afddb930229d95fd6702111a33cc90062970542afb8e123cb3dd0056d",
+      "bytes": 162698973
+    },
+    {
+      "family": "94b",
+      "target": "win32-x64",
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-win32-x64-Setup.exe",
+      "sha256": "53afdce173546e0f495db44142aa44e482d4c104b83fa0ae776bd3009ab4749b",
+      "bytes": 198684916
+    },
+    {
+      "family": "94b",
+      "target": "darwin-arm64",
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-macOS-Apple-arm64-candidate.zip",
+      "sha256": "a3711f8057be0961232bdddda6c8755e13788be9e6c7852c9267331abd7e38db",
+      "bytes": 158217435
+    },
+    {
+      "family": "94b",
+      "target": "darwin-x64",
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-macOS-Intel-x64-candidate.zip",
+      "sha256": "2516d323f5fbebaea217a7fae457d3f88f0267e2230d83c9c27caf7cca56420f",
+      "bytes": 162673078
+    }
+  ],
+  "candidateMainFileBytes": 1039228490,
+  "actualFinalKnownLocatorProbeSummaries": {
+    "28a": {
+      "status": "PASS_EXACT_KNOWN_LOCATOR_ABSENCE",
+      "receipt": {
+        "file": "known-unsafe-locator-check-28a-r3-20261213-v1.json",
+        "bytes": 928037,
+        "sha256": "9f057099d5566e87cc7e7f97838db3e9c160b592e1195bdb039693738e7272d9"
+      },
+      "scope": "Fresh SHA-bound whole candidate file, every expanded outer ZIP member, nested SOURCE-CODE.zip member and retained corresponding-source TAR file plus actual sidecar, ASCII and UTF16LE exact needle across chunk boundaries",
+      "limits": "Absence of this one locator cannot replace broader privacy/license/source identity audit. No original unsafe source code fetched, no private values printed.",
+      "rows": [
+        {
+          "target": "win32-x64",
+          "candidate": {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-win32-x64-Setup.exe",
+            "bytes": 198710758,
+            "sha256": "fb189bb6dcf92d878a08c8ad1ddb34370eae1fb8513cdd1c4fc031b5e8fa1987",
+            "knownSuppressedLocatorMatches": 0
+          },
+          "outerEntries": 338,
+          "nestedSourceFiles": 489,
+          "retainedSourceTarFiles": 0,
+          "findings": []
+        },
+        {
+          "target": "darwin-arm64",
+          "candidate": {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-macOS-Apple-arm64-candidate.zip",
+            "bytes": 158243330,
+            "sha256": "04322c008e4b57a124930994085cab3f84c049b39910569de046b9e210a5a2eb",
+            "knownSuppressedLocatorMatches": 0
+          },
+          "outerEntries": 395,
+          "nestedSourceFiles": 489,
+          "retainedSourceTarFiles": 243,
+          "findings": []
+        },
+        {
+          "target": "darwin-x64",
+          "candidate": {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-macOS-Intel-x64-candidate.zip",
+            "bytes": 162698973,
+            "sha256": "18270a8afddb930229d95fd6702111a33cc90062970542afb8e123cb3dd0056d",
+            "knownSuppressedLocatorMatches": 0
+          },
+          "outerEntries": 395,
+          "nestedSourceFiles": 489,
+          "retainedSourceTarFiles": 243,
+          "findings": []
+        }
+      ]
+    },
+    "94b": {
+      "status": "PASS_EXACT_KNOWN_LOCATOR_ABSENCE",
+      "receipt": {
+        "file": "known-unsafe-locator-check-94b-r2-20261213-v1.json",
+        "bytes": 925121,
+        "sha256": "80ea338e2a323dad623d24a008d3b393971ff69acfc737492a129c4152bc9a43"
+      },
+      "scope": "Fresh SHA-bound whole candidate file, every expanded outer ZIP member, nested SOURCE-CODE.zip member and retained corresponding-source TAR file plus actual sidecar, ASCII and UTF16LE exact needle across chunk boundaries",
+      "limits": "Absence of this one locator cannot replace broader privacy/license/source identity audit. No original unsafe source code fetched, no private values printed.",
+      "rows": [
+        {
+          "target": "win32-x64",
+          "candidate": {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-win32-x64-Setup.exe",
+            "bytes": 198684916,
+            "sha256": "53afdce173546e0f495db44142aa44e482d4c104b83fa0ae776bd3009ab4749b",
+            "knownSuppressedLocatorMatches": 0
+          },
+          "outerEntries": 338,
+          "nestedSourceFiles": 485,
+          "retainedSourceTarFiles": 0,
+          "findings": []
+        },
+        {
+          "target": "darwin-arm64",
+          "candidate": {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-macOS-Apple-arm64-candidate.zip",
+            "bytes": 158217435,
+            "sha256": "a3711f8057be0961232bdddda6c8755e13788be9e6c7852c9267331abd7e38db",
+            "knownSuppressedLocatorMatches": 0
+          },
+          "outerEntries": 395,
+          "nestedSourceFiles": 485,
+          "retainedSourceTarFiles": 243,
+          "findings": []
+        },
+        {
+          "target": "darwin-x64",
+          "candidate": {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-macOS-Intel-x64-candidate.zip",
+            "bytes": 162673078,
+            "sha256": "2516d323f5fbebaea217a7fae457d3f88f0267e2230d83c9c27caf7cca56420f",
+            "knownSuppressedLocatorMatches": 0
+          },
+          "outerEntries": 395,
+          "nestedSourceFiles": 485,
+          "retainedSourceTarFiles": 243,
+          "findings": []
+        }
+      ]
+    }
+  },
+  "storageScope": "Six current historical review main packages only; not a global disk total, not current primary release/, not intermediates/old r1/donor dependencies or a free-space claim. No original or intermediate deleted.",
+  "temporaryReviewOutputsInventory": {
+    "logicalBytes": 3032680333,
+    "folders": [
+      {
+        "family": "28a",
+        "folder": "release",
+        "regularFiles": 14,
+        "logicalBytes": 1039712176,
+        "files": [
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261211-r2-1615926eaab9-macOS-Apple-arm64-candidate.receipt.json",
+            "bytes": 116847,
+            "category": "RECEIPT_OR_PACKAGING_INTERMEDIATE"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261211-r2-1615926eaab9-macOS-Apple-arm64-candidate.zip",
+            "bytes": 158240337,
+            "category": "BLOCKED_PREVIOUS_MAIN"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261211-r2-1615926eaab9-macOS-Intel-x64-candidate.receipt.json",
+            "bytes": 115998,
+            "category": "RECEIPT_OR_PACKAGING_INTERMEDIATE"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261211-r2-1615926eaab9-macOS-Intel-x64-candidate.zip",
+            "bytes": 162695981,
+            "category": "BLOCKED_PREVIOUS_MAIN"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261211-r2-1615926eaab9-win32-x64.receipt.json",
+            "bytes": 88839,
+            "category": "RECEIPT_OR_PACKAGING_INTERMEDIATE"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261211-r2-1615926eaab9-win32-x64.sha256",
+            "bytes": 146,
+            "category": "RECEIPT_OR_PACKAGING_INTERMEDIATE"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261211-r2-1615926eaab9-win32-x64.zip",
+            "bytes": 198592902,
+            "category": "PAYLOAD_ZIP_INTERMEDIATE"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-macOS-Apple-arm64-candidate.receipt.json",
+            "bytes": 116847,
+            "category": "RECEIPT_OR_PACKAGING_INTERMEDIATE"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-macOS-Apple-arm64-candidate.zip",
+            "bytes": 158243330,
+            "category": "CURRENT_REVIEW_MAIN"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-macOS-Intel-x64-candidate.receipt.json",
+            "bytes": 115998,
+            "category": "RECEIPT_OR_PACKAGING_INTERMEDIATE"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-macOS-Intel-x64-candidate.zip",
+            "bytes": 162698973,
+            "category": "CURRENT_REVIEW_MAIN"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-win32-x64.receipt.json",
+            "bytes": 89576,
+            "category": "RECEIPT_OR_PACKAGING_INTERMEDIATE"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-win32-x64.sha256",
+            "bytes": 146,
+            "category": "RECEIPT_OR_PACKAGING_INTERMEDIATE"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-win32-x64.zip",
+            "bytes": 198596256,
+            "category": "PAYLOAD_ZIP_INTERMEDIATE"
+          }
+        ],
+        "excludedSubdirectoriesNotTraversed": []
+      },
+      {
+        "family": "28a",
+        "folder": ".cache/bootstrap-installer",
+        "regularFiles": 8,
+        "logicalBytes": 397551238,
+        "files": [
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261211-r2-1615926eaab9-win32-x64-Setup.exe",
+            "bytes": 198707404,
+            "category": "BLOCKED_PREVIOUS_MAIN"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261211-r2-1615926eaab9-win32-x64-Setup.receipt.json",
+            "bytes": 4994,
+            "category": "RECEIPT_OR_PACKAGING_INTERMEDIATE"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261211-r2-1615926eaab9-win32-x64-Setup.stub.application.manifest",
+            "bytes": 754,
+            "category": "RECEIPT_OR_PACKAGING_INTERMEDIATE"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261211-r2-1615926eaab9-win32-x64-Setup.stub.exe",
+            "bytes": 60416,
+            "category": "RECEIPT_OR_PACKAGING_INTERMEDIATE"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-win32-x64-Setup.exe",
+            "bytes": 198710758,
+            "category": "CURRENT_REVIEW_MAIN"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-win32-x64-Setup.receipt.json",
+            "bytes": 5742,
+            "category": "RECEIPT_OR_PACKAGING_INTERMEDIATE"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-win32-x64-Setup.stub.application.manifest",
+            "bytes": 754,
+            "category": "RECEIPT_OR_PACKAGING_INTERMEDIATE"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-win32-x64-Setup.stub.exe",
+            "bytes": 60416,
+            "category": "RECEIPT_OR_PACKAGING_INTERMEDIATE"
+          }
+        ],
+        "excludedSubdirectoriesNotTraversed": []
+      },
+      {
+        "family": "94b",
+        "folder": "release",
+        "regularFiles": 14,
+        "logicalBytes": 1039560194,
+        "files": [
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r1-b934f671cee2-macOS-Apple-arm64-candidate.receipt.json",
+            "bytes": 116847,
+            "category": "RECEIPT_OR_PACKAGING_INTERMEDIATE"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r1-b934f671cee2-macOS-Apple-arm64-candidate.zip",
+            "bytes": 158215404,
+            "category": "BLOCKED_PREVIOUS_MAIN"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r1-b934f671cee2-macOS-Intel-x64-candidate.receipt.json",
+            "bytes": 115998,
+            "category": "RECEIPT_OR_PACKAGING_INTERMEDIATE"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r1-b934f671cee2-macOS-Intel-x64-candidate.zip",
+            "bytes": 162671046,
+            "category": "BLOCKED_PREVIOUS_MAIN"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r1-b934f671cee2-win32-x64.receipt.json",
+            "bytes": 89038,
+            "category": "RECEIPT_OR_PACKAGING_INTERMEDIATE"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r1-b934f671cee2-win32-x64.sha256",
+            "bytes": 146,
+            "category": "RECEIPT_OR_PACKAGING_INTERMEDIATE"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r1-b934f671cee2-win32-x64.zip",
+            "bytes": 198568022,
+            "category": "PAYLOAD_ZIP_INTERMEDIATE"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-macOS-Apple-arm64-candidate.receipt.json",
+            "bytes": 116847,
+            "category": "RECEIPT_OR_PACKAGING_INTERMEDIATE"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-macOS-Apple-arm64-candidate.zip",
+            "bytes": 158217435,
+            "category": "CURRENT_REVIEW_MAIN"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-macOS-Intel-x64-candidate.receipt.json",
+            "bytes": 115998,
+            "category": "RECEIPT_OR_PACKAGING_INTERMEDIATE"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-macOS-Intel-x64-candidate.zip",
+            "bytes": 162673078,
+            "category": "CURRENT_REVIEW_MAIN"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-win32-x64.receipt.json",
+            "bytes": 89775,
+            "category": "RECEIPT_OR_PACKAGING_INTERMEDIATE"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-win32-x64.sha256",
+            "bytes": 146,
+            "category": "RECEIPT_OR_PACKAGING_INTERMEDIATE"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-win32-x64.zip",
+            "bytes": 198570414,
+            "category": "PAYLOAD_ZIP_INTERMEDIATE"
+          }
+        ],
+        "excludedSubdirectoriesNotTraversed": []
+      },
+      {
+        "family": "94b",
+        "folder": ".cache/bootstrap-installer",
+        "regularFiles": 8,
+        "logicalBytes": 397500922,
+        "files": [
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r1-b934f671cee2-win32-x64-Setup.exe",
+            "bytes": 198682524,
+            "category": "BLOCKED_PREVIOUS_MAIN"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r1-b934f671cee2-win32-x64-Setup.receipt.json",
+            "bytes": 5197,
+            "category": "RECEIPT_OR_PACKAGING_INTERMEDIATE"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r1-b934f671cee2-win32-x64-Setup.stub.application.manifest",
+            "bytes": 754,
+            "category": "RECEIPT_OR_PACKAGING_INTERMEDIATE"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r1-b934f671cee2-win32-x64-Setup.stub.exe",
+            "bytes": 60416,
+            "category": "RECEIPT_OR_PACKAGING_INTERMEDIATE"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-win32-x64-Setup.exe",
+            "bytes": 198684916,
+            "category": "CURRENT_REVIEW_MAIN"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-win32-x64-Setup.receipt.json",
+            "bytes": 5945,
+            "category": "RECEIPT_OR_PACKAGING_INTERMEDIATE"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-win32-x64-Setup.stub.application.manifest",
+            "bytes": 754,
+            "category": "RECEIPT_OR_PACKAGING_INTERMEDIATE"
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-win32-x64-Setup.stub.exe",
+            "bytes": 60416,
+            "category": "RECEIPT_OR_PACKAGING_INTERMEDIATE"
+          }
+        ],
+        "excludedSubdirectoriesNotTraversed": []
+      },
+      {
+        "family": "28a",
+        "folder": "owned-preservation/blocked-intermediates/28a-r1",
+        "regularFiles": 2,
+        "logicalBytes": 158355803,
+        "files": [
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261211-r1-40af649cb2e9-macOS-Apple-arm64-candidate.receipt.json",
+            "bytes": 116847
+          },
+          {
+            "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261211-r1-40af649cb2e9-macOS-Apple-arm64-candidate.zip",
+            "bytes": 158238956
+          }
+        ]
+      }
+    ],
+    "scope": "Only known flat history release and SFX-cache output folders plus exact relocated r1 pair; includes rejected previous candidates and payload ZIPs. Excludes source/dist/dependencies/pinned models/caches and raw audit logs. Logical bytes, not physical allocation or C-drive free space. This total is not claimed to pass the primary delivery 1.2GB budget."
+  },
+  "prior802SourceNoticeReviewBeforeKnownLocatorGate": {
+    "file": "independent-license-source-review-20261213.json",
+    "bytes": 402344,
+    "sha256": "925e1675215c321b89a83aa9d5a743de4a42abdb2fe538290418304e4beb73c4"
+  },
+  "sourceReadiness": {
+    "28a": {
+      "file": "independent-28a-repaired-source-readiness-20261213-v1.json",
+      "bytes": 209187,
+      "sha256": "18bb14fef8a68980b8176175232b12878e4378f57de3208c84eb8f92a8ba0016"
+    },
+    "94b": {
+      "file": "independent-94b-repaired-source-readiness-20261213-v1.json",
+      "bytes": 208145,
+      "sha256": "e4d372e9d4cba58b316a2b5ebd9f1b131473874d695d1b2e792bc6d3693060be"
+    }
+  },
+  "currentSourceBuilds": {
+    "28a": {
+      "schemaVersion": 1,
+      "kind": "28a-r3-source-preparation-and-limited-build",
+      "recordedUtc": "2026-12-13T05:44:25.611372+00:00",
+      "status": "PASS_SCOPED_SOURCE_TINY_TESTS_BUILD_PENDING_INDEPENDENT_SOURCE_GATE",
+      "sourceCommit": "0b8608574b062692712026ac70f4ac015bc6863a",
+      "base": "0de3f21352c8affc8df88e8af580430f88f80cd1",
+      "sourceStatusClean": true,
+      "sourceBranchPushed": false,
+      "marker": {
+        "schemaVersion": 1,
+        "kind": "SANITIZED_REBUILD",
+        "family": "28a",
+        "label": "rebuild-28a-20261213-r3",
+        "historicalTag": "v0.1.0-dev.6-28a4942d4d10",
+        "historicalFingerprint": "28a4942d4d103c75e2d677e2e33d0e11807e64706266b291482fd49c45ae7f60",
+        "safeSourceRef": "0de3f21352c8affc8df88e8af580430f88f80cd1",
+        "rebuildDate": "2026-12-13"
+      },
+      "buildIdentity": {
+        "schemaVersion": 1,
+        "version": "0.1.0-dev.6",
+        "buildHash": "17e2a663c8a4",
+        "sourceFingerprint": "17e2a663c8a44d2bef7e8250d4ac18bc2f7523784d3dab8bc2f5ec02228e0d34",
+        "sourceRevision": "0b8608574b062692712026ac70f4ac015bc6863a",
+        "productionFiles": 132
+      },
+      "compiled": {
+        "main.cjs": "675c15e62d44fb447c6da1bb745312aa27a133f4b2b00f8560aef16d5131e1b4",
+        "preload.cjs": "93735fa88fc01f5f8a87036d79c89b7764a46f995f07d7b2ef4124ca3f44be9c",
+        "renderer/renderer.js": "9bedf28d754c285aac5038a20c7f4f968068ff10f80b4b8c341e8381b7aa16f0"
+      },
+      "compiledApplicationBytesMatchPrevious802": true,
+      "context": {
+        "schemaVersion": 1,
+        "kind": "SANITIZED_REBUILD",
+        "family": "28a",
+        "label": "rebuild-28a-20261213-r3",
+        "historicalTag": "v0.1.0-dev.6-28a4942d4d10",
+        "historicalFingerprint": "28a4942d4d103c75e2d677e2e33d0e11807e64706266b291482fd49c45ae7f60",
+        "safeSourceRef": "0de3f21352c8affc8df88e8af580430f88f80cd1",
+        "rebuildDate": "2026-12-13",
+        "historicalPrivacyCorrection": {
+          "path": "docs/verification-expression-profile-consistency.md",
+          "baselineGitBlob": "9ad3345576fface32f9c7e959399bae3170ed476",
+          "oldLineSha256": "b0ea87d45978fe48c2a16cce0fd4c881a4d395ad713e9b6d04f037c910a8e440",
+          "needleSha256": "8942cf3f0dd85b9b5096f68421a6bb04d1c7b1a8d09b53f56b683b159a63d781",
+          "replacement": "[REDACTED_UNSAFE_HISTORICAL_SOURCE]",
+          "resultSha256": "5cec8fabb34e6917af5dde205f12d06f6bee75653733e2064273b08f957267e7",
+          "otherDocumentBytesUnchanged": true,
+          "originalLocatorEmitted": false
+        },
+        "rebuiltSourceCommit": "0b8608574b062692712026ac70f4ac015bc6863a",
+        "changedSourcePaths": [
+          ".gitattributes",
+          "HISTORICAL-REBUILD.md",
+          "docs/verification-expression-profile-consistency.md",
+          "package.json",
+          "tools/build-bootstrap-installer.py",
+          "tools/historical_rebuild.py",
+          "tools/licenses/Undici-MIT.txt",
+          "tools/package-bootstrap.py",
+          "tools/package-macos-bootstrap.py",
+          "tools/package.py",
+          "tools/publication_inputs.py",
+          "tools/test_historical_macos_package.py",
+          "tools/test_historical_windows_package.py",
+          "tools/test_publication_inputs.py"
+        ],
+        "functionalSourcePolicy": "No apps/packages/native/schema/worker changes; root package differs only by provenance. Both fixed historical families apply one hash-bound historical locator redaction; 94b additionally takes the exact 28a license-only catalog/notice bytes.",
+        "originalBytesRecovered": false,
+        "publicationStatus": "NOT_PUBLISHED"
+      },
+      "sourceArchive": {
+        "bytes": 3483064,
+        "sha256": "c969b7cbca7368ac802472374e00e0e77c80c503296ac018d032055a31d602cc",
+        "kind": "canonical fixed Git archive; not all raw Git blobs are EOL equal"
+      },
+      "originalUnsafeLocatorProbe": {
+        "needleBytes": 40,
+        "needleSha256": "8942cf3f0dd85b9b5096f68421a6bb04d1c7b1a8d09b53f56b683b159a63d781",
+        "countsAcrossEverySourceMember": {
+          "ascii": 0,
+          "utf16le": 0,
+          "utf16be": 0
+        },
+        "rawOriginalValueEmitted": false
+      },
+      "sharedPolicyFiles": [
+        {
+          "path": "tools/historical_rebuild.py",
+          "bytes": 8196,
+          "sha256": "2095ee8641981a8e643b27578da793da4a46a3dc151351fe84b6914a068a187a",
+          "byteExactShared": true
+        },
+        {
+          "path": "tools/test_historical_windows_package.py",
+          "bytes": 12340,
+          "sha256": "46a7bc07b510406c2aee00028f589a2cc6166b7c26ca5d995146650154a4a1ec",
+          "byteExactShared": true
+        },
+        {
+          "path": "tools/test_publication_inputs.py",
+          "bytes": 6413,
+          "sha256": "3233f0189c5c6e3a6427a1360124ff62ec9b8d615e3d356c4147dd1580c9407d",
+          "byteExactShared": true
+        }
+      ],
+      "macFixtureNote": "Exact shared test except its synthetic provenance marker is28a family/date/r3; real production Mac packager unchanged.",
+      "rootFieldsExceptMarkerEqualBase": true,
+      "functionalCodeBuildLockUnchanged": true,
+      "tinyTests": {
+        "schemaVersion": 1,
+        "status": "PASS_TARGETED_TINY_FIXTURES",
+        "sourceCommit": "0b8608574b062692712026ac70f4ac015bc6863a",
+        "historicalTests": 27,
+        "publicationTests": 11,
+        "skipCount": 0,
+        "runs": [
+          {
+            "pattern": "test_historical_*.py",
+            "expectedTests": 27,
+            "exitCode": 0,
+            "startedUtc": "2026-12-13T05:42:34.062090+00:00",
+            "finishedUtc": "2026-12-13T05:42:35.894654+00:00",
+            "log": "28a-r3-historical-20261213.log",
+            "bytes": 3510,
+            "sha256": "71e85d1dcdc21935d49e78ea32b44db8889b84f4a76b2ebd9ecd7b5a15642903"
+          },
+          {
+            "pattern": "test_publication_inputs.py",
+            "expectedTests": 11,
+            "exitCode": 0,
+            "startedUtc": "2026-12-13T05:42:35.894654+00:00",
+            "finishedUtc": "2026-12-13T05:42:36.985644+00:00",
+            "log": "28a-r3-publication-20261213.log",
+            "bytes": 1260,
+            "sha256": "fdc70e68248869f38f65ea35d170df86f04e08ae5415afa4ae6f873583e9a695"
+          }
+        ],
+        "fixedCacheRestore": [
+          {
+            "file": "pyvirtualcam-dbac4732.tar.gz",
+            "bytes": 2667363,
+            "sha256": "c4a706bc192a5914b0aa02761daa755ba5d72c2724b77b207c6b17a4c6609782",
+            "createdRegularHardlink": true,
+            "sameFileId": true,
+            "sourceContentModified": false
+          },
+          {
+            "file": "libyuv-19bbedfd.tar.gz",
+            "bytes": 521491,
+            "sha256": "f47c7c8757ba56fcf5b20572c034f54be33e3a49c1666265e81fbba74cb704f0",
+            "createdRegularHardlink": true,
+            "sameFileId": true,
+            "sourceContentModified": false
+          }
+        ],
+        "scope": "Tiny synthetic guards plus two exact cached TAR goldens; no product/App/runtime execution, no network, no source changes. New regular hardlinks change only link counts; no claim of zero filesystem metadata cost.",
+        "original802TestsChangedRetroactively": false
+      },
+      "sourcePatternNotes": {
+        "file": "source-scan-28a-r3-20261213-review.json",
+        "bytes": 12778,
+        "sha256": "dc97ad0fab433cedeecedd11a869d1e066a2c1a74d82a90b564b5c185ae5a4d1"
+      },
+      "sourcePatternClassification": {
+        "exactReviewed": 14,
+        "unreviewed": 0,
+        "notBlanketPrivacyGuarantee": true
+      },
+      "logs": [
+        {
+          "file": "28a-r3-historical-20261213.log",
+          "bytes": 3510,
+          "sha256": "71e85d1dcdc21935d49e78ea32b44db8889b84f4a76b2ebd9ecd7b5a15642903"
+        },
+        {
+          "file": "28a-r3-publication-20261213.log",
+          "bytes": 1260,
+          "sha256": "fdc70e68248869f38f65ea35d170df86f04e08ae5415afa4ae6f873583e9a695"
+        },
+        {
+          "file": "28a-typecheck-r3-final.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "28a-typecheck-r3-final.log.receipt.json",
+          "bytes": 628,
+          "sha256": "c7c66b8a7860ebfcba3484e7570fc2f4a68bd30e6f26855536ba68e64d7487cb"
+        },
+        {
+          "file": "28a-build-r3-final.log",
+          "bytes": 110,
+          "sha256": "3a00d73662aa4d485bb7840609f30d090d775b26bcd2b9b1b56f89f76cfb7844"
+        },
+        {
+          "file": "28a-build-r3-final.log.receipt.json",
+          "bytes": 593,
+          "sha256": "8a97a238d3860bec9ca6a7e30cceefb929c7fbb283137dea2a4b5264fa849bdd"
+        },
+        {
+          "file": "28a-build-binding-r3-final.log",
+          "bytes": 603,
+          "sha256": "850d7b01a6cf309563aeee822c888fdba8f1357368e3f21800408f972cc767f7"
+        },
+        {
+          "file": "28a-build-binding-r3-final.log.receipt.json",
+          "bytes": 702,
+          "sha256": "314c1c0b66e2f5e95301d82a6e77398c57cbab20ed55ff36b0bf205f548934c2"
+        }
+      ],
+      "oldCandidateStatus": "802/r2 candidates retained unchanged as NOT_FOR_PUBLICATION due exact historical source-locator residue; prior producer/pattern PASS does not clear blocker",
+      "boundaries": {
+        "applicationOrForegroundExecuted": false,
+        "testsFull683Rerun": false,
+        "candidateProduced": false,
+        "published": false,
+        "cloudMutations": false,
+        "privateLocationsScanned": false
+      }
+    },
+    "94b": {
+      "schemaVersion": 1,
+      "createdUtc": "2026-12-13T05:40:13.181854+00:00",
+      "status": "PASS_SCOPED_R2_SOURCE_TYPECHECK_BUILD_BINDING_PENDING_INDEPENDENT_SOURCE_GATE",
+      "buildIdentity": {
+        "schemaVersion": 1,
+        "version": "0.1.0-dev.6",
+        "buildHash": "38e085f4429e",
+        "sourceFingerprint": "38e085f4429ee98a87569ca98126513eebfe85999e24beb1ba1609384a39620c",
+        "sourceRevision": "883c140d353195831a94237875f338ff76aaeb1c",
+        "productionFiles": 132
+      },
+      "compiled": {
+        "main.cjs": "675c15e62d44fb447c6da1bb745312aa27a133f4b2b00f8560aef16d5131e1b4",
+        "preload.cjs": "93735fa88fc01f5f8a87036d79c89b7764a46f995f07d7b2ef4124ca3f44be9c",
+        "renderer/renderer.js": "9bedf28d754c285aac5038a20c7f4f968068ff10f80b4b8c341e8381b7aa16f0"
+      },
+      "sourcePreparation": {
+        "file": "94b-source-preparation-20261213-r2.json",
+        "bytes": 120747,
+        "sha256": "6a3f1a67e6cf9e4b0d9ad95079d446ea00ee33657786df02effa7e2d9d7e7345"
+      },
+      "logs": [
+        {
+          "stage": "typecheck",
+          "runReceipt": {
+            "file": "94b-typecheck-20261213-r2.log.receipt.json",
+            "bytes": 631,
+            "sha256": "cd06fee05f3347497a32d22f9177f3c80728ce1706ea1eb158f781f106306c3a"
+          },
+          "rawLog": {
+            "file": "94b-typecheck-20261213-r2.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "exitCode": 0
+        },
+        {
+          "stage": "build",
+          "runReceipt": {
+            "file": "94b-build-20261213-r2.log.receipt.json",
+            "bytes": 596,
+            "sha256": "56af2d60f961eb0ce63d73ce13ee9efc79b6b9d915cc4e1c2e71903c34a0b58e"
+          },
+          "rawLog": {
+            "file": "94b-build-20261213-r2.log",
+            "bytes": 110,
+            "sha256": "5fc16c8b1c07e02f353b843203d44d6deb66a966e7fa8493302f7e3144548aaf"
+          },
+          "exitCode": 0
+        },
+        {
+          "stage": "binding",
+          "runReceipt": {
+            "file": "94b-binding-20261213-r2.log.receipt.json",
+            "bytes": 705,
+            "sha256": "8e4686026dc29da889d6243e8e536b235da9524da7ee66ffa739126fc9f7dd7c"
+          },
+          "rawLog": {
+            "file": "94b-binding-20261213-r2.log",
+            "bytes": 603,
+            "sha256": "fc2b40479cf42f287d5e8c5cce6187e726decc4548cd003f2cb11631c564a12a"
+          },
+          "exitCode": 0
+        }
+      ],
+      "sourceGitStatusClean": true,
+      "r1ArtifactsRetainedButBlocked": true,
+      "packageStatus": "NEW_R2_NOT_BUILT",
+      "publicationStatus": "NOT_PUBLISHED",
+      "foreground": false,
+      "productAppExecuted": false,
+      "sourceScannerCaptureWrapperNote": {
+        "session": 30079,
+        "scanReceiptCompletedAndContextuallyReviewed": true,
+        "normalExitNotObserved": true,
+        "ownCaptureWrapperCtrlCExitCode": 1,
+        "scope": "Source scan JSON was already fully written; no producer or product was cancelled"
+      },
+      "limits": [
+        "Fresh source/typecheck/build and known-locator redaction proof only, no candidate binary privacy/OS/Webex claim",
+        "Await independent new-source needle gate before r2 packages"
+      ]
+    }
+  },
+  "rejectedEarlierCandidateRecord": {
+    "schemaVersion": 1,
+    "kind": "SIX_OLD_REBUILD_CANDIDATE_PUBLICATION_BLOCKER_OVERRIDES_PRIOR_SCOPED_PATTERN_PASS",
+    "createdAtUTC": "2026-12-13T05:36:53.150008+00:00",
+    "status": "BLOCKED_KNOWN_UNSAFE_SOURCE_LOCATOR_PRESENT",
+    "finding": "One exact known unsafe historical source identifier remains in docs/verification-expression-profile-consistency.md inside all six actual SOURCE-CODE.zip archives. Value was not emitted.",
+    "rows": [
+      {
+        "family": "28a",
+        "label": "rebuild-28a-20261211-r2",
+        "target": "win32-x64",
+        "candidate": {
+          "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261211-r2-1615926eaab9-win32-x64-Setup.exe",
+          "bytes": 198707404,
+          "sha256": "006cbe8771e5c331d73af0c41d605ba03676a5815a7c3e0d7ef9d966d07c5f11",
+          "knownSuppressedLocatorMatches": 0
+        },
+        "sidecar": {
+          "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261211-r2-1615926eaab9-win32-x64-Setup.receipt.json",
+          "bytes": 4994,
+          "sha256": "fa439e1ef7b91fc53fcdac38bd1ad84e2cf5e52c4293615cf5d29ac83fa3edbb",
+          "knownSuppressedLocatorMatches": 0
+        },
+        "knownUnsafeLocatorProbe": {
+          "file": "known-unsafe-locator-check-28a-r2-20261213-v1.json",
+          "bytes": 928591,
+          "sha256": "7f12db02fcbe4872795899255845d83205eae37cc177400277337bc15d4660ac"
+        },
+        "findings": [
+          {
+            "scope": "SOURCE-CODE.zip-entry",
+            "path": "docs/verification-expression-profile-consistency.md",
+            "count": 1
+          }
+        ],
+        "outerEntryCount": 338,
+        "sourceFileCount": 489,
+        "priorPatternStaticAudit": {
+          "receipt": {
+            "file": "audit-28a-r2-win32-x64-20261213-v6.json",
+            "bytes": 1211349,
+            "sha256": "525b32f7d5b1f4ec49cdc9c5072b1e5b3874dc1199a5fc11d81a206b63287d18"
+          },
+          "status": "PASS_SCOPED_STATIC_CANDIDATE",
+          "issues": [],
+          "scope": "Prior bounded regex/source/license audit, did not enforce newly required known locator gate"
+        },
+        "currentPublicationReadiness": "BLOCKED_KNOWN_UNSAFE_SOURCE_LOCATOR_PRESENT",
+        "requiredRepair": "New source/label/fingerprint/package identity with exact single-token historical document redaction, full new candidate audit and exact needle probe; no in-place binary patch"
+      },
+      {
+        "family": "28a",
+        "label": "rebuild-28a-20261211-r2",
+        "target": "darwin-arm64",
+        "candidate": {
+          "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261211-r2-1615926eaab9-macOS-Apple-arm64-candidate.zip",
+          "bytes": 158240337,
+          "sha256": "1c4be46c5237e6ad44f597e6c823b72b2a34fba4e74a7a123c0ab0e534c0401d",
+          "knownSuppressedLocatorMatches": 0
+        },
+        "sidecar": {
+          "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261211-r2-1615926eaab9-macOS-Apple-arm64-candidate.receipt.json",
+          "bytes": 116847,
+          "sha256": "f14670bd89b3080c0cb77a73453c065af697e018f105312dead75ad9fa5e7fda",
+          "knownSuppressedLocatorMatches": 0
+        },
+        "knownUnsafeLocatorProbe": {
+          "file": "known-unsafe-locator-check-28a-r2-20261213-v1.json",
+          "bytes": 928591,
+          "sha256": "7f12db02fcbe4872795899255845d83205eae37cc177400277337bc15d4660ac"
+        },
+        "findings": [
+          {
+            "scope": "SOURCE-CODE.zip-entry",
+            "path": "docs/verification-expression-profile-consistency.md",
+            "count": 1
+          }
+        ],
+        "outerEntryCount": 395,
+        "sourceFileCount": 489,
+        "priorPatternStaticAudit": {
+          "receipt": {
+            "file": "audit-28a-r2-darwin-arm64-20261213-v6.json",
+            "bytes": 534816,
+            "sha256": "1ac56fa5359f3190ca509b24771eddb5b6c975ff2d41300c83f5c2229ccf3f59"
+          },
+          "status": "PASS_SCOPED_STATIC_CANDIDATE",
+          "issues": [],
+          "scope": "Prior bounded regex/source/license audit, did not enforce newly required known locator gate"
+        },
+        "currentPublicationReadiness": "BLOCKED_KNOWN_UNSAFE_SOURCE_LOCATOR_PRESENT",
+        "requiredRepair": "New source/label/fingerprint/package identity with exact single-token historical document redaction, full new candidate audit and exact needle probe; no in-place binary patch"
+      },
+      {
+        "family": "28a",
+        "label": "rebuild-28a-20261211-r2",
+        "target": "darwin-x64",
+        "candidate": {
+          "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261211-r2-1615926eaab9-macOS-Intel-x64-candidate.zip",
+          "bytes": 162695981,
+          "sha256": "345209f418407c4c7f55fd6010ec8f429e5c8a3fb83a78f22ac9b8b2e88019e2",
+          "knownSuppressedLocatorMatches": 0
+        },
+        "sidecar": {
+          "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261211-r2-1615926eaab9-macOS-Intel-x64-candidate.receipt.json",
+          "bytes": 115998,
+          "sha256": "45727997f71fb7e839564c6d0fdcd775e137ed79bb61eea5c83b344d785f93a8",
+          "knownSuppressedLocatorMatches": 0
+        },
+        "knownUnsafeLocatorProbe": {
+          "file": "known-unsafe-locator-check-28a-r2-20261213-v1.json",
+          "bytes": 928591,
+          "sha256": "7f12db02fcbe4872795899255845d83205eae37cc177400277337bc15d4660ac"
+        },
+        "findings": [
+          {
+            "scope": "SOURCE-CODE.zip-entry",
+            "path": "docs/verification-expression-profile-consistency.md",
+            "count": 1
+          }
+        ],
+        "outerEntryCount": 395,
+        "sourceFileCount": 489,
+        "priorPatternStaticAudit": {
+          "receipt": {
+            "file": "audit-28a-r2-darwin-x64-20261213-v6.json",
+            "bytes": 537074,
+            "sha256": "336da29de4977e3800418686846e256a0597f3989a678f41d729fba1a3b28b96"
+          },
+          "status": "PASS_SCOPED_STATIC_CANDIDATE",
+          "issues": [],
+          "scope": "Prior bounded regex/source/license audit, did not enforce newly required known locator gate"
+        },
+        "currentPublicationReadiness": "BLOCKED_KNOWN_UNSAFE_SOURCE_LOCATOR_PRESENT",
+        "requiredRepair": "New source/label/fingerprint/package identity with exact single-token historical document redaction, full new candidate audit and exact needle probe; no in-place binary patch"
+      },
+      {
+        "family": "94b",
+        "label": "rebuild-94b-20261213-r1",
+        "target": "win32-x64",
+        "candidate": {
+          "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r1-b934f671cee2-win32-x64-Setup.exe",
+          "bytes": 198682524,
+          "sha256": "34ddb9d109223eae70977445668cc4733a8ff44ebfe1fbcc05772e50e5e17737",
+          "knownSuppressedLocatorMatches": 0
+        },
+        "sidecar": {
+          "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r1-b934f671cee2-win32-x64-Setup.receipt.json",
+          "bytes": 5197,
+          "sha256": "2d0ac3afcb5d2ca927a34d23194dcb688d09f68f9fb94c2fc0f26b0dd1df1e14",
+          "knownSuppressedLocatorMatches": 0
+        },
+        "knownUnsafeLocatorProbe": {
+          "file": "known-unsafe-locator-check-94b-r1-20261213-v1.json",
+          "bytes": 727902,
+          "sha256": "9ad58819cd24b0b790d7463261e85954c157e0de3c013350b07ae0bb6c3b93ed"
+        },
+        "findings": [
+          {
+            "scope": "SOURCE-CODE.zip-entry",
+            "path": "docs/verification-expression-profile-consistency.md",
+            "count": 1
+          }
+        ],
+        "outerEntryCount": 338,
+        "sourceFileCount": 485,
+        "priorPatternStaticAudit": {
+          "status": "NOT_RUN; stopped after real privacy blocker found, no redundant full Windows94r1 audit"
+        },
+        "currentPublicationReadiness": "BLOCKED_KNOWN_UNSAFE_SOURCE_LOCATOR_PRESENT",
+        "requiredRepair": "New source/label/fingerprint/package identity with exact single-token historical document redaction, full new candidate audit and exact needle probe; no in-place binary patch"
+      },
+      {
+        "family": "94b",
+        "label": "rebuild-94b-20261213-r1",
+        "target": "darwin-arm64",
+        "candidate": {
+          "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r1-b934f671cee2-macOS-Apple-arm64-candidate.zip",
+          "bytes": 158215404,
+          "sha256": "c0503fbf8cfc641c6aa3de70642c7ee7b0776f96c32de113b40fc1c8541128a5",
+          "knownSuppressedLocatorMatches": 0
+        },
+        "sidecar": {
+          "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r1-b934f671cee2-macOS-Apple-arm64-candidate.receipt.json",
+          "bytes": 116847,
+          "sha256": "4cafa64c1af67eac26fed6de79e46fd1ab2a0b7456640224f0d9b8f417324876",
+          "knownSuppressedLocatorMatches": 0
+        },
+        "knownUnsafeLocatorProbe": {
+          "file": "known-unsafe-locator-check-94b-r1-20261213-v1.json",
+          "bytes": 727902,
+          "sha256": "9ad58819cd24b0b790d7463261e85954c157e0de3c013350b07ae0bb6c3b93ed"
+        },
+        "findings": [
+          {
+            "scope": "SOURCE-CODE.zip-entry",
+            "path": "docs/verification-expression-profile-consistency.md",
+            "count": 1
+          }
+        ],
+        "outerEntryCount": 395,
+        "sourceFileCount": 485,
+        "priorPatternStaticAudit": {
+          "receipt": {
+            "file": "audit-94b-r1-darwin-arm64-20261213-v2.json",
+            "bytes": 541929,
+            "sha256": "b26c98565a33c3ffe089e0fdb29ba90bd1ada8b32d5ae8372bcdf675f1649fa8"
+          },
+          "status": "PASS_SCOPED_STATIC_CANDIDATE",
+          "issues": [],
+          "scope": "Prior bounded regex/source/license audit, did not enforce newly required known locator gate"
+        },
+        "currentPublicationReadiness": "BLOCKED_KNOWN_UNSAFE_SOURCE_LOCATOR_PRESENT",
+        "requiredRepair": "New source/label/fingerprint/package identity with exact single-token historical document redaction, full new candidate audit and exact needle probe; no in-place binary patch"
+      },
+      {
+        "family": "94b",
+        "label": "rebuild-94b-20261213-r1",
+        "target": "darwin-x64",
+        "candidate": {
+          "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r1-b934f671cee2-macOS-Intel-x64-candidate.zip",
+          "bytes": 162671046,
+          "sha256": "2e01a5297c62c1b363c7f6599273a25c38242d3419512576a276e6e36108173f",
+          "knownSuppressedLocatorMatches": 0
+        },
+        "sidecar": {
+          "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r1-b934f671cee2-macOS-Intel-x64-candidate.receipt.json",
+          "bytes": 115998,
+          "sha256": "af341638d0db32473024f1c547f7e02d76c0ee3bf282d645c68bd0a3f9b36056",
+          "knownSuppressedLocatorMatches": 0
+        },
+        "knownUnsafeLocatorProbe": {
+          "file": "known-unsafe-locator-check-94b-r1-20261213-v1.json",
+          "bytes": 727902,
+          "sha256": "9ad58819cd24b0b790d7463261e85954c157e0de3c013350b07ae0bb6c3b93ed"
+        },
+        "findings": [
+          {
+            "scope": "SOURCE-CODE.zip-entry",
+            "path": "docs/verification-expression-profile-consistency.md",
+            "count": 1
+          }
+        ],
+        "outerEntryCount": 395,
+        "sourceFileCount": 485,
+        "priorPatternStaticAudit": {
+          "receipt": {
+            "file": "audit-94b-r1-darwin-x64-20261213-v2.json",
+            "bytes": 544686,
+            "sha256": "f15fd95d3accd9b2bcd67b01f7262ce2bd0e5cc46b0fa0c06d97b6b43c4aae47"
+          },
+          "status": "PASS_SCOPED_STATIC_CANDIDATE",
+          "issues": [],
+          "scope": "Prior bounded regex/source/license audit, did not enforce newly required known locator gate"
+        },
+        "currentPublicationReadiness": "BLOCKED_KNOWN_UNSAFE_SOURCE_LOCATOR_PRESENT",
+        "requiredRepair": "New source/label/fingerprint/package identity with exact single-token historical document redaction, full new candidate audit and exact needle probe; no in-place binary patch"
+      }
+    ],
+    "gateContext": {
+      "file": "94b-r1-source-locator-blocker-context-20261213-v2.json",
+      "bytes": 1742,
+      "sha256": "38e743cb829fbb98a45683cdd060277587dd1538c66ebfc470016168605bf7d5"
+    },
+    "boundaries": {
+      "oldSourcesOrCandidatesModified": false,
+      "oldReceiptsOverwritten": false,
+      "foreground": false,
+      "productExecuted": false,
+      "publication": false
+    },
+    "limits": [
+      "28 probe includes retained corresponding-source TAR content; 94r1 initial probe included whole files/outer entries/source ZIP/sidecars; initial94probe did not claim nested TAR needle coverage. New final candidate probes will include all retained TAR files.",
+      "Prior 28v6 and 94Macv2 PASS remain accurate only within their documented pattern/static scopes, and cannot authorize publication after this new blocker.",
+      "No complete original historical binary recovered.",
+      "All old candidate bytes and receipts retained."
+    ]
+  },
+  "reversibleIntermediatePreservation": {
+    "receipt": {
+      "file": "28a-r1-arm-preservation-20261213.json",
+      "bytes": 3285,
+      "sha256": "7255c474e256c58ee8e28789cbc10a21fce66cc61b43b4762690827587523940"
+    },
+    "bytesRelocated": 158355803,
+    "scope": "Only superseded28a r1 arm64 ZIP and original receipt moved intact to owned ignored preservation; SHA/FileID/mtime/links unchanged. No deletion and no disk space released."
+  },
+  "buildTimeStatusNote": "Producer/source-build receipts retain their original time-point states (including NOT_BUILT or no push); later candidate audit and source-only push evidence are separate and do not rewrite them.",
+  "existingPrimaryDeliveryRecheck": {
+    "result": {
+      "status": "PASS",
+      "issues": [],
+      "checkedArtifacts": 4,
+      "checkedArtifactBytes": 901144703,
+      "releaseBytes": 901425297,
+      "stalePackageBytes": 0,
+      "readOnly": true,
+      "scanScope": "release flat entries and only .cache/retained-{main,foreground,scene-flow,layer-prompts}* flat entries; no runtime/model/userdata scan"
+    },
+    "flatFiles": 14,
+    "receipt": {
+      "file": "primary-release-check-20261213.receipt.json",
+      "bytes": 464,
+      "sha256": "7bd1e2d52df96d72888382f631c12536e8211a32c02d760ae337adc28cf8e88a"
+    },
+    "scope": "Existing primary release/ only; this is separate from the six historical candidates, and does not repackage or change its metadata."
+  },
+  "existingDeliveryAdditionalLocatorFollowup": {
+    "schemaVersion": 1,
+    "kind": "LIMITED_EXISTING_DELIVERY_EMBEDDED_DOCUMENT_KNOWN_SOURCE_LOCATOR_FOLLOWUP",
+    "createdAtUTC": "2026-12-13T06:02:14.117004+00:00",
+    "status": "KNOWN_SOURCE_LOCATOR_CONFIRMED_IN_CURRENT_LOCAL_C8_AND_BYTE_BOUND_B6_MAC_PACKAGES",
+    "rows": [
+      {
+        "target": "win32-x64",
+        "actualCandidate": {
+          "file": "belka-avatar-cam-0.1.0-dev.6-2c3a777098d5-win32-x64-Setup.exe",
+          "bytes": 198114755,
+          "sha256": "3ca84fb107ee34d093378fd3150bd54917d315ed0b6f20e929d8b6c0c081e71e"
+        },
+        "currentDeliveryManifest": {
+          "file": "delivery.json",
+          "bytes": 34302,
+          "sha256": "7de5d86b5c365e0b457d8354185221f87974454d0f62fad36601b7633af1a64e"
+        },
+        "buildIdentity": {
+          "schemaVersion": 1,
+          "version": "0.1.0-dev.6",
+          "buildHash": "2c3a777098d5",
+          "sourceFingerprint": "2c3a777098d57eff121c6403e98736ee1a47dfdc44c223103089b98fc0d4dff6",
+          "sourceRevision": "c8e027f27283f8065db47c485cac2398a6d50f22",
+          "productionFiles": 136
+        },
+        "embeddedSourceArchive": {
+          "path": "Belka Avatar Cam-win32-x64/SOURCE-CODE.zip",
+          "bytes": 3640536,
+          "sha256": "6268abc897e3dbe44be4b970bfbaba58e9369e0603db4e606d42457d2115c40f",
+          "matchesCurrentDeliverySourceSnapshot": true
+        },
+        "embeddedDocument": {
+          "path": "docs/verification-expression-profile-consistency.md",
+          "bytes": 14984,
+          "sha256": "2dda6428e8c098a14dc16d39cce02bd852cfe04e1e44cef5aadb749983f62123",
+          "normalizedLfSha256": "b8e9b88a78831ab9e7129e04ffa34767155c47d6a13482ab038228fdc528f091",
+          "knownSuppressedLocatorOccurrences": {
+            "ascii": 1,
+            "utf16le": 0,
+            "utf16be": 0
+          },
+          "originalLiteralEmitted": false
+        },
+        "sfxLayout": {
+          "stubBytes": 69120,
+          "payloadBytes": 197992393,
+          "payloadSha256": "d5529faa01a8945fd5cab639c355b452bb27026a6dd9e8236b2e628da17c65dd",
+          "manifestBytes": 53130,
+          "manifestSha256": "1d8debefcef045d0e621cb5ba8e75e0cb3ea1b564a15eb6928c4e0a116cbd296"
+        },
+        "savedPublishedB6Binding": null,
+        "status": "HOLD_LOCAL_C8_NEW_PUBLICATION_KNOWN_SOURCE_LOCATOR_PRESENT"
+      },
+      {
+        "target": "darwin-arm64",
+        "actualCandidate": {
+          "file": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Apple-arm64-candidate.zip",
+          "bytes": 158388930,
+          "sha256": "88b5935c387189fcdc3b81f8524d72f1f6504dea187950587c26ada7578e5c71"
+        },
+        "currentDeliveryManifest": {
+          "file": "delivery.json",
+          "bytes": 34302,
+          "sha256": "7de5d86b5c365e0b457d8354185221f87974454d0f62fad36601b7633af1a64e"
+        },
+        "buildIdentity": {
+          "schemaVersion": 1,
+          "version": "0.1.0-dev.6",
+          "buildHash": "b6e7b2a5ead7",
+          "sourceFingerprint": "b6e7b2a5ead75350454945407fd8297c2eac63340e91a49e36545c71c193777a",
+          "sourceRevision": "e53515ed04f76e8a90d40cb88095c458fdb55a45",
+          "productionFiles": 135
+        },
+        "embeddedSourceArchive": {
+          "path": "Belka Avatar Cam-darwin-arm64/BelkaAvatarCam/SOURCE-CODE.zip",
+          "bytes": 3601219,
+          "sha256": "63a3085eb0f493665e1eff781f6e12dd8a2be685bdebb59a219f34e7c7446407",
+          "matchesCurrentDeliverySourceSnapshot": true
+        },
+        "embeddedDocument": {
+          "path": "docs/verification-expression-profile-consistency.md",
+          "bytes": 14984,
+          "sha256": "2dda6428e8c098a14dc16d39cce02bd852cfe04e1e44cef5aadb749983f62123",
+          "normalizedLfSha256": "b8e9b88a78831ab9e7129e04ffa34767155c47d6a13482ab038228fdc528f091",
+          "knownSuppressedLocatorOccurrences": {
+            "ascii": 1,
+            "utf16le": 0,
+            "utf16be": 0
+          },
+          "originalLiteralEmitted": false
+        },
+        "sfxLayout": null,
+        "savedPublishedB6Binding": {
+          "savedMetadata": {
+            "file": "github-before.json",
+            "bytes": 19254,
+            "sha256": "ba88cf8202af0da227e1a2069bd67a1db83c072aa5fdb9ca43a91674ab416153"
+          },
+          "releaseId": 477626135,
+          "tag": "v0.1.0-dev.6-b6e7b2a5ead7",
+          "assetId": 863502059,
+          "assetState": "uploaded",
+          "serverDigest": "sha256:88b5935c387189fcdc3b81f8524d72f1f6504dea187950587c26ada7578e5c71",
+          "serverBytes": 158388930,
+          "wholeLocalBytesMatchSavedPublicAsset": true,
+          "bindingScope": "Saved GitHub connector GET snapshot; no new network download or fresh live-release observation in this supplement"
+        },
+        "status": "EXACT_REFERENCE_PRESENT_IN_LOCAL_MAC_BYTES_MATCHING_SAVED_PUBLISHED_B6_DIGEST"
+      },
+      {
+        "target": "darwin-x64",
+        "actualCandidate": {
+          "file": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Intel-x64-candidate.zip",
+          "bytes": 162844580,
+          "sha256": "aadeb6e35441d1c3f1267e05efe84b372458239e2f26dd31b04647a14c270b15"
+        },
+        "currentDeliveryManifest": {
+          "file": "delivery.json",
+          "bytes": 34302,
+          "sha256": "7de5d86b5c365e0b457d8354185221f87974454d0f62fad36601b7633af1a64e"
+        },
+        "buildIdentity": {
+          "schemaVersion": 1,
+          "version": "0.1.0-dev.6",
+          "buildHash": "b6e7b2a5ead7",
+          "sourceFingerprint": "b6e7b2a5ead75350454945407fd8297c2eac63340e91a49e36545c71c193777a",
+          "sourceRevision": "e53515ed04f76e8a90d40cb88095c458fdb55a45",
+          "productionFiles": 135
+        },
+        "embeddedSourceArchive": {
+          "path": "Belka Avatar Cam-darwin-x64/BelkaAvatarCam/SOURCE-CODE.zip",
+          "bytes": 3601219,
+          "sha256": "e1e8381c69b0c433570f0f2c094ace9e212415c6223b958e7ab683cfee8d310f",
+          "matchesCurrentDeliverySourceSnapshot": true
+        },
+        "embeddedDocument": {
+          "path": "docs/verification-expression-profile-consistency.md",
+          "bytes": 14984,
+          "sha256": "2dda6428e8c098a14dc16d39cce02bd852cfe04e1e44cef5aadb749983f62123",
+          "normalizedLfSha256": "b8e9b88a78831ab9e7129e04ffa34767155c47d6a13482ab038228fdc528f091",
+          "knownSuppressedLocatorOccurrences": {
+            "ascii": 1,
+            "utf16le": 0,
+            "utf16be": 0
+          },
+          "originalLiteralEmitted": false
+        },
+        "sfxLayout": null,
+        "savedPublishedB6Binding": {
+          "savedMetadata": {
+            "file": "github-before.json",
+            "bytes": 19254,
+            "sha256": "ba88cf8202af0da227e1a2069bd67a1db83c072aa5fdb9ca43a91674ab416153"
+          },
+          "releaseId": 477626135,
+          "tag": "v0.1.0-dev.6-b6e7b2a5ead7",
+          "assetId": 863503652,
+          "assetState": "uploaded",
+          "serverDigest": "sha256:aadeb6e35441d1c3f1267e05efe84b372458239e2f26dd31b04647a14c270b15",
+          "serverBytes": 162844580,
+          "wholeLocalBytesMatchSavedPublicAsset": true,
+          "bindingScope": "Saved GitHub connector GET snapshot; no new network download or fresh live-release observation in this supplement"
+        },
+        "status": "EXACT_REFERENCE_PRESENT_IN_LOCAL_MAC_BYTES_MATCHING_SAVED_PUBLISHED_B6_DIGEST"
+      }
+    ],
+    "originalNeedleSource": {
+      "historicalSmallReceiptSha256": "20ce26b0bde9c0bb184760262bb2827330681adb2a9c2489397383a288ef46c4",
+      "fieldNames": [
+        "appSourceRevision",
+        "buildIdentity.sourceRevision"
+      ],
+      "fieldsAgree": true,
+      "knownLocatorCount": 1,
+      "literalEmitted": false
+    },
+    "scope": "Only three exact desktop package names from current primary release/delivery.json, fresh full file SHA, embedded SOURCE-CODE.zip SHA/CRC and one known document plus app build-info identity. No other content scan or full new privacy audit performed.",
+    "publicClaimLimits": [
+      "Two local Mac ZIP bytes match saved GitHub server digest/size for published b6 assets; this is actual package-content evidence bound to that saved snapshot, not a new live download.",
+      "Finding is a known unsafe historical source reference in a document, not proof of active credential theft, new private images or all binary contents being unsafe.",
+      "b6 Windows package was not read: no explicit b6 Windows donor path in the selected current delivery rows, and no search was expanded.",
+      "Clean new28r3/94r2 six-package audits and exact-locator PASS remain unchanged.",
+      "Current C8 local new publication should remain on hold pending a separately authorized precise source/doc repair and new candidate identity; this supplement did not change source or manifests.",
+      "Existing cloud releases/tags/assets remain protected and untouched; no cloud deletion, replacement or reupload authorized by this finding."
+    ],
+    "boundaries": {
+      "sourceModified": false,
+      "deliveryManifestModified": false,
+      "candidateModified": false,
+      "oldEvidenceModified": false,
+      "newSixAggregateModified": false,
+      "payloadExtractedToDisk": false,
+      "foreground": false,
+      "productExecuted": false,
+      "download": false,
+      "cloudMutation": false,
+      "rebuild": false
+    }
+  },
+  "metadataBranchDocumentPrivacyProposal": {
+    "path": "docs/verification-expression-profile-consistency.md",
+    "baselineLfSha256": "b8e9b88a78831ab9e7129e04ffa34767155c47d6a13482ab038228fdc528f091",
+    "newLfSha256": "2236fd8814f897239ad7ceb42302e8c48de651675416acf83caefb9937d793bf",
+    "knownLocatorOccurrencesBefore": 1,
+    "knownLocatorOccurrencesAfter": 0,
+    "scope": "Only this metadata PR proposes the same exact token redaction in its inherited extended document; main/PR5/PR6 and existing package bytes remain untouched. This does not repair already built C8/b6 archives.",
+    "canonicalGitBytesExceptTokenUnchanged": true,
+    "workingCopyEolNote": "Metadata document is written LF; its pre-edit working copy used CRLF. Canonical Git baseline and result SHA are recorded separately; no universal raw working-copy equality claim."
+  },
+  "fixtureCorrection": {
+    "immutable802OriginalSuite": {
+      "tests": 21,
+      "passed": 17,
+      "errors": 4,
+      "cause": "Synthetic Mac fixture app dictionary omits required belkaHistoricalRebuild marker; actual packages contain it"
+    },
+    "originalActualRecheck": {
+      "file": "28a-fixture-gap-recheck-20261213.json",
+      "bytes": 4411,
+      "sha256": "1c741dd20f3a9d11c17d6f19c6bffd37d6e06eec95896e2b7325d9c094d67de7"
+    },
+    "historicalIndependentOverlay": {
+      "schemaVersion": 1,
+      "status": "PASS_INDEPENDENT_FIXTURE_OVERLAY",
+      "sourceCommit": "802df7c5873b3b70c3d38d93cfec0aea3646ac28",
+      "sourceUnchanged": true,
+      "originalTestSha256": "8cc355d6dacdea06d33e023cc05b6ef1fc8e3f4b00bd9a7e4bdc97d1c1ce4ae2",
+      "overlaySha256": "a10a4df09f9cc2fe35049303a60e8e50416409f2601d8bdabd8657f55d121393",
+      "productionPackagerSha256": "f12235b996ad34a740519e67dfde2087ea77327feff27b7fa7b1b66b7c996fb1",
+      "changes": [
+        "Test-only TOOLS points to immutable 802 source",
+        "Synthetic root package includes the actual required historical marker",
+        "Mock provenance uses the same marker",
+        "Explicit assertion checks marker preserved in generated app/package.json"
+      ],
+      "tests": 7,
+      "exitCode": 0,
+      "log": {
+        "file": "28a-marker-fixture-overlay-20261213.log",
+        "bytes": 837,
+        "sha256": "1619099b3333a1b8dbe9093d45a6d20c2a3fbd558810eccf54cd6832a413d758"
+      },
+      "startedUtc": "2026-12-13T05:12:19.397620+00:00",
+      "finishedUtc": "2026-12-13T05:12:22.077580+00:00",
+      "limitations": "Original 802 tests still have four fixture errors; this overlay is independent verification of its unchanged production packager, not a claim that the immutable source suite itself passes. No package rebuilt or product executed."
+    },
+    "current28aR3And94bR2SuitesEach": {
+      "historical": 27,
+      "publication": 11,
+      "failures": 0,
+      "skipped": 0,
+      "includesActualPinnedTARGoldens": true,
+      "includesExactPrivacyRedactionGuards": 6
+    },
+    "note": "Old802 errors remain historical. New28a r3/94b r2 source fixtures and guards actually pass; rebuilds are required by the subsequently discovered exact source-locator privacy blocker."
+  },
+  "unchangedPausedCheckpoint": {
+    "file": "release-restoration-checkpoint-20261211.json",
+    "workingCopySha256": "aec66bb97ffb1fb7b8560379ed84a51066a0483a630285330df1fdc7eca9400c",
+    "fixedGitSha256": "912992bceff8debdb4e8c8d559050b8eedff826511b5a9faa5cd58d640823881",
+    "fixedGitBlob": "47acfa8f5a667bf004248d52c9f8a5dc69f6ac77",
+    "workingCopyCrLfVsGitLfOnly": true,
+    "workingCopyWillRemainByteUnchanged": true
+  },
+  "requiredNextGate": "Supervisor candidate/privacy/notice/source review, then director final publication confirmation for concrete versions/files/SHA before any new binary upload.",
+  "limits": [
+    "All results are bounded static package/source/pin/notice evidence, not proof of universal private-data absence or a broad legal opinion.",
+    "Official upstream contacts, fixed OpenCV build metadata and exact official opaque binary substrings have scoped notes; no blanket vendor exception.",
+    "Each actual package contains two fixed MediaPipe models despite the inherited embeddedNeuralModels=false flag; the field has no confirmed generic model-free meaning.",
+    "Mac remains historical unsigned OBS candidate; signing/notarization/Gatekeeper/native-camera/Webex and true Mac arm64/Intel execution NOT_RUN.",
+    "Windows foreground installation/upgrade, true user data, shortcuts/minimize, camera consumer/Webex and full naturalness NOT_RUN.",
+    "No product GUI, foreground, camera, microphone, paid CI, tag/release mutation or binary upload. Only source review branches and PR documentation are published."
+  ]
+}

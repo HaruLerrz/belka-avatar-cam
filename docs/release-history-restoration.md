@@ -60,3 +60,64 @@
 [完整安全暫停checkpoint](evidence/release-restoration-checkpoint-20261211.json)保留來源、三包身分、原始producer及paused audit receipt hash、未完項目與接續步驟。既有原包盤點與GitHub before快照不改，28a／94b原六份原始binary仍未找回。原r1 Mac中間件、Windows中間ZIP與所有證據保留；沒有刪除、搬移或釋放容量主張。
 
 94b尚未開始建包；歷史頁面仍保持原文，沒有以候選存在冒稱已恢復下載。恢復工作須由總監再次要求接續後才繼續，且任何binary公開前仍需正式監工及總監對具體檔案的最終確認。
+
+## 6. 依總監指示恢復背景施工及限定交付（2026-12-13）
+
+總監本日要求接續，已從第5節不可變 checkpoint 恢復。重新讀回 main、PR #5／#6／#7、完整最新留言、四個 Release 與兩歷史 tag，初始 refs 與12月11日暫停時相同。28a／94b仍各0附件，75eb／b6各14；asset ID／name／bytes／server digest、正文及 tag 皆吻合 before。這是 GitHub GET metadata 比對，沒有把它冒稱重新下載原包。
+
+28a r3 新來源 `0b8608574b062692712026ac70f4ac015bc6863a`／FP `17e2a663c8a44d2bef7e8250d4ac18bc2f7523784d3dab8bc2f5ec02228e0d34`，因精確來源定位隱私阻擋而必須重建。94b 從固定歷史基底 `c953ea17ecc09d0a79842f4d0f421fe5e7f83be5` 經本輪精確去識別化建立來源 `883c140d353195831a94237875f338ff76aaeb1c`／FP `38e085f4429ee98a87569ca98126513eebfe85999e24beb1ba1609384a39620c`；18個 allowed paths，功能來源及 lock 保持歷史，四份 legal backport 與0de固定 Git blob相同。兩者各132 production inputs，僅原始碼 review 分支已push並由GitHub實讀回；沒有新tag或binary發布。
+
+新來源可直接複審：[28a](https://github.com/HaruLerrz/belka-avatar-cam/tree/0b8608574b062692712026ac70f4ac015bc6863a)、[94b](https://github.com/HaruLerrz/belka-avatar-cam/tree/883c140d353195831a94237875f338ff76aaeb1c)。精確最小差異與雜湊綁定規則列在各份HISTORICAL-REBUILD.md及tools/historical_rebuild.py；metadata PR 不把兩份歷史來源合併進目前程式。
+
+兩版新來源的型別／build／source-dist binding以固定Node24.23.0實跑通過，三份主要compiled code SHA與28a相同；日期、source、FP與provenance各自固定。封裝前曾因installer.py的LF/CRLF byte pin及index stat狀態被擋下，精確還原歷史CRLF後才繼續；HEAD／Git blob／FP不變。相關gate紀錄與既有raw log均保留，沒有降低SHA要求。
+
+
+接續一般 pattern/static 審核後，新增精確來源定位檢查在兩版共用的歷史驗證文件各找到一處殘留。舊28a r2及94b r1的六個實包全部BLOCKED／NOT_FOR_PUBLICATION；既有producer及部分一般pattern PASS不抵消此結果，94b r1 Windows一般審核已在發現阻擋後停止，沒有捏造PASS。舊包／source／receipt及完整probe保留，詳見機器證據的rejectedEarlierCandidateRecord。兩版新來源只把固定292-byte歷史行內的40-byte定位替換成明確隱私標記，其餘文件byte相同；helper及獨立gate綁baseline blob、行／token／結果SHA，舊source負向測試確實被拒絕。新包另外逐一完成whole file、outer entries、nested SOURCE、retained TAR及sidecar精確needle檢查，全部0。
+
+### 6.1 六個安全重建候選
+
+全部為 `SANITIZED_REBUILD／LOCAL_ONLY／NOT_PUBLISHED`，沒有找回原六包，也沒有冒用原hash。新主包逐份低於200,000,000 bytes。以下列出本輪重新讀取完整檔案SHA的結果；完整檔名、sidecar、source及producer/audit收據見[機器可讀證據](evidence/release-restoration-review-20261213.json)。
+
+| 歷史家族 | 平台 | 新 bytes | 新 SHA-256 |
+| --- | --- | ---: | --- |
+| 28a | win32-x64 | 198,710,758 | `fb189bb6dcf92d878a08c8ad1ddb34370eae1fb8513cdd1c4fc031b5e8fa1987` |
+| 28a | darwin-arm64 | 158,243,330 | `04322c008e4b57a124930994085cab3f84c049b39910569de046b9e210a5a2eb` |
+| 28a | darwin-x64 | 162,698,973 | `18270a8afddb930229d95fd6702111a33cc90062970542afb8e123cb3dd0056d` |
+| 94b | win32-x64 | 198,684,916 | `53afdce173546e0f495db44142aa44e482d4c104b83fa0ae776bd3009ab4749b` |
+| 94b | darwin-arm64 | 158,217,435 | `a3711f8057be0961232bdddda6c8755e13788be9e6c7852c9267331abd7e38db` |
+| 94b | darwin-x64 | 162,673,078 | `2516d323f5fbebaea217a7fae457d3f88f0267e2230d83c9c27caf7cca56420f` |
+
+六份候選主包合計 1,039,228,490 bytes；此範圍排除primary交付目錄、所有舊阻擋候選、Windows中間ZIP及依賴快取，不能稱整台磁碟使用低於1.2GB或已釋放空間。另逐一列出已知history flat release／SFX cache及保留區輸出，合計 3,032,680,333 logical bytes（不含source/dist/依賴模型cache或raw log），分類明細見機器證據；不稱此總量通過primary delivery的1.2GB預算。本輪沒有刪除原件／中間件。僅將已淘汰28a r1 arm64 ZIP＋原receipt共158,355,803bytes可逆移至ignored保留區，SHA／FileID／mtime／links不變，避免flat release封裝guard被舊中間件占用；同磁碟搬移釋放量為0，完整保留收據另存。
+
+### 6.2 實包限定靜態判定及附註
+
+六包實際審核皆為 `PASS_SCOPED_STATIC_CANDIDATE`、issues=[]，下表的命中均已逐項分類；0 unresolved不等於全面無私密。每份實包的outer entry CRC／SHA、PE或Mach-O、來源ZIP／新身分、五份sourcemap及168份來源內容、固定Electron與MediaPipe、notice、腳本、模型與素材來源均有綁定。94b重新讀取實包，不繼承28a包級PASS；只有entry完整SHA／size、offset、match及context全同的附註可逐項衍生並重新綁定新候選。
+
+| 家族 | 平台 | entries | pattern命中 | 精確context附註 | 未分類 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 28a | win32-x64 | 338 | 1645 | 52 | 0 |
+| 28a | darwin-arm64 | 395 | 218 | 49 | 0 |
+| 28a | darwin-x64 | 395 | 221 | 52 | 0 |
+| 94b | win32-x64 | 338 | 1645 | 52 | 0 |
+| 94b | darwin-arm64 | 395 | 218 | 49 | 0 |
+| 94b | darwin-x64 | 395 | 221 | 52 | 0 |
+
+Mac的兩份GPL對應來源TAR只排除固定4GIF＋5JPG非建置媒體，retained file bytes及有效metadata逐項吻合。25項PAX path表示差異（含2個目錄尾斜線）與187項冗餘mode type bits變化有逐檔附註；不宣稱raw TAR metadata全面相同。SOURCE-CODE.zip等於各來源canonical Git archive，部分raw Git blob只在CRLF/LF有差異，不能冒稱全部raw一致。
+
+三平台實包實際均含兩個固定MediaPipe模型，即使沿用的embeddedNeuralModels=false；沒有找到該欄位的正式完整定義，不能據此排除模型稽核。固定灰階邊緣mask已實看且hash吻合；官方OpenCV建置路徑及upstream聯絡／CA資料仍保留，全部以精確entry／offset／context判讀。Opaque官方binary未全面語意解碼，不給全面無秘密或整體法律合規結論。授權結果限於固定來源、notice／對應來源及可追溯散布邊界，GPL組合關係仍交監工複審。
+
+### 6.3 測試結果更正與保留門檻
+
+接續時發現28a來源802的tiny Mac fixture漏了r2新增的marker。實跑原21項為17通過／4錯誤，publication11項為10通過／1cache skip；不沿用較早fixture PASS到802。獨立overlay只補fixture marker、mock provenance及保留marker斷言，對未改的同一production packager實跑7／7通過。其後精確來源定位檢查找到真正隱私阻擋，兩版才必須重建；原source suite錯誤與失敗log仍保留。新28a r3／94b r2均已修正test-only fixture與舊隱私工具匯入依賴，另有6項嚴格單token redaction guard；每版27＋11項皆實跑通過、0fail／0skip，包含兩份固定真TAR golden。
+
+Windows新包實際安裝／真人資料升級、快捷鍵／最小化、鏡頭／Webex、完整自然度，以及Mac arm64／Intel啟動、簽章／公證／Gatekeeper／Webex皆NOT_RUN。Mac仍是歷史OBS候選，沒有完成免OBS功能；未開前景、App、實體相機或麥克風。main未變，PR #5／#6保留原head且維持Draft；沒有付費CI、Release正文變更或binary上傳。另實跑既有primary release checker：14檔901,425,297bytes、四主檔PASS、stalePackageBytes=0／issues=[]；此工具只檢查原交付目錄，沒有拿它替代六個歷史候選的實包審核。
+
+[兩歷史頁面草稿與獨立重建Release方案](release-history-pages-restoration-draft.md)已整理並保留舊退役正文原文。接下來先由監工核對具體候選／SHA與限定隱私／授權報告，再由總監對具體檔案作最終發布確認；本機候選與本報告均不代表已恢復下載。
+
+### 6.4 既有C8／b6的追加限定發現
+
+另唯讀查核既有primary交付的C8 Windows與b6兩Mac實包：內嵌SOURCE-CODE.zip的同一歷史驗證文件各含一次已知來源參照。三份文件rawSHA為2dda6428e8c098a14dc16d39cce02bd852cfe04e1e44cef5aadb749983f62123，LF正規化為b8e9b88a78831ab9e7129e04ffa34767155c47d6a13482ab038228fdc528f091；沒有輸出原定位。兩Mac完整bytes/SHA吻合已保存b6公開附件digest／asset863502059及863503652；C8 Windows為本機未發布候選。b6 Windows未讀、沒有擴大搜尋或新下載，不能推論所有b6二進位皆不安全。
+
+C8新發布應HOLD，需另依正式範圍修補來源並建立新身分候選；既有b6附件／tag／頁面保持原樣，不因這個發現擅自刪除、替換或重上傳。完整限定收據與真實affected file SHA列於機器證據的existingDeliveryAdditionalLocatorFollowup；新28r3／94r2六包的精確清理及PASS不受影響。primary release checker仍只證明原清單／完整性，不能抵消本項內容發現。
+
+本metadata PR另提案將其繼承的同一擴充驗證文件做精確單token去識別化，其餘canonical Git內容不變；工作副本由CRLF寫為LF的表示差異另列於JSON；沒有更動main、PR #5／#6或既有包。這份文件提案不會回頭修好已建出的C8／b6 SOURCE-CODE.zip。相關追加處置交監工列範圍及總監決定，不能把歷史恢復工單延伸為雲端刪除授權。
