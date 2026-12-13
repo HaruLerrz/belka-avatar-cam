@@ -1,0 +1,7 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {EventEmitter} from 'node:events';
+import {formatBuildTitle,validateBuildIdentity,lockBuildTitle} from '../../../apps/desktop/build-identity.js';
+const sourceFingerprint='123456789abc'+'0'.repeat(52),identity={schemaVersion:1 as const,version:'0.1.0-dev.6',buildHash:sourceFingerprint.slice(0,12),sourceFingerprint,sourceRevision:null};
+test('native and renderer use the same complete version and source hash title',()=>{assert.equal(formatBuildTitle(identity),'Belka Avatar Cam 0.1.0-dev.6 · 123456789abc');assert.deepEqual(validateBuildIdentity(identity,'0.1.0-dev.6'),identity);assert.throws(()=>validateBuildIdentity({...identity,buildHash:'f'.repeat(12)}));assert.throws(()=>validateBuildIdentity(identity,'0.1.0-dev.5'));assert.throws(()=>formatBuildTitle({version:'0.1\nunsafe',buildHash:identity.buildHash}));});
+test('HTML title updates cannot remove the native version/hash identity',()=>{class FakeWindow extends EventEmitter{title='';setTitle(value:string):void{this.title=value;}}const win=new FakeWindow(),expected=lockBuildTitle(win,identity);let prevented=false;win.title='Belka Avatar Cam';win.emit('page-title-updated',{preventDefault:()=>{prevented=true;}},'Old unversioned HTML title');assert.equal(prevented,true);assert.equal(win.title,expected);assert.equal(win.listenerCount('page-title-updated'),1);});
