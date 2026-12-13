@@ -1,0 +1,538 @@
+{
+  "schemaVersion": 2,
+  "kind": "ONE_BOUNDED_HISTORICAL_DOWNLOAD_RESTORATION_PUBLICATION_BATCH",
+  "createdAtUTC": "2026-12-13T17:16:08.808691+00:00",
+  "status": "EXACT_ASSETS_PREPARED_NOT_GO_PENDING_DELTA_SUPERVISOR_AND_DIRECTOR",
+  "executed": false,
+  "singleNextPublicOperation": "Create two new SANITIZED_REBUILD prereleases/tags with exact six newly identified main packages, six receipts, two SHA lists and two canonical source archives; then append corresponding verified download entries to the two existing empty historical Release bodies.",
+  "newReleases": [
+    {
+      "family": "28a",
+      "label": "rebuild-28a-20261214-r5",
+      "sourceRevision": "538e6ccb566bd14415f6f7f5badf49bab6d0a116",
+      "sourceFingerprint": "547ac3e63e512ef84b6614531f6d36ccaae6180aee21f82e7fb91590a9ea40b5",
+      "sourceRootParentCount": 0,
+      "sourcePolicySha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7",
+      "publicSourceFileCount": 395,
+      "sourceStateEvidence": "corrected-clean-source-roots-20261214.json",
+      "sourcePinClosureEvidence": "corrected-clean-source-roots-peer-closure-20261214-v1.json",
+      "serverSourceStatus": "SOURCE_ONLY_NORMAL_PUSH_AND_ZERO_PARENT_COMMIT_TREE_POLICY_HELPER_PACKAGE_GET_VERIFIED_BY_ROOT; fresh execution recheck remains required",
+      "serverSourceObservationOwner": "ROOT_CURRENT_GITHUB_TOOL_READ; not independently re-requested by this subagent",
+      "proposedTagName": "v0.1.0-dev.6-sanitized-rebuild-28a-20261214-r5-547ac3e63e51",
+      "tagNameStatus": "PLANNED_NOT_CREATED_NOT_DOWNLOADABLE; collision preflight still required",
+      "releaseId": null,
+      "releaseBodyDraftFile": "new-publication-28a-release-body-v2.md",
+      "releaseBodyDraftSha256": "e2f888ada6b9b88a96032ae7488a0c927a3ac4073b065a2139bd380a635a1111",
+      "bodyLifecycle": "Exact proposed body; not published. Any later verification-fact change requires new approved body/proposal SHA.",
+      "createReleasePayloadDraft": {
+        "tag_name": "v0.1.0-dev.6-sanitized-rebuild-28a-20261214-r5-547ac3e63e51",
+        "target_commitish": "538e6ccb566bd14415f6f7f5badf49bab6d0a116",
+        "name": "Belka Avatar Cam rebuild-28a-20261214-r5 — SANITIZED_REBUILD",
+        "bodyFile": "new-publication-28a-release-body-v2.md",
+        "draft": true,
+        "prerelease": true,
+        "make_latest": "false",
+        "generate_release_notes": false
+      },
+      "publishPayloadAfterAllGates": {
+        "draft": false,
+        "prerelease": true,
+        "make_latest": "false"
+      },
+      "assets": [
+        {
+          "role": "main",
+          "target": "win32-x64",
+          "filename": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-win32-x64-Setup.exe",
+          "bytes": 198288232,
+          "sha256": "3c19152a079b8c418d159acff4ada6cc813392586545ccb7b423bd1545bf1250",
+          "status": "EXACT_MANIFEST_IDENTITY_FIXED",
+          "localVerification": "ROOT_FRESH_WHOLE_SHA_MANIFEST_PLUS_THIS_STAT_CHECK",
+          "localPathResolver": "new-publication-v2-artifact-paths.private.json"
+        },
+        {
+          "role": "receipt",
+          "target": "win32-x64",
+          "filename": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-win32-x64-Setup.receipt.json",
+          "bytes": 5038,
+          "sha256": "395f3a757078fafc1c3738afe9e67604879f3a5eca049047fef784dc0c410076",
+          "status": "EXACT_MANIFEST_IDENTITY_FIXED",
+          "localVerification": "THIS_AGENT_FULL_SHA_MATCHED",
+          "localPathResolver": "new-publication-v2-artifact-paths.private.json"
+        },
+        {
+          "role": "main",
+          "target": "darwin-arm64",
+          "filename": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-macOS-Apple-arm64-candidate.zip",
+          "bytes": 157821008,
+          "sha256": "2cb6dece09339eb9d77e696e4e86dea2a0ec2645d43553286301e643fc989656",
+          "status": "EXACT_MANIFEST_IDENTITY_FIXED",
+          "localVerification": "ROOT_FRESH_WHOLE_SHA_MANIFEST_PLUS_THIS_STAT_CHECK",
+          "localPathResolver": "new-publication-v2-artifact-paths.private.json"
+        },
+        {
+          "role": "receipt",
+          "target": "darwin-arm64",
+          "filename": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-macOS-Apple-arm64-candidate.receipt.json",
+          "bytes": 116729,
+          "sha256": "aa9a342c8b8d3e62f8a999c8acd5aebb6575695f1f1f0001ade5ccd3c8e8180f",
+          "status": "EXACT_MANIFEST_IDENTITY_FIXED",
+          "localVerification": "THIS_AGENT_FULL_SHA_MATCHED",
+          "localPathResolver": "new-publication-v2-artifact-paths.private.json"
+        },
+        {
+          "role": "main",
+          "target": "darwin-x64",
+          "filename": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-macOS-Intel-x64-candidate.zip",
+          "bytes": 162276653,
+          "sha256": "79f06565d719e56a2ab0afaf28b41bb720a3d0c2cbbb811f4398de3145bda4da",
+          "status": "EXACT_MANIFEST_IDENTITY_FIXED",
+          "localVerification": "ROOT_FRESH_WHOLE_SHA_MANIFEST_PLUS_THIS_STAT_CHECK",
+          "localPathResolver": "new-publication-v2-artifact-paths.private.json"
+        },
+        {
+          "role": "receipt",
+          "target": "darwin-x64",
+          "filename": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-macOS-Intel-x64-candidate.receipt.json",
+          "bytes": 115880,
+          "sha256": "e7a5a91957858c61196148c8dae3c0a05a4f5bc24a104fbd6b6f8aef28404832",
+          "status": "EXACT_MANIFEST_IDENTITY_FIXED",
+          "localVerification": "THIS_AGENT_FULL_SHA_MATCHED",
+          "localPathResolver": "new-publication-v2-artifact-paths.private.json"
+        },
+        {
+          "role": "canonical-source-zip",
+          "target": null,
+          "filename": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-SOURCE.zip",
+          "bytes": 3052319,
+          "sha256": "aa24cff2712ac13dd77eac0d7b874a84df58ce065337f5a57aa8599d1a74777f",
+          "status": "LOCAL_SOURCE_ZIP_ALL395_FILES_POLICY_AND_THREE_RAW_PINS_VERIFIED",
+          "localPathResolver": "new-publication-v2-artifact-paths.private.json"
+        },
+        {
+          "role": "complete-sha256-list",
+          "target": null,
+          "filename": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-SHA256SUMS.txt",
+          "bytes": 1126,
+          "sha256": "ce28dd1d72834dd688fa1682b019249608ef2126c43be221277b32b6824666b1",
+          "status": "SEVEN_OTHER_ASSETS_LISTED; own SHA bound externally here",
+          "localPathResolver": "new-publication-v2-artifact-paths.private.json"
+        }
+      ],
+      "expectedAssetCount": 8,
+      "exactAssetManifestStatus": "ALL_EIGHT_FILENAMES_BYTES_SHA256_FIXED",
+      "privateDraftsAndAssetsMayBeCreatedOnlyAfterExplicitBatchApproval": true,
+      "githubAutomaticSourceCodeLinks": "Not counted as uploaded assets; verify tag root, no independent hash claimed for generated tarball/zipball"
+    },
+    {
+      "family": "94b",
+      "label": "rebuild-94b-20261214-r4",
+      "sourceRevision": "390d058423050bdfa76a3a75bc1d1909550d41ee",
+      "sourceFingerprint": "89bf63e37230e6abfcf2f5f6d4e40a7207fad681f8b36c23fd4b8dfaffb1a6cd",
+      "sourceRootParentCount": 0,
+      "sourcePolicySha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7",
+      "publicSourceFileCount": 395,
+      "sourceStateEvidence": "corrected-clean-source-roots-20261214.json",
+      "sourcePinClosureEvidence": "corrected-clean-source-roots-peer-closure-20261214-v1.json",
+      "serverSourceStatus": "SOURCE_ONLY_NORMAL_PUSH_AND_ZERO_PARENT_COMMIT_TREE_POLICY_HELPER_PACKAGE_GET_VERIFIED_BY_ROOT; fresh execution recheck remains required",
+      "serverSourceObservationOwner": "ROOT_CURRENT_GITHUB_TOOL_READ; not independently re-requested by this subagent",
+      "proposedTagName": "v0.1.0-dev.6-sanitized-rebuild-94b-20261214-r4-89bf63e37230",
+      "tagNameStatus": "PLANNED_NOT_CREATED_NOT_DOWNLOADABLE; collision preflight still required",
+      "releaseId": null,
+      "releaseBodyDraftFile": "new-publication-94b-release-body-v2.md",
+      "releaseBodyDraftSha256": "131e78606990fead26b238ba482fab794e94bbaa2474414e8418e9a1f6595542",
+      "bodyLifecycle": "Exact proposed body; not published. Any later verification-fact change requires new approved body/proposal SHA.",
+      "createReleasePayloadDraft": {
+        "tag_name": "v0.1.0-dev.6-sanitized-rebuild-94b-20261214-r4-89bf63e37230",
+        "target_commitish": "390d058423050bdfa76a3a75bc1d1909550d41ee",
+        "name": "Belka Avatar Cam rebuild-94b-20261214-r4 — SANITIZED_REBUILD",
+        "bodyFile": "new-publication-94b-release-body-v2.md",
+        "draft": true,
+        "prerelease": true,
+        "make_latest": "false",
+        "generate_release_notes": false
+      },
+      "publishPayloadAfterAllGates": {
+        "draft": false,
+        "prerelease": true,
+        "make_latest": "false"
+      },
+      "assets": [
+        {
+          "role": "main",
+          "target": "win32-x64",
+          "filename": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261214-r4-89bf63e37230-win32-x64-Setup.exe",
+          "bytes": 198288230,
+          "sha256": "d8ad6bb4f47a7e1a8ea508bb888d5543e39002a1e0c47d57ee87c2c7fb658488",
+          "status": "EXACT_MANIFEST_IDENTITY_FIXED",
+          "localVerification": "ROOT_FRESH_WHOLE_SHA_MANIFEST_PLUS_THIS_STAT_CHECK",
+          "localPathResolver": "new-publication-v2-artifact-paths.private.json"
+        },
+        {
+          "role": "receipt",
+          "target": "win32-x64",
+          "filename": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261214-r4-89bf63e37230-win32-x64-Setup.receipt.json",
+          "bytes": 5038,
+          "sha256": "0cc50414a8a256ff89afa82369a30951d045ccc3d55ad056cf55456e073e08fc",
+          "status": "EXACT_MANIFEST_IDENTITY_FIXED",
+          "localVerification": "THIS_AGENT_FULL_SHA_MATCHED",
+          "localPathResolver": "new-publication-v2-artifact-paths.private.json"
+        },
+        {
+          "role": "main",
+          "target": "darwin-arm64",
+          "filename": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261214-r4-89bf63e37230-macOS-Apple-arm64-candidate.zip",
+          "bytes": 157821006,
+          "sha256": "9d82e2fbe7a05300927047078cbf73df6d045b69b969b38b435e5b395b38c46c",
+          "status": "EXACT_MANIFEST_IDENTITY_FIXED",
+          "localVerification": "ROOT_FRESH_WHOLE_SHA_MANIFEST_PLUS_THIS_STAT_CHECK",
+          "localPathResolver": "new-publication-v2-artifact-paths.private.json"
+        },
+        {
+          "role": "receipt",
+          "target": "darwin-arm64",
+          "filename": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261214-r4-89bf63e37230-macOS-Apple-arm64-candidate.receipt.json",
+          "bytes": 116729,
+          "sha256": "f5d0ff6ad93f1d4785d344b02f1f44d386e0776d5e3038b17d06a888eb910272",
+          "status": "EXACT_MANIFEST_IDENTITY_FIXED",
+          "localVerification": "THIS_AGENT_FULL_SHA_MATCHED",
+          "localPathResolver": "new-publication-v2-artifact-paths.private.json"
+        },
+        {
+          "role": "main",
+          "target": "darwin-x64",
+          "filename": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261214-r4-89bf63e37230-macOS-Intel-x64-candidate.zip",
+          "bytes": 162276649,
+          "sha256": "141b6c893b2250a1b1000755500c7e98e05db3cc45f538cd30950e8d2b136f53",
+          "status": "EXACT_MANIFEST_IDENTITY_FIXED",
+          "localVerification": "ROOT_FRESH_WHOLE_SHA_MANIFEST_PLUS_THIS_STAT_CHECK",
+          "localPathResolver": "new-publication-v2-artifact-paths.private.json"
+        },
+        {
+          "role": "receipt",
+          "target": "darwin-x64",
+          "filename": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261214-r4-89bf63e37230-macOS-Intel-x64-candidate.receipt.json",
+          "bytes": 115880,
+          "sha256": "d984c90b8902d33fd87f2b7d5ca2e076716acef9796c3541dfa13ee0ba1ccbf6",
+          "status": "EXACT_MANIFEST_IDENTITY_FIXED",
+          "localVerification": "THIS_AGENT_FULL_SHA_MATCHED",
+          "localPathResolver": "new-publication-v2-artifact-paths.private.json"
+        },
+        {
+          "role": "canonical-source-zip",
+          "target": null,
+          "filename": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261214-r4-89bf63e37230-SOURCE.zip",
+          "bytes": 3052318,
+          "sha256": "cad49a715571c68e62958da0552ca9359cf4a41e9cc3b86fe2c223bb6d216c7e",
+          "status": "LOCAL_SOURCE_ZIP_ALL395_FILES_POLICY_AND_THREE_RAW_PINS_VERIFIED",
+          "localPathResolver": "new-publication-v2-artifact-paths.private.json"
+        },
+        {
+          "role": "complete-sha256-list",
+          "target": null,
+          "filename": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261214-r4-89bf63e37230-SHA256SUMS.txt",
+          "bytes": 1126,
+          "sha256": "84f7f381144f778dda312c4f4cf4ca233b335514864eaa3acf10b284019a3f0d",
+          "status": "SEVEN_OTHER_ASSETS_LISTED; own SHA bound externally here",
+          "localPathResolver": "new-publication-v2-artifact-paths.private.json"
+        }
+      ],
+      "expectedAssetCount": 8,
+      "exactAssetManifestStatus": "ALL_EIGHT_FILENAMES_BYTES_SHA256_FIXED",
+      "privateDraftsAndAssetsMayBeCreatedOnlyAfterExplicitBatchApproval": true,
+      "githubAutomaticSourceCodeLinks": "Not counted as uploaded assets; verify tag root, no independent hash claimed for generated tarball/zipball"
+    }
+  ],
+  "historyEntryOperations": [
+    {
+      "family": "28a",
+      "releaseId": 474580723,
+      "operation": "PATCH_BODY_APPEND_ONLY_AFTER_BOTH_NEW_PRERELEASES_VERIFIED",
+      "beforeGuard": {
+        "family": "28a",
+        "releaseId": 474580723,
+        "releaseGetStatus": 200,
+        "bodyBytes": 362,
+        "bodySha256": "3c10f99d5062df4668e33e019da4a6dde1f60522ebb1cabc9710201adb5294f1",
+        "assetCount": 0,
+        "assetInventorySha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "updatedAt": "2026-12-09T05:14:25Z",
+        "draft": false,
+        "prerelease": true,
+        "tagNameMatchesExpectedHistoricalFamily": true,
+        "targetCommitishIdentifierSha256": "22407d2b131afbe8449d2fc1f700a56dfdc9f6f2b0863a91e2ea5cc7a28f978f",
+        "tagRefGetStatus": 200,
+        "tagRefObjectType": "commit",
+        "tagRefTargetIdentifierSha256": "22407d2b131afbe8449d2fc1f700a56dfdc9f6f2b0863a91e2ea5cc7a28f978f",
+        "privateBeforeSnapshot": {
+          "file": "new-publication-history-28a-before.private.json",
+          "bytes": 2327,
+          "sha256": "ae76904b0d420785cc5e57f9fcb0a2e89c08d01be93ebbbe0978f8684bfadb79"
+        },
+        "privateTagBeforeSnapshot": {
+          "file": "new-publication-history-28a-tag-before.private.json",
+          "bytes": 419,
+          "sha256": "f1e1e656a8d500e798ead5657314b79c36005c942d3e08d94a92813eef5a84a5"
+        },
+        "guardStatus": "EXPECTED_EMPTY_HISTORICAL_RELEASE",
+        "rawBodyTargetOrObjectIdentifiersEmitted": false,
+        "epochStatus": "REUSED_READONLY_EPOCH; fresh execution GET mandatory, not just-read current server state"
+      },
+      "plannedNotLivePreviewFile": "new-publication-history-28a-append-proposed-v2.md",
+      "plannedNotLivePreviewSha256": "45e722a6f012f36670a4c6c37977303e8741da37792cd548272dd733fd295a2b",
+      "exactAfterPublishAppendFile": "new-publication-history-28a-append-after-publish-v2.md",
+      "appendBytes": 632,
+      "appendSha256": "5a029fe46be5b033a88402ae9b4d0def4a9c8828300ed3f51864f47e5089cd40",
+      "newTagUrlOnly": "https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-sanitized-rebuild-28a-20261214-r5-547ac3e63e51",
+      "newTagUrlCurrentStatus": "PLANNED_NOT_PUBLISHED",
+      "afterBodyBytes": 994,
+      "afterBodySha256": "acc89fc954ed09567a564934910308804cb9f73f2af35851e07fc609cef0629c",
+      "privatePayload": {
+        "file": "new-publication-history-28a-after-payload-v2.private.json",
+        "bytes": 1027,
+        "sha256": "639317df49dea78c99f95bcd7270582d2b4a48269bbedfb8ede6bb51af335142"
+      },
+      "originalBodyExactPrefixPreserved": true,
+      "tagTargetFlagsAndAssetsMustRemainUnchanged": true,
+      "currentApproval": "NOT_APPROVED"
+    },
+    {
+      "family": "94b",
+      "releaseId": 473385866,
+      "operation": "PATCH_BODY_APPEND_ONLY_AFTER_BOTH_NEW_PRERELEASES_VERIFIED",
+      "beforeGuard": {
+        "family": "94b",
+        "releaseId": 473385866,
+        "releaseGetStatus": 200,
+        "bodyBytes": 365,
+        "bodySha256": "5699a23d35e25c3a281bea09a8315ec14bf834bc0263c2d53caced9ba38441b8",
+        "assetCount": 0,
+        "assetInventorySha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "updatedAt": "2026-12-09T05:14:36Z",
+        "draft": false,
+        "prerelease": true,
+        "tagNameMatchesExpectedHistoricalFamily": true,
+        "targetCommitishIdentifierSha256": "8fc9f6bad403ae8a070e4a4af73c7de4c3d8c22cf559c842948c6b3b7b763c5e",
+        "tagRefGetStatus": 200,
+        "tagRefObjectType": "commit",
+        "tagRefTargetIdentifierSha256": "8fc9f6bad403ae8a070e4a4af73c7de4c3d8c22cf559c842948c6b3b7b763c5e",
+        "privateBeforeSnapshot": {
+          "file": "new-publication-history-94b-before.private.json",
+          "bytes": 2324,
+          "sha256": "78b905f4723dc73d3f5a33ad7118a0d1457111d78ecb65299b294248451d71b7"
+        },
+        "privateTagBeforeSnapshot": {
+          "file": "new-publication-history-94b-tag-before.private.json",
+          "bytes": 419,
+          "sha256": "1f3472d11450fb2a4205b560837a1926a048db77dc8c6cc5040cc0625594d523"
+        },
+        "guardStatus": "EXPECTED_EMPTY_HISTORICAL_RELEASE",
+        "rawBodyTargetOrObjectIdentifiersEmitted": false,
+        "epochStatus": "REUSED_READONLY_EPOCH; fresh execution GET mandatory, not just-read current server state"
+      },
+      "plannedNotLivePreviewFile": "new-publication-history-94b-append-proposed-v2.md",
+      "plannedNotLivePreviewSha256": "ee56ffe57b1d700c450af44aa72e3644f5562abbafbbf5bc6ed7ee447920bc94",
+      "exactAfterPublishAppendFile": "new-publication-history-94b-append-after-publish-v2.md",
+      "appendBytes": 632,
+      "appendSha256": "cc298dd8f9ee3099dcdc6a7b6505fd41b4cf3848626f6b9c1e8d717831de76f1",
+      "newTagUrlOnly": "https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-sanitized-rebuild-94b-20261214-r4-89bf63e37230",
+      "newTagUrlCurrentStatus": "PLANNED_NOT_PUBLISHED",
+      "afterBodyBytes": 997,
+      "afterBodySha256": "484dbddbfa374be29227f7eace84bea95aadb6b25b5bf186ffd08952e08c3d48",
+      "privatePayload": {
+        "file": "new-publication-history-94b-after-payload-v2.private.json",
+        "bytes": 1030,
+        "sha256": "36285e3f7c27e750db3b6b1e732b4ec00294e012f4b76d32455c396cf8a20abb"
+      },
+      "originalBodyExactPrefixPreserved": true,
+      "tagTargetFlagsAndAssetsMustRemainUnchanged": true,
+      "currentApproval": "NOT_APPROVED"
+    }
+  ],
+  "preservedCloudScope": {
+    "oldHistoricalTags": 2,
+    "oldHistoricalReleaseOriginalBodyBytes": true,
+    "oldHistoricalAssetCountsMustStayZero": true,
+    "published75ebAndB6Assets": 28,
+    "published75ebAndB6BodiesTagsAssets": "NO_MUTATION",
+    "noOriginalBinaryIdentityImpersonation": true,
+    "noHistoryRewriteOrForcePushOrSupportMessage": true
+  },
+  "gates": {
+    "exactSixMainFileShaManifest": {
+      "status": "IDENTITIES_FIXED_FROM_ACTUAL_ROOT_MANIFEST; NOT_A_PUBLICATION_APPROVAL",
+      "approvalMustBindAllSixFilenamesSizesSha256": true,
+      "hashListOtherSevenMembersPerReleaseAndOwnHashOutsideList": true,
+      "anyArtifactOrSourceChangeInvalidatesApproval": true,
+      "manifestSha256": "8cad72f68d10a3112ac8558f2d4723b293b75eec9073641be85f6932c41f845d",
+      "sixMainAndSixSidecarIdentitiesFixed": true,
+      "twoLocalCanonicalSourceZipsAndTwoShaListsPrepared": true
+    },
+    "supervisorScopedReview": {
+      "status": "PENDING_NEW_SIX_DELTA_READER_AND_FORMAL_SCOPED_REVIEW",
+      "evidenceCommitAndReportSha256": null,
+      "decision": null
+    },
+    "supervisorBytes": {
+      "status": "SUPERVISOR_BYTES_UNVERIFIED",
+      "autoPassForbidden": true,
+      "policy": "Independent-byte review or an explicitly recorded authorized disposition is required; executor must not silently waive this UNKNOWN."
+    },
+    "role104Opaque": {
+      "status": "UNKNOWN",
+      "newCandidateFindingEvidence": "PENDING_INDEPENDENT_DELTA_READER; no reused old acceptance",
+      "claimCleared": false,
+      "mustBeDisclosedForReviewAndApproval": true
+    },
+    "directorExactBatchApproval": {
+      "status": "NOT_GRANTED",
+      "approvalUrlOrRecord": null,
+      "exactFinalProposalSha256": null,
+      "explicitResidualUnknownDisposition": null,
+      "conditionalCompensationPreapproval": null
+    },
+    "sourceOnlyPush": {
+      "status": "ROOT_CURRENT_GITHUB_GET_VERIFIED_SOURCE_ONLY_NORMAL_PUSH; FRESH_EXECUTION_REF_GET_STILL_REQUIRED",
+      "onlyReviewedZeroParentSourceRootsAllowed": true,
+      "binaryBytesInGitForbidden": true,
+      "freshServerCommitIdentityParentCountAndBranchRefRequired": true
+    },
+    "serverPreflight": {
+      "status": "OLD_EPOCH_GUARDS_REUSED; FUTURE_FRESH_GET_REQUIRED",
+      "allCurrentBeforeGuardsMustMatch": true,
+      "originalEmptyHistoryReleaseIds": [
+        474580723,
+        473385866
+      ],
+      "newTagsAndReleasesMustNotExistOrBeIndependentlyConfirmedOwnedByThisExactBatch": true,
+      "driftResult": "DRIFT_BLOCKED",
+      "futureWorkflowTriggersMustBeReadWithoutStartingCI": true,
+      "noKnownConcurrentWriterAndOwnerApprovedEditWindowRequired": true
+    },
+    "independentDeltaReader": {
+      "status": "RUNNING_OR_PENDING_RESULT_NOT_READ_BY_THIS_SUBAGENT",
+      "result": "NOT_CLAIMED_PASS",
+      "mustBindCorrectedSixManifestSha256": "8cad72f68d10a3112ac8558f2d4723b293b75eec9073641be85f6932c41f845d",
+      "mustBeReadBeforeApprovalRequestIsFinalized": true
+    }
+  },
+  "executionChannel": {
+    "githubConnectorReleasePost": false,
+    "githubConnectorReleasePatch": false,
+    "githubConnectorAssetUpload": false,
+    "ghInstalled": false,
+    "otherAuthenticatedRoutes": "NOT_PROBED",
+    "credentialsAccountsPermissionsForegroundNotProbedOrChanged": true,
+    "state": "WRITE_CHANNEL_PRECONDITION_NOT_SATISFIED",
+    "existingAdequateRouteMustBeVerifiedBeforeAnyCloudWrite": true,
+    "noInstallOrCredentialFallbackAuthorizedByThisProposal": true
+  },
+  "orderedPhases": [
+    {
+      "phase": 1,
+      "operation": "Freeze exact final local artifact/receipt/source/hash-list manifests and review evidence; obtain explicit director approval bound to final proposal/manifest SHA and unresolved-byte disposition. Any null/PENDING prevents execution."
+    },
+    {
+      "phase": 2,
+      "operation": "Fresh read source commits/refs, new name collisions, both old Release bodies/flags/tag targets/assets and relevant workflow triggers. Compare body SHA/count and private exact guards. Verify known-writer quiet window and existing adequate authenticated route; no account/permission changes."
+    },
+    {
+      "phase": 3,
+      "operation": "Create both new releases as draft=true/prerelease=true/make_latest=false using exact target_commitish. Record returned new IDs and actual tag refs; never default target to main, overwrite a colliding tag or assume draft creation hides the source tag."
+    },
+    {
+      "phase": 4,
+      "operation": "Upload each exact eight-asset manifest only to its newly owned draft release, using returned canonical upload_url. Check returned filename/size/digest/state and enumerate all assets; no replacement or automatic deletion of starter/partial/wrong assets. Both drafts must be complete and verified before publication."
+    },
+    {
+      "phase": 5,
+      "operation": "Publish the two complete drafts to prereleases sequentially, verify exact new tag targets, zero-parent source roots, flags, complete 16 assets and all server digests against approved local full SHA256. Record partial success truthfully."
+    },
+    {
+      "phase": 6,
+      "operation": "Verify anonymous visibility and fixed bounded download probes. All ten small source/receipt/hash-list assets full-hash; six main assets HEAD plus 4KiB Range only unless separately authorized full-byte download. HEAD/Range is availability-only, not independent full-main-package SHA validation."
+    },
+    {
+      "phase": 7,
+      "operation": "Only after both new prereleases and full approved asset inventories pass, fresh-GET each original empty history page and append the exact corresponding prepared entry. Preserve original body as exact prefix and every original tag/flag/target/asset. Verify final after SHA and all 28 protected existing published assets remain unchanged."
+    }
+  ],
+  "nonAtomicFailureAndCompensation": {
+    "atomic": false,
+    "serverCASVerified": false,
+    "clientReadGuardsAreNotAtomicLocks": true,
+    "residualRace": "Third-party edits between GET and any PATCH, including compensation, may be overwritten despite last observed SHA. An owner-approved quiet window reduces known concurrency, not unknown races; the director must know and accept this residual risk.",
+    "states": [
+      "PREPARED_PENDING_GATES",
+      "PREFLIGHT_VALIDATED",
+      "NEW_DRAFT_PARTIAL_RETAINED",
+      "DRAFT_UPLOAD_PARTIAL_RETAINED",
+      "CREATE_STATUS_UNKNOWN",
+      "UPLOAD_STATUS_UNKNOWN",
+      "STAGED_ALL_VERIFIED",
+      "PUBLISH_PARTIAL",
+      "PUBLISH_STATUS_UNKNOWN",
+      "PRERELEASES_ALL_VERIFIED",
+      "HISTORY_ENTRY_PATCH_PARTIAL",
+      "PATCH_STATUS_UNKNOWN",
+      "COMPLETE_VERIFIED",
+      "DRIFT_BLOCKED",
+      "CONCURRENCY_BLOCKED",
+      "WRITE_CHANNEL_BLOCKED",
+      "COMPENSATION_PENDING_OWNER_DISPOSITION",
+      "COMPENSATED_TO_NEW_DRAFTS_RETAINING_TAGS_AND_ASSETS",
+      "COMPENSATION_PARTIAL_RETAINED",
+      "COMPENSATION_STATUS_UNKNOWN",
+      "COMPENSATION_UNSUPPORTED_OR_AUTH_BLOCKED"
+    ],
+    "unknownOutcomeRule": "Do not blindly POST/PATCH/reupload. GET the relevant release by owned ID, authenticated release list including drafts, Git tag ref, and exact asset inventory as appropriate. Published release-by-tag 404 alone does not establish absent draft. Classify observed original/planned/third/unreadable, retain request correlation and real IDs. If creator/ownership or completion remains unknown, stop for owner disposition; matching data alone does not prove ownership.",
+    "collisionRule": "Existing tag/release/file-name collisions are BLOCKED; never overwrite/delete to make the current manifest fit.",
+    "concurrencyRule": "Any known parallel writer/edit signal or state drift stops at CONCURRENCY_BLOCKED/DRIFT_BLOCKED before the next write or compensation.",
+    "conditionalOldBodyCompensation": "Only if explicitly preapproved and a fresh GET exactly matches this batch planned after-body and all preserved guards may the original body from its private snapshot be restored. This also has a GET/PATCH race and cannot guarantee no edit loss; third-party or unreadable state => stop, no blind restore.",
+    "newReleaseCompensation": "Only if explicitly preapproved, current owned new release/asset/tag state exactly matches this batch, and the API supports the change may an already-published new release be returned to draft=true. Preserve every uploaded asset and tag. If this is unsupported, drifted or unauthorized, report partial public state and stop; no automatic deletion.",
+    "retainNewDrafts": "On any stage failure keep newly created drafts/assets/tags and local candidates for owner review. Do not call this full rollback; tags, external copies or notifications can remain.",
+    "protectedObjectCompensation": "Never delete/modify protected old tags, any 75eb/b6 object or the 28 existing assets. No cloud deletion or force push anywhere in this batch."
+  },
+  "officialSourcesRead": [
+    {
+      "url": "https://docs.github.com/en/rest/releases/releases#create-a-release",
+      "scope": "Creation fields/default target and published-vs-draft listing behavior; target workflow difference can require Workflows permission; this proposal does not alter permissions."
+    },
+    {
+      "url": "https://docs.github.com/en/rest/releases/assets#upload-a-release-asset",
+      "scope": "Upload via returned upload_url, raw bytes, duplicate-name failures and possible starter assets; even if deletion is technically allowed, this proposal never authorizes automatic deletion."
+    }
+  ],
+  "noClaims": [
+    "Not a universal privacy/security/credential/opaque-binary PASS.",
+    "Not a Git-history erasure or recovery of original binaries.",
+    "No publication was executed or approved by producing this proposal."
+  ],
+  "supersedes": {
+    "file": "new-publication-plan-20261214-v1.json",
+    "sha256": "5590210bc569a065a44b449b20ddc45680abd7424ce14e64c1c197a121d814f0",
+    "disposition": "SUPERSEDED_BLOCKED_SOURCE_REPRODUCIBILITY; all v1 targets/payloads remain forbidden"
+  },
+  "candidateManifestBinding": {
+    "file": "corrected-six-candidate-manifest-20261214.json",
+    "bytes": 4268,
+    "sha256": "8cad72f68d10a3112ac8558f2d4723b293b75eec9073641be85f6932c41f845d"
+  },
+  "sourcePinClosureBinding": {
+    "file": "corrected-clean-source-roots-peer-closure-20261214-v1.json",
+    "bytes": 7951,
+    "sha256": "1b63be6d4249f0551208cc6fa317d9192e1a16d84faf129a98b50151a3091863"
+  },
+  "localPreparationScope": {
+    "mainFileFullShaRehashedByThisAgent": false,
+    "mainFileBinding": "Root actual fresh whole SHA manifest plus current size/mtime stability; independent six-package reader is separate",
+    "sixSidecarsFullShaRehashedHere": true,
+    "twoNewSourceZipsAll395FileBytesAndThreeRawPinsVerifiedHere": true,
+    "producerOrHistoricalHelperImported": false,
+    "onlyFourNewSmallUploadArtifactsCreatedInPrimaryPublicationCandidates": true,
+    "candidateMainOrSidecarBytesModified": false,
+    "releaseDirectoryWritten": false,
+    "cloudMutations": false,
+    "historyBreadcrumbPublicationPolicy": "No original sensitive locator or exact legacy PR link in this public proposal; if needed refer to LEGACY_PR_HEAD_A only, exact mapping retained privately"
+  }
+}

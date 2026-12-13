@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "kind": "EXACT_LOCAL_GIT_TREE_REFERENCE_LINK_CONFIRMATION",
+  "rows": [
+    {
+      "refAlias": "REF_0005",
+      "objectType": "commit",
+      "probes": [
+        {
+          "role": "KNOWN_SENSITIVE_LOCATOR",
+          "matchingTrackedFiles": 0,
+          "readStatus": "EXACT_FIXED_STRING_IN_COMMITTED_TREE"
+        },
+        {
+          "role": "CONFIRMED_BASELINE_BLOB_REF_0008",
+          "matchingTrackedFiles": 1,
+          "readStatus": "EXACT_FIXED_STRING_IN_COMMITTED_TREE"
+        }
+      ],
+      "classification": "CONFIRMED_COMMIT_TREE_CONTENT_ROUTE_TO_SENSITIVE_HISTORY_LOCATOR",
+      "publicEndpointAvailability": "NOT_TESTED_BY_THIS_OFFLINE_PROBE"
+    },
+    {
+      "refAlias": "REF_0007",
+      "objectType": "commit",
+      "probes": [
+        {
+          "role": "KNOWN_SENSITIVE_LOCATOR",
+          "matchingTrackedFiles": 1,
+          "readStatus": "EXACT_FIXED_STRING_IN_COMMITTED_TREE"
+        },
+        {
+          "role": "CONFIRMED_BASELINE_BLOB_REF_0008",
+          "matchingTrackedFiles": 0,
+          "readStatus": "EXACT_FIXED_STRING_IN_COMMITTED_TREE"
+        }
+      ],
+      "classification": "CONFIRMED_COMMIT_TREE_CONTENT_ROUTE_TO_SENSITIVE_HISTORY_LOCATOR",
+      "publicEndpointAvailability": "NOT_TESTED_BY_THIS_OFFLINE_PROBE"
+    },
+    {
+      "refAlias": "REF_0457",
+      "objectType": "commit",
+      "probes": [
+        {
+          "role": "KNOWN_SENSITIVE_LOCATOR",
+          "matchingTrackedFiles": 1,
+          "readStatus": "EXACT_FIXED_STRING_IN_COMMITTED_TREE"
+        },
+        {
+          "role": "CONFIRMED_BASELINE_BLOB_REF_0008",
+          "matchingTrackedFiles": 0,
+          "readStatus": "EXACT_FIXED_STRING_IN_COMMITTED_TREE"
+        }
+      ],
+      "classification": "CONFIRMED_COMMIT_TREE_CONTENT_ROUTE_TO_SENSITIVE_HISTORY_LOCATOR",
+      "publicEndpointAvailability": "NOT_TESTED_BY_THIS_OFFLINE_PROBE"
+    },
+    {
+      "refAlias": "REF_0626",
+      "objectType": "commit",
+      "probes": [
+        {
+          "role": "KNOWN_SENSITIVE_LOCATOR",
+          "matchingTrackedFiles": 0,
+          "readStatus": "EXACT_FIXED_STRING_IN_COMMITTED_TREE"
+        },
+        {
+          "role": "CONFIRMED_BASELINE_BLOB_REF_0008",
+          "matchingTrackedFiles": 1,
+          "readStatus": "EXACT_FIXED_STRING_IN_COMMITTED_TREE"
+        }
+      ],
+      "classification": "CONFIRMED_COMMIT_TREE_CONTENT_ROUTE_TO_SENSITIVE_HISTORY_LOCATOR",
+      "publicEndpointAvailability": "NOT_TESTED_BY_THIS_OFFLINE_PROBE"
+    }
+  ],
+  "candidatePackagesReadOrModified": false,
+  "networkUsed": false,
+  "oldRawLocatorsPublished": false,
+  "limit": "A local committed-tree content route is distinct from current anonymous GitHub endpoint availability."
+}

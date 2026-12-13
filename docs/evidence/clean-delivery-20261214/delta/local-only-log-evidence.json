@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "kind": "LOCAL_ONLY_DELTA_LOG_METADATA_NO_TRANSCRIPT",
+  "logCount": 19,
+  "logs": [
+    {
+      "localEvidenceAlias": "<LOCAL_TASK_EVIDENCE>/delta-results/delta-28a-darwin-arm64-v1.stderr.local.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentsIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_TASK_EVIDENCE>/delta-results/delta-28a-darwin-arm64-v1.stdout.local.log",
+      "bytes": 465,
+      "sha256": "aa70af83071fdff0ff953aca39e0c128ad71fb99c7921b7eeb19bbb0237ad91c",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentsIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_TASK_EVIDENCE>/delta-results/delta-28a-darwin-x64-v1.stderr.local.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentsIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_TASK_EVIDENCE>/delta-results/delta-28a-darwin-x64-v1.stdout.local.log",
+      "bytes": 463,
+      "sha256": "754925754c12d229d31e47debc26fc062c63e05b3307d995212a0acfb4c849b9",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentsIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_TASK_EVIDENCE>/delta-results/delta-28a-win32-x64-v1.stderr.local.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentsIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_TASK_EVIDENCE>/delta-results/delta-28a-win32-x64-v1.stdout.local.log",
+      "bytes": 462,
+      "sha256": "4f8543f96eea12b7709724a462bb6c7addca914d01caeaf0c45ccc566ef88867",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentsIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_TASK_EVIDENCE>/delta-results/delta-94b-darwin-arm64-v1.stderr.local.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentsIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_TASK_EVIDENCE>/delta-results/delta-94b-darwin-arm64-v1.stdout.local.log",
+      "bytes": 465,
+      "sha256": "b86e319aca46cc7ca0328a995d3f10c62ec07df319845028cac47b7f9661a2fc",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentsIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_TASK_EVIDENCE>/delta-results/delta-94b-darwin-x64-v1.stderr.local.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentsIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_TASK_EVIDENCE>/delta-results/delta-94b-darwin-x64-v1.stdout.local.log",
+      "bytes": 463,
+      "sha256": "e45a6f292bdb8bf63c9f5d065031dc6dca85ff23075928968313eb5da6ca2fd8",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentsIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_TASK_EVIDENCE>/delta-results/delta-94b-win32-x64-v1.stderr.local.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentsIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_TASK_EVIDENCE>/delta-results/delta-94b-win32-x64-v1.stdout.local.log",
+      "bytes": 462,
+      "sha256": "9cc4ee62d749570b504bbb16ba85ebc569ded63546160650906fbf559dd53997",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentsIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_TASK_EVIDENCE>/new-delta-reader-fixtures-v1.local.log",
+      "bytes": 779,
+      "sha256": "bbdd45ce31319366462ab21c9c84ad92d230a27045ada52f8d61de5de17f0148",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentsIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_TASK_EVIDENCE>/new-delta-reader-fixtures-v2.local.log",
+      "bytes": 882,
+      "sha256": "d3eb816f794038cca4dec5508d56511c8a9bc782d41ee33d8259ca70c44f7152",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentsIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_TASK_EVIDENCE>/new-delta-reader-fixtures-v3-byte-pins.local.log",
+      "bytes": 998,
+      "sha256": "75ec454a5a2001e1250e8c0698e82eef63451c3b8c87e8782051b6f95e1fca81",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentsIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_TASK_EVIDENCE>/new-delta-reader-fixtures-v4-notice.local.log",
+      "bytes": 1103,
+      "sha256": "4f64102c7164e7f99f398b5e3e6970be0c15addd76cc880e822ebbe4cacb1378",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentsIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_TASK_EVIDENCE>/new-delta-reader-fixtures-v5-inventory.local.log",
+      "bytes": 1209,
+      "sha256": "3cb5260841163d76e17c52706cde364de7101903e72f5ba37e5f1d839e915cc3",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentsIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_TASK_EVIDENCE>/new-delta-public-reassembly.stdout.local.log",
+      "bytes": 1806,
+      "sha256": "db3b9cd316e049960bb3be9d9acc49819a0dfd66792a6a40f5068f0834ef2432",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentsIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_TASK_EVIDENCE>/new-delta-public-reassembly.stderr.local.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentsIncluded": false
+    }
+  ],
+  "rawLogContentsIncluded": false,
+  "meaning": "Only lengths/SHA and relative aliases are public. No raw log content was renamed, encoded or force-added."
+}

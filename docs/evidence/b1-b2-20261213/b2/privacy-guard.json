@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "kind": "PUBLIC_B2_PACKAGE_MINIMIZATION_GUARD",
+  "recordedUtc": "2026-12-13T13:34:10.333444+00:00",
+  "status": "PASS_SCOPED_PUBLIC_TEXT_MINIMIZATION",
+  "files": [
+    {
+      "file": "B2-OPTIONS-20261213.md",
+      "bytes": 2505,
+      "sha256": "1543ed93925de7028cfd86b9b10afa0db63f18c272c8f5586bcf0a856f8d0c3c",
+      "suppressedIdentifierOrHomeValueHits": 0,
+      "shortPrivatePrefixHashHits": 0,
+      "unapprovedFortyHexIdentifierHits": 0,
+      "genericHomeEmailTokenCandidates": 0
+    },
+    {
+      "file": "B2-RESULTS-20261213.md",
+      "bytes": 4028,
+      "sha256": "a03f13dcc0d0d7919f591ae6dab05f1de746cc5e466d753ca6867a7878ad8a03",
+      "suppressedIdentifierOrHomeValueHits": 0,
+      "shortPrivatePrefixHashHits": 0,
+      "unapprovedFortyHexIdentifierHits": 0,
+      "genericHomeEmailTokenCandidates": 0
+    },
+    {
+      "file": "README.md",
+      "bytes": 2580,
+      "sha256": "8e17d860ff3bf368f7e145c284dea955d545f5dc6d2d08118150b26be2fb60d4",
+      "suppressedIdentifierOrHomeValueHits": 0,
+      "shortPrivatePrefixHashHits": 0,
+      "unapprovedFortyHexIdentifierHits": 0,
+      "genericHomeEmailTokenCandidates": 0
+    },
+    {
+      "file": "b2-git-exposure-summary-20261213.json",
+      "bytes": 5615,
+      "sha256": "915c7d0c7bf31685200d675bff92e0a67c70fa824e2c832f30297d44d7fc70f8",
+      "suppressedIdentifierOrHomeValueHits": 0,
+      "shortPrivatePrefixHashHits": 0,
+      "unapprovedFortyHexIdentifierHits": 0,
+      "genericHomeEmailTokenCandidates": 0
+    },
+    {
+      "file": "b2-release-warning-concurrency-addendum-20261213.json",
+      "bytes": 2932,
+      "sha256": "dd42a4ab88409ab2e2ecae45f21c14d3bfb933cd993eece0e061ed53b5ba394b",
+      "suppressedIdentifierOrHomeValueHits": 0,
+      "shortPrivatePrefixHashHits": 0,
+      "unapprovedFortyHexIdentifierHits": 0,
+      "genericHomeEmailTokenCandidates": 0
+    },
+    {
+      "file": "b2-release-warning-independent-review-20261213-v2.json",
+      "bytes": 2345,
+      "sha256": "f6a71eb8d85a2bbf3c7c81569c898ad83d4d4d338d2b7de549942d27126f5e59",
+      "suppressedIdentifierOrHomeValueHits": 0,
+      "shortPrivatePrefixHashHits": 0,
+      "unapprovedFortyHexIdentifierHits": 0,
+      "genericHomeEmailTokenCandidates": 0
+    },
+    {
+      "file": "b2-release-warning-proposal-20261213-v2.json",
+      "bytes": 16849,
+      "sha256": "2f98ac0082ac1a4b2c2385d687758780f1403594483efc31677b4db03746ab3c",
+      "suppressedIdentifierOrHomeValueHits": 0,
+      "shortPrivatePrefixHashHits": 0,
+      "unapprovedFortyHexIdentifierHits": 0,
+      "genericHomeEmailTokenCandidates": 0
+    },
+    {
+      "file": "b2-six-published-main-source-impact-summary-20261213.json",
+      "bytes": 18433,
+      "sha256": "ab5445b344237c87806a71c1b402b39652b2826163f8a45a5faadce9dbbc03a5",
+      "suppressedIdentifierOrHomeValueHits": 0,
+      "shortPrivatePrefixHashHits": 0,
+      "unapprovedFortyHexIdentifierHits": 0,
+      "genericHomeEmailTokenCandidates": 0
+    },
+    {
+      "file": "proposed-release-warning-prefix.md",
+      "bytes": 791,
+      "sha256": "a5173f8c6acc6aefe5e453f4ba98db4c0cbd7966b6f8171297ca295e3eaf593c",
+      "suppressedIdentifierOrHomeValueHits": 0,
+      "shortPrivatePrefixHashHits": 0,
+      "unapprovedFortyHexIdentifierHits": 0,
+      "genericHomeEmailTokenCandidates": 0
+    }
+  ],
+  "scope": [
+    "Known withheld historical identifier, private home-prefix representations/encodings and short-prefix hashes absent.",
+    "Generic home/email/token heuristics; only three expressly permitted public source/tag identifiers.",
+    "No raw source bodies/private inputs/old retrieval URLs or node fields."
+  ],
+  "limits": [
+    "Public text only; not full binary privacy or concurrency safety proof.",
+    "Two prefix patterns do not count people."
+  ],
+  "remoteMutation": false
+}

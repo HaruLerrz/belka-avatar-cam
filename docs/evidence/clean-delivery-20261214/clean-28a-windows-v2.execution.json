@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "kind": "ACTUAL_NEW_CLEAN_CANDIDATE_LOCAL_BUILD_EXECUTION",
+  "family": "28a",
+  "task": "windows",
+  "sourceRevision": "538e6ccb566bd14415f6f7f5badf49bab6d0a116",
+  "label": "rebuild-28a-20261214-r5",
+  "startedUtc": "2026-12-13T16:54:39.123493+00:00",
+  "finishedUtc": "2026-12-13T16:56:42.277641+00:00",
+  "actualExitCode": 0,
+  "steps": [
+    {
+      "commandAlias": [
+        "python-offline",
+        "tools/package-bootstrap.py"
+      ],
+      "startedUtc": "2026-12-13T16:54:39.129513+00:00",
+      "finishedUtc": "2026-12-13T16:56:14.255498+00:00",
+      "actualExitCode": 0
+    },
+    {
+      "commandAlias": [
+        "python-offline",
+        "tools/build-bootstrap-installer.py",
+        "--payload",
+        "<NEW_FIXED_PAYLOAD>",
+        "--receipt",
+        "<NEW_FIXED_RECEIPT>",
+        "--output",
+        "<NEW_VERSIONED_SETUP>"
+      ],
+      "startedUtc": "2026-12-13T16:56:14.255498+00:00",
+      "finishedUtc": "2026-12-13T16:56:39.316468+00:00",
+      "actualExitCode": 0
+    }
+  ],
+  "nodeVersion": "v24.23.0",
+  "nodeModeOnly": true,
+  "runtimeExeSha256": "31ad458e4d8d04164652574f4cbf9cf05e3e661975110e58585bbdcd1b035f32",
+  "stdout": {
+    "file": "clean-28a-windows-v2.stdout.local.log",
+    "bytes": 1506,
+    "sha256": "fc9c925fdd1f900bcd45a69af720f1ae60d85fbeb716b6d59a6488aa6c6027ad"
+  },
+  "stderr": {
+    "file": "clean-28a-windows-v2.stderr.local.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "rawLogs": "LOCAL_ONLY_NOT_PUBLISHED",
+  "outputs": [
+    {
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-win32-x64-Setup.exe",
+      "bytes": 198288232,
+      "sha256": "3c19152a079b8c418d159acff4ada6cc813392586545ccb7b423bd1545bf1250"
+    },
+    {
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-win32-x64-Setup.receipt.json",
+      "bytes": 5038,
+      "sha256": "395f3a757078fafc1c3738afe9e67604879f3a5eca049047fef784dc0c410076"
+    }
+  ],
+  "binding": {
+    "buildIdentity": {
+      "schemaVersion": 1,
+      "version": "0.1.0-dev.6",
+      "buildHash": "547ac3e63e51",
+      "sourceFingerprint": "547ac3e63e512ef84b6614531f6d36ccaae6180aee21f82e7fb91590a9ea40b5",
+      "sourceRevision": "538e6ccb566bd14415f6f7f5badf49bab6d0a116",
+      "productionFiles": 132
+    },
+    "payload": {
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-win32-x64.zip",
+      "bytes": 198173730,
+      "sha256": "d5214bc1746d436e8265e0bb7769b809d4f4246303795455f7e3506cc86f3608"
+    },
+    "payloadReceipt": {
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-win32-x64.receipt.json",
+      "bytes": 88890,
+      "sha256": "17aba4e0c467145077219bdd39d11bf1af0b3e9df95c827e9218a76557ccfbac"
+    },
+    "main": {
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-win32-x64-Setup.exe",
+      "bytes": 198288232,
+      "sha256": "3c19152a079b8c418d159acff4ada6cc813392586545ccb7b423bd1545bf1250"
+    },
+    "sidecar": {
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-win32-x64-Setup.receipt.json",
+      "bytes": 5038,
+      "sha256": "395f3a757078fafc1c3738afe9e67604879f3a5eca049047fef784dc0c410076"
+    }
+  },
+  "foreground": false,
+  "productEntryPointExecuted": false,
+  "cameraOrMicrophone": false,
+  "remoteRequests": "FAIL_CLOSED",
+  "binaryPublication": "NOT_PUBLISHED",
+  "supervisorBytes": "SUPERVISOR_BYTES_UNVERIFIED"
+}

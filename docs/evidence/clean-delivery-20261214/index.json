@@ -1,0 +1,742 @@
+{
+  "schemaVersion": 1,
+  "kind": "CLEAN_NEW_CANDIDATES_SOURCE_AND_PUBLICATION_REVIEW_DELIVERY",
+  "createdUtc": "2026-12-13T17:32:31.314356+00:00",
+  "workOrder": "https://github.com/HaruLerrz/belka-avatar-cam/pull/7#issuecomment-7675324289",
+  "basisMetadataRef": "bba28f774f309612e3ccc16a23f9160989601b32",
+  "candidateManifestSha256": "8cad72f68d10a3112ac8558f2d4723b293b75eec9073641be85f6932c41f845d",
+  "sourceOnlyBranchesPublished": true,
+  "binaryOrSourceZipArtifactsInGit": false,
+  "rawLogsInGit": false,
+  "knownPrivateReferenceOrLocalAccountPathMatches": 0,
+  "status": {
+    "local": "LOCAL_VERIFIED_WITH_SCOPED_LIMITS",
+    "supervisorBytes": "SUPERVISOR_BYTES_UNVERIFIED",
+    "historyExposure": "HISTORY_EXPOSURE_OPEN",
+    "publication": "NOT_PUBLISHED"
+  },
+  "files": [
+    {
+      "file": "docs/verification-clean-delivery-20261214.md",
+      "bytes": 14023,
+      "sha256": "8ecf95e02329db656b16b200243cb3a014e4fa2c2173128408d0fe21ef429303"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-darwin-arm64/part-0000.json",
+      "bytes": 84383,
+      "sha256": "cf55bb2595b916b888aa48f1db49812c7b0e90e85f66fb4979d277066d9d5433"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-darwin-arm64/part-0001.json",
+      "bytes": 84336,
+      "sha256": "31a1d43e5c3fb32359009efb040575babdb93815e7e2755f210b7dc5180443af"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-darwin-arm64/part-0002.json",
+      "bytes": 84567,
+      "sha256": "97a515204dea22e1565932d977a14233b0e6d3d00f8015e9e6bb0a07135bfde0"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-darwin-arm64/part-0003.json",
+      "bytes": 85197,
+      "sha256": "30effad2f6930cf5aa915f347c8b233fe2188bdc5e9eb62bfdb884b16fa7292e"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-darwin-arm64/part-0004.json",
+      "bytes": 61563,
+      "sha256": "162a4d41d4dee3e68d37e201b81f162150afad9992853183828d2b794353ca2c"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-darwin-arm64/part-0005.json",
+      "bytes": 84614,
+      "sha256": "0f179e1edeb97f2ad23bfeedff65795996e7bdc0f25d876df4d03bbd2ea181e9"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-darwin-arm64/part-0006.json",
+      "bytes": 28327,
+      "sha256": "c6e58c78d01e1d1a38a2de78a52389346e7c1041ebdf169c4911eec25a3bf5f7"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-darwin-arm64/part-0007.json",
+      "bytes": 83576,
+      "sha256": "82dc96a1302bb2a8868621e1faaef220d4de8da506ea5b445cca7ba8bc8fdbd1"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-darwin-arm64/part-0008.json",
+      "bytes": 12991,
+      "sha256": "498bc0f782984ed174df719048b818c9000c7bd427bdf248372399fa59888fd9"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-darwin-arm64/summary.json",
+      "bytes": 56653,
+      "sha256": "00df477e6a7407e6766b16af70c8f580659d474dfac9a75b0077f8a4110b43ad"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-darwin-x64/part-0000.json",
+      "bytes": 85281,
+      "sha256": "d651aababd4f2f98b6e7959094a1e876e51f66ac8cd1012de8b7fdbe28c08246"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-darwin-x64/part-0001.json",
+      "bytes": 84589,
+      "sha256": "704c182fdf47898b8374d4b0c3a300bf8089b8d0d1238d79f8a1d7bd6a57dfc5"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-darwin-x64/part-0002.json",
+      "bytes": 84346,
+      "sha256": "d59031fa971908d98d815df966e493a2da8ae68846c0ea93a5240b942007aa5d"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-darwin-x64/part-0003.json",
+      "bytes": 85266,
+      "sha256": "7676520944f20840eccb4ddcf1f523e4f4353ce67488687411fbbffa0e8441db"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-darwin-x64/part-0004.json",
+      "bytes": 60444,
+      "sha256": "5d109d9e97f14c41559912f027cb279b71f2b5c56342d9ec28ad5cb53776ebf8"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-darwin-x64/part-0005.json",
+      "bytes": 84614,
+      "sha256": "0f179e1edeb97f2ad23bfeedff65795996e7bdc0f25d876df4d03bbd2ea181e9"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-darwin-x64/part-0006.json",
+      "bytes": 28327,
+      "sha256": "c6e58c78d01e1d1a38a2de78a52389346e7c1041ebdf169c4911eec25a3bf5f7"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-darwin-x64/part-0007.json",
+      "bytes": 83576,
+      "sha256": "82dc96a1302bb2a8868621e1faaef220d4de8da506ea5b445cca7ba8bc8fdbd1"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-darwin-x64/part-0008.json",
+      "bytes": 12991,
+      "sha256": "498bc0f782984ed174df719048b818c9000c7bd427bdf248372399fa59888fd9"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-darwin-x64/summary.json",
+      "bytes": 56589,
+      "sha256": "d569751b21b362961e4522c06341e638ddfb3f82f71089db7cf70a34a17d895a"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-win32-x64/part-0000.json",
+      "bytes": 85499,
+      "sha256": "7995a8d1c39565190a8b09a59914b1736a75b2e33020c04475aea31c3a3d2def"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-win32-x64/part-0001.json",
+      "bytes": 84945,
+      "sha256": "fd8a5c4cd277c78f608f5915ecd26b871f49e9bc75121a3caf719b9e69b11121"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-win32-x64/part-0002.json",
+      "bytes": 84556,
+      "sha256": "c1ef2e85bde78d0650b6d166440d4b49277923da27fcdc27f52469182ec27268"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-win32-x64/part-0003.json",
+      "bytes": 72061,
+      "sha256": "e09885e18398140afdeb17707627bd94691d669eb99b3c66081dadcc3ce0ebe8"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-win32-x64/part-0004.json",
+      "bytes": 84614,
+      "sha256": "0f179e1edeb97f2ad23bfeedff65795996e7bdc0f25d876df4d03bbd2ea181e9"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-win32-x64/part-0005.json",
+      "bytes": 28327,
+      "sha256": "c6e58c78d01e1d1a38a2de78a52389346e7c1041ebdf169c4911eec25a3bf5f7"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-win32-x64/part-0006.json",
+      "bytes": 83576,
+      "sha256": "82dc96a1302bb2a8868621e1faaef220d4de8da506ea5b445cca7ba8bc8fdbd1"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-win32-x64/part-0007.json",
+      "bytes": 12991,
+      "sha256": "498bc0f782984ed174df719048b818c9000c7bd427bdf248372399fa59888fd9"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/28a-win32-x64/summary.json",
+      "bytes": 56490,
+      "sha256": "377cb90fc6205acd72753774909d4f5e1d00e1f333bd002befb7d9c8ddd31c8c"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-darwin-arm64/part-0000.json",
+      "bytes": 84383,
+      "sha256": "cf55bb2595b916b888aa48f1db49812c7b0e90e85f66fb4979d277066d9d5433"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-darwin-arm64/part-0001.json",
+      "bytes": 84336,
+      "sha256": "31a1d43e5c3fb32359009efb040575babdb93815e7e2755f210b7dc5180443af"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-darwin-arm64/part-0002.json",
+      "bytes": 84567,
+      "sha256": "97a515204dea22e1565932d977a14233b0e6d3d00f8015e9e6bb0a07135bfde0"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-darwin-arm64/part-0003.json",
+      "bytes": 85197,
+      "sha256": "42c040e003871946bf0d77a12736d77496f37f3c1fa64b6b5ad7dcc5a09b6574"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-darwin-arm64/part-0004.json",
+      "bytes": 61563,
+      "sha256": "bb6c9274ef776a70fc11671e475f681b7287f1470167e8b6036e0220cbb94b3f"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-darwin-arm64/part-0005.json",
+      "bytes": 84614,
+      "sha256": "4998459285bfa1668f2bca4e9a196beddf8ca36d543f588eb8216b54f83c36c2"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-darwin-arm64/part-0006.json",
+      "bytes": 28327,
+      "sha256": "c6e58c78d01e1d1a38a2de78a52389346e7c1041ebdf169c4911eec25a3bf5f7"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-darwin-arm64/part-0007.json",
+      "bytes": 83576,
+      "sha256": "82dc96a1302bb2a8868621e1faaef220d4de8da506ea5b445cca7ba8bc8fdbd1"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-darwin-arm64/part-0008.json",
+      "bytes": 12991,
+      "sha256": "498bc0f782984ed174df719048b818c9000c7bd427bdf248372399fa59888fd9"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-darwin-arm64/summary.json",
+      "bytes": 56653,
+      "sha256": "802852cc638323665f1e1c3013f116a9d845a59a745fa5837114d08e9e37ea7a"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-darwin-x64/part-0000.json",
+      "bytes": 85281,
+      "sha256": "d651aababd4f2f98b6e7959094a1e876e51f66ac8cd1012de8b7fdbe28c08246"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-darwin-x64/part-0001.json",
+      "bytes": 84589,
+      "sha256": "704c182fdf47898b8374d4b0c3a300bf8089b8d0d1238d79f8a1d7bd6a57dfc5"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-darwin-x64/part-0002.json",
+      "bytes": 84346,
+      "sha256": "d59031fa971908d98d815df966e493a2da8ae68846c0ea93a5240b942007aa5d"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-darwin-x64/part-0003.json",
+      "bytes": 85266,
+      "sha256": "67654a4382d4fd0ee2dddc078d816db443ea293f173b647ce56a25666533ce54"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-darwin-x64/part-0004.json",
+      "bytes": 60444,
+      "sha256": "12908a1fc50c48e826471d26d15787f2cfc558800764dbdb275b53827a7e27f3"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-darwin-x64/part-0005.json",
+      "bytes": 84614,
+      "sha256": "4998459285bfa1668f2bca4e9a196beddf8ca36d543f588eb8216b54f83c36c2"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-darwin-x64/part-0006.json",
+      "bytes": 28327,
+      "sha256": "c6e58c78d01e1d1a38a2de78a52389346e7c1041ebdf169c4911eec25a3bf5f7"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-darwin-x64/part-0007.json",
+      "bytes": 83576,
+      "sha256": "82dc96a1302bb2a8868621e1faaef220d4de8da506ea5b445cca7ba8bc8fdbd1"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-darwin-x64/part-0008.json",
+      "bytes": 12991,
+      "sha256": "498bc0f782984ed174df719048b818c9000c7bd427bdf248372399fa59888fd9"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-darwin-x64/summary.json",
+      "bytes": 56589,
+      "sha256": "1b0f20cab9193568a7e9459fde72bd4fe2875a48f338d0e0eae904acfbdd5e48"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-win32-x64/part-0000.json",
+      "bytes": 85499,
+      "sha256": "a3f09899eec765558e29e6421e36dafc062771eaf99fe83d32fa25f8804398d3"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-win32-x64/part-0001.json",
+      "bytes": 84945,
+      "sha256": "0a8235422d585e8a0145feb8abebfcb5cfaced6187bd88718c5b28055ad8472b"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-win32-x64/part-0002.json",
+      "bytes": 84556,
+      "sha256": "48e7958be14fceaa9460ea65f8b446d3ae558e9f070afce364968caf1381fa68"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-win32-x64/part-0003.json",
+      "bytes": 72061,
+      "sha256": "8fcdb932379c0d721313e3fd6884c234deb065263d3098aab48a8202dd3c10a6"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-win32-x64/part-0004.json",
+      "bytes": 84614,
+      "sha256": "4998459285bfa1668f2bca4e9a196beddf8ca36d543f588eb8216b54f83c36c2"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-win32-x64/part-0005.json",
+      "bytes": 28327,
+      "sha256": "c6e58c78d01e1d1a38a2de78a52389346e7c1041ebdf169c4911eec25a3bf5f7"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-win32-x64/part-0006.json",
+      "bytes": 83576,
+      "sha256": "82dc96a1302bb2a8868621e1faaef220d4de8da506ea5b445cca7ba8bc8fdbd1"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-win32-x64/part-0007.json",
+      "bytes": 12991,
+      "sha256": "498bc0f782984ed174df719048b818c9000c7bd427bdf248372399fa59888fd9"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/94b-win32-x64/summary.json",
+      "bytes": 56490,
+      "sha256": "d1560058d7e738f7616be02b28b5eb3f5a80dfdee511d2febd31fb1684859a92"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/executions/delta-28a-darwin-arm64-v1.execution.json",
+      "bytes": 2273,
+      "sha256": "5c47bf3ac44bc32b416e53c8b11d41c2daef57c34831b955cdc3f6462f35e386"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/executions/delta-28a-darwin-x64-v1.execution.json",
+      "bytes": 2263,
+      "sha256": "4b8c154daf9f6ef7a2650488fced035c4d93662e8fcf683d6f987ad0f1698e95"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/executions/delta-28a-win32-x64-v1.execution.json",
+      "bytes": 2258,
+      "sha256": "02ab9e90d0d41f20d48344be5ba325e812d2d21aa8ea8ef78e900bd796c1fa98"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/executions/delta-94b-darwin-arm64-v1.execution.json",
+      "bytes": 2273,
+      "sha256": "0145f30a2c334b20b17f36de8a34b7e45696a4ed93ae93d31d9080b9d3a6ed2e"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/executions/delta-94b-darwin-x64-v1.execution.json",
+      "bytes": 2263,
+      "sha256": "345c85d41d9c024d16b2f45f62368820b7472fd20709653c1b93af85161d7283"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/executions/delta-94b-win32-x64-v1.execution.json",
+      "bytes": 2258,
+      "sha256": "aa9ad693bbe2d9b0cfa8edfdc9118343dc58503ca3c71eef4dff44f796b7eb9a"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/known-reference-catalog.json",
+      "bytes": 3141,
+      "sha256": "75cf73c2861d9d4c7e71cac2e5bf0a1452d948afe7071f7a95cb9e525377425a"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/local-only-log-evidence.json",
+      "bytes": 6121,
+      "sha256": "3372baa2d5264c202f85dc815dce20c81b4c9db870b41d45c06822a40f40b2ec"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/manifest.json",
+      "bytes": 24864,
+      "sha256": "63336a03e8fca01d779ee6e5c988331d128093db42698f7a4e920faa2335165e"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/README.md",
+      "bytes": 3564,
+      "sha256": "0299a76c5a4304df48ae99d9d7c92d13a37c38094686fc5e281f28e3c1512ed5"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/reassembly/actual.execution.json",
+      "bytes": 1575,
+      "sha256": "c273517f2e4e717b19b8d319bf576284d507a72a66c2fef7a3886d114ab951d4"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/reviews/clean-delta-reader-source-peer-review-20261214-v1.json",
+      "bytes": 3823,
+      "sha256": "6b241c6bc3422e9605ee16eb21ea87e084de149d6a4a0b3b62ea8488cd1bbca6"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/reviews/new-delta-reader-fixtures-20261214-final.json",
+      "bytes": 1789,
+      "sha256": "df26eb88ca593e82f20c3e7446a9441c18ae9c4042366a39b17b0f637840c90c"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/sources/run_clean_candidate_delta.py",
+      "bytes": 3368,
+      "sha256": "5febaa85f72174877a615a1b2a120f47bc1ce676bdf37debbd95a81dc54d80bb"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/sources/test_clean_candidate_delta.py",
+      "bytes": 8033,
+      "sha256": "c5d253440524965b0777a2d8c583a7237d1f587919b958170d3fc484df495d61"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/sources/verify_clean_candidate_delta.md",
+      "bytes": 4403,
+      "sha256": "9edbddb931f977e6c22193f44bf0fa68fad60a907fe0fc84df1b2782af6c73b7"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/sources/verify_clean_candidate_delta.py",
+      "bytes": 32574,
+      "sha256": "9446f2e0c574e796b4c3ff22a2902b97adb43d0bdd3837667c359c1a87bc809d"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/supplements/independent-six-delta-summary-20261214.json",
+      "bytes": 17641,
+      "sha256": "1742f2601d3d35a7c40ffdbb3f66453c15aa499817b8bd028a3c25a916606652"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/supplements/new-windows-setup-stub-supplement-20261214.json",
+      "bytes": 4007,
+      "sha256": "d91a2f77d1d584fa411871adf8fec6cfe0f1662691e193ec9e23f7708485c5ae"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/supplements/six-delta-matrix-v1.execution.json",
+      "bytes": 2076,
+      "sha256": "b3e6c076f12e15ed1414842637ef3cca053badc7881679ed1c74dcc969609f99"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/supplements-index.json",
+      "bytes": 2153,
+      "sha256": "0970dbcb3c7aca278c6f67c7ed2058af7d55a77a7b30e5a9f0569e40b0eed6ca"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/delta/tools/clean_delta_record_shards.py",
+      "bytes": 11911,
+      "sha256": "5e19a654c6f46ef26fae22c5b0b1107ff37b765ba950324644641563ef65e97b"
+    },
+    {
+      "file": "tools/verify_clean_candidate_delta.py",
+      "bytes": 32574,
+      "sha256": "9446f2e0c574e796b4c3ff22a2902b97adb43d0bdd3837667c359c1a87bc809d"
+    },
+    {
+      "file": "tools/test_clean_candidate_delta.py",
+      "bytes": 8033,
+      "sha256": "c5d253440524965b0777a2d8c583a7237d1f587919b958170d3fc484df495d61"
+    },
+    {
+      "file": "tools/verify_clean_candidate_delta.md",
+      "bytes": 4403,
+      "sha256": "9edbddb931f977e6c22193f44bf0fa68fad60a907fe0fc84df1b2782af6c73b7"
+    },
+    {
+      "file": "tools/clean_delta_record_shards.py",
+      "bytes": 11911,
+      "sha256": "5e19a654c6f46ef26fae22c5b0b1107ff37b765ba950324644641563ef65e97b"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/corrected-six-candidate-manifest-20261214.json",
+      "bytes": 4268,
+      "sha256": "8cad72f68d10a3112ac8558f2d4723b293b75eec9073641be85f6932c41f845d"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/corrected-six-candidate-assembly-20261214.json",
+      "bytes": 2303,
+      "sha256": "6a0014ed412993061d6ca4ce781e3265b9a49300e55567ba64d38dfc669ba4f4"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/corrected-clean-source-roots-20261214.json",
+      "bytes": 4043,
+      "sha256": "2412e004d94c33fb3e671b78549eefdfa7fe548e9c85a5299359f6d36c3ed529"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/blocked-first-clean-candidates-20261214.json",
+      "bytes": 4587,
+      "sha256": "cbf786a519a159bbc4a2d25dc84d0a654b32be4da53369250c958ff54fd1330d"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/candidate-reference-inventory-summary-20261214-v2.json",
+      "bytes": 25337,
+      "sha256": "2d2b4a8f9233a3b2e79cac866912b3a1a035ba5fc50c3f14955a041f9dc4dac5"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/candidate-reference-object-links-20261214.json",
+      "bytes": 2735,
+      "sha256": "9425bb191dd2179c4b7e07fd30ac76b71fc11a690841b616e05e389e4b7d15be"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/b1-role-classification-handoff-20261214-v1.json",
+      "bytes": 9196,
+      "sha256": "b170249c111f5f9f17a42b840a84932c124f13ab05c546fa6bdfacb28de4cd05"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/b1-targeted-finding-classification-summary-20261214-v1.json",
+      "bytes": 163483,
+      "sha256": "3ffd2ded56e06d532414458d60297f907080ad2ad8faea6c511937ddb9e3e1ab"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/b1-unknown-minimal-second-pass-20261214-v1.json",
+      "bytes": 187055,
+      "sha256": "b1834d1e976a222b59a8980ae4b8d1a3698deb8b949b0ae079f532290d83c088"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/b1-existing-runtime-member-binding-20261214-v1.json",
+      "bytes": 47867,
+      "sha256": "6f8a51abb53c6a37e1b6d0a994c38c655e62181bd794fa6d1969f5ce8b68c198"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/b1-existing-macos-runtime-member-binding-20261214-v1.json",
+      "bytes": 25646,
+      "sha256": "494d3ee9df1de35f1096635aeda2692b707859f2822feac50716ac0bf325f279"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/corrected-clean-source-roots-peer-closure-20261214-v1.json",
+      "bytes": 7951,
+      "sha256": "1b63be6d4249f0551208cc6fa317d9192e1a16d84faf129a98b50151a3091863"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/final-clean-source-roots-peer-review-20261214-v1.json",
+      "bytes": 25149,
+      "sha256": "9accf9aa276edbb8e6d92c1d0e361761881c83497a5b03ac6069926be5ae2d43"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/new-clean-source-fixtures-20261214-batch-final.json",
+      "bytes": 1450,
+      "sha256": "ed5435f281c2ba0c33c56abb2ccd2358d32fb4875c8912d19299acd0baef2c77"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/clean-source-helper-source-contract-peer-review-20261214-v2.json",
+      "bytes": 2602,
+      "sha256": "58f051cdb23537705e4ca5a11fa61c19d8310a428cb131f45781492c2956c803"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/clean-delta-reader-source-peer-review-20261214-v1.json",
+      "bytes": 3823,
+      "sha256": "6b241c6bc3422e9605ee16eb21ea87e084de149d6a4a0b3b62ea8488cd1bbca6"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/new-delta-reader-fixtures-20261214-final.json",
+      "bytes": 1789,
+      "sha256": "df26eb88ca593e82f20c3e7446a9441c18ae9c4042366a39b17b0f637840c90c"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/new-windows-setup-stub-supplement-20261214.json",
+      "bytes": 4007,
+      "sha256": "d91a2f77d1d584fa411871adf8fec6cfe0f1662691e193ec9e23f7708485c5ae"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/reuse-inputs-28a-v2.summary.json",
+      "bytes": 643,
+      "sha256": "cf4927926aad22b88d1ff425cba19920b8bcfbbaee0cbac77d337ab034167313"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/reuse-inputs-94b-v2.summary.json",
+      "bytes": 643,
+      "sha256": "b0ed9b20214a096b4be0ac34764b439335a907a2e31246c3f0611dd16c396c59"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/clean-28a-compile-v2.execution.json",
+      "bytes": 2243,
+      "sha256": "f87cc90965a01f2b3dfdf8d8a38fad4f756a3b50b4fc7f15c19c266b8b9b5e32"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/clean-28a-windows-v2.execution.json",
+      "bytes": 3531,
+      "sha256": "22de1325fbba398fa9e272e2dab4ef3b5069676edc1fdb9468f6b27a3f949faf"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/clean-28a-darwin-arm64-v2.execution.json",
+      "bytes": 2828,
+      "sha256": "9fd4a168d7d5b8397e6904ad2d5a49856ca0dd078b4706e2460a96f70852aa55"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/clean-28a-darwin-x64-v2.execution.json",
+      "bytes": 2812,
+      "sha256": "fe867eec050c9ca6cba5313d42520c0f77a3851bf37d69d2afe7abdb699f1daf"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/clean-94b-compile-v2.execution.json",
+      "bytes": 2243,
+      "sha256": "ca8b91bb66fe719aaf84d8166ca13ea4e88399b049ce84f7a07f36758ad4e8f7"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/clean-94b-windows-v2.execution.json",
+      "bytes": 3531,
+      "sha256": "79a97f593e44be3d3f521c23e127ec422b998fde4b595de08d9b61ec52be46c8"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/clean-94b-darwin-arm64-v2.execution.json",
+      "bytes": 2828,
+      "sha256": "370bcfb7ec0314e03551f27d9d42a9dec594b654982b82baefb468777d1f7697"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/clean-94b-darwin-x64-v2.execution.json",
+      "bytes": 2812,
+      "sha256": "3859fe318137ad282a0dbbbeef7dfbdf44f74fe87eaac80e0dbd59fbc23b7453"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/history-summary.json",
+      "bytes": 5574,
+      "sha256": "eb2f69965cb2ee1ea121e6f3c4297ea28ee7e6c2f89dc4b1af2d5df4e62f3cbe"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/publication/NEW-PUBLICATION-PLAN-README-20261214-v2.md",
+      "bytes": 5312,
+      "sha256": "6ac2412e83efe38845bc6dd1a3bac45610489bd7ec655dd1c4142f2e2ef88abc"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/publication/NEW-PUBLICATION-PLAN-README-20261214-v3.md",
+      "bytes": 2660,
+      "sha256": "c144f9d57e250550b9f8c3c558d8307eead9e0f3b7500005462b2e5ae606d023"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/publication/corrected-six-candidate-manifest-20261214.json",
+      "bytes": 4268,
+      "sha256": "8cad72f68d10a3112ac8558f2d4723b293b75eec9073641be85f6932c41f845d"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/publication/new-publication-28a-release-body-v2.md",
+      "bytes": 2964,
+      "sha256": "e2f888ada6b9b88a96032ae7488a0c927a3ac4073b065a2139bd380a635a1111"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/publication/new-publication-94b-release-body-v2.md",
+      "bytes": 2964,
+      "sha256": "131e78606990fead26b238ba482fab794e94bbaa2474414e8418e9a1f6595542"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/publication/new-publication-assets-20261214-v2.json",
+      "bytes": 9158,
+      "sha256": "e0e940979e017fe7781085d8057e9d41c73b278f2427c30894037d720305f0b4"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/publication/new-publication-history-28a-append-after-publish-v2.md",
+      "bytes": 632,
+      "sha256": "5a029fe46be5b033a88402ae9b4d0def4a9c8828300ed3f51864f47e5089cd40"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/publication/new-publication-history-28a-append-proposed-v2.md",
+      "bytes": 668,
+      "sha256": "45e722a6f012f36670a4c6c37977303e8741da37792cd548272dd733fd295a2b"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/publication/new-publication-history-94b-append-after-publish-v2.md",
+      "bytes": 632,
+      "sha256": "cc298dd8f9ee3099dcdc6a7b6505fd41b4cf3848626f6b9c1e8d717831de76f1"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/publication/new-publication-history-94b-append-proposed-v2.md",
+      "bytes": 668,
+      "sha256": "ee56ffe57b1d700c450af44aa72e3644f5562abbafbbf5bc6ed7ee447920bc94"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/publication/new-publication-history-before-guards-20261214.json",
+      "bytes": 2958,
+      "sha256": "290061460326470703b1d5e6a33165a3b3c45b171698d3fdf755fa0e6c6cdeea"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/publication/new-publication-plan-20261214-v2.json",
+      "bytes": 30194,
+      "sha256": "fbc405f610cd7f13e7bd7e366d78d47dca42d48ce9e25402773ce84499ddcfb2"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/publication/new-publication-plan-20261214-v3.json",
+      "bytes": 48892,
+      "sha256": "4dc4a29ccee008510a3d094162f62428aff3b152bd47800a0a764c99e43d8cc3"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/publication/new-publication-plan-index-20261214-v2.json",
+      "bytes": 4122,
+      "sha256": "1e60a7a2216cdf7b3d746dc990668c0dec09659136dcb6bbb1cee8d9e11d02f8"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/publication/new-publication-plan-index-20261214-v3.json",
+      "bytes": 3321,
+      "sha256": "fdad7f84a2e68be3e9637fbedb9098c381a20c44aacc8b0b09b7aecc5278e058"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/publication/new-publication-plan-peer-review-20261214-v1.json",
+      "bytes": 2925,
+      "sha256": "28552a1df227ffbd59519be13b4f851817ab61c53c441e7b126dd94964b7f746"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/publication/new-publication-plan-peer-review-20261214-v2.json",
+      "bytes": 1433,
+      "sha256": "8c5dc678080c4234e4e936f355ce08c19040e0d7f12bbc8b2dd50b0df876ec10"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/publication/new-publication-plan-privacy-guard-20261214-v2.json",
+      "bytes": 7739,
+      "sha256": "5962d9ac60e73667c9854be02210bef7ffae52fa10feb1cb6fe3641a55e341a1"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/publication/new-publication-plan-privacy-guard-20261214-v3.json",
+      "bytes": 1446,
+      "sha256": "d5f1404cc4833b30563c42f911554e6a80b0d7869466ffbc0255e27cddea03cf"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/publication/new-publication-preparation-20261214-v2.json",
+      "bytes": 1874,
+      "sha256": "0afc18cfeaef633bed32419c9477239dd9909ae4471dfa04e45ee6008e979890"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/publication/new-publication-source-artifacts-preparation-20261214-v2.json",
+      "bytes": 2998,
+      "sha256": "b808e169b9a28a4503e8c4cdbe87b39b7fda78bb0c021cdc9aa7b777ebc016e8"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/publication/new-publication-v3-v2-input-mapping-20261214.json",
+      "bytes": 3754,
+      "sha256": "7e4a8e1ee7139401e54abe3d4cf80da53c66c98c15749a978bb41cb2d167d9ab"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/publication/belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-SHA256SUMS.txt",
+      "bytes": 1126,
+      "sha256": "ce28dd1d72834dd688fa1682b019249608ef2126c43be221277b32b6824666b1"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/publication/belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261214-r4-89bf63e37230-SHA256SUMS.txt",
+      "bytes": 1126,
+      "sha256": "84f7f381144f778dda312c4f4cf4ca233b335514864eaa3acf10b284019a3f0d"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/projection-receipts.json",
+      "bytes": 11664,
+      "sha256": "18785644de6061408d6d79aea0b87550a07bc74af84e387b4a3be709dd6039e7"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/github-clean-source-readback-20261214.json",
+      "bytes": 1994,
+      "sha256": "aa016758795a4133cd347949d07b407aa89f2555c05d670efba0f125d688da3d"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/reviews/public-clean-delivery-final-scope-peer-review-20261214-v1.json",
+      "bytes": 10415,
+      "sha256": "1c1309b79f9473073bdfa309dd990a3269655fe65c1fbe75658eff85341cd959"
+    },
+    {
+      "file": ".gitattributes",
+      "bytes": 2642,
+      "sha256": "4f84b15ed9a0495d4786d98d52273591c72d69b5385537fb222187835c092bde"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/documentation-linkfix-receipt-20261214.json",
+      "bytes": 3486,
+      "sha256": "91b2ef6dbc848c56efdd12cacc6e60cc3185f45aa4c2ba18baa5462363765664"
+    }
+  ],
+  "totalBytes": 4793167,
+  "gitNewSourceBranches": "Two normal-pushed clean source-only branches; no existing ref rewritten",
+  "documentationLinkCorrection": {
+    "receipt": "docs/evidence/clean-delivery-20261214/documentation-linkfix-receipt-20261214.json",
+    "previousIndexSha256": "2dc4de098f1aeb1b3f8c94dcb06a910b127658bd9464f81909565910cd1ccf12",
+    "operativeV3Unchanged": true
+  }
+}

@@ -1,0 +1,800 @@
+{
+  "schemaVersion": 1,
+  "jsonPointer": "/sourceGate/sourceMemberBindings",
+  "firstIndex": 296,
+  "count": 99,
+  "rows": [
+    {
+      "relativePath": "tools/native-motion/test_native.py",
+      "bytes": 28405,
+      "sha256": "e6b79cb67a0b4c9cc99aa63492ba2a95128dcbd61cd27d29bae712477782ca0b",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/NOTICE.md",
+      "bytes": 1876,
+      "sha256": "1012d582dc2403691047c890cd79d8adeddbf33f9f43e9570909ae3e28695d0a",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/README.md",
+      "bytes": 11126,
+      "sha256": "27dd64eed5517ae35a2532729e15d1217ea2ed1a4aae0f938aea6f100db4310f",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/bank.py",
+      "bytes": 10621,
+      "sha256": "9e45cabd0597f1f0eaf183b5a8bfcf13ce1fde0d44c95da79815d77ed56cc098",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/bank_math.py",
+      "bytes": 1673,
+      "sha256": "b54192edc1a00f9c0e0870804df7436e7ad99bcf6de5e210f131cafc7ba94d27",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/blink_variants.py",
+      "bytes": 6331,
+      "sha256": "34ab9e3dcb02ebd0e3f6b9b22a1f7ae3c0cb83e1719512bc587c5e0e24bb9efe",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/export-landmarks.mjs",
+      "bytes": 5537,
+      "sha256": "038ca7673f193ee52ca0a94d2896d88f1b3e872e4c8f4af401faac6cb0006090",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/gpu-renderer-proof.py",
+      "bytes": 19419,
+      "sha256": "d80b599dd71b07ff16002e6dace13027b2e43ae1fc81fce3e3b56653e3199c0a",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/neutral_math.py",
+      "bytes": 6351,
+      "sha256": "5c1c140fbcd4e0e56cf7eafe584abfc10dc54377eeaafd37d08f75a435ad8adc",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/prepare-assets.py",
+      "bytes": 17597,
+      "sha256": "d4e4abf0f2f82689af0640fda3489d486405baa5226633cc2b3188077a699d27",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/proof.py",
+      "bytes": 19529,
+      "sha256": "a92bb09fed64eda98c2d7c47ffa516c506c4fdca9254483263110c1e70eba781",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/render_core.py",
+      "bytes": 8796,
+      "sha256": "6bc77b62a33642fbf9a7ce4b3764b9e102570977e99ac6aab62588a818384001",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/renderer-fixture-bootstrap.js",
+      "bytes": 5168,
+      "sha256": "6c8f2907217c971a35a904d5f206b01de054459f5e01b59d38f5b45e89efd92e",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/renderer-fixture-camera-look.cjs",
+      "bytes": 15472,
+      "sha256": "0194dcc205cebfbb9e28663bfb338516ae2a6fa20c0fe9b9bb0c604f4fd64abe",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/renderer-fixture-encode.py",
+      "bytes": 5888,
+      "sha256": "bb2dd32480a024d46930c70bda1579f6ae6fe69a1f6ffc91f94886724d10358a",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/renderer-fixture-main.cjs",
+      "bytes": 26938,
+      "sha256": "50d41b5278680ec5479c4f0ddbd3970a2f566902bdddec05e1207e7218309d06",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/renderer-fixture-preload.cjs",
+      "bytes": 5082,
+      "sha256": "b294e19f39c063b21a51e46d01e2672b9ea8d62a60a63de439fccddc357cfafa",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/renderer-fixture-speaking.cjs",
+      "bytes": 7477,
+      "sha256": "edddfce66fc276fb279a8f933aefec835d0e0f3b76a5b00a08ebfaab18527af1",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/test_bank.py",
+      "bytes": 2165,
+      "sha256": "586ce5ef7ca67fc398aea0a20e908874662b498db62b1d1323e3b5cdbed25ef0",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/test_neutral_math.py",
+      "bytes": 2665,
+      "sha256": "1849af3ce3e4feefd49b6e882c0bebf003f7224b2819ca7d2b8c503214b1616d",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/update_blink_bank.py",
+      "bytes": 6139,
+      "sha256": "159e8295178e49c377ba4b0d7da42de69f7212fdd12f86035fdcbb21643fcdb4",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/package-artifacts.json",
+      "bytes": 6694,
+      "sha256": "5081464e0a311921282805aa20e126bfc12225372918762aa9ab534432ba9cf2",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/package-bootstrap.mjs",
+      "bytes": 731,
+      "sha256": "c98be0154dd595b78f4d86cb7eda6462d73da9a7fed4d110a36865ffd354c4d6",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/package-bootstrap.py",
+      "bytes": 34849,
+      "sha256": "f58b1bbfe009349088ab8e0e569dc328c0fa215da11b08247970dfdbcc590817",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/package-macos-bootstrap.mjs",
+      "bytes": 644,
+      "sha256": "c95f193a85291ac331b3e63c157f94ef3ed093e7ea860ffe1b07a6ec38667ded",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/package-macos-bootstrap.py",
+      "bytes": 25129,
+      "sha256": "aa5ad9566be9ac97d3be7dc1e560d69d16a4051818e2384b6a9c1d940723a4db",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/package-native.mjs",
+      "bytes": 1147,
+      "sha256": "9d73a4f13898771b75f5c08d1a74ceaa55629db1e83ba9556045de1055a44ab0",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/package-native.py",
+      "bytes": 13809,
+      "sha256": "34de5c08229ab6c0278b28c0d11f1caecc7ba9c118d4a1d2b62ddb72ca1d4cd0",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/package.mjs",
+      "bytes": 1001,
+      "sha256": "41b54c7df2a54f2f2b1e34acc8546747a04137fe5d988018ac446693b8d37fc9",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/package.py",
+      "bytes": 19667,
+      "sha256": "c26e3a463704e2aa307d640559e114505d68bba5431b703f7e582ad17694918d",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/photo-proof-main.cjs",
+      "bytes": 6814,
+      "sha256": "0fdf42643f267e3fdf06ec1923e15724032dfd6777f2c25d9bc4c49f04cb1537",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/photo-proof-renderer.ts",
+      "bytes": 7942,
+      "sha256": "ffc62824d727da8eda53d19c789414b3c38db55c51efc157d28ebd40b3771180",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/photo-proof.mjs",
+      "bytes": 1740,
+      "sha256": "ef3e93f3059280a09c0119533aeca8ea35fa7007ddb268e3cc3c51c103dd0493",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/preferences-ui-proof/README.md",
+      "bytes": 1477,
+      "sha256": "e008d0121cba77b9e2574d579ba5bdcfe94f65ea4a95c063301b04e552e4cd1f",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/preferences-ui-proof/avatar-change.test.mjs",
+      "bytes": 11790,
+      "sha256": "87259853197d897f77261ece041aff2a3481a2cadaae43fc76b2c1e34157b66d",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/preferences-ui-proof/edge-cases.cjs",
+      "bytes": 3840,
+      "sha256": "d8212e303bcfee53fb16962320f7c3e478ac180621bc18235aa093adee3033b2",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/preferences-ui-proof/main.cjs",
+      "bytes": 19823,
+      "sha256": "295cf9bde290693579fceb50e4d2dd981fde383d4f4a6c1488c64f506d5f5849",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/preferences-ui-proof/preload.cjs",
+      "bytes": 4023,
+      "sha256": "292b9dd520986c6ca65ac48f260205a582228765f8d7c593afa4a2be1d622edc",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/preferences-ui-proof/race-cases.cjs",
+      "bytes": 2194,
+      "sha256": "ad26cd2134ff0e517baec7677ba69aed49b7ef8de0b36f87e13b6d6f747eb399",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/preferences-ui-proof/run.mjs",
+      "bytes": 3585,
+      "sha256": "8e9facae442168c45df3299d012c74e09f7d4b9b936738cf5ff41bbc43ba731f",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/prepare-models.mjs",
+      "bytes": 1687,
+      "sha256": "41f88aab617487bbfa75a3858e735e4bdd6ae4f535bdd79cf44c3d2d2aa12164",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/prepare-motion-runtime-macos.py",
+      "bytes": 21861,
+      "sha256": "2264fdd4a2791dab1a570d4effd1b18faedc8e9f0db2efb1202fc25a651a8510",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/prepare-motion-runtime.py",
+      "bytes": 12709,
+      "sha256": "f3c2226c37a9a9937c94318f76b59809f1316e44ce7540d345c0b1a061cdaddd",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/publication_inputs.py",
+      "bytes": 6836,
+      "sha256": "090d6c75156fe10da3c0f0e41e8c477b6eb688f4caed39376760ce36fbc2b278",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/release-budget.mjs",
+      "bytes": 1796,
+      "sha256": "22d5391d0f16e74564373144cd45c529eebe7abd1e31c47584238bf8e0c3d804",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/renderer-import-ui-proof/bootstrap.js",
+      "bytes": 7001,
+      "sha256": "b30e18c986a1564fd154a33559bc88ffa6cbee85f676edaef407a79b903e68fd",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/renderer-import-ui-proof/main.cjs",
+      "bytes": 78445,
+      "sha256": "1e536b3229bfd4b669d09ae65c24151930e4ed2ef06c2bfd5a30e3785f658f96",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/renderer-import-ui-proof/preload.cjs",
+      "bytes": 11914,
+      "sha256": "f79313a272b34f84aceeae19508257c4edfa00ad1801284c3da0736181310088",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/renderer-import-ui-proof/run.mjs",
+      "bytes": 6771,
+      "sha256": "13fa6e82d6f439b296ffdc32b9781dc677fa94c53a0cadfdf69cedc124cada34",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/build-macos-manifest.py",
+      "bytes": 7583,
+      "sha256": "28db584a967a1385eeacbb1c580ab05b457577ec2058374dc621dea133b87280",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/build-manifest-cuda.py",
+      "bytes": 10557,
+      "sha256": "9a0158133a5f988f0f661a9695926096464919748c466b413d981a081043ac0a",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/build-manifest.py",
+      "bytes": 6374,
+      "sha256": "e14f632ef688043d5e0231104c4812733272889e0890c1df945b7ba0d301c58e",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/cpu-motion-proof.mjs",
+      "bytes": 7626,
+      "sha256": "9708bb76b7295699f4fbd72919a4ea6ade29c615f13a50aa339595a222a6bede",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/cuda-helper-proof.mjs",
+      "bytes": 5390,
+      "sha256": "450794c586c8f3905c694d830d21875fc2785ec0f963a44b8ff9dc8ceafdb7d5",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/download-cuda-artifact.py",
+      "bytes": 9325,
+      "sha256": "860e2eacbf8b917a640f72ec19f64530e7f8b46ffe2802125386afd4d810b6a4",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/import-diagnostic.mjs",
+      "bytes": 3613,
+      "sha256": "e56f69544021d3de27971292503533144cf51359c8a1fb98be8b5586be50e094",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/installer-cuda.py",
+      "bytes": 13692,
+      "sha256": "f7bb3dd2397e21cbea69e707c1b9445d331d60901e61858ae3b9505b9eac2f91",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/installer-macos.py",
+      "bytes": 21800,
+      "sha256": "b05a3098bd77111032c8c9d45ccd2ad4a72965066980170b9f8e98eaa1cbbfed",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/installer.py",
+      "bytes": 20825,
+      "sha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/mac-assets/MAC-ARTIFACT-PINS.json",
+      "bytes": 35296,
+      "sha256": "b2b6212624a439b957dbaa7c8f0bd4204e4e1e16cedd73a43e508cc6bbab1a16",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/mac-assets/models-receipt.json",
+      "bytes": 2214,
+      "sha256": "5188352d3b91ecb7d269579fbf80c0922d94e92290e193b48fc7423b02d7f828",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/mac-assets/source-receipt.json",
+      "bytes": 12483,
+      "sha256": "02d90ffea660248089a6a87d24456b0ec52f024d9886162d147ede68c491a968",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/mac_archive.py",
+      "bytes": 6935,
+      "sha256": "40c190e7656a2e80b01a6cbfcede293ae9daf38004d8e53290ad213dfa1d70d6",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/real-cache-proof.mjs",
+      "bytes": 24106,
+      "sha256": "4c27c83174d59b19a317838ba71c789143afa41133d2dd00ec71ba15bca85c36",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/runtime-manifest-darwin-arm64.json",
+      "bytes": 29546,
+      "sha256": "5637bd3dcf92af572953fc590473d83ac9fdd3f3725825b304609be295769226",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/runtime-manifest-darwin-x64.json",
+      "bytes": 29560,
+      "sha256": "bca5f1d299c9aa6e083d551210fb45cfcbd6ff7941f0292ecb5044f477ddf6e1",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/runtime-manifest-win32-x64-cuda.json",
+      "bytes": 3469588,
+      "sha256": "b26bb930b705eea9d8bac2a864b89f9b6feee85176dced5dbd7c642b72afcb00",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+      "bytes": 2553227,
+      "sha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/test_installer.py",
+      "bytes": 11539,
+      "sha256": "9f00ea4970f2969c76f013789191e6dc65f311e880c720db1c8491ceab06aa8f",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/test_installer_cuda.py",
+      "bytes": 8282,
+      "sha256": "ff09201daff960c67ba39eb4b84b26906918a750a5e56fc92122e182a3e48678",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/test_installer_macos.py",
+      "bytes": 8484,
+      "sha256": "eb20e3cf062d1897b624ed1bce49a8d001f3e57e6fa6237f40a157186d584224",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/scene-framing-ui-proof/README.md",
+      "bytes": 2975,
+      "sha256": "e3c79bfadce493e9e350d963cb0bbfd96f304c5f66311d300f55ef6b4b676d2e",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/scene-framing-ui-proof/bootstrap.js",
+      "bytes": 1671,
+      "sha256": "8ab7484c1b6c83427e27af81ef421edbec5e67c50ae0e781b709394d9f3c058c",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/scene-framing-ui-proof/main.cjs",
+      "bytes": 23522,
+      "sha256": "2b5cd8d8bcf2a2f687989b9b0de4b6de73b51159af1c74304a389fe171dba2b9",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/scene-framing-ui-proof/preload.cjs",
+      "bytes": 6081,
+      "sha256": "351c727b47bbb128da2da03b72dbb5a77ecdb0ef32872e2b837baed82233c087",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/scene-framing-ui-proof/run.mjs",
+      "bytes": 3687,
+      "sha256": "c3f2e63092bd70088d3fd1146aab9d33393f9a6d35a2822917f9709430641992",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/scene-view-proof/README.md",
+      "bytes": 2055,
+      "sha256": "6fcb2753367281eae1ef4d87975c29ad0fdbc8a75f0b7dc3a4a5754584f9add3",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/scene-view-proof/browser.js",
+      "bytes": 6329,
+      "sha256": "d3746195e84cda93dd4ad7ebb4f9c92bba9cb8f8553b183a817842aebee9648a",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/scene-view-proof/main.cjs",
+      "bytes": 5586,
+      "sha256": "396c03044ec160b009d53f747670e9149c8bf65f96b61f908730979bc18992a8",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/scene-view-proof/run.mjs",
+      "bytes": 3645,
+      "sha256": "f96831e198f2afc1861ca350d9e31dd31abbd15acedbe20141330592a47b85bc",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/speaking-motion/README.md",
+      "bytes": 3872,
+      "sha256": "f6d595cb4af6c81583c1c7e39c42fa415b8b20fd76d81c3885d77eafa58e06ca",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/speaking-motion/speaking_math.py",
+      "bytes": 3240,
+      "sha256": "41d7449041a17c61f756e09ddaf6856da970d6ffb32a6debf6679befab92f6ff",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/speaking-motion/speaking_worker.py",
+      "bytes": 18496,
+      "sha256": "ce4580ecc294f860e3051327a4a9cba8de089d9de6a421ecab3e46e539a6b032",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/speaking-motion/test_speaking_math.py",
+      "bytes": 3025,
+      "sha256": "c21ac2244868e15050a5bf29075ac7cafe24465cacbd03150c5c73fa009a9cd6",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/speaking-motion/test_worker_contract.py",
+      "bytes": 4316,
+      "sha256": "c3deb40fe973335ffeab9b1cbc7658715cd6f9463ebb932300839c997823cacb",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": true
+    },
+    {
+      "relativePath": "tools/stage-native-macos.py",
+      "bytes": 22411,
+      "sha256": "9f92effc22283dc2e7981a145fd1f21bbef2716d2878a11a6b0064e633e361a3",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/test.mjs",
+      "bytes": 748,
+      "sha256": "2e8c02ce8b1583e607d5ac44136da12bec58879333baf34256934e99dd797a44",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/test_clean_source_helper.py",
+      "bytes": 6506,
+      "sha256": "a9008a1c34e5dbcbbb46b6730dd00a3540d220a84bd6380d88c66c137939c2d1",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/three-asset-ui-proof/README.md",
+      "bytes": 11721,
+      "sha256": "e960c908d73229a223da6d35b0a83d7c2b70b8794d726281479c7078874d32a1",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/three-asset-ui-proof/bootstrap.js",
+      "bytes": 2075,
+      "sha256": "3340989a018591e9257387ae7e7e36011e949d8413fe5b398fa3953b7b12ce6b",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/three-asset-ui-proof/dist-cases.cjs",
+      "bytes": 5637,
+      "sha256": "f095366dd116b227b8592b9bc932ec9a527715428ca382d178e7bce368199d22",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/three-asset-ui-proof/foreground-upgrade-cases.cjs",
+      "bytes": 5542,
+      "sha256": "5d02b757878dd3bb73e336644e5d663cf0d30577f4e8679db659bc474d9db852",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/three-asset-ui-proof/full-scene-cases.cjs",
+      "bytes": 8120,
+      "sha256": "3b264679eabda6ee1f48618066b824527c10a1cc21f56d2883f924a5c2c51785",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/three-asset-ui-proof/layer-prompts-cases.cjs",
+      "bytes": 4733,
+      "sha256": "eb3958331af4f35560dee262ac0f871725522b1b6fa695e2c93069fc4ae5b0bd",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/three-asset-ui-proof/layer-transitions-cases.cjs",
+      "bytes": 8655,
+      "sha256": "d14ffea229659d8f5f341018180725ef9420926cbf2da196b1771a20e0ee1cbc",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/three-asset-ui-proof/main.cjs",
+      "bytes": 35550,
+      "sha256": "de186d4bd9f70c5b7aab4030e8123dac91ea6916fa5c30187b0b863bc94ba800",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/three-asset-ui-proof/preload.cjs",
+      "bytes": 8029,
+      "sha256": "656f050df3b82f52ff654c8359a6c396a0f7ee99e85c236c0e7dc7622f0c3000",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tools/three-asset-ui-proof/run.mjs",
+      "bytes": 4535,
+      "sha256": "741a72bf33298b344cea47b13b18459ea946167a8045c0bb8a36f0ee7b141559",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    },
+    {
+      "relativePath": "tsconfig.json",
+      "bytes": 485,
+      "sha256": "6016bbf8407b6d48e1b0cfc371170f6436feae51ac55e2363e6d2705dd03a6a0",
+      "gitRawEquality": true,
+      "mode": "100644",
+      "rawIdenticalToPriorSourceMember": false
+    }
+  ]
+}

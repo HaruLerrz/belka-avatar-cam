@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "ACTUAL_NEW_SMALL_WINDOWS_STUB_GENERIC_AND_SOURCE_BINDINGS",
+  "readerSourceSha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+  "rows": [
+    {
+      "family": "28a",
+      "target": "win32-x64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-win32-x64-Setup.exe",
+        "bytes": 198288232,
+        "sha256": "3c19152a079b8c418d159acff4ada6cc813392586545ccb7b423bd1545bf1250"
+      },
+      "stubBytes": 60416,
+      "stubSha256": "e7f4fe39567b90ae5e1589fe029db5fa2985ce035ccc48a6e22c72c685a59a54",
+      "matchesProducerStubFileBytes": true,
+      "format": {
+        "format": "PE",
+        "machine": "0x8664",
+        "headerOffset": 128,
+        "headerRange": [
+          128,
+          152
+        ],
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "sourceBindings": [
+        {
+          "relativePath": "native/windows/bootstrap-installer/Setup.cs",
+          "physicalSourceSha256": "6412751179e3d3b002852be97ba3fef5df8c0e0e70a7c86e95f8bc88f71a321b",
+          "sourceGitBlobSha256": "0a7bf69c645e7b710630606adb351e5b7c4fe1e9bae9ddee521162c8dd649c4b",
+          "compilerReceiptBinding": "EXACT_PHYSICAL_SOURCE_SHA",
+          "gitComparison": "CRLF_LF_ONLY"
+        },
+        {
+          "relativePath": "native/windows/bootstrap-installer/SelfTest.cs",
+          "physicalSourceSha256": "adcf5f960909edab194c42821f6dc8708b1b786bf2d872496093739396695e00",
+          "sourceGitBlobSha256": "0bcd2a1c3c71b4ccea1dee15e0285050ba35e0d8bc1c9f81d0b515ec84daae85",
+          "compilerReceiptBinding": "EXACT_PHYSICAL_SOURCE_SHA",
+          "gitComparison": "CRLF_LF_ONLY"
+        }
+      ],
+      "genericPatternCount": 0,
+      "genericPatternFindings": [],
+      "binarySemanticInterpretation": "OPAQUE_UNKNOWN",
+      "scope": "Fresh generic path/email/token scan of the changed small physical stub; no installer execution or full privacy/legal clearance."
+    },
+    {
+      "family": "94b",
+      "target": "win32-x64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261214-r4-89bf63e37230-win32-x64-Setup.exe",
+        "bytes": 198288230,
+        "sha256": "d8ad6bb4f47a7e1a8ea508bb888d5543e39002a1e0c47d57ee87c2c7fb658488"
+      },
+      "stubBytes": 60416,
+      "stubSha256": "1c925e2a1143119d8c04e6b64260cbdfb0cb77d7bb86862c6630255bff70dca2",
+      "matchesProducerStubFileBytes": true,
+      "format": {
+        "format": "PE",
+        "machine": "0x8664",
+        "headerOffset": 128,
+        "headerRange": [
+          128,
+          152
+        ],
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "sourceBindings": [
+        {
+          "relativePath": "native/windows/bootstrap-installer/Setup.cs",
+          "physicalSourceSha256": "6412751179e3d3b002852be97ba3fef5df8c0e0e70a7c86e95f8bc88f71a321b",
+          "sourceGitBlobSha256": "0a7bf69c645e7b710630606adb351e5b7c4fe1e9bae9ddee521162c8dd649c4b",
+          "compilerReceiptBinding": "EXACT_PHYSICAL_SOURCE_SHA",
+          "gitComparison": "CRLF_LF_ONLY"
+        },
+        {
+          "relativePath": "native/windows/bootstrap-installer/SelfTest.cs",
+          "physicalSourceSha256": "adcf5f960909edab194c42821f6dc8708b1b786bf2d872496093739396695e00",
+          "sourceGitBlobSha256": "0bcd2a1c3c71b4ccea1dee15e0285050ba35e0d8bc1c9f81d0b515ec84daae85",
+          "compilerReceiptBinding": "EXACT_PHYSICAL_SOURCE_SHA",
+          "gitComparison": "CRLF_LF_ONLY"
+        }
+      ],
+      "genericPatternCount": 0,
+      "genericPatternFindings": [],
+      "binarySemanticInterpretation": "OPAQUE_UNKNOWN",
+      "scope": "Fresh generic path/email/token scan of the changed small physical stub; no installer execution or full privacy/legal clearance."
+    }
+  ],
+  "candidateOrSourceModified": false,
+  "productExecuted": false,
+  "foreground": false,
+  "supervisorBytes": "SUPERVISOR_BYTES_UNVERIFIED",
+  "publication": "NOT_PUBLISHED"
+}

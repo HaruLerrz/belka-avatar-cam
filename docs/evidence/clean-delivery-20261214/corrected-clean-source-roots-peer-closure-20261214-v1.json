@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_NARROW_CLOSURE_OF_THREE_RAW_BYTE_PIN_BLOCKER",
+  "startedUtc": "2026-12-13T16:53:40.673606+00:00",
+  "finishedUtc": "2026-12-13T16:53:45.510579+00:00",
+  "status": "PASS_THREE_RAW_BYTE_PIN_BLOCKER_CLOSED",
+  "correctedRootRecord": {
+    "file": "corrected-clean-source-roots-20261214.json",
+    "bytes": 4043,
+    "sha256": "2412e004d94c33fb3e671b78549eefdfa7fe548e9c85a5299359f6d36c3ed529"
+  },
+  "previousBlockingPeerReviewRetained": {
+    "file": "final-clean-source-roots-peer-review-20261214-v1.json",
+    "bytes": 25149,
+    "sha256": "9accf9aa276edbb8e6d92c1d0e361761881c83497a5b03ac6069926be5ae2d43"
+  },
+  "rows": [
+    {
+      "family": "28a",
+      "sourceRevision": "538e6ccb566bd14415f6f7f5badf49bab6d0a116",
+      "label": "rebuild-28a-20261214-r5",
+      "parentCount": 0,
+      "trackedFileCount": 395,
+      "policyFileCount": 393,
+      "policyBytes": 78617,
+      "policySha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7",
+      "policyDiffScope": "Only the three byte-pin rows changed; all other policy rows and canonical package-without-marker SHA unchanged from prior reviewed source. No other source bytes rescanned.",
+      "changedPolicyPaths": [
+        "tools/motion-runtime-artifacts.json",
+        "tools/runtime-bootstrap/installer.py",
+        "tools/runtime-bootstrap/runtime-manifest-win32-x64.json"
+      ],
+      "rawPinProofs": [
+        {
+          "relativePath": "tools/motion-runtime-artifacts.json",
+          "bytes": 11550,
+          "workingRawSha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "newGitBlobSha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "canonicalSourceZipMemberSha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "originalRawSha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "allFourByteStringsEqual": true,
+          "textAndEolAttributesUnset": true
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/installer.py",
+          "bytes": 20825,
+          "workingRawSha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "newGitBlobSha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "canonicalSourceZipMemberSha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "originalRawSha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "allFourByteStringsEqual": true,
+          "textAndEolAttributesUnset": true
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+          "bytes": 2553227,
+          "workingRawSha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "newGitBlobSha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "canonicalSourceZipMemberSha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "originalRawSha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "allFourByteStringsEqual": true,
+          "textAndEolAttributesUnset": true
+        }
+      ],
+      "canonicalSourceArchive": {
+        "bytes": 3052319,
+        "sha256": "aa24cff2712ac13dd77eac0d7b874a84df58ce065337f5a57aa8599d1a74777f",
+        "gitCoreAutoCrlf": false,
+        "regularFileCount": 395,
+        "commitCommentMatchesNewHead": true
+      },
+      "newPackageMarkerAndCanonicalBaseMatch": true
+    },
+    {
+      "family": "94b",
+      "sourceRevision": "390d058423050bdfa76a3a75bc1d1909550d41ee",
+      "label": "rebuild-94b-20261214-r4",
+      "parentCount": 0,
+      "trackedFileCount": 395,
+      "policyFileCount": 393,
+      "policyBytes": 78617,
+      "policySha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7",
+      "policyDiffScope": "Only the three byte-pin rows changed; all other policy rows and canonical package-without-marker SHA unchanged from prior reviewed source. No other source bytes rescanned.",
+      "changedPolicyPaths": [
+        "tools/motion-runtime-artifacts.json",
+        "tools/runtime-bootstrap/installer.py",
+        "tools/runtime-bootstrap/runtime-manifest-win32-x64.json"
+      ],
+      "rawPinProofs": [
+        {
+          "relativePath": "tools/motion-runtime-artifacts.json",
+          "bytes": 11550,
+          "workingRawSha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "newGitBlobSha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "canonicalSourceZipMemberSha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "originalRawSha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "allFourByteStringsEqual": true,
+          "textAndEolAttributesUnset": true
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/installer.py",
+          "bytes": 20825,
+          "workingRawSha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "newGitBlobSha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "canonicalSourceZipMemberSha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "originalRawSha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "allFourByteStringsEqual": true,
+          "textAndEolAttributesUnset": true
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+          "bytes": 2553227,
+          "workingRawSha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "newGitBlobSha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "canonicalSourceZipMemberSha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "originalRawSha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "allFourByteStringsEqual": true,
+          "textAndEolAttributesUnset": true
+        }
+      ],
+      "canonicalSourceArchive": {
+        "bytes": 3052318,
+        "sha256": "cad49a715571c68e62958da0552ca9359cf4a41e9cc3b86fe2c223bb6d216c7e",
+        "gitCoreAutoCrlf": false,
+        "regularFileCount": 395,
+        "commitCommentMatchesNewHead": true
+      },
+      "newPackageMarkerAndCanonicalBaseMatch": true
+    }
+  ],
+  "previousBlockedCandidateRecord": {
+    "file": "blocked-first-clean-candidates-20261214.json",
+    "bytes": 4587,
+    "sha256": "cbf786a519a159bbc4a2d25dc84d0a654b32be4da53369250c958ff54fd1330d"
+  },
+  "scope": [
+    "Read only three pin contents in current working tree, fixed committed Git blobs, peer-generated canonical Git archive and original raw worktree files per family.",
+    "Checked new zero-parent HEAD,395 tree/ZIP metadata entries,393-row policy and new labels,package canonical base.",
+    "Only prior three-pin blocker closure. Prior218/395 functional/legal/known-anchor checks were not rerun and are not represented as fresh full-source scans.",
+    "No producer/helper import, build/test/app execution, source/worktree/package mutation, network or foreground action.",
+    "Old r4/r3 candidate blocked record retained; this receipt does not approve any binary or claim the new candidate has already been checked."
+  ],
+  "peerCommandCorrection": "Initial peer Git archive omitted core.autocrlf=false and therefore differed for ordinary text entries. Corrected canonical config matches root archive SHA; this was a peer command configuration issue, not a corrected-root defect.",
+  "privacyAndLegalAcceptance": "NOT_GRANTED",
+  "formalSupervisorBytesAccess": "SUPERVISOR_BYTES_UNVERIFIED",
+  "publicationPermission": "NONE",
+  "rawPrivateLocatorOrHomeValueEmitted": false
+}

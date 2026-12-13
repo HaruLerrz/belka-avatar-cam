@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 3,
+  "kind": "OPERATIVE_PUBLICATION_V3_NEW_METADATA_ONLY_GUARD",
+  "createdAtUTC": "2026-12-13T17:29:31.510276+00:00",
+  "status": "PASS_BOUNDED_NEW_METADATA_OUTPUT_GUARD",
+  "rows": [
+    {
+      "file": "new-publication-plan-20261214-v3.json",
+      "bytes": 48892,
+      "sha256": "4dc4a29ccee008510a3d094162f62428aff3b152bd47800a0a764c99e43d8cc3",
+      "knownPrivateOrSupersededLocatorHits": 0,
+      "legacyDirectBreadcrumbs": 0
+    },
+    {
+      "file": "new-publication-v3-v2-input-mapping-20261214.json",
+      "bytes": 3754,
+      "sha256": "7e4a8e1ee7139401e54abe3d4cf80da53c66c98c15749a978bb41cb2d167d9ab",
+      "knownPrivateOrSupersededLocatorHits": 0,
+      "legacyDirectBreadcrumbs": 0
+    },
+    {
+      "file": "NEW-PUBLICATION-PLAN-README-20261214-v3.md",
+      "bytes": 2673,
+      "sha256": "b11233334a258fb5d6d88a5de406cd1182227c69c10b51308f1d9d183f59fff7",
+      "knownPrivateOrSupersededLocatorHits": 0,
+      "legacyDirectBreadcrumbs": 0
+    }
+  ],
+  "all16V2AssetAndBodyPayloadDescriptorsDeepEqual": true,
+  "sixMainOrFourSmallUploadArtifactsRehashedOrRead": false,
+  "privateNeedlesEmitted": false,
+  "newGitHubReleaseNetworkCalls": false,
+  "cloudMutation": false,
+  "limits": [
+    "Known private/superseded identifiers, original home representations and exact legacy breadcrumbs only.",
+    "Does not rescan or newly approve binaries, all history, opaque semantics or supervisor access."
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 2,
+  "kind": "SCOPED_OWNED_DRAFT_URL_AND_RESUME_EXECUTOR_PEER_REVIEW",
+  "reviewedAtUTC": "2026-12-13T19:54:08.514045+00:00",
+  "executor": {
+    "file": "execute-authorized-publication.py",
+    "bytes": 19901,
+    "sha256": "77e0086dd62f3a4fd51ea4f9fa8084231487e8a6a2fa3539fef82b9465dc53fb"
+  },
+  "operativeV3Sha256": "4dc4a29ccee008510a3d094162f62428aff3b152bd47800a0a764c99e43d8cc3",
+  "status": "PASS_SCOPED_DRAFT_URL_COMPATIBILITY_AND_BOUNDED_RESUME",
+  "knownLocalJournalRead": {
+    "ownedDrafts": {
+      "28a": 480751069,
+      "94b": 480751112
+    },
+    "phase": "PREFLIGHT_VALIDATED",
+    "inFlight": null,
+    "lastFailure": "ASSET_FRESH_GET_URL_OR_ID_MISMATCH",
+    "known201AssetId": 876133198,
+    "known201AssetIdentityMatchesPlannedWinBytesAndDigest": true,
+    "cloudStateIndependentlyReadByPeer": false
+  },
+  "checks": {
+    "draftOnlyOwnedReleasePredicate": true,
+    "httpsGithubExactRepositoryPrefixNoQueryFragmentAndTwoPathSegments": true,
+    "untaggedLowercaseHexOrExactPlannedTagOnly": true,
+    "decodedFilenameExact": true,
+    "resumeRestrictedToKnownExactFailureAndTwoOwnedDraftsNoInFlight": true,
+    "freshPreservedGuardsAndNewTagExactTargetsBeforeResume": true,
+    "serverInventoryMustEqual201JournalNameSetWithUniqueServerNamesExactIdsAndPlannedFullIdentity": true,
+    "freshPerAssetGetMustMatchIdNameSizeDigestStateAndDraftUrl": true,
+    "existingVerifiedAssetsSkippedWithoutReupload": true,
+    "onlyMissingPlannedAssetsUseOwnedCanonicalUploadEndpoint": true,
+    "completeBothEightAssetDraftsRequiredBeforePublish": true,
+    "formalTagUrlStillStrictInPublishedAnonymousDownloadPhase": true,
+    "noAuthRedirectAndSecretNonprintingPreserved": true,
+    "newExecutorShaMustMatchSafetyGateBeforeResume": true,
+    "noDeleteOrBlindWriteRetryIntroduced": true,
+    "historyStillAfterAll16AnonymousVerification": true
+  },
+  "scope": [
+    "Actually read current source and local own201 journal only; AST parse, no imports, mirror tests, network calls, credentials, candidate reads, upload or mutation.",
+    "Draft untagged URL acceptance is bound to release membership/own201 inventory and exact planned identity; it is not a relaxation of published tag URL verification.",
+    "Parent executor must perform fresh remote inventory/asset reconciliation at resume; this peer did not fetch the drafts.",
+    "All existing local safety results and sixteen artifact bytes remain unchanged; update gate with this source SHA and peer receipt before resume.",
+    "Any unknown or unexpected asset/ID/inFlight/mismatch remains fail-closed and retained; no automatic cleanup or blind restart."
+  ],
+  "remainingBlockingCodeFindings": [],
+  "cloudMutationsByPeer": false,
+  "earlierPeerReceiptRetained": "executor-peer-review-20261214-final.json"
+}

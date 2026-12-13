@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 3,
+  "kind": "PUBLICATION_V3_TO_FROZEN_V2_INPUT_MAPPING",
+  "createdAtUTC": "2026-12-13T17:27:45.343029+00:00",
+  "operativeProposal": {
+    "file": "new-publication-plan-20261214-v3.json",
+    "bytes": 48892,
+    "sha256": "4dc4a29ccee008510a3d094162f62428aff3b152bd47800a0a764c99e43d8cc3"
+  },
+  "priorProposal": {
+    "file": "new-publication-plan-20261214-v2.json",
+    "bytes": 30194,
+    "sha256": "fbc405f610cd7f13e7bd7e366d78d47dca42d48ce9e25402773ce84499ddcfb2"
+  },
+  "exactAssetManifest": {
+    "file": "new-publication-assets-20261214-v2.json",
+    "bytes": 9158,
+    "sha256": "e0e940979e017fe7781085d8057e9d41c73b278f2427c30894037d720305f0b4"
+  },
+  "unchangedDeepComparisons": {
+    "newReleasesIncludingAll16AssetIdentitiesSourceRootsBodiesAndTags": true,
+    "twoOldHistoryBeforeGuardsAndPrivatePatchPayloadDescriptors": true,
+    "preservedCloudScope": true,
+    "nonatomicCASUnknownAndPartialRetentionRules": true,
+    "writeChannelCapabilityEpoch": true
+  },
+  "unchangedV2Files": [
+    {
+      "file": "new-publication-28a-release-body-v2.md",
+      "sha256": "e2f888ada6b9b88a96032ae7488a0c927a3ac4073b065a2139bd380a635a1111"
+    },
+    {
+      "file": "new-publication-94b-release-body-v2.md",
+      "sha256": "131e78606990fead26b238ba482fab794e94bbaa2474414e8418e9a1f6595542"
+    },
+    {
+      "file": "new-publication-history-28a-append-proposed-v2.md",
+      "sha256": "45e722a6f012f36670a4c6c37977303e8741da37792cd548272dd733fd295a2b"
+    },
+    {
+      "file": "new-publication-history-94b-append-proposed-v2.md",
+      "sha256": "ee56ffe57b1d700c450af44aa72e3644f5562abbafbbf5bc6ed7ee447920bc94"
+    },
+    {
+      "file": "new-publication-history-28a-append-after-publish-v2.md",
+      "sha256": "5a029fe46be5b033a88402ae9b4d0def4a9c8828300ed3f51864f47e5089cd40"
+    },
+    {
+      "file": "new-publication-history-94b-append-after-publish-v2.md",
+      "sha256": "cc298dd8f9ee3099dcdc6a7b6505fd41b4cf3848626f6b9c1e8d717831de76f1"
+    },
+    {
+      "file": "new-publication-history-28a-after-payload-v2.private.json",
+      "bytes": 1027,
+      "sha256": "639317df49dea78c99f95bcd7270582d2b4a48269bbedfb8ede6bb51af335142"
+    },
+    {
+      "file": "new-publication-history-94b-after-payload-v2.private.json",
+      "bytes": 1030,
+      "sha256": "36285e3f7c27e750db3b6b1e732b4ec00294e012f4b76d32455c396cf8a20abb"
+    }
+  ],
+  "newlyReadMetadataEvidence": [
+    {
+      "file": "corrected-six-candidate-manifest-20261214.json",
+      "bytes": 4268,
+      "sha256": "8cad72f68d10a3112ac8558f2d4723b293b75eec9073641be85f6932c41f845d"
+    },
+    {
+      "file": "six-delta-matrix-v1.execution.json",
+      "bytes": 2076,
+      "sha256": "b3e6c076f12e15ed1414842637ef3cca053badc7881679ed1c74dcc969609f99"
+    },
+    {
+      "file": "public-clean-delta-v1/manifest.json",
+      "bytes": 24864,
+      "sha256": "63336a03e8fca01d779ee6e5c988331d128093db42698f7a4e920faa2335165e"
+    },
+    {
+      "file": "new-windows-setup-stub-supplement-20261214.json",
+      "bytes": 4007,
+      "sha256": "d91a2f77d1d584fa411871adf8fec6cfe0f1662691e193ec9e23f7708485c5ae"
+    },
+    {
+      "file": "new-publication-plan-peer-review-20261214-v1.json",
+      "bytes": 2925,
+      "sha256": "28552a1df227ffbd59519be13b4f851817ab61c53c441e7b126dd94964b7f746"
+    },
+    {
+      "file": "verify_clean_candidate_delta.py",
+      "bytes": 32574,
+      "sha256": "9446f2e0c574e796b4c3ff22a2902b97adb43d0bdd3837667c359c1a87bc809d"
+    }
+  ],
+  "sixMainOrFourSmallUploadArtifactsRehashed": false,
+  "newPackagesSourceArchivesOrChecksumListsProduced": false,
+  "cloudOrGitHubNetworkMutation": false,
+  "newGitHubReleaseGet": false,
+  "v2StandaloneExecutionForbidden": true,
+  "approvalMustBindV3FinalShaAndAllSixMainSha": true
+}

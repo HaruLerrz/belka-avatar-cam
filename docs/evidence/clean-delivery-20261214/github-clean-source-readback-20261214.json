@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "ACTUAL_GITHUB_SOURCE_ONLY_READBACK",
+  "sourceBranchesPublished": true,
+  "installerOrSourceZipArtifactsUploaded": false,
+  "rows": [
+    {
+      "family": "28a",
+      "sourceRevision": "538e6ccb566bd14415f6f7f5badf49bab6d0a116",
+      "parentCount": 0,
+      "localTree": "db11a81a7061a5dcc0df1e52c1880179d70fbf2b",
+      "serverTree": "db11a81a7061a5dcc0df1e52c1880179d70fbf2b",
+      "treeIdentityMatches": true,
+      "fullyReadFiles": [
+        {
+          "path": "package.json",
+          "gitBlob": "c594a51a40912349ccba0f9071ae3584f7ecb9f9",
+          "matchesLocal": true,
+          "contentCharacters": 1298
+        },
+        {
+          "path": "SOURCE-POLICY.json",
+          "gitBlob": "3bb6278644d236a01c6093935c33bf4fbb357cc3",
+          "matchesLocal": true,
+          "contentCharacters": 78617
+        },
+        {
+          "path": "tools/historical_rebuild.py",
+          "gitBlob": "dfa2b69e12d1eca7dbf5ee7a42d8a372741b9e72",
+          "matchesLocal": true,
+          "contentCharacters": 13782
+        }
+      ]
+    },
+    {
+      "family": "94b",
+      "sourceRevision": "390d058423050bdfa76a3a75bc1d1909550d41ee",
+      "parentCount": 0,
+      "localTree": "700e2bed3d4ed2c237e37c4f1ab95aaa8e310284",
+      "serverTree": "700e2bed3d4ed2c237e37c4f1ab95aaa8e310284",
+      "treeIdentityMatches": true,
+      "fullyReadFiles": [
+        {
+          "path": "package.json",
+          "gitBlob": "f107a851d350a2b9620fd6a56bce8238884dbad4",
+          "matchesLocal": true,
+          "contentCharacters": 1298
+        },
+        {
+          "path": "SOURCE-POLICY.json",
+          "gitBlob": "3bb6278644d236a01c6093935c33bf4fbb357cc3",
+          "matchesLocal": true,
+          "contentCharacters": 78617
+        },
+        {
+          "path": "tools/historical_rebuild.py",
+          "gitBlob": "dfa2b69e12d1eca7dbf5ee7a42d8a372741b9e72",
+          "matchesLocal": true,
+          "contentCharacters": 13782
+        }
+      ]
+    }
+  ]
+}

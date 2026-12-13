@@ -1,0 +1,1171 @@
+{
+  "schemaVersion": 1,
+  "kind": "B1_ORDERED_LIST_SHARD",
+  "jsonPointer": "/correspondingSourceTars",
+  "firstIndex": 1,
+  "count": 1,
+  "rows": [
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz",
+      "gzipBytes": 514261,
+      "sha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155",
+      "ungzippedTarBytes": 5027840,
+      "ungzippedTarSha256": "234d5c75c3f71d68cd7459329fdae64e02f81221c88379afc192a8f29a660c7d",
+      "wholeTarIncludingHeaderPaxPaddingScanned": true,
+      "format": "gzip-compressed TAR",
+      "members": {
+        "$listShards": [
+          {
+            "file": "94b-darwin-x64/part-014.json",
+            "bytes": 95926,
+            "sha256": "12837d71038f655a0cf0303c78bcd1030fa6fc9cd5f1f542cfdbf782ca00b2cf",
+            "firstIndex": 0,
+            "count": 146
+          },
+          {
+            "file": "94b-darwin-x64/part-015.json",
+            "bytes": 27952,
+            "sha256": "ec9f466adb12407f65ddca44ddcdbcbd2ed819046f0eee0b21ab2a2b6be377b8",
+            "firstIndex": 146,
+            "count": 42
+          }
+        ],
+        "length": 188,
+        "sha256OfOriginalList": "d7e5bc1c6ab69107d125dfda14df4e3608ba03b2a3cda4ca3b2c9d73bc05c4a9"
+      },
+      "originalPinnedTarSha256": "f47c7c8757ba56fcf5b20572c034f54be33e3a49c1666265e81fbba74cb704f0",
+      "removedNonBuildMedia": [
+        "unit_test/testdata/test0.jpg",
+        "unit_test/testdata/test1.jpg",
+        "unit_test/testdata/test2.jpg",
+        "unit_test/testdata/test3.jpg",
+        "unit_test/testdata/test4.jpg"
+      ],
+      "retainedContentAndEffectiveMetadata": "MATCH",
+      "serializationNotes": [
+        {
+          "relativePath": ".clang-format",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": ".gitignore",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": ".gn",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": ".vpython",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "AUTHORS",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "Android.bp",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "Android.mk",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "BUILD.gn",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "CM_linux_packages.cmake",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "CMakeLists.txt",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "DEPS",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "DIR_METADATA",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "LICENSE",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "OWNERS",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "PATENTS",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "PRESUBMIT.py",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "README.chromium",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "README.md",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "build_overrides",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "build_overrides/build.gni",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "build_overrides/gtest.gni",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "cleanup_links.py",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "codereview.settings",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "docs",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "docs/deprecated_builds.md",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "docs/environment_variables.md",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "docs/filtering.md",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "docs/formats.md",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "docs/getting_started.md",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "docs/rotation.md",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "download_vs_toolchain.py",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "include",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "include/libyuv.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "include/libyuv",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "include/libyuv/basic_types.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "include/libyuv/compare.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "include/libyuv/compare_row.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "include/libyuv/convert.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "include/libyuv/convert_argb.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "include/libyuv/convert_from.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "include/libyuv/convert_from_argb.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "include/libyuv/cpu_id.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "include/libyuv/macros_msa.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "include/libyuv/mjpeg_decoder.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "include/libyuv/planar_functions.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "include/libyuv/rotate.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "include/libyuv/rotate_argb.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "include/libyuv/rotate_row.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "include/libyuv/row.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "include/libyuv/scale.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "include/libyuv/scale_argb.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "include/libyuv/scale_row.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "include/libyuv/scale_uv.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "include/libyuv/version.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "include/libyuv/video_common.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "libyuv.gni",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "linux.mk",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "public.mk",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "pylintrc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/compare.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/compare_common.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/compare_gcc.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/compare_mmi.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/compare_msa.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/compare_neon.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/compare_neon64.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/compare_win.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/convert.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/convert_argb.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/convert_from.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/convert_from_argb.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/convert_jpeg.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/convert_to_argb.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/convert_to_i420.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/cpu_id.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/mjpeg_decoder.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/mjpeg_validate.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/planar_functions.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/rotate.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/rotate_any.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/rotate_argb.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/rotate_common.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/rotate_gcc.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/rotate_mmi.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/rotate_msa.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/rotate_neon.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/rotate_neon64.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/rotate_win.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/row_any.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/row_common.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/row_gcc.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/row_mmi.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/row_msa.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/row_neon.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/row_neon64.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/row_win.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/scale.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/scale_any.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/scale_argb.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/scale_common.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/scale_gcc.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/scale_mmi.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/scale_msa.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/scale_neon.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/scale_neon64.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/scale_uv.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/scale_win.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/test.sh",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "source/video_common.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/OWNERS",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/autoroller",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/autoroller/roll_deps.py",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/autoroller/unittests",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/autoroller/unittests/roll_deps_test.py",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/autoroller/unittests/testdata",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/autoroller/unittests/testdata/DEPS",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/autoroller/unittests/testdata/DEPS.chromium.new",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/autoroller/unittests/testdata/DEPS.chromium.old",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/get_landmines.py",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/msan",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/msan/OWNERS",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/msan/blacklist.txt",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/ubsan",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/ubsan/OWNERS",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/ubsan/blacklist.txt",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/ubsan/vptr_blacklist.txt",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/valgrind",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/valgrind/chrome_tests.bat",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/valgrind/chrome_tests.py",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/valgrind/chrome_tests.sh",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/valgrind/common.py",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/valgrind/gdb_helper.py",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/valgrind/libyuv_tests.bat",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/valgrind/libyuv_tests.py",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/valgrind/libyuv_tests.sh",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/valgrind/locate_valgrind.sh",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/valgrind/memcheck",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/valgrind/memcheck/OWNERS",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/valgrind/memcheck/PRESUBMIT.py",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/valgrind/memcheck/suppressions.txt",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/valgrind/memcheck/suppressions_mac.txt",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/valgrind/memcheck/suppressions_win32.txt",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/valgrind/memcheck_analyze.py",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/valgrind/valgrind.sh",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "tools_libyuv/valgrind/valgrind_test.py",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "unit_test",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "unit_test/basictypes_test.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "unit_test/color_test.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "unit_test/compare_test.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "unit_test/convert_test.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "unit_test/cpu_test.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "unit_test/cpu_thread_test.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "unit_test/math_test.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "unit_test/planar_test.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "unit_test/rotate_argb_test.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "unit_test/rotate_test.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "unit_test/scale_argb_test.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "unit_test/scale_test.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "unit_test/scale_uv_test.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "unit_test/testdata",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "unit_test/testdata/arm_v7.txt",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "unit_test/testdata/juno.txt",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "unit_test/testdata/mips.txt",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "unit_test/testdata/mips_loongson2k.txt",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "unit_test/testdata/mips_loongson3.txt",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "unit_test/testdata/mips_loongson_mmi.txt",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "unit_test/testdata/mips_msa.txt",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "unit_test/testdata/tegra3.txt",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "unit_test/unit_test.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "unit_test/unit_test.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "unit_test/video_common_test.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "util",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "util/Makefile",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "util/color.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "util/compare.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "util/cpuid.c",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "util/i444tonv12_eg.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "util/psnr.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "util/psnr.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "util/psnr_main.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "util/ssim.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "util/ssim.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "util/yuvconstants.c",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "util/yuvconvert.cc",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        },
+        {
+          "relativePath": "winarm.mk",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": false,
+          "rawPaxEqual": true
+        }
+      ]
+    }
+  ]
+}

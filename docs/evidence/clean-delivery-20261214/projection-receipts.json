@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "kind": "LOCAL_ORIGINAL_TO_PUBLIC_PROJECTION_HASHES",
+  "rows": [
+    {
+      "localFileAlias": "corrected-six-candidate-manifest-20261214.json",
+      "localOriginalSha256": "8cad72f68d10a3112ac8558f2d4723b293b75eec9073641be85f6932c41f845d",
+      "publicFile": "docs/evidence/clean-delivery-20261214/corrected-six-candidate-manifest-20261214.json",
+      "publicSha256": "8cad72f68d10a3112ac8558f2d4723b293b75eec9073641be85f6932c41f845d",
+      "redactedStringCount": 0
+    },
+    {
+      "localFileAlias": "corrected-six-candidate-assembly-20261214.json",
+      "localOriginalSha256": "6a0014ed412993061d6ca4ce781e3265b9a49300e55567ba64d38dfc669ba4f4",
+      "publicFile": "docs/evidence/clean-delivery-20261214/corrected-six-candidate-assembly-20261214.json",
+      "publicSha256": "6a0014ed412993061d6ca4ce781e3265b9a49300e55567ba64d38dfc669ba4f4",
+      "redactedStringCount": 0
+    },
+    {
+      "localFileAlias": "corrected-clean-source-roots-20261214.json",
+      "localOriginalSha256": "2412e004d94c33fb3e671b78549eefdfa7fe548e9c85a5299359f6d36c3ed529",
+      "publicFile": "docs/evidence/clean-delivery-20261214/corrected-clean-source-roots-20261214.json",
+      "publicSha256": "2412e004d94c33fb3e671b78549eefdfa7fe548e9c85a5299359f6d36c3ed529",
+      "redactedStringCount": 0
+    },
+    {
+      "localFileAlias": "blocked-first-clean-candidates-20261214.json",
+      "localOriginalSha256": "cbf786a519a159bbc4a2d25dc84d0a654b32be4da53369250c958ff54fd1330d",
+      "publicFile": "docs/evidence/clean-delivery-20261214/blocked-first-clean-candidates-20261214.json",
+      "publicSha256": "cbf786a519a159bbc4a2d25dc84d0a654b32be4da53369250c958ff54fd1330d",
+      "redactedStringCount": 0
+    },
+    {
+      "localFileAlias": "candidate-reference-inventory-summary-20261214-v2.json",
+      "localOriginalSha256": "2d2b4a8f9233a3b2e79cac866912b3a1a035ba5fc50c3f14955a041f9dc4dac5",
+      "publicFile": "docs/evidence/clean-delivery-20261214/candidate-reference-inventory-summary-20261214-v2.json",
+      "publicSha256": "2d2b4a8f9233a3b2e79cac866912b3a1a035ba5fc50c3f14955a041f9dc4dac5",
+      "redactedStringCount": 0
+    },
+    {
+      "localFileAlias": "candidate-reference-object-links-20261214.json",
+      "localOriginalSha256": "9425bb191dd2179c4b7e07fd30ac76b71fc11a690841b616e05e389e4b7d15be",
+      "publicFile": "docs/evidence/clean-delivery-20261214/candidate-reference-object-links-20261214.json",
+      "publicSha256": "9425bb191dd2179c4b7e07fd30ac76b71fc11a690841b616e05e389e4b7d15be",
+      "redactedStringCount": 0
+    },
+    {
+      "localFileAlias": "b1-role-classification-handoff-20261214-v1.json",
+      "localOriginalSha256": "b170249c111f5f9f17a42b840a84932c124f13ab05c546fa6bdfacb28de4cd05",
+      "publicFile": "docs/evidence/clean-delivery-20261214/b1-role-classification-handoff-20261214-v1.json",
+      "publicSha256": "b170249c111f5f9f17a42b840a84932c124f13ab05c546fa6bdfacb28de4cd05",
+      "redactedStringCount": 0
+    },
+    {
+      "localFileAlias": "b1-targeted-finding-classification-summary-20261214-v1.json",
+      "localOriginalSha256": "3ffd2ded56e06d532414458d60297f907080ad2ad8faea6c511937ddb9e3e1ab",
+      "publicFile": "docs/evidence/clean-delivery-20261214/b1-targeted-finding-classification-summary-20261214-v1.json",
+      "publicSha256": "3ffd2ded56e06d532414458d60297f907080ad2ad8faea6c511937ddb9e3e1ab",
+      "redactedStringCount": 0
+    },
+    {
+      "localFileAlias": "b1-unknown-minimal-second-pass-20261214-v1.json",
+      "localOriginalSha256": "b8490db1ecf25e4b47639a3c8b5f5b7f95e1f2f7fbc2b8896efdeefff6e51836",
+      "publicFile": "docs/evidence/clean-delivery-20261214/b1-unknown-minimal-second-pass-20261214-v1.json",
+      "publicSha256": "b1834d1e976a222b59a8980ae4b8d1a3698deb8b949b0ae079f532290d83c088",
+      "redactedStringCount": 8
+    },
+    {
+      "localFileAlias": "b1-existing-runtime-member-binding-20261214-v1.json",
+      "localOriginalSha256": "248911090c1db59ab94022b98ad0460f167ea9697f841069898272a4265a3f36",
+      "publicFile": "docs/evidence/clean-delivery-20261214/b1-existing-runtime-member-binding-20261214-v1.json",
+      "publicSha256": "6f8a51abb53c6a37e1b6d0a994c38c655e62181bd794fa6d1969f5ce8b68c198",
+      "redactedStringCount": 1
+    },
+    {
+      "localFileAlias": "b1-existing-macos-runtime-member-binding-20261214-v1.json",
+      "localOriginalSha256": "3c6e1bea7fa4f4a768f6c208966522e647744ec4bc597668eda4b6e547d46602",
+      "publicFile": "docs/evidence/clean-delivery-20261214/b1-existing-macos-runtime-member-binding-20261214-v1.json",
+      "publicSha256": "494d3ee9df1de35f1096635aeda2692b707859f2822feac50716ac0bf325f279",
+      "redactedStringCount": 1
+    },
+    {
+      "localFileAlias": "corrected-clean-source-roots-peer-closure-20261214-v1.json",
+      "localOriginalSha256": "1b63be6d4249f0551208cc6fa317d9192e1a16d84faf129a98b50151a3091863",
+      "publicFile": "docs/evidence/clean-delivery-20261214/corrected-clean-source-roots-peer-closure-20261214-v1.json",
+      "publicSha256": "1b63be6d4249f0551208cc6fa317d9192e1a16d84faf129a98b50151a3091863",
+      "redactedStringCount": 0
+    },
+    {
+      "localFileAlias": "final-clean-source-roots-peer-review-20261214-v1.json",
+      "localOriginalSha256": "9accf9aa276edbb8e6d92c1d0e361761881c83497a5b03ac6069926be5ae2d43",
+      "publicFile": "docs/evidence/clean-delivery-20261214/final-clean-source-roots-peer-review-20261214-v1.json",
+      "publicSha256": "9accf9aa276edbb8e6d92c1d0e361761881c83497a5b03ac6069926be5ae2d43",
+      "redactedStringCount": 0
+    },
+    {
+      "localFileAlias": "new-clean-source-fixtures-20261214-batch-final.json",
+      "localOriginalSha256": "ed5435f281c2ba0c33c56abb2ccd2358d32fb4875c8912d19299acd0baef2c77",
+      "publicFile": "docs/evidence/clean-delivery-20261214/new-clean-source-fixtures-20261214-batch-final.json",
+      "publicSha256": "ed5435f281c2ba0c33c56abb2ccd2358d32fb4875c8912d19299acd0baef2c77",
+      "redactedStringCount": 0
+    },
+    {
+      "localFileAlias": "clean-source-helper-source-contract-peer-review-20261214-v2.json",
+      "localOriginalSha256": "58f051cdb23537705e4ca5a11fa61c19d8310a428cb131f45781492c2956c803",
+      "publicFile": "docs/evidence/clean-delivery-20261214/clean-source-helper-source-contract-peer-review-20261214-v2.json",
+      "publicSha256": "58f051cdb23537705e4ca5a11fa61c19d8310a428cb131f45781492c2956c803",
+      "redactedStringCount": 0
+    },
+    {
+      "localFileAlias": "clean-delta-reader-source-peer-review-20261214-v1.json",
+      "localOriginalSha256": "6b241c6bc3422e9605ee16eb21ea87e084de149d6a4a0b3b62ea8488cd1bbca6",
+      "publicFile": "docs/evidence/clean-delivery-20261214/clean-delta-reader-source-peer-review-20261214-v1.json",
+      "publicSha256": "6b241c6bc3422e9605ee16eb21ea87e084de149d6a4a0b3b62ea8488cd1bbca6",
+      "redactedStringCount": 0
+    },
+    {
+      "localFileAlias": "new-delta-reader-fixtures-20261214-final.json",
+      "localOriginalSha256": "df26eb88ca593e82f20c3e7446a9441c18ae9c4042366a39b17b0f637840c90c",
+      "publicFile": "docs/evidence/clean-delivery-20261214/new-delta-reader-fixtures-20261214-final.json",
+      "publicSha256": "df26eb88ca593e82f20c3e7446a9441c18ae9c4042366a39b17b0f637840c90c",
+      "redactedStringCount": 0
+    },
+    {
+      "localFileAlias": "new-windows-setup-stub-supplement-20261214.json",
+      "localOriginalSha256": "d91a2f77d1d584fa411871adf8fec6cfe0f1662691e193ec9e23f7708485c5ae",
+      "publicFile": "docs/evidence/clean-delivery-20261214/new-windows-setup-stub-supplement-20261214.json",
+      "publicSha256": "d91a2f77d1d584fa411871adf8fec6cfe0f1662691e193ec9e23f7708485c5ae",
+      "redactedStringCount": 0
+    },
+    {
+      "localFileAlias": "reuse-inputs-28a-v2.summary.json",
+      "localOriginalSha256": "cf4927926aad22b88d1ff425cba19920b8bcfbbaee0cbac77d337ab034167313",
+      "publicFile": "docs/evidence/clean-delivery-20261214/reuse-inputs-28a-v2.summary.json",
+      "publicSha256": "cf4927926aad22b88d1ff425cba19920b8bcfbbaee0cbac77d337ab034167313",
+      "redactedStringCount": 0
+    },
+    {
+      "localFileAlias": "reuse-inputs-94b-v2.summary.json",
+      "localOriginalSha256": "b0ed9b20214a096b4be0ac34764b439335a907a2e31246c3f0611dd16c396c59",
+      "publicFile": "docs/evidence/clean-delivery-20261214/reuse-inputs-94b-v2.summary.json",
+      "publicSha256": "b0ed9b20214a096b4be0ac34764b439335a907a2e31246c3f0611dd16c396c59",
+      "redactedStringCount": 0
+    },
+    {
+      "localFileAlias": "clean-28a-compile-v2.execution.json",
+      "localOriginalSha256": "f87cc90965a01f2b3dfdf8d8a38fad4f756a3b50b4fc7f15c19c266b8b9b5e32",
+      "publicFile": "docs/evidence/clean-delivery-20261214/clean-28a-compile-v2.execution.json",
+      "publicSha256": "f87cc90965a01f2b3dfdf8d8a38fad4f756a3b50b4fc7f15c19c266b8b9b5e32",
+      "redactedStringCount": 0
+    },
+    {
+      "localFileAlias": "clean-28a-windows-v2.execution.json",
+      "localOriginalSha256": "22de1325fbba398fa9e272e2dab4ef3b5069676edc1fdb9468f6b27a3f949faf",
+      "publicFile": "docs/evidence/clean-delivery-20261214/clean-28a-windows-v2.execution.json",
+      "publicSha256": "22de1325fbba398fa9e272e2dab4ef3b5069676edc1fdb9468f6b27a3f949faf",
+      "redactedStringCount": 0
+    },
+    {
+      "localFileAlias": "clean-28a-darwin-arm64-v2.execution.json",
+      "localOriginalSha256": "9fd4a168d7d5b8397e6904ad2d5a49856ca0dd078b4706e2460a96f70852aa55",
+      "publicFile": "docs/evidence/clean-delivery-20261214/clean-28a-darwin-arm64-v2.execution.json",
+      "publicSha256": "9fd4a168d7d5b8397e6904ad2d5a49856ca0dd078b4706e2460a96f70852aa55",
+      "redactedStringCount": 0
+    },
+    {
+      "localFileAlias": "clean-28a-darwin-x64-v2.execution.json",
+      "localOriginalSha256": "fe867eec050c9ca6cba5313d42520c0f77a3851bf37d69d2afe7abdb699f1daf",
+      "publicFile": "docs/evidence/clean-delivery-20261214/clean-28a-darwin-x64-v2.execution.json",
+      "publicSha256": "fe867eec050c9ca6cba5313d42520c0f77a3851bf37d69d2afe7abdb699f1daf",
+      "redactedStringCount": 0
+    },
+    {
+      "localFileAlias": "clean-94b-compile-v2.execution.json",
+      "localOriginalSha256": "ca8b91bb66fe719aaf84d8166ca13ea4e88399b049ce84f7a07f36758ad4e8f7",
+      "publicFile": "docs/evidence/clean-delivery-20261214/clean-94b-compile-v2.execution.json",
+      "publicSha256": "ca8b91bb66fe719aaf84d8166ca13ea4e88399b049ce84f7a07f36758ad4e8f7",
+      "redactedStringCount": 0
+    },
+    {
+      "localFileAlias": "clean-94b-windows-v2.execution.json",
+      "localOriginalSha256": "79a97f593e44be3d3f521c23e127ec422b998fde4b595de08d9b61ec52be46c8",
+      "publicFile": "docs/evidence/clean-delivery-20261214/clean-94b-windows-v2.execution.json",
+      "publicSha256": "79a97f593e44be3d3f521c23e127ec422b998fde4b595de08d9b61ec52be46c8",
+      "redactedStringCount": 0
+    },
+    {
+      "localFileAlias": "clean-94b-darwin-arm64-v2.execution.json",
+      "localOriginalSha256": "370bcfb7ec0314e03551f27d9d42a9dec594b654982b82baefb468777d1f7697",
+      "publicFile": "docs/evidence/clean-delivery-20261214/clean-94b-darwin-arm64-v2.execution.json",
+      "publicSha256": "370bcfb7ec0314e03551f27d9d42a9dec594b654982b82baefb468777d1f7697",
+      "redactedStringCount": 0
+    },
+    {
+      "localFileAlias": "clean-94b-darwin-x64-v2.execution.json",
+      "localOriginalSha256": "3859fe318137ad282a0dbbbeef7dfbdf44f74fe87eaac80e0dbd59fbc23b7453",
+      "publicFile": "docs/evidence/clean-delivery-20261214/clean-94b-darwin-x64-v2.execution.json",
+      "publicSha256": "3859fe318137ad282a0dbbbeef7dfbdf44f74fe87eaac80e0dbd59fbc23b7453",
+      "redactedStringCount": 0
+    }
+  ],
+  "privateOriginalsModified": false
+}

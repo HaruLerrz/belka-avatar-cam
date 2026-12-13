@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "jsonPointer": "/sourceMaps/1/bindings",
+  "firstIndex": 107,
+  "count": 24,
+  "rows": [
+    {
+      "sourceIndex": 107,
+      "relativeSourcePath": "apps/desktop/portable-storage.ts",
+      "contentBytes": 8487,
+      "contentSha256": "41a953293b94531d0a3be1408dd0e80a05f6dfe8ce9e3e195abae399cf36c9ac",
+      "referenceSha256": "0457120ef9652faf7e173868214d57ac3fc070db8d6657bef1abdc259478fcc9",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        8487
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 108,
+      "relativeSourcePath": "apps/desktop/component-storage.ts",
+      "contentBytes": 26434,
+      "contentSha256": "6f534e3ac8e7d983ac5999bddc4bb8be95e4d8a4ff1b06a244dd42c7a3cc12e7",
+      "referenceSha256": "276cf2538ea54b4fc46f07382b021276f5d98124426d2eb4d1455697ed2ade2f",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        26434
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 109,
+      "relativeSourcePath": "apps/desktop/photo-input.ts",
+      "contentBytes": 1598,
+      "contentSha256": "b508eca7b49ead6f3d0c6b6cddff3d01a7a81d8e3733c299d34c3a8cab050ecb",
+      "referenceSha256": "26ad93d072aec776b5a0eeb2042de8cd1457a6695309eee4931c07ab43aa41cc",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        1598
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 110,
+      "relativeSourcePath": "packages/avatar-core/src/rgba-png.ts",
+      "contentBytes": 12300,
+      "contentSha256": "64ac1ea1c2c106d2eb77394fa4cd94eeaf556ede93ccfe4bcf33851b259d6c31",
+      "referenceSha256": "e5f550824a778f399473bb2bedf568013d1efa9a59302273f7e310b478b93416",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        12300
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 111,
+      "relativeSourcePath": "packages/avatar-core/src/layered-motion.ts",
+      "contentBytes": 14092,
+      "contentSha256": "bbae76d319982f0b2d89b844647012f5b68c83d714c13f77cdc2307489245be4",
+      "referenceSha256": "25be27cfa6f29ff7e67341292087fd802028d1517fc98064574121e290ec70c0",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        14092
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 112,
+      "relativeSourcePath": "apps/desktop/source-scene-storage.ts",
+      "contentBytes": 23784,
+      "contentSha256": "700e323f8cbe35d36196045ce38a93ccadc6feaf06b8fbc1eae41c2756186228",
+      "referenceSha256": "f4fd18e538ab1eaf9e664cd2f4411bd1b200a0c5c85cd2430ff27bdeca7ac766",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        23784
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 113,
+      "relativeSourcePath": "apps/desktop/motion-preparation.ts",
+      "contentBytes": 34455,
+      "contentSha256": "fc6ffc0b1b9d9fd8921cb9fd49012e4eb1418fc30fc693d64b2b5568f7d7340b",
+      "referenceSha256": "f8f6c6fb9178d8b9fd2f3d89071048b19b13db5cb7f957c509d6885725e69eef",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        34455
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 114,
+      "relativeSourcePath": "apps/desktop/motion-diagnostics.ts",
+      "contentBytes": 5908,
+      "contentSha256": "a8ed9eefc86560695b707c3436912f1a268d23c0f781978631423db93d524218",
+      "referenceSha256": "ac321145ed2e559544fbc4224e0c095b029a1d530c506dadf8af7be8072738a2",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        5908
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 115,
+      "relativeSourcePath": "apps/desktop/main.ts",
+      "contentBytes": 114817,
+      "contentSha256": "0a6128a85d4ee6b9e2f708153a31d20ce86a6861bc57d16c137be0ece7da3d14",
+      "referenceSha256": "03d83a4a803b9eccb175be1934ee6e78dd2f0b53761ef8fde13c79b41eb935e6",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        114817
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 116,
+      "relativeSourcePath": "apps/desktop/asset-workflow.ts",
+      "contentBytes": 12346,
+      "contentSha256": "7859a8693e5cfe7a0030fb2c00939c8c32c8e14a09a8d084a00f9030269f0a35",
+      "referenceSha256": "ef4634a4298c390d0b6a86e0ead1302e7434d664de4a509e8e8bd8b8e67291e1",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        12346
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 117,
+      "relativeSourcePath": "apps/desktop/native-setup.ts",
+      "contentBytes": 12773,
+      "contentSha256": "1a393545f5128c40aa3b6bebacc31fad4e687c731f78793b3afbb62e6e50dd91",
+      "referenceSha256": "70f26a97d02112989cc38f1ed0eebcff7d7312b85dc5fbfb3431f913ca0b3a52",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        12773
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 118,
+      "relativeSourcePath": "apps/desktop/camera-backend.ts",
+      "contentBytes": 5472,
+      "contentSha256": "f4d41611587aa15e8f465b1b2ceb398b3cb0215f751f31e307c73c5f608cc027",
+      "referenceSha256": "08857bc02501025987290a0d20891ebf3dcb62052e8fc160d2d1d9ffbacdb962",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        5472
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 119,
+      "relativeSourcePath": "apps/desktop/camera-guidance.ts",
+      "contentBytes": 826,
+      "contentSha256": "0313cb0c3e0424ea591a91b877ffa9b521a09de1a22e4fae32006fc5fd559700",
+      "referenceSha256": "5afae161eba540b4b148c7fa2896db4911954f26e835c5a9f6df9497258c4a41",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        826
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 120,
+      "relativeSourcePath": "apps/desktop/camera-installer.ts",
+      "contentBytes": 1852,
+      "contentSha256": "33d835d6482d3a62a650d954444225668fab3320e6db454eff01671a5d82ced2",
+      "referenceSha256": "fdc238ca2085a4f497796b0fc9703df18fb4f1bb3db7bfe5189680fe108030eb",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        1852
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 121,
+      "relativeSourcePath": "apps/desktop/mac-portable-storage.ts",
+      "contentBytes": 5325,
+      "contentSha256": "dab197b611dfd52ccf61bc8a69bc7f1c4fb1724694e62cc8de29b721e6031bed",
+      "referenceSha256": "8f4eafa3ac8bce42016da0211d225d318449a3cbf56d97f0be394b6042927ceb",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        5325
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 122,
+      "relativeSourcePath": "apps/desktop/mac-component-installation.ts",
+      "contentBytes": 40760,
+      "contentSha256": "ab5951224861933850b6049f013227dbf746f5119578cd5155289ccf3e3e37f2",
+      "referenceSha256": "d51b3755215d72606ee2727b07bad70a66cdc77a3333e090a28d75a3f3608f20",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        40760
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 123,
+      "relativeSourcePath": "apps/desktop/mac-obs-setup.ts",
+      "contentBytes": 10491,
+      "contentSha256": "25c21a5c6c857e9fad89bd64fb3050b439501943810f5686bddf4bcab0223acc",
+      "referenceSha256": "abbd6be18121aa147f31c5789eecd5d4a3f2b21cb7affdc8118339eb9acb3e7b",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        10491
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 124,
+      "relativeSourcePath": "apps/desktop/obs-setup.ts",
+      "contentBytes": 18382,
+      "contentSha256": "ffde854fe4b37efc0636fc71b15dbe0e6326b76d64aef2094c4a21593fabbea0",
+      "referenceSha256": "d9e6601d93f458adcb34e5cfa58a4b1cb809176e77c7999d53d91b345f70e2a5",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        18382
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 125,
+      "relativeSourcePath": "apps/desktop/mac-obs-host.ts",
+      "contentBytes": 2921,
+      "contentSha256": "d7ac39c6d823b15b7f486af33dc3bbfb44f44defd07c781c6198098ce89f7a2d",
+      "referenceSha256": "e5df474cf6b570ab2dabaddba4355ccb3c7c8a54ff24436422527199e4221522",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        2921
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 126,
+      "relativeSourcePath": "apps/desktop/mac-obs-guide.ts",
+      "contentBytes": 3658,
+      "contentSha256": "de519efd4f78e7612c1ffc17d61ecd29981d963e250983b31199304091c7707c",
+      "referenceSha256": "ada3143e6c23c602aa450411a79018f9f2064ddeaab23ee47ac0d5acc3d5104f",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        3658
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 127,
+      "relativeSourcePath": "apps/desktop/build-identity.ts",
+      "contentBytes": 1734,
+      "contentSha256": "bee37bda4173f00b42aa4c0ba9e9d31e38cdace5244a6137353c3aa31d172362",
+      "referenceSha256": "53ac319483dd4fc1feeb79215bd0e6a5cf315b2fbfbe41743e86af14d89d3ec3",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        1734
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 128,
+      "relativeSourcePath": "apps/desktop/acceleration.ts",
+      "contentBytes": 18388,
+      "contentSha256": "fadf495f5315a4259d284ab708761a66c502a888d2ab896987d79ba980660f80",
+      "referenceSha256": "1b90408c9509d3fb539cd894334a4eedf0a74d4884ba5df7a7cee48e44c39a4e",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        18388
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 129,
+      "relativeSourcePath": "apps/desktop/virtualcam-supervisor.ts",
+      "contentBytes": 22019,
+      "contentSha256": "749fc1d04243f306dafe7d7d8809727d82d23112b37d4c69354b9fa8e7e5713b",
+      "referenceSha256": "3a8f71d246f704b2ed1409b950b014cffa940bd25ed0c8557dfef1e9d9e88bed",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        22019
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 130,
+      "relativeSourcePath": "packages/avatar-core/src/frame-protocol.ts",
+      "contentBytes": 12127,
+      "contentSha256": "37bb095e4cd16bbb05af0b49b7a17035d821579407675327f8321f4cc5fbbac8",
+      "referenceSha256": "837730bff83f94fdd4e6bc8be7d9bfac4b8e210ee6639a0c6e78f99ca84c6476",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        12127
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    }
+  ]
+}

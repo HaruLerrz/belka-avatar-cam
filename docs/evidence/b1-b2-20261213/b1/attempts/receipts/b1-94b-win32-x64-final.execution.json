@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "kind": "ACTUAL_INDEPENDENT_B1_VERIFIER_EXECUTION",
+  "family": "94b",
+  "target": "win32-x64",
+  "attempt": "final",
+  "startedUtc": "2026-12-13T13:20:42.679594+00:00",
+  "finishedUtc": "2026-12-13T13:23:41.072369+00:00",
+  "exitCode": 3,
+  "tool": {
+    "file": "verify_release_candidate_readonly.py",
+    "sha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522"
+  },
+  "pythonVersion": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "foreground": false,
+  "targetAppExecuted": false,
+  "report": {
+    "file": "b1-94b-win32-x64-final.json",
+    "bytes": 2549237,
+    "sha256": "d9497f2f0e451e10bb2f85aa432d69df07da277cda9d7fac499e020dc177b95e"
+  },
+  "stdout": {
+    "file": "b1-94b-win32-x64-final.stdout.log",
+    "bytes": 354,
+    "sha256": "a94ac2d3bc0c0756d4b62d56fae779a1d90b21176fdd55402d5452c59c560bef"
+  },
+  "stderr": {
+    "file": "b1-94b-win32-x64-final.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "commandForReproduction": [
+    "python",
+    "-B",
+    "tools/verify_release_candidate_readonly.py",
+    "--expected-manifest",
+    "docs/evidence/release-restoration-review-20261213.json",
+    "--family",
+    "94b",
+    "--target",
+    "win32-x64",
+    "--candidate",
+    "<EXACT_LOCAL_CANDIDATE>",
+    "--sidecar",
+    "<EXACT_LOCAL_SIDECAR>",
+    "--git-root",
+    "<AUTHORIZED_GIT_REPOSITORY>",
+    "--dependency-root",
+    "<EXACT_HISTORICAL_NODE_MODULES>",
+    "--reference-cache",
+    "<PINNED_CORRESPONDING_SOURCE_CACHE>",
+    "--needles-file",
+    "<PRIVATE_WITHHELD_NEEDLE_INPUT>",
+    "--output",
+    "<NEW_REDACTED_REPORT>"
+  ],
+  "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED"
+}

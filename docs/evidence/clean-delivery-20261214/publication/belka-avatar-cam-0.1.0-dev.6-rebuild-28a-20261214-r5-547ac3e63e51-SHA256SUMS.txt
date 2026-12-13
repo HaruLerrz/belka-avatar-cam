@@ -1,0 +1,7 @@
+aa24cff2712ac13dd77eac0d7b874a84df58ce065337f5a57aa8599d1a74777f  belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-SOURCE.zip
+aa9a342c8b8d3e62f8a999c8acd5aebb6575695f1f1f0001ade5ccd3c8e8180f  belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-macOS-Apple-arm64-candidate.receipt.json
+2cb6dece09339eb9d77e696e4e86dea2a0ec2645d43553286301e643fc989656  belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-macOS-Apple-arm64-candidate.zip
+e7a5a91957858c61196148c8dae3c0a05a4f5bc24a104fbd6b6f8aef28404832  belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-macOS-Intel-x64-candidate.receipt.json
+79f06565d719e56a2ab0afaf28b41bb720a3d0c2cbbb811f4398de3145bda4da  belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-macOS-Intel-x64-candidate.zip
+3c19152a079b8c418d159acff4ada6cc813392586545ccb7b423bd1545bf1250  belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-win32-x64-Setup.exe
+395f3a757078fafc1c3738afe9e67604879f3a5eca049047fef784dc0c410076  belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-win32-x64-Setup.receipt.json

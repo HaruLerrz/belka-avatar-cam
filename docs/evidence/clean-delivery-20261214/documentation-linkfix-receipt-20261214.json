@@ -1,0 +1,69 @@
+{
+  "kind": "ACTUAL_NONBLOCKING_README_LINK_AND_INDEX_FIX",
+  "recordedUtc": "2026-12-13T18:48:07.235121+00:00",
+  "monitorReview": {
+    "url": "https://github.com/HaruLerrz/belka-avatar-cam/pull/7#issuecomment-7677282337",
+    "createdAndUpdatedUtc": "2026-12-13T17:54:42Z",
+    "readThroughGithubConnector": true,
+    "monitorDecision": "GITHUB_SOURCE_AND_SCOPED_EVIDENCE_REVIEW_ACCEPTED / BINARY_PUBLICATION_HOLD",
+    "linkIssueExplicitlyNonBlocking": true
+  },
+  "basisMetadataRef": "a53e7c8f7d538307d3e7c05dd19d83d79b66d2a3",
+  "beforeAfter": [
+    {
+      "file": "docs/evidence/clean-delivery-20261214/publication/NEW-PUBLICATION-PLAN-README-20261214-v3.md",
+      "beforeBytes": 2673,
+      "beforeSha256": "b11233334a258fb5d6d88a5de406cd1182227c69c10b51308f1d9d183f59fff7",
+      "afterBytes": 2660,
+      "afterSha256": "c144f9d57e250550b9f8c3c558d8307eead9e0f3b7500005462b2e5ae606d023"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/publication/new-publication-plan-index-20261214-v3.json",
+      "beforeBytes": 3321,
+      "beforeSha256": "d199a971b34112e1b4d31adebcede3cc3dd73b2fc36a0ec3e3cfaea9e91db846",
+      "afterBytes": 3321,
+      "afterSha256": "fdad7f84a2e68be3e9637fbedb9098c381a20c44aacc8b0b09b7aecc5278e058"
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/index.json",
+      "beforeBytes": 31481,
+      "beforeSha256": "2dc4de098f1aeb1b3f8c94dcb06a910b127658bd9464f81909565910cd1ccf12",
+      "afterBytes": 31481,
+      "afterSha256": "27f2fef0880162761ff1ee1ab6a0711c9935fb57f7227ed6d2ffd3892b6e9a18"
+    }
+  ],
+  "indexRowInBeforeAfterMeans": "Intermediate three-file link fix, before this receipt is added to final top-level index.",
+  "preservedOperativeProposal": {
+    "file": "docs/evidence/clean-delivery-20261214/publication/new-publication-plan-20261214-v3.json",
+    "bytes": 48892,
+    "sha256": "4dc4a29ccee008510a3d094162f62428aff3b152bd47800a0a764c99e43d8cc3",
+    "readmeFilenameOrShaDependency": false,
+    "changed": false
+  },
+  "preservedReleaseBodies": [
+    {
+      "file": "docs/evidence/clean-delivery-20261214/publication/new-publication-28a-release-body-v2.md",
+      "bytes": 2964,
+      "sha256": "e2f888ada6b9b88a96032ae7488a0c927a3ac4073b065a2139bd380a635a1111",
+      "notModified": true
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/publication/new-publication-94b-release-body-v2.md",
+      "bytes": 2964,
+      "sha256": "131e78606990fead26b238ba482fab794e94bbaa2474414e8418e9a1f6595542",
+      "notModified": true
+    }
+  ],
+  "historicalPrivacyGuard": {
+    "file": "docs/evidence/clean-delivery-20261214/publication/new-publication-plan-privacy-guard-20261214-v3.json",
+    "bytes": 1446,
+    "sha256": "d5f1404cc4833b30563c42f911554e6a80b0d7869466ffbc0255e27cddea03cf",
+    "containsOriginalReadmeSha": true,
+    "disposition": "Preserve old guard as historical snapshot; do not edit it into a claim of rescanning updated documentation. This link-only receipt supplies before/after proof. If publishing this receipt, add its row to top index separately."
+  },
+  "scope": "One Markdown link corrected, two index SHA rows refreshed; previous privacy guard remains evidence of its original snapshot. No new candidate or operative proposal.",
+  "frozenCandidateOrReleaseBodyChanged": false,
+  "candidateRebuildOrPrivacyRescan": false,
+  "cloudBinaryUpload": false,
+  "newReviewDecision": "GITHUB_SOURCE_AND_SCOPED_EVIDENCE_REVIEW_ACCEPTED / BINARY_PUBLICATION_HOLD"
+}

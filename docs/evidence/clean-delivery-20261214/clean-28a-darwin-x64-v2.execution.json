@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "kind": "ACTUAL_NEW_CLEAN_CANDIDATE_LOCAL_BUILD_EXECUTION",
+  "family": "28a",
+  "task": "darwin-x64",
+  "sourceRevision": "538e6ccb566bd14415f6f7f5badf49bab6d0a116",
+  "label": "rebuild-28a-20261214-r5",
+  "startedUtc": "2026-12-13T17:09:33.506844+00:00",
+  "finishedUtc": "2026-12-13T17:10:26.039893+00:00",
+  "actualExitCode": 0,
+  "steps": [
+    {
+      "commandAlias": [
+        "python-offline",
+        "tools/package-macos-bootstrap.py",
+        "--target",
+        "darwin-x64",
+        "--shared-root",
+        "<AUTHORIZED_PINNED_PR5_DONOR>"
+      ],
+      "startedUtc": "2026-12-13T17:09:33.512887+00:00",
+      "finishedUtc": "2026-12-13T17:10:25.109768+00:00",
+      "actualExitCode": 0
+    }
+  ],
+  "nodeVersion": "v24.23.0",
+  "nodeModeOnly": true,
+  "runtimeExeSha256": "31ad458e4d8d04164652574f4cbf9cf05e3e661975110e58585bbdcd1b035f32",
+  "stdout": {
+    "file": "clean-28a-darwin-x64-v2.stdout.local.log",
+    "bytes": 728,
+    "sha256": "86d417675d227415ca43d39834c5d1a7848b3f36e5d306938be679e18bdebee1"
+  },
+  "stderr": {
+    "file": "clean-28a-darwin-x64-v2.stderr.local.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "rawLogs": "LOCAL_ONLY_NOT_PUBLISHED",
+  "outputs": [
+    {
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-macOS-Intel-x64-candidate.zip",
+      "bytes": 162276653,
+      "sha256": "79f06565d719e56a2ab0afaf28b41bb720a3d0c2cbbb811f4398de3145bda4da"
+    },
+    {
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-macOS-Intel-x64-candidate.receipt.json",
+      "bytes": 115880,
+      "sha256": "e7a5a91957858c61196148c8dae3c0a05a4f5bc24a104fbd6b6f8aef28404832"
+    }
+  ],
+  "binding": {
+    "buildIdentity": {
+      "schemaVersion": 1,
+      "version": "0.1.0-dev.6",
+      "buildHash": "547ac3e63e51",
+      "sourceFingerprint": "547ac3e63e512ef84b6614531f6d36ccaae6180aee21f82e7fb91590a9ea40b5",
+      "sourceRevision": "538e6ccb566bd14415f6f7f5badf49bab6d0a116",
+      "productionFiles": 132
+    },
+    "main": {
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-macOS-Intel-x64-candidate.zip",
+      "bytes": 162276653,
+      "sha256": "79f06565d719e56a2ab0afaf28b41bb720a3d0c2cbbb811f4398de3145bda4da"
+    },
+    "sidecar": {
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-macOS-Intel-x64-candidate.receipt.json",
+      "bytes": 115880,
+      "sha256": "e7a5a91957858c61196148c8dae3c0a05a4f5bc24a104fbd6b6f8aef28404832"
+    }
+  },
+  "foreground": false,
+  "productEntryPointExecuted": false,
+  "cameraOrMicrophone": false,
+  "remoteRequests": "FAIL_CLOSED",
+  "binaryPublication": "NOT_PUBLISHED",
+  "supervisorBytes": "SUPERVISOR_BYTES_UNVERIFIED"
+}

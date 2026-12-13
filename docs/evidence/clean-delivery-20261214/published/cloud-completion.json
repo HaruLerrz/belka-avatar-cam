@@ -1,0 +1,56 @@
+{
+  "kind": "ACTUAL_COMPLETED_RELEASE_HISTORY_RESTORATION",
+  "completedUtc": "2026-12-13T20:02:47.099865+00:00",
+  "authorizationComment": 7678857590,
+  "operativeV3Sha256": "4dc4a29ccee008510a3d094162f62428aff3b152bd47800a0a764c99e43d8cc3",
+  "phase": "COMPLETE_VERIFIED",
+  "newReleases": [
+    {
+      "family": "28a",
+      "releaseId": 480751069,
+      "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-sanitized-rebuild-28a-20261214-r5-547ac3e63e51",
+      "tag": "v0.1.0-dev.6-sanitized-rebuild-28a-20261214-r5-547ac3e63e51",
+      "sourceRevision": "538e6ccb566bd14415f6f7f5badf49bab6d0a116",
+      "fingerprint": "547ac3e63e512ef84b6614531f6d36ccaae6180aee21f82e7fb91590a9ea40b5",
+      "prerelease": true,
+      "draft": false,
+      "assetCount": 8
+    },
+    {
+      "family": "94b",
+      "releaseId": 480751112,
+      "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-sanitized-rebuild-94b-20261214-r4-89bf63e37230",
+      "tag": "v0.1.0-dev.6-sanitized-rebuild-94b-20261214-r4-89bf63e37230",
+      "sourceRevision": "390d058423050bdfa76a3a75bc1d1909550d41ee",
+      "fingerprint": "89bf63e37230e6abfcf2f5f6d4e40a7207fad681f8b36c23fd4b8dfaffb1a6cd",
+      "prerelease": true,
+      "draft": false,
+      "assetCount": 8
+    }
+  ],
+  "sixMainAndTenRelatedAssetsPublished": true,
+  "serverDigestsMatched": 16,
+  "anonymousSmallFullShaMatched": 10,
+  "anonymousLargeHeadAnd4096RangePassed": 6,
+  "independentWholeMainDownload": false,
+  "historyEntries": [
+    {
+      "releaseId": 474580723,
+      "afterBodySha256": "acc89fc954ed09567a564934910308804cb9f73f2af35851e07fc609cef0629c",
+      "originalBodyExactPrefixPreserved": true,
+      "originalTagFlagsAndZeroAssetsPreserved": true
+    },
+    {
+      "releaseId": 473385866,
+      "afterBodySha256": "484dbddbfa374be29227f7eace84bea95aadb6b25b5bf186ffd08952e08c3d48",
+      "originalBodyExactPrefixPreserved": true,
+      "originalTagFlagsAndZeroAssetsPreserved": true
+    }
+  ],
+  "protectedOriginalAssetCount": 28,
+  "protectedFourOriginalTagsPreserved": true,
+  "mainAndPrDraftPreserved": true,
+  "oldHistoryExposure": "OPEN_SEPARATE_SCOPE",
+  "externalSupervisorPersonallyReadCandidateBytes": false,
+  "windowsDraftUrlFailure": "Original known201 asset was reconciled by exact journal/serverID/SHA; no duplicate upload, replacement or deletion. Temporary draft URLs accepted only behind owned draft checks; public URL tag remains strict."
+}

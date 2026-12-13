@@ -1,0 +1,1258 @@
+{
+  "schemaVersion": 1,
+  "kind": "B1_COMPLETE_REDACTED_REPORT_WITH_ORDERED_LIST_SHARDS",
+  "rawReport": {
+    "file": "b1-94b-darwin-x64-final.json",
+    "bytes": 1624664,
+    "sha256": "2d43e24e6bc6446d975822626f3453c176558b77c34e6d5db19c28f61e94518d",
+    "jsonIndent": 2,
+    "ensureAscii": false,
+    "lineEnding": "CRLF",
+    "reassembledBytesAndShaVerified": true
+  },
+  "actualExecution": {
+    "schemaVersion": 1,
+    "kind": "ACTUAL_INDEPENDENT_B1_VERIFIER_EXECUTION",
+    "family": "94b",
+    "target": "darwin-x64",
+    "attempt": "final",
+    "startedUtc": "2026-12-13T13:20:42.750179+00:00",
+    "finishedUtc": "2026-12-13T13:23:13.280298+00:00",
+    "exitCode": 3,
+    "tool": {
+      "file": "verify_release_candidate_readonly.py",
+      "sha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522"
+    },
+    "pythonVersion": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "foreground": false,
+    "targetAppExecuted": false,
+    "report": {
+      "file": "b1-94b-darwin-x64-final.json",
+      "bytes": 1624664,
+      "sha256": "2d43e24e6bc6446d975822626f3453c176558b77c34e6d5db19c28f61e94518d"
+    },
+    "stdout": {
+      "file": "b1-94b-darwin-x64-final.stdout.log",
+      "bytes": 355,
+      "sha256": "2c4abfb5368ff90495003edea9e286e1557065b8537fc455246bf189c4e8a0d8"
+    },
+    "stderr": {
+      "file": "b1-94b-darwin-x64-final.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commandForReproduction": [
+      "python",
+      "-B",
+      "tools/verify_release_candidate_readonly.py",
+      "--expected-manifest",
+      "docs/evidence/release-restoration-review-20261213.json",
+      "--family",
+      "94b",
+      "--target",
+      "darwin-x64",
+      "--candidate",
+      "<EXACT_LOCAL_CANDIDATE>",
+      "--sidecar",
+      "<EXACT_LOCAL_SIDECAR>",
+      "--git-root",
+      "<AUTHORIZED_GIT_REPOSITORY>",
+      "--dependency-root",
+      "<EXACT_HISTORICAL_NODE_MODULES>",
+      "--reference-cache",
+      "<PINNED_CORRESPONDING_SOURCE_CACHE>",
+      "--needles-file",
+      "<PRIVATE_WITHHELD_NEEDLE_INPUT>",
+      "--output",
+      "<NEW_REDACTED_REPORT>"
+    ],
+    "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED"
+  },
+  "rawExecutionReceipt": {
+    "file": "b1-94b-darwin-x64-final.execution.json",
+    "bytes": 1848,
+    "sha256": "643aaf4e5b5cb868c78038c9851e8bc617c3be6b035f7347849a26e75d99ef63"
+  },
+  "completeReport": {
+    "schemaVersion": 1,
+    "kind": "INDEPENDENT_OFFLINE_READONLY_CANDIDATE_BYTE_EVIDENCE",
+    "tool": {
+      "file": "verify_release_candidate_readonly.py",
+      "version": "1.0.3",
+      "sha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+      "implementation": "New standard-library implementation; no producer or earlier audit imports"
+    },
+    "startedUtc": "2026-12-13T13:20:43.037283+00:00",
+    "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED",
+    "publicationPermission": "NONE",
+    "boundaries": {
+      "network": false,
+      "targetCodeExecuted": false,
+      "targetSourceImported": false,
+      "payloadWrittenToDisk": false,
+      "packageModified": false,
+      "foreground": false,
+      "legalOpinion": "NOT_PROVIDED"
+    },
+    "expectedManifest": {
+      "file": "release-restoration-review-20261213.json",
+      "bytes": 164946,
+      "rawSha256": "9fc45c2a658b46da7ccbf1d60aa3d615d30a467765b4e9cdeb34d862a5c7c591",
+      "normalizedLfSha256": "9fc45c2a658b46da7ccbf1d60aa3d615d30a467765b4e9cdeb34d862a5c7c591",
+      "basisCommit": "c5355e188ecf6aea8c1542296d25626bc48b726e"
+    },
+    "configuredKnownNeedleDigests": [
+      "8942cf3f0dd85b9b5096f68421a6bb04d1c7b1a8d09b53f56b683b159a63d781"
+    ],
+    "family": "94b",
+    "target": "darwin-x64",
+    "candidate": {
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-macOS-Intel-x64-candidate.zip",
+      "bytes": 162673078,
+      "sha256": "2516d323f5fbebaea217a7fae457d3f88f0267e2230d83c9c27caf7cca56420f",
+      "crc32": "e6a50835",
+      "format": {
+        "format": "ZIP",
+        "magicRange": [
+          0,
+          4
+        ],
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      }
+    },
+    "expectedSourceCommit": "883c140d353195831a94237875f338ff76aaeb1c",
+    "expectedFingerprint": "38e085f4429ee98a87569ca98126513eebfe85999e24beb1ba1609384a39620c",
+    "sidecar": {
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-macOS-Intel-x64-candidate.receipt.json",
+      "bytes": 115998,
+      "sha256": "b90bf410c70ab1b2708b356894684f32e21e75588f8bd4918975e1adb892fd74"
+    },
+    "container": {
+      "format": "ZIP",
+      "payloadRange": [
+        0,
+        162673078
+      ],
+      "rangeBase": "candidate file physical bytes"
+    },
+    "outerCentralDirectoryPreflight": {
+      "centralDirectoryRange": [
+        162603857,
+        162673056
+      ],
+      "eocdRange": [
+        162673056,
+        162673078
+      ],
+      "declaredEntries": 395,
+      "declaredExpandedBytes": 331990566,
+      "rangeBase": "logical ZIP container bytes",
+      "ZIP64EOCD": "UNSUPPORTED_AND_REFUSED"
+    },
+    "outerMembers": {
+      "$listShards": [
+        {
+          "file": "94b-darwin-x64/part-001.json",
+          "bytes": 95491,
+          "sha256": "957bf2558eb0ff1f1d40a0dc76ba01e89ca3d1097c54a4f5b18936fcae73f140",
+          "firstIndex": 0,
+          "count": 94
+        },
+        {
+          "file": "94b-darwin-x64/part-002.json",
+          "bytes": 95839,
+          "sha256": "6fee08ed8f0fcf2ddbe351ea013d2518fa075bcc679bda87927ffdbaf7600081",
+          "firstIndex": 94,
+          "count": 94
+        },
+        {
+          "file": "94b-darwin-x64/part-003.json",
+          "bytes": 95503,
+          "sha256": "d99606dc1fbf8f76338653cc15b5a8c64fcd6e041b2debe5e53438fb651b67af",
+          "firstIndex": 188,
+          "count": 93
+        },
+        {
+          "file": "94b-darwin-x64/part-004.json",
+          "bytes": 95654,
+          "sha256": "5f7b46e9f071778e662398c880cc848d4890e65f6c5770ffcdeb4ff069f22c47",
+          "firstIndex": 281,
+          "count": 96
+        },
+        {
+          "file": "94b-darwin-x64/part-005.json",
+          "bytes": 17614,
+          "sha256": "9063d1e4c93b5e1fc6e1d40d9e844d16a726755bd6da8ae73ba7a16fc5860cb7",
+          "firstIndex": 377,
+          "count": 18
+        }
+      ],
+      "length": 395,
+      "sha256OfOriginalList": "a0b1a88de375f7b987233469ef755fc95108c0e377df9f3042ca0ed49b23415e"
+    },
+    "outerMemberCount": 395,
+    "relativeSymlinkCount": 14,
+    "declaredInventoryVsActual": "ALL_FILES_SIZE_SHA_MATCH",
+    "embeddedSource": {
+      "bytes": 3457050,
+      "sha256": "504902ad3743b51cb614621dfb32a9b80da99bc0bc9837e65c52810fd04cdbef",
+      "regularFileCount": 485,
+      "gitRevision": "883c140d353195831a94237875f338ff76aaeb1c",
+      "centralDirectoryPreflight": {
+        "centralDirectoryRange": [
+          3407416,
+          3456988
+        ],
+        "eocdRange": [
+          3456988,
+          3457050
+        ],
+        "declaredEntries": 535,
+        "declaredExpandedBytes": 11546896,
+        "rangeBase": "logical ZIP container bytes",
+        "ZIP64EOCD": "UNSUPPORTED_AND_REFUSED"
+      },
+      "files": {
+        "$listShards": [
+          {
+            "file": "94b-darwin-x64/part-006.json",
+            "bytes": 97238,
+            "sha256": "6f4b812bdf97e7104ea95b04aaf6be2df3c43697a326c55ec3cf00013f40ef76",
+            "firstIndex": 0,
+            "count": 139
+          },
+          {
+            "file": "94b-darwin-x64/part-007.json",
+            "bytes": 96692,
+            "sha256": "1020da60e585a31cf66e72650f5efcb776224680ba988a99347af8e461a2dadb",
+            "firstIndex": 139,
+            "count": 136
+          },
+          {
+            "file": "94b-darwin-x64/part-008.json",
+            "bytes": 97028,
+            "sha256": "93ab6fca42f26b2e13dc709d22c95a89bc037949df587747046464faf5d9992e",
+            "firstIndex": 275,
+            "count": 136
+          },
+          {
+            "file": "94b-darwin-x64/part-009.json",
+            "bytes": 88360,
+            "sha256": "2ec55b82220a4808eaf292f769f7c53384c488eae942c262b30c6402895764a6",
+            "firstIndex": 411,
+            "count": 124
+          }
+        ],
+        "length": 535,
+        "sha256OfOriginalList": "bbdd58396112d38445973f2a49c8c94f07b55a247694f32d51a1c59ab6ad6b3d"
+      },
+      "gitContentBinding": {
+        "$listShards": [
+          {
+            "file": "94b-darwin-x64/part-010.json",
+            "bytes": 93772,
+            "sha256": "d45903021594ab2f18160eeb24f6a9276c9617cdfa8488068f7a12d5b545c6ff",
+            "firstIndex": 0,
+            "count": 308
+          },
+          {
+            "file": "94b-darwin-x64/part-011.json",
+            "bytes": 53573,
+            "sha256": "bd26705829821886822beb2b07316cbfcf9d6d4c90bc06a1847c7723fae30124",
+            "firstIndex": 308,
+            "count": 177
+          }
+        ],
+        "length": 485,
+        "sha256OfOriginalList": "2db69e4ea8e50fde661e09064625698eacfba29863c619e493374571f31d8a86"
+      },
+      "rawEqualityUniversal": false
+    },
+    "appIdentity": {
+      "schemaVersion": 1,
+      "version": "0.1.0-dev.6",
+      "buildHash": "38e085f4429e",
+      "sourceFingerprint": "38e085f4429ee98a87569ca98126513eebfe85999e24beb1ba1609384a39620c",
+      "sourceRevision": "883c140d353195831a94237875f338ff76aaeb1c",
+      "productionFiles": 132
+    },
+    "provenance": {
+      "path": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/REBUILD-PROVENANCE.json",
+      "sha256": "f9b2a475b8d394add644ee9a0bed836344e00f45e299014f250d2e5ad7f21390",
+      "sourceArchiveSha256": "504902ad3743b51cb614621dfb32a9b80da99bc0bc9837e65c52810fd04cdbef",
+      "marker": {
+        "schemaVersion": 1,
+        "kind": "SANITIZED_REBUILD",
+        "family": "94b",
+        "label": "rebuild-94b-20261213-r2",
+        "historicalTag": "v0.1.0-dev.6-94b07fb411ad",
+        "historicalFingerprint": "94b07fb411ad48a8709e3420f212aec172ca4165c59156c9a8de1cb6ec5f13e3",
+        "safeSourceRef": "c953ea17ecc09d0a79842f4d0f421fe5e7f83be5",
+        "rebuildDate": "2026-12-13"
+      },
+      "allIdentityFieldsBound": true
+    },
+    "sourceMaps": [
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/app/dist/controller-preload.cjs.map",
+        "sha256": "8eeef509d6d2e71165c505882a8265299bb2d7188425b41555816a4d3d35c39a",
+        "sourceCount": 1,
+        "bindings": [
+          {
+            "sourceIndex": 0,
+            "relativeSourcePath": "apps/desktop/controller-preload.ts",
+            "contentBytes": 2222,
+            "contentSha256": "bcc80b19d53a98aa98b7b3a9a53fced00e818568858d0714042c9a3e333f0858",
+            "referenceSha256": "bcc80b19d53a98aa98b7b3a9a53fced00e818568858d0714042c9a3e333f0858",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              2222
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          }
+        ]
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/app/dist/main.cjs.map",
+        "sha256": "2face051fc679b83879cbc3424c433987b39e4151aa83184d30f3e10fe8f32a3",
+        "sourceCount": 131,
+        "bindings": {
+          "$listShards": [
+            {
+              "file": "94b-darwin-x64/part-012.json",
+              "bytes": 94213,
+              "sha256": "a64c707fd5f650e9cbd04ffea1ed719fbe743cebd7c84ef154482872d73db5d7",
+              "firstIndex": 0,
+              "count": 127
+            },
+            {
+              "file": "94b-darwin-x64/part-013.json",
+              "bytes": 2297,
+              "sha256": "a04b8f2056b78b2eaec7cdd35f956582c57f0eb7b72853ff604e8616b3dad773",
+              "firstIndex": 127,
+              "count": 4
+            }
+          ],
+          "length": 131,
+          "sha256OfOriginalList": "a5b952ebf9131aa9a7ecc09281efdb2bbc818a15339622569fc8e71d4feb0c2c"
+        }
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/app/dist/preload.cjs.map",
+        "sha256": "1e9bd9f07dcbd4e99bc559b9f4b3495284f17dd3f167c78c41c4098528da81a3",
+        "sourceCount": 1,
+        "bindings": [
+          {
+            "sourceIndex": 0,
+            "relativeSourcePath": "apps/desktop/preload.ts",
+            "contentBytes": 5831,
+            "contentSha256": "4f7bd48bad619bb56e603eef925b0b61fb8b58f61ea2821c6f10a9ee62d47868",
+            "referenceSha256": "4f7bd48bad619bb56e603eef925b0b61fb8b58f61ea2821c6f10a9ee62d47868",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              5831
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          }
+        ]
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/controller.js.map",
+        "sha256": "fc1a674709f71f3eca91d943340ba19331dee5ae883e2a6a6b63f0e293596709",
+        "sourceCount": 3,
+        "bindings": [
+          {
+            "sourceIndex": 0,
+            "relativeSourcePath": "apps/desktop/expression-ui.ts",
+            "contentBytes": 1344,
+            "contentSha256": "e78636ae22c2ba5f2e88f543548b4a60118341e34c2f046efa09c07acfc5ab43",
+            "referenceSha256": "e78636ae22c2ba5f2e88f543548b4a60118341e34c2f046efa09c07acfc5ab43",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              1344
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 1,
+            "relativeSourcePath": "packages/avatar-core/src/aim-control.ts",
+            "contentBytes": 3954,
+            "contentSha256": "c7bf6365f70333fdbdc948ed8e883e76bb0df99bd93e1334e52154ac68ce9195",
+            "referenceSha256": "c7bf6365f70333fdbdc948ed8e883e76bb0df99bd93e1334e52154ac68ce9195",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              3954
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 2,
+            "relativeSourcePath": "apps/desktop/controller.ts",
+            "contentBytes": 12518,
+            "contentSha256": "3c4fb079b031cf1f58a8ccc71b477fe8dd2f0625699ea99bb7917c1577c392c5",
+            "referenceSha256": "3c4fb079b031cf1f58a8ccc71b477fe8dd2f0625699ea99bb7917c1577c392c5",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              12518
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          }
+        ]
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/renderer.js.map",
+        "sha256": "156b60f6f5cb3e1d83b26bdabe4a0fb7ca8178c5094867649134533cdb978cf3",
+        "sourceCount": 32,
+        "bindings": [
+          {
+            "sourceIndex": 0,
+            "relativeSourcePath": "apps/desktop/expression-ui.ts",
+            "contentBytes": 1344,
+            "contentSha256": "e78636ae22c2ba5f2e88f543548b4a60118341e34c2f046efa09c07acfc5ab43",
+            "referenceSha256": "e78636ae22c2ba5f2e88f543548b4a60118341e34c2f046efa09c07acfc5ab43",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              1344
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 1,
+            "relativeSourcePath": "packages/avatar-core/src/frame-view.ts",
+            "contentBytes": 1133,
+            "contentSha256": "d2f10bfad8d18d71e0e429f06f16431d0907fb8574e5f6df5512a77193059759",
+            "referenceSha256": "d2f10bfad8d18d71e0e429f06f16431d0907fb8574e5f6df5512a77193059759",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              1133
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 2,
+            "relativeSourcePath": "packages/avatar-core/src/scene-view.ts",
+            "contentBytes": 2062,
+            "contentSha256": "a735f171222767df84843fabf747fe8fef987a90278b96b04ab44a1e4503206e",
+            "referenceSha256": "a735f171222767df84843fabf747fe8fef987a90278b96b04ab44a1e4503206e",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              2062
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 3,
+            "relativeSourcePath": "node_modules/fflate/esm/browser.js",
+            "contentBytes": 90922,
+            "contentSha256": "b7ca4450b19559a1d50eb381adcee94b82449674be4cd17789d9beba7e6122a1",
+            "referenceSha256": "b7ca4450b19559a1d50eb381adcee94b82449674be4cd17789d9beba7e6122a1",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              90922
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": {
+              "name": "fflate",
+              "version": "0.8.3",
+              "lockIntegrity": "sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==",
+              "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+            }
+          },
+          {
+            "sourceIndex": 4,
+            "relativeSourcePath": "packages/avatar-core/src/rgba-png.ts",
+            "contentBytes": 12300,
+            "contentSha256": "64ac1ea1c2c106d2eb77394fa4cd94eeaf556ede93ccfe4bcf33851b259d6c31",
+            "referenceSha256": "64ac1ea1c2c106d2eb77394fa4cd94eeaf556ede93ccfe4bcf33851b259d6c31",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              12300
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 5,
+            "relativeSourcePath": "apps/desktop/body-layer-source.ts",
+            "contentBytes": 7596,
+            "contentSha256": "2923f891957b93387c02523d17132ee77635b9d7254a7c68ce4d13adaf750fb4",
+            "referenceSha256": "2923f891957b93387c02523d17132ee77635b9d7254a7c68ce4d13adaf750fb4",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              7596
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 6,
+            "relativeSourcePath": "apps/desktop/frame-editor.ts",
+            "contentBytes": 5931,
+            "contentSha256": "4774f9e1c0a64166da64644a0ee6b20c57c400b726285435d6891f6e06a3fc1a",
+            "referenceSha256": "4774f9e1c0a64166da64644a0ee6b20c57c400b726285435d6891f6e06a3fc1a",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              5931
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 7,
+            "relativeSourcePath": "packages/avatar-core/src/body-lean.ts",
+            "contentBytes": 13974,
+            "contentSha256": "1bba860599edfdf23abb6c0762d6b14de229eadc71cd2d5fe0ef901d2778441f",
+            "referenceSha256": "1bba860599edfdf23abb6c0762d6b14de229eadc71cd2d5fe0ef901d2778441f",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              13974
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 8,
+            "relativeSourcePath": "packages/avatar-core/src/body-layer.ts",
+            "contentBytes": 4977,
+            "contentSha256": "b595b1a90317e12e352755b7b17b1b78dba601888a85210eace0f873bbc39315",
+            "referenceSha256": "b595b1a90317e12e352755b7b17b1b78dba601888a85210eace0f873bbc39315",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              4977
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 9,
+            "relativeSourcePath": "packages/avatar-core/src/body-lean-webgl.ts",
+            "contentBytes": 14514,
+            "contentSha256": "cecf135fad9ad90a90027af4062b0f8580abad08e732c3ae599808f7738f0045",
+            "referenceSha256": "cecf135fad9ad90a90027af4062b0f8580abad08e732c3ae599808f7738f0045",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              14514
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 10,
+            "relativeSourcePath": "packages/avatar-core/src/body-layer-webgl.ts",
+            "contentBytes": 13598,
+            "contentSha256": "f8f74abef5b69923c85b91a69860afaf0da95eae86ad86170728fa796a55f2a3",
+            "referenceSha256": "f8f74abef5b69923c85b91a69860afaf0da95eae86ad86170728fa796a55f2a3",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              13598
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 11,
+            "relativeSourcePath": "packages/avatar-core/src/aim-control.ts",
+            "contentBytes": 3954,
+            "contentSha256": "c7bf6365f70333fdbdc948ed8e883e76bb0df99bd93e1334e52154ac68ce9195",
+            "referenceSha256": "c7bf6365f70333fdbdc948ed8e883e76bb0df99bd93e1334e52154ac68ce9195",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              3954
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 12,
+            "relativeSourcePath": "packages/avatar-core/src/signal-artifacts.ts",
+            "contentBytes": 6203,
+            "contentSha256": "b3bdcdce48e584ae3f0f06b095f9735b1722e2ec36d3dd8161ce43eb4fdaa43d",
+            "referenceSha256": "b3bdcdce48e584ae3f0f06b095f9735b1722e2ec36d3dd8161ce43eb4fdaa43d",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              6203
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 13,
+            "relativeSourcePath": "apps/desktop/mac-obs-guide.ts",
+            "contentBytes": 3658,
+            "contentSha256": "de519efd4f78e7612c1ffc17d61ecd29981d963e250983b31199304091c7707c",
+            "referenceSha256": "de519efd4f78e7612c1ffc17d61ecd29981d963e250983b31199304091c7707c",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              3658
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 14,
+            "relativeSourcePath": "packages/avatar-core/src/natural-speech.ts",
+            "contentBytes": 3586,
+            "contentSha256": "f10e3f2f6f21fa2ac87e51455f6e4312b0aabc3c1def7a407d784a708c4069b4",
+            "referenceSha256": "f10e3f2f6f21fa2ac87e51455f6e4312b0aabc3c1def7a407d784a708c4069b4",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              3586
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 15,
+            "relativeSourcePath": "packages/avatar-core/src/natural-idle.ts",
+            "contentBytes": 4807,
+            "contentSha256": "50e8466c50d42c1b177c6167507870ea760a0bb73cb48f0699900e0917a18d05",
+            "referenceSha256": "50e8466c50d42c1b177c6167507870ea760a0bb73cb48f0699900e0917a18d05",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              4807
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 16,
+            "relativeSourcePath": "packages/avatar-core/src/motion-clips.ts",
+            "contentBytes": 16556,
+            "contentSha256": "d85ec9c097d1c21e8a90e1ce419b04746fdad39154900f1d6a9d821e633df35c",
+            "referenceSha256": "d85ec9c097d1c21e8a90e1ce419b04746fdad39154900f1d6a9d821e633df35c",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              16556
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 17,
+            "relativeSourcePath": "packages/avatar-core/src/clip-player.ts",
+            "contentBytes": 19420,
+            "contentSha256": "516db688ba419181d78d01c8d5ffb2a104985c2d32064c6842f7aeca34e4095a",
+            "referenceSha256": "516db688ba419181d78d01c8d5ffb2a104985c2d32064c6842f7aeca34e4095a",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              19420
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 18,
+            "relativeSourcePath": "packages/avatar-core/src/ccd-sensor.ts",
+            "contentBytes": 17495,
+            "contentSha256": "53777526b741c5b3163bf9f06408586b25f9371ffe888c3e17964d8ed27dfba0",
+            "referenceSha256": "53777526b741c5b3163bf9f06408586b25f9371ffe888c3e17964d8ed27dfba0",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              17495
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 19,
+            "relativeSourcePath": "node_modules/mesh-avatar/dist/index.js",
+            "contentBytes": 183954,
+            "contentSha256": "c7cd7af3e168ee7077799eb66333bbfced1bf4445f563b7a267206adfefed805",
+            "referenceSha256": "c7cd7af3e168ee7077799eb66333bbfced1bf4445f563b7a267206adfefed805",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              183954
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": {
+              "name": "mesh-avatar",
+              "version": "0.9.0",
+              "lockIntegrity": "sha512-djAzEZ8Ij9/0zF/GdYbvAZ+LQqlCCXLdnn4xHzlKCPFtmqntL4ca9grZ9KzxPZtOmXE6BiWu31wIUkpd+g/4Mg==",
+              "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+            }
+          },
+          {
+            "sourceIndex": 20,
+            "relativeSourcePath": "apps/desktop/progress-eta.ts",
+            "contentBytes": 2559,
+            "contentSha256": "3cf87ee9d3b3cd387578f84ec17fa8f5f5815e97f04f3f1fc3265c77246d05d7",
+            "referenceSha256": "3cf87ee9d3b3cd387578f84ec17fa8f5f5815e97f04f3f1fc3265c77246d05d7",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              2559
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 21,
+            "relativeSourcePath": "apps/desktop/build-identity.ts",
+            "contentBytes": 1734,
+            "contentSha256": "bee37bda4173f00b42aa4c0ba9e9d31e38cdace5244a6137353c3aa31d172362",
+            "referenceSha256": "bee37bda4173f00b42aa4c0ba9e9d31e38cdace5244a6137353c3aa31d172362",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              1734
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 22,
+            "relativeSourcePath": "apps/desktop/camera-guidance.ts",
+            "contentBytes": 826,
+            "contentSha256": "0313cb0c3e0424ea591a91b877ffa9b521a09de1a22e4fae32006fc5fd559700",
+            "referenceSha256": "0313cb0c3e0424ea591a91b877ffa9b521a09de1a22e4fae32006fc5fd559700",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              826
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 23,
+            "relativeSourcePath": "apps/desktop/shortcut-labels.ts",
+            "contentBytes": 6184,
+            "contentSha256": "a97d278d7aa096a939547db4d61b8817f600de732e4bb42ece174f9946d8f94d",
+            "referenceSha256": "a97d278d7aa096a939547db4d61b8817f600de732e4bb42ece174f9946d8f94d",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              6184
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 24,
+            "relativeSourcePath": "node_modules/@mediapipe/tasks-vision/vision_bundle.mjs",
+            "contentBytes": 137735,
+            "contentSha256": "40f4123dfcd75cfa58add046919cc6f52fde66f009ff582997c09ba54c6ba27c",
+            "referenceSha256": "40f4123dfcd75cfa58add046919cc6f52fde66f009ff582997c09ba54c6ba27c",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              137735
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": {
+              "name": "@mediapipe/tasks-vision",
+              "version": "0.10.21",
+              "lockIntegrity": "sha512-TuhKH+credq4zLksGbYrnvJ1aLIWMc5r0UHwzxzql4BHECJwIAoBR61ZrqwGOW6ZmSBIzU1t4VtKj8hbxFaKeA==",
+              "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+            }
+          },
+          {
+            "sourceIndex": 25,
+            "relativeSourcePath": "packages/avatar-core/src/source-photo-error.ts",
+            "contentBytes": 671,
+            "contentSha256": "2054021fbab5a9231e897fd1ac73a142ec096799f411bb3d9a493050505eded0",
+            "referenceSha256": "2054021fbab5a9231e897fd1ac73a142ec096799f411bb3d9a493050505eded0",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              671
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 26,
+            "relativeSourcePath": "packages/avatar-core/src/source-expression.ts",
+            "contentBytes": 3231,
+            "contentSha256": "f50d6edd08245dd11da0e53176542c1baa4f6ceaf473c1a3f54b3fe41b869df1",
+            "referenceSha256": "f50d6edd08245dd11da0e53176542c1baa4f6ceaf473c1a3f54b3fe41b869df1",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              3231
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 27,
+            "relativeSourcePath": "packages/avatar-core/src/source-framing.ts",
+            "contentBytes": 4318,
+            "contentSha256": "7460ea66457b03d68e95c063b8fbcad961c6af262e5a3d9b17024cd76af57672",
+            "referenceSha256": "7460ea66457b03d68e95c063b8fbcad961c6af262e5a3d9b17024cd76af57672",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              4318
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 28,
+            "relativeSourcePath": "packages/avatar-core/src/photo-preparation.ts",
+            "contentBytes": 33973,
+            "contentSha256": "74b5f6624a9e1bbb458729044e5e43d9539a36569796fec8bea79fc84afd1807",
+            "referenceSha256": "74b5f6624a9e1bbb458729044e5e43d9539a36569796fec8bea79fc84afd1807",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              33973
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 29,
+            "relativeSourcePath": "packages/avatar-core/src/motion-controller.ts",
+            "contentBytes": 3443,
+            "contentSha256": "0beb21417c2a7b1bbb518c64595914f077c727eb72a7944318ddf02ede39136b",
+            "referenceSha256": "0beb21417c2a7b1bbb518c64595914f077c727eb72a7944318ddf02ede39136b",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              3443
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 30,
+            "relativeSourcePath": "apps/desktop/shared.ts",
+            "contentBytes": 16488,
+            "contentSha256": "23d0c8247635eabecb393624489f6fc68e01f6b48a7be33d35a6d1b19eaf8ce0",
+            "referenceSha256": "23d0c8247635eabecb393624489f6fc68e01f6b48a7be33d35a6d1b19eaf8ce0",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              16488
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 31,
+            "relativeSourcePath": "apps/desktop/renderer.ts",
+            "contentBytes": 135973,
+            "contentSha256": "ea065d1e6ff8677f5c5b5736c4f88a1beab6e83b7c200a0ab0b9c8f933b585dc",
+            "referenceSha256": "ea065d1e6ff8677f5c5b5736c4f88a1beab6e83b7c200a0ab0b9c8f933b585dc",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              135973
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          }
+        ]
+      }
+    ],
+    "sourcesContentCount": 168,
+    "licenseNoticeInventory": [
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/LICENSES.chromium.html",
+        "bytes": 5598206,
+        "sha256": "fc062f6fafed2689fda0d3e7d88b6375c9873fe18a73e38bebbca898cfc29618",
+        "binding": "READ_ACTUAL_BYTES; license interpretation requires review"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/LICENSE",
+        "bytes": 1096,
+        "sha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d",
+        "binding": "READ_ACTUAL_BYTES; license interpretation requires review"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/runtime-bootstrap/assets/source/LICENSE",
+        "bytes": 1417,
+        "sha256": "75fcad03ad21369e9eeb369b97b73fc0bba7f7f3243d0a661f968bd1478207bb",
+        "binding": "READ_ACTUAL_BYTES; license interpretation requires review"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/undici/LICENSE",
+        "bytes": 1090,
+        "sha256": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27",
+        "binding": "EXACT_RETAINED_SOURCE_NOTICE_WITHOUT_VERSION_INFERENCE"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/@electron/get/LICENSE",
+        "bytes": 1088,
+        "sha256": "edab8abb78d9c5b36944c3e00aebf6a90eb32378993f49ac8a3904007029c629",
+        "binding": "EXACT_EXPLICIT_DEPENDENCY_NOTICE_BYTES"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/@electron-internal/extract-zip/LICENSE",
+        "bytes": 1088,
+        "sha256": "edab8abb78d9c5b36944c3e00aebf6a90eb32378993f49ac8a3904007029c629",
+        "binding": "EXACT_EXPLICIT_DEPENDENCY_NOTICE_BYTES"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/@types/node/LICENSE",
+        "bytes": 1141,
+        "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+        "binding": "EXACT_EXPLICIT_DEPENDENCY_NOTICE_BYTES"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/@typescript/typescript-win32-x64/LICENSE",
+        "bytes": 9197,
+        "sha256": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47",
+        "binding": "EXACT_EXPLICIT_DEPENDENCY_NOTICE_BYTES"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/@typescript/typescript-win32-x64/NOTICE.txt",
+        "bytes": 48860,
+        "sha256": "f5c708b59114507b8b27b48181b6883d106bbca0c1634bbee45b5e344237b66b",
+        "binding": "EXACT_EXPLICIT_DEPENDENCY_NOTICE_BYTES"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/ajv/LICENSE",
+        "bytes": 1090,
+        "sha256": "a05350a88e318e4f5f2c2a1ff1e2e88daa4dd38e6e78b71cccae422bdc762cc3",
+        "binding": "EXACT_EXPLICIT_DEPENDENCY_NOTICE_BYTES"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/debug/LICENSE",
+        "bytes": 1139,
+        "sha256": "3a61c6c96caf5c1d9b623fb9b04c822b783dfcb78aa7e49c76a3f643e6ed7f95",
+        "binding": "EXACT_EXPLICIT_DEPENDENCY_NOTICE_BYTES"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/electron/LICENSE",
+        "bytes": 1096,
+        "sha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d",
+        "binding": "EXACT_EXPLICIT_DEPENDENCY_NOTICE_BYTES"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/env-paths/license",
+        "bytes": 1117,
+        "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+        "binding": "EXACT_EXPLICIT_DEPENDENCY_NOTICE_BYTES"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/esbuild/LICENSE.md",
+        "bytes": 1069,
+        "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681",
+        "binding": "EXACT_EXPLICIT_DEPENDENCY_NOTICE_BYTES"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/fast-deep-equal/LICENSE",
+        "bytes": 1074,
+        "sha256": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a",
+        "binding": "EXACT_EXPLICIT_DEPENDENCY_NOTICE_BYTES"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/fast-uri/LICENSE",
+        "bytes": 1813,
+        "sha256": "b010b0dfdfdb23d7396e03b82cd4621fc9bb8f95d6b0aea70b9c24e12074c786",
+        "binding": "EXACT_EXPLICIT_DEPENDENCY_NOTICE_BYTES"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/fflate/LICENSE",
+        "bytes": 1069,
+        "sha256": "0a1df3a083d0c010560aa342e87959c8c1070e6fd54545741f083f22d0c8b551",
+        "binding": "EXACT_EXPLICIT_DEPENDENCY_NOTICE_BYTES"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/graceful-fs/LICENSE.md",
+        "bytes": 1552,
+        "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004",
+        "binding": "EXACT_EXPLICIT_DEPENDENCY_NOTICE_BYTES"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/json-schema-traverse/LICENSE",
+        "bytes": 1074,
+        "sha256": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a",
+        "binding": "EXACT_EXPLICIT_DEPENDENCY_NOTICE_BYTES"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/mesh-avatar/LICENSE",
+        "bytes": 1068,
+        "sha256": "dccdf15e74130a2298f8d9c6038645e27f493deb6f64ff2ff3fa27e770554fbd",
+        "binding": "EXACT_EXPLICIT_DEPENDENCY_NOTICE_BYTES"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/ms/license.md",
+        "bytes": 1079,
+        "sha256": "1662fae9b5314d11cf51284e2dcd1f006a354f7343f08712a730fcff9a359801",
+        "binding": "EXACT_EXPLICIT_DEPENDENCY_NOTICE_BYTES"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/progress/LICENSE",
+        "bytes": 1098,
+        "sha256": "d7d2a7786de7c7cfd96f920c6f12927d74e1d2a861ca4498bf465c3bc3f4c21c",
+        "binding": "EXACT_EXPLICIT_DEPENDENCY_NOTICE_BYTES"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/require-from-string/license",
+        "bytes": 1128,
+        "sha256": "6ee0feb1f6ef996ff5a68600f8cf98909cf412d39ef3cdceaefd87d636fa1b7f",
+        "binding": "EXACT_EXPLICIT_DEPENDENCY_NOTICE_BYTES"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/semver/LICENSE",
+        "bytes": 765,
+        "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
+        "binding": "EXACT_EXPLICIT_DEPENDENCY_NOTICE_BYTES"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/sumchecker/LICENSE",
+        "bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "binding": "EXACT_EXPLICIT_DEPENDENCY_NOTICE_BYTES"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/typescript/LICENSE",
+        "bytes": 9197,
+        "sha256": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47",
+        "binding": "EXACT_EXPLICIT_DEPENDENCY_NOTICE_BYTES"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/typescript/NOTICE.txt",
+        "bytes": 48860,
+        "sha256": "f5c708b59114507b8b27b48181b6883d106bbca0c1634bbee45b5e344237b66b",
+        "binding": "EXACT_EXPLICIT_DEPENDENCY_NOTICE_BYTES"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/undici-types/LICENSE",
+        "bytes": 1090,
+        "sha256": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27",
+        "binding": "EXACT_EXPLICIT_DEPENDENCY_NOTICE_BYTES"
+      }
+    ],
+    "jsonConfigurationInventory": [
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/vk_swiftshader_icd.json",
+        "bytes": 110,
+        "sha256": "d717d915e31e7c27948b80b36ab34e2d897888114c5c7d0af835f93eb53e58f5",
+        "format": "JSON"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/BelkaAvatarCam/belka-portable.json",
+        "bytes": 67,
+        "sha256": "1f86cb9005ac1ccdf68c3b28e413b82277ee9dd36669f70db0a4d92e54be5f5a",
+        "format": "JSON"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/app/package.json",
+        "bytes": 572,
+        "sha256": "4a4f74990671164f935197a3aa4b0a3c96861d3e9c438fd927da8174bd882fe2",
+        "format": "JSON"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/app/dist/build-info.json",
+        "bytes": 265,
+        "sha256": "bb59b707a568347e9e71c5472b43af3ab3adee0377f49fa2bc7005d0f39196b2",
+        "format": "JSON"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/app/dist/native-motion/speech-motion-v3.json",
+        "bytes": 6543,
+        "sha256": "c85fae03ae1fb6c0e3adaf48061c422317c942b89218c24305b3b98fd34bd51d",
+        "format": "JSON"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/app/dist/native-motion/speech-motion-v4-provenance.json",
+        "bytes": 2337,
+        "sha256": "61728252f5425158613d7056a4a466617d447337dd379223db470883b29744d7",
+        "format": "JSON"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/app/dist/native-motion/speech-motion-v4.json",
+        "bytes": 11056,
+        "sha256": "8dc64513e7879a71609c57568929f3311e8af100cb26aa25212ff46953903478",
+        "format": "JSON"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/app/dist/light-motion/component-manifest-win32-x64.json",
+        "bytes": 515952,
+        "sha256": "8cd896ae9a47c5b492c5e58ffdbf5a826833ca51165e310e4dd0397044f3b6ba",
+        "format": "JSON"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/runtime-bootstrap/runtime-manifest-darwin-x64.json",
+        "bytes": 29560,
+        "sha256": "bca5f1d299c9aa6e083d551210fb45cfcbd6ff7941f0292ecb5044f477ddf6e1",
+        "format": "JSON"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/runtime-bootstrap/assets/source-receipt.json",
+        "bytes": 12483,
+        "sha256": "02d90ffea660248089a6a87d24456b0ec52f024d9886162d147ede68c491a968",
+        "format": "JSON"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/runtime-bootstrap/assets/models-receipt.json",
+        "bytes": 2214,
+        "sha256": "5188352d3b91ecb7d269579fbf80c0922d94e92290e193b48fc7423b02d7f828",
+        "format": "JSON"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/runtime-bootstrap/assets/licenses/MAC-ARTIFACT-PINS.json",
+        "bytes": 35296,
+        "sha256": "b2b6212624a439b957dbaa7c8f0bd4204e4e1e16cedd73a43e508cc6bbab1a16",
+        "format": "JSON"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/REBUILD-PROVENANCE.json",
+        "bytes": 2913,
+        "sha256": "f9b2a475b8d394add644ee9a0bed836344e00f45e299014f250d2e5ad7f21390",
+        "format": "JSON"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/BELKA-SOURCE-OMISSIONS.json",
+        "bytes": 2977,
+        "sha256": "773da903014881d5c3e33d580da8e64d5ee38e13d767b45d6d27d6e43a9fbba1",
+        "format": "JSON"
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/BOOTSTRAP-PACKAGE-INPUTS.json",
+        "bytes": 2733,
+        "sha256": "379d4e1605065d58eaa4021ce2177a1dbf6d4e5ed6d39ce990dfd7381d516c19",
+        "format": "JSON"
+      }
+    ],
+    "correspondingSourceTars": {
+      "$listShards": [
+        {
+          "file": "94b-darwin-x64/part-016.json",
+          "bytes": 81034,
+          "sha256": "6652db0fe2c59dd044d07c66e66547255e8394e91c1d50d23d7151133252d55b",
+          "firstIndex": 0,
+          "count": 1
+        },
+        {
+          "file": "94b-darwin-x64/part-017.json",
+          "bytes": 42889,
+          "sha256": "9ca2f133f74f851f1cf132a1850963b2bedbc1ce14fb6c2598d7d871e8bc30cf",
+          "firstIndex": 1,
+          "count": 1
+        }
+      ],
+      "length": 2,
+      "sha256OfOriginalList": "02cd656a876b8915707d9f58785f0808154c36582aeea94d9f6d8daa4891dd5d"
+    },
+    "mainArchitectureHeader": {
+      "format": "Mach-O",
+      "cpuTypes": [
+        "0x1000007"
+      ],
+      "headerRange": [
+        0,
+        32
+      ],
+      "opaqueSemanticInterpretation": "UNDETERMINED"
+    },
+    "technicalGateStatus": "PASS_ACTUAL_CONTAINER_SOURCE_IDENTITY_AND_KNOWN_LOCATOR_GATES",
+    "verifierStatus": "EVIDENCE_COMPLETE_WITH_REVIEW_ITEMS",
+    "knownWithheldLocator": {
+      "count": 0,
+      "findings": [],
+      "rawNeedleEmitted": false,
+      "scope": "ASCII/UTF16LE/UTF16BE exact configured needle; not all possible private information"
+    },
+    "sensitivePatternEvidence": {
+      "rules": [
+        "private-key-header",
+        "github-token-like",
+        "openai-token-like",
+        "aws-access-id-like",
+        "huggingface-token-like",
+        "personal-home-path-like",
+        "email-like"
+      ],
+      "findings": {
+        "$listShards": [
+          {
+            "file": "94b-darwin-x64/part-018.json",
+            "bytes": 94099,
+            "sha256": "32f21a8d259e72f496dc560b34fc66e2e264bcb3f7bdfd06016cecb707ced437",
+            "firstIndex": 0,
+            "count": 121
+          },
+          {
+            "file": "94b-darwin-x64/part-019.json",
+            "bytes": 93900,
+            "sha256": "79fb85e420d9b3970fa789a1043040ff541137b7a8ab85fb077f6cdba5492cf0",
+            "firstIndex": 121,
+            "count": 113
+          },
+          {
+            "file": "94b-darwin-x64/part-020.json",
+            "bytes": 13756,
+            "sha256": "ad65531ec9f8fa62c76ac011d2a98f59aa64c918e9298094da6f0ae5d20f5416",
+            "firstIndex": 234,
+            "count": 16
+          }
+        ],
+        "length": 250,
+        "sha256OfOriginalList": "24edb24f13d5c58746fc6c0e6d951e8fd355c50d47980e872b98c891b78aaa6b"
+      },
+      "count": 250,
+      "reviewRequired": 250,
+      "tiers": {
+        "EMAIL_OR_SYNTAX_REVIEW_REQUIRED": 93,
+        "ATTRIBUTION_OR_CONTACT_REVIEW_REQUIRED": 134,
+        "PATH_REVIEW_REQUIRED": 23
+      },
+      "scannedBytesByRangeBase": {
+        "candidate file physical bytes": 162673078,
+        "sidecar file physical bytes": 115998,
+        "expanded outer member bytes:filename-utf8": 51029,
+        "expanded outer member bytes": 331990566,
+        "logical nested ZIP bytes after outer decompression": 3457050,
+        "expanded SOURCE member bytes:filename-utf8": 20147,
+        "expanded SOURCE member bytes": 11546896,
+        "decoded sourcesContent UTF8 logical bytes": 1887917,
+        "gzip bytes after outer decompression": 601188,
+        "whole ungzipped TAR logical bytes including headers/PAX/padding": 5498880,
+        "TAR filename metadata UTF8": 12478,
+        "decoded TAR metadata JSON UTF8 logical bytes": 57614,
+        "expanded TAR member bytes": 4988516
+      },
+      "rawValuesOrImagesEmitted": false,
+      "policy": "Pattern/category labels are conservative review items, not a broad upstream whitelist or a privacy clearance."
+    },
+    "limitations": [
+      "External supervisor still has no safe access channel to the complete candidate byte streams; local execution cannot remove INDEPENDENT_BYTES_ACCESS_BLOCKED.",
+      "Opaque PE/Mach-O/WASM/model/PDF/image bytes are hashed and scanned, not completely decoded for all possible secrets or personal images.",
+      "No legal opinion, no target OS installation/upgrade, signing, Gatekeeper, Webex, camera, microphone, runtime/model inference or product acceptance.",
+      "Source maps are bound to embedded Git source or explicitly supplied dependency file bytes/version; no remote npm archive download or full upstream rebuild.",
+      "Logical expanded/nested ranges do not establish a direct physical mapping through ZIP/gzip/JSON escaping."
+    ],
+    "exitCode": 3,
+    "finishedUtc": "2026-12-13T13:23:12.773718+00:00",
+    "seconds": 149.735
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "kind": "ACTUAL_STANDALONE_DELTA_RECORD_REASSEMBLY_NOT_CANDIDATE_RERUN",
+  "startedUtc": "2026-12-13T17:28:16.813476+00:00",
+  "finishedUtc": "2026-12-13T17:28:17.578553+00:00",
+  "actualExitCode": 0,
+  "tool": {
+    "file": "clean_delta_record_shards.py",
+    "bytes": 11911,
+    "sha256": "5e19a654c6f46ef26fae22c5b0b1107ff37b765ba950324644641563ef65e97b"
+  },
+  "manifest": {
+    "file": "manifest.json",
+    "bytes": 24864,
+    "sha256": "63336a03e8fca01d779ee6e5c988331d128093db42698f7a4e920faa2335165e"
+  },
+  "commandForReproduction": [
+    "python",
+    "-B",
+    "tools/clean_delta_record_shards.py",
+    "verify",
+    "--root",
+    "<PUBLIC_DELTA_ROOT>",
+    "--manifest-sha256",
+    "63336a03e8fca01d779ee6e5c988331d128093db42698f7a4e920faa2335165e"
+  ],
+  "stdout": {
+    "file": "new-delta-public-reassembly.stdout.local.log",
+    "bytes": 1806,
+    "sha256": "db3b9cd316e049960bb3be9d9acc49819a0dfd66792a6a40f5068f0834ef2432",
+    "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED"
+  },
+  "stderr": {
+    "file": "new-delta-public-reassembly.stderr.local.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED"
+  },
+  "candidateBytesRead": false,
+  "rawLogContentsRead": false,
+  "status": {
+    "local": "LOCAL_VERIFIED_WITH_SCOPED_LIMITS",
+    "supervisorBytes": "SUPERVISOR_BYTES_UNVERIFIED",
+    "historyExposure": "HISTORY_EXPOSURE_OPEN",
+    "publication": "NOT_PUBLISHED",
+    "overallPrivacy": "NOT_A_COMPLETE_PRIVACY_PASS"
+  }
+}

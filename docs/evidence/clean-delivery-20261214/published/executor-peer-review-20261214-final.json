@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "kind": "FINAL_SCOPED_STATIC_PUBLICATION_EXECUTOR_PEER_REVIEW",
+  "reviewedAtUTC": "2026-12-13T19:45:06.464935+00:00",
+  "executor": {
+    "file": "execute-authorized-publication.py",
+    "bytes": 17638,
+    "sha256": "0699cac0fe2c539742eb73c5f8656c04931d2c76d6880bd5d2a15d4d2ebe6d3e"
+  },
+  "operativeV3Sha256": "4dc4a29ccee008510a3d094162f62428aff3b152bd47800a0a764c99e43d8cc3",
+  "latestAuthorityComment": 7678857590,
+  "status": "PASS_SCOPED_FINAL_CODE_REVIEW_NO_REMAINING_BLOCKING_FINDINGS",
+  "checks": {
+    "exactFrozenV3LoadedBySha": true,
+    "onlyExistingNoninteractiveCredentialHelperInCode": true,
+    "credentialStdoutCapturedNotPrintedOrSaved": true,
+    "authenticatedApiRedirectsFailClosed": true,
+    "uploadCanonicalHttpsHostAndPathNoRedirectFollowing": true,
+    "anonymousRedirectsHaveNoAuthorizationHeader": true,
+    "freshAuthorizedDraftListAndNewTagAbsenceBeforeEachCreate": true,
+    "newTagNoOverwriteCreateRefAndGetExactSourceBeforeUploadAndBeforePublish": true,
+    "writeAheadInFlightBeforeEveryMutation": true,
+    "noAutomaticWriteRetryAndNoDeleteForceOrOldAssetOverwrite": true,
+    "perAssetPost201FreshGetChecksIdNameBytesDigestStateCanonicalUrl": true,
+    "bothEightAssetDraftsBeforeAnyPublish": true,
+    "all16PublishedBeforeAnonymousDownloadPhase": true,
+    "tenSmallFullShaAndSixLargeHeadPlus4096RangeOnly": true,
+    "historyAppendOnlyAfterAll16DownloadVerification": true,
+    "historyBeforeFullContentMetadataAndAfterShaPrefixGuard": true,
+    "b6And75eb28AssetsBodyFlagsTargetsAndTagsPreservedAtPhases": true,
+    "mainPinnedAndPR7DraftOpenGuard": true,
+    "freshLatestWorkorderBodySha": true,
+    "safetyGateBindsExecutorAndLocalEvidenceHashes": true,
+    "nameAndBodyUtf8ComparedToFrozenPlanWithoutMetadataRewrite": true
+  },
+  "priorBlockingFindingsClosed": [
+    "Authenticated urllib default redirect handling replaced by NoAuthRedirect; upload http.client already does not redirect.",
+    "Every upload201 now followed by independent asset GET with exact identity and canonicalURL before verification recorded.",
+    "New tag target validated before visibility; missing draft tag created by non-overwriting new-ref POST and exact GET, with inFlight journal; publish rechecks."
+  ],
+  "boundaries": [
+    "This peer read/parsed source only; did not execute Client, retrieve credentials, run HTTP, publish, upload, or rerun candidate tests.",
+    "The root necessary local safety disposition is still required; this review is execution-code scope and does not clear opaque binary semantics.",
+    "Client GET/PATCH and tag guards do not establish atomic CAS; quiet-window and known-writer handling remain operational responsibilities.",
+    "After any unknown/partial mutation, retain actual IDs/drafts/assets/tags and reconcile observed state before any manually authorized continuation; script intentionally provides no blind restart.",
+    "Current state/private receipts may contain protected release bodies; do not publish raw state or credential/helper outputs."
+  ],
+  "newCloudMutationByPeer": false,
+  "mirrorTestsOrRebuildsPerformed": false
+}

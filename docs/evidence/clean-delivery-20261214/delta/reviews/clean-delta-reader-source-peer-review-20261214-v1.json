@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_CLEAN_DELTA_READER_READ_ONLY_SOURCE_PEER_REVIEW",
+  "recordedUtc": "2026-12-13T17:01:00.774936+00:00",
+  "status": "PASS_WITH_SCOPE_NO_UNRESOLVED_BLOCKING_FINDINGS",
+  "finalVerifier": {
+    "file": "verify_clean_candidate_delta.py",
+    "bytes": 32574,
+    "sha256": "9446f2e0c574e796b4c3ff22a2902b97adb43d0bdd3837667c359c1a87bc809d"
+  },
+  "shaPinnedReusedIndependentReader": {
+    "file": "verify_release_candidate_readonly.py",
+    "bytes": 50150,
+    "sha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522"
+  },
+  "fixtureSourceIdentityOnly": {
+    "file": "test_clean_candidate_delta.py",
+    "bytes": 8033,
+    "sha256": "c5d253440524965b0777a2d8c583a7237d1f587919b958170d3fc484df495d61"
+  },
+  "ownerActualFixtureReceiptRead": {
+    "file": "new-delta-reader-fixtures-20261214-final.json",
+    "bytes": 1789,
+    "sha256": "df26eb88ca593e82f20c3e7446a9441c18ae9c4042366a39b17b0f637840c90c"
+  },
+  "ownerActualRawFixtureLogRead": {
+    "file": "new-delta-reader-fixtures-v5-inventory.local.log",
+    "bytes": 1209,
+    "sha256": "3cb5260841163d76e17c52706cde364de7101903e72f5ba37e5f1d839e915cc3"
+  },
+  "reviewMethod": [
+    "Read initial complete verifier implementation and actual pinned B1 parser capture semantics; then read final changed revision-notice/inventory closure regions and computed final verifier SHA.",
+    "No producer/new-clean-helper or target import/execution by this peer. No verifier/fixture or candidate run by this peer.",
+    "Read owner final12-case receipt and complete raw log; source and fixture SHA bindings matched.",
+    "Checked fixed six baseline report SHA identities and actual report sizes fit8MiB bound.",
+    "Inspected expected manifest raw-SHA input binding, exact two-root/six-target declarations, offline parent0 Git/source policy/canonical archive and three original raw-byte-pin gates.",
+    "Inspected full candidate/outer/known-reference scopes, decoded JSON/maps and raw-TAR scan; private output guard and opaque runtime UNKNOWN inheritance remain explicit."
+  ],
+  "resolvedFindings": [
+    {
+      "issue": "Allowlisted BUILD-SOURCE-REVISION.txt was not captured by reused B1 parser and had no exact new-root content gate.",
+      "closure": "Verifier alone performs bounded<=4096B read while outer ZIP is open, compares full fresh observed SHA/size, requires Windows exactly1/Mac0 and exact three-line LF bytes with the declared new root. Pinned old parser unchanged.",
+      "producerFormatCrossCheck": "Read the matching fixed clean-root package-bootstrap.py add(...data=...encode()) source line; expected LF bytes agree, without importing or executing producer."
+    },
+    {
+      "issue": "Dict construction could collapse duplicate declared file rows into a valid set.",
+      "closure": "declared_outer_rows requires list/count, row field types, SHA shape, unique full paths and exact observed set before per-member size/SHA checks."
+    }
+  ],
+  "limits": [
+    "Source/contract peer review and owner fixture-log read only, not formal supervisor full-binary privacy/legal acceptance.",
+    "No new candidate execution result is inferred; root must bind a fresh exact manifest and actual candidate runs to this final verifier SHA.",
+    "Identity/fingerprint values are compared to the externally fixed manifest; this peer review does not claim the verifier independently recomputes the production fingerprint algorithm.",
+    "Unchanged opaque bytes, inherited generic pattern findings, installed OS behavior, Mac signing and Webex remain under their separate UNKNOWN/NOT_RUN boundaries."
+  ],
+  "publicationPermission": "NONE",
+  "supervisorBytes": "SUPERVISOR_BYTES_UNVERIFIED",
+  "rawPrivateValuesOrLocatorsEmitted": false,
+  "filesPackagesCloudOrForegroundMutatedByReviewer": false
+}

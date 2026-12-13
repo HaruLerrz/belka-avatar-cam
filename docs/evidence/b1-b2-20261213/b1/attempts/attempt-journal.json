@@ -1,0 +1,691 @@
+{
+  "schemaVersion": 1,
+  "kind": "B1_NEW_READER_ATTEMPT_JOURNAL_NOT_OLD_AUDIT_OR_PACKAGE_REBUILD",
+  "frozenFinalToolSha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+  "candidateFilesRebuiltOrModified": false,
+  "oldAuditImportedOrRerun": false,
+  "attempts": [
+    {
+      "attempt": "v1",
+      "toolVersion": "1.0.0",
+      "final": false,
+      "reason": "Reader schema assumption caused KeyError before package-byte inspection. Failure retained; no candidate defect inferred.",
+      "executions": [
+        {
+          "family": "28a",
+          "target": "darwin-arm64",
+          "exitCode": 2,
+          "tool": {
+            "file": "verify_release_candidate_readonly.py",
+            "sha256": "89635a20d2b28b1d22ce2696de12392416d6f65e43a821358a7ac748fc030f8e"
+          },
+          "startedUtc": "2026-12-13T12:58:04.015115+00:00",
+          "finishedUtc": "2026-12-13T12:58:04.267677+00:00",
+          "technicalGateStatus": "FAILED_OR_INCOMPLETE",
+          "verifierStatus": "DETERMINISTIC_GATE_FAILED",
+          "failure": {
+            "type": "KeyError",
+            "code": "DETAIL_WITHHELD_TO_AVOID_PATH_OR_VALUE_DISCLOSURE",
+            "sanitizedStack": [
+              {
+                "file": "verify_release_candidate_readonly.py",
+                "function": "main",
+                "line": 441
+              }
+            ]
+          },
+          "report": {
+            "file": "b1-28a-darwin-arm64-v1.json",
+            "bytes": 2011,
+            "sha256": "e87d7e56e4b1643405e33de378283c760b8befd66bce27a45c59c1e04c7f1362"
+          },
+          "rawExecutionReceipt": {
+            "file": "b1-28a-darwin-arm64-v1.execution.json",
+            "bytes": 1843,
+            "sha256": "27354b6a231628c8d8afc8814c6ba7c480a7945155f1a770fd01b842409a970a"
+          },
+          "stdout": {
+            "file": "b1-28a-darwin-arm64-v1.stdout.log",
+            "bytes": 303,
+            "sha256": "7f57957b41cadf1051bcef670589ffaf9a80715331a2be995357186d420bf531"
+          },
+          "stderr": {
+            "file": "b1-28a-darwin-arm64-v1.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "rawReportPublished": false,
+          "rawReportRetainedLocally": true,
+          "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED"
+        },
+        {
+          "family": "28a",
+          "target": "win32-x64",
+          "exitCode": 2,
+          "tool": {
+            "file": "verify_release_candidate_readonly.py",
+            "sha256": "89635a20d2b28b1d22ce2696de12392416d6f65e43a821358a7ac748fc030f8e"
+          },
+          "startedUtc": "2026-12-13T12:58:04.041544+00:00",
+          "finishedUtc": "2026-12-13T12:58:04.301266+00:00",
+          "technicalGateStatus": "FAILED_OR_INCOMPLETE",
+          "verifierStatus": "DETERMINISTIC_GATE_FAILED",
+          "failure": {
+            "type": "KeyError",
+            "code": "DETAIL_WITHHELD_TO_AVOID_PATH_OR_VALUE_DISCLOSURE",
+            "sanitizedStack": [
+              {
+                "file": "verify_release_candidate_readonly.py",
+                "function": "main",
+                "line": 441
+              }
+            ]
+          },
+          "report": {
+            "file": "b1-28a-win32-x64-v1.json",
+            "bytes": 2011,
+            "sha256": "7ea773fa66eb57af10937254d5ec7588553fbb8cf0a9ed9f31c662904274d152"
+          },
+          "rawExecutionReceipt": {
+            "file": "b1-28a-win32-x64-v1.execution.json",
+            "bytes": 1828,
+            "sha256": "12a7688bb8298a8f221c3ea50ca1b8e236111fcb198f435f659e3aa77bceadf7"
+          },
+          "stdout": {
+            "file": "b1-28a-win32-x64-v1.stdout.log",
+            "bytes": 300,
+            "sha256": "fe69f25c48c0cc6729771dcf8b8a03bee60f047e4d7714b7dfcd62ab4004fd71"
+          },
+          "stderr": {
+            "file": "b1-28a-win32-x64-v1.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "rawReportPublished": false,
+          "rawReportRetainedLocally": true,
+          "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED"
+        }
+      ]
+    },
+    {
+      "attempt": "v2",
+      "toolVersion": "1.0.1",
+      "final": false,
+      "reason": "Windows completed with review exit3; Mac stopped at BROKEN_ZIP_SYMLINK because this reader added a trailing slash to a valid framework-file symlink. Reader resolver corrected with normalized relative paths, implicit directories and transitive chains; no package changed.",
+      "executions": [
+        {
+          "family": "28a",
+          "target": "darwin-arm64",
+          "exitCode": 2,
+          "tool": {
+            "file": "verify_release_candidate_readonly.py",
+            "sha256": "7c7a7f4dcb84473d2f81cbdbabe9cbffb9834d78834714fa2c9efe82f96909ea"
+          },
+          "startedUtc": "2026-12-13T12:59:07.482148+00:00",
+          "finishedUtc": "2026-12-13T13:00:48.846504+00:00",
+          "technicalGateStatus": "FAILED_OR_INCOMPLETE",
+          "verifierStatus": "DETERMINISTIC_GATE_FAILED",
+          "failure": {
+            "type": "GateError",
+            "code": "BROKEN_ZIP_SYMLINK",
+            "sanitizedStack": [
+              {
+                "file": "verify_release_candidate_readonly.py",
+                "function": "main",
+                "line": 487
+              },
+              {
+                "file": "verify_release_candidate_readonly.py",
+                "function": "zip_inventory",
+                "line": 308
+              },
+              {
+                "file": "verify_release_candidate_readonly.py",
+                "function": "require",
+                "line": 64
+              }
+            ]
+          },
+          "report": {
+            "file": "b1-28a-darwin-arm64-v2.json",
+            "bytes": 162552,
+            "sha256": "26272454c8596e27ef632c4ce0ef087cebe0a55535cac99ca4540bdff75820ed"
+          },
+          "rawExecutionReceipt": {
+            "file": "b1-28a-darwin-arm64-v2.execution.json",
+            "bytes": 1845,
+            "sha256": "1e6e940e2b648d60b4b72caaed77db3f37b4af49b5b33a049393389a79cfb1a8"
+          },
+          "stdout": {
+            "file": "b1-28a-darwin-arm64-v2.stdout.log",
+            "bytes": 303,
+            "sha256": "59d269b9cfeb2f3edb3cc06ab5cf282d90439d86eb8e0f46476339a77744ebf3"
+          },
+          "stderr": {
+            "file": "b1-28a-darwin-arm64-v2.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "rawReportPublished": false,
+          "rawReportRetainedLocally": true,
+          "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED",
+          "knownLocatorCount": 0
+        },
+        {
+          "family": "28a",
+          "target": "win32-x64",
+          "exitCode": 3,
+          "tool": {
+            "file": "verify_release_candidate_readonly.py",
+            "sha256": "7c7a7f4dcb84473d2f81cbdbabe9cbffb9834d78834714fa2c9efe82f96909ea"
+          },
+          "startedUtc": "2026-12-13T12:59:07.441467+00:00",
+          "finishedUtc": "2026-12-13T13:01:26.228015+00:00",
+          "technicalGateStatus": "PASS_ACTUAL_CONTAINER_SOURCE_IDENTITY_AND_KNOWN_LOCATOR_GATES",
+          "verifierStatus": "EVIDENCE_COMPLETE_WITH_REVIEW_ITEMS",
+          "failure": null,
+          "report": {
+            "file": "b1-28a-win32-x64-v2.json",
+            "bytes": 2548295,
+            "sha256": "e588ce7918f3f9162b369b83c1871d0e8068480d030f3e7e32c3b655923dbbeb"
+          },
+          "rawExecutionReceipt": {
+            "file": "b1-28a-win32-x64-v2.execution.json",
+            "bytes": 1831,
+            "sha256": "fcbe835cdf608d588b3778d27e84e9ed8ff3b3d4eed5289f1440266bb3de240a"
+          },
+          "stdout": {
+            "file": "b1-28a-win32-x64-v2.stdout.log",
+            "bytes": 351,
+            "sha256": "41a29559c769fc0d416f278a46fbe69b191300b68ade97950efb919c6a9420fa"
+          },
+          "stderr": {
+            "file": "b1-28a-win32-x64-v2.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "rawReportPublished": false,
+          "rawReportRetainedLocally": true,
+          "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED",
+          "knownLocatorCount": 0
+        }
+      ]
+    },
+    {
+      "attempt": "v3",
+      "toolVersion": "1.0.2",
+      "final": false,
+      "reason": "Six technical gates completed with exit3 and known-locator zero, then source received independent privacy-redaction, input-integrity and resource-bound fixes. Superseded by frozen 1.0.3 evidence, not used as final.",
+      "executions": [
+        {
+          "family": "28a",
+          "target": "darwin-arm64",
+          "exitCode": 3,
+          "tool": {
+            "file": "verify_release_candidate_readonly.py",
+            "sha256": "82f891adf79ae8506d0af57f35df02c13160a210e9fa4cec78055cce88b030b2"
+          },
+          "startedUtc": "2026-12-13T13:03:49.747245+00:00",
+          "finishedUtc": "2026-12-13T13:07:46.324361+00:00",
+          "technicalGateStatus": "PASS_ACTUAL_CONTAINER_SOURCE_IDENTITY_AND_KNOWN_LOCATOR_GATES",
+          "verifierStatus": "EVIDENCE_COMPLETE_WITH_REVIEW_ITEMS",
+          "failure": null,
+          "report": {
+            "file": "b1-28a-darwin-arm64-v3.json",
+            "bytes": 1600497,
+            "sha256": "d5953f2ca0177205a9e38f2a0d4abc9ef5a925487d8fb1627aab5dcb7963f761"
+          },
+          "rawExecutionReceipt": {
+            "file": "b1-28a-darwin-arm64-v3.execution.json",
+            "bytes": 1846,
+            "sha256": "a7e340606b25473104649a17e5758f2f6049b9cb4fb7caf91c01a7e03979e24a"
+          },
+          "stdout": {
+            "file": "b1-28a-darwin-arm64-v3.stdout.log",
+            "bytes": 354,
+            "sha256": "e388c686752144184725587db842885af435044beac4a900747093a72e51665f"
+          },
+          "stderr": {
+            "file": "b1-28a-darwin-arm64-v3.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "rawReportPublished": false,
+          "rawReportRetainedLocally": true,
+          "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED",
+          "knownLocatorCount": 0
+        },
+        {
+          "family": "28a",
+          "target": "darwin-x64",
+          "exitCode": 3,
+          "tool": {
+            "file": "verify_release_candidate_readonly.py",
+            "sha256": "82f891adf79ae8506d0af57f35df02c13160a210e9fa4cec78055cce88b030b2"
+          },
+          "startedUtc": "2026-12-13T13:03:49.798333+00:00",
+          "finishedUtc": "2026-12-13T13:07:51.434089+00:00",
+          "technicalGateStatus": "PASS_ACTUAL_CONTAINER_SOURCE_IDENTITY_AND_KNOWN_LOCATOR_GATES",
+          "verifierStatus": "EVIDENCE_COMPLETE_WITH_REVIEW_ITEMS",
+          "failure": null,
+          "report": {
+            "file": "b1-28a-darwin-x64-v3.json",
+            "bytes": 1604291,
+            "sha256": "226c23865942b1ba134abc47a8a450608d2dd568c7985edef42020c9bcac0fb4"
+          },
+          "rawExecutionReceipt": {
+            "file": "b1-28a-darwin-x64-v3.execution.json",
+            "bytes": 1836,
+            "sha256": "f47d0a8de82e82e73cc2b2180b7b781f84b6811b860d028d205f05741f5068f4"
+          },
+          "stdout": {
+            "file": "b1-28a-darwin-x64-v3.stdout.log",
+            "bytes": 352,
+            "sha256": "44c1ea4846ee150407e7acee92a91223315f2a07c43e87f526e344178f6a4ab7"
+          },
+          "stderr": {
+            "file": "b1-28a-darwin-x64-v3.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "rawReportPublished": false,
+          "rawReportRetainedLocally": true,
+          "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED",
+          "knownLocatorCount": 0
+        },
+        {
+          "family": "28a",
+          "target": "win32-x64",
+          "exitCode": 3,
+          "tool": {
+            "file": "verify_release_candidate_readonly.py",
+            "sha256": "82f891adf79ae8506d0af57f35df02c13160a210e9fa4cec78055cce88b030b2"
+          },
+          "startedUtc": "2026-12-13T13:03:49.795322+00:00",
+          "finishedUtc": "2026-12-13T13:08:42.430662+00:00",
+          "technicalGateStatus": "PASS_ACTUAL_CONTAINER_SOURCE_IDENTITY_AND_KNOWN_LOCATOR_GATES",
+          "verifierStatus": "EVIDENCE_COMPLETE_WITH_REVIEW_ITEMS",
+          "failure": null,
+          "report": {
+            "file": "b1-28a-win32-x64-v3.json",
+            "bytes": 2548295,
+            "sha256": "e4683157bb7021e3a14ce943aba7180ed503ca56514ba180f93d3c7a4788b5af"
+          },
+          "rawExecutionReceipt": {
+            "file": "b1-28a-win32-x64-v3.execution.json",
+            "bytes": 1831,
+            "sha256": "37bac057a8a9261b2842655cd716521c1c3f2f0bd0de193c82aa1ec86834fb5c"
+          },
+          "stdout": {
+            "file": "b1-28a-win32-x64-v3.stdout.log",
+            "bytes": 351,
+            "sha256": "c85e7f0fbe17722dc664a1c5496a79acb62798522257262294ebefd74e954bce"
+          },
+          "stderr": {
+            "file": "b1-28a-win32-x64-v3.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "rawReportPublished": false,
+          "rawReportRetainedLocally": true,
+          "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED",
+          "knownLocatorCount": 0
+        },
+        {
+          "family": "94b",
+          "target": "darwin-arm64",
+          "exitCode": 3,
+          "tool": {
+            "file": "verify_release_candidate_readonly.py",
+            "sha256": "82f891adf79ae8506d0af57f35df02c13160a210e9fa4cec78055cce88b030b2"
+          },
+          "startedUtc": "2026-12-13T13:03:49.877977+00:00",
+          "finishedUtc": "2026-12-13T13:07:46.357508+00:00",
+          "technicalGateStatus": "PASS_ACTUAL_CONTAINER_SOURCE_IDENTITY_AND_KNOWN_LOCATOR_GATES",
+          "verifierStatus": "EVIDENCE_COMPLETE_WITH_REVIEW_ITEMS",
+          "failure": null,
+          "report": {
+            "file": "b1-94b-darwin-arm64-v3.json",
+            "bytes": 1596074,
+            "sha256": "2043cb4be05782941ae19054af88cd1008071b95994cd94f9083bd34bff81a28"
+          },
+          "rawExecutionReceipt": {
+            "file": "b1-94b-darwin-arm64-v3.execution.json",
+            "bytes": 1846,
+            "sha256": "4e0435cf8897d29646b99e55b1f1b409d72d439d41ca4d8ed3b5751001728bb1"
+          },
+          "stdout": {
+            "file": "b1-94b-darwin-arm64-v3.stdout.log",
+            "bytes": 354,
+            "sha256": "4cb86ea9bbc9ff6432c9df14b676eaca41a6a4049dc4eb1c41c523122eb3eb29"
+          },
+          "stderr": {
+            "file": "b1-94b-darwin-arm64-v3.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "rawReportPublished": false,
+          "rawReportRetainedLocally": true,
+          "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED",
+          "knownLocatorCount": 0
+        },
+        {
+          "family": "94b",
+          "target": "darwin-x64",
+          "exitCode": 3,
+          "tool": {
+            "file": "verify_release_candidate_readonly.py",
+            "sha256": "82f891adf79ae8506d0af57f35df02c13160a210e9fa4cec78055cce88b030b2"
+          },
+          "startedUtc": "2026-12-13T13:03:49.758785+00:00",
+          "finishedUtc": "2026-12-13T13:07:52.001374+00:00",
+          "technicalGateStatus": "PASS_ACTUAL_CONTAINER_SOURCE_IDENTITY_AND_KNOWN_LOCATOR_GATES",
+          "verifierStatus": "EVIDENCE_COMPLETE_WITH_REVIEW_ITEMS",
+          "failure": null,
+          "report": {
+            "file": "b1-94b-darwin-x64-v3.json",
+            "bytes": 1599868,
+            "sha256": "31b927cb8d7b8f686f5324f7774a36d83f59402e1564e2a80f6d0ca9c4d42dc8"
+          },
+          "rawExecutionReceipt": {
+            "file": "b1-94b-darwin-x64-v3.execution.json",
+            "bytes": 1836,
+            "sha256": "48c9d9034ba0cf5710d9d58b869fd0e80fcca3adbd5f6095b3d38a702a3fe791"
+          },
+          "stdout": {
+            "file": "b1-94b-darwin-x64-v3.stdout.log",
+            "bytes": 352,
+            "sha256": "7b3f5d2170b26063c32bbb40501578ae8be86a7744225b3a49049c8f091fee05"
+          },
+          "stderr": {
+            "file": "b1-94b-darwin-x64-v3.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "rawReportPublished": false,
+          "rawReportRetainedLocally": true,
+          "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED",
+          "knownLocatorCount": 0
+        },
+        {
+          "family": "94b",
+          "target": "win32-x64",
+          "exitCode": 3,
+          "tool": {
+            "file": "verify_release_candidate_readonly.py",
+            "sha256": "82f891adf79ae8506d0af57f35df02c13160a210e9fa4cec78055cce88b030b2"
+          },
+          "startedUtc": "2026-12-13T13:03:49.882965+00:00",
+          "finishedUtc": "2026-12-13T13:08:42.064979+00:00",
+          "technicalGateStatus": "PASS_ACTUAL_CONTAINER_SOURCE_IDENTITY_AND_KNOWN_LOCATOR_GATES",
+          "verifierStatus": "EVIDENCE_COMPLETE_WITH_REVIEW_ITEMS",
+          "failure": null,
+          "report": {
+            "file": "b1-94b-win32-x64-v3.json",
+            "bytes": 2543871,
+            "sha256": "154b2aec519b4e43f719c8180019e91d37b1d063e04eb8cbd32fb795bce98b11"
+          },
+          "rawExecutionReceipt": {
+            "file": "b1-94b-win32-x64-v3.execution.json",
+            "bytes": 1831,
+            "sha256": "8f03c18772011a70b8e3b0ab777fd25d0709dcec6af686b0ab8b5de20984c3d3"
+          },
+          "stdout": {
+            "file": "b1-94b-win32-x64-v3.stdout.log",
+            "bytes": 351,
+            "sha256": "d9d059c694782c557c8ffcad9a6190b0eb910398ced7d702ff6351e078ca5aa8"
+          },
+          "stderr": {
+            "file": "b1-94b-win32-x64-v3.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "rawReportPublished": false,
+          "rawReportRetainedLocally": true,
+          "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED",
+          "knownLocatorCount": 0
+        }
+      ]
+    },
+    {
+      "attempt": "final",
+      "toolVersion": "1.0.3",
+      "final": true,
+      "reason": "Frozen source SHA6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522 used for six complete actual executions. Exit3 retains classified review findings/opaque limitations; external supervisor byte access remains blocked.",
+      "executions": [
+        {
+          "family": "28a",
+          "target": "darwin-arm64",
+          "exitCode": 3,
+          "tool": {
+            "file": "verify_release_candidate_readonly.py",
+            "sha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522"
+          },
+          "startedUtc": "2026-12-13T13:20:42.678595+00:00",
+          "finishedUtc": "2026-12-13T13:23:09.840326+00:00",
+          "technicalGateStatus": "PASS_ACTUAL_CONTAINER_SOURCE_IDENTITY_AND_KNOWN_LOCATOR_GATES",
+          "verifierStatus": "EVIDENCE_COMPLETE_WITH_REVIEW_ITEMS",
+          "failure": null,
+          "report": {
+            "file": "b1-28a-darwin-arm64-final.json",
+            "bytes": 1625343,
+            "sha256": "066ed12afef71350a54bb3615e408451e7bb26ea35a2133213f907d493debfe7"
+          },
+          "rawExecutionReceipt": {
+            "file": "b1-28a-darwin-arm64-final.execution.json",
+            "bytes": 1858,
+            "sha256": "ae8912e78b99559a3541791c7156f403261abb27cd7e2f240a45af82e350fb6e"
+          },
+          "stdout": {
+            "file": "b1-28a-darwin-arm64-final.stdout.log",
+            "bytes": 357,
+            "sha256": "007b8f047f50c8c149d5e3253c9b642a0d921361066505f71c47b4cc786032c4"
+          },
+          "stderr": {
+            "file": "b1-28a-darwin-arm64-final.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "rawReportPublished": true,
+          "rawReportRetainedLocally": true,
+          "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED",
+          "knownLocatorCount": 0
+        },
+        {
+          "family": "28a",
+          "target": "darwin-x64",
+          "exitCode": 3,
+          "tool": {
+            "file": "verify_release_candidate_readonly.py",
+            "sha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522"
+          },
+          "startedUtc": "2026-12-13T13:20:42.695652+00:00",
+          "finishedUtc": "2026-12-13T13:23:13.690361+00:00",
+          "technicalGateStatus": "PASS_ACTUAL_CONTAINER_SOURCE_IDENTITY_AND_KNOWN_LOCATOR_GATES",
+          "verifierStatus": "EVIDENCE_COMPLETE_WITH_REVIEW_ITEMS",
+          "failure": null,
+          "report": {
+            "file": "b1-28a-darwin-x64-final.json",
+            "bytes": 1629087,
+            "sha256": "60082923379d8853901017df6642f359b30839a802b4a04a631670cdb38130c8"
+          },
+          "rawExecutionReceipt": {
+            "file": "b1-28a-darwin-x64-final.execution.json",
+            "bytes": 1848,
+            "sha256": "383508b41938f721e706399f7e2eccbee0a3defd2ab3fa1d2443863fef9e49b6"
+          },
+          "stdout": {
+            "file": "b1-28a-darwin-x64-final.stdout.log",
+            "bytes": 355,
+            "sha256": "5ff891733b8ac446d9617d10da49d50af1a02724ac985c3a382e00110c8764e7"
+          },
+          "stderr": {
+            "file": "b1-28a-darwin-x64-final.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "rawReportPublished": true,
+          "rawReportRetainedLocally": true,
+          "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED",
+          "knownLocatorCount": 0
+        },
+        {
+          "family": "28a",
+          "target": "win32-x64",
+          "exitCode": 3,
+          "tool": {
+            "file": "verify_release_candidate_readonly.py",
+            "sha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522"
+          },
+          "startedUtc": "2026-12-13T13:20:42.750179+00:00",
+          "finishedUtc": "2026-12-13T13:23:40.003282+00:00",
+          "technicalGateStatus": "PASS_ACTUAL_CONTAINER_SOURCE_IDENTITY_AND_KNOWN_LOCATOR_GATES",
+          "verifierStatus": "EVIDENCE_COMPLETE_WITH_REVIEW_ITEMS",
+          "failure": null,
+          "report": {
+            "file": "b1-28a-win32-x64-final.json",
+            "bytes": 2553659,
+            "sha256": "73d04cf44e3415f960c20e477504e99c7b18092b8e2c918ec8bc0ccf49cc60e9"
+          },
+          "rawExecutionReceipt": {
+            "file": "b1-28a-win32-x64-final.execution.json",
+            "bytes": 1843,
+            "sha256": "9dc5a055e670ee1e8dc3530ed07868f8c2fb7e516ff012c8638bcbf290b50b85"
+          },
+          "stdout": {
+            "file": "b1-28a-win32-x64-final.stdout.log",
+            "bytes": 354,
+            "sha256": "cdcad20e5eb7c9fa3c087a7a1b739d99df63cc12c9d22016a025e8274d2ecd1c"
+          },
+          "stderr": {
+            "file": "b1-28a-win32-x64-final.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "rawReportPublished": true,
+          "rawReportRetainedLocally": true,
+          "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED",
+          "knownLocatorCount": 0
+        },
+        {
+          "family": "94b",
+          "target": "darwin-arm64",
+          "exitCode": 3,
+          "tool": {
+            "file": "verify_release_candidate_readonly.py",
+            "sha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522"
+          },
+          "startedUtc": "2026-12-13T13:20:42.712652+00:00",
+          "finishedUtc": "2026-12-13T13:23:11.292975+00:00",
+          "technicalGateStatus": "PASS_ACTUAL_CONTAINER_SOURCE_IDENTITY_AND_KNOWN_LOCATOR_GATES",
+          "verifierStatus": "EVIDENCE_COMPLETE_WITH_REVIEW_ITEMS",
+          "failure": null,
+          "report": {
+            "file": "b1-94b-darwin-arm64-final.json",
+            "bytes": 1620920,
+            "sha256": "ef34c1b76f9c824f73b1a81ae17916324def1aa44392976ca74336860ae354c3"
+          },
+          "rawExecutionReceipt": {
+            "file": "b1-94b-darwin-arm64-final.execution.json",
+            "bytes": 1858,
+            "sha256": "d4f33df05b5c2aab631bafe514a8409015254e436399f242793a2470608d2869"
+          },
+          "stdout": {
+            "file": "b1-94b-darwin-arm64-final.stdout.log",
+            "bytes": 357,
+            "sha256": "89089d4f7787a331c254018e3c7f2df1e75ef98847ae7c0e545d23d0750f830f"
+          },
+          "stderr": {
+            "file": "b1-94b-darwin-arm64-final.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "rawReportPublished": true,
+          "rawReportRetainedLocally": true,
+          "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED",
+          "knownLocatorCount": 0
+        },
+        {
+          "family": "94b",
+          "target": "darwin-x64",
+          "exitCode": 3,
+          "tool": {
+            "file": "verify_release_candidate_readonly.py",
+            "sha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522"
+          },
+          "startedUtc": "2026-12-13T13:20:42.750179+00:00",
+          "finishedUtc": "2026-12-13T13:23:13.280298+00:00",
+          "technicalGateStatus": "PASS_ACTUAL_CONTAINER_SOURCE_IDENTITY_AND_KNOWN_LOCATOR_GATES",
+          "verifierStatus": "EVIDENCE_COMPLETE_WITH_REVIEW_ITEMS",
+          "failure": null,
+          "report": {
+            "file": "b1-94b-darwin-x64-final.json",
+            "bytes": 1624664,
+            "sha256": "2d43e24e6bc6446d975822626f3453c176558b77c34e6d5db19c28f61e94518d"
+          },
+          "rawExecutionReceipt": {
+            "file": "b1-94b-darwin-x64-final.execution.json",
+            "bytes": 1848,
+            "sha256": "643aaf4e5b5cb868c78038c9851e8bc617c3be6b035f7347849a26e75d99ef63"
+          },
+          "stdout": {
+            "file": "b1-94b-darwin-x64-final.stdout.log",
+            "bytes": 355,
+            "sha256": "2c4abfb5368ff90495003edea9e286e1557065b8537fc455246bf189c4e8a0d8"
+          },
+          "stderr": {
+            "file": "b1-94b-darwin-x64-final.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "rawReportPublished": true,
+          "rawReportRetainedLocally": true,
+          "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED",
+          "knownLocatorCount": 0
+        },
+        {
+          "family": "94b",
+          "target": "win32-x64",
+          "exitCode": 3,
+          "tool": {
+            "file": "verify_release_candidate_readonly.py",
+            "sha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522"
+          },
+          "startedUtc": "2026-12-13T13:20:42.679594+00:00",
+          "finishedUtc": "2026-12-13T13:23:41.072369+00:00",
+          "technicalGateStatus": "PASS_ACTUAL_CONTAINER_SOURCE_IDENTITY_AND_KNOWN_LOCATOR_GATES",
+          "verifierStatus": "EVIDENCE_COMPLETE_WITH_REVIEW_ITEMS",
+          "failure": null,
+          "report": {
+            "file": "b1-94b-win32-x64-final.json",
+            "bytes": 2549237,
+            "sha256": "d9497f2f0e451e10bb2f85aa432d69df07da277cda9d7fac499e020dc177b95e"
+          },
+          "rawExecutionReceipt": {
+            "file": "b1-94b-win32-x64-final.execution.json",
+            "bytes": 1843,
+            "sha256": "ca871b6cd21f7b9cc9668b466038d0166b8e2dafa45ef98c039b1dfcb617c397"
+          },
+          "stdout": {
+            "file": "b1-94b-win32-x64-final.stdout.log",
+            "bytes": 354,
+            "sha256": "a94ac2d3bc0c0756d4b62d56fae779a1d90b21176fdd55402d5452c59c560bef"
+          },
+          "stderr": {
+            "file": "b1-94b-win32-x64-final.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "rawReportPublished": true,
+          "rawReportRetainedLocally": true,
+          "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED",
+          "knownLocatorCount": 0
+        }
+      ]
+    }
+  ],
+  "fixtureHistory": "Final 20 fixtures include the earlier parser/security cases plus peer-requested closures. Earlier 9/11-case tool transcripts were not separately retained as original raw log files. No such log is invented. The final20 original raw log and earlier14 log remain local only; the original final20 JSON execution receipt and its raw-log SHA are published. Local agent and peer read the final20 log; external supervisor raw-log access is not claimed.",
+  "scope": "Prototype raw reports/source versions are retained locally. Original execution JSON receipts and stdout/stderr byte lengths/SHA are published; all raw stdout/stderr and fixture logs remain LOCAL_ONLY_NOT_PUBLISHED. Only frozen final six complete redacted reports are sharded for final review. No log content is renamed or encoded for publication.",
+  "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED",
+  "rawLogsPublicationStatus": "LOCAL_ONLY_NOT_PUBLISHED"
+}

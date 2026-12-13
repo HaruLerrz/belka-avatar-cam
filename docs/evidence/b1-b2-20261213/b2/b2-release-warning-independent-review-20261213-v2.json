@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "kind": "READ_ONLY_INDEPENDENT_B2_WARNING_PROPOSAL_CLOSURE_REVIEW",
+  "recordedUtc": "2026-12-13T13:17:22.111565+00:00",
+  "proposal": {
+    "file": "b2-release-warning-proposal-20261213-v2.json",
+    "bytes": 16849,
+    "sha256": "2f98ac0082ac1a4b2c2385d687758780f1403594483efc31677b4db03746ab3c"
+  },
+  "status": "PASS_WITH_SCOPE_NO_BLOCKING_FINDINGS",
+  "priorReview": {
+    "file": "b2-release-warning-independent-review-20261213-v1.json",
+    "sha256": "c8880150728743168b49b0dec754c4749afdba2ac13fce258f3cdfcd3faa24d7"
+  },
+  "mechanicalChecks": [
+    {
+      "releaseId": 477626135,
+      "beforeAndAfterPayloadFilesShaUnchanged": true,
+      "prefixShaUnchanged": true,
+      "fourteenProtectedAssets": true
+    },
+    {
+      "releaseId": 474699740,
+      "beforeAndAfterPayloadFilesShaUnchanged": true,
+      "prefixShaUnchanged": true,
+      "fourteenProtectedAssets": true
+    }
+  ],
+  "resolved": [
+    "Two PATCH requests explicitly non-atomic; no all-or-none guarantee.",
+    "First-success/second-failure and transport timeout require GET reconciliation, partial/unknown outcomes and no blind prefix/PATCH retry.",
+    "Conditional compensation preserves original/planned/third/unknown distinctions and records rollback failure or unknown status.",
+    "Unrelated body drift blocks overwrite; the existing protected tag/assets preflight/postflight and stop-on-drift rules remain applicable.",
+    "Authorized write channel remains a prerequisite; no connector-PATCH or local-gh capability is falsely claimed, no credential or foreground route was probed.",
+    "Current default-branch workflow trigger inspection is a future execution preflight; no CI dispatch included."
+  ],
+  "reviewLimits": [
+    "This is proposal and preserved-payload consistency review, not execution of PATCH or a claim of atomic concurrency protection.",
+    "Fresh GET guards must be repeated at execution, including applicable protected metadata checks before conditional compensation; do not treat this review as permission to act.",
+    "Text rollback cannot recall prior reads/caches or remove historical Git objects."
+  ],
+  "boundaries": {
+    "proposalEdited": false,
+    "releaseOrAssetOrTagModified": false,
+    "productExecuted": false,
+    "testsOrPackageAuditRerun": false,
+    "privateValuesEmitted": false
+  }
+}

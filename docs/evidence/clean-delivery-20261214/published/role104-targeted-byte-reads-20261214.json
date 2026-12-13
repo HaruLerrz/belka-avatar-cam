@@ -1,0 +1,1186 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROLE104_TARGETED_FRESH_COMPLETE_MEMBER_AND_CONTEXT_READS",
+  "occurrences": 104,
+  "uniqueContexts": 42,
+  "uniqueMembers": 6,
+  "objects": [
+    {
+      "objectAlias": "ROLE104_OBJECT_01",
+      "representativeFamily": "28a",
+      "target": "darwin-arm64",
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+      "memberBytes": 207706160,
+      "memberSha256": "1cf972ae8b43e969a060d9d94077a4045b32f100a2d9ff4ef20a92726eee0c4c",
+      "fullMemberCrcAndShaFreshlyRead": true,
+      "candidateShaBasis": "2cb6dece09339eb9d77e696e4e86dea2a0ec2645d43553286301e643fc989656",
+      "newDeltaReportSha256": "ba8701fb2d978b99439c468acbca5d655c723076a98d37822db120eb86013a20",
+      "contexts": [
+        {
+          "alias": "ROLE104_01_CONTEXT_01",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 161816300,
+          "contextByteOffset": 161816236,
+          "contextBytes": 184,
+          "contextSha256": "0112e8c0d680f4218e66368afa2ef1cf58e6828372fb4e961e21b7f2ab2ab626",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-arm64",
+              "findingIndex": 13
+            },
+            {
+              "family": "94b",
+              "target": "darwin-arm64",
+              "findingIndex": 13
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_01_CONTEXT_02",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 163091025,
+          "contextByteOffset": 163090961,
+          "contextBytes": 147,
+          "contextSha256": "e9a8d7e40c8f7726b98a68c9062f94518d66e389696229354e58315e3d2337a8",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-arm64",
+              "findingIndex": 27
+            },
+            {
+              "family": "94b",
+              "target": "darwin-arm64",
+              "findingIndex": 27
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_01_CONTEXT_03",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 163091059,
+          "contextByteOffset": 163090995,
+          "contextBytes": 145,
+          "contextSha256": "d303754d604aec4f1db7a06213261dc73a1f42a397269b584550d7c051b2b7bc",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-arm64",
+              "findingIndex": 28
+            },
+            {
+              "family": "94b",
+              "target": "darwin-arm64",
+              "findingIndex": 28
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_01_CONTEXT_04",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 163091088,
+          "contextByteOffset": 163091024,
+          "contextBytes": 142,
+          "contextSha256": "812b8c05a3abe5b111deda72c667487f4af8be4951f67ea7b2abfe77c21eeb8c",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-arm64",
+              "findingIndex": 29
+            },
+            {
+              "family": "94b",
+              "target": "darwin-arm64",
+              "findingIndex": 29
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_01_CONTEXT_05",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 182684619,
+          "contextByteOffset": 182684555,
+          "contextBytes": 145,
+          "contextSha256": "d03ca7e4d13c6a58d8f62351e2ee1fc3729159157ce3d39c8843146564271901",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-arm64",
+              "findingIndex": 30
+            },
+            {
+              "family": "94b",
+              "target": "darwin-arm64",
+              "findingIndex": 30
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_01_CONTEXT_06",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 186797739,
+          "contextByteOffset": 186797675,
+          "contextBytes": 150,
+          "contextSha256": "f4c1b2771b208588b5e5779b6af6c597884aa88c260438da222fda64a871a2f2",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-arm64",
+              "findingIndex": 31
+            },
+            {
+              "family": "94b",
+              "target": "darwin-arm64",
+              "findingIndex": 31
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_01_CONTEXT_07",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 186947155,
+          "contextByteOffset": 186947091,
+          "contextBytes": 150,
+          "contextSha256": "e702d1c32975d17d1b68502b0e0a4020a3ea2e0babf07eb047834f161dffbf8c",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-arm64",
+              "findingIndex": 32
+            },
+            {
+              "family": "94b",
+              "target": "darwin-arm64",
+              "findingIndex": 32
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_01_CONTEXT_08",
+          "rule": "personal-home-path-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 189088481,
+          "contextByteOffset": 189088417,
+          "contextBytes": 142,
+          "contextSha256": "dd430723a012b96aae8d32b42dd4a04ffd61c157b544be1782065da117b68b00",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-arm64",
+              "findingIndex": 33
+            },
+            {
+              "family": "94b",
+              "target": "darwin-arm64",
+              "findingIndex": 33
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_01_CONTEXT_09",
+          "rule": "personal-home-path-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 193051538,
+          "contextByteOffset": 193051474,
+          "contextBytes": 220,
+          "contextSha256": "a371042e9eb724bbc30e2351b6b38066675d88f1ec98e49305fc91b7258f3823",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-arm64",
+              "findingIndex": 34
+            },
+            {
+              "family": "94b",
+              "target": "darwin-arm64",
+              "findingIndex": 34
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_01_CONTEXT_10",
+          "rule": "personal-home-path-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 193051889,
+          "contextByteOffset": 193051825,
+          "contextBytes": 220,
+          "contextSha256": "148411d41d6defdbeaf4c3f715901a03ac9e92065cbb3c8db0484b92820c8f49",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-arm64",
+              "findingIndex": 35
+            },
+            {
+              "family": "94b",
+              "target": "darwin-arm64",
+              "findingIndex": 35
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_01_CONTEXT_11",
+          "rule": "personal-home-path-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 193052194,
+          "contextByteOffset": 193052130,
+          "contextBytes": 220,
+          "contextSha256": "25a67621abbabd5954897e19b549a67de4e5769eb31067e98315e8ba92869576",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-arm64",
+              "findingIndex": 36
+            },
+            {
+              "family": "94b",
+              "target": "darwin-arm64",
+              "findingIndex": 36
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_01_CONTEXT_12",
+          "rule": "personal-home-path-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 193055103,
+          "contextByteOffset": 193055039,
+          "contextBytes": 220,
+          "contextSha256": "1481e0679f35379d37c2d7be0f3855d83c74301c85f62d96fe9decf82b959a0a",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-arm64",
+              "findingIndex": 37
+            },
+            {
+              "family": "94b",
+              "target": "darwin-arm64",
+              "findingIndex": 37
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "objectAlias": "ROLE104_OBJECT_02",
+      "representativeFamily": "28a",
+      "target": "darwin-arm64",
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_internal.wasm",
+      "memberBytes": 9574032,
+      "memberSha256": "f00ec4731faa23b3e714d00e88d4d10e2df5c0a427d3a2b4ae6e3526fdd14ef7",
+      "fullMemberCrcAndShaFreshlyRead": true,
+      "candidateShaBasis": "2cb6dece09339eb9d77e696e4e86dea2a0ec2645d43553286301e643fc989656",
+      "newDeltaReportSha256": "ba8701fb2d978b99439c468acbca5d655c723076a98d37822db120eb86013a20",
+      "contexts": [
+        {
+          "alias": "ROLE104_02_CONTEXT_01",
+          "rule": "personal-home-path-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 8768256,
+          "contextByteOffset": 8768192,
+          "contextBytes": 175,
+          "contextSha256": "bf2d6c58e40cf2a7dcda1e527ea2f1b8aba2adbbaba0a4818f7cda9efaa9afc7",
+          "contextReverified": true,
+          "oldOccurrenceCount": 6,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-arm64",
+              "findingIndex": 174
+            },
+            {
+              "family": "28a",
+              "target": "darwin-x64",
+              "findingIndex": 179
+            },
+            {
+              "family": "28a",
+              "target": "win32-x64",
+              "findingIndex": 185
+            },
+            {
+              "family": "94b",
+              "target": "darwin-arm64",
+              "findingIndex": 174
+            },
+            {
+              "family": "94b",
+              "target": "darwin-x64",
+              "findingIndex": 179
+            },
+            {
+              "family": "94b",
+              "target": "win32-x64",
+              "findingIndex": 185
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_02_CONTEXT_02",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 9453260,
+          "contextByteOffset": 9453196,
+          "contextBytes": 158,
+          "contextSha256": "f2cb0185fc100113adcf4100c075c92ae7d6f58edf2938e20662f54e9c00c7e1",
+          "contextReverified": true,
+          "oldOccurrenceCount": 6,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-arm64",
+              "findingIndex": 175
+            },
+            {
+              "family": "28a",
+              "target": "darwin-x64",
+              "findingIndex": 180
+            },
+            {
+              "family": "28a",
+              "target": "win32-x64",
+              "findingIndex": 186
+            },
+            {
+              "family": "94b",
+              "target": "darwin-arm64",
+              "findingIndex": 175
+            },
+            {
+              "family": "94b",
+              "target": "darwin-x64",
+              "findingIndex": 180
+            },
+            {
+              "family": "94b",
+              "target": "win32-x64",
+              "findingIndex": 186
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "objectAlias": "ROLE104_OBJECT_03",
+      "representativeFamily": "28a",
+      "target": "darwin-arm64",
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_nosimd_internal.wasm",
+      "memberBytes": 9448638,
+      "memberSha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4",
+      "fullMemberCrcAndShaFreshlyRead": true,
+      "candidateShaBasis": "2cb6dece09339eb9d77e696e4e86dea2a0ec2645d43553286301e643fc989656",
+      "newDeltaReportSha256": "ba8701fb2d978b99439c468acbca5d655c723076a98d37822db120eb86013a20",
+      "contexts": [
+        {
+          "alias": "ROLE104_03_CONTEXT_01",
+          "rule": "personal-home-path-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 8642775,
+          "contextByteOffset": 8642711,
+          "contextBytes": 175,
+          "contextSha256": "bf2d6c58e40cf2a7dcda1e527ea2f1b8aba2adbbaba0a4818f7cda9efaa9afc7",
+          "contextReverified": true,
+          "oldOccurrenceCount": 6,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-arm64",
+              "findingIndex": 180
+            },
+            {
+              "family": "28a",
+              "target": "darwin-x64",
+              "findingIndex": 185
+            },
+            {
+              "family": "28a",
+              "target": "win32-x64",
+              "findingIndex": 191
+            },
+            {
+              "family": "94b",
+              "target": "darwin-arm64",
+              "findingIndex": 180
+            },
+            {
+              "family": "94b",
+              "target": "darwin-x64",
+              "findingIndex": 185
+            },
+            {
+              "family": "94b",
+              "target": "win32-x64",
+              "findingIndex": 191
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_03_CONTEXT_02",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 9327866,
+          "contextByteOffset": 9327802,
+          "contextBytes": 158,
+          "contextSha256": "f2cb0185fc100113adcf4100c075c92ae7d6f58edf2938e20662f54e9c00c7e1",
+          "contextReverified": true,
+          "oldOccurrenceCount": 6,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-arm64",
+              "findingIndex": 181
+            },
+            {
+              "family": "28a",
+              "target": "darwin-x64",
+              "findingIndex": 186
+            },
+            {
+              "family": "28a",
+              "target": "win32-x64",
+              "findingIndex": 192
+            },
+            {
+              "family": "94b",
+              "target": "darwin-arm64",
+              "findingIndex": 181
+            },
+            {
+              "family": "94b",
+              "target": "darwin-x64",
+              "findingIndex": 186
+            },
+            {
+              "family": "94b",
+              "target": "win32-x64",
+              "findingIndex": 192
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "objectAlias": "ROLE104_OBJECT_04",
+      "representativeFamily": "28a",
+      "target": "darwin-arm64",
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/runtime-bootstrap/assets/source/readme.md",
+      "memberBytes": 21614,
+      "memberSha256": "ba9144f3a57c4acdeae3e51cdaf379b41c32ffe27ec7ff4b279265995ad01878",
+      "fullMemberCrcAndShaFreshlyRead": true,
+      "candidateShaBasis": "2cb6dece09339eb9d77e696e4e86dea2a0ec2645d43553286301e643fc989656",
+      "newDeltaReportSha256": "ba8701fb2d978b99439c468acbca5d655c723076a98d37822db120eb86013a20",
+      "contexts": [
+        {
+          "alias": "ROLE104_04_CONTEXT_01",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 20882,
+          "contextByteOffset": 20818,
+          "contextBytes": 152,
+          "contextSha256": "fa9a346b902b0b4aee468c18088234ab0060f2a403ff64e69c1a3a2119c33e2f",
+          "contextReverified": true,
+          "oldOccurrenceCount": 6,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-arm64",
+              "findingIndex": 184
+            },
+            {
+              "family": "28a",
+              "target": "darwin-x64",
+              "findingIndex": 189
+            },
+            {
+              "family": "28a",
+              "target": "win32-x64",
+              "findingIndex": 1638
+            },
+            {
+              "family": "94b",
+              "target": "darwin-arm64",
+              "findingIndex": 184
+            },
+            {
+              "family": "94b",
+              "target": "darwin-x64",
+              "findingIndex": 189
+            },
+            {
+              "family": "94b",
+              "target": "win32-x64",
+              "findingIndex": 1638
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "objectAlias": "ROLE104_OBJECT_05",
+      "representativeFamily": "28a",
+      "target": "darwin-x64",
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+      "memberBytes": 224052600,
+      "memberSha256": "ceba29fd5d66b882298a55df1f331860e2f55e169e4258276791b25fbdc7807c",
+      "fullMemberCrcAndShaFreshlyRead": true,
+      "candidateShaBasis": "79f06565d719e56a2ab0afaf28b41bb720a3d0c2cbbb811f4398de3145bda4da",
+      "newDeltaReportSha256": "de1770fe829be7d18962a45bdaab340a21a976e8ba189d810feedadb08457c13",
+      "contexts": [
+        {
+          "alias": "ROLE104_05_CONTEXT_01",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 178613260,
+          "contextByteOffset": 178613196,
+          "contextBytes": 184,
+          "contextSha256": "0112e8c0d680f4218e66368afa2ef1cf58e6828372fb4e961e21b7f2ab2ab626",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-x64",
+              "findingIndex": 142
+            },
+            {
+              "family": "94b",
+              "target": "darwin-x64",
+              "findingIndex": 142
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_05_CONTEXT_02",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 179928978,
+          "contextByteOffset": 179928914,
+          "contextBytes": 147,
+          "contextSha256": "e9a8d7e40c8f7726b98a68c9062f94518d66e389696229354e58315e3d2337a8",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-x64",
+              "findingIndex": 156
+            },
+            {
+              "family": "94b",
+              "target": "darwin-x64",
+              "findingIndex": 156
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_05_CONTEXT_03",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 179929012,
+          "contextByteOffset": 179928948,
+          "contextBytes": 145,
+          "contextSha256": "d303754d604aec4f1db7a06213261dc73a1f42a397269b584550d7c051b2b7bc",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-x64",
+              "findingIndex": 157
+            },
+            {
+              "family": "94b",
+              "target": "darwin-x64",
+              "findingIndex": 157
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_05_CONTEXT_04",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 179929041,
+          "contextByteOffset": 179928977,
+          "contextBytes": 142,
+          "contextSha256": "812b8c05a3abe5b111deda72c667487f4af8be4951f67ea7b2abfe77c21eeb8c",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-x64",
+              "findingIndex": 158
+            },
+            {
+              "family": "94b",
+              "target": "darwin-x64",
+              "findingIndex": 158
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_05_CONTEXT_05",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 199464783,
+          "contextByteOffset": 199464719,
+          "contextBytes": 145,
+          "contextSha256": "d03ca7e4d13c6a58d8f62351e2ee1fc3729159157ce3d39c8843146564271901",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-x64",
+              "findingIndex": 159
+            },
+            {
+              "family": "94b",
+              "target": "darwin-x64",
+              "findingIndex": 159
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_05_CONTEXT_06",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 203577903,
+          "contextByteOffset": 203577839,
+          "contextBytes": 150,
+          "contextSha256": "f4c1b2771b208588b5e5779b6af6c597884aa88c260438da222fda64a871a2f2",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-x64",
+              "findingIndex": 160
+            },
+            {
+              "family": "94b",
+              "target": "darwin-x64",
+              "findingIndex": 160
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_05_CONTEXT_07",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 203727319,
+          "contextByteOffset": 203727255,
+          "contextBytes": 150,
+          "contextSha256": "e702d1c32975d17d1b68502b0e0a4020a3ea2e0babf07eb047834f161dffbf8c",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-x64",
+              "findingIndex": 161
+            },
+            {
+              "family": "94b",
+              "target": "darwin-x64",
+              "findingIndex": 161
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_05_CONTEXT_08",
+          "rule": "personal-home-path-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 205851107,
+          "contextByteOffset": 205851043,
+          "contextBytes": 142,
+          "contextSha256": "dd430723a012b96aae8d32b42dd4a04ffd61c157b544be1782065da117b68b00",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-x64",
+              "findingIndex": 162
+            },
+            {
+              "family": "94b",
+              "target": "darwin-x64",
+              "findingIndex": 162
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_05_CONTEXT_09",
+          "rule": "personal-home-path-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 209677094,
+          "contextByteOffset": 209677030,
+          "contextBytes": 220,
+          "contextSha256": "a371042e9eb724bbc30e2351b6b38066675d88f1ec98e49305fc91b7258f3823",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-x64",
+              "findingIndex": 163
+            },
+            {
+              "family": "94b",
+              "target": "darwin-x64",
+              "findingIndex": 163
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_05_CONTEXT_10",
+          "rule": "personal-home-path-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 209677445,
+          "contextByteOffset": 209677381,
+          "contextBytes": 220,
+          "contextSha256": "148411d41d6defdbeaf4c3f715901a03ac9e92065cbb3c8db0484b92820c8f49",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-x64",
+              "findingIndex": 164
+            },
+            {
+              "family": "94b",
+              "target": "darwin-x64",
+              "findingIndex": 164
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_05_CONTEXT_11",
+          "rule": "personal-home-path-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 209677750,
+          "contextByteOffset": 209677686,
+          "contextBytes": 220,
+          "contextSha256": "25a67621abbabd5954897e19b549a67de4e5769eb31067e98315e8ba92869576",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-x64",
+              "findingIndex": 165
+            },
+            {
+              "family": "94b",
+              "target": "darwin-x64",
+              "findingIndex": 165
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_05_CONTEXT_12",
+          "rule": "personal-home-path-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 209680659,
+          "contextByteOffset": 209680595,
+          "contextBytes": 220,
+          "contextSha256": "1481e0679f35379d37c2d7be0f3855d83c74301c85f62d96fe9decf82b959a0a",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "darwin-x64",
+              "findingIndex": 166
+            },
+            {
+              "family": "94b",
+              "target": "darwin-x64",
+              "findingIndex": 166
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "objectAlias": "ROLE104_OBJECT_06",
+      "representativeFamily": "28a",
+      "target": "win32-x64",
+      "relativePath": "Belka Avatar Cam-win32-x64/Belka Avatar Cam.exe",
+      "memberBytes": 250806784,
+      "memberSha256": "31ad458e4d8d04164652574f4cbf9cf05e3e661975110e58585bbdcd1b035f32",
+      "fullMemberCrcAndShaFreshlyRead": true,
+      "candidateShaBasis": "3c19152a079b8c418d159acff4ada6cc813392586545ccb7b423bd1545bf1250",
+      "newDeltaReportSha256": "f5b345fde35829b023cf54945e8c83fcb11400415a0440d5e88f6c198b939b94",
+      "contexts": [
+        {
+          "alias": "ROLE104_06_CONTEXT_01",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 208768661,
+          "contextByteOffset": 208768597,
+          "contextBytes": 145,
+          "contextSha256": "1f4a307835410449e931dc4de6e4b87e531f34e4a54158912757cd73ff6c12ac",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "win32-x64",
+              "findingIndex": 153
+            },
+            {
+              "family": "94b",
+              "target": "win32-x64",
+              "findingIndex": 153
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_06_CONTEXT_02",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 212944256,
+          "contextByteOffset": 212944192,
+          "contextBytes": 150,
+          "contextSha256": "04a8453b4e2f93fa586a6282a58f4f8060e072bc6bb18c6593a084bb2857c966",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "win32-x64",
+              "findingIndex": 154
+            },
+            {
+              "family": "94b",
+              "target": "win32-x64",
+              "findingIndex": 154
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_06_CONTEXT_03",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 213093707,
+          "contextByteOffset": 213093643,
+          "contextBytes": 150,
+          "contextSha256": "e702d1c32975d17d1b68502b0e0a4020a3ea2e0babf07eb047834f161dffbf8c",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "win32-x64",
+              "findingIndex": 155
+            },
+            {
+              "family": "94b",
+              "target": "win32-x64",
+              "findingIndex": 155
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_06_CONTEXT_04",
+          "rule": "personal-home-path-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 215819965,
+          "contextByteOffset": 215819901,
+          "contextBytes": 142,
+          "contextSha256": "b781985d8fdf7825d3f7a43a0392532e5f8001a918a798f6bece214f8d711480",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "win32-x64",
+              "findingIndex": 156
+            },
+            {
+              "family": "94b",
+              "target": "win32-x64",
+              "findingIndex": 156
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_06_CONTEXT_05",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 215520319,
+          "contextByteOffset": 215520255,
+          "contextBytes": 184,
+          "contextSha256": "0112e8c0d680f4218e66368afa2ef1cf58e6828372fb4e961e21b7f2ab2ab626",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "win32-x64",
+              "findingIndex": 157
+            },
+            {
+              "family": "94b",
+              "target": "win32-x64",
+              "findingIndex": 157
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_06_CONTEXT_06",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 216985842,
+          "contextByteOffset": 216985778,
+          "contextBytes": 147,
+          "contextSha256": "e9a8d7e40c8f7726b98a68c9062f94518d66e389696229354e58315e3d2337a8",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "win32-x64",
+              "findingIndex": 171
+            },
+            {
+              "family": "94b",
+              "target": "win32-x64",
+              "findingIndex": 171
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_06_CONTEXT_07",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 216985876,
+          "contextByteOffset": 216985812,
+          "contextBytes": 145,
+          "contextSha256": "d303754d604aec4f1db7a06213261dc73a1f42a397269b584550d7c051b2b7bc",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "win32-x64",
+              "findingIndex": 172
+            },
+            {
+              "family": "94b",
+              "target": "win32-x64",
+              "findingIndex": 172
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_06_CONTEXT_08",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 216985905,
+          "contextByteOffset": 216985841,
+          "contextBytes": 142,
+          "contextSha256": "812b8c05a3abe5b111deda72c667487f4af8be4951f67ea7b2abfe77c21eeb8c",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "win32-x64",
+              "findingIndex": 173
+            },
+            {
+              "family": "94b",
+              "target": "win32-x64",
+              "findingIndex": 173
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_06_CONTEXT_09",
+          "rule": "personal-home-path-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 236727908,
+          "contextByteOffset": 236727844,
+          "contextBytes": 220,
+          "contextSha256": "ee9531a65c65fa35d7800064b11a46572143361b27fcf9151c8a0f4510de76f9",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "win32-x64",
+              "findingIndex": 175
+            },
+            {
+              "family": "94b",
+              "target": "win32-x64",
+              "findingIndex": 175
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_06_CONTEXT_10",
+          "rule": "personal-home-path-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 236728260,
+          "contextByteOffset": 236728196,
+          "contextBytes": 220,
+          "contextSha256": "5b0785cc1c5bfd445d8728bf96538b38f68edfbbae50c011d8dbe363579cf094",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "win32-x64",
+              "findingIndex": 176
+            },
+            {
+              "family": "94b",
+              "target": "win32-x64",
+              "findingIndex": 176
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_06_CONTEXT_11",
+          "rule": "personal-home-path-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 236728601,
+          "contextByteOffset": 236728537,
+          "contextBytes": 220,
+          "contextSha256": "518e7a9c5c3928c73469ac2cb47cf4467e3d72c3766b54629f3728e22100a42a",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "win32-x64",
+              "findingIndex": 177
+            },
+            {
+              "family": "94b",
+              "target": "win32-x64",
+              "findingIndex": 177
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_06_CONTEXT_12",
+          "rule": "personal-home-path-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 236731712,
+          "contextByteOffset": 236731648,
+          "contextBytes": 220,
+          "contextSha256": "8605cebe6ad5c486ce3234102824c3b06f048326476092b4ac5b39fac0afa172",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "win32-x64",
+              "findingIndex": 178
+            },
+            {
+              "family": "94b",
+              "target": "win32-x64",
+              "findingIndex": 178
+            }
+          ]
+        },
+        {
+          "alias": "ROLE104_06_CONTEXT_13",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 236126750,
+          "contextByteOffset": 236126686,
+          "contextBytes": 189,
+          "contextSha256": "5040258b5dbc9b172c9b99ed90b741d16241d9a1f479edd11f904c78fceb1016",
+          "contextReverified": true,
+          "oldOccurrenceCount": 2,
+          "originFindings": [
+            {
+              "family": "28a",
+              "target": "win32-x64",
+              "findingIndex": 179
+            },
+            {
+              "family": "94b",
+              "target": "win32-x64",
+              "findingIndex": 179
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "evidenceInputs": [
+    {
+      "file": "b1-targeted-finding-classification-20261214-v2.json",
+      "bytes": 11346010,
+      "sha256": "55352a8c508ceb67ec84f2e17ef43612db2b5bfac5137c3c3c01c3d169a19db3"
+    },
+    {
+      "file": "b1-unknown-minimal-second-pass-20261214-v1.json",
+      "bytes": 179363,
+      "sha256": "b8490db1ecf25e4b47639a3c8b5f5b7f95e1f2f7fbc2b8896efdeefff6e51836"
+    },
+    {
+      "file": "b1-existing-runtime-member-binding-20261214-v1.json",
+      "bytes": 45852,
+      "sha256": "248911090c1db59ab94022b98ad0460f167ea9697f841069898272a4265a3f36"
+    },
+    {
+      "file": "b1-existing-macos-runtime-member-binding-20261214-v1.json",
+      "bytes": 24251,
+      "sha256": "3c6e1bea7fa4f4a768f6c208966522e647744ec4bc597668eda4b6e547d46602"
+    },
+    {
+      "file": "b1-role-classification-handoff-20261214-v1.json",
+      "bytes": 9196,
+      "sha256": "b170249c111f5f9f17a42b840a84932c124f13ab05c546fa6bdfacb28de4cd05"
+    }
+  ],
+  "currentCandidateWholeAuditRerun": false,
+  "wholeCandidateShaFreshlyRerun": false,
+  "allSixCorrespondingMemberBytesBoundByPriorActualDelta": true,
+  "productExecuted": false,
+  "networkUsed": false,
+  "rawPrivateValuesPubliclyEmitted": false
+}

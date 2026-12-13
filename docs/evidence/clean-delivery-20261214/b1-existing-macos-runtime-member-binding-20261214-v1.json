@@ -1,0 +1,493 @@
+{
+  "schemaVersion": 1,
+  "kind": "REDACTED_PUBLIC_EVIDENCE_PROJECTION",
+  "sourceRecord": {
+    "fileAlias": "b1-existing-macos-runtime-member-binding-20261214-v1.json",
+    "bytes": 24251,
+    "sha256": "3c6e1bea7fa4f4a768f6c208966522e647744ec4bc597668eda4b6e547d46602",
+    "originalRetainedLocally": true
+  },
+  "redactedStrings": 1,
+  "projection": {
+    "schemaVersion": 1,
+    "kind": "EXISTING_EXACT_PINNED_MAC_ELECTRON_SELECTED_MEMBER_BINDING",
+    "startedUtc": "2026-12-13T16:30:19.598858+00:00",
+    "finishedUtc": "2026-12-13T16:30:27.595959+00:00",
+    "tool": {
+      "file": "bind_existing_macos_runtime_archives.py",
+      "bytes": 6026,
+      "sha256": "deab876def160ac1f4bb724e269083084d6bec168fb89f0f8d672a3b0e636ba4"
+    },
+    "inputMatrix": {
+      "file": "b1-targeted-finding-classification-20261214-v2.json",
+      "bytes": 11346010,
+      "sha256": "55352a8c508ceb67ec84f2e17ef43612db2b5bfac5137c3c3c01c3d169a19db3"
+    },
+    "fixedArtifactManifest": {
+      "sourceRevision": "[WITHHELD_HISTORY_OR_PRIVATE_REFERENCE]74b062692712026ac70f4ac015bc6863a",
+      "relativePath": "tools/package-artifacts.json",
+      "sha256": "5081464e0a311921282805aa20e126bfc12225372918762aa9ab534432ba9cf2"
+    },
+    "archives": [
+      {
+        "cacheAlias": "AUTHORIZED_PR5_DONOR_PACKAGE_DOWNLOADS",
+        "file": "electron-v45.6.1-darwin-arm64.zip",
+        "bytes": 120954392,
+        "sha256": "dc75a922132e76691ab5fbbbd35c57faf0f584752ceb047cdb1cd207b3711eec",
+        "members": [
+          {
+            "relativePath": "Electron.app/Contents/Frameworks/Electron Framework.framework/Electron Framework",
+            "bytes": 35,
+            "sha256": "36542878344780f376c0b91f24aeffb4cb21243d6c1dfd8f222add6cc617018e",
+            "zipCrcReadComplete": true
+          },
+          {
+            "relativePath": "Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+            "bytes": 207706160,
+            "sha256": "1cf972ae8b43e969a060d9d94077a4045b32f100a2d9ff4ef20a92726eee0c4c",
+            "zipCrcReadComplete": true
+          },
+          {
+            "relativePath": "Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/chrome_crashpad_handler",
+            "bytes": 1211216,
+            "sha256": "575bc6de92183d00f26da417fcfd77850539122b34b2a6d644f1a058a41f389d",
+            "zipCrcReadComplete": true
+          },
+          {
+            "relativePath": "Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libffmpeg.dylib",
+            "bytes": 2285392,
+            "sha256": "69293fe1de3c4dcb03790ca82646887298e5be803c8285a7863d4550b4884e18",
+            "zipCrcReadComplete": true
+          },
+          {
+            "relativePath": "LICENSES.chromium.html",
+            "bytes": 5598206,
+            "sha256": "fc062f6fafed2689fda0d3e7d88b6375c9873fe18a73e38bebbca898cfc29618",
+            "zipCrcReadComplete": true
+          }
+        ],
+        "serverDigestFreshlyRequested": false
+      },
+      {
+        "cacheAlias": "AUTHORIZED_PR5_DONOR_PACKAGE_DOWNLOADS",
+        "file": "electron-v45.6.1-darwin-x64.zip",
+        "bytes": 125355310,
+        "sha256": "038b5d278513e9044f99d6848cb6fbe1fdf86665fc6ac620e4f08e8956130352",
+        "members": [
+          {
+            "relativePath": "Electron.app/Contents/Frameworks/Electron Framework.framework/Electron Framework",
+            "bytes": 35,
+            "sha256": "36542878344780f376c0b91f24aeffb4cb21243d6c1dfd8f222add6cc617018e",
+            "zipCrcReadComplete": true
+          },
+          {
+            "relativePath": "Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+            "bytes": 224052600,
+            "sha256": "ceba29fd5d66b882298a55df1f331860e2f55e169e4258276791b25fbdc7807c",
+            "zipCrcReadComplete": true
+          },
+          {
+            "relativePath": "Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/chrome_crashpad_handler",
+            "bytes": 1259192,
+            "sha256": "b3642f7ad540a57d1c4224f768443df798ff17f5d7773770d7c67868b11c6574",
+            "zipCrcReadComplete": true
+          },
+          {
+            "relativePath": "Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libffmpeg.dylib",
+            "bytes": 2535744,
+            "sha256": "b4210587e0a3f0de4e388a80a2ecc521529789f099b4764d79d1abf4039e9ac6",
+            "zipCrcReadComplete": true
+          },
+          {
+            "relativePath": "LICENSES.chromium.html",
+            "bytes": 5598206,
+            "sha256": "fc062f6fafed2689fda0d3e7d88b6375c9873fe18a73e38bebbca898cfc29618",
+            "zipCrcReadComplete": true
+          }
+        ],
+        "serverDigestFreshlyRequested": false
+      }
+    ],
+    "bindings": [
+      {
+        "family": "28a",
+        "target": "darwin-arm64",
+        "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Electron Framework",
+        "candidateMemberSha256": "36542878344780f376c0b91f24aeffb4cb21243d6c1dfd8f222add6cc617018e",
+        "referenceArchive": "electron-v45.6.1-darwin-arm64.zip",
+        "referenceMember": {
+          "relativePath": "Electron.app/Contents/Frameworks/Electron Framework.framework/Electron Framework",
+          "bytes": 35,
+          "sha256": "36542878344780f376c0b91f24aeffb4cb21243d6c1dfd8f222add6cc617018e",
+          "zipCrcReadComplete": true
+        },
+        "exactBytesAndSizeMatch": true,
+        "opaqueSemantics": "UNKNOWN",
+        "candidateBinding": "Prior immutable B1 member inventory; candidate not reopened by this task"
+      },
+      {
+        "family": "28a",
+        "target": "darwin-arm64",
+        "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+        "candidateMemberSha256": "1cf972ae8b43e969a060d9d94077a4045b32f100a2d9ff4ef20a92726eee0c4c",
+        "referenceArchive": "electron-v45.6.1-darwin-arm64.zip",
+        "referenceMember": {
+          "relativePath": "Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+          "bytes": 207706160,
+          "sha256": "1cf972ae8b43e969a060d9d94077a4045b32f100a2d9ff4ef20a92726eee0c4c",
+          "zipCrcReadComplete": true
+        },
+        "exactBytesAndSizeMatch": true,
+        "opaqueSemantics": "UNKNOWN",
+        "candidateBinding": "Prior immutable B1 member inventory; candidate not reopened by this task"
+      },
+      {
+        "family": "28a",
+        "target": "darwin-arm64",
+        "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libffmpeg.dylib",
+        "candidateMemberSha256": "69293fe1de3c4dcb03790ca82646887298e5be803c8285a7863d4550b4884e18",
+        "referenceArchive": "electron-v45.6.1-darwin-arm64.zip",
+        "referenceMember": {
+          "relativePath": "Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libffmpeg.dylib",
+          "bytes": 2285392,
+          "sha256": "69293fe1de3c4dcb03790ca82646887298e5be803c8285a7863d4550b4884e18",
+          "zipCrcReadComplete": true
+        },
+        "exactBytesAndSizeMatch": true,
+        "opaqueSemantics": "UNKNOWN",
+        "candidateBinding": "Prior immutable B1 member inventory; candidate not reopened by this task"
+      },
+      {
+        "family": "28a",
+        "target": "darwin-arm64",
+        "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/chrome_crashpad_handler",
+        "candidateMemberSha256": "575bc6de92183d00f26da417fcfd77850539122b34b2a6d644f1a058a41f389d",
+        "referenceArchive": "electron-v45.6.1-darwin-arm64.zip",
+        "referenceMember": {
+          "relativePath": "Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/chrome_crashpad_handler",
+          "bytes": 1211216,
+          "sha256": "575bc6de92183d00f26da417fcfd77850539122b34b2a6d644f1a058a41f389d",
+          "zipCrcReadComplete": true
+        },
+        "exactBytesAndSizeMatch": true,
+        "opaqueSemantics": "UNKNOWN",
+        "candidateBinding": "Prior immutable B1 member inventory; candidate not reopened by this task"
+      },
+      {
+        "family": "28a",
+        "target": "darwin-arm64",
+        "relativePath": "Belka Avatar Cam-darwin-arm64/LICENSES.chromium.html",
+        "candidateMemberSha256": "fc062f6fafed2689fda0d3e7d88b6375c9873fe18a73e38bebbca898cfc29618",
+        "referenceArchive": "electron-v45.6.1-darwin-arm64.zip",
+        "referenceMember": {
+          "relativePath": "LICENSES.chromium.html",
+          "bytes": 5598206,
+          "sha256": "fc062f6fafed2689fda0d3e7d88b6375c9873fe18a73e38bebbca898cfc29618",
+          "zipCrcReadComplete": true
+        },
+        "exactBytesAndSizeMatch": true,
+        "opaqueSemantics": "UNKNOWN",
+        "candidateBinding": "Prior immutable B1 member inventory; candidate not reopened by this task"
+      },
+      {
+        "family": "94b",
+        "target": "darwin-arm64",
+        "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Electron Framework",
+        "candidateMemberSha256": "36542878344780f376c0b91f24aeffb4cb21243d6c1dfd8f222add6cc617018e",
+        "referenceArchive": "electron-v45.6.1-darwin-arm64.zip",
+        "referenceMember": {
+          "relativePath": "Electron.app/Contents/Frameworks/Electron Framework.framework/Electron Framework",
+          "bytes": 35,
+          "sha256": "36542878344780f376c0b91f24aeffb4cb21243d6c1dfd8f222add6cc617018e",
+          "zipCrcReadComplete": true
+        },
+        "exactBytesAndSizeMatch": true,
+        "opaqueSemantics": "UNKNOWN",
+        "candidateBinding": "Prior immutable B1 member inventory; candidate not reopened by this task"
+      },
+      {
+        "family": "94b",
+        "target": "darwin-arm64",
+        "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+        "candidateMemberSha256": "1cf972ae8b43e969a060d9d94077a4045b32f100a2d9ff4ef20a92726eee0c4c",
+        "referenceArchive": "electron-v45.6.1-darwin-arm64.zip",
+        "referenceMember": {
+          "relativePath": "Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+          "bytes": 207706160,
+          "sha256": "1cf972ae8b43e969a060d9d94077a4045b32f100a2d9ff4ef20a92726eee0c4c",
+          "zipCrcReadComplete": true
+        },
+        "exactBytesAndSizeMatch": true,
+        "opaqueSemantics": "UNKNOWN",
+        "candidateBinding": "Prior immutable B1 member inventory; candidate not reopened by this task"
+      },
+      {
+        "family": "94b",
+        "target": "darwin-arm64",
+        "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libffmpeg.dylib",
+        "candidateMemberSha256": "69293fe1de3c4dcb03790ca82646887298e5be803c8285a7863d4550b4884e18",
+        "referenceArchive": "electron-v45.6.1-darwin-arm64.zip",
+        "referenceMember": {
+          "relativePath": "Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libffmpeg.dylib",
+          "bytes": 2285392,
+          "sha256": "69293fe1de3c4dcb03790ca82646887298e5be803c8285a7863d4550b4884e18",
+          "zipCrcReadComplete": true
+        },
+        "exactBytesAndSizeMatch": true,
+        "opaqueSemantics": "UNKNOWN",
+        "candidateBinding": "Prior immutable B1 member inventory; candidate not reopened by this task"
+      },
+      {
+        "family": "94b",
+        "target": "darwin-arm64",
+        "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/chrome_crashpad_handler",
+        "candidateMemberSha256": "575bc6de92183d00f26da417fcfd77850539122b34b2a6d644f1a058a41f389d",
+        "referenceArchive": "electron-v45.6.1-darwin-arm64.zip",
+        "referenceMember": {
+          "relativePath": "Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/chrome_crashpad_handler",
+          "bytes": 1211216,
+          "sha256": "575bc6de92183d00f26da417fcfd77850539122b34b2a6d644f1a058a41f389d",
+          "zipCrcReadComplete": true
+        },
+        "exactBytesAndSizeMatch": true,
+        "opaqueSemantics": "UNKNOWN",
+        "candidateBinding": "Prior immutable B1 member inventory; candidate not reopened by this task"
+      },
+      {
+        "family": "94b",
+        "target": "darwin-arm64",
+        "relativePath": "Belka Avatar Cam-darwin-arm64/LICENSES.chromium.html",
+        "candidateMemberSha256": "fc062f6fafed2689fda0d3e7d88b6375c9873fe18a73e38bebbca898cfc29618",
+        "referenceArchive": "electron-v45.6.1-darwin-arm64.zip",
+        "referenceMember": {
+          "relativePath": "LICENSES.chromium.html",
+          "bytes": 5598206,
+          "sha256": "fc062f6fafed2689fda0d3e7d88b6375c9873fe18a73e38bebbca898cfc29618",
+          "zipCrcReadComplete": true
+        },
+        "exactBytesAndSizeMatch": true,
+        "opaqueSemantics": "UNKNOWN",
+        "candidateBinding": "Prior immutable B1 member inventory; candidate not reopened by this task"
+      },
+      {
+        "family": "28a",
+        "target": "darwin-x64",
+        "relativePath": "Belka Avatar Cam-darwin-x64/LICENSES.chromium.html",
+        "candidateMemberSha256": "fc062f6fafed2689fda0d3e7d88b6375c9873fe18a73e38bebbca898cfc29618",
+        "referenceArchive": "electron-v45.6.1-darwin-x64.zip",
+        "referenceMember": {
+          "relativePath": "LICENSES.chromium.html",
+          "bytes": 5598206,
+          "sha256": "fc062f6fafed2689fda0d3e7d88b6375c9873fe18a73e38bebbca898cfc29618",
+          "zipCrcReadComplete": true
+        },
+        "exactBytesAndSizeMatch": true,
+        "opaqueSemantics": "UNKNOWN",
+        "candidateBinding": "Prior immutable B1 member inventory; candidate not reopened by this task"
+      },
+      {
+        "family": "28a",
+        "target": "darwin-x64",
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Electron Framework",
+        "candidateMemberSha256": "36542878344780f376c0b91f24aeffb4cb21243d6c1dfd8f222add6cc617018e",
+        "referenceArchive": "electron-v45.6.1-darwin-x64.zip",
+        "referenceMember": {
+          "relativePath": "Electron.app/Contents/Frameworks/Electron Framework.framework/Electron Framework",
+          "bytes": 35,
+          "sha256": "36542878344780f376c0b91f24aeffb4cb21243d6c1dfd8f222add6cc617018e",
+          "zipCrcReadComplete": true
+        },
+        "exactBytesAndSizeMatch": true,
+        "opaqueSemantics": "UNKNOWN",
+        "candidateBinding": "Prior immutable B1 member inventory; candidate not reopened by this task"
+      },
+      {
+        "family": "28a",
+        "target": "darwin-x64",
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+        "candidateMemberSha256": "ceba29fd5d66b882298a55df1f331860e2f55e169e4258276791b25fbdc7807c",
+        "referenceArchive": "electron-v45.6.1-darwin-x64.zip",
+        "referenceMember": {
+          "relativePath": "Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+          "bytes": 224052600,
+          "sha256": "ceba29fd5d66b882298a55df1f331860e2f55e169e4258276791b25fbdc7807c",
+          "zipCrcReadComplete": true
+        },
+        "exactBytesAndSizeMatch": true,
+        "opaqueSemantics": "UNKNOWN",
+        "candidateBinding": "Prior immutable B1 member inventory; candidate not reopened by this task"
+      },
+      {
+        "family": "28a",
+        "target": "darwin-x64",
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libffmpeg.dylib",
+        "candidateMemberSha256": "b4210587e0a3f0de4e388a80a2ecc521529789f099b4764d79d1abf4039e9ac6",
+        "referenceArchive": "electron-v45.6.1-darwin-x64.zip",
+        "referenceMember": {
+          "relativePath": "Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libffmpeg.dylib",
+          "bytes": 2535744,
+          "sha256": "b4210587e0a3f0de4e388a80a2ecc521529789f099b4764d79d1abf4039e9ac6",
+          "zipCrcReadComplete": true
+        },
+        "exactBytesAndSizeMatch": true,
+        "opaqueSemantics": "UNKNOWN",
+        "candidateBinding": "Prior immutable B1 member inventory; candidate not reopened by this task"
+      },
+      {
+        "family": "28a",
+        "target": "darwin-x64",
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/chrome_crashpad_handler",
+        "candidateMemberSha256": "b3642f7ad540a57d1c4224f768443df798ff17f5d7773770d7c67868b11c6574",
+        "referenceArchive": "electron-v45.6.1-darwin-x64.zip",
+        "referenceMember": {
+          "relativePath": "Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/chrome_crashpad_handler",
+          "bytes": 1259192,
+          "sha256": "b3642f7ad540a57d1c4224f768443df798ff17f5d7773770d7c67868b11c6574",
+          "zipCrcReadComplete": true
+        },
+        "exactBytesAndSizeMatch": true,
+        "opaqueSemantics": "UNKNOWN",
+        "candidateBinding": "Prior immutable B1 member inventory; candidate not reopened by this task"
+      },
+      {
+        "family": "94b",
+        "target": "darwin-x64",
+        "relativePath": "Belka Avatar Cam-darwin-x64/LICENSES.chromium.html",
+        "candidateMemberSha256": "fc062f6fafed2689fda0d3e7d88b6375c9873fe18a73e38bebbca898cfc29618",
+        "referenceArchive": "electron-v45.6.1-darwin-x64.zip",
+        "referenceMember": {
+          "relativePath": "LICENSES.chromium.html",
+          "bytes": 5598206,
+          "sha256": "fc062f6fafed2689fda0d3e7d88b6375c9873fe18a73e38bebbca898cfc29618",
+          "zipCrcReadComplete": true
+        },
+        "exactBytesAndSizeMatch": true,
+        "opaqueSemantics": "UNKNOWN",
+        "candidateBinding": "Prior immutable B1 member inventory; candidate not reopened by this task"
+      },
+      {
+        "family": "94b",
+        "target": "darwin-x64",
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Electron Framework",
+        "candidateMemberSha256": "36542878344780f376c0b91f24aeffb4cb21243d6c1dfd8f222add6cc617018e",
+        "referenceArchive": "electron-v45.6.1-darwin-x64.zip",
+        "referenceMember": {
+          "relativePath": "Electron.app/Contents/Frameworks/Electron Framework.framework/Electron Framework",
+          "bytes": 35,
+          "sha256": "36542878344780f376c0b91f24aeffb4cb21243d6c1dfd8f222add6cc617018e",
+          "zipCrcReadComplete": true
+        },
+        "exactBytesAndSizeMatch": true,
+        "opaqueSemantics": "UNKNOWN",
+        "candidateBinding": "Prior immutable B1 member inventory; candidate not reopened by this task"
+      },
+      {
+        "family": "94b",
+        "target": "darwin-x64",
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+        "candidateMemberSha256": "ceba29fd5d66b882298a55df1f331860e2f55e169e4258276791b25fbdc7807c",
+        "referenceArchive": "electron-v45.6.1-darwin-x64.zip",
+        "referenceMember": {
+          "relativePath": "Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+          "bytes": 224052600,
+          "sha256": "ceba29fd5d66b882298a55df1f331860e2f55e169e4258276791b25fbdc7807c",
+          "zipCrcReadComplete": true
+        },
+        "exactBytesAndSizeMatch": true,
+        "opaqueSemantics": "UNKNOWN",
+        "candidateBinding": "Prior immutable B1 member inventory; candidate not reopened by this task"
+      },
+      {
+        "family": "94b",
+        "target": "darwin-x64",
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libffmpeg.dylib",
+        "candidateMemberSha256": "b4210587e0a3f0de4e388a80a2ecc521529789f099b4764d79d1abf4039e9ac6",
+        "referenceArchive": "electron-v45.6.1-darwin-x64.zip",
+        "referenceMember": {
+          "relativePath": "Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libffmpeg.dylib",
+          "bytes": 2535744,
+          "sha256": "b4210587e0a3f0de4e388a80a2ecc521529789f099b4764d79d1abf4039e9ac6",
+          "zipCrcReadComplete": true
+        },
+        "exactBytesAndSizeMatch": true,
+        "opaqueSemantics": "UNKNOWN",
+        "candidateBinding": "Prior immutable B1 member inventory; candidate not reopened by this task"
+      },
+      {
+        "family": "94b",
+        "target": "darwin-x64",
+        "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/chrome_crashpad_handler",
+        "candidateMemberSha256": "b3642f7ad540a57d1c4224f768443df798ff17f5d7773770d7c67868b11c6574",
+        "referenceArchive": "electron-v45.6.1-darwin-x64.zip",
+        "referenceMember": {
+          "relativePath": "Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/chrome_crashpad_handler",
+          "bytes": 1259192,
+          "sha256": "b3642f7ad540a57d1c4224f768443df798ff17f5d7773770d7c67868b11c6574",
+          "zipCrcReadComplete": true
+        },
+        "exactBytesAndSizeMatch": true,
+        "opaqueSemantics": "UNKNOWN",
+        "candidateBinding": "Prior immutable B1 member inventory; candidate not reopened by this task"
+      }
+    ],
+    "exactBindingCount": 20,
+    "differingBindingCount": 0,
+    "newRoleResolutionCount": 4,
+    "resolutions": [
+      {
+        "family": "28a",
+        "target": "darwin-arm64",
+        "findingIndex": 153,
+        "relativePath": "Belka Avatar Cam-darwin-arm64/LICENSES.chromium.html",
+        "contextSha256": "aa9dfc5d49e02fd25e70cd7c868f0e812d5595b9fdf8eefe44a9af98146feabc",
+        "matchSha256": "b72a47350d1025a6fc98c5963ef9550d6d3089c845244333e09ec0aa099b3b45",
+        "newRole": "EXACT_PINNED_MAC_ELECTRON_NOTICE_CONTENT",
+        "reason": "Entire notice member equals the existing exact-pinned platform Electron archive. Role is upstream notice content; no universal private-data or license acceptance.",
+        "privacyAcceptanceGranted": false
+      },
+      {
+        "family": "94b",
+        "target": "darwin-arm64",
+        "findingIndex": 153,
+        "relativePath": "Belka Avatar Cam-darwin-arm64/LICENSES.chromium.html",
+        "contextSha256": "aa9dfc5d49e02fd25e70cd7c868f0e812d5595b9fdf8eefe44a9af98146feabc",
+        "matchSha256": "b72a47350d1025a6fc98c5963ef9550d6d3089c845244333e09ec0aa099b3b45",
+        "newRole": "EXACT_PINNED_MAC_ELECTRON_NOTICE_CONTENT",
+        "reason": "Entire notice member equals the existing exact-pinned platform Electron archive. Role is upstream notice content; no universal private-data or license acceptance.",
+        "privacyAcceptanceGranted": false
+      },
+      {
+        "family": "28a",
+        "target": "darwin-x64",
+        "findingIndex": 122,
+        "relativePath": "Belka Avatar Cam-darwin-x64/LICENSES.chromium.html",
+        "contextSha256": "aa9dfc5d49e02fd25e70cd7c868f0e812d5595b9fdf8eefe44a9af98146feabc",
+        "matchSha256": "b72a47350d1025a6fc98c5963ef9550d6d3089c845244333e09ec0aa099b3b45",
+        "newRole": "EXACT_PINNED_MAC_ELECTRON_NOTICE_CONTENT",
+        "reason": "Entire notice member equals the existing exact-pinned platform Electron archive. Role is upstream notice content; no universal private-data or license acceptance.",
+        "privacyAcceptanceGranted": false
+      },
+      {
+        "family": "94b",
+        "target": "darwin-x64",
+        "findingIndex": 122,
+        "relativePath": "Belka Avatar Cam-darwin-x64/LICENSES.chromium.html",
+        "contextSha256": "aa9dfc5d49e02fd25e70cd7c868f0e812d5595b9fdf8eefe44a9af98146feabc",
+        "matchSha256": "b72a47350d1025a6fc98c5963ef9550d6d3089c845244333e09ec0aa099b3b45",
+        "newRole": "EXACT_PINNED_MAC_ELECTRON_NOTICE_CONTENT",
+        "reason": "Entire notice member equals the existing exact-pinned platform Electron archive. Role is upstream notice content; no universal private-data or license acceptance.",
+        "privacyAcceptanceGranted": false
+      }
+    ],
+    "limits": [
+      "Only explicit authorized retained cache ZIPs and selected member CRC/SHA read; no other directory search, download, extraction, product/test execution or mutation.",
+      "Candidate member comparison uses prior B1 byte identities; candidates were not reopened.",
+      "Existing declared upstream artifact pins are not a fresh provider-server digest or attestation.",
+      "PE/Mach-O/WASM semantics, arbitrary secrets and complete privacy/legal acceptance remain UNKNOWN; byte identity is a separate fact."
+    ],
+    "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED",
+    "publicationPermission": "NONE",
+    "rawValuesOrContextsEmitted": false
+  },
+  "notRawByteEquivalentToLocalOriginal": true
+}

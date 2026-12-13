@@ -1,0 +1,1857 @@
+{
+  "schemaVersion": 1,
+  "kind": "B1_ORDERED_LIST_SHARD",
+  "jsonPointer": "/embeddedSource/gitContentBinding",
+  "firstIndex": 0,
+  "count": 308,
+  "rows": [
+    {
+      "relativePath": ".gitattributes",
+      "archivedSha256": "51cbe772de308ecc8de6e38cf6081b3915ac6ccaad4a6a97783ec41c9009580f",
+      "gitBlobContentSha256": "4b797c1465a06d5cb89243d51d2a8315463a0ae0672a05a658032b39f24e83ec",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": ".github/workflows/macos-native-compile-check.yml",
+      "archivedSha256": "4e9b1b8c5421d0cb4650e32df5a8e4e156d4ece4ac29cdd0497cfb0c06c14158",
+      "gitBlobContentSha256": "fa4ce9be78e2e614a1380f6c05da3cffcad7b84c371b774c608d561004571700",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": ".gitignore",
+      "archivedSha256": "dc923fb767e2ceb5c07303726baf95675652e27179b103d773c9b85ad70d0bfc",
+      "gitBlobContentSha256": "06780cb71a74f717a8e578f74d37a582db55453cc45abb96d14c50108dde587d",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "AGENTS.md",
+      "archivedSha256": "4f746f06611ed59b080cf769d4a5c896ed8b56934b6604eddc26eea1d3dd1344",
+      "gitBlobContentSha256": "5336950b45189ae9304ddc24a34317f3f06139e536a3442453e36f028823a91a",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "DESIGN.md",
+      "archivedSha256": "c7bc79972b5be9982ebb345311c75f9c328ec0a2a6100a81313378f127b8174f",
+      "gitBlobContentSha256": "478f9d4bb95ac27eaf05ff1015c8fda6a9c47295f743508316fa057a4b2564c6",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "HISTORICAL-REBUILD.md",
+      "archivedSha256": "a644b7631c08a0141afc949a3e12c1235a0107f1a4fc294ab325ca5160267c49",
+      "gitBlobContentSha256": "368e60805ef75b4203686e507e1202708c6ff25ba91d29f423c80973e62f11f9",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "LICENSE",
+      "archivedSha256": "6d68fcb159c647e32920d1aea7a261f05d93a60a33ce1e98abda56b8666dcace",
+      "gitBlobContentSha256": "6d68fcb159c647e32920d1aea7a261f05d93a60a33ce1e98abda56b8666dcace",
+      "comparison": "RAW_EXACT"
+    },
+    {
+      "relativePath": "README.md",
+      "archivedSha256": "cae5157ed24fb185974f67475f0e775c41f77864ca7586832470458f5732efcf",
+      "gitBlobContentSha256": "d9cd721d2f5066ad91d81895b097bdd5609c9fb3b4c14fba58257ad883b8e6b0",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/acceleration.ts",
+      "archivedSha256": "fadf495f5315a4259d284ab708761a66c502a888d2ab896987d79ba980660f80",
+      "gitBlobContentSha256": "1b90408c9509d3fb539cd894334a4eedf0a74d4884ba5df7a7cee48e44c39a4e",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/asset-workflow.ts",
+      "archivedSha256": "7859a8693e5cfe7a0030fb2c00939c8c32c8e14a09a8d084a00f9030269f0a35",
+      "gitBlobContentSha256": "ef4634a4298c390d0b6a86e0ead1302e7434d664de4a509e8e8bd8b8e67291e1",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/avatar-change-protocol.ts",
+      "archivedSha256": "908dbbdaa0cd44cb7e5d4d8899bdcf3ace1104c32cc74f243f89e56779567f1e",
+      "gitBlobContentSha256": "5bbcdd48825b93228192ece8be9131ef6135d14ea44cf6dc5c3669642173c391",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/body-layer-source.ts",
+      "archivedSha256": "2923f891957b93387c02523d17132ee77635b9d7254a7c68ce4d13adaf750fb4",
+      "gitBlobContentSha256": "350618020892e40719da74c8873fec3a9611dd870f792b31710769e45351bd2e",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/build-identity.ts",
+      "archivedSha256": "bee37bda4173f00b42aa4c0ba9e9d31e38cdace5244a6137353c3aa31d172362",
+      "gitBlobContentSha256": "53ac319483dd4fc1feeb79215bd0e6a5cf315b2fbfbe41743e86af14d89d3ec3",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/camera-backend.ts",
+      "archivedSha256": "f4d41611587aa15e8f465b1b2ceb398b3cb0215f751f31e307c73c5f608cc027",
+      "gitBlobContentSha256": "08857bc02501025987290a0d20891ebf3dcb62052e8fc160d2d1d9ffbacdb962",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/camera-guidance.ts",
+      "archivedSha256": "0313cb0c3e0424ea591a91b877ffa9b521a09de1a22e4fae32006fc5fd559700",
+      "gitBlobContentSha256": "5afae161eba540b4b148c7fa2896db4911954f26e835c5a9f6df9497258c4a41",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/camera-installer.ts",
+      "archivedSha256": "33d835d6482d3a62a650d954444225668fab3320e6db454eff01671a5d82ced2",
+      "gitBlobContentSha256": "fdc238ca2085a4f497796b0fc9703df18fb4f1bb3db7bfe5189680fe108030eb",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/component-installation.ts",
+      "archivedSha256": "f94b04a0efbbfe925f1b7b44bf1c3c7fb4287d6773dfdb72019cc4f4eb9dd416",
+      "gitBlobContentSha256": "72037749e074d11288b10a9970f6172c4f83bfbe5009b2d1e34b1395c18b1ed9",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/component-storage.ts",
+      "archivedSha256": "6f534e3ac8e7d983ac5999bddc4bb8be95e4d8a4ff1b06a244dd42c7a3cc12e7",
+      "gitBlobContentSha256": "276cf2538ea54b4fc46f07382b021276f5d98124426d2eb4d1455697ed2ade2f",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/controller-preload.ts",
+      "archivedSha256": "bcc80b19d53a98aa98b7b3a9a53fced00e818568858d0714042c9a3e333f0858",
+      "gitBlobContentSha256": "19178ef19382a439ad5117089046573729bb70673728b68883ab4957ba247968",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/controller.css",
+      "archivedSha256": "b8431f99cc7972d962fee3990d43a66e64fde15db56c46e9f01b174d7322852d",
+      "gitBlobContentSha256": "2caf07139abfe5fcec4e70e317b31cd71f3ee1809490b11e4af651a056aaebba",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/controller.html",
+      "archivedSha256": "243d50b4ceb396ca400672a5bc7a96246190669a451b34a3e95f953132876547",
+      "gitBlobContentSha256": "8fa45ad92de41aff5f381dc665652d2d6cc274da620069db586d2bf515256ce0",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/controller.ts",
+      "archivedSha256": "3c4fb079b031cf1f58a8ccc71b477fe8dd2f0625699ea99bb7917c1577c392c5",
+      "gitBlobContentSha256": "ec8093158b42bba601da4d4a45de4a72f0663feb411a790c4e761fe6c09dee42",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/expression-family-backup.ts",
+      "archivedSha256": "09bfc78561493e30cb74478f4fa1e9f135682b9b705b2f2b0c953e791a8effba",
+      "gitBlobContentSha256": "e5f7ee130ed611dcef7b7f8436191cff9bb31baefeca04a693ec55ffbd814d4c",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/expression-family-storage.ts",
+      "archivedSha256": "233648a2aa674183816464f0dafd172e8525f62a52e0d5bfc101dc2ee84917a8",
+      "gitBlobContentSha256": "a641fe081507e0668afb89e019fe7f49d8686ee48a7b6638ab5dc826e89ec438",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/expression-ui.ts",
+      "archivedSha256": "e78636ae22c2ba5f2e88f543548b4a60118341e34c2f046efa09c07acfc5ab43",
+      "gitBlobContentSha256": "33bc0669947f45f18d5b7d5fbe8f5896a13f5e3ceae1050fa2545ba30b4b5b10",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/frame-editor.ts",
+      "archivedSha256": "4774f9e1c0a64166da64644a0ee6b20c57c400b726285435d6891f6e06a3fc1a",
+      "gitBlobContentSha256": "765d3c4a129bdfe9d1bb70ea7c40666e1114b9c44ef2a9d90d9fd9c20fcc24c8",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/index.html",
+      "archivedSha256": "e4ce270c81088f10d0a54eef6138e013fc5001d27feecfaa2a650b3fba2835a7",
+      "gitBlobContentSha256": "63cf47f53f55808102633b8acb5d2958c08b7eec9ed15386207a0deb39e5674d",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/light-component-installation.ts",
+      "archivedSha256": "b96961617d44de4f58a28a981c8e04e36df361e6b6bd5d3c8f3b9caa787c5124",
+      "gitBlobContentSha256": "297d278abd6f84658842882314fe91fcffbc129853fd110c14c5c7a350d251ae",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/mac-component-installation.ts",
+      "archivedSha256": "ab5951224861933850b6049f013227dbf746f5119578cd5155289ccf3e3e37f2",
+      "gitBlobContentSha256": "d51b3755215d72606ee2727b07bad70a66cdc77a3333e090a28d75a3f3608f20",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/mac-obs-guide.ts",
+      "archivedSha256": "de519efd4f78e7612c1ffc17d61ecd29981d963e250983b31199304091c7707c",
+      "gitBlobContentSha256": "ada3143e6c23c602aa450411a79018f9f2064ddeaab23ee47ac0d5acc3d5104f",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/mac-obs-host.ts",
+      "archivedSha256": "d7ac39c6d823b15b7f486af33dc3bbfb44f44defd07c781c6198098ce89f7a2d",
+      "gitBlobContentSha256": "e5df474cf6b570ab2dabaddba4355ccb3c7c8a54ff24436422527199e4221522",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/mac-obs-setup.ts",
+      "archivedSha256": "25c21a5c6c857e9fad89bd64fb3050b439501943810f5686bddf4bcab0223acc",
+      "gitBlobContentSha256": "abbd6be18121aa147f31c5789eecd5d4a3f2b21cb7affdc8118339eb9acb3e7b",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/mac-portable-storage.ts",
+      "archivedSha256": "dab197b611dfd52ccf61bc8a69bc7f1c4fb1724694e62cc8de29b721e6031bed",
+      "gitBlobContentSha256": "8f4eafa3ac8bce42016da0211d225d318449a3cbf56d97f0be394b6042927ceb",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/main.ts",
+      "archivedSha256": "0a6128a85d4ee6b9e2f708153a31d20ce86a6861bc57d16c137be0ece7da3d14",
+      "gitBlobContentSha256": "03d83a4a803b9eccb175be1934ee6e78dd2f0b53761ef8fde13c79b41eb935e6",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/motion-diagnostics.ts",
+      "archivedSha256": "a8ed9eefc86560695b707c3436912f1a268d23c0f781978631423db93d524218",
+      "gitBlobContentSha256": "ac321145ed2e559544fbc4224e0c095b029a1d530c506dadf8af7be8072738a2",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/motion-preparation.ts",
+      "archivedSha256": "fc6ffc0b1b9d9fd8921cb9fd49012e4eb1418fc30fc693d64b2b5568f7d7340b",
+      "gitBlobContentSha256": "f8f6c6fb9178d8b9fd2f3d89071048b19b13db5cb7f957c509d6885725e69eef",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/native-setup.ts",
+      "archivedSha256": "1a393545f5128c40aa3b6bebacc31fad4e687c731f78793b3afbb62e6e50dd91",
+      "gitBlobContentSha256": "70f26a97d02112989cc38f1ed0eebcff7d7312b85dc5fbfb3431f913ca0b3a52",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/obs-setup.ts",
+      "archivedSha256": "ffde854fe4b37efc0636fc71b15dbe0e6326b76d64aef2094c4a21593fabbea0",
+      "gitBlobContentSha256": "d9e6601d93f458adcb34e5cfa58a4b1cb809176e77c7999d53d91b345f70e2a5",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/photo-input.ts",
+      "archivedSha256": "b508eca7b49ead6f3d0c6b6cddff3d01a7a81d8e3733c299d34c3a8cab050ecb",
+      "gitBlobContentSha256": "26ad93d072aec776b5a0eeb2042de8cd1457a6695309eee4931c07ab43aa41cc",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/portable-storage.ts",
+      "archivedSha256": "41a953293b94531d0a3be1408dd0e80a05f6dfe8ce9e3e195abae399cf36c9ac",
+      "gitBlobContentSha256": "0457120ef9652faf7e173868214d57ac3fc070db8d6657bef1abdc259478fcc9",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/preferences.ts",
+      "archivedSha256": "5bd901efa41668079c166f51dffd548672a7b40ac42e474d324a74a558c2d2d8",
+      "gitBlobContentSha256": "97da1b6cd330c5730550914d437c14eab6eecfbee8323c417541687b626b8d61",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/preload.ts",
+      "archivedSha256": "4f7bd48bad619bb56e603eef925b0b61fb8b58f61ea2821c6f10a9ee62d47868",
+      "gitBlobContentSha256": "16bf0da1c6213e2264060bf5f87edd7d665b25558c017fb3022a23181947a9d4",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/progress-eta.ts",
+      "archivedSha256": "3cf87ee9d3b3cd387578f84ec17fa8f5f5815e97f04f3f1fc3265c77246d05d7",
+      "gitBlobContentSha256": "49ce1ded4a136c6e43437e95fa789efe997cc12faf27ab40ce4ebe6bda50447b",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/renderer.ts",
+      "archivedSha256": "ea065d1e6ff8677f5c5b5736c4f88a1beab6e83b7c200a0ab0b9c8f933b585dc",
+      "gitBlobContentSha256": "2bd7a01cd4368179b6665ae3247309b9d48901df90e9483d33fd950c5439ae82",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/shared.ts",
+      "archivedSha256": "23d0c8247635eabecb393624489f6fc68e01f6b48a7be33d35a6d1b19eaf8ce0",
+      "gitBlobContentSha256": "1d65b2852ffb1c5eb7deb69ebd1fee95e5cf2241c185935945d9c769a07d757b",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/shortcut-labels.ts",
+      "archivedSha256": "a97d278d7aa096a939547db4d61b8817f600de732e4bb42ece174f9946d8f94d",
+      "gitBlobContentSha256": "69cdb0ae36afe2080c330ae391f8d7fdf19e376f2037ced20174372b2c036cbc",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/source-scene-storage.ts",
+      "archivedSha256": "700e323f8cbe35d36196045ce38a93ccadc6feaf06b8fbc1eae41c2756186228",
+      "gitBlobContentSha256": "f4fd18e538ab1eaf9e664cd2f4411bd1b200a0c5c85cd2430ff27bdeca7ac766",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/speaking-base.ts",
+      "archivedSha256": "aff7b965e72891d7f59cf98876a6de7ab5fddd57a376d02978a3f8f95329ab22",
+      "gitBlobContentSha256": "f0010b7d617e91cc4db52a26d5e1846e504b2521bc2b32030998885225e117c5",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/speaking-preparation.ts",
+      "archivedSha256": "15dbdd80a3dc76451c51345b2cf6c44ac856e4adcf0a49ae7d80c5daf010651b",
+      "gitBlobContentSha256": "948e031ce79715ec90c2e8cef95222b96ca35188ed409489a65da16cc8dd1455",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/style.css",
+      "archivedSha256": "a56c4c0db340146d109abd3862258f47889f7f911c6d8e8fecccf5c7fffcba69",
+      "gitBlobContentSha256": "336d18ce674ec48345479b4dea45f3f2536c536d0fb8f49f67df6aa0f3e66c5f",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "apps/desktop/virtualcam-supervisor.ts",
+      "archivedSha256": "749fc1d04243f306dafe7d7d8809727d82d23112b37d4c69354b9fa8e7e5713b",
+      "gitBlobContentSha256": "3a8f71d246f704b2ed1409b950b014cffa940bd25ed0c8557dfef1e9d9e88bed",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/acceptance.md",
+      "archivedSha256": "099178bb650be3b99c1942e8dcc2bdf1b27b7816bc6b927638e9d94369265452",
+      "gitBlobContentSha256": "ec68bc3e0e920ac1074e8ca138e237188fafd590a3a9e97605073d23a1e7143b",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/architecture.md",
+      "archivedSha256": "7fabc6175809d6e16a6ec98632f267978d4ebc7af0eefb170fe8bcad9f67769a",
+      "gitBlobContentSha256": "f7dfc5d38fefae251190332ddf8d8fa52f362d1f599856c2838b5dc735b12a43",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/asset-workflow.md",
+      "archivedSha256": "05695d55df8d20005d301e5523f1be8b3754948bb62532581f623d9d7f15762e",
+      "gitBlobContentSha256": "92afce55325306b0bdfa9a36fae52cb1ea6254c40ff7dd1a24f99d875cd1372f",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/dependencies.md",
+      "archivedSha256": "a136441dcc72a39b6464a027656bcfc83c628d4c8d6ab434f7d7a6dd68fdec35",
+      "gitBlobContentSha256": "8c5d3c4ca2f1b218eede86c7b4d027f59593db1f532f8499a09af86b6edb8c00",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/evidence/dev4-bootstrap-summary.json",
+      "archivedSha256": "9852cfd9309333e69b69853dd0a20b54af7e43cd0941c0eb10448d93baa361f9",
+      "gitBlobContentSha256": "f07acc03dd78584b4de3c5e54c12108558242f8106c2573344cd9127623850f4",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/evidence/dev5-portable-summary.json",
+      "archivedSha256": "ad724fdfe88c9fa397e4d0650740cb03dc1500d22e0116daf914fb8c1222a97c",
+      "gitBlobContentSha256": "46fe434d0763cbdac171818210f26f89613ee1a4e554822360a9bfe080f77688",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/evidence/dev6-body-speech-repair-summary.json",
+      "archivedSha256": "801a06572a84e2c6f67c758e3e212ae58068a33645e44ada84ef51f4662e7b78",
+      "gitBlobContentSha256": "96eb139c16824dd7a93b7622553cc9682ccc9a9aa2656a6464f8a5abbb4db24e",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/evidence/dev6-foreground-layers-summary.json",
+      "archivedSha256": "67ca1b1d1d4e3d9d75bcf2fbd60afee5e7b2d60c17c0754b2151c05eb6bf730c",
+      "gitBlobContentSha256": "6591c30fe456348f38030ce58b533a01e3846bbaa071df92a3523883a36e94ad",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/evidence/dev6-full-scene-view-summary.json",
+      "archivedSha256": "d63edb8e6fba732b35d8684453467f448db741410f55184db13811a720929f4b",
+      "gitBlobContentSha256": "29664c1101e55373db578f0b5e22dc9899d4ffb82303d5ff606b2036b64f3d3e",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/evidence/dev6-gaze-body-speech-v3-summary.json",
+      "archivedSha256": "011d543cbe3baa33a893d6c373d69e1cf8c991c61737262030a88b2c9ae6e3bd",
+      "gitBlobContentSha256": "d502b3cb0addc20037d51f60d7a553011eeb11491a028f7451a90c6527a37d11",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/evidence/dev6-light-engine-summary.json",
+      "archivedSha256": "f6017f6c6f1334c258e779605bd8ef5d97d5cfb589848753c8401ee7cb841de2",
+      "gitBlobContentSha256": "bbfeaa137f6e5a5714225697bbdcd4ed69fbfef9fdb9b5e3b5c5e1e68f8bddb8",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/evidence/dev6-native720-summary.json",
+      "archivedSha256": "5621472212f48682037b11a9d74588893b1a3a8856269fe358816c62bad49f7c",
+      "gitBlobContentSha256": "306c2a822c847209e4929be53252e4bc1424b045d4361a1b9ca9101a812a6850",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/evidence/dev6-puppet-webcam-summary.json",
+      "archivedSha256": "c9b89969aac9cd4964aa67c5cdb93fdaa1140b3c1bade321593aeca2ffde5344",
+      "gitBlobContentSha256": "857f8827355088362e837516ff8644a620728fc64244236b23b90b2fc8f3e4b7",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/evidence/dev6-summary.json",
+      "archivedSha256": "6368d42f1df5e09c763f062b1fdc74fc3fdb07e2911a5d171e7a53b3836e69d3",
+      "gitBlobContentSha256": "fb8047f8e6afc05c2834a8dbfbe1550d0b979e459abf3e8dd0e54620dbf1145d",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/evidence/dev6-three-assets-framing-v4-summary.json",
+      "archivedSha256": "31d0e1a724631e4ffb1566b983897bce03f5dfcea6d22c8853832403907e205d",
+      "gitBlobContentSha256": "74792fe672977e7627b89c45795e3b984484cff087ef927f868355c3e05bc256",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/evidence/macos-candidate-summary.json",
+      "archivedSha256": "e158d61056e3d07243e6ed08240d2cabcd83cd932486c6b86baa7cd133da4ed9",
+      "gitBlobContentSha256": "af38adc416d5a091b804047575585f3c019d9c3d2f89ce565f5a20de42695230",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/evidence/storage-cleanup-20261207.json",
+      "archivedSha256": "394d6f0a763f02ec2bf6595b26be3fd84e9f4b2dc2964c6c9880052d02780c06",
+      "gitBlobContentSha256": "2ce99b941411ac2615bb20d9063fe4c854dc536e57b9819de3ddc980e9fcd581",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/first-version-workflow.md",
+      "archivedSha256": "fc63532c8f4ca3d98656d1e49ef9e3a1c7509b98007a19084467567b4c9995c7",
+      "gitBlobContentSha256": "c5e98334de77a50bc68f2bc387306ba0503b6c98c0da915081d9867a755994f7",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/history/dev6-2e3eb728dbb6-withdrawn-summary.json",
+      "archivedSha256": "2f2fcd8b9d7124a9ede2fe2f0ff4427f770cd5c82d8664256d0db6c0828964e5",
+      "gitBlobContentSha256": "915358e7bf8bccc0a3633fa5f5df56eb72442bec881b924c49efe3c395b45e43",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/history/dev6-ffdded0a1ca1-summary.json",
+      "archivedSha256": "ba70dc2d700b2bb21ae738a25f662a554fdbb4acb7f64269820da03b90cf4fa1",
+      "gitBlobContentSha256": "26c96a5548d4323507ed72b59c91285de0d60f190a04a9b17d90c12f2b6654aa",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/history/verification-dev6-2e3eb728dbb6-withdrawn.md",
+      "archivedSha256": "e933b76d1e5f007251bbcab3b48026c3a59e1c678e9e28686a496281ac543c80",
+      "gitBlobContentSha256": "61dc996ec5233531b83a2a6756b318fcccb02a723ca13c553b20a155dc6d0600",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/history/verification-dev6-ffdded0a1ca1.md",
+      "archivedSha256": "886bdb4513dcd8af035c29877450424253ead75bba1b516562a20e0592683647",
+      "gitBlobContentSha256": "199f25afa237ef2d3c9e9113ae6fd9f2b66f6b9fd96b8b8496a1b7695c76eb18",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/import-preview-shortcuts-fix.md",
+      "archivedSha256": "ca0c280afefb685e8eef65bad45993119283a36bde8c339d56934f4158f60ead",
+      "gitBlobContentSha256": "5fe9b508b56d881a4d16e121e60b89810630dd727f8705d7cfcd30e205826c3d",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/mac-build-plan.md",
+      "archivedSha256": "b1aa2ef4b70790fda1358c3ed46b75c16c13e425ad5c3829a358448e79353980",
+      "gitBlobContentSha256": "405e2a46aafac5b4e754013f634c9eacb02e4bf116ea1d0c80c7250ce92849a2",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/mac-candidate-guide.zh-TW.md",
+      "archivedSha256": "b23ae965083ec5638c9e5d6f069cc2002da4a3f7a0e832ffb8feb91e3eb60a78",
+      "gitBlobContentSha256": "01633862c58cf70c3d47e4d67b30fd2bf1df3b63d997f949d63649860579bbbf",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/macos-free-camera-build.md",
+      "archivedSha256": "a26f5484382395c9d480cf5e0a1933f9b7fa2ac7b478dbd9d980041ebc9cc6e9",
+      "gitBlobContentSha256": "055b55c65b5104d4dc1fd410e4753f4a898646b9c79f17f5a9c7351d98648e2d",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/macos-obs-candidate.zh-TW.md",
+      "archivedSha256": "3418b58405aadffb5943d0b2868f16f76730b7007d63acdbe98be353d1e8c8b1",
+      "gitBlobContentSha256": "2c189e1ed8b9517442090b1934fe7c58b80098d0120dca6337c8e31386f7c6af",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/native-camera-workflow.md",
+      "archivedSha256": "1ef904e483f90b9f122521a8769196fd2d17901c5880e9e484e536b86f90b194",
+      "gitBlobContentSha256": "dd7d96564bd0bb129a57354c2d98eb1825a343c0fb1fed882e3c31aace2735ab",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/native-macos-camera.md",
+      "archivedSha256": "928cbfa231cd923236b02eb07e44504cb188195d1792ce8acb1b9ce0b58ecc34",
+      "gitBlobContentSha256": "39ddae655962076142040457b147a60a8f673176fe5c28a1bf07f8fe5ff0a594",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/native-windows-camera.md",
+      "archivedSha256": "a93ec7ec9042225cff51fc02ac4a8231ab94ebdec3f0af4f474dbe0660f639b3",
+      "gitBlobContentSha256": "0bdeddec034def263bc633333c1424b30d90e1c015c9537beba4c6c721a4fd47",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/offscreen-capture.md",
+      "archivedSha256": "5f711712db99c354977362643a98350b9a6d6811539d0f7bef19dfb61d83cf93",
+      "gitBlobContentSha256": "096cf962e17e8b824597fb3e04502b12e8afa0967d3d18cec9677d7b48d88387",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/package-size-budget.md",
+      "archivedSha256": "6546ad93afdc6b940eb7f879cd0fafaef3fb6370da1f89e7e8c42b02a2b027cf",
+      "gitBlobContentSha256": "3c352b7bcdadefab00abe20e11a01216ebb61be6da641d0b5a13a62d820f158c",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/photo-feasibility.md",
+      "archivedSha256": "883a3c7730141062a57344cfc2a75ee215ac8426bb24e740a1a2f18929a4ae1b",
+      "gitBlobContentSha256": "79e81ec6946b9471e2e46401d25651d5cbd6b451a13388a73802f609e6f0a8ff",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/platform-setup.md",
+      "archivedSha256": "038be094db8283082880300f4adf4ea95b7cfcfcf3bead90a7d04f360d5b34de",
+      "gitBlobContentSha256": "55cf2fe3cbe7ea94cac569a0b4f72a7220ba805518c817dd91ecb539dff25bca",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/product-spec.md",
+      "archivedSha256": "4deb00a650933be9677d9392c8088c79b4c8eb23548188df53b67007af2a5ffb",
+      "gitBlobContentSha256": "ba59a60be081f38278128ca5c595918362e7e0fbc646f72b81c6d292f800e69c",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/publication-audit-report.md",
+      "archivedSha256": "8a5be1e257de6fc3792eff735a552023bb3c6a9fe5a1e13998ad41d1680d176b",
+      "gitBlobContentSha256": "9f51e4472a06eeae9160e5b83b47042b331de6a9d1b6676d84a51f40e851744f",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/publication-readiness.md",
+      "archivedSha256": "b61396e16513ad4ee9653ae1e9a2775222c3b912956a8e9caf2b89b360c5b913",
+      "gitBlobContentSha256": "b435579d2f05f853da0df1f53479c4df7192b6c563598892e61b182cdfa339ce",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/release-retention.md",
+      "archivedSha256": "f8741a3b486899a50c6aafed4b495dff3bffea11f0a5e20612d84b1c1d1aa4e6",
+      "gitBlobContentSha256": "890d6f5e9e816c3bb76c0783b6caa7ce6437e46027be6455f116640b58ac6348",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/verification-2026-12-04.md",
+      "archivedSha256": "db89191df8011e54a726348b696f9c839a9e32790f16a6828ed23422a8d0705c",
+      "gitBlobContentSha256": "8eba24f5fce0cc878280e1378e9e8341281782ecd058c75e91e9daf8a9cff1b4",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/verification-body-speech-repair.md",
+      "archivedSha256": "4e7ba1c8e2f8f17334d82104619dc1effdd4ecd091748b3f91531d6e66a852bf",
+      "gitBlobContentSha256": "47bbefb180d00185d632bf59499ac6cb95d435a952678acceb9f3c18eb5727cf",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/verification-dev4-bootstrap.md",
+      "archivedSha256": "d50374bada5cdf383a5cee628eec4f63d43f2de642dc4796968256f90e816b54",
+      "gitBlobContentSha256": "a921b87f60313b8faee30d6dcb5ba7c21e37851ce27b54d8c42f0f69cef12483",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/verification-dev5-portable.md",
+      "archivedSha256": "82caa94fb3b6c9d49d6eaa47af7c0f76a0e819fab3b2bc68a58a5dfd11d1f8c4",
+      "gitBlobContentSha256": "b4cce200f246cc4ef3e7a0ac18d39c222f5625263e0df5bbb668430d98063a0a",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/verification-dev6-light-engine.md",
+      "archivedSha256": "0dae10371d96b01952742e3f1b4f59766394918b8e16dbb186a4d904608d0f55",
+      "gitBlobContentSha256": "a7e65d3db9cd698c716dd6fc26e91c46aa9f13952d8cfe7036bb881ff62faebb",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/verification-dev6-native720.md",
+      "archivedSha256": "b125118118a4bc184d08f3c8b1b0bb6273f920c5d1f7a2ef755177ffbe97cc59",
+      "gitBlobContentSha256": "a60b1d38fd2e576651eda3b7fe3604b9a5de2608d29f6da7a3ce20c1fce7193e",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/verification-dev6.md",
+      "archivedSha256": "da8450935785952fa8dc4e856bc25203f493eea0f538e5c6dd9c4a21ea4ac4b4",
+      "gitBlobContentSha256": "56664e7adc74e53264b68bc821036aa40d195932bf67b1b0cab5b62ed5a032da",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/verification-expression-profile-consistency.md",
+      "archivedSha256": "811a8ecff378c6e404047275ab4ea62598494b1d529d93d1d2143fb92881f763",
+      "gitBlobContentSha256": "5cec8fabb34e6917af5dde205f12d06f6bee75653733e2064273b08f957267e7",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/verification-expression-relax-v2.md",
+      "archivedSha256": "b2e2b523c7432727118f05a27565d0c9590aee26eb2ecee1c9d520846648b80c",
+      "gitBlobContentSha256": "65b449531c92b12e95843fa5fbda6958ae0e5e5005898569ee32daae14513ba3",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/verification-foreground-layers.md",
+      "archivedSha256": "9def0028d639b1eccf367638877f529e6cb3d1024e1a72a1cd425bae6f76c630",
+      "gitBlobContentSha256": "5a3a1658f695aa4b76c6529fe45f8c7b5065314ffaa95950246acbebf3eb99a7",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/verification-foreground-texture-and-speech.md",
+      "archivedSha256": "0e36a974cc64884c357bd4c2b49ad0f197fcc02838545dbfc9aa5f922b9f35e1",
+      "gitBlobContentSha256": "a4e26467228e171e702eec5782948917a1fb196792f651e6de13370aed681293",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/verification-full-scene-view.md",
+      "archivedSha256": "67ffb8ce883b46abec960a8099b838d47b31bf34683e98727f8f885c476a3e80",
+      "gitBlobContentSha256": "f53ef0a0e9d57b116303a978952383b75dfc605ac0015af2a88c49b57a3c147f",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/verification-gaze-body-speech-v3.md",
+      "archivedSha256": "99b3559e04c7279f761a660297208d78905a1437427eb0040a826137875f9720",
+      "gitBlobContentSha256": "0902c1a70d20df071d0c162f08c2149308fd78420d50902463f6d6e527b639ea",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/verification-installer-runtime-log.md",
+      "archivedSha256": "68eb3bc08cf42cdd9ef2c2a87cd07a80b9a5af4c5c1f00c31affe43e24e2f98e",
+      "gitBlobContentSha256": "07a4c50e0ca53c61243489170333f6c44d3b2466c33fd17d47cc8f31b74b6b75",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/verification-installer-ui1.md",
+      "archivedSha256": "7362f8caa017977370b959fb2c174fbf91084936cf3d97c5bb0a216b7758f0da",
+      "gitBlobContentSha256": "54a40d3184321fc478d5ca0e7f1faf7f28ee613cc2f16eb154f988f709f6ee02",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/verification-layer-prompts.md",
+      "archivedSha256": "f15307715110d901ef05362c64778702780ef93a99f9e2be5fd00041f9e1cb62",
+      "gitBlobContentSha256": "1b27ab49144811bea7791afe2682688f7cf12adc1c24c69ea960053cc4723ed1",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/verification-macos-candidate.md",
+      "archivedSha256": "b237906df4c58ab5cfbfc04c8e8aba34f05b1c82f713c0db41a52e88529df00e",
+      "gitBlobContentSha256": "52a8ec5cfeefd2d11bbb3a270c71f7034cf5459381a4e1bce0fa0ca7c2b35483",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/verification-native-2026-12-04.md",
+      "archivedSha256": "fc924a17a4ec734084ebce7e6c6b073c50b0508ca44cba24c6f51663ae198658",
+      "gitBlobContentSha256": "ceeaf65337da7e3a686596d7b6256e8ba8571c191d41b169afe97ceb817011f2",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/verification-preferences-expression.md",
+      "archivedSha256": "0e7f871a1fefb7041d7eabcd36ca87f9471804d60c78d349637d2f554b1450a9",
+      "gitBlobContentSha256": "d16c4644aae1da9343fc38c0a54de1d8a9bfd6ee8898f20c24e04f2c8e941713",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/verification-puppet-webcam.md",
+      "archivedSha256": "36f3e8fd18b81ef48bc2dc11cb1cb9f7734c47e6d0b14533d08d7f8f7776e428",
+      "gitBlobContentSha256": "d6825c7b9e1d4f3f42cca2a8e5f41aa5c5f224e7606da1794b7ff70aca8647b4",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/verification-release-cleanup-20261206.md",
+      "archivedSha256": "f355509df84f0a62519069c24f4a815ffdd018d363c5254fbc4ef55b96af3d85",
+      "gitBlobContentSha256": "ee643237beb1ff4f3951a7ee983df8cc1dd5e97abd96b98a2b4f42cf455a8a6f",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/verification-scene-flow-recovery.md",
+      "archivedSha256": "a1f7bf629ec75af133aa0cf68a8d3121c31af9b9825170287b9936a9c9eb9c2e",
+      "gitBlobContentSha256": "811d8e36c08a6ffd35d116dcb5155edabedb7300274e85926f99487f49e9024c",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/verification-three-assets-framing-v4.md",
+      "archivedSha256": "4351d73ffc0b9be28308d7445d2ee3d2dc1c3e7559f1ef6da7eebc9d5f811148",
+      "gitBlobContentSha256": "8f84fef9b434eb0d01f07fd0cc2158ec65b3bd67f3e26a34c420c3ee55e7c376",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/windows-dev4-guide.zh-TW.md",
+      "archivedSha256": "c474eb11cbaede0eb990a4d5dd6fbe25706e98d56155aa2e1b6b3c1480e8ca85",
+      "gitBlobContentSha256": "563b962812a3e851f635e5d8666841d4185635a20c746feaa9fef4527223f6c1",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/windows-dev5-portable-guide.zh-TW.md",
+      "archivedSha256": "cc1acf031598927690b5f80714f2c42eb2c2e22ca29f0ff2b287cbe21b6e924b",
+      "gitBlobContentSha256": "c61422509c3745817f49e459a34281b9a06448f0ae39348bea575b872cfe1e7b",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/windows-dev6-guide.zh-TW.md",
+      "archivedSha256": "a455243441bf44c38e3bb6d42921e1cec0f384a4826fe9fce5a0a8b88435a7c6",
+      "gitBlobContentSha256": "e859ad588c28aae92b3f4887593e34dc14eed4d0478fdd881e02740b0197ebc3",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/windows-portable-lifecycle.md",
+      "archivedSha256": "7141d255481d8a877ba76d7c7d026448ef425bc65c8a886cb03cbde05ca5b3c2",
+      "gitBlobContentSha256": "25cb5f044b1af973ec2d500665ea8882e5e33810b894a544ca305cd4f4d15c97",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "docs/work-orders/0001-bootstrap-and-feasibility.md",
+      "archivedSha256": "dea485ec3d3e1f4cc91e106a773695c1f3f1a449add7e578e9858812d53137f9",
+      "gitBlobContentSha256": "ee42b5995cba2758aa0dc43bf3348b55a91b7960ea677b10e6bd9304c2196067",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "examples/asset-plan.example.json",
+      "archivedSha256": "0e1ef5c14e04573038aa15a6000f75a4d6fa0854bb3b45239aa113ae817ffe9d",
+      "gitBlobContentSha256": "7fdc6b1f771cc688aa5bac7f96003ba138cd55b3e29f97966bfee496c4ae7caf",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "helpers/virtualcam/README.md",
+      "archivedSha256": "dc765210e7870bd0cec66eb171a42504794b7f9cf93104f897f2070768773714",
+      "gitBlobContentSha256": "e64524feba535675e6be39e1ae3deb3dac89ead5b4f050b2be3c3bd5032710b1",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "helpers/virtualcam/frame_protocol.py",
+      "archivedSha256": "2867915193dc881a4c13719bb2e0ed3b772977883c1bf0501c411fde3e4557a6",
+      "gitBlobContentSha256": "2867915193dc881a4c13719bb2e0ed3b772977883c1bf0501c411fde3e4557a6",
+      "comparison": "RAW_EXACT"
+    },
+    {
+      "relativePath": "helpers/virtualcam/requirements.txt",
+      "archivedSha256": "30edaf8443ffbd6dd5c83221bdc61b978887722fc11e2c4727646d0df8b8dae2",
+      "gitBlobContentSha256": "c413baeea2e1ddb4652e07656032f683e2c5990855f5acd892217d50f9266aea",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "helpers/virtualcam/test_isolated_bootstrap.py",
+      "archivedSha256": "ac0b3df0ab3fd94563dffbc279ef4c274edfdb1fc7b6b18f543ac0d290b245ab",
+      "gitBlobContentSha256": "b539d575b828c4b1fabfddd04b9159c64d77cbd170d85c8321f0c4ffe7886b53",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "helpers/virtualcam/test_transport.py",
+      "archivedSha256": "4d3d1a91d18b2b86898864d61e296a3de102415a169ff0ddc9f011fb9284f47f",
+      "gitBlobContentSha256": "462d618d904a533906024dac0fd1c70c8c394309687f07cc4154b71e17b565ca",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "helpers/virtualcam/virtualcam_helper.py",
+      "archivedSha256": "c726ff07fdbc4476b75527d064ad38d1e01b860c4a99eb6dd8b24da268c92ab0",
+      "gitBlobContentSha256": "c726ff07fdbc4476b75527d064ad38d1e01b860c4a99eb6dd8b24da268c92ab0",
+      "comparison": "RAW_EXACT"
+    },
+    {
+      "relativePath": "native/macos/README.md",
+      "archivedSha256": "fdf6fb71edb30f043c5e931121d7753e6754c513f0a3fbcd7e0258cbd79b5391",
+      "gitBlobContentSha256": "375850b7b85f0e3c2123e788ed8fbfbab045fd481e7a2c79ad9ff52315fc04f3",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/macos/STATUS.json",
+      "archivedSha256": "0efa7ed5d333fe555e499a3966c4b3455fd9dbf376b5d883983ed1b138e1f33f",
+      "gitBlobContentSha256": "f9b00cafd98a1b805e2f22aee8a7bab43a4aba748bec36a99b73ee1d6c999f99",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/macos/camera-config.json",
+      "archivedSha256": "36f9dbcd7d8c832bc863cb619280ffb3b35670f80b891b47945541047abf77a2",
+      "gitBlobContentSha256": "90f3498285bd8f61d76ef5c9e5866d728f8c915466fc0098a79b4ce59b598a11",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/macos/common/BVCProtocol.swift",
+      "archivedSha256": "c16d0b620c87accc9dd2cc47ad42c4eac42d811cceb0d67fe47b99e5e1213110",
+      "gitBlobContentSha256": "350ec09e8c7d48b4e716a72332f160871dbda8b5ef1870c1f426123e20e9b41c",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/macos/extension/CameraExtension.swift",
+      "archivedSha256": "52f5ef1f1ac436ac6501894e247554b113182c819bd0688477dbff957ca36bf5",
+      "gitBlobContentSha256": "684b55da5cf6d12534fb7bad6d9aa124fa9abe9d3e847226b2ff02534fc676a0",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/macos/extension/main.swift",
+      "archivedSha256": "b81fca56dfb13781c4e1600c3b796d776a31c0a931e2b9b78f582ba9520fc156",
+      "gitBlobContentSha256": "e27c8faefe3364617eb7f216d12e5154cd53055f722b0d8f95849b6e73cf8dab",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/macos/fixtures/manifest.json",
+      "archivedSha256": "f037efc379a67b604478511d4292abd732a39c6c9a917fe88bfb5ffd05312677",
+      "gitBlobContentSha256": "b715e196bbc4cd4ec25c6b4df3d1530e18c7724c69159cd4f3a55186624b3bba",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/macos/fixtures/nonzero-stop-metadata.bvc1",
+      "archivedSha256": "3214a75ccdf452e6dfd461dd9b3b719c90b5c665de329053684d78e8f0de1cf9",
+      "gitBlobContentSha256": "3214a75ccdf452e6dfd461dd9b3b719c90b5c665de329053684d78e8f0de1cf9",
+      "comparison": "RAW_EXACT"
+    },
+    {
+      "relativePath": "native/macos/fixtures/oversized-length.bvc1",
+      "archivedSha256": "e4bf17e250d3b0df62a1bf23b073f3ee891f6cddd4cf9885129a1a378a53f013",
+      "gitBlobContentSha256": "e4bf17e250d3b0df62a1bf23b073f3ee891f6cddd4cf9885129a1a378a53f013",
+      "comparison": "RAW_EXACT"
+    },
+    {
+      "relativePath": "native/macos/fixtures/truncated-frame.bvc1",
+      "archivedSha256": "bb6a0affb1c9800dc9bcacbb63df7b8f32b415eb3b60de04c180d12d265edca1",
+      "gitBlobContentSha256": "bb6a0affb1c9800dc9bcacbb63df7b8f32b415eb3b60de04c180d12d265edca1",
+      "comparison": "RAW_EXACT"
+    },
+    {
+      "relativePath": "native/macos/fixtures/valid-2x2.bvc1",
+      "archivedSha256": "def9ef55c175d91b6dca4d77b5a94707623841690cc751787a217068d5fcc0a3",
+      "gitBlobContentSha256": "def9ef55c175d91b6dca4d77b5a94707623841690cc751787a217068d5fcc0a3",
+      "comparison": "RAW_EXACT"
+    },
+    {
+      "relativePath": "native/macos/fixtures/valid-stop.bvc1",
+      "archivedSha256": "8afa8f6c58c8479fcdf4a766f734ca328bdb12a7846613956f8ae342006102f4",
+      "gitBlobContentSha256": "8afa8f6c58c8479fcdf4a766f734ca328bdb12a7846613956f8ae342006102f4",
+      "comparison": "RAW_EXACT"
+    },
+    {
+      "relativePath": "native/macos/fixtures/wrong-session.bvc1",
+      "archivedSha256": "89cfc356da829364a031232b8f71fe2de2ce5b07350db7a06400c3c3c458a452",
+      "gitBlobContentSha256": "89cfc356da829364a031232b8f71fe2de2ce5b07350db7a06400c3c3c458a452",
+      "comparison": "RAW_EXACT"
+    },
+    {
+      "relativePath": "native/macos/host-bridge/host-bridge.mm",
+      "archivedSha256": "ee11ca5a964e7b0f64ca7bcdb2671bba27763a7fbe5830d1711db1ee8d9ffc2f",
+      "gitBlobContentSha256": "a48b0899821680a322b6c04efe02c247ec6ddb82f4ec93f18d89b116fe4c089d",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/macos/host-bridge/index.d.ts",
+      "archivedSha256": "84b7499a1a2f1be12217419b0ff6c8110efeb42805420ad9d8ca17ab2aee1656",
+      "gitBlobContentSha256": "1d55849f553c57f8d12d23c4b7262f14a752decd1108e9797990393ad1646202",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/macos/plists/ElectronHelper.entitlements.plist.in",
+      "archivedSha256": "a225a557f217253ae8ca33273b40523b89c144f43714168ff209a1a79b378f66",
+      "gitBlobContentSha256": "b43515a84c79bc0b584d0553809d6bd140304261953610711a59c86b57f9e9a6",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/macos/plists/Extension-Info.plist.in",
+      "archivedSha256": "3de04b779396559cdee4138ac566cc463ecfb76bdf173a755803ad69f2a86662",
+      "gitBlobContentSha256": "1e0188fed8e56eb19cb00fb70a037dd99b399fd1b94da301b2e7ff048076fb09",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/macos/plists/Extension.entitlements.plist.in",
+      "archivedSha256": "a9a96e8668811de158545d4fd7b2133896d6b0e6dd372acbaf8b5c54a3411ded",
+      "gitBlobContentSha256": "c376d4da798b83b3932e3d606904b9c7d7aa7c9631388339eb95e5ce12ccd045",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/macos/plists/Host.entitlements.plist.in",
+      "archivedSha256": "0c257616e7a1efa2bfdde7190a0f488f0314b8b971caba9224081bf8900c9213",
+      "gitBlobContentSha256": "2eb328c613455e0a6e7e910a16465143f184be97017a5b241e2a17209cc1cfb2",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/macos/plists/Producer-Info.plist.in",
+      "archivedSha256": "6799c2271b4f7e695c566f5656f5d0ea72794da1b634999d74d4a83620499880",
+      "gitBlobContentSha256": "5b61dbc515457701278478318fd2741d7e02ea339a98d243df71b22d7466f401",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/macos/plists/Producer.entitlements.plist.in",
+      "archivedSha256": "b27087e28bf71098c709abde797618cf5e82a29eb6f0631b4d61aca0a3099672",
+      "gitBlobContentSha256": "c3f2b9987a651ccd5c05981f93c318d7bdc9f2110ecdaf17c9464b7297d1fc58",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/macos/producer/CMIOSink.h",
+      "archivedSha256": "f1f40af929d987700bf1a01f756db9a4c943c34f6a18cec36dfdbb4e9d567715",
+      "gitBlobContentSha256": "643dbcd174f88373ecf3783577d4e8815cc335f3e9ddbce5588c47f8fe13468f",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/macos/producer/CMIOSink.mm",
+      "archivedSha256": "bf3aac6577d72e6737b11c3f9a7f07bb1704096d1d5b7390ea88ae3c20c1972c",
+      "gitBlobContentSha256": "5c0b53fdbf9bb1d1dfcd11227137f9bb3e0f64c98d6bca16827548c611a77cf3",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/macos/producer/main.swift",
+      "archivedSha256": "3d80f4143fcd79f0fe378333bdd359d638e6ca971b735b8f8b844f781f15a2d6",
+      "gitBlobContentSha256": "ba7ffb1a9b8e0b4de1f7ee8fa8139711d38b036b650238fe797ca1ed66c0e395",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/macos/tests/main.swift",
+      "archivedSha256": "1a73ed3eb0b61b4be39d7c46dd0d42bf6f6a81282e998761d0788f942f6c1a4c",
+      "gitBlobContentSha256": "39ef0fbc971e0fea7d04c7a2c86e02ae95b348af7e86b61cfd3b9f2e37560b6b",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/macos/tests/test_motion_runtime.py",
+      "archivedSha256": "e6a5ffaee8fa7edc469a9f86a67ad86d764693eccf8176ba4a33ede6653695a7",
+      "gitBlobContentSha256": "5887b2cf45c652d48a1263cd78ea3e369a09acedf87841f280b0e142fdf29654",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/macos/tests/test_static.py",
+      "archivedSha256": "f65cd020b9b1e131b9a05aa342d3c77f185d340521de89b9aa33819eb684029a",
+      "gitBlobContentSha256": "aaa2eaab431e9197c42c7a8a48c5cd592266cd5ac9f2fc55a739f34d2482f37a",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/macos/tests/test_validation_mode.py",
+      "archivedSha256": "6bd8b14921a41eeda28406c02b5a8a0a88e309601744e927880a71d7b45f54f3",
+      "gitBlobContentSha256": "472079c5e47bde2d2d9f899a1a156bd185271b9f954b1270fe21fcf56b3f18b5",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/LICENSE.microsoft.txt",
+      "archivedSha256": "dea9265341829002e2c23a7372393eb2ed6e26085fb623f38a4ba0af833f30a6",
+      "gitBlobContentSha256": "27ebda9d51f0a56b7e281ccd8230a27236dcb51c05f64b07869ecf6e965d68b0",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/UPSTREAM.json",
+      "archivedSha256": "db93ebe0aba6d0f53be4f800277bcb79025d5eff1aca94523ed3d179095f41e1",
+      "gitBlobContentSha256": "bd33e987a65d0685de13e147f605f86db040bebb538fc71ee1b71ef14efb9484",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/belka_ipc.hpp",
+      "archivedSha256": "322ec30dd8c8a42d85e62fa54e9debbf33bac1df5bc30f28365d73cba298752e",
+      "gitBlobContentSha256": "663d49aead88b2ca026e51182a72037ac7412453b6d3f561aed77c955608e652",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/bootstrap-installer/FullPackageProof.cs",
+      "archivedSha256": "790687dbdec6b5af1939e1149034c24c95293dcefb54fabf3f020ff662a2f74f",
+      "gitBlobContentSha256": "4476c3eb41fb7980757c44f1ff3f999e8a9f0cbeafc781c50bbfc7ef33eb2303",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/bootstrap-installer/SelfTest.cs",
+      "archivedSha256": "adcf5f960909edab194c42821f6dc8708b1b786bf2d872496093739396695e00",
+      "gitBlobContentSha256": "0bcd2a1c3c71b4ccea1dee15e0285050ba35e0d8bc1c9f81d0b515ec84daae85",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/bootstrap-installer/Setup.cs",
+      "archivedSha256": "6412751179e3d3b002852be97ba3fef5df8c0e0e70a7c86e95f8bc88f71a321b",
+      "gitBlobContentSha256": "0a7bf69c645e7b710630606adb351e5b7c4fe1e9bae9ddee521162c8dd649c4b",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/bootstrap-installer/UiContrastProof.cs",
+      "archivedSha256": "0b4cf938563ca20fce6dc2eaf266205bef49e9d68b00379ab6548bf117833322",
+      "gitBlobContentSha256": "09c3b533b522091cfc7cb18bd06d7e12061339c4e09fa363fa711acc41b6a480",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/broker.cpp",
+      "archivedSha256": "54b20f86d073b7d780ed2857cbf4ea5099eadeb1fede00c36ad9367b68f65135",
+      "gitBlobContentSha256": "f35b6d941e227a8ca2b0fdb2ac4815bd4156c5ee8383b6bc8be9f13df4c1bc14",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/installer/CameraSetup.cs",
+      "archivedSha256": "1ed733e1ff5fef99a43cd2f6f25de6179461f0700d6670a4c9407100e3890138",
+      "gitBlobContentSha256": "5cff0aaf54923583c59e2a87b9f8a5f41d890aceaf0e54625714b5d5abe48536",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/installer/InspectInstaller.ps1",
+      "archivedSha256": "6600fc3bb7a4a5ee3f0cb76186a0aab318451052b09e3e1967b1325301b28bd7",
+      "gitBlobContentSha256": "da2270d09ac5065defdb97971a427262afb11f957602d4aa0fb89c7c7f1fc4b1",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/installer/Lifecycle.cs",
+      "archivedSha256": "6c765649d5a863674793ec0775c1f3bc25cf1a5fbae857f216c7cc1d173d3602",
+      "gitBlobContentSha256": "684e4e5ffaefbd7096da2f5cf81305c5a2eba917af7a181d2d9ac35008ced053",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/installer/LifecycleSelfTest.cs",
+      "archivedSha256": "6aa99d506faac8f37f003b195c8e2c23437e680c9e7a7150951a1ec906f6564e",
+      "gitBlobContentSha256": "f193fab510edcbfd7c901c71bf68eb8ce020b26b3bf96697e8b6869f6af667d6",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/installer/README.md",
+      "archivedSha256": "2a8055765498d8544fe0485e218f39a403bb328531810dd8b351ea070e7d8d23",
+      "gitBlobContentSha256": "ad8206e6e80b14fe00fdc70ef6154ff4d91a27fa784d69130043a269b2e96849",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/installer/require-admin.manifest",
+      "archivedSha256": "211be731dfb911c892c10d861f154a7a18b842ab7ef2f48cf49782970cc6adb3",
+      "gitBlobContentSha256": "4fdd0b086663eacbe4969863f50b8c9e017b615dd7649936adfac02fea4c2feb",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/installer/verify-as-invoker.manifest",
+      "archivedSha256": "9028aeb96cb842b6d904578cf2488522a4b08555bbf626b1777a7b656f691f76",
+      "gitBlobContentSha256": "54901dcbc41a6c00e3a3aa525013fc1b16977d440cc463b38fe4e02efbf18552",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/licenses/CppWinRT-MIT.txt",
+      "archivedSha256": "9906940f61b1f0b533fa7d99baf55178b2808fbe113ea51dfbfad8572ccd5f2b",
+      "gitBlobContentSha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/licenses/WIL-MIT.txt",
+      "archivedSha256": "dea9265341829002e2c23a7372393eb2ed6e26085fb623f38a4ba0af833f30a6",
+      "gitBlobContentSha256": "27ebda9d51f0a56b7e281ccd8230a27236dcb51c05f64b07869ecf6e965d68b0",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/licenses/WIL-ThirdPartyNotices.txt",
+      "archivedSha256": "32403680d9c8b4a4c68c0bf650090dcfc063f99ad8a37d7ff84e00d9709a518f",
+      "gitBlobContentSha256": "b1d0aa5e4e0016af85d45817b58e0b72d008e5baa71a1016c75445d00b102864",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/media-source/PipeSecurity.h",
+      "archivedSha256": "ddec531f6b0a699baafa4cb19189cc737b5a4143902ce0fe5373683dcfc680ee",
+      "gitBlobContentSha256": "6b12a4983461107724eb4f288f5960f6a748f8a0fa6d15fa15cee48673a59175",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/media-source/SimpleFrameGenerator.cpp",
+      "archivedSha256": "0124ee8f6088c6253675acc1d0b10ce6b7440a1b9576960900230ab12f92ea3b",
+      "gitBlobContentSha256": "649a03312985cfd7c86e15d8278305f5434f4cf740f32ac5b610ac798fe96c62",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/media-source/SimpleFrameGenerator.h",
+      "archivedSha256": "fb037aa9e1a66d487d5b95e7a3d9779b47286dcaac1a2c9b95d9852781c8c276",
+      "gitBlobContentSha256": "05ab17dfd07f7a77968a4042fdbded1ee8ba75bb90fabb87e17580fc1b68ccd9",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/media-source/SimpleMediaSource.cpp",
+      "archivedSha256": "d32c95123f2fdaf498a334a8316b844fc088764aa84a731ed7ed299511b277c1",
+      "gitBlobContentSha256": "e0cdee54f16ef65bf31828b06545a9f79bdf4c2d2e5f88c0c31bbfb0f3d04db8",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/media-source/SimpleMediaSource.h",
+      "archivedSha256": "936669fdec86322e542b69fb8cd5751bf06f3f9d9cb1d9f3117293911970cd61",
+      "gitBlobContentSha256": "5d2f818f2da866a30e308903c2ff21c0330c35bf7ecf720a57c028fde69b34c2",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/media-source/SimpleMediaStream.cpp",
+      "archivedSha256": "4a4b9462f4d38bab114969d3a20477640328ad9d97e65abe28268a3fcb520e4b",
+      "gitBlobContentSha256": "752c5eb547bb830f482d9c1f02c2dc054841ef52f69b72864f5f1b4285013033",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/media-source/SimpleMediaStream.h",
+      "archivedSha256": "dec64f37b025f1e776236c3408182e25097c4f18860cb408499758e17edd6412",
+      "gitBlobContentSha256": "dd59b242b1e61d1ec3b263c1c9c4735ee61bdd7b3815d24a521f2b17baad91d9",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/media-source/VirtualCameraMediaSource.def",
+      "archivedSha256": "3c90b47b8c116cc40248afaad64fab57a79427542c9d3b5fa06de506e126e05a",
+      "gitBlobContentSha256": "67bff3e14dc3b395a9020241c5c2091fa7bf2b16fb2b20cc793553f90c904391",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/media-source/VirtualCameraMediaSource.h",
+      "archivedSha256": "9fac47f486913e5aef100c174d78c2cfac60fb264d7a1ed91429681ca49b8cd3",
+      "gitBlobContentSha256": "b325d694c9aeeb601810f3e85525eb0a0a76cd36175cd25eeef98ec36e4c656e",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/media-source/VirtualCameraMediaSourceActivate.cpp",
+      "archivedSha256": "afa35d0f2e6b6900b1d7d7afdb519748eee3a921ae97ed8ac36051330a0fbe45",
+      "gitBlobContentSha256": "a097009af49279a3e9cad0a75cd9951630c7412f6beff2e1bad6207a7a36dda3",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/media-source/VirtualCameraMediaSourceActivate.h",
+      "archivedSha256": "ecb227577ca2ba8c0ac453aa3adb99026711b69f6f1bdfb128bc9188e8075a78",
+      "gitBlobContentSha256": "9c1bf497760cdeee299de8b85f35edfb78e6f6b9feb862c976f8180a079a0518",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/media-source/dllmain.cpp",
+      "archivedSha256": "4b57481b4991e3f7908c835e7589dba9964b76ea92d0878759b2ca37a09b9dbb",
+      "gitBlobContentSha256": "117297a0ddcfdd68a8328aa7fe16c66162c4ad7bd7268a7ab8f6912ffe858f4c",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/media-source/pch.h",
+      "archivedSha256": "4fe8085c31b40e77b449bf466d6c1fb8b80ca441df0c6d9e04ab9b71bb8d1ee3",
+      "gitBlobContentSha256": "035bcb67694b010dfb035dff7ae5750b585b41c29c79c289395eab8d892d0743",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/media-source/winrtCommon.cpp",
+      "archivedSha256": "3fe17b367dc8181d422dea18a7a49e026779114e0f4e9c5d18a65d10bfec75f9",
+      "gitBlobContentSha256": "3b9f4e15c1b879f78387f86bf7119f7d88db44dc923633ed5e556286af155354",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/tests/run-tests.mjs",
+      "archivedSha256": "0bd173fc2da7cc5bd76c82f6e0e51d9f382f7d48cf5ca8a18099ad412c8e8de4",
+      "gitBlobContentSha256": "67b01e28c296bb5bdd0cb488333bf232240ff7d6f398aa77473b0b719e989206",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "native/windows/tests/source-smoke.cpp",
+      "archivedSha256": "1f8acfb8e7f6000c71abb978bf4ecb547490ec96eb0a9db558c57670d13e79a0",
+      "gitBlobContentSha256": "26922f221f07bede21f3f854451712834e150a431e1ed31654dce3f5d3a71089",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "package-lock.json",
+      "archivedSha256": "bb3c4b3975a6e196938eb541c913004f2c100670fca5b62c4177ccc1e8ad9846",
+      "gitBlobContentSha256": "89f517cd07419051ee3e9761d63c73fc14a35f5c5302cf28fb22eea931a48ab0",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "package.json",
+      "archivedSha256": "0a7e67bd2471fb579c3310f2fdedac3f7a9495716b46d2a3c680f8846a98bae3",
+      "gitBlobContentSha256": "08f03eb47f3eff192cd40e7520ef379d24b864985e951d24402f4f40ce852691",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/src/aim-control.ts",
+      "archivedSha256": "c7bf6365f70333fdbdc948ed8e883e76bb0df99bd93e1334e52154ac68ce9195",
+      "gitBlobContentSha256": "5f5da1d160de039608b1e9f000488939c99cd1892f9c1c7b04685a128670438f",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/src/asset-plan.ts",
+      "archivedSha256": "bae2228e97d76c9752f78235ffa03775a995de5d4d9ac76dbc5f428fa84f3b11",
+      "gitBlobContentSha256": "323c60abaffbcf5073a361f3679ccfc88317cb9d1e805e0e753162bb49feb682",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/src/body-layer-instructions.ts",
+      "archivedSha256": "45aa76ea1e718c4a42c5f64456e875e6372ce573c1631966f49fb9e11b041789",
+      "gitBlobContentSha256": "0bbec01b6f8132e143a8f4bca17f679ae603e6480bba60c772f19ef624788e47",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/src/body-layer-webgl.ts",
+      "archivedSha256": "f8f74abef5b69923c85b91a69860afaf0da95eae86ad86170728fa796a55f2a3",
+      "gitBlobContentSha256": "88226a2d9d61ad5777b766efeebd78299cb311b877662d4dce5078b19717d575",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/src/body-layer.ts",
+      "archivedSha256": "b595b1a90317e12e352755b7b17b1b78dba601888a85210eace0f873bbc39315",
+      "gitBlobContentSha256": "7bcd0aef0df4eda636880d010d4d8bbb78b6d54092dd78e05720805e3f09533d",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/src/body-lean-webgl.ts",
+      "archivedSha256": "cecf135fad9ad90a90027af4062b0f8580abad08e732c3ae599808f7738f0045",
+      "gitBlobContentSha256": "39f2e1d2518fc58a653898728cb71059f6230d78e01b2eeefe9a9ae515e85992",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/src/body-lean.ts",
+      "archivedSha256": "1bba860599edfdf23abb6c0762d6b14de229eadc71cd2d5fe0ef901d2778441f",
+      "gitBlobContentSha256": "de957e22485e9b0d7d603ee7ddf11eb40b79f06a2180ce5e9fa2565f6402865d",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/src/camera-scene-instructions.ts",
+      "archivedSha256": "0c0405f1db11f10299e3dfc7ad79d2f952f291f0b1e8f052d6bfa937fda6afbb",
+      "gitBlobContentSha256": "21f185fdd07eb8354e0143c963c19e6d1c7b356cbd914b5bf3cb0d979776b121",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/src/ccd-sensor.ts",
+      "archivedSha256": "53777526b741c5b3163bf9f06408586b25f9371ffe888c3e17964d8ed27dfba0",
+      "gitBlobContentSha256": "ee75aa05c5f686da82d2bf649b4afe4df44a59d987f9fd2c356395a5966f1436",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/src/clip-player.ts",
+      "archivedSha256": "516db688ba419181d78d01c8d5ffb2a104985c2d32064c6842f7aeca34e4095a",
+      "gitBlobContentSha256": "673f3ddbdf9f1e19b9bd8eeca2e593d8b9d9768e3025472a80115b149d8b7197",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/src/frame-protocol.ts",
+      "archivedSha256": "37bb095e4cd16bbb05af0b49b7a17035d821579407675327f8321f4cc5fbbac8",
+      "gitBlobContentSha256": "837730bff83f94fdd4e6bc8be7d9bfac4b8e210ee6639a0c6e78f99ca84c6476",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/src/frame-view.ts",
+      "archivedSha256": "d2f10bfad8d18d71e0e429f06f16431d0907fb8574e5f6df5512a77193059759",
+      "gitBlobContentSha256": "a89c64c96b936e984bb296f7f55318601df704380ed93621309b555e84478e79",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/src/generated-alignment.ts",
+      "archivedSha256": "078b43917a0dc7b4736e08f300ef954b049644fed567445b59c4b6e907396bd4",
+      "gitBlobContentSha256": "325ecba50a1b3f24db222fb3eb1c4bfb0e5d07c34d95be3c7b3dd2e34f093c1f",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/src/layered-motion.ts",
+      "archivedSha256": "bbae76d319982f0b2d89b844647012f5b68c83d714c13f77cdc2307489245be4",
+      "gitBlobContentSha256": "25be27cfa6f29ff7e67341292087fd802028d1517fc98064574121e290ec70c0",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/src/motion-bundle.ts",
+      "archivedSha256": "f5a1fc496268bb885597babf5be897a0fc54a990dfe7f085688ac58f908da489",
+      "gitBlobContentSha256": "842c81cc4f007ebd493e07fb765ef71096f751e31cf148ce8489daeff9f22768",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/src/motion-clips.ts",
+      "archivedSha256": "d85ec9c097d1c21e8a90e1ce419b04746fdad39154900f1d6a9d821e633df35c",
+      "gitBlobContentSha256": "542cc5af8527b5b19fccd82ce9f24ef1116f815ffb8c8ed221010fda69903103",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/src/motion-controller.ts",
+      "archivedSha256": "0beb21417c2a7b1bbb518c64595914f077c727eb72a7944318ddf02ede39136b",
+      "gitBlobContentSha256": "a22232d0c18235f95af5b0899bbe5fe2ef52a546e37a82f873e14cd5eb6e62cc",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/src/natural-idle.ts",
+      "archivedSha256": "50e8466c50d42c1b177c6167507870ea760a0bb73cb48f0699900e0917a18d05",
+      "gitBlobContentSha256": "e04e86ad03662fe961c05de6b402132e737383433bbcc554beda5651be8ca09a",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/src/natural-speech.ts",
+      "archivedSha256": "f10e3f2f6f21fa2ac87e51455f6e4312b0aabc3c1def7a407d784a708c4069b4",
+      "gitBlobContentSha256": "969f8ddce864781b1a02571a7e025523e5fa4f1fe0fedfe6f138fdbfe382f75b",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/src/photo-preparation.ts",
+      "archivedSha256": "74b5f6624a9e1bbb458729044e5e43d9539a36569796fec8bea79fc84afd1807",
+      "gitBlobContentSha256": "0bbd5380f3872a2bcfa7653adc4f4961f47c9f3eefe3650968bb552ea4e09a78",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/src/prepared-bundle.ts",
+      "archivedSha256": "d7080efe93cc9b3fc3dd31a2ba71027b373bfdc04c16c0ed661a71b1f57dcba5",
+      "gitBlobContentSha256": "e5c2986ef6c6964415a5161fda720619ce2d9210a33eebd1ad1cde6520e75ca2",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/src/rgba-png.ts",
+      "archivedSha256": "64ac1ea1c2c106d2eb77394fa4cd94eeaf556ede93ccfe4bcf33851b259d6c31",
+      "gitBlobContentSha256": "e5f550824a778f399473bb2bedf568013d1efa9a59302273f7e310b478b93416",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/src/scene-view.ts",
+      "archivedSha256": "a735f171222767df84843fabf747fe8fef987a90278b96b04ab44a1e4503206e",
+      "gitBlobContentSha256": "64f275a91615537af1612008f7d20121f908346b4784d2b765eccc1f1477eecc",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/src/signal-artifacts.ts",
+      "archivedSha256": "b3bdcdce48e584ae3f0f06b095f9735b1722e2ec36d3dd8161ce43eb4fdaa43d",
+      "gitBlobContentSha256": "10aef43f09a50e13ad08f3af32455eb651989757ccba9a8e1132c324f2b4e158",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/src/source-expression.ts",
+      "archivedSha256": "f50d6edd08245dd11da0e53176542c1baa4f6ceaf473c1a3f54b3fe41b869df1",
+      "gitBlobContentSha256": "cfaa12cf7960d34d628fbb258f43f4446c690de413ff7684afed519b43cd8689",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/src/source-framing.ts",
+      "archivedSha256": "7460ea66457b03d68e95c063b8fbcad961c6af262e5a3d9b17024cd76af57672",
+      "gitBlobContentSha256": "e75e960adaa547b088e8e32640e8e0aa6f4cabb12cdbfb914669289903d6ddca",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/src/source-photo-error.ts",
+      "archivedSha256": "2054021fbab5a9231e897fd1ac73a142ec096799f411bb3d9a493050505eded0",
+      "gitBlobContentSha256": "274d8f4909fc1accdfa05acc3807e7191bf6cdad4a4f32b149462001398be5f1",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/src/webcam-sensor.ts",
+      "archivedSha256": "fa3f0a3b3b49b83c6e952aabfd6c9f1ec289e52153f050fc4aadc7932c3bb1db",
+      "gitBlobContentSha256": "88739a10432937befaedb0e7da736fa92f25f5c8a97cdd4a9eef57d97a23b117",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/acceleration.test.ts",
+      "archivedSha256": "9e2e2d97ebf603fe537f0fcf8eb1ef5e7e3c843219589f196e01e608ac7fdcc2",
+      "gitBlobContentSha256": "f2f0d3467504515fddebab75aaf471bbe85c62adc79fd12b5031eb8ac2f23091",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/actions-shortcuts.test.ts",
+      "archivedSha256": "2eefb7557e54a6f12791a454916c2f5b9928de8efa491b28bb13fb8a2f3b4e01",
+      "gitBlobContentSha256": "30b9b50482939b6fd6205e1e76b759ac17a384da344d2397a972c68597fe6559",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/aim-control.test.ts",
+      "archivedSha256": "0ad8f1cb7a21624aca52b4cf0b29039549c616db4768f99c83e9e556e565f080",
+      "gitBlobContentSha256": "914dace4cc10d7fdbe7d9fbbcca8754773bf72e44885d22188ee3a68d99dcdd7",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/asset-plan.test.ts",
+      "archivedSha256": "89ffbe2274e4edfcdc08a7f305495c8d58642d52796c5cb286d5b69e49482b1d",
+      "gitBlobContentSha256": "4e6ce93925fbf9f6315b61b801754046a613ae380724365762a0818ea6ee87c8",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/avatar-persistence.test.ts",
+      "archivedSha256": "f6b963c55a3be517559e28c2bb2fc2007cef80d580b832001ece1f98d894d2af",
+      "gitBlobContentSha256": "0a329c8b34743323ec7a7d96f57edac0f1cc22c7406c6a28e266fabd86050466",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/body-layer-instructions.test.ts",
+      "archivedSha256": "3cd68e44a041a2d4a9bfbc64f7769f2e301c293021b6ada6783fb6af3a7c4f4a",
+      "gitBlobContentSha256": "2e540a121e748c659bf16e8578beb0c4defb9e2860fdf4cce63f5365fb1a3ea2",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/body-layer.test.ts",
+      "archivedSha256": "ae441f259bf6dc21a92b5481a309e7ceb51458a4fb684aede2c9869baf9143bf",
+      "gitBlobContentSha256": "9eadbc918f68069811f2aa85b3102e626e32cd91088051b6631c6de929774b95",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/body-lean.test.ts",
+      "archivedSha256": "d1831d61b56fa75d6d7cc9632737579d69b784c46592b1350a3823913f99124a",
+      "gitBlobContentSha256": "eb5b48734c3c4ecf5009acae241ab7d0d23be7f3decf18b4d6b5f43c4edd56be",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/build-identity.test.ts",
+      "archivedSha256": "645b9dd443f847d3472eca4e1d7eda0698e7707c0eb9b71bf5d336374bc2a350",
+      "gitBlobContentSha256": "0f77fbcaf7f58161f9c589dbea3c40111887899e656c94e304a33460d8cf36bb",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/camera-backend.test.ts",
+      "archivedSha256": "ca33d8de93c5958803132ec76af61aeeb414809e93a35e330faf545873964b40",
+      "gitBlobContentSha256": "fd4b3c278b44ef892c9d9da172c94ca7799f92d9b4ce05ce296fd2b304ba31c6",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/camera-installer.test.ts",
+      "archivedSha256": "83a953ec669c362be2eb19b8db34eab8cc3add955a91e20c4bade86edda57833",
+      "gitBlobContentSha256": "d99f3e898e19bec94eb5070d2fa1b908de1816e50ed1f68d75e44af4ef8d5b5d",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/camera-motion-recipe.test.ts",
+      "archivedSha256": "a54e05b92185e6b649cbf0d4af56d1c19671ea03674989963ffda869e4fc3ab8",
+      "gitBlobContentSha256": "78e0409d6ff99223977c57155e4ca8e3ba78db99d262a00eff9947bbdc2857c4",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/camera-scene-instructions.test.ts",
+      "archivedSha256": "6fb1e9aa114a3933673b688326cbc915b834ae291abbb6671e00375f9f93099b",
+      "gitBlobContentSha256": "4fb1a28385d9a9551e106c211a9e2139a14c549938fbe1b433116bdba41f36cd",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/ccd-sensor.test.ts",
+      "archivedSha256": "4289fde5070134256dc2d3a0b5614588f0b95f7e2a6a6323e0095cb7f95fcf6f",
+      "gitBlobContentSha256": "36a2c65413fb3c21eda185a22ff0b26ad46c622502bbf4eccbba316700e951c7",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/clip-player-look-camera.test.ts",
+      "archivedSha256": "4848eda9b8e29a2d84fc04fe3f68fa775d1692a1ec8fbb5d5460822b526fb8d4",
+      "gitBlobContentSha256": "cf4e464f2ec973141e9ec157d6af13e9828a748613552e08c4e32084cd93dc54",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/clip-player.test.ts",
+      "archivedSha256": "6aad0d09666925aba125bf8de4d56222514c798942a6b20fcdd9396eced1d443",
+      "gitBlobContentSha256": "6265c2e2d8ee7474868329c7cf5bcafc5152ed67aceea7353f8f8852f014afb8",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/component-installation.test.ts",
+      "archivedSha256": "70baa1589e7db419baadf986f45178a6671cfc8da0a57dffafbb33345b9c10cf",
+      "gitBlobContentSha256": "789f89e2fa9cd6c99a8e760c99f5404114f0a90ab571be6134f0c5761242829c",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/component-storage.test.ts",
+      "archivedSha256": "f9ca01e164742e15b8652d9d3745a18ac00af56d56f438525456c4f3ee07ab3b",
+      "gitBlobContentSha256": "1958fa5580fb06891348f91523b0366a85700c894b342318bab4f155dc0805d3",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/expression-family-main.test.ts",
+      "archivedSha256": "1e458bf0a74738cd4b4a2249421052f2cca67dee146436a6f673d04cf42047cb",
+      "gitBlobContentSha256": "8e26ee1837b0b6d363dab4f58b3a6dcefa39fed8ded814b864613a248a62c327",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/expression-family.test.ts",
+      "archivedSha256": "48e58a692668c6ee6326bf546b986c957e69851309dd82c091b876c3be26823a",
+      "gitBlobContentSha256": "8c22540ebcc250fb9ac2846f6ab99ee61345a9615fa09e438e766e74f9b93480",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/expression-main.test.ts",
+      "archivedSha256": "da1e1ab67a51af53fe3d55d66f8c260175f01e7e75ae1edf5446ab3aab2eb307",
+      "gitBlobContentSha256": "7fa32527c9f158a79ea6d602aa73a548795c3ebaf64021e6e74f59a543e1acd1",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/expression-ui.test.ts",
+      "archivedSha256": "4112e2cd7c843d3dbd962d7a1692f297988e50a3d543960478f9d1623ac7efee",
+      "gitBlobContentSha256": "7498f004b59ce91967f523dea512023d216c8337997285a9de3c394b0c969bb9",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/foreground-texture-version.test.ts",
+      "archivedSha256": "08cd23122b126c1390b6881e424634a68d1491160699871c54fe7bf7e65c9b8d",
+      "gitBlobContentSha256": "62d106cd43668e715fb749a981b716dabd25b11c43e6830ef7472175101b5a5f",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/frame-protocol.test.ts",
+      "archivedSha256": "477e102dd183c934646e1e2cf808582b2e3c4eec96b7e9e17afbccccdb6f5e02",
+      "gitBlobContentSha256": "30f16bec7fb5af75b3f2aabe66de1962e7a7c1e34569df638d53d1eca652c6c4",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/frame-view.test.ts",
+      "archivedSha256": "53602f5dc78e12f6a9bd9481dcf007bc486c80a38a7be776779eeb37fa810c4c",
+      "gitBlobContentSha256": "d01eefc177d24fd2d09c1abba0e0b7e9894eb5b847bab328b0076846d98331d7",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/generated-alignment.test.ts",
+      "archivedSha256": "a84f228693e86a919119a2fe1f0c0fa1642e4a782388ebbb467ea191870c3739",
+      "gitBlobContentSha256": "a2f7efb641c30f0f49b5994c69ed685b0f8aba6dd40be25ce43e7a5e67917f0f",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/layered-motion.test.ts",
+      "archivedSha256": "9a605b7e479e4920d7534681949e7a274e830da4088253051fcb02e9c6b0465f",
+      "gitBlobContentSha256": "2ccc7bb06273eedf2aa048c40c722414ee9811960cbf80b1b2bfebbdf6858d88",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/light-component-installation.test.ts",
+      "archivedSha256": "d0183d219973eb5a9877af81d45260e7bc163ca600e8321af1fd15883a570fd0",
+      "gitBlobContentSha256": "f6d73598f2f36a3e838fccb28773fea4b67e70daf36ecdc72189d1f2020df154",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/mac-component-installation.test.ts",
+      "archivedSha256": "5691c61989bfbb489cd87ee2022a00d94b704f27fd7ede4d1039115d2154c7ab",
+      "gitBlobContentSha256": "7a09113ec40e76825536ec2393334f9386e9d492d1654e57f22a9d4a871e81c5",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/mac-obs-setup.test.ts",
+      "archivedSha256": "c9f3d6a85f70f38dd7d9c17b4ce34500317c034ca0fd0eb1a7e0d35d3fedeeb1",
+      "gitBlobContentSha256": "e4b384fe7a47c36d185c637c5c74cf91a01076edb05d26db4a1231c485822a81",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/mac-portable-storage.test.ts",
+      "archivedSha256": "b01ee827028bc610157ccaaf3d3f3f370ac4dc8f1a429a5e46ef7ce937a24e58",
+      "gitBlobContentSha256": "2a23126501a51d191b660ba62c687ba601bb62bcecfb4def7a6be5c218021c65",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/motion-body-lean.test.ts",
+      "archivedSha256": "559dbcad3c3227698f69becef08c324a320b1ec392fce426bd5c6d41c0e437e7",
+      "gitBlobContentSha256": "e073c2191872ba365ad58011e76c4bf1e6a37e00508ecc4492ef262133dfbc9f",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/motion-bundle-fixtures.ts",
+      "archivedSha256": "80b49189f863cdc71854649655b4f6e2d03a5885a2068093a8b79ef1f5746b36",
+      "gitBlobContentSha256": "f58433329c1909b010ab973dd0db4dfd1f2cffb09786ccb585e1582f92a91695",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/motion-bundle.test.ts",
+      "archivedSha256": "fc4c501eef42b1bbe9457e88ebef1254e4fdca1cb3c70e4471e9a18a067de385",
+      "gitBlobContentSha256": "c0025aa9a990c601655e92b8ead00bae3f428ba2daca6644299f7d9cae7aee98",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/motion-controller.test.ts",
+      "archivedSha256": "b48389bf10b6a7e29b3f9d9542f9fc0ad1e397b0b6bcf88373e2b2df3f9e25ca",
+      "gitBlobContentSha256": "4205fe141af73c66f5216910887f6b6f62f2dbc8336bdb7964aaaa84bd9ac45c",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/motion-diagnostics.test.ts",
+      "archivedSha256": "f583f0ee3db08cb8b0bd54b37d0e2762c85d37db034a0bc66bb73fadb26d6672",
+      "gitBlobContentSha256": "0d99cd7cb1932f8ce4e1410773ac0cfa1f22aa8c936a682f32b2a1202c5895c8",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/motion-expression-fixtures.ts",
+      "archivedSha256": "8e19e776f420c9bc3c3b085fdd1972ad1c38dc9a728d6ca074d165a5e2c083be",
+      "gitBlobContentSha256": "2fc7105111207ad124d3207fdf2addea58d400d93802943f559e394cc3b8922a",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/motion-expression-profile-fixtures.ts",
+      "archivedSha256": "288fa3f03c40a600fc67ff4fdb95ad7b939ecbfcc327bff51cd683f066e1f7f3",
+      "gitBlobContentSha256": "2ff31b57fdfe2596253ee9d261ce1e30845a6c4f3b3dc6d0c1f4a8568c91d02c",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/motion-expression-profile.test.ts",
+      "archivedSha256": "49eb76e88ebb724d396960bae4fc82993e459205bdb152a72128a41781706d8e",
+      "gitBlobContentSha256": "95fbdd78aec023af5ee7292dd4e810c21aaaeda5c1b1e281b13b704ebb599c2d",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/motion-expression.test.ts",
+      "archivedSha256": "ea069dac6453d6308e9ac424aa41236a4582a43e6433d86ce45d277e1bcb1150",
+      "gitBlobContentSha256": "a2676c2059c3acb9c7eb8a39d8750704f3785fbbd44df5f5c9f7d5969deb78f1",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/motion-foreground-fixtures.ts",
+      "archivedSha256": "de66422220872df6034d004a0dc4c1af3c86386a8fc34202189d4e0e8839ad4d",
+      "gitBlobContentSha256": "7733b2baacd36c922f1742184c4258c0da98a2fac063d67c6a81ceec34a67d55",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/motion-foreground.test.ts",
+      "archivedSha256": "1eff13f8dfc9a89c04406ebe52bea16a33988aa5f0b1a47a46c75c96cdcc61f4",
+      "gitBlobContentSha256": "9e4753110a2898a4e744606a63a41e7f1d8eab325d63cc91d19479be6be9d356",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/motion-look-camera-fixtures.ts",
+      "archivedSha256": "aafcb9427a1e2fb3b119a7911ff456e3d4c0586987f7f2fdba74eb9e4bd3fdbb",
+      "gitBlobContentSha256": "0762165715c79e37b029865be0831763b3918033921efcce237bad8b01b5690b",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/motion-look-camera.test.ts",
+      "archivedSha256": "7a1c231fb017af2d2511712f19700d513e0d3f883092682ad69de6122fec51e3",
+      "gitBlobContentSha256": "4cafc66985948fa83fe2323b3ef0ca52e3a2c5a65e2378b1d1e7dead5895cd2d",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/motion-look-control-fixtures.ts",
+      "archivedSha256": "eb212bb7c8e1e5ddc3b6266a45c1f0411927e3c61b3dafd3aae2418255bbcc30",
+      "gitBlobContentSha256": "a5ea14a4fa57cd639dd0209fbd9bf55fc01ce53a2c013ad646dc619bcfd5db38",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/motion-look-control.test.ts",
+      "archivedSha256": "380567b66e03688edc0d0f1c17680bdedb41665a5373c0e58a6e228fb66c8a1f",
+      "gitBlobContentSha256": "f5114e8837cc809029813f62977e400a0e07912990d5bc1d4c6d19b60f219e33",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/motion-native-bundle.test.ts",
+      "archivedSha256": "667a317f400699685d15a8559e855566ffc541c1493197d267ec41941af8edb1",
+      "gitBlobContentSha256": "7e30f357e90cd145ee0f7794132cbef5f8d7aa2d561d16493749cd4689a75fc1",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/motion-native-fixtures.ts",
+      "archivedSha256": "55eb35e9cf80038b633f7636a022ba3c51dcc25d9e5758ebee93b418c649e2b1",
+      "gitBlobContentSha256": "4df6c96b7e359256f30bd486cf7ffac4c64f9783bc2c4c70a1a3d75f78dfe1ea",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/motion-preparation.test.ts",
+      "archivedSha256": "ba5971449e23ea804502862df42d473fa8ac8c162ece9766ba5941e1625e8ab0",
+      "gitBlobContentSha256": "1c9d83526837caf62daf042214de69edb7c003a50bb174b862d3cef6e781dbcd",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/motion-speaking-fixtures.ts",
+      "archivedSha256": "07911edeef6d71baf545b9a77689c39127bb3bddc2f5d80bccfde67b536a8c8b",
+      "gitBlobContentSha256": "9dbd3f2c37d5931170d33df85a589099a13f2082fe096e33e40e557edadebf58",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/motion-speaking.test.ts",
+      "archivedSha256": "ce0d228da787181885975c5f699607d6db13d59908ce906e674f5163d51c767e",
+      "gitBlobContentSha256": "8f4d622122214bba4d7d2f7e92f191b9e6d670b7ae8d7ee2a17523e502219f9c",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/natural-idle.test.ts",
+      "archivedSha256": "6a2ba8dfcc0289c1a52107730395f5048a191cc19a4e6203a2149ab2a0d6378c",
+      "gitBlobContentSha256": "21a3585646562b7c92c1988af253956f84a332a943c57ebba7c4e52b95225c4e",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/natural-speech.test.ts",
+      "archivedSha256": "5de70507123cbe59728b70d452fe11bf8d784e28c51788b71dcd799112166f45",
+      "gitBlobContentSha256": "1af882ed488f262288a2b43304f4921b929e8ad0ebef6fcbb840b0bade3dcff4",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/output-settings.test.ts",
+      "archivedSha256": "3f070010d7b09c75e50452e848ef7940c26b8ede4d9fbac3c3c09a503eda1a37",
+      "gitBlobContentSha256": "66b015ab80ec2e7caf2944f02eabc520898d5e0407a0c9c07b3cac2a85b081a1",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/photo-input.test.ts",
+      "archivedSha256": "3d76d28d1afbeea01da6bf8f49c397162e0567054ac4acb7250e6029686a0b24",
+      "gitBlobContentSha256": "07e8a95dcab56b27109993e4347e0dedb1cebfd312195388d8e932402d951636",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/photo-preparation-content-rect.test.ts",
+      "archivedSha256": "a6dcdc5d42401837f2426f90925152ed4314761a6832555eba688ca7dcaf26c1",
+      "gitBlobContentSha256": "6b19c43ca44ecb3fcb8788edb34edc8b193823355fa99e57be9dd6473734635b",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/photo-preparation.test.ts",
+      "archivedSha256": "962ba4bae27085cc950e22c2342a310793776bffc0d1ac895a779f163273fd03",
+      "gitBlobContentSha256": "8da6e3360e7ad6377f9c615748125c4a240967cd95f5d2bacf31655fc48356f4",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/portable-storage.test.ts",
+      "archivedSha256": "a00135dfa48552696e449813487f5a8805511389b40d195151653a803d9c14fe",
+      "gitBlobContentSha256": "a1d79fb48cf2ae14524fb2a332d03e96041fde5523b829c93068c41628a0258b",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/preferences-main.test.ts",
+      "archivedSha256": "c1376f03d26b74b5a478a3125bc803c09490ec79e660729dc4ec130d3f5795c6",
+      "gitBlobContentSha256": "e05186807dc35bee3e62277f053d724361364b57cf159e39f29914f74c342a67",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/preferences.test.ts",
+      "archivedSha256": "94613d7286e81dd86dfb899cd8cdc48108b25319b0f126002c61bfb02cb2e335",
+      "gitBlobContentSha256": "349c273c6805ee9fd7e19752a97b11901d1a9873f2de68a52162e16b498ce1bf",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/prepared-bundle.test.ts",
+      "archivedSha256": "82f5e2e6fae12d3b0e7b42a067a36d801f58874b0a6d056073047c8035a7a762",
+      "gitBlobContentSha256": "e54d991bdff7e8a8fe7c63dbfa5428ec241e8adc36435df59176e5c621ea8926",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/progress-eta.test.ts",
+      "archivedSha256": "7f496b610ed2c62b60cf0226d4ebe5a397fc2a48fd7d15ac26c0fb1c73cd337c",
+      "gitBlobContentSha256": "0b1105f8221fcebad33692cb291bfb744861b46d0ca7a4ebf20a99d423f432de",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/rgba-png.test.ts",
+      "archivedSha256": "7c30b15011030f978b11b255f248c4977dff9f92336378b6194c57ca84c158e8",
+      "gitBlobContentSha256": "dfb0e6792de1bc8bc312fa600c2bad9783901968cde63f84212a9e71eb7bdd1c",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/scene-view.test.ts",
+      "archivedSha256": "59d02d2b91c1be2383d5496a7192ebd4f41d7b88cad2b6181178fdd7996ee96d",
+      "gitBlobContentSha256": "ec09e5ad962a99568023c68d18ee641183200406eb10d115b476a3a8242c8ffe",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/shortcut-labels.test.ts",
+      "archivedSha256": "73473975deb40bf9daa07259185ec80bc3eb7477059406786f3be43110d3f886",
+      "gitBlobContentSha256": "a30269be713fd1fa6d5e149f340612c3380078c95ff6b3c95875f0eb0bb68ee2",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/signal-artifacts.test.ts",
+      "archivedSha256": "34243ed69ec00996587ff591f3451fecd032f8584eb018766ec672fbd68321d1",
+      "gitBlobContentSha256": "90d2ce4ef18b750f0a37aefdf17232bec92f8fcbde5b0366c3b77abe1c41e66f",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/source-expression.test.ts",
+      "archivedSha256": "13dfecbdda0d00839c036864f08ae4392af0c31fdb0e7a66babc0cdb2a6e4341",
+      "gitBlobContentSha256": "d394949ae4fc0ec7e5c7477340f4a8190a47839aa4a75372b34a1c566c85c40c",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/source-framing.test.ts",
+      "archivedSha256": "8110575a9cbc0ff43aec5e101837f9addb77b9f658a6954a03fdc150c9cb681f",
+      "gitBlobContentSha256": "9e53d13d75f2281e7c9a5c97bd3a7e75832f77a3eb05121008f968d9125e6c29",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/source-photo-error.test.ts",
+      "archivedSha256": "f9ed0375f9b5074d11ed394e32690683368df70a618d21b45c315fd04ee49509",
+      "gitBlobContentSha256": "773089b95055cba80bf61ae309690b52db0120f7013943bb4790ad7246ffc7b4",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/source-scene-main.test.ts",
+      "archivedSha256": "ceee825dde34768172ff163f1a3c7dec7fc1a1bde81c8d2d222d516cef085a88",
+      "gitBlobContentSha256": "c29b2f8f03a428147cec4080ea730bd93541782bac6ec0bc25cc18a96b2546d6",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/source-scene-storage.test.ts",
+      "archivedSha256": "f45dc11fb79ff4c518fd2aa7cd6311370c036b555ba0d17f57a5de11cd677069",
+      "gitBlobContentSha256": "de4180efea946435fec22f7a9a4ec95de59cf5366008c95809133fde87cf0ec7",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/source-scene-workflow.test.ts",
+      "archivedSha256": "2e3f2047092496dca8fc74374bbe0a6dd3bb7401527890d99edbcfdfaec5fdcd",
+      "gitBlobContentSha256": "6d209470004e88da06bc81285292dfdd0fc7a1a4c77f8c4700c7ba6dc1c3d721",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/speaking-base.test.ts",
+      "archivedSha256": "d64cb9ab57621580224985f86affc55c9990c08bf508be008ba2cdbbcd4943d4",
+      "gitBlobContentSha256": "bb97c43f7bd449bef2b406c5fd0e7360d9c715b8b939ea423f08725bf9b3b55f",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/speaking-preparation.test.ts",
+      "archivedSha256": "cb0a6f5becf6d51dcb2b02e3c74b8d275c5fcb227c80e00c8df039aa4af8150f",
+      "gitBlobContentSha256": "2069ef52a0973bbba7cb19b861311767bbb6a930af7326de6db4aab034c64919",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/virtualcam-supervisor.test.ts",
+      "archivedSha256": "ef082d748a391a58a192e1f289a50f9161be0e5da99365eda5379523bcfbe21b",
+      "gitBlobContentSha256": "8bf0c71f0e0737f3dda8363c67c2f84ec80648e62686b11effce7c334d0de576",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "packages/avatar-core/test/webcam-sensor.test.ts",
+      "archivedSha256": "52c82b390491ec930557e70a32390686c932843ac66616aca7201bc7a8be9b7d",
+      "gitBlobContentSha256": "0ba358417763df2b0874d9a785bbfb1f0d8170703bfb8cdb00c7c76bad03009e",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "prompts/asset-plan.zh-TW.md",
+      "archivedSha256": "b6a93dfb51198a6597a57f05719482bf7272d400882bcc22fa35092383b53999",
+      "gitBlobContentSha256": "cdee2ad4ad6e9faf85c83f2114e35a0f14989db33fb6763bf511c98bb0a4702b",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "schemas/asset-plan.schema.json",
+      "archivedSha256": "000dec998f2a35cfdcf49165f0088745151c1c87e94fc8879d829f11c63aea56",
+      "gitBlobContentSha256": "13b49461efc5a62cfb2ed2d63ec38bb7314515a20f497997ff966daa02cff91f",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "schemas/motion-bundle.schema.json",
+      "archivedSha256": "bf6b9b95e204c8b3469ca0e15151bffdd0947ccd963bb0a57e2afdc6e11df5a8",
+      "gitBlobContentSha256": "006d9a57ca2ddaa2e6024623e8a4b43e165cd21bfb4a7386ff7795c5e2130ce9",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "schemas/prepared-bundle.schema.json",
+      "archivedSha256": "985a8a67f2a14db344ac1cb0701a6b706478db9e50a6b3de2b0e9c7bca9761c9",
+      "gitBlobContentSha256": "b3513013bb9e52939a2f81777c227a5608371f3857b60b05c633504ec09a6989",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "tools/ai-workflow-continuation.mjs",
+      "archivedSha256": "fda9901cc17463f50faf772c55c28305fca795ec307ce4744d8f1a6c4da48c2c",
+      "gitBlobContentSha256": "f2600c463ee0743590e88cfbf18b1cd8debe21a85407a9993a9333c24eaa8105",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "tools/ai-workflow-smoke.mjs",
+      "archivedSha256": "b708c76c0ca42eb4b970c4e0527151a88f7692578822129afa58aeee22642a62",
+      "gitBlobContentSha256": "a1eb267855ea9d96782c5366cb6325f5c3ad5d814a8e9481506e74cd098283d0",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "tools/appearance-prototype/README.md",
+      "archivedSha256": "b9a290ebb2c013454f94beaa22f130f035d3e0bd8613b675afcfe2b504e03da9",
+      "gitBlobContentSha256": "86e38083fa1281887e1c335e0388038c2b9cfe6e059cc1270cd1f9d7461d6dac",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "tools/appearance-prototype/baseline.mjs",
+      "archivedSha256": "05b42fca1dd7d115acdc1b78e448b9f7481f977b167cbd0fec687883a7f56663",
+      "gitBlobContentSha256": "4ea998a18f15b00ff2721dd264d85282620fcaa7c2c9194bf3ee5d2249648428",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "tools/appearance-prototype/run-public.py",
+      "archivedSha256": "c987391caa9324f76e50b08ece236a955ae1f44bc19afea06d524b364c86e40c",
+      "gitBlobContentSha256": "7ff8a8af98f7d2dce9f4e0638068ccfab8778da69622139c4ce601d49b31a0df",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "tools/asset-reference-export-proof.cjs",
+      "archivedSha256": "efeb0cfffd9626ce05e7a0fe2a767b6b2bf7b7f5660e15bf61766f7892dba4a1",
+      "gitBlobContentSha256": "ba4e582817bc0376b03e85a52802ae1279f9fc0a99d5985aa4cf3aa8b6eb5cd3",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "tools/audit-macos-electron-signatures.py",
+      "archivedSha256": "eec7b1fa3b2e9f0aaffcac54e7616c855978920e052f86f75d256c5498148876",
+      "gitBlobContentSha256": "2e05159d87b611c659da499c080e2d8f16e65dfd0b10fcc3ee4ccfd36b971157",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "tools/body-layer-ui-proof/README.md",
+      "archivedSha256": "e08429a2d05d7bb6e7dd466099964349160900f7681d2a897294547b9be5a749",
+      "gitBlobContentSha256": "88ae354d64a767f792aa067c7943f2bdd3932c4d2200ac791844b6f7efa201ed",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "tools/body-layer-ui-proof/bootstrap.js",
+      "archivedSha256": "d5c7237c4b62c31a86d738163209879a08fbdfee7efa63c0aa71f242d7f29cca",
+      "gitBlobContentSha256": "cda6660f1693dfde1895d71a1e1e4c7fc0fb3661b8b773f09d8ce4c09bf00356",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "tools/body-layer-ui-proof/main.cjs",
+      "archivedSha256": "da45bc6bee825c5b66cfc161d218378d56f0f225587bca7c53205c013e7fe9bd",
+      "gitBlobContentSha256": "196e293f8037f8288bd6aeb29b888c39ccdf23ec6a7088f80a3b09afb517e346",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "tools/body-layer-ui-proof/preload.cjs",
+      "archivedSha256": "8e5406f2468bab86e87f8460fcce008d565f9d1cec537e25e583f518f779f2ce",
+      "gitBlobContentSha256": "ae663233c560642ef68a05f87778a15deb17ed95c94baf272ecc123b99d2d877",
+      "comparison": "CRLF_LF_ONLY"
+    },
+    {
+      "relativePath": "tools/body-layer-ui-proof/run.mjs",
+      "archivedSha256": "47c3dcb0e54c08fa24c46344e3aebd9d90cfe26f915d234cd499bce2c588cf29",
+      "gitBlobContentSha256": "383905c49edfedd1e595cce4d82d8890d43abb071d95afd7b0f936602899dbd1",
+      "comparison": "CRLF_LF_ONLY"
+    }
+  ]
+}

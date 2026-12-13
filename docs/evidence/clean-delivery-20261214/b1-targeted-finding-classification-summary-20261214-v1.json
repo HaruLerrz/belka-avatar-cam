@@ -1,0 +1,3318 @@
+{
+  "schemaVersion": 1,
+  "kind": "SAFE_TARGETED_B1_CLASSIFICATION_SUMMARY",
+  "recordedUtc": "2026-12-13T16:15:39.178559+00:00",
+  "status": "FIRST_SCOPED_DELIVERY_NOT_FINAL_PRIVACY_OR_LEGAL_ACCEPTANCE",
+  "fullMatrix": {
+    "file": "b1-targeted-finding-classification-20261214-v2.json",
+    "bytes": 11346010,
+    "sha256": "55352a8c508ceb67ec84f2e17ef43612db2b5bfac5137c3c3c01c3d169a19db3"
+  },
+  "initialMatrixPreserved": {
+    "file": "b1-targeted-finding-classification-20261214-v1.json",
+    "bytes": 8257552,
+    "sha256": "ad7cb89cc0822968250c6d5295169ac7010ac65d1d450850680b60514c8d5c06"
+  },
+  "packages": [
+    {
+      "family": "28a",
+      "target": "darwin-arm64",
+      "candidate": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-macOS-Apple-arm64-candidate.zip",
+      "priorWholeSha256": "04322c008e4b57a124930994085cab3f84c049b39910569de046b9e210a5a2eb",
+      "wholeShaFreshlyRecomputed": false,
+      "statStableDuringTargetedReads": true,
+      "bytes": 158243330,
+      "report": {
+        "file": "b1-28a-darwin-arm64-final.json",
+        "bytes": 1625343,
+        "sha256": "066ed12afef71350a54bb3615e408451e7bb26ea35a2133213f907d493debfe7"
+      },
+      "findingsMatched": 245
+    },
+    {
+      "family": "28a",
+      "target": "darwin-x64",
+      "candidate": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-macOS-Intel-x64-candidate.zip",
+      "priorWholeSha256": "18270a8afddb930229d95fd6702111a33cc90062970542afb8e123cb3dd0056d",
+      "wholeShaFreshlyRecomputed": false,
+      "statStableDuringTargetedReads": true,
+      "bytes": 162698973,
+      "report": {
+        "file": "b1-28a-darwin-x64-final.json",
+        "bytes": 1629087,
+        "sha256": "60082923379d8853901017df6642f359b30839a802b4a04a631670cdb38130c8"
+      },
+      "findingsMatched": 250
+    },
+    {
+      "family": "28a",
+      "target": "win32-x64",
+      "candidate": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-win32-x64-Setup.exe",
+      "priorWholeSha256": "fb189bb6dcf92d878a08c8ad1ddb34370eae1fb8513cdd1c4fc031b5e8fa1987",
+      "wholeShaFreshlyRecomputed": false,
+      "statStableDuringTargetedReads": true,
+      "bytes": 198710758,
+      "report": {
+        "file": "b1-28a-win32-x64-final.json",
+        "bytes": 2553659,
+        "sha256": "73d04cf44e3415f960c20e477504e99c7b18092b8e2c918ec8bc0ccf49cc60e9"
+      },
+      "findingsMatched": 1659
+    },
+    {
+      "family": "94b",
+      "target": "darwin-arm64",
+      "candidate": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-macOS-Apple-arm64-candidate.zip",
+      "priorWholeSha256": "a3711f8057be0961232bdddda6c8755e13788be9e6c7852c9267331abd7e38db",
+      "wholeShaFreshlyRecomputed": false,
+      "statStableDuringTargetedReads": true,
+      "bytes": 158217435,
+      "report": {
+        "file": "b1-94b-darwin-arm64-final.json",
+        "bytes": 1620920,
+        "sha256": "ef34c1b76f9c824f73b1a81ae17916324def1aa44392976ca74336860ae354c3"
+      },
+      "findingsMatched": 245
+    },
+    {
+      "family": "94b",
+      "target": "darwin-x64",
+      "candidate": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-macOS-Intel-x64-candidate.zip",
+      "priorWholeSha256": "2516d323f5fbebaea217a7fae457d3f88f0267e2230d83c9c27caf7cca56420f",
+      "wholeShaFreshlyRecomputed": false,
+      "statStableDuringTargetedReads": true,
+      "bytes": 162673078,
+      "report": {
+        "file": "b1-94b-darwin-x64-final.json",
+        "bytes": 1624664,
+        "sha256": "2d43e24e6bc6446d975822626f3453c176558b77c34e6d5db19c28f61e94518d"
+      },
+      "findingsMatched": 250
+    },
+    {
+      "family": "94b",
+      "target": "win32-x64",
+      "candidate": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-win32-x64-Setup.exe",
+      "priorWholeSha256": "53afdce173546e0f495db44142aa44e482d4c104b83fa0ae776bd3009ab4749b",
+      "wholeShaFreshlyRecomputed": false,
+      "statStableDuringTargetedReads": true,
+      "bytes": 198684916,
+      "report": {
+        "file": "b1-94b-win32-x64-final.json",
+        "bytes": 2549237,
+        "sha256": "d9497f2f0e451e10bb2f85aa432d69df07da277cda9d7fac499e020dc177b95e"
+      },
+      "findingsMatched": 1659
+    }
+  ],
+  "totalFindings": 4308,
+  "classCounts": {
+    "BINARY_CONTAINER_PATTERN_MATCH_ONLY": 58,
+    "BINARY_SYNTAX_MATCH_SCOPED": 218,
+    "UNKNOWN_REQUIRES_CONTEXT_REVIEW": 240,
+    "UPSTREAM_ATTRIBUTION_OR_CONTACT_SCOPED": 3724,
+    "TEMPLATE_IDENTIFIER_SYNTAX": 30,
+    "DECLARED_SYNTHETIC_TEST_INPUT": 36,
+    "RESERVED_EXAMPLE_CONTACT": 2
+  },
+  "rows": [
+    {
+      "family": "28a",
+      "target": "darwin-arm64",
+      "totalFindings": 245,
+      "classCounts": {
+        "BINARY_CONTAINER_PATTERN_MATCH_ONLY": 7,
+        "BINARY_SYNTAX_MATCH_SCOPED": 38,
+        "UNKNOWN_REQUIRES_CONTEXT_REVIEW": 46,
+        "UPSTREAM_ATTRIBUTION_OR_CONTACT_SCOPED": 143,
+        "TEMPLATE_IDENTIFIER_SYNTAX": 5,
+        "DECLARED_SYNTHETIC_TEST_INPUT": 6
+      },
+      "contextMatchShaVerified": true,
+      "directCurrentCandidateFindings": 245,
+      "sameShaOriginReusedFindings": 0,
+      "knownPrivateContextProbeHits": 0,
+      "knownPrivateWholeSelectedTextProbeFindingsWithHit": 0,
+      "sameExactMatchInAttributionDocumentCount": 29
+    },
+    {
+      "family": "28a",
+      "target": "darwin-x64",
+      "totalFindings": 250,
+      "classCounts": {
+        "BINARY_CONTAINER_PATTERN_MATCH_ONLY": 9,
+        "UPSTREAM_ATTRIBUTION_OR_CONTACT_SCOPED": 143,
+        "UNKNOWN_REQUIRES_CONTEXT_REVIEW": 46,
+        "BINARY_SYNTAX_MATCH_SCOPED": 41,
+        "TEMPLATE_IDENTIFIER_SYNTAX": 5,
+        "DECLARED_SYNTHETIC_TEST_INPUT": 6
+      },
+      "contextMatchShaVerified": true,
+      "directCurrentCandidateFindings": 54,
+      "sameShaOriginReusedFindings": 196,
+      "knownPrivateContextProbeHits": 0,
+      "knownPrivateWholeSelectedTextProbeFindingsWithHit": 0,
+      "sameExactMatchInAttributionDocumentCount": 29
+    },
+    {
+      "family": "28a",
+      "target": "win32-x64",
+      "totalFindings": 1659,
+      "classCounts": {
+        "BINARY_CONTAINER_PATTERN_MATCH_ONLY": 13,
+        "UPSTREAM_ATTRIBUTION_OR_CONTACT_SCOPED": 1576,
+        "UNKNOWN_REQUIRES_CONTEXT_REVIEW": 28,
+        "BINARY_SYNTAX_MATCH_SCOPED": 30,
+        "RESERVED_EXAMPLE_CONTACT": 1,
+        "TEMPLATE_IDENTIFIER_SYNTAX": 5,
+        "DECLARED_SYNTHETIC_TEST_INPUT": 6
+      },
+      "contextMatchShaVerified": true,
+      "directCurrentCandidateFindings": 1633,
+      "sameShaOriginReusedFindings": 26,
+      "knownPrivateContextProbeHits": 0,
+      "knownPrivateWholeSelectedTextProbeFindingsWithHit": 0,
+      "sameExactMatchInAttributionDocumentCount": 3
+    },
+    {
+      "family": "94b",
+      "target": "darwin-arm64",
+      "totalFindings": 245,
+      "classCounts": {
+        "BINARY_CONTAINER_PATTERN_MATCH_ONLY": 7,
+        "BINARY_SYNTAX_MATCH_SCOPED": 38,
+        "UNKNOWN_REQUIRES_CONTEXT_REVIEW": 46,
+        "UPSTREAM_ATTRIBUTION_OR_CONTACT_SCOPED": 143,
+        "TEMPLATE_IDENTIFIER_SYNTAX": 5,
+        "DECLARED_SYNTHETIC_TEST_INPUT": 6
+      },
+      "contextMatchShaVerified": true,
+      "directCurrentCandidateFindings": 64,
+      "sameShaOriginReusedFindings": 181,
+      "knownPrivateContextProbeHits": 0,
+      "knownPrivateWholeSelectedTextProbeFindingsWithHit": 0,
+      "sameExactMatchInAttributionDocumentCount": 29
+    },
+    {
+      "family": "94b",
+      "target": "darwin-x64",
+      "totalFindings": 250,
+      "classCounts": {
+        "BINARY_CONTAINER_PATTERN_MATCH_ONLY": 9,
+        "UPSTREAM_ATTRIBUTION_OR_CONTACT_SCOPED": 143,
+        "UNKNOWN_REQUIRES_CONTEXT_REVIEW": 46,
+        "BINARY_SYNTAX_MATCH_SCOPED": 41,
+        "TEMPLATE_IDENTIFIER_SYNTAX": 5,
+        "DECLARED_SYNTHETIC_TEST_INPUT": 6
+      },
+      "contextMatchShaVerified": true,
+      "directCurrentCandidateFindings": 54,
+      "sameShaOriginReusedFindings": 196,
+      "knownPrivateContextProbeHits": 0,
+      "knownPrivateWholeSelectedTextProbeFindingsWithHit": 0,
+      "sameExactMatchInAttributionDocumentCount": 29
+    },
+    {
+      "family": "94b",
+      "target": "win32-x64",
+      "totalFindings": 1659,
+      "classCounts": {
+        "BINARY_CONTAINER_PATTERN_MATCH_ONLY": 13,
+        "UPSTREAM_ATTRIBUTION_OR_CONTACT_SCOPED": 1576,
+        "UNKNOWN_REQUIRES_CONTEXT_REVIEW": 28,
+        "BINARY_SYNTAX_MATCH_SCOPED": 30,
+        "RESERVED_EXAMPLE_CONTACT": 1,
+        "TEMPLATE_IDENTIFIER_SYNTAX": 5,
+        "DECLARED_SYNTHETIC_TEST_INPUT": 6
+      },
+      "contextMatchShaVerified": true,
+      "directCurrentCandidateFindings": 60,
+      "sameShaOriginReusedFindings": 1599,
+      "knownPrivateContextProbeHits": 0,
+      "knownPrivateWholeSelectedTextProbeFindingsWithHit": 0,
+      "sameExactMatchInAttributionDocumentCount": 3
+    }
+  ],
+  "selectedWholeReadEvents": 28,
+  "uniqueMemberContextRuleGroups": 1881,
+  "unknownGroups": [
+    {
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+      "rule": "email-like",
+      "memberSha256": "1cf972ae8b43e969a060d9d94077a4045b32f100a2d9ff4ef20a92726eee0c4c",
+      "occurrencesAcrossReports": 14,
+      "uniqueContexts": 7,
+      "contextFeatures": [
+        {
+          "contextSha256": "0112e8c0d680f4218e66368afa2ef1cf58e6828372fb4e961e21b7f2ab2ab626",
+          "matchSha256": "3ffc75793611fc9993936b6d10256e7dcad3fbe58f5ee7a8348c27f325e01bae",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9185,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "e9a8d7e40c8f7726b98a68c9062f94518d66e389696229354e58315e3d2337a8",
+          "matchSha256": "9e212f256d48c0123f41d5b33f779ad3e59989f42e01908fc87aa64dba26a9e0",
+          "features": {
+            "contextPrintableAsciiRatio": 0.898,
+            "contextKeywordCounts": {
+              "test": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "d303754d604aec4f1db7a06213261dc73a1f42a397269b584550d7c051b2b7bc",
+          "matchSha256": "645714825d7b72a15513a141f8d7e3b7aee4d8f26231edbff326ea6b7313d5a6",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9103,
+            "contextKeywordCounts": {
+              "test": 2
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "812b8c05a3abe5b111deda72c667487f4af8be4951f67ea7b2abfe77c21eeb8c",
+          "matchSha256": "d1530c5d84bee824d4ef87597c3521726067e92825c35c9b1114efc1dacf11c1",
+          "features": {
+            "contextPrintableAsciiRatio": 0.8369,
+            "contextKeywordCounts": {
+              "test": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "d03ca7e4d13c6a58d8f62351e2ee1fc3729159157ce3d39c8843146564271901",
+          "matchSha256": "439caf3a901bc93070a23184327bd78ce9ecc9384d1356abacb91d6f611e493c",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9931,
+            "contextKeywordCounts": {
+              "copyright": 1,
+              "contributor": 1,
+              "license": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "f4c1b2771b208588b5e5779b6af6c597884aa88c260438da222fda64a871a2f2",
+          "matchSha256": "295dee0d3dbb93aac67e72ae4af40f728f050e5fd18417ad60d1ed19186ae03b",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9933,
+            "contextKeywordCounts": {
+              "copyright": 1,
+              "permission": 1,
+              "license": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": {
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/env-paths/license",
+            "memberSha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+            "contextSha256": "a64099e1b1c17cc053d0d7f5bc04b1efad8bd07e6158917c6a3f4845bd922694"
+          }
+        },
+        {
+          "contextSha256": "e702d1c32975d17d1b68502b0e0a4020a3ea2e0babf07eb047834f161dffbf8c",
+          "matchSha256": "295dee0d3dbb93aac67e72ae4af40f728f050e5fd18417ad60d1ed19186ae03b",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "license": 1,
+              "string": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": {
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/env-paths/license",
+            "memberSha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+            "contextSha256": "a64099e1b1c17cc053d0d7f5bc04b1efad8bd07e6158917c6a3f4845bd922694"
+          }
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+      "rule": "personal-home-path-like",
+      "memberSha256": "1cf972ae8b43e969a060d9d94077a4045b32f100a2d9ff4ef20a92726eee0c4c",
+      "occurrencesAcrossReports": 10,
+      "uniqueContexts": 5,
+      "contextFeatures": [
+        {
+          "contextSha256": "dd430723a012b96aae8d32b42dd4a04ffd61c157b544be1782065da117b68b00",
+          "matchSha256": "f37698a753954c07207dfbf7017e4310c0fb96f0bc673d018e7fec8797e97794",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9507,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "a371042e9eb724bbc30e2351b6b38066675d88f1ec98e49305fc91b7258f3823",
+          "matchSha256": "0cf4a0971a8f99691fa8d631fedccaab48f85f27a8adfc840c74bd5f9f093bb4",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9909,
+            "contextKeywordCounts": {
+              "chromium": 2
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "148411d41d6defdbeaf4c3f715901a03ac9e92065cbb3c8db0484b92820c8f49",
+          "matchSha256": "0cf4a0971a8f99691fa8d631fedccaab48f85f27a8adfc840c74bd5f9f093bb4",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9909,
+            "contextKeywordCounts": {
+              "chromium": 2
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "25a67621abbabd5954897e19b549a67de4e5769eb31067e98315e8ba92869576",
+          "matchSha256": "0cf4a0971a8f99691fa8d631fedccaab48f85f27a8adfc840c74bd5f9f093bb4",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9909,
+            "contextKeywordCounts": {
+              "chromium": 2
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "1481e0679f35379d37c2d7be0f3855d83c74301c85f62d96fe9decf82b959a0a",
+          "matchSha256": "0cf4a0971a8f99691fa8d631fedccaab48f85f27a8adfc840c74bd5f9f093bb4",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9909,
+            "contextKeywordCounts": {
+              "permission": 2,
+              "chromium": 2
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-arm64/LICENSES.chromium.html",
+      "rule": "personal-home-path-like",
+      "memberSha256": "fc062f6fafed2689fda0d3e7d88b6375c9873fe18a73e38bebbca898cfc29618",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "aa9dfc5d49e02fd25e70cd7c868f0e812d5595b9fdf8eefe44a9af98146feabc",
+          "matchSha256": "b72a47350d1025a6fc98c5963ef9550d6d3089c845244333e09ec0aa099b3b45",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "license": 1,
+              "google": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": true,
+            "fileHasTestDeclaration": true,
+            "fileHasCopyrightOrLicense": true,
+            "matchLineBytes": 77,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "READ_ACTUAL_BYTES; license interpretation requires review",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/LICENSES.chromium.html",
+            "mode": "ACTUAL_SELECTED_MEMBER_BYTES; identical member SHA reused if origin differs",
+            "memberSha256": "fc062f6fafed2689fda0d3e7d88b6375c9873fe18a73e38bebbca898cfc29618"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/speaking-motion/speaking_worker.py",
+      "rule": "email-like",
+      "memberSha256": "ce4580ecc294f860e3051327a4a9cba8de089d9de6a421ecab3e46e539a6b032",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "66537c73dae3ed3ca20e415c90ad76a329b5f2d23b6527c6ddc5ac5a2c2e74be",
+          "matchSha256": "ab4e576eb82894c1be4c0a21823f0aa36f11779e3db710861ded853c93f912f0",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": false,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 171,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/speaking-motion/speaking_worker.py",
+            "mode": "ACTUAL_SELECTED_MEMBER_BYTES; identical member SHA reused if origin differs",
+            "memberSha256": "ce4580ecc294f860e3051327a4a9cba8de089d9de6a421ecab3e46e539a6b032"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_internal.js",
+      "rule": "personal-home-path-like",
+      "memberSha256": "4a97e2520ba506c680ecd6ba6acfb146888afa0e2746d57f205352bc6ebb82eb",
+      "occurrencesAcrossReports": 4,
+      "uniqueContexts": 2,
+      "contextFeatures": [
+        {
+          "contextSha256": "a6a59ac783a6ed345082e2f17bab433846f4db512cfcdb9da4c5e6ed6cd41652",
+          "matchSha256": "4899316c3df8d4e171501719674377e217e901124b9c57cc56818f0a14418708",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": true,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 203795,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_internal.js",
+            "mode": "ACTUAL_SELECTED_MEMBER_BYTES; identical member SHA reused if origin differs",
+            "memberSha256": "4a97e2520ba506c680ecd6ba6acfb146888afa0e2746d57f205352bc6ebb82eb"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "6c0be15b659367e9621131c5f381fb946ef8ce1043b647740aa0f50f2ec4a750",
+          "matchSha256": "4899316c3df8d4e171501719674377e217e901124b9c57cc56818f0a14418708",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": true,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 203795,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_internal.js",
+            "mode": "ACTUAL_SELECTED_MEMBER_BYTES; identical member SHA reused if origin differs",
+            "memberSha256": "4a97e2520ba506c680ecd6ba6acfb146888afa0e2746d57f205352bc6ebb82eb"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_internal.wasm",
+      "rule": "personal-home-path-like",
+      "memberSha256": "f00ec4731faa23b3e714d00e88d4d10e2df5c0a427d3a2b4ae6e3526fdd14ef7",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "bf2d6c58e40cf2a7dcda1e527ea2f1b8aba2adbbaba0a4818f7cda9efaa9afc7",
+          "matchSha256": "a26dc1da2238966c03204014f0e15690827cb75d9aefb43416b57ccc7e1cebd2",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "google": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_internal.wasm",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_internal.wasm",
+      "rule": "email-like",
+      "memberSha256": "f00ec4731faa23b3e714d00e88d4d10e2df5c0a427d3a2b4ae6e3526fdd14ef7",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "f2cb0185fc100113adcf4100c075c92ae7d6f58edf2938e20662f54e9c00c7e1",
+          "matchSha256": "387e9aeb44316101b3ec3cfec2070e8ce3dca8e15f4ef447381805ba6ed962a3",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9051,
+            "contextKeywordCounts": {
+              "mediapipe": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_internal.wasm",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_nosimd_internal.js",
+      "rule": "personal-home-path-like",
+      "memberSha256": "927def7b465c51b86e4b3060f93646aca4e27121f4b8fc0483786e407ea9cf1f",
+      "occurrencesAcrossReports": 4,
+      "uniqueContexts": 2,
+      "contextFeatures": [
+        {
+          "contextSha256": "a6a59ac783a6ed345082e2f17bab433846f4db512cfcdb9da4c5e6ed6cd41652",
+          "matchSha256": "4899316c3df8d4e171501719674377e217e901124b9c57cc56818f0a14418708",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": true,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 203648,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_nosimd_internal.js",
+            "mode": "ACTUAL_SELECTED_MEMBER_BYTES; identical member SHA reused if origin differs",
+            "memberSha256": "927def7b465c51b86e4b3060f93646aca4e27121f4b8fc0483786e407ea9cf1f"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "6c0be15b659367e9621131c5f381fb946ef8ce1043b647740aa0f50f2ec4a750",
+          "matchSha256": "4899316c3df8d4e171501719674377e217e901124b9c57cc56818f0a14418708",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": true,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 203648,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_nosimd_internal.js",
+            "mode": "ACTUAL_SELECTED_MEMBER_BYTES; identical member SHA reused if origin differs",
+            "memberSha256": "927def7b465c51b86e4b3060f93646aca4e27121f4b8fc0483786e407ea9cf1f"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_nosimd_internal.wasm",
+      "rule": "personal-home-path-like",
+      "memberSha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "bf2d6c58e40cf2a7dcda1e527ea2f1b8aba2adbbaba0a4818f7cda9efaa9afc7",
+          "matchSha256": "a26dc1da2238966c03204014f0e15690827cb75d9aefb43416b57ccc7e1cebd2",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "google": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_nosimd_internal.wasm",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_nosimd_internal.wasm",
+      "rule": "email-like",
+      "memberSha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "f2cb0185fc100113adcf4100c075c92ae7d6f58edf2938e20662f54e9c00c7e1",
+          "matchSha256": "387e9aeb44316101b3ec3cfec2070e8ce3dca8e15f4ef447381805ba6ed962a3",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9051,
+            "contextKeywordCounts": {
+              "mediapipe": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_nosimd_internal.wasm",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/runtime-bootstrap/assets/source/readme.md",
+      "rule": "email-like",
+      "memberSha256": "ba9144f3a57c4acdeae3e51cdaf379b41c32ffe27ec7ff4b279265995ad01878",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "fa9a346b902b0b4aee468c18088234ab0060f2a403ff64e69c1a3a2119c33e2f",
+          "matchSha256": "b503a308149701ea356a21d5a1d9f6d09a8eb41d5d5074b7cf6bdb24d4e2f8fc",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9643,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": false,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 83,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/runtime-bootstrap/assets/source/readme.md",
+            "mode": "ACTUAL_SELECTED_MEMBER_BYTES; identical member SHA reused if origin differs",
+            "memberSha256": "ba9144f3a57c4acdeae3e51cdaf379b41c32ffe27ec7ff4b279265995ad01878"
+          },
+          "sameExactMatchInObservedAttributionDocument": {
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/runtime-bootstrap/assets/licenses/MODEL-CARD.md",
+            "memberSha256": "7b87dad3b06451aa0dd701d647556da0fa6b6b03fc93e1c7090c506b457bd9dd",
+            "contextSha256": "5f3b667b22f3524c4c419eae837fa99632b1f668c4b8c4c4b7f8370465c2bd80"
+          }
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/runtime-bootstrap/assets/tools/speaking_worker.py",
+      "rule": "email-like",
+      "memberSha256": "ce4580ecc294f860e3051327a4a9cba8de089d9de6a421ecab3e46e539a6b032",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "66537c73dae3ed3ca20e415c90ad76a329b5f2d23b6527c6ddc5ac5a2c2e74be",
+          "matchSha256": "ab4e576eb82894c1be4c0a21823f0aa36f11779e3db710861ded853c93f912f0",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": false,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 171,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/speaking-motion/speaking_worker.py",
+            "mode": "ACTUAL_SELECTED_MEMBER_BYTES; identical member SHA reused if origin differs",
+            "memberSha256": "ce4580ecc294f860e3051327a4a9cba8de089d9de6a421ecab3e46e539a6b032"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "SOURCE-CODE.zip!native/windows/bootstrap-installer/SelfTest.cs",
+      "rule": "personal-home-path-like",
+      "memberSha256": "adcf5f960909edab194c42821f6dc8708b1b786bf2d872496093739396695e00",
+      "occurrencesAcrossReports": 6,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "017d32de09b067aa7ed3e328119c3f0bf9e23582eef471c78ae12538fbcc54b1",
+          "matchSha256": "309e5fa0afe8051d225a3d1a6dafe7b2d65d23b6d224cc39077ce5090efdfecd",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "license": 1,
+              "string": 2
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": false,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 111,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_FIXED_FIRST_PARTY_GIT_SOURCE_BLOB_BINDING; not independent upstream author attestation",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/BelkaAvatarCam/SOURCE-CODE.zip",
+            "mode": "ACTUAL_SOURCE_ZIP_BYTES; identical archive SHA reused if origin differs",
+            "archiveSha256": "504902ad3743b51cb614621dfb32a9b80da99bc0bc9837e65c52810fd04cdbef"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "SOURCE-CODE.zip!packages/avatar-core/test/acceleration.test.ts",
+      "rule": "personal-home-path-like",
+      "memberSha256": "9e2e2d97ebf603fe537f0fcf8eb1ef5e7e3c843219589f196e01e608ac7fdcc2",
+      "occurrencesAcrossReports": 6,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "f1a8974a932e4ad691eae6ea2d2340198f492883e8d81906a189dcfb4492ea33",
+          "matchSha256": "504a0801759b1711152326bfd4a440aefabab3de44b60e9c39ad65fdf4e22176",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "assert": 2
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": true,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 152,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_FIXED_FIRST_PARTY_GIT_SOURCE_BLOB_BINDING; not independent upstream author attestation",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/BelkaAvatarCam/SOURCE-CODE.zip",
+            "mode": "ACTUAL_SOURCE_ZIP_BYTES; identical archive SHA reused if origin differs",
+            "archiveSha256": "504902ad3743b51cb614621dfb32a9b80da99bc0bc9837e65c52810fd04cdbef"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "SOURCE-CODE.zip!packages/avatar-core/test/motion-diagnostics.test.ts",
+      "rule": "personal-home-path-like",
+      "memberSha256": "f583f0ee3db08cb8b0bd54b37d0e2762c85d37db034a0bc66bb73fadb26d6672",
+      "occurrencesAcrossReports": 6,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "d92e8f404fdfc46d10aea4d75b6010619c6059f4d24a36a29630d861767b6c53",
+          "matchSha256": "13ef7dd0bceadbe3a11a0d247ee0b25e9c195855f1ff99a36e3655c6a6eb964e",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": true,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 771,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_FIXED_FIRST_PARTY_GIT_SOURCE_BLOB_BINDING; not independent upstream author attestation",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/BelkaAvatarCam/SOURCE-CODE.zip",
+            "mode": "ACTUAL_SOURCE_ZIP_BYTES; identical archive SHA reused if origin differs",
+            "archiveSha256": "504902ad3743b51cb614621dfb32a9b80da99bc0bc9837e65c52810fd04cdbef"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "SOURCE-CODE.zip!tools/speaking-motion/speaking_worker.py",
+      "rule": "email-like",
+      "memberSha256": "ce4580ecc294f860e3051327a4a9cba8de089d9de6a421ecab3e46e539a6b032",
+      "occurrencesAcrossReports": 6,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "66537c73dae3ed3ca20e415c90ad76a329b5f2d23b6527c6ddc5ac5a2c2e74be",
+          "matchSha256": "ab4e576eb82894c1be4c0a21823f0aa36f11779e3db710861ded853c93f912f0",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": false,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 171,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_FIXED_FIRST_PARTY_GIT_SOURCE_BLOB_BINDING; not independent upstream author attestation",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/BelkaAvatarCam/SOURCE-CODE.zip",
+            "mode": "ACTUAL_SOURCE_ZIP_BYTES; identical archive SHA reused if origin differs",
+            "archiveSha256": "504902ad3743b51cb614621dfb32a9b80da99bc0bc9837e65c52810fd04cdbef"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!RAW-TAR",
+      "rule": "personal-home-path-like",
+      "memberSha256": "234d5c75c3f71d68cd7459329fdae64e02f81221c88379afc192a8f29a660c7d",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "2be8f05f0969acaa01276ab9ac6f2eda3477089c9b80d643ccbc467bef68c5c7",
+          "matchSha256": "b0ed77c343a9acbe10cedc2e0da375131369aa15d5587a223d39415016ad49bf",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "chromium": 1,
+              "google": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_PINNED_CORRESPONDING_SOURCE_RETAINED_BYTES_AND_EFFECTIVE_METADATA_MATCH",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz",
+            "mode": "ACTUAL_GZIP_MEMBER_BYTES; identical gzip SHA reused if origin differs",
+            "archiveSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!RAW-TAR",
+      "rule": "email-like",
+      "memberSha256": "234d5c75c3f71d68cd7459329fdae64e02f81221c88379afc192a8f29a660c7d",
+      "occurrencesAcrossReports": 12,
+      "uniqueContexts": 6,
+      "contextFeatures": [
+        {
+          "contextSha256": "a2eb1a22193bc413ce8f97f1b141d20d3528a3489f7a5d66f758b3ee8415e76b",
+          "matchSha256": "b380f71eacf0edb7704ae727d230cb1bbca2762aad7486d4b8e973847efdf8da",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "contact": 1,
+              "chromium": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_PINNED_CORRESPONDING_SOURCE_RETAINED_BYTES_AND_EFFECTIVE_METADATA_MATCH",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz",
+            "mode": "ACTUAL_GZIP_MEMBER_BYTES; identical gzip SHA reused if origin differs",
+            "archiveSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155"
+          },
+          "sameExactMatchInObservedAttributionDocument": {
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!CM_linux_packages.cmake",
+            "memberSha256": "80df4d3bc35ff1998f21115b55e8e9cf3bd5fec41189daa57d68735a7ad944f2",
+            "contextSha256": "a2eb1a22193bc413ce8f97f1b141d20d3528a3489f7a5d66f758b3ee8415e76b"
+          }
+        },
+        {
+          "contextSha256": "e2ad2431f4ce9c1680804292e27311a4b103419cad7c010baef46491c92c9d85",
+          "matchSha256": "b380f71eacf0edb7704ae727d230cb1bbca2762aad7486d4b8e973847efdf8da",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "maintainer": 1,
+              "chromium": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_PINNED_CORRESPONDING_SOURCE_RETAINED_BYTES_AND_EFFECTIVE_METADATA_MATCH",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz",
+            "mode": "ACTUAL_GZIP_MEMBER_BYTES; identical gzip SHA reused if origin differs",
+            "archiveSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155"
+          },
+          "sameExactMatchInObservedAttributionDocument": {
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!CM_linux_packages.cmake",
+            "memberSha256": "80df4d3bc35ff1998f21115b55e8e9cf3bd5fec41189daa57d68735a7ad944f2",
+            "contextSha256": "a2eb1a22193bc413ce8f97f1b141d20d3528a3489f7a5d66f758b3ee8415e76b"
+          }
+        },
+        {
+          "contextSha256": "b431a9f4edaa3c8bd062199978d3645500ea6b02d86c1996ee3d4fbeaaba4a54",
+          "matchSha256": "c1e4f856c34aa714fb9f8c4d89585165aba0463b2c8a59d62bad251dbb350f79",
+          "features": {
+            "contextPrintableAsciiRatio": 0.8707,
+            "contextKeywordCounts": {
+              "chromium": 5
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_PINNED_CORRESPONDING_SOURCE_RETAINED_BYTES_AND_EFFECTIVE_METADATA_MATCH",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz",
+            "mode": "ACTUAL_GZIP_MEMBER_BYTES; identical gzip SHA reused if origin differs",
+            "archiveSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155"
+          },
+          "sameExactMatchInObservedAttributionDocument": {
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!OWNERS",
+            "memberSha256": "a25b210ef5f5611f7395bfff8418c7ad1064c587a5d14e345a12cdfddf9fed59",
+            "contextSha256": "cf5b09428b4995e984f5d89351d3a5f88fa6de06c15105011ba9ce5b7364f9ba"
+          }
+        },
+        {
+          "contextSha256": "3538477b3ba30f5b1c12010d9b33ddc2ab01515d9f981c6f72935131a632aae4",
+          "matchSha256": "3f787f514247fb0cb94b299d88092649457682bb4717cb6ea38acc4079d8156f",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "chromium": 5
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_PINNED_CORRESPONDING_SOURCE_RETAINED_BYTES_AND_EFFECTIVE_METADATA_MATCH",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz",
+            "mode": "ACTUAL_GZIP_MEMBER_BYTES; identical gzip SHA reused if origin differs",
+            "archiveSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155"
+          },
+          "sameExactMatchInObservedAttributionDocument": {
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!OWNERS",
+            "memberSha256": "a25b210ef5f5611f7395bfff8418c7ad1064c587a5d14e345a12cdfddf9fed59",
+            "contextSha256": "3538477b3ba30f5b1c12010d9b33ddc2ab01515d9f981c6f72935131a632aae4"
+          }
+        },
+        {
+          "contextSha256": "39a1b61af734298a0dedd0334eee68f26ec412e69977374376514c18123533e6",
+          "matchSha256": "fe761608223ae1a9626aa47a4f1684f5519370a2380adbd06d1b328297842f9d",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "author": 1,
+              "chromium": 3
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_PINNED_CORRESPONDING_SOURCE_RETAINED_BYTES_AND_EFFECTIVE_METADATA_MATCH",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz",
+            "mode": "ACTUAL_GZIP_MEMBER_BYTES; identical gzip SHA reused if origin differs",
+            "archiveSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155"
+          },
+          "sameExactMatchInObservedAttributionDocument": {
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!OWNERS",
+            "memberSha256": "a25b210ef5f5611f7395bfff8418c7ad1064c587a5d14e345a12cdfddf9fed59",
+            "contextSha256": "4aaf1f793f0eb98b5bc1cf40f8a637b778b968475cfc2562f0cc3a293e37ed66"
+          }
+        },
+        {
+          "contextSha256": "8dc2e0347dada02def891f2c313c4c0d683f6970c3731f75b392d7465b1d4a37",
+          "matchSha256": "350d47644ab91f8a8c4969aa0fbf7fd2b40b86f415fa557a849e46ee0927237e",
+          "features": {
+            "contextPrintableAsciiRatio": 0.8533,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_PINNED_CORRESPONDING_SOURCE_RETAINED_BYTES_AND_EFFECTIVE_METADATA_MATCH",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz",
+            "mode": "ACTUAL_GZIP_MEMBER_BYTES; identical gzip SHA reused if origin differs",
+            "archiveSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!.vpython",
+      "rule": "personal-home-path-like",
+      "memberSha256": "938135f028513e80afad94b0e2352d03074556bf152fb79380b2ed34e248688d",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "2be8f05f0969acaa01276ab9ac6f2eda3477089c9b80d643ccbc467bef68c5c7",
+          "matchSha256": "b0ed77c343a9acbe10cedc2e0da375131369aa15d5587a223d39415016ad49bf",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "chromium": 1,
+              "google": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": false,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 79,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": true
+          },
+          "originBinding": "PRIOR_B1_PINNED_CORRESPONDING_SOURCE_RETAINED_BYTES_AND_EFFECTIVE_METADATA_MATCH",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz",
+            "mode": "ACTUAL_GZIP_MEMBER_BYTES; identical gzip SHA reused if origin differs",
+            "archiveSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!docs/deprecated_builds.md",
+      "rule": "email-like",
+      "memberSha256": "933cab58e21259122d78ab848c3b1aaa66ce0ee8c5f1c369134c7db3e6d96c46",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "a4642b57bea7fd3956c075aa7e38e92012abbf5cd19fe785d0628da6730ff944",
+          "matchSha256": "350d47644ab91f8a8c4969aa0fbf7fd2b40b86f415fa557a849e46ee0927237e",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": false,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 46,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_PINNED_CORRESPONDING_SOURCE_RETAINED_BYTES_AND_EFFECTIVE_METADATA_MATCH",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz",
+            "mode": "ACTUAL_GZIP_MEMBER_BYTES; identical gzip SHA reused if origin differs",
+            "archiveSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!tools_libyuv/OWNERS",
+      "rule": "email-like",
+      "memberSha256": "4a45f15ad88611eb017120b707759949aa7404f9be324588f8149b0cd1b4b8a2",
+      "occurrencesAcrossReports": 6,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "4a45f15ad88611eb017120b707759949aa7404f9be324588f8149b0cd1b4b8a2",
+          "matchSha256": "3f787f514247fb0cb94b299d88092649457682bb4717cb6ea38acc4079d8156f",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "chromium": 3
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": false,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 17,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_PINNED_CORRESPONDING_SOURCE_RETAINED_BYTES_AND_EFFECTIVE_METADATA_MATCH",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz",
+            "mode": "ACTUAL_GZIP_MEMBER_BYTES; identical gzip SHA reused if origin differs",
+            "archiveSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155"
+          },
+          "sameExactMatchInObservedAttributionDocument": {
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!OWNERS",
+            "memberSha256": "a25b210ef5f5611f7395bfff8418c7ad1064c587a5d14e345a12cdfddf9fed59",
+            "contextSha256": "3538477b3ba30f5b1c12010d9b33ddc2ab01515d9f981c6f72935131a632aae4"
+          }
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!tools_libyuv/msan/OWNERS",
+      "rule": "email-like",
+      "memberSha256": "59b804146a10f6ddae2b8a2d66b4a53b48e0977838c4f3195a9b8e0c42850068",
+      "occurrencesAcrossReports": 6,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "59b804146a10f6ddae2b8a2d66b4a53b48e0977838c4f3195a9b8e0c42850068",
+          "matchSha256": "3f787f514247fb0cb94b299d88092649457682bb4717cb6ea38acc4079d8156f",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "chromium": 3
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": false,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 17,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_PINNED_CORRESPONDING_SOURCE_RETAINED_BYTES_AND_EFFECTIVE_METADATA_MATCH",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz",
+            "mode": "ACTUAL_GZIP_MEMBER_BYTES; identical gzip SHA reused if origin differs",
+            "archiveSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155"
+          },
+          "sameExactMatchInObservedAttributionDocument": {
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!OWNERS",
+            "memberSha256": "a25b210ef5f5611f7395bfff8418c7ad1064c587a5d14e345a12cdfddf9fed59",
+            "contextSha256": "3538477b3ba30f5b1c12010d9b33ddc2ab01515d9f981c6f72935131a632aae4"
+          }
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!tools_libyuv/ubsan/OWNERS",
+      "rule": "email-like",
+      "memberSha256": "59b804146a10f6ddae2b8a2d66b4a53b48e0977838c4f3195a9b8e0c42850068",
+      "occurrencesAcrossReports": 6,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "59b804146a10f6ddae2b8a2d66b4a53b48e0977838c4f3195a9b8e0c42850068",
+          "matchSha256": "3f787f514247fb0cb94b299d88092649457682bb4717cb6ea38acc4079d8156f",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "chromium": 3
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": false,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 17,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_PINNED_CORRESPONDING_SOURCE_RETAINED_BYTES_AND_EFFECTIVE_METADATA_MATCH",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz",
+            "mode": "ACTUAL_GZIP_MEMBER_BYTES; identical gzip SHA reused if origin differs",
+            "archiveSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155"
+          },
+          "sameExactMatchInObservedAttributionDocument": {
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!OWNERS",
+            "memberSha256": "a25b210ef5f5611f7395bfff8418c7ad1064c587a5d14e345a12cdfddf9fed59",
+            "contextSha256": "3538477b3ba30f5b1c12010d9b33ddc2ab01515d9f981c6f72935131a632aae4"
+          }
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/LICENSES.chromium.html",
+      "rule": "personal-home-path-like",
+      "memberSha256": "fc062f6fafed2689fda0d3e7d88b6375c9873fe18a73e38bebbca898cfc29618",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "aa9dfc5d49e02fd25e70cd7c868f0e812d5595b9fdf8eefe44a9af98146feabc",
+          "matchSha256": "b72a47350d1025a6fc98c5963ef9550d6d3089c845244333e09ec0aa099b3b45",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "license": 1,
+              "google": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": true,
+            "fileHasTestDeclaration": true,
+            "fileHasCopyrightOrLicense": true,
+            "matchLineBytes": 77,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "READ_ACTUAL_BYTES; license interpretation requires review",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/LICENSES.chromium.html",
+            "mode": "ACTUAL_SELECTED_MEMBER_BYTES; identical member SHA reused if origin differs",
+            "memberSha256": "fc062f6fafed2689fda0d3e7d88b6375c9873fe18a73e38bebbca898cfc29618"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+      "rule": "email-like",
+      "memberSha256": "ceba29fd5d66b882298a55df1f331860e2f55e169e4258276791b25fbdc7807c",
+      "occurrencesAcrossReports": 14,
+      "uniqueContexts": 7,
+      "contextFeatures": [
+        {
+          "contextSha256": "0112e8c0d680f4218e66368afa2ef1cf58e6828372fb4e961e21b7f2ab2ab626",
+          "matchSha256": "3ffc75793611fc9993936b6d10256e7dcad3fbe58f5ee7a8348c27f325e01bae",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9185,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-x64",
+            "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "e9a8d7e40c8f7726b98a68c9062f94518d66e389696229354e58315e3d2337a8",
+          "matchSha256": "9e212f256d48c0123f41d5b33f779ad3e59989f42e01908fc87aa64dba26a9e0",
+          "features": {
+            "contextPrintableAsciiRatio": 0.898,
+            "contextKeywordCounts": {
+              "test": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-x64",
+            "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "d303754d604aec4f1db7a06213261dc73a1f42a397269b584550d7c051b2b7bc",
+          "matchSha256": "645714825d7b72a15513a141f8d7e3b7aee4d8f26231edbff326ea6b7313d5a6",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9103,
+            "contextKeywordCounts": {
+              "test": 2
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-x64",
+            "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "812b8c05a3abe5b111deda72c667487f4af8be4951f67ea7b2abfe77c21eeb8c",
+          "matchSha256": "d1530c5d84bee824d4ef87597c3521726067e92825c35c9b1114efc1dacf11c1",
+          "features": {
+            "contextPrintableAsciiRatio": 0.8369,
+            "contextKeywordCounts": {
+              "test": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-x64",
+            "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "d03ca7e4d13c6a58d8f62351e2ee1fc3729159157ce3d39c8843146564271901",
+          "matchSha256": "439caf3a901bc93070a23184327bd78ce9ecc9384d1356abacb91d6f611e493c",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9931,
+            "contextKeywordCounts": {
+              "copyright": 1,
+              "contributor": 1,
+              "license": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-x64",
+            "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "f4c1b2771b208588b5e5779b6af6c597884aa88c260438da222fda64a871a2f2",
+          "matchSha256": "295dee0d3dbb93aac67e72ae4af40f728f050e5fd18417ad60d1ed19186ae03b",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9933,
+            "contextKeywordCounts": {
+              "copyright": 1,
+              "permission": 1,
+              "license": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-x64",
+            "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": {
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/env-paths/license",
+            "memberSha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+            "contextSha256": "a64099e1b1c17cc053d0d7f5bc04b1efad8bd07e6158917c6a3f4845bd922694"
+          }
+        },
+        {
+          "contextSha256": "e702d1c32975d17d1b68502b0e0a4020a3ea2e0babf07eb047834f161dffbf8c",
+          "matchSha256": "295dee0d3dbb93aac67e72ae4af40f728f050e5fd18417ad60d1ed19186ae03b",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "license": 1,
+              "string": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-x64",
+            "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": {
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/env-paths/license",
+            "memberSha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+            "contextSha256": "a64099e1b1c17cc053d0d7f5bc04b1efad8bd07e6158917c6a3f4845bd922694"
+          }
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+      "rule": "personal-home-path-like",
+      "memberSha256": "ceba29fd5d66b882298a55df1f331860e2f55e169e4258276791b25fbdc7807c",
+      "occurrencesAcrossReports": 10,
+      "uniqueContexts": 5,
+      "contextFeatures": [
+        {
+          "contextSha256": "dd430723a012b96aae8d32b42dd4a04ffd61c157b544be1782065da117b68b00",
+          "matchSha256": "f37698a753954c07207dfbf7017e4310c0fb96f0bc673d018e7fec8797e97794",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9507,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-x64",
+            "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "a371042e9eb724bbc30e2351b6b38066675d88f1ec98e49305fc91b7258f3823",
+          "matchSha256": "0cf4a0971a8f99691fa8d631fedccaab48f85f27a8adfc840c74bd5f9f093bb4",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9909,
+            "contextKeywordCounts": {
+              "chromium": 2
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-x64",
+            "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "148411d41d6defdbeaf4c3f715901a03ac9e92065cbb3c8db0484b92820c8f49",
+          "matchSha256": "0cf4a0971a8f99691fa8d631fedccaab48f85f27a8adfc840c74bd5f9f093bb4",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9909,
+            "contextKeywordCounts": {
+              "chromium": 2
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-x64",
+            "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "25a67621abbabd5954897e19b549a67de4e5769eb31067e98315e8ba92869576",
+          "matchSha256": "0cf4a0971a8f99691fa8d631fedccaab48f85f27a8adfc840c74bd5f9f093bb4",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9909,
+            "contextKeywordCounts": {
+              "chromium": 2
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-x64",
+            "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "1481e0679f35379d37c2d7be0f3855d83c74301c85f62d96fe9decf82b959a0a",
+          "matchSha256": "0cf4a0971a8f99691fa8d631fedccaab48f85f27a8adfc840c74bd5f9f093bb4",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9909,
+            "contextKeywordCounts": {
+              "permission": 2,
+              "chromium": 2
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-x64",
+            "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/app/dist/speaking-motion/speaking_worker.py",
+      "rule": "email-like",
+      "memberSha256": "ce4580ecc294f860e3051327a4a9cba8de089d9de6a421ecab3e46e539a6b032",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "66537c73dae3ed3ca20e415c90ad76a329b5f2d23b6527c6ddc5ac5a2c2e74be",
+          "matchSha256": "ab4e576eb82894c1be4c0a21823f0aa36f11779e3db710861ded853c93f912f0",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": false,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 171,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/speaking-motion/speaking_worker.py",
+            "mode": "ACTUAL_SELECTED_MEMBER_BYTES; identical member SHA reused if origin differs",
+            "memberSha256": "ce4580ecc294f860e3051327a4a9cba8de089d9de6a421ecab3e46e539a6b032"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_internal.js",
+      "rule": "personal-home-path-like",
+      "memberSha256": "4a97e2520ba506c680ecd6ba6acfb146888afa0e2746d57f205352bc6ebb82eb",
+      "occurrencesAcrossReports": 4,
+      "uniqueContexts": 2,
+      "contextFeatures": [
+        {
+          "contextSha256": "a6a59ac783a6ed345082e2f17bab433846f4db512cfcdb9da4c5e6ed6cd41652",
+          "matchSha256": "4899316c3df8d4e171501719674377e217e901124b9c57cc56818f0a14418708",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": true,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 203795,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_internal.js",
+            "mode": "ACTUAL_SELECTED_MEMBER_BYTES; identical member SHA reused if origin differs",
+            "memberSha256": "4a97e2520ba506c680ecd6ba6acfb146888afa0e2746d57f205352bc6ebb82eb"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "6c0be15b659367e9621131c5f381fb946ef8ce1043b647740aa0f50f2ec4a750",
+          "matchSha256": "4899316c3df8d4e171501719674377e217e901124b9c57cc56818f0a14418708",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": true,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 203795,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_internal.js",
+            "mode": "ACTUAL_SELECTED_MEMBER_BYTES; identical member SHA reused if origin differs",
+            "memberSha256": "4a97e2520ba506c680ecd6ba6acfb146888afa0e2746d57f205352bc6ebb82eb"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_internal.wasm",
+      "rule": "personal-home-path-like",
+      "memberSha256": "f00ec4731faa23b3e714d00e88d4d10e2df5c0a427d3a2b4ae6e3526fdd14ef7",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "bf2d6c58e40cf2a7dcda1e527ea2f1b8aba2adbbaba0a4818f7cda9efaa9afc7",
+          "matchSha256": "a26dc1da2238966c03204014f0e15690827cb75d9aefb43416b57ccc7e1cebd2",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "google": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-x64",
+            "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_internal.wasm",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_internal.wasm",
+      "rule": "email-like",
+      "memberSha256": "f00ec4731faa23b3e714d00e88d4d10e2df5c0a427d3a2b4ae6e3526fdd14ef7",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "f2cb0185fc100113adcf4100c075c92ae7d6f58edf2938e20662f54e9c00c7e1",
+          "matchSha256": "387e9aeb44316101b3ec3cfec2070e8ce3dca8e15f4ef447381805ba6ed962a3",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9051,
+            "contextKeywordCounts": {
+              "mediapipe": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-x64",
+            "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_internal.wasm",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_nosimd_internal.js",
+      "rule": "personal-home-path-like",
+      "memberSha256": "927def7b465c51b86e4b3060f93646aca4e27121f4b8fc0483786e407ea9cf1f",
+      "occurrencesAcrossReports": 4,
+      "uniqueContexts": 2,
+      "contextFeatures": [
+        {
+          "contextSha256": "a6a59ac783a6ed345082e2f17bab433846f4db512cfcdb9da4c5e6ed6cd41652",
+          "matchSha256": "4899316c3df8d4e171501719674377e217e901124b9c57cc56818f0a14418708",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": true,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 203648,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_nosimd_internal.js",
+            "mode": "ACTUAL_SELECTED_MEMBER_BYTES; identical member SHA reused if origin differs",
+            "memberSha256": "927def7b465c51b86e4b3060f93646aca4e27121f4b8fc0483786e407ea9cf1f"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "6c0be15b659367e9621131c5f381fb946ef8ce1043b647740aa0f50f2ec4a750",
+          "matchSha256": "4899316c3df8d4e171501719674377e217e901124b9c57cc56818f0a14418708",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": true,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 203648,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_nosimd_internal.js",
+            "mode": "ACTUAL_SELECTED_MEMBER_BYTES; identical member SHA reused if origin differs",
+            "memberSha256": "927def7b465c51b86e4b3060f93646aca4e27121f4b8fc0483786e407ea9cf1f"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_nosimd_internal.wasm",
+      "rule": "personal-home-path-like",
+      "memberSha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "bf2d6c58e40cf2a7dcda1e527ea2f1b8aba2adbbaba0a4818f7cda9efaa9afc7",
+          "matchSha256": "a26dc1da2238966c03204014f0e15690827cb75d9aefb43416b57ccc7e1cebd2",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "google": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-x64",
+            "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_nosimd_internal.wasm",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_nosimd_internal.wasm",
+      "rule": "email-like",
+      "memberSha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "f2cb0185fc100113adcf4100c075c92ae7d6f58edf2938e20662f54e9c00c7e1",
+          "matchSha256": "387e9aeb44316101b3ec3cfec2070e8ce3dca8e15f4ef447381805ba6ed962a3",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9051,
+            "contextKeywordCounts": {
+              "mediapipe": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "darwin-x64",
+            "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_nosimd_internal.wasm",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/runtime-bootstrap/assets/source/readme.md",
+      "rule": "email-like",
+      "memberSha256": "ba9144f3a57c4acdeae3e51cdaf379b41c32ffe27ec7ff4b279265995ad01878",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "fa9a346b902b0b4aee468c18088234ab0060f2a403ff64e69c1a3a2119c33e2f",
+          "matchSha256": "b503a308149701ea356a21d5a1d9f6d09a8eb41d5d5074b7cf6bdb24d4e2f8fc",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9643,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": false,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 83,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/runtime-bootstrap/assets/source/readme.md",
+            "mode": "ACTUAL_SELECTED_MEMBER_BYTES; identical member SHA reused if origin differs",
+            "memberSha256": "ba9144f3a57c4acdeae3e51cdaf379b41c32ffe27ec7ff4b279265995ad01878"
+          },
+          "sameExactMatchInObservedAttributionDocument": {
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/runtime-bootstrap/assets/licenses/MODEL-CARD.md",
+            "memberSha256": "7b87dad3b06451aa0dd701d647556da0fa6b6b03fc93e1c7090c506b457bd9dd",
+            "contextSha256": "5f3b667b22f3524c4c419eae837fa99632b1f668c4b8c4c4b7f8370465c2bd80"
+          }
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/runtime-bootstrap/assets/tools/speaking_worker.py",
+      "rule": "email-like",
+      "memberSha256": "ce4580ecc294f860e3051327a4a9cba8de089d9de6a421ecab3e46e539a6b032",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "66537c73dae3ed3ca20e415c90ad76a329b5f2d23b6527c6ddc5ac5a2c2e74be",
+          "matchSha256": "ab4e576eb82894c1be4c0a21823f0aa36f11779e3db710861ded853c93f912f0",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": false,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 171,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/speaking-motion/speaking_worker.py",
+            "mode": "ACTUAL_SELECTED_MEMBER_BYTES; identical member SHA reused if origin differs",
+            "memberSha256": "ce4580ecc294f860e3051327a4a9cba8de089d9de6a421ecab3e46e539a6b032"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!RAW-TAR",
+      "rule": "personal-home-path-like",
+      "memberSha256": "234d5c75c3f71d68cd7459329fdae64e02f81221c88379afc192a8f29a660c7d",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "2be8f05f0969acaa01276ab9ac6f2eda3477089c9b80d643ccbc467bef68c5c7",
+          "matchSha256": "b0ed77c343a9acbe10cedc2e0da375131369aa15d5587a223d39415016ad49bf",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "chromium": 1,
+              "google": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_PINNED_CORRESPONDING_SOURCE_RETAINED_BYTES_AND_EFFECTIVE_METADATA_MATCH",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz",
+            "mode": "ACTUAL_GZIP_MEMBER_BYTES; identical gzip SHA reused if origin differs",
+            "archiveSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!RAW-TAR",
+      "rule": "email-like",
+      "memberSha256": "234d5c75c3f71d68cd7459329fdae64e02f81221c88379afc192a8f29a660c7d",
+      "occurrencesAcrossReports": 12,
+      "uniqueContexts": 6,
+      "contextFeatures": [
+        {
+          "contextSha256": "a2eb1a22193bc413ce8f97f1b141d20d3528a3489f7a5d66f758b3ee8415e76b",
+          "matchSha256": "b380f71eacf0edb7704ae727d230cb1bbca2762aad7486d4b8e973847efdf8da",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "contact": 1,
+              "chromium": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_PINNED_CORRESPONDING_SOURCE_RETAINED_BYTES_AND_EFFECTIVE_METADATA_MATCH",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz",
+            "mode": "ACTUAL_GZIP_MEMBER_BYTES; identical gzip SHA reused if origin differs",
+            "archiveSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155"
+          },
+          "sameExactMatchInObservedAttributionDocument": {
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!CM_linux_packages.cmake",
+            "memberSha256": "80df4d3bc35ff1998f21115b55e8e9cf3bd5fec41189daa57d68735a7ad944f2",
+            "contextSha256": "a2eb1a22193bc413ce8f97f1b141d20d3528a3489f7a5d66f758b3ee8415e76b"
+          }
+        },
+        {
+          "contextSha256": "e2ad2431f4ce9c1680804292e27311a4b103419cad7c010baef46491c92c9d85",
+          "matchSha256": "b380f71eacf0edb7704ae727d230cb1bbca2762aad7486d4b8e973847efdf8da",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "maintainer": 1,
+              "chromium": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_PINNED_CORRESPONDING_SOURCE_RETAINED_BYTES_AND_EFFECTIVE_METADATA_MATCH",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz",
+            "mode": "ACTUAL_GZIP_MEMBER_BYTES; identical gzip SHA reused if origin differs",
+            "archiveSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155"
+          },
+          "sameExactMatchInObservedAttributionDocument": {
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!CM_linux_packages.cmake",
+            "memberSha256": "80df4d3bc35ff1998f21115b55e8e9cf3bd5fec41189daa57d68735a7ad944f2",
+            "contextSha256": "a2eb1a22193bc413ce8f97f1b141d20d3528a3489f7a5d66f758b3ee8415e76b"
+          }
+        },
+        {
+          "contextSha256": "b431a9f4edaa3c8bd062199978d3645500ea6b02d86c1996ee3d4fbeaaba4a54",
+          "matchSha256": "c1e4f856c34aa714fb9f8c4d89585165aba0463b2c8a59d62bad251dbb350f79",
+          "features": {
+            "contextPrintableAsciiRatio": 0.8707,
+            "contextKeywordCounts": {
+              "chromium": 5
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_PINNED_CORRESPONDING_SOURCE_RETAINED_BYTES_AND_EFFECTIVE_METADATA_MATCH",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz",
+            "mode": "ACTUAL_GZIP_MEMBER_BYTES; identical gzip SHA reused if origin differs",
+            "archiveSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155"
+          },
+          "sameExactMatchInObservedAttributionDocument": {
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!OWNERS",
+            "memberSha256": "a25b210ef5f5611f7395bfff8418c7ad1064c587a5d14e345a12cdfddf9fed59",
+            "contextSha256": "cf5b09428b4995e984f5d89351d3a5f88fa6de06c15105011ba9ce5b7364f9ba"
+          }
+        },
+        {
+          "contextSha256": "3538477b3ba30f5b1c12010d9b33ddc2ab01515d9f981c6f72935131a632aae4",
+          "matchSha256": "3f787f514247fb0cb94b299d88092649457682bb4717cb6ea38acc4079d8156f",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "chromium": 5
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_PINNED_CORRESPONDING_SOURCE_RETAINED_BYTES_AND_EFFECTIVE_METADATA_MATCH",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz",
+            "mode": "ACTUAL_GZIP_MEMBER_BYTES; identical gzip SHA reused if origin differs",
+            "archiveSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155"
+          },
+          "sameExactMatchInObservedAttributionDocument": {
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!OWNERS",
+            "memberSha256": "a25b210ef5f5611f7395bfff8418c7ad1064c587a5d14e345a12cdfddf9fed59",
+            "contextSha256": "3538477b3ba30f5b1c12010d9b33ddc2ab01515d9f981c6f72935131a632aae4"
+          }
+        },
+        {
+          "contextSha256": "39a1b61af734298a0dedd0334eee68f26ec412e69977374376514c18123533e6",
+          "matchSha256": "fe761608223ae1a9626aa47a4f1684f5519370a2380adbd06d1b328297842f9d",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "author": 1,
+              "chromium": 3
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_PINNED_CORRESPONDING_SOURCE_RETAINED_BYTES_AND_EFFECTIVE_METADATA_MATCH",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz",
+            "mode": "ACTUAL_GZIP_MEMBER_BYTES; identical gzip SHA reused if origin differs",
+            "archiveSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155"
+          },
+          "sameExactMatchInObservedAttributionDocument": {
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!OWNERS",
+            "memberSha256": "a25b210ef5f5611f7395bfff8418c7ad1064c587a5d14e345a12cdfddf9fed59",
+            "contextSha256": "4aaf1f793f0eb98b5bc1cf40f8a637b778b968475cfc2562f0cc3a293e37ed66"
+          }
+        },
+        {
+          "contextSha256": "8dc2e0347dada02def891f2c313c4c0d683f6970c3731f75b392d7465b1d4a37",
+          "matchSha256": "350d47644ab91f8a8c4969aa0fbf7fd2b40b86f415fa557a849e46ee0927237e",
+          "features": {
+            "contextPrintableAsciiRatio": 0.8533,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_PINNED_CORRESPONDING_SOURCE_RETAINED_BYTES_AND_EFFECTIVE_METADATA_MATCH",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz",
+            "mode": "ACTUAL_GZIP_MEMBER_BYTES; identical gzip SHA reused if origin differs",
+            "archiveSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!.vpython",
+      "rule": "personal-home-path-like",
+      "memberSha256": "938135f028513e80afad94b0e2352d03074556bf152fb79380b2ed34e248688d",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "2be8f05f0969acaa01276ab9ac6f2eda3477089c9b80d643ccbc467bef68c5c7",
+          "matchSha256": "b0ed77c343a9acbe10cedc2e0da375131369aa15d5587a223d39415016ad49bf",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "chromium": 1,
+              "google": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": false,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 79,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": true
+          },
+          "originBinding": "PRIOR_B1_PINNED_CORRESPONDING_SOURCE_RETAINED_BYTES_AND_EFFECTIVE_METADATA_MATCH",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz",
+            "mode": "ACTUAL_GZIP_MEMBER_BYTES; identical gzip SHA reused if origin differs",
+            "archiveSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!docs/deprecated_builds.md",
+      "rule": "email-like",
+      "memberSha256": "933cab58e21259122d78ab848c3b1aaa66ce0ee8c5f1c369134c7db3e6d96c46",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "a4642b57bea7fd3956c075aa7e38e92012abbf5cd19fe785d0628da6730ff944",
+          "matchSha256": "350d47644ab91f8a8c4969aa0fbf7fd2b40b86f415fa557a849e46ee0927237e",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": false,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 46,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_PINNED_CORRESPONDING_SOURCE_RETAINED_BYTES_AND_EFFECTIVE_METADATA_MATCH",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz",
+            "mode": "ACTUAL_GZIP_MEMBER_BYTES; identical gzip SHA reused if origin differs",
+            "archiveSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!tools_libyuv/OWNERS",
+      "rule": "email-like",
+      "memberSha256": "4a45f15ad88611eb017120b707759949aa7404f9be324588f8149b0cd1b4b8a2",
+      "occurrencesAcrossReports": 6,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "4a45f15ad88611eb017120b707759949aa7404f9be324588f8149b0cd1b4b8a2",
+          "matchSha256": "3f787f514247fb0cb94b299d88092649457682bb4717cb6ea38acc4079d8156f",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "chromium": 3
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": false,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 17,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_PINNED_CORRESPONDING_SOURCE_RETAINED_BYTES_AND_EFFECTIVE_METADATA_MATCH",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz",
+            "mode": "ACTUAL_GZIP_MEMBER_BYTES; identical gzip SHA reused if origin differs",
+            "archiveSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155"
+          },
+          "sameExactMatchInObservedAttributionDocument": {
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!OWNERS",
+            "memberSha256": "a25b210ef5f5611f7395bfff8418c7ad1064c587a5d14e345a12cdfddf9fed59",
+            "contextSha256": "3538477b3ba30f5b1c12010d9b33ddc2ab01515d9f981c6f72935131a632aae4"
+          }
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!tools_libyuv/msan/OWNERS",
+      "rule": "email-like",
+      "memberSha256": "59b804146a10f6ddae2b8a2d66b4a53b48e0977838c4f3195a9b8e0c42850068",
+      "occurrencesAcrossReports": 6,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "59b804146a10f6ddae2b8a2d66b4a53b48e0977838c4f3195a9b8e0c42850068",
+          "matchSha256": "3f787f514247fb0cb94b299d88092649457682bb4717cb6ea38acc4079d8156f",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "chromium": 3
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": false,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 17,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_PINNED_CORRESPONDING_SOURCE_RETAINED_BYTES_AND_EFFECTIVE_METADATA_MATCH",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz",
+            "mode": "ACTUAL_GZIP_MEMBER_BYTES; identical gzip SHA reused if origin differs",
+            "archiveSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155"
+          },
+          "sameExactMatchInObservedAttributionDocument": {
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!OWNERS",
+            "memberSha256": "a25b210ef5f5611f7395bfff8418c7ad1064c587a5d14e345a12cdfddf9fed59",
+            "contextSha256": "3538477b3ba30f5b1c12010d9b33ddc2ab01515d9f981c6f72935131a632aae4"
+          }
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!tools_libyuv/ubsan/OWNERS",
+      "rule": "email-like",
+      "memberSha256": "59b804146a10f6ddae2b8a2d66b4a53b48e0977838c4f3195a9b8e0c42850068",
+      "occurrencesAcrossReports": 6,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "59b804146a10f6ddae2b8a2d66b4a53b48e0977838c4f3195a9b8e0c42850068",
+          "matchSha256": "3f787f514247fb0cb94b299d88092649457682bb4717cb6ea38acc4079d8156f",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "chromium": 3
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": false,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 17,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_PINNED_CORRESPONDING_SOURCE_RETAINED_BYTES_AND_EFFECTIVE_METADATA_MATCH",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz",
+            "mode": "ACTUAL_GZIP_MEMBER_BYTES; identical gzip SHA reused if origin differs",
+            "archiveSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155"
+          },
+          "sameExactMatchInObservedAttributionDocument": {
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz!OWNERS",
+            "memberSha256": "a25b210ef5f5611f7395bfff8418c7ad1064c587a5d14e345a12cdfddf9fed59",
+            "contextSha256": "3538477b3ba30f5b1c12010d9b33ddc2ab01515d9f981c6f72935131a632aae4"
+          }
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/LICENSES.chromium.html",
+      "rule": "personal-home-path-like",
+      "memberSha256": "18dafa1588a758ede0cd0026f2878c8d613a88b99f05930816307b4ec340228e",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "8675507fdbf3a1561deeb37942aac3fad0e4f53d230b31ce9e70423eeeaac45d",
+          "matchSha256": "b72a47350d1025a6fc98c5963ef9550d6d3089c845244333e09ec0aa099b3b45",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "google": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": true,
+            "fileHasTestDeclaration": true,
+            "fileHasCopyrightOrLicense": true,
+            "matchLineBytes": 78,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "READ_ACTUAL_BYTES; license interpretation requires review",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "win32-x64",
+            "relativePath": "Belka Avatar Cam-win32-x64/LICENSES.chromium.html",
+            "mode": "ACTUAL_SELECTED_MEMBER_BYTES; identical member SHA reused if origin differs",
+            "memberSha256": "18dafa1588a758ede0cd0026f2878c8d613a88b99f05930816307b4ec340228e"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/Belka Avatar Cam.exe",
+      "rule": "email-like",
+      "memberSha256": "31ad458e4d8d04164652574f4cbf9cf05e3e661975110e58585bbdcd1b035f32",
+      "occurrencesAcrossReports": 16,
+      "uniqueContexts": 8,
+      "contextFeatures": [
+        {
+          "contextSha256": "1f4a307835410449e931dc4de6e4b87e531f34e4a54158912757cd73ff6c12ac",
+          "matchSha256": "439caf3a901bc93070a23184327bd78ce9ecc9384d1356abacb91d6f611e493c",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9655,
+            "contextKeywordCounts": {
+              "copyright": 1,
+              "contributor": 1,
+              "license": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "win32-x64",
+            "relativePath": "Belka Avatar Cam-win32-x64/Belka Avatar Cam.exe",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "04a8453b4e2f93fa586a6282a58f4f8060e072bc6bb18c6593a084bb2857c966",
+          "matchSha256": "295dee0d3dbb93aac67e72ae4af40f728f050e5fd18417ad60d1ed19186ae03b",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9133,
+            "contextKeywordCounts": {
+              "copyright": 1,
+              "permission": 1,
+              "license": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "win32-x64",
+            "relativePath": "Belka Avatar Cam-win32-x64/Belka Avatar Cam.exe",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": {
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/env-paths/license",
+            "memberSha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+            "contextSha256": "a64099e1b1c17cc053d0d7f5bc04b1efad8bd07e6158917c6a3f4845bd922694"
+          }
+        },
+        {
+          "contextSha256": "e702d1c32975d17d1b68502b0e0a4020a3ea2e0babf07eb047834f161dffbf8c",
+          "matchSha256": "295dee0d3dbb93aac67e72ae4af40f728f050e5fd18417ad60d1ed19186ae03b",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "license": 1,
+              "string": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "win32-x64",
+            "relativePath": "Belka Avatar Cam-win32-x64/Belka Avatar Cam.exe",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": {
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/npm/env-paths/license",
+            "memberSha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+            "contextSha256": "a64099e1b1c17cc053d0d7f5bc04b1efad8bd07e6158917c6a3f4845bd922694"
+          }
+        },
+        {
+          "contextSha256": "0112e8c0d680f4218e66368afa2ef1cf58e6828372fb4e961e21b7f2ab2ab626",
+          "matchSha256": "3ffc75793611fc9993936b6d10256e7dcad3fbe58f5ee7a8348c27f325e01bae",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9185,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "win32-x64",
+            "relativePath": "Belka Avatar Cam-win32-x64/Belka Avatar Cam.exe",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "e9a8d7e40c8f7726b98a68c9062f94518d66e389696229354e58315e3d2337a8",
+          "matchSha256": "9e212f256d48c0123f41d5b33f779ad3e59989f42e01908fc87aa64dba26a9e0",
+          "features": {
+            "contextPrintableAsciiRatio": 0.898,
+            "contextKeywordCounts": {
+              "test": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "win32-x64",
+            "relativePath": "Belka Avatar Cam-win32-x64/Belka Avatar Cam.exe",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "d303754d604aec4f1db7a06213261dc73a1f42a397269b584550d7c051b2b7bc",
+          "matchSha256": "645714825d7b72a15513a141f8d7e3b7aee4d8f26231edbff326ea6b7313d5a6",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9103,
+            "contextKeywordCounts": {
+              "test": 2
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "win32-x64",
+            "relativePath": "Belka Avatar Cam-win32-x64/Belka Avatar Cam.exe",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "812b8c05a3abe5b111deda72c667487f4af8be4951f67ea7b2abfe77c21eeb8c",
+          "matchSha256": "d1530c5d84bee824d4ef87597c3521726067e92825c35c9b1114efc1dacf11c1",
+          "features": {
+            "contextPrintableAsciiRatio": 0.8369,
+            "contextKeywordCounts": {
+              "test": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "win32-x64",
+            "relativePath": "Belka Avatar Cam-win32-x64/Belka Avatar Cam.exe",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "5040258b5dbc9b172c9b99ed90b741d16241d9a1f479edd11f904c78fceb1016",
+          "matchSha256": "8b6730b31455594dbd8c1a9138d098dc7fea1a23085c590cb17f71ef84b77fa2",
+          "features": {
+            "contextPrintableAsciiRatio": 0.8571,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "win32-x64",
+            "relativePath": "Belka Avatar Cam-win32-x64/Belka Avatar Cam.exe",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/Belka Avatar Cam.exe",
+      "rule": "personal-home-path-like",
+      "memberSha256": "31ad458e4d8d04164652574f4cbf9cf05e3e661975110e58585bbdcd1b035f32",
+      "occurrencesAcrossReports": 10,
+      "uniqueContexts": 5,
+      "contextFeatures": [
+        {
+          "contextSha256": "b781985d8fdf7825d3f7a43a0392532e5f8001a918a798f6bece214f8d711480",
+          "matchSha256": "f37698a753954c07207dfbf7017e4310c0fb96f0bc673d018e7fec8797e97794",
+          "features": {
+            "contextPrintableAsciiRatio": 0.8592,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "win32-x64",
+            "relativePath": "Belka Avatar Cam-win32-x64/Belka Avatar Cam.exe",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "ee9531a65c65fa35d7800064b11a46572143361b27fcf9151c8a0f4510de76f9",
+          "matchSha256": "0cf4a0971a8f99691fa8d631fedccaab48f85f27a8adfc840c74bd5f9f093bb4",
+          "features": {
+            "contextPrintableAsciiRatio": 0.8955,
+            "contextKeywordCounts": {
+              "chromium": 2
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "win32-x64",
+            "relativePath": "Belka Avatar Cam-win32-x64/Belka Avatar Cam.exe",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "5b0785cc1c5bfd445d8728bf96538b38f68edfbbae50c011d8dbe363579cf094",
+          "matchSha256": "0cf4a0971a8f99691fa8d631fedccaab48f85f27a8adfc840c74bd5f9f093bb4",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9136,
+            "contextKeywordCounts": {
+              "chromium": 2
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "win32-x64",
+            "relativePath": "Belka Avatar Cam-win32-x64/Belka Avatar Cam.exe",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "518e7a9c5c3928c73469ac2cb47cf4467e3d72c3766b54629f3728e22100a42a",
+          "matchSha256": "0cf4a0971a8f99691fa8d631fedccaab48f85f27a8adfc840c74bd5f9f093bb4",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9227,
+            "contextKeywordCounts": {
+              "chromium": 2
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "win32-x64",
+            "relativePath": "Belka Avatar Cam-win32-x64/Belka Avatar Cam.exe",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "8605cebe6ad5c486ce3234102824c3b06f048326476092b4ac5b39fac0afa172",
+          "matchSha256": "0cf4a0971a8f99691fa8d631fedccaab48f85f27a8adfc840c74bd5f9f093bb4",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9545,
+            "contextKeywordCounts": {
+              "permission": 1,
+              "chromium": 2
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "win32-x64",
+            "relativePath": "Belka Avatar Cam-win32-x64/Belka Avatar Cam.exe",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/app/dist/speaking-motion/speaking_worker.py",
+      "rule": "email-like",
+      "memberSha256": "ce4580ecc294f860e3051327a4a9cba8de089d9de6a421ecab3e46e539a6b032",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "66537c73dae3ed3ca20e415c90ad76a329b5f2d23b6527c6ddc5ac5a2c2e74be",
+          "matchSha256": "ab4e576eb82894c1be4c0a21823f0aa36f11779e3db710861ded853c93f912f0",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": false,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 171,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/speaking-motion/speaking_worker.py",
+            "mode": "ACTUAL_SELECTED_MEMBER_BYTES; identical member SHA reused if origin differs",
+            "memberSha256": "ce4580ecc294f860e3051327a4a9cba8de089d9de6a421ecab3e46e539a6b032"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/app/dist/renderer/wasm/vision_wasm_internal.js",
+      "rule": "personal-home-path-like",
+      "memberSha256": "4a97e2520ba506c680ecd6ba6acfb146888afa0e2746d57f205352bc6ebb82eb",
+      "occurrencesAcrossReports": 4,
+      "uniqueContexts": 2,
+      "contextFeatures": [
+        {
+          "contextSha256": "a6a59ac783a6ed345082e2f17bab433846f4db512cfcdb9da4c5e6ed6cd41652",
+          "matchSha256": "4899316c3df8d4e171501719674377e217e901124b9c57cc56818f0a14418708",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": true,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 203795,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_internal.js",
+            "mode": "ACTUAL_SELECTED_MEMBER_BYTES; identical member SHA reused if origin differs",
+            "memberSha256": "4a97e2520ba506c680ecd6ba6acfb146888afa0e2746d57f205352bc6ebb82eb"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "6c0be15b659367e9621131c5f381fb946ef8ce1043b647740aa0f50f2ec4a750",
+          "matchSha256": "4899316c3df8d4e171501719674377e217e901124b9c57cc56818f0a14418708",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": true,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 203795,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_internal.js",
+            "mode": "ACTUAL_SELECTED_MEMBER_BYTES; identical member SHA reused if origin differs",
+            "memberSha256": "4a97e2520ba506c680ecd6ba6acfb146888afa0e2746d57f205352bc6ebb82eb"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/app/dist/renderer/wasm/vision_wasm_internal.wasm",
+      "rule": "personal-home-path-like",
+      "memberSha256": "f00ec4731faa23b3e714d00e88d4d10e2df5c0a427d3a2b4ae6e3526fdd14ef7",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "bf2d6c58e40cf2a7dcda1e527ea2f1b8aba2adbbaba0a4818f7cda9efaa9afc7",
+          "matchSha256": "a26dc1da2238966c03204014f0e15690827cb75d9aefb43416b57ccc7e1cebd2",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "google": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "win32-x64",
+            "relativePath": "Belka Avatar Cam-win32-x64/resources/app/dist/renderer/wasm/vision_wasm_internal.wasm",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/app/dist/renderer/wasm/vision_wasm_internal.wasm",
+      "rule": "email-like",
+      "memberSha256": "f00ec4731faa23b3e714d00e88d4d10e2df5c0a427d3a2b4ae6e3526fdd14ef7",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "f2cb0185fc100113adcf4100c075c92ae7d6f58edf2938e20662f54e9c00c7e1",
+          "matchSha256": "387e9aeb44316101b3ec3cfec2070e8ce3dca8e15f4ef447381805ba6ed962a3",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9051,
+            "contextKeywordCounts": {
+              "mediapipe": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "win32-x64",
+            "relativePath": "Belka Avatar Cam-win32-x64/resources/app/dist/renderer/wasm/vision_wasm_internal.wasm",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/app/dist/renderer/wasm/vision_wasm_nosimd_internal.js",
+      "rule": "personal-home-path-like",
+      "memberSha256": "927def7b465c51b86e4b3060f93646aca4e27121f4b8fc0483786e407ea9cf1f",
+      "occurrencesAcrossReports": 4,
+      "uniqueContexts": 2,
+      "contextFeatures": [
+        {
+          "contextSha256": "a6a59ac783a6ed345082e2f17bab433846f4db512cfcdb9da4c5e6ed6cd41652",
+          "matchSha256": "4899316c3df8d4e171501719674377e217e901124b9c57cc56818f0a14418708",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": true,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 203648,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_nosimd_internal.js",
+            "mode": "ACTUAL_SELECTED_MEMBER_BYTES; identical member SHA reused if origin differs",
+            "memberSha256": "927def7b465c51b86e4b3060f93646aca4e27121f4b8fc0483786e407ea9cf1f"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        },
+        {
+          "contextSha256": "6c0be15b659367e9621131c5f381fb946ef8ce1043b647740aa0f50f2ec4a750",
+          "matchSha256": "4899316c3df8d4e171501719674377e217e901124b9c57cc56818f0a14418708",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": true,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 203648,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_nosimd_internal.js",
+            "mode": "ACTUAL_SELECTED_MEMBER_BYTES; identical member SHA reused if origin differs",
+            "memberSha256": "927def7b465c51b86e4b3060f93646aca4e27121f4b8fc0483786e407ea9cf1f"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/app/dist/renderer/wasm/vision_wasm_nosimd_internal.wasm",
+      "rule": "personal-home-path-like",
+      "memberSha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "bf2d6c58e40cf2a7dcda1e527ea2f1b8aba2adbbaba0a4818f7cda9efaa9afc7",
+          "matchSha256": "a26dc1da2238966c03204014f0e15690827cb75d9aefb43416b57ccc7e1cebd2",
+          "features": {
+            "contextPrintableAsciiRatio": 1.0,
+            "contextKeywordCounts": {
+              "google": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "OTHER_OR_EMPTY",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "win32-x64",
+            "relativePath": "Belka Avatar Cam-win32-x64/resources/app/dist/renderer/wasm/vision_wasm_nosimd_internal.wasm",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/app/dist/renderer/wasm/vision_wasm_nosimd_internal.wasm",
+      "rule": "email-like",
+      "memberSha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "f2cb0185fc100113adcf4100c075c92ae7d6f58edf2938e20662f54e9c00c7e1",
+          "matchSha256": "387e9aeb44316101b3ec3cfec2070e8ce3dca8e15f4ef447381805ba6ed962a3",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9051,
+            "contextKeywordCounts": {
+              "mediapipe": 1
+            },
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "94b",
+            "target": "win32-x64",
+            "relativePath": "Belka Avatar Cam-win32-x64/resources/app/dist/renderer/wasm/vision_wasm_nosimd_internal.wasm",
+            "mode": "DIRECT_CURRENT_CANDIDATE_CONTEXT_READ",
+            "memberWholeShaBinding": "PRIOR_B1_ONLY; no new whole-member hash"
+          },
+          "sameExactMatchInObservedAttributionDocument": null
+        }
+      ]
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/runtime-bootstrap/assets/source/readme.md",
+      "rule": "email-like",
+      "memberSha256": "ba9144f3a57c4acdeae3e51cdaf379b41c32ffe27ec7ff4b279265995ad01878",
+      "occurrencesAcrossReports": 2,
+      "uniqueContexts": 1,
+      "contextFeatures": [
+        {
+          "contextSha256": "fa9a346b902b0b4aee468c18088234ab0060f2a403ff64e69c1a3a2119c33e2f",
+          "matchSha256": "b503a308149701ea356a21d5a1d9f6d09a8eb41d5d5074b7cf6bdb24d4e2f8fc",
+          "features": {
+            "contextPrintableAsciiRatio": 0.9643,
+            "contextKeywordCounts": {},
+            "reservedExampleDomain": false,
+            "pathUsernameCategory": "NO_MATCH",
+            "binaryContext": false,
+            "matchHasReplacementChar": false,
+            "fileHeaderHasAuthorsOrCopyright": false,
+            "fileHasTestDeclaration": false,
+            "fileHasCopyrightOrLicense": false,
+            "matchLineBytes": 83,
+            "matchLineLooksAuthorEntry": false,
+            "matchLineIsComment": false
+          },
+          "originBinding": "PRIOR_B1_MEMBER_INVENTORY; upstream provenance not independently revalidated by this task",
+          "byteEvidenceOrigin": {
+            "family": "28a",
+            "target": "darwin-arm64",
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/runtime-bootstrap/assets/source/readme.md",
+            "mode": "ACTUAL_SELECTED_MEMBER_BYTES; identical member SHA reused if origin differs",
+            "memberSha256": "ba9144f3a57c4acdeae3e51cdaf379b41c32ffe27ec7ff4b279265995ad01878"
+          },
+          "sameExactMatchInObservedAttributionDocument": {
+            "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/runtime-bootstrap/assets/licenses/MODEL-CARD.md",
+            "memberSha256": "7b87dad3b06451aa0dd701d647556da0fa6b6b03fc93e1c7090c506b457bd9dd",
+            "contextSha256": "5f3b667b22f3524c4c419eae837fa99632b1f668c4b8c4c4b7f8370465c2bd80"
+          }
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "No candidate rebuild, mutation, download, target execution, private directory scan or full verifier rerun.",
+    "Fresh context/match SHA binds each finding. Full candidate SHA is prior B1 evidence, not freshly recomputed.",
+    "Whole selected textual members use fresh member SHA; opaque contexts reference prior full member SHA plus fresh context SHA.",
+    "Fixture/attribution classes describe exact findings only; no blanket vendor, license, PII or opaque-runtime clearance.",
+    "Known private prefixes and historical locator variants were probed only in actually selected textual members and finding contexts. Other indirect locations and all arbitrary secrets remain UNKNOWN.",
+    "Formal supervisor full bytes access remains blocked and publication permission remains NONE.",
+    "Document attribution role is not proof of authentic upstream origin. Only explicitly recorded dependency-byte or pinned-TAR bindings may be cited as such; READ_ACTUAL_BYTES entries retain upstream-origin UNKNOWN.",
+    "URL/HTML/base64 variants NOT_CHECKED by this task; no universal indirect-reference or secret absence claim."
+  ],
+  "publicationPermission": "NONE",
+  "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED",
+  "candidateRescannedBySummarizer": false,
+  "rawValuesOrContextEmitted": false
+}

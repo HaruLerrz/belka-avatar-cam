@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "kind": "PUBLICATION_V2_PREPARATION_OUTPUTS",
+  "plan": {
+    "file": "new-publication-plan-20261214-v2.json",
+    "bytes": 30194,
+    "sha256": "fbc405f610cd7f13e7bd7e366d78d47dca42d48ce9e25402773ce84499ddcfb2"
+  },
+  "assetManifest": {
+    "file": "new-publication-assets-20261214-v2.json",
+    "bytes": 9158,
+    "sha256": "e0e940979e017fe7781085d8057e9d41c73b278f2427c30894037d720305f0b4"
+  },
+  "newSmallArtifacts": [
+    {
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-SHA256SUMS.txt",
+      "bytes": 1126,
+      "sha256": "ce28dd1d72834dd688fa1682b019249608ef2126c43be221277b32b6824666b1"
+    },
+    {
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-SOURCE.zip",
+      "bytes": 3052319,
+      "sha256": "aa24cff2712ac13dd77eac0d7b874a84df58ce065337f5a57aa8599d1a74777f"
+    },
+    {
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261214-r4-89bf63e37230-SHA256SUMS.txt",
+      "bytes": 1126,
+      "sha256": "84f7f381144f778dda312c4f4cf4ca233b335514864eaa3acf10b284019a3f0d"
+    },
+    {
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261214-r4-89bf63e37230-SOURCE.zip",
+      "bytes": 3052318,
+      "sha256": "cad49a715571c68e62958da0552ca9359cf4a41e9cc3b86fe2c223bb6d216c7e"
+    }
+  ],
+  "publicPlanFiles": [
+    "new-publication-28a-release-body-v2.md",
+    "new-publication-history-28a-append-proposed-v2.md",
+    "new-publication-history-28a-append-after-publish-v2.md",
+    "new-publication-94b-release-body-v2.md",
+    "new-publication-history-94b-append-proposed-v2.md",
+    "new-publication-history-94b-append-after-publish-v2.md",
+    "new-publication-source-artifacts-preparation-20261214-v2.json",
+    "new-publication-plan-20261214-v2.json",
+    "new-publication-assets-20261214-v2.json"
+  ],
+  "cloudMutations": false,
+  "notGo": true
+}

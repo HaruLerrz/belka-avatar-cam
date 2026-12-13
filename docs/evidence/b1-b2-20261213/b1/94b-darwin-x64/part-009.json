@@ -1,0 +1,3233 @@
+{
+  "schemaVersion": 1,
+  "kind": "B1_ORDERED_LIST_SHARD",
+  "jsonPointer": "/embeddedSource/files",
+  "firstIndex": 411,
+  "count": 124,
+  "rows": [
+    {
+      "relativePath": "tools/native-motion/test_native.py",
+      "bytes": 28405,
+      "sha256": "e6b79cb67a0b4c9cc99aa63492ba2a95128dcbd61cd27d29bae712477782ca0b",
+      "crc32": "196d70d3",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1476807,
+        1476880
+      ],
+      "compressedDataRange": [
+        1476880,
+        1484750
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        28405
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/native-os-consumer-smoke.mjs",
+      "bytes": 9856,
+      "sha256": "c1cbc0bb9540b45b32d1b80360ada4acba9c6853e1deb084e1b9c1f316ea8dd8",
+      "crc32": "13af3de4",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1484750,
+        1484823
+      ],
+      "compressedDataRange": [
+        1484823,
+        1488962
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        9856
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/native-renderer-proof/",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "compressionMethod": 0,
+      "zipLocalHeaderRange": [
+        1488962,
+        1489029
+      ],
+      "compressedDataRange": [
+        1489029,
+        1489029
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        0
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/native-renderer-proof/bootstrap.js",
+      "bytes": 3861,
+      "sha256": "799084bf43dde48ca1906c935d320b7678d675b2550425387865bc34cc78e81c",
+      "crc32": "84d5af2a",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1489029,
+        1489108
+      ],
+      "compressedDataRange": [
+        1489108,
+        1490731
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        3861
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/native-renderer-proof/main.cjs",
+      "bytes": 103267,
+      "sha256": "9d0619f3dbbcbdfc7d0aa840ea8d6ee5748c27d226e7c683eba8b22443c56e60",
+      "crc32": "ea89bacc",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1490731,
+        1490806
+      ],
+      "compressedDataRange": [
+        1490806,
+        1518586
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        103267
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/native-renderer-proof/preload.cjs",
+      "bytes": 11680,
+      "sha256": "09a4a727726291cea1e939bcff45d0598c0d13ee0cb0487f3e4642712bc995ac",
+      "crc32": "1ebedaff",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1518586,
+        1518664
+      ],
+      "compressedDataRange": [
+        1518664,
+        1522398
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        11680
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/native-renderer-proof/run.mjs",
+      "bytes": 3502,
+      "sha256": "a3661bb78a366d18fca7d8dc71d08e78a5ebedb908681c4d7d4a764f83af98b9",
+      "crc32": "3497c549",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1522398,
+        1522472
+      ],
+      "compressedDataRange": [
+        1522472,
+        1523999
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        3502
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/native-setup-smoke.mjs",
+      "bytes": 6156,
+      "sha256": "ba0db800341f07bbf45e0ae43a9f86be9037b25c3b24fa6e6385425d3ef68e5a",
+      "crc32": "c87737a4",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1523999,
+        1524066
+      ],
+      "compressedDataRange": [
+        1524066,
+        1526410
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        6156
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/obs-setup-smoke.mjs",
+      "bytes": 8838,
+      "sha256": "cef2a923ebb5ebf6b1b17fd53ef38d6b87769816898bc566e143ea44aabe7689",
+      "crc32": "ab1aa3da",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1526410,
+        1526474
+      ],
+      "compressedDataRange": [
+        1526474,
+        1529805
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        8838
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "compressionMethod": 0,
+      "zipLocalHeaderRange": [
+        1529805,
+        1529873
+      ],
+      "compressedDataRange": [
+        1529873,
+        1529873
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        0
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/NOTICE.md",
+      "bytes": 1914,
+      "sha256": "2faa65c7c8f525d95fcc1d5799822f7d809b8e19212d30bdd787aee0170e2c4d",
+      "crc32": "f2c90427",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1529873,
+        1529950
+      ],
+      "compressedDataRange": [
+        1529950,
+        1531042
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1914
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/README.md",
+      "bytes": 11301,
+      "sha256": "0c9d02c99be3fc875c5b07214e1da7424619c07b520f303705dd70857bc86fba",
+      "crc32": "8b4935d5",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1531042,
+        1531119
+      ],
+      "compressedDataRange": [
+        1531119,
+        1536240
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        11301
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/bank.py",
+      "bytes": 10621,
+      "sha256": "9e45cabd0597f1f0eaf183b5a8bfcf13ce1fde0d44c95da79815d77ed56cc098",
+      "crc32": "896654b9",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1536240,
+        1536315
+      ],
+      "compressedDataRange": [
+        1536315,
+        1540589
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        10621
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/bank_math.py",
+      "bytes": 1673,
+      "sha256": "b54192edc1a00f9c0e0870804df7436e7ad99bcf6de5e210f131cafc7ba94d27",
+      "crc32": "e63f6c58",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1540589,
+        1540669
+      ],
+      "compressedDataRange": [
+        1540669,
+        1541465
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1673
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/blink_variants.py",
+      "bytes": 6331,
+      "sha256": "34ab9e3dcb02ebd0e3f6b9b22a1f7ae3c0cb83e1719512bc587c5e0e24bb9efe",
+      "crc32": "14ee8595",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1541465,
+        1541550
+      ],
+      "compressedDataRange": [
+        1541550,
+        1544482
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        6331
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/export-landmarks.mjs",
+      "bytes": 5579,
+      "sha256": "2f7edf2b4cd4af6c09038d879dbd5408a8c5fa5ae49d389b00d38c4420fbae44",
+      "crc32": "181ac1b8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1544482,
+        1544570
+      ],
+      "compressedDataRange": [
+        1544570,
+        1546967
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        5579
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/gpu-renderer-proof.py",
+      "bytes": 19419,
+      "sha256": "d80b599dd71b07ff16002e6dace13027b2e43ae1fc81fce3e3b56653e3199c0a",
+      "crc32": "7e7cab9d",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1546967,
+        1547056
+      ],
+      "compressedDataRange": [
+        1547056,
+        1553970
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        19419
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/neutral_math.py",
+      "bytes": 6351,
+      "sha256": "5c1c140fbcd4e0e56cf7eafe584abfc10dc54377eeaafd37d08f75a435ad8adc",
+      "crc32": "7da7e65b",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1553970,
+        1554053
+      ],
+      "compressedDataRange": [
+        1554053,
+        1557063
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        6351
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/prepare-assets.py",
+      "bytes": 17597,
+      "sha256": "d4e4abf0f2f82689af0640fda3489d486405baa5226633cc2b3188077a699d27",
+      "crc32": "6d8c6001",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1557063,
+        1557148
+      ],
+      "compressedDataRange": [
+        1557148,
+        1563490
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        17597
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/proof.py",
+      "bytes": 19529,
+      "sha256": "a92bb09fed64eda98c2d7c47ffa516c506c4fdca9254483263110c1e70eba781",
+      "crc32": "449212e8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1563490,
+        1563566
+      ],
+      "compressedDataRange": [
+        1563566,
+        1570921
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        19529
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/render_core.py",
+      "bytes": 8796,
+      "sha256": "6bc77b62a33642fbf9a7ce4b3764b9e102570977e99ac6aab62588a818384001",
+      "crc32": "7cf74c60",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1570921,
+        1571003
+      ],
+      "compressedDataRange": [
+        1571003,
+        1574543
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        8796
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/renderer-fixture-bootstrap.js",
+      "bytes": 5196,
+      "sha256": "b92e8b56ca31390af12a1a7ef95523a053ca9e36934c0a96d48926d4e67affde",
+      "crc32": "2b40f40f",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1574543,
+        1574640
+      ],
+      "compressedDataRange": [
+        1574640,
+        1576637
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        5196
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/renderer-fixture-camera-look.cjs",
+      "bytes": 15526,
+      "sha256": "5f29fcaa7d4ca6755ca4ccbcc8b7ea53cece1b783310127c39503c140d9ce9f3",
+      "crc32": "01825052",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1576637,
+        1576737
+      ],
+      "compressedDataRange": [
+        1576737,
+        1581642
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        15526
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/renderer-fixture-encode.py",
+      "bytes": 5888,
+      "sha256": "bb2dd32480a024d46930c70bda1579f6ae6fe69a1f6ffc91f94886724d10358a",
+      "crc32": "ac1dcc55",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1581642,
+        1581736
+      ],
+      "compressedDataRange": [
+        1581736,
+        1584127
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        5888
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/renderer-fixture-main.cjs",
+      "bytes": 27069,
+      "sha256": "8a900f3c97f0cd17a93d12dc03819cae747674f365a1167d12674a9a2e5b64ca",
+      "crc32": "98879958",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1584127,
+        1584220
+      ],
+      "compressedDataRange": [
+        1584220,
+        1593614
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        27069
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/renderer-fixture-preload.cjs",
+      "bytes": 5118,
+      "sha256": "a06bbd5ad542735d097a1378bd90a2dc17c021839b972dbdbe23c908607c605c",
+      "crc32": "6d605c99",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1593614,
+        1593710
+      ],
+      "compressedDataRange": [
+        1593710,
+        1595607
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        5118
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/renderer-fixture-speaking.cjs",
+      "bytes": 7534,
+      "sha256": "4d37f7e68d666150842c9336bfd1f431b4b041fc1d7702b7833a246d26fd9503",
+      "crc32": "c360b413",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1595607,
+        1595704
+      ],
+      "compressedDataRange": [
+        1595704,
+        1598478
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        7534
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/test_bank.py",
+      "bytes": 2165,
+      "sha256": "586ce5ef7ca67fc398aea0a20e908874662b498db62b1d1323e3b5cdbed25ef0",
+      "crc32": "f3c4c830",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1598478,
+        1598558
+      ],
+      "compressedDataRange": [
+        1598558,
+        1599454
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        2165
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/test_neutral_math.py",
+      "bytes": 2665,
+      "sha256": "1849af3ce3e4feefd49b6e882c0bebf003f7224b2819ca7d2b8c503214b1616d",
+      "crc32": "efc4b90d",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1599454,
+        1599542
+      ],
+      "compressedDataRange": [
+        1599542,
+        1600630
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        2665
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/offline-neutral-motion/update_blink_bank.py",
+      "bytes": 6139,
+      "sha256": "159e8295178e49c377ba4b0d7da42de69f7212fdd12f86035fdcbb21643fcdb4",
+      "crc32": "12ef0258",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1600630,
+        1600718
+      ],
+      "compressedDataRange": [
+        1600718,
+        1603297
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        6139
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/offscreen-probe.cjs",
+      "bytes": 7868,
+      "sha256": "4f0030c09b7d4d76b4c2144d63b7892735d9fb591cd6275a8dcace4aac5531fd",
+      "crc32": "b2ac5449",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1603297,
+        1603361
+      ],
+      "compressedDataRange": [
+        1603361,
+        1606289
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        7868
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/package-artifacts.json",
+      "bytes": 6831,
+      "sha256": "102fa8fda79de69080c24f717ef13d76bf50a853edd1cac260bc2c7c79726d8f",
+      "crc32": "91bc8e6d",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1606289,
+        1606356
+      ],
+      "compressedDataRange": [
+        1606356,
+        1608458
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        6831
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/package-bootstrap.mjs",
+      "bytes": 744,
+      "sha256": "e9fc8049b9f38fb9989ca34c3660d5854bc00974fa75336cd4c43fe85e7767f2",
+      "crc32": "2088ee07",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1608458,
+        1608524
+      ],
+      "compressedDataRange": [
+        1608524,
+        1608972
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        744
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/package-bootstrap.py",
+      "bytes": 35374,
+      "sha256": "849c1d2d8f784ac1a32bfe38a57cef749ece3aa5ed230881f26a1f249d0dde82",
+      "crc32": "e421d40f",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1608972,
+        1609037
+      ],
+      "compressedDataRange": [
+        1609037,
+        1620035
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        35374
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/package-macos-bootstrap.mjs",
+      "bytes": 652,
+      "sha256": "295a38e29992427dc0c84d5d742c9cdefc4468abfa76f9baee9c8ceb6fe7062c",
+      "crc32": "5fdea4b9",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1620035,
+        1620107
+      ],
+      "compressedDataRange": [
+        1620107,
+        1620519
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        652
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/package-macos-bootstrap.py",
+      "bytes": 25486,
+      "sha256": "1d0b6357d5a6fa9ba8eb6c78ccf4630387f4b6e19cda1323f3a6b8d9c019be02",
+      "crc32": "05a8dae5",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1620519,
+        1620590
+      ],
+      "compressedDataRange": [
+        1620590,
+        1629847
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        25486
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/package-native.mjs",
+      "bytes": 1163,
+      "sha256": "db4fc79c0e41e346235419e6cf28525cd49bb67a90c14a4d2d79f816796f1682",
+      "crc32": "132fae0f",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1629847,
+        1629910
+      ],
+      "compressedDataRange": [
+        1629910,
+        1630635
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1163
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/package-native.py",
+      "bytes": 13993,
+      "sha256": "aedcac7ed84f321aef764520307b4f5f9b2b564fe651ee2144d14133a25b2f19",
+      "crc32": "bb829f2b",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1630635,
+        1630697
+      ],
+      "compressedDataRange": [
+        1630697,
+        1635615
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        13993
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/package.mjs",
+      "bytes": 1015,
+      "sha256": "f14aa039bd6e696b6376087fa500cdb1e1f138078cae9b92d65e442b7e0cfa1c",
+      "crc32": "d78b61b3",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1635615,
+        1635671
+      ],
+      "compressedDataRange": [
+        1635671,
+        1636185
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1015
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/package.py",
+      "bytes": 20015,
+      "sha256": "6562bfb4c2218f5e1d879f6e582160d060ccedbb3a0db75363356c682a127056",
+      "crc32": "b2b18f13",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1636185,
+        1636240
+      ],
+      "compressedDataRange": [
+        1636240,
+        1642891
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        20015
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/packaged-start-proof.mjs",
+      "bytes": 26495,
+      "sha256": "6a6efcb2134b351e793c730390a34845f7c9ad2e1ee108259bac108488795a09",
+      "crc32": "42e8143f",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1642891,
+        1642960
+      ],
+      "compressedDataRange": [
+        1642960,
+        1651686
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        26495
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/photo-proof-main.cjs",
+      "bytes": 6884,
+      "sha256": "5a4a3dfb2dcbc9332473aba6563d3bb89b9165e50ff6a3a213e45d1e6b9bb835",
+      "crc32": "e280a17f",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1651686,
+        1651751
+      ],
+      "compressedDataRange": [
+        1651751,
+        1654256
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        6884
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/photo-proof-renderer.ts",
+      "bytes": 8027,
+      "sha256": "8e7ee630d46b9c4e427aea5dce156e5cc8bc563c5531b522852710b94d4ec202",
+      "crc32": "55ac10eb",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1654256,
+        1654324
+      ],
+      "compressedDataRange": [
+        1654324,
+        1656967
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        8027
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/photo-proof.mjs",
+      "bytes": 1760,
+      "sha256": "8914fd43f587a7c76cc3f989c9fb5cd0e541d44adfa1c317e59c019fb74b11b7",
+      "crc32": "7279a248",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1656967,
+        1657027
+      ],
+      "compressedDataRange": [
+        1657027,
+        1657925
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1760
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/preferences-ui-proof/",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "compressionMethod": 0,
+      "zipLocalHeaderRange": [
+        1657925,
+        1657991
+      ],
+      "compressedDataRange": [
+        1657991,
+        1657991
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        0
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/preferences-ui-proof/README.md",
+      "bytes": 1488,
+      "sha256": "627ce4558a310f193c6b1b77bbeaac5a261dde69e8920ef6ce14799e99d0e9b8",
+      "crc32": "c5406e2e",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1657991,
+        1658066
+      ],
+      "compressedDataRange": [
+        1658066,
+        1658839
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1488
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/preferences-ui-proof/avatar-change.test.mjs",
+      "bytes": 11864,
+      "sha256": "d1706623a422137739daea148d42943eeb99a0d7201e75ccf3439c6bde61f9e9",
+      "crc32": "13b2d088",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1658839,
+        1658927
+      ],
+      "compressedDataRange": [
+        1658927,
+        1662997
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        11864
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/preferences-ui-proof/edge-cases.cjs",
+      "bytes": 3843,
+      "sha256": "065916aba214df47883ffff79a9c1ce8866e4a233075e7c206d85019d3d8b1f4",
+      "crc32": "bd52d281",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1662997,
+        1663077
+      ],
+      "compressedDataRange": [
+        1663077,
+        1664444
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        3843
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/preferences-ui-proof/main.cjs",
+      "bytes": 19849,
+      "sha256": "0d88da5daef9bd5c201f77fd0285c39694ab94d89a0274bf26fa8b8656245ca9",
+      "crc32": "b91989fd",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1664444,
+        1664518
+      ],
+      "compressedDataRange": [
+        1664518,
+        1671126
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        19849
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/preferences-ui-proof/preload.cjs",
+      "bytes": 4031,
+      "sha256": "52c07caf822d8d98a616951e882e3a97f3f0e42d6f5c9429321e5e085740031d",
+      "crc32": "e29461d8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1671126,
+        1671203
+      ],
+      "compressedDataRange": [
+        1671203,
+        1672775
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        4031
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/preferences-ui-proof/race-cases.cjs",
+      "bytes": 2195,
+      "sha256": "6fc6235779f415d849d9ea69bfd51400dc7f2706894cee37f322f5bcad6ea574",
+      "crc32": "6ba08d35",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1672775,
+        1672855
+      ],
+      "compressedDataRange": [
+        1672855,
+        1673773
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        2195
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/preferences-ui-proof/run.mjs",
+      "bytes": 3586,
+      "sha256": "5fdc0083446e2b9e411ed72df1f00fd02d8cdcf7b637ab2ca529496f04ffc792",
+      "crc32": "53166c76",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1673773,
+        1673846
+      ],
+      "compressedDataRange": [
+        1673846,
+        1675374
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        3586
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/prepare-models.mjs",
+      "bytes": 1707,
+      "sha256": "b1af93fa32049d47a797c9f934bd606303d7854df0eb58a7d466488348309b85",
+      "crc32": "6c72a767",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1675374,
+        1675437
+      ],
+      "compressedDataRange": [
+        1675437,
+        1676302
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1707
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/prepare-motion-runtime-macos.py",
+      "bytes": 22121,
+      "sha256": "3425b4cd96dae4ee94ed30ead0b7576822de0d976fe25345ef2e6317b92620f1",
+      "crc32": "5718ee4b",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1676302,
+        1676378
+      ],
+      "compressedDataRange": [
+        1676378,
+        1683996
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        22121
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/prepare-motion-runtime.py",
+      "bytes": 12873,
+      "sha256": "6833cdfcd2b202a166584d0d73877acae12565ed3099994f32c590056008dbe0",
+      "crc32": "afaab21a",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1683996,
+        1684066
+      ],
+      "compressedDataRange": [
+        1684066,
+        1688935
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        12873
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/publication_inputs.py",
+      "bytes": 6921,
+      "sha256": "63176108f46c238308eb0b8eece0c7724f183d746bbd365de1a4a4168fa22f70",
+      "crc32": "6e547649",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1688935,
+        1689001
+      ],
+      "compressedDataRange": [
+        1689001,
+        1691852
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        6921
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/rebuild-bootstrap-installer-ui.py",
+      "bytes": 6100,
+      "sha256": "7e2e64dbef2c888973d84e56445c2163a7affffd90de1f3940e396c8d9b5d45d",
+      "crc32": "5f96a18d",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1691852,
+        1691930
+      ],
+      "compressedDataRange": [
+        1691930,
+        1694187
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        6100
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/release-budget.mjs",
+      "bytes": 1817,
+      "sha256": "cbcdcd670c10c5b9ce6a4797aa7970a20265540963f610bec999fe90da276caf",
+      "crc32": "7fd1ab63",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1694187,
+        1694250
+      ],
+      "compressedDataRange": [
+        1694250,
+        1695043
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1817
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/renderer-import-ui-proof/",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "compressionMethod": 0,
+      "zipLocalHeaderRange": [
+        1695043,
+        1695113
+      ],
+      "compressedDataRange": [
+        1695113,
+        1695113
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        0
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/renderer-import-ui-proof/bootstrap.js",
+      "bytes": 7040,
+      "sha256": "0b0179654661307a8726dc293e3f2738cbd6ab3d83b39a445e53f1f6d21317ff",
+      "crc32": "6ec11740",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1695113,
+        1695195
+      ],
+      "compressedDataRange": [
+        1695195,
+        1697751
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        7040
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/renderer-import-ui-proof/main.cjs",
+      "bytes": 78799,
+      "sha256": "4d8e54b60bd84020c985fc81b68c69a8f4b2b1c2931bb428122527f648187ce1",
+      "crc32": "a1790568",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1697751,
+        1697829
+      ],
+      "compressedDataRange": [
+        1697829,
+        1718040
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        78799
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/renderer-import-ui-proof/preload.cjs",
+      "bytes": 11976,
+      "sha256": "1d57b54f80ed8360a873e4c7eb989838475454a83f152ce9c2a6f1059d9c0970",
+      "crc32": "0a067a37",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1718040,
+        1718121
+      ],
+      "compressedDataRange": [
+        1718121,
+        1722013
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        11976
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/renderer-import-ui-proof/run.mjs",
+      "bytes": 6816,
+      "sha256": "5bd09f0303c909ea054658cbd7c844c67dab7412c18f9ff447bc9d2fab7c068c",
+      "crc32": "0c2d794b",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1722013,
+        1722090
+      ],
+      "compressedDataRange": [
+        1722090,
+        1724949
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        6816
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "compressionMethod": 0,
+      "zipLocalHeaderRange": [
+        1724949,
+        1725012
+      ],
+      "compressedDataRange": [
+        1725012,
+        1725012
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        0
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/build-macos-manifest.py",
+      "bytes": 7583,
+      "sha256": "28db584a967a1385eeacbb1c580ab05b457577ec2058374dc621dea133b87280",
+      "crc32": "738f60a8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1725012,
+        1725098
+      ],
+      "compressedDataRange": [
+        1725098,
+        1728158
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        7583
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/build-manifest-cuda.py",
+      "bytes": 10557,
+      "sha256": "9a0158133a5f988f0f661a9695926096464919748c466b413d981a081043ac0a",
+      "crc32": "6e8ad4a8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1728158,
+        1728243
+      ],
+      "compressedDataRange": [
+        1728243,
+        1732250
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        10557
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/build-manifest.py",
+      "bytes": 6374,
+      "sha256": "e14f632ef688043d5e0231104c4812733272889e0890c1df945b7ba0d301c58e",
+      "crc32": "43c9e79d",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1732250,
+        1732330
+      ],
+      "compressedDataRange": [
+        1732330,
+        1734801
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        6374
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/cpu-motion-proof.mjs",
+      "bytes": 7685,
+      "sha256": "39ad5eb7d4bfa52133794b9552d1d78aaed4d314deeea15c3fe9275a1d7d7f78",
+      "crc32": "373b8e7b",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1734801,
+        1734884
+      ],
+      "compressedDataRange": [
+        1734884,
+        1737832
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        7685
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/cuda-helper-proof.mjs",
+      "bytes": 5424,
+      "sha256": "983a9c41555a089d51f6ab3cc612d7c4eb182475aae62e537e2a4c63e68ef136",
+      "crc32": "ec77de6f",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1737832,
+        1737916
+      ],
+      "compressedDataRange": [
+        1737916,
+        1740176
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        5424
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/download-cuda-artifact.py",
+      "bytes": 9325,
+      "sha256": "860e2eacbf8b917a640f72ec19f64530e7f8b46ffe2802125386afd4d810b6a4",
+      "crc32": "3510c1f0",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1740176,
+        1740264
+      ],
+      "compressedDataRange": [
+        1740264,
+        1743611
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        9325
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/import-diagnostic.mjs",
+      "bytes": 3629,
+      "sha256": "efc6ba8b293e8943e52e4c4362023bc9c3d43047d85cacce54552512698e9abf",
+      "crc32": "0d69e906",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1743611,
+        1743695
+      ],
+      "compressedDataRange": [
+        1743695,
+        1745287
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        3629
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/installer-cuda.py",
+      "bytes": 13692,
+      "sha256": "f7bb3dd2397e21cbea69e707c1b9445d331d60901e61858ae3b9505b9eac2f91",
+      "crc32": "eb7d5256",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1745287,
+        1745367
+      ],
+      "compressedDataRange": [
+        1745367,
+        1750367
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        13692
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/installer-macos.py",
+      "bytes": 21800,
+      "sha256": "b05a3098bd77111032c8c9d45ccd2ad4a72965066980170b9f8e98eaa1cbbfed",
+      "crc32": "28f7e39b",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1750367,
+        1750448
+      ],
+      "compressedDataRange": [
+        1750448,
+        1757929
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        21800
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/installer.py",
+      "bytes": 20825,
+      "sha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+      "crc32": "28e640f5",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1757929,
+        1758004
+      ],
+      "compressedDataRange": [
+        1758004,
+        1764822
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        20825
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/mac-assets/",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "compressionMethod": 0,
+      "zipLocalHeaderRange": [
+        1764822,
+        1764896
+      ],
+      "compressedDataRange": [
+        1764896,
+        1764896
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        0
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/mac-assets/MAC-ARTIFACT-PINS.json",
+      "bytes": 35296,
+      "sha256": "b2b6212624a439b957dbaa7c8f0bd4204e4e1e16cedd73a43e508cc6bbab1a16",
+      "crc32": "c5d1c136",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1764896,
+        1764992
+      ],
+      "compressedDataRange": [
+        1764992,
+        1772731
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        35296
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/mac-assets/models-receipt.json",
+      "bytes": 2214,
+      "sha256": "5188352d3b91ecb7d269579fbf80c0922d94e92290e193b48fc7423b02d7f828",
+      "crc32": "f3f61eac",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1772731,
+        1772824
+      ],
+      "compressedDataRange": [
+        1772824,
+        1773527
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        2214
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/mac-assets/source-receipt.json",
+      "bytes": 12483,
+      "sha256": "02d90ffea660248089a6a87d24456b0ec52f024d9886162d147ede68c491a968",
+      "crc32": "0097d152",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1773527,
+        1773620
+      ],
+      "compressedDataRange": [
+        1773620,
+        1776754
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        12483
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/mac_archive.py",
+      "bytes": 6935,
+      "sha256": "40c190e7656a2e80b01a6cbfcede293ae9daf38004d8e53290ad213dfa1d70d6",
+      "crc32": "6ec19bac",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1776754,
+        1776831
+      ],
+      "compressedDataRange": [
+        1776831,
+        1779358
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        6935
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/real-cache-proof.mjs",
+      "bytes": 24322,
+      "sha256": "3b61651db9708730c6a1c637c01cf3631a6c193ef3c8d91066aecce66345e2c0",
+      "crc32": "8851398a",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1779358,
+        1779441
+      ],
+      "compressedDataRange": [
+        1779441,
+        1787382
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        24322
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/runtime-manifest-darwin-arm64.json",
+      "bytes": 29546,
+      "sha256": "5637bd3dcf92af572953fc590473d83ac9fdd3f3725825b304609be295769226",
+      "crc32": "16194dc0",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1787382,
+        1787479
+      ],
+      "compressedDataRange": [
+        1787479,
+        1794733
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        29546
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/runtime-manifest-darwin-x64.json",
+      "bytes": 29560,
+      "sha256": "bca5f1d299c9aa6e083d551210fb45cfcbd6ff7941f0292ecb5044f477ddf6e1",
+      "crc32": "0317e5ba",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1794733,
+        1794828
+      ],
+      "compressedDataRange": [
+        1794828,
+        1802085
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        29560
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/runtime-manifest-win32-x64-cuda.json",
+      "bytes": 3469588,
+      "sha256": "b26bb930b705eea9d8bac2a864b89f9b6feee85176dced5dbd7c642b72afcb00",
+      "crc32": "aa54e46d",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1802085,
+        1802184
+      ],
+      "compressedDataRange": [
+        1802184,
+        2642835
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        3469588
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+      "bytes": 2553227,
+      "sha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+      "crc32": "6a33de8e",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        2642835,
+        2642929
+      ],
+      "compressedDataRange": [
+        2642929,
+        3300050
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        2553227
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/test_installer.py",
+      "bytes": 11539,
+      "sha256": "9f00ea4970f2969c76f013789191e6dc65f311e880c720db1c8491ceab06aa8f",
+      "crc32": "5dde07be",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3300050,
+        3300130
+      ],
+      "compressedDataRange": [
+        3300130,
+        3303847
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        11539
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/test_installer_cuda.py",
+      "bytes": 8282,
+      "sha256": "ff09201daff960c67ba39eb4b84b26906918a750a5e56fc92122e182a3e48678",
+      "crc32": "72c23a05",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3303847,
+        3303932
+      ],
+      "compressedDataRange": [
+        3303932,
+        3306620
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        8282
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/runtime-bootstrap/test_installer_macos.py",
+      "bytes": 8484,
+      "sha256": "eb20e3cf062d1897b624ed1bce49a8d001f3e57e6fa6237f40a157186d584224",
+      "crc32": "f42c9251",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3306620,
+        3306706
+      ],
+      "compressedDataRange": [
+        3306706,
+        3309826
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        8484
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/scene-framing-ui-proof/",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "compressionMethod": 0,
+      "zipLocalHeaderRange": [
+        3309826,
+        3309894
+      ],
+      "compressedDataRange": [
+        3309894,
+        3309894
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        0
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/scene-framing-ui-proof/README.md",
+      "bytes": 2997,
+      "sha256": "8997d0ff107abde80ad0df45de930d97ca111955475ffa3bb7bec438fc63013f",
+      "crc32": "3b976337",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3309894,
+        3309971
+      ],
+      "compressedDataRange": [
+        3309971,
+        3311566
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        2997
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/scene-framing-ui-proof/bootstrap.js",
+      "bytes": 1677,
+      "sha256": "08cb6b0bbf77cb9cbe567896209abf65fa49b6f5acfe248e96003435c068cb60",
+      "crc32": "415cd223",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3311566,
+        3311646
+      ],
+      "compressedDataRange": [
+        3311646,
+        3312602
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1677
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/scene-framing-ui-proof/main.cjs",
+      "bytes": 23588,
+      "sha256": "4bfed78dbc7e22320cc6fcd9a6573b0156efebc0f6e9b450d1d1b80a5fd588aa",
+      "crc32": "11979952",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3312602,
+        3312678
+      ],
+      "compressedDataRange": [
+        3312678,
+        3320713
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        23588
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/scene-framing-ui-proof/preload.cjs",
+      "bytes": 6107,
+      "sha256": "f0b5aac680f2d1ab5d3f4281b8fd5db4e96aedee2079bd014c4d294c1d802d81",
+      "crc32": "83f1523f",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3320713,
+        3320792
+      ],
+      "compressedDataRange": [
+        3320792,
+        3323109
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        6107
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/scene-framing-ui-proof/run.mjs",
+      "bytes": 3705,
+      "sha256": "b11eef89b0b80fe1de75b93daa26e75100fcaa8bf463134d5b927421444c4786",
+      "crc32": "a8f1eb23",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3323109,
+        3323184
+      ],
+      "compressedDataRange": [
+        3323184,
+        3324802
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        3705
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/scene-view-proof/",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "compressionMethod": 0,
+      "zipLocalHeaderRange": [
+        3324802,
+        3324864
+      ],
+      "compressedDataRange": [
+        3324864,
+        3324864
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        0
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/scene-view-proof/README.md",
+      "bytes": 2066,
+      "sha256": "47e9ba4eca3a19e617fab3ee8d61dcac97af38783f2de3d8112d03ac5cfb52d8",
+      "crc32": "2066d278",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3324864,
+        3324935
+      ],
+      "compressedDataRange": [
+        3324935,
+        3326055
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        2066
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/scene-view-proof/browser.js",
+      "bytes": 6351,
+      "sha256": "ce53ea7cda3447fa560cbd6152bc368dff7c5a176123adb1a9fb8b7558528d59",
+      "crc32": "857bcd00",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3326055,
+        3326127
+      ],
+      "compressedDataRange": [
+        3326127,
+        3328675
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        6351
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/scene-view-proof/main.cjs",
+      "bytes": 5601,
+      "sha256": "96f0d24ce85d8a6a00bd8caf7d02fbac05e14d2a1cc5f884e41becbb4a82fc4d",
+      "crc32": "6c9a283c",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3328675,
+        3328745
+      ],
+      "compressedDataRange": [
+        3328745,
+        3331282
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        5601
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/scene-view-proof/run.mjs",
+      "bytes": 3663,
+      "sha256": "e5088276e6f4ea9c970d4aa2818336574d5a544a5b56d597a48bab94b0044cf7",
+      "crc32": "e0f66a5b",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3331282,
+        3331351
+      ],
+      "compressedDataRange": [
+        3331351,
+        3332965
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        3663
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/speaking-motion/",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "compressionMethod": 0,
+      "zipLocalHeaderRange": [
+        3332965,
+        3333026
+      ],
+      "compressedDataRange": [
+        3333026,
+        3333026
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        0
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/speaking-motion/README.md",
+      "bytes": 3931,
+      "sha256": "d9de826995270f49224b1eaeca7b0dd77f6e592011336633b88c1da469d9d5d6",
+      "crc32": "2ae579b1",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3333026,
+        3333096
+      ],
+      "compressedDataRange": [
+        3333096,
+        3335103
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        3931
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/speaking-motion/speaking_math.py",
+      "bytes": 3240,
+      "sha256": "41d7449041a17c61f756e09ddaf6856da970d6ffb32a6debf6679befab92f6ff",
+      "crc32": "f3d055a8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3335103,
+        3335180
+      ],
+      "compressedDataRange": [
+        3335180,
+        3336512
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        3240
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/speaking-motion/speaking_worker.py",
+      "bytes": 18496,
+      "sha256": "ce4580ecc294f860e3051327a4a9cba8de089d9de6a421ecab3e46e539a6b032",
+      "crc32": "54b7deb8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3336512,
+        3336591
+      ],
+      "compressedDataRange": [
+        3336591,
+        3343622
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18496
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/speaking-motion/test_speaking_math.py",
+      "bytes": 3025,
+      "sha256": "c21ac2244868e15050a5bf29075ac7cafe24465cacbd03150c5c73fa009a9cd6",
+      "crc32": "1bf6d2fc",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3343622,
+        3343704
+      ],
+      "compressedDataRange": [
+        3343704,
+        3344702
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        3025
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/speaking-motion/test_worker_contract.py",
+      "bytes": 4316,
+      "sha256": "c3deb40fe973335ffeab9b1cbc7658715cd6f9463ebb932300839c997823cacb",
+      "crc32": "2a885182",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3344702,
+        3344786
+      ],
+      "compressedDataRange": [
+        3344786,
+        3346390
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        4316
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/stage-native-macos.py",
+      "bytes": 22763,
+      "sha256": "7408f5e9f5cbe478226bd89b83915bcd864bc573cb674b790a4396edc13da437",
+      "crc32": "d1656d1b",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3346390,
+        3346456
+      ],
+      "compressedDataRange": [
+        3346456,
+        3353466
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        22763
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/test.mjs",
+      "bytes": 759,
+      "sha256": "32c78b255e07aa6348a9f9be194c35a39a881bc3bcf99f5658c381a854298ff7",
+      "crc32": "6174f3da",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3353466,
+        3353519
+      ],
+      "compressedDataRange": [
+        3353519,
+        3353924
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        759
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/test_historical_macos_package.py",
+      "bytes": 11174,
+      "sha256": "fbd3be861ae288355c579034663686ed529527f656cc05576db1b6ddfcbe8ed0",
+      "crc32": "3295ccd2",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3353924,
+        3354001
+      ],
+      "compressedDataRange": [
+        3354001,
+        3358035
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        11174
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/test_historical_windows_package.py",
+      "bytes": 12530,
+      "sha256": "e9868862e78268380bac10e36c8d0f07c16637f5ee8eee6a6778384c64f1055b",
+      "crc32": "c2a38cd5",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3358035,
+        3358114
+      ],
+      "compressedDataRange": [
+        3358114,
+        3361758
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        12530
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/test_package_bootstrap.py",
+      "bytes": 4978,
+      "sha256": "54325ef1d08c6f86f17d4897b33c283b50bb698092f6a8899ed1d88fbb5aaac0",
+      "crc32": "b6f3d5cd",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3361758,
+        3361828
+      ],
+      "compressedDataRange": [
+        3361828,
+        3363539
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        4978
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/test_package_macos_bootstrap.py",
+      "bytes": 5702,
+      "sha256": "928f68ff35f4902c645e25d0d6fd00d6d06c19ceaf9a806f21ade73a7c078416",
+      "crc32": "cd3aeaeb",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3363539,
+        3363615
+      ],
+      "compressedDataRange": [
+        3363615,
+        3365663
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        5702
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/test_publication_inputs.py",
+      "bytes": 6491,
+      "sha256": "ad993410487342cdabea2fad165877b6989a30c5083c6d7eda3e65dfbaf0ede2",
+      "crc32": "009818bc",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3365663,
+        3365734
+      ],
+      "compressedDataRange": [
+        3365734,
+        3368206
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        6491
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/three-asset-ui-proof/",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "compressionMethod": 0,
+      "zipLocalHeaderRange": [
+        3368206,
+        3368272
+      ],
+      "compressedDataRange": [
+        3368272,
+        3368272
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        0
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/three-asset-ui-proof/README.md",
+      "bytes": 11777,
+      "sha256": "312158124ab697137b6618086f262ceb9c24774f009a1040fe179872206e0a9a",
+      "crc32": "a75933c6",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3368272,
+        3368347
+      ],
+      "compressedDataRange": [
+        3368347,
+        3373388
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        11777
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/three-asset-ui-proof/bootstrap.js",
+      "bytes": 2082,
+      "sha256": "563fb19fc733bd740d2a4000848b3be384c21cd396c7d26607815c18d84d8c0f",
+      "crc32": "35ec940c",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3373388,
+        3373466
+      ],
+      "compressedDataRange": [
+        3373466,
+        3374585
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        2082
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/three-asset-ui-proof/dist-cases.cjs",
+      "bytes": 5664,
+      "sha256": "3e3f26c3ed5d1412e52b998ea594bdcc72a0303a697eed78b7a0dd2ea6f25a45",
+      "crc32": "0c86b9a1",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3374585,
+        3374665
+      ],
+      "compressedDataRange": [
+        3374665,
+        3376625
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        5664
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/three-asset-ui-proof/foreground-upgrade-cases.cjs",
+      "bytes": 5561,
+      "sha256": "c51847ff82821ae6d7883030e28705db00e9d542d10d52427faaa19fe5c9d11e",
+      "crc32": "87895a82",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3376625,
+        3376719
+      ],
+      "compressedDataRange": [
+        3376719,
+        3378511
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        5561
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/three-asset-ui-proof/full-scene-cases.cjs",
+      "bytes": 8146,
+      "sha256": "91a3d2247dadd79d552ef3d2430f290bdf54923807921ee5fc9d87dc8185e586",
+      "crc32": "9209b515",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3378511,
+        3378597
+      ],
+      "compressedDataRange": [
+        3378597,
+        3381472
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        8146
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/three-asset-ui-proof/layer-prompts-cases.cjs",
+      "bytes": 4757,
+      "sha256": "b14c546a2ec427cd9d91dd5758f7f70b0a4d5692d60e968baab4a5d6873b40d7",
+      "crc32": "389015dc",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3381472,
+        3381561
+      ],
+      "compressedDataRange": [
+        3381561,
+        3383609
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        4757
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/three-asset-ui-proof/layer-transitions-cases.cjs",
+      "bytes": 8685,
+      "sha256": "cf88f6c9b3783af2034b08ead556105b00e751ad3564169707b47c0c5f63b647",
+      "crc32": "0e18ba10",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3383609,
+        3383702
+      ],
+      "compressedDataRange": [
+        3383702,
+        3386155
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        8685
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/three-asset-ui-proof/main.cjs",
+      "bytes": 35641,
+      "sha256": "bd723d46f9afe219ff5150533cb2eff336cc6db1f4b7eebdf527154e14451df6",
+      "crc32": "49d503b1",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3386155,
+        3386229
+      ],
+      "compressedDataRange": [
+        3386229,
+        3396969
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        35641
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/three-asset-ui-proof/preload.cjs",
+      "bytes": 8057,
+      "sha256": "84f6fe2e2cd49e923ea05378de01e8e80ed6d95e5b8493841100e7aaaf1e1c7f",
+      "crc32": "e42c3c3c",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3396969,
+        3397046
+      ],
+      "compressedDataRange": [
+        3397046,
+        3399933
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        8057
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/three-asset-ui-proof/run.mjs",
+      "bytes": 4553,
+      "sha256": "fd94ccb1888d8dcf954034a2e201d9cf9fd0e49c07ead83b8717f838e31c52d8",
+      "crc32": "1a86409d",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3399933,
+        3400006
+      ],
+      "compressedDataRange": [
+        3400006,
+        3401871
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        4553
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools/windows-desktop-ui-updater.ps1",
+      "bytes": 15622,
+      "sha256": "07f0e021269b68363af7efef3fe473ebb9eaacf4e58b0d9a3084e8033c9e7cc1",
+      "crc32": "85b015dd",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3401871,
+        3401946
+      ],
+      "compressedDataRange": [
+        3401946,
+        3407111
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        15622
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tsconfig.json",
+      "bytes": 511,
+      "sha256": "42e28a4e78954c5be6ebce8ecd59ab6aa78b5e8e7bcb33c79d1fb060c68840d6",
+      "crc32": "3c2facd7",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        3407111,
+        3407163
+      ],
+      "compressedDataRange": [
+        3407163,
+        3407416
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        511
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    }
+  ]
+}

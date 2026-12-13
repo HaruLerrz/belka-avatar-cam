@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "kind": "B1_ORDERED_LIST_SHARD",
+  "jsonPointer": "/sourceMaps/1/bindings",
+  "firstIndex": 127,
+  "count": 4,
+  "rows": [
+    {
+      "sourceIndex": 127,
+      "relativeSourcePath": "apps/desktop/build-identity.ts",
+      "contentBytes": 1734,
+      "contentSha256": "bee37bda4173f00b42aa4c0ba9e9d31e38cdace5244a6137353c3aa31d172362",
+      "referenceSha256": "bee37bda4173f00b42aa4c0ba9e9d31e38cdace5244a6137353c3aa31d172362",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        1734
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 128,
+      "relativeSourcePath": "apps/desktop/acceleration.ts",
+      "contentBytes": 18388,
+      "contentSha256": "fadf495f5315a4259d284ab708761a66c502a888d2ab896987d79ba980660f80",
+      "referenceSha256": "fadf495f5315a4259d284ab708761a66c502a888d2ab896987d79ba980660f80",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        18388
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 129,
+      "relativeSourcePath": "apps/desktop/virtualcam-supervisor.ts",
+      "contentBytes": 22019,
+      "contentSha256": "749fc1d04243f306dafe7d7d8809727d82d23112b37d4c69354b9fa8e7e5713b",
+      "referenceSha256": "749fc1d04243f306dafe7d7d8809727d82d23112b37d4c69354b9fa8e7e5713b",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        22019
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 130,
+      "relativeSourcePath": "packages/avatar-core/src/frame-protocol.ts",
+      "contentBytes": 12127,
+      "contentSha256": "37bb095e4cd16bbb05af0b49b7a17035d821579407675327f8321f4cc5fbbac8",
+      "referenceSha256": "37bb095e4cd16bbb05af0b49b7a17035d821579407675327f8321f4cc5fbbac8",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        12127
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    }
+  ]
+}

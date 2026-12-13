@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 2,
+  "kind": "NEW_PUBLICATION_V2_OUTPUT_GUARD",
+  "createdAtUTC": "2026-12-13T17:19:22.572848+00:00",
+  "status": "PASS_BOUNDED_PUBLIC_OUTPUT_SOURCE_AND_SIDECAR_GUARD_NOT_MAIN_BINARY_PRIVACY_PASS",
+  "metadata": [
+    {
+      "file": "new-publication-28a-release-body-v2.md",
+      "bytes": 2964,
+      "sha256": "e2f888ada6b9b88a96032ae7488a0c927a3ac4073b065a2139bd380a635a1111",
+      "knownPrivateOrSupersededLocatorHits": 0,
+      "legacyDirectBreadcrumbs": 0
+    },
+    {
+      "file": "new-publication-history-28a-append-proposed-v2.md",
+      "bytes": 668,
+      "sha256": "45e722a6f012f36670a4c6c37977303e8741da37792cd548272dd733fd295a2b",
+      "knownPrivateOrSupersededLocatorHits": 0,
+      "legacyDirectBreadcrumbs": 0
+    },
+    {
+      "file": "new-publication-history-28a-append-after-publish-v2.md",
+      "bytes": 632,
+      "sha256": "5a029fe46be5b033a88402ae9b4d0def4a9c8828300ed3f51864f47e5089cd40",
+      "knownPrivateOrSupersededLocatorHits": 0,
+      "legacyDirectBreadcrumbs": 0
+    },
+    {
+      "file": "new-publication-94b-release-body-v2.md",
+      "bytes": 2964,
+      "sha256": "131e78606990fead26b238ba482fab794e94bbaa2474414e8418e9a1f6595542",
+      "knownPrivateOrSupersededLocatorHits": 0,
+      "legacyDirectBreadcrumbs": 0
+    },
+    {
+      "file": "new-publication-history-94b-append-proposed-v2.md",
+      "bytes": 668,
+      "sha256": "ee56ffe57b1d700c450af44aa72e3644f5562abbafbbf5bc6ed7ee447920bc94",
+      "knownPrivateOrSupersededLocatorHits": 0,
+      "legacyDirectBreadcrumbs": 0
+    },
+    {
+      "file": "new-publication-history-94b-append-after-publish-v2.md",
+      "bytes": 632,
+      "sha256": "cc298dd8f9ee3099dcdc6a7b6505fd41b4cf3848626f6b9c1e8d717831de76f1",
+      "knownPrivateOrSupersededLocatorHits": 0,
+      "legacyDirectBreadcrumbs": 0
+    },
+    {
+      "file": "new-publication-source-artifacts-preparation-20261214-v2.json",
+      "bytes": 2998,
+      "sha256": "b808e169b9a28a4503e8c4cdbe87b39b7fda78bb0c021cdc9aa7b777ebc016e8",
+      "knownPrivateOrSupersededLocatorHits": 0,
+      "legacyDirectBreadcrumbs": 0
+    },
+    {
+      "file": "new-publication-plan-20261214-v2.json",
+      "bytes": 30194,
+      "sha256": "fbc405f610cd7f13e7bd7e366d78d47dca42d48ce9e25402773ce84499ddcfb2",
+      "knownPrivateOrSupersededLocatorHits": 0,
+      "legacyDirectBreadcrumbs": 0
+    },
+    {
+      "file": "new-publication-assets-20261214-v2.json",
+      "bytes": 9158,
+      "sha256": "e0e940979e017fe7781085d8057e9d41c73b278f2427c30894037d720305f0b4",
+      "knownPrivateOrSupersededLocatorHits": 0,
+      "legacyDirectBreadcrumbs": 0
+    },
+    {
+      "file": "new-publication-preparation-20261214-v2.json",
+      "bytes": 1874,
+      "sha256": "0afc18cfeaef633bed32419c9477239dd9909ae4471dfa04e45ee6008e979890",
+      "knownPrivateOrSupersededLocatorHits": 0,
+      "legacyDirectBreadcrumbs": 0
+    },
+    {
+      "file": "NEW-PUBLICATION-PLAN-README-20261214-v2.md",
+      "bytes": 5312,
+      "sha256": "6ac2412e83efe38845bc6dd1a3bac45610489bd7ec655dd1c4142f2e2ef88abc",
+      "knownPrivateOrSupersededLocatorHits": 0,
+      "legacyDirectBreadcrumbs": 0
+    },
+    {
+      "file": "new-publication-history-before-guards-20261214.json",
+      "bytes": 2958,
+      "sha256": "290061460326470703b1d5e6a33165a3b3c45b171698d3fdf755fa0e6c6cdeea",
+      "knownPrivateOrSupersededLocatorHits": 0,
+      "legacyDirectBreadcrumbs": 0
+    },
+    {
+      "file": "corrected-six-candidate-manifest-20261214.json",
+      "bytes": 4268,
+      "sha256": "8cad72f68d10a3112ac8558f2d4723b293b75eec9073641be85f6932c41f845d",
+      "knownPrivateOrSupersededLocatorHits": 0,
+      "legacyDirectBreadcrumbs": 0
+    }
+  ],
+  "newSmallUploadArtifacts": [
+    {
+      "file": "publication-candidates/belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-SHA256SUMS.txt",
+      "bytes": 1126,
+      "sha256": "ce28dd1d72834dd688fa1682b019249608ef2126c43be221277b32b6824666b1",
+      "scope": "FULL_SMALL_TEXT_BODY",
+      "knownPrivateOrSupersededLocatorHits": 0,
+      "legacyDirectBreadcrumbs": 0
+    },
+    {
+      "file": "publication-candidates/belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-SOURCE.zip",
+      "bytes": 3052319,
+      "sha256": "aa24cff2712ac13dd77eac0d7b874a84df58ce065337f5a57aa8599d1a74777f",
+      "scope": "ALL_395_DECOMPRESSED_SOURCE_FILE_BODIES_KNOWN_NEEDLES_AND_LEGACY_BREADCRUMBS",
+      "knownPrivateOrSupersededLocatorHits": 0,
+      "legacyDirectBreadcrumbs": 0
+    },
+    {
+      "file": "publication-candidates/belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261214-r4-89bf63e37230-SHA256SUMS.txt",
+      "bytes": 1126,
+      "sha256": "84f7f381144f778dda312c4f4cf4ca233b335514864eaa3acf10b284019a3f0d",
+      "scope": "FULL_SMALL_TEXT_BODY",
+      "knownPrivateOrSupersededLocatorHits": 0,
+      "legacyDirectBreadcrumbs": 0
+    },
+    {
+      "file": "publication-candidates/belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261214-r4-89bf63e37230-SOURCE.zip",
+      "bytes": 3052318,
+      "sha256": "cad49a715571c68e62958da0552ca9359cf4a41e9cc3b86fe2c223bb6d216c7e",
+      "scope": "ALL_395_DECOMPRESSED_SOURCE_FILE_BODIES_KNOWN_NEEDLES_AND_LEGACY_BREADCRUMBS",
+      "knownPrivateOrSupersededLocatorHits": 0,
+      "legacyDirectBreadcrumbs": 0
+    }
+  ],
+  "actualSmallSidecars": [
+    {
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-win32-x64-Setup.receipt.json",
+      "bytes": 5038,
+      "sha256": "395f3a757078fafc1c3738afe9e67604879f3a5eca049047fef784dc0c410076",
+      "knownPrivateOrSupersededLocatorHits": 0,
+      "legacyDirectBreadcrumbs": 0
+    },
+    {
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-macOS-Apple-arm64-candidate.receipt.json",
+      "bytes": 116729,
+      "sha256": "aa9a342c8b8d3e62f8a999c8acd5aebb6575695f1f1f0001ade5ccd3c8e8180f",
+      "knownPrivateOrSupersededLocatorHits": 0,
+      "legacyDirectBreadcrumbs": 0
+    },
+    {
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-macOS-Intel-x64-candidate.receipt.json",
+      "bytes": 115880,
+      "sha256": "e7a5a91957858c61196148c8dae3c0a05a4f5bc24a104fbd6b6f8aef28404832",
+      "knownPrivateOrSupersededLocatorHits": 0,
+      "legacyDirectBreadcrumbs": 0
+    },
+    {
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261214-r4-89bf63e37230-win32-x64-Setup.receipt.json",
+      "bytes": 5038,
+      "sha256": "0cc50414a8a256ff89afa82369a30951d045ccc3d55ad056cf55456e073e08fc",
+      "knownPrivateOrSupersededLocatorHits": 0,
+      "legacyDirectBreadcrumbs": 0
+    },
+    {
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261214-r4-89bf63e37230-macOS-Apple-arm64-candidate.receipt.json",
+      "bytes": 116729,
+      "sha256": "f5d0ff6ad93f1d4785d344b02f1f44d386e0776d5e3038b17d06a888eb910272",
+      "knownPrivateOrSupersededLocatorHits": 0,
+      "legacyDirectBreadcrumbs": 0
+    },
+    {
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261214-r4-89bf63e37230-macOS-Intel-x64-candidate.receipt.json",
+      "bytes": 115880,
+      "sha256": "d984c90b8902d33fd87f2b7d5ca2e076716acef9796c3541dfa13ee0ba1ccbf6",
+      "knownPrivateOrSupersededLocatorHits": 0,
+      "legacyDirectBreadcrumbs": 0
+    }
+  ],
+  "knownNeedlesOrTheirShortMatchHashesPublished": false,
+  "unapprovedOldProjectIdentifiersOrLegacyPrLinks": 0,
+  "limits": [
+    "Exact known original object/home representations, superseded clean targets and exact legacy breadcrumbs only; not all PII or supply-chain/opaque executable assurance.",
+    "Six large main bodies were not rescanned here; root full-SHA manifest binding and current independent delta reader remain separate.",
+    "No server, upload or external supervisor bytes PASS."
+  ]
+}

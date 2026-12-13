@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 2,
+  "kind": "INDEPENDENT_GIT_ARCHIVE_LOCAL_PUBLICATION_SOURCE_PREPARATION",
+  "candidateManifestSha256": "8cad72f68d10a3112ac8558f2d4723b293b75eec9073641be85f6932c41f845d",
+  "rows": [
+    {
+      "family": "28a",
+      "sourceRevision": "538e6ccb566bd14415f6f7f5badf49bab6d0a116",
+      "parentCount": 0,
+      "sourcePolicySha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7",
+      "sourcePolicyRows": 393,
+      "allArchiveRegularFilesVerifiedAgainstPolicyAndPackage": 395,
+      "gitCoreAutoCrlf": false,
+      "rawPins": [
+        {
+          "path": "tools/motion-runtime-artifacts.json",
+          "bytes": 11550,
+          "sha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "gitArchiveAndWorkingBytesEqual": true
+        },
+        {
+          "path": "tools/runtime-bootstrap/installer.py",
+          "bytes": 20825,
+          "sha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "gitArchiveAndWorkingBytesEqual": true
+        },
+        {
+          "path": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+          "bytes": 2553227,
+          "sha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "gitArchiveAndWorkingBytesEqual": true
+        }
+      ],
+      "archiveBytes": 3052319,
+      "archiveSha256": "aa24cff2712ac13dd77eac0d7b874a84df58ce065337f5a57aa8599d1a74777f",
+      "producerOrHistoricalHelperImported": false
+    },
+    {
+      "family": "94b",
+      "sourceRevision": "390d058423050bdfa76a3a75bc1d1909550d41ee",
+      "parentCount": 0,
+      "sourcePolicySha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7",
+      "sourcePolicyRows": 393,
+      "allArchiveRegularFilesVerifiedAgainstPolicyAndPackage": 395,
+      "gitCoreAutoCrlf": false,
+      "rawPins": [
+        {
+          "path": "tools/motion-runtime-artifacts.json",
+          "bytes": 11550,
+          "sha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "gitArchiveAndWorkingBytesEqual": true
+        },
+        {
+          "path": "tools/runtime-bootstrap/installer.py",
+          "bytes": 20825,
+          "sha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "gitArchiveAndWorkingBytesEqual": true
+        },
+        {
+          "path": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+          "bytes": 2553227,
+          "sha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "gitArchiveAndWorkingBytesEqual": true
+        }
+      ],
+      "archiveBytes": 3052318,
+      "archiveSha256": "cad49a715571c68e62958da0552ca9359cf4a41e9cc3b86fe2c223bb6d216c7e",
+      "producerOrHistoricalHelperImported": false
+    }
+  ],
+  "noProducerImportRuntimeNetworkOrGitMutation": true,
+  "smallArtifactsOnlyNewWrites": true,
+  "formalSupervisorBytes": "SUPERVISOR_BYTES_UNVERIFIED",
+  "publication": "NOT_PUBLISHED"
+}

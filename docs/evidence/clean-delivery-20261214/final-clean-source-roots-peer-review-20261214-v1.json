@@ -1,0 +1,574 @@
+{
+  "schemaVersion": 1,
+  "kind": "FINAL_CLEAN_SOURCE_ROOTS_READ_ONLY_INDEPENDENT_PEER_REVIEW",
+  "startedUtc": "2026-12-13T16:47:02.673603+00:00",
+  "finishedUtc": "2026-12-13T16:47:08.137282+00:00",
+  "status": "BLOCKED_THREE_RAW_BYTE_PIN_SOURCE_BINDING",
+  "tool": {
+    "file": "peer_final_clean_sources_20261214.py",
+    "bytes": 16566,
+    "sha256": "f32bbe1990d46bdf3bdbda52e7c00a21cc5e0dfcc16be16d2963ba85d10acd74"
+  },
+  "blockingFindings": [
+    {
+      "family": "28a",
+      "relativePath": "tools/motion-runtime-artifacts.json",
+      "issue": "Current/original raw bytes differ from the committed Git blob; declared three-way raw-preservation contract is not met."
+    },
+    {
+      "family": "28a",
+      "relativePath": "tools/runtime-bootstrap/installer.py",
+      "issue": "Current/original raw bytes differ from the committed Git blob; declared three-way raw-preservation contract is not met."
+    },
+    {
+      "family": "28a",
+      "relativePath": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+      "issue": "Current/original raw bytes differ from the committed Git blob; declared three-way raw-preservation contract is not met."
+    },
+    {
+      "family": "94b",
+      "relativePath": "tools/motion-runtime-artifacts.json",
+      "issue": "Current/original raw bytes differ from the committed Git blob; declared three-way raw-preservation contract is not met."
+    },
+    {
+      "family": "94b",
+      "relativePath": "tools/runtime-bootstrap/installer.py",
+      "issue": "Current/original raw bytes differ from the committed Git blob; declared three-way raw-preservation contract is not met."
+    },
+    {
+      "family": "94b",
+      "relativePath": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+      "issue": "Current/original raw bytes differ from the committed Git blob; declared three-way raw-preservation contract is not met."
+    }
+  ],
+  "rows": [
+    {
+      "family": "28a",
+      "sourceRevision": "c46dcfebbeb7fbf963daab0c848aeeb743f7f4f7",
+      "parentCount": 0,
+      "cleanTrackedWorktree": true,
+      "totalGitFiles": 395,
+      "policy": {
+        "bytes": 78617,
+        "sha256": "0a3667245e1ed30e552b54ecf29bcf988abbe9808e183b434a51032d5af96041",
+        "listedFiles": 393,
+        "allOtherTrackedFileBytesAndModesChecked": true,
+        "rootPackageCanonicalBinding": "PASS"
+      },
+      "functionalComparison": {
+        "fileCount": 218,
+        "oldGitBlobOrModeDifferences": [],
+        "priorIdentityAliasOnly": "AUTHORIZED_PRIOR_REBUILD_SOURCE; private locator intentionally omitted"
+      },
+      "threeRawBytePins": [
+        {
+          "relativePath": "tools/motion-runtime-artifacts.json",
+          "currentRawBytes": 11550,
+          "newGitBlobBytes": 11303,
+          "originalRawBytes": 11550,
+          "currentRawSha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "newGitBlobSha256": "f3e90a8ad9e673cf91f41d25bedaf4d29ecc3909f02ea3b9924a2df1bb5634e6",
+          "priorOriginalRawSha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "allThreeRawBytesEqual": false,
+          "textAttributeUnset": true,
+          "eolAttributeUnset": true
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/installer.py",
+          "currentRawBytes": 20825,
+          "newGitBlobBytes": 20549,
+          "originalRawBytes": 20825,
+          "currentRawSha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "newGitBlobSha256": "68f82b74f0179b49fb5939752843c5da97065ece0fc34cd6f9dc341711b8718d",
+          "priorOriginalRawSha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "allThreeRawBytesEqual": false,
+          "textAttributeUnset": true,
+          "eolAttributeUnset": true
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+          "currentRawBytes": 2553227,
+          "newGitBlobBytes": 2488658,
+          "originalRawBytes": 2553227,
+          "currentRawSha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "newGitBlobSha256": "4cdf47720aeee5653fe5db11546f9a4c9abfc37edf9abf141e12cd85fcf38170",
+          "priorOriginalRawSha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "allThreeRawBytesEqual": false,
+          "textAttributeUnset": true,
+          "eolAttributeUnset": true
+        }
+      ],
+      "helper": {
+        "relativePath": "tools/historical_rebuild.py",
+        "bytes": 13782,
+        "sha256": "b4c210e16fe07ce1b662d8a2140398f438be9de56ef49f9ded63cbb9b79e01d6",
+        "ownerActualFixtureReceipt": {
+          "file": "new-clean-source-fixtures-20261214-batch-final.json",
+          "bytes": 1450,
+          "sha256": "ed5435f281c2ba0c33c56abb2ccd2358d32fb4875c8912d19299acd0baef2c77"
+        },
+        "testsRunByPeer": false
+      },
+      "consumerMetadataOnlyChanges": [
+        {
+          "relativePath": "tools/build-bootstrap-installer.py",
+          "change": "Exact single metadata-key tuple replacement only; old identity keys removed",
+          "newSha256": "1a90dfb1c6dc37e45e06ba52a88cdf4f1198246e22b8fc57a647b6167cec7f9a"
+        },
+        {
+          "relativePath": "tools/package-macos-bootstrap.py",
+          "change": "Exact single metadata-key tuple replacement only; old identity keys removed",
+          "newSha256": "aa5ad9566be9ac97d3be7dc1e560d69d16a4051818e2384b6a9c1d940723a4db"
+        }
+      ],
+      "retainedLegalNoticeAndArtifactPinPathCount": 6,
+      "missingLegalPaths": [],
+      "requiredScriptAndNativeGuidePresence": [
+        "tools/build.mjs",
+        "tools/build-fingerprint.mjs",
+        "tools/test.mjs",
+        "tools/photo-proof.mjs",
+        "tools/prepare-models.mjs",
+        "tools/build-bootstrap-installer.py",
+        "tools/package-bootstrap.mjs",
+        "tools/package.mjs",
+        "docs/native-camera-workflow.md",
+        "docs/native-windows-camera.md",
+        "docs/native-macos-camera.md",
+        "docs/asset-workflow.md",
+        "schemas/motion-bundle.schema.json"
+      ],
+      "optionalPriorFileExclusionOrReplacementCount": 100,
+      "knownProjectHistoryAndPrivateExactVariantHits": [],
+      "knownAnchorProbeScope": "All395 committed source file bytes; selected ASCII/UTF16/slash-escaped/URL/HTML/base64 representations of privately configured known prefixes/project identities only. General repo identity and unrelated upstream refs not classified as sensitive.",
+      "productionInputs": {
+        "count": 132,
+        "fingerprint": "98f2bf6caeb989622dd10faad0ccf905ac794ffcf6e2c2f5ce41aef5c41c57d5",
+        "independentlyDerivedFromReadBuildFingerprintRules": true
+      },
+      "compiledDist": {
+        "totalFiles": 28,
+        "identityFile": "dist/build-info.json",
+        "otherCompiledFilesUnchanged": 27,
+        "allComparedRawBytesEqual": true,
+        "unchangedFiles": [
+          {
+            "relativePath": "dist/controller-preload.cjs",
+            "bytes": 2757,
+            "sha256": "41904ae8b809e5352fa4bcd18fd9855a3e1400660d8765b7cce0727ebfb10767"
+          },
+          {
+            "relativePath": "dist/controller-preload.cjs.map",
+            "bytes": 3639,
+            "sha256": "8eeef509d6d2e71165c505882a8265299bb2d7188425b41555816a4d3d35c39a"
+          },
+          {
+            "relativePath": "dist/main.cjs",
+            "bytes": 1056169,
+            "sha256": "675c15e62d44fb447c6da1bb745312aa27a133f4b2b00f8560aef16d5131e1b4"
+          },
+          {
+            "relativePath": "dist/main.cjs.map",
+            "bytes": 1802792,
+            "sha256": "2face051fc679b83879cbc3424c433987b39e4151aa83184d30f3e10fe8f32a3"
+          },
+          {
+            "relativePath": "dist/preload.cjs",
+            "bytes": 7162,
+            "sha256": "93735fa88fc01f5f8a87036d79c89b7764a46f995f07d7b2ef4124ca3f44be9c"
+          },
+          {
+            "relativePath": "dist/preload.cjs.map",
+            "bytes": 9580,
+            "sha256": "1e9bd9f07dcbd4e99bc559b9f4b3495284f17dd3f167c78c41c4098528da81a3"
+          },
+          {
+            "relativePath": "dist/light-motion/component-manifest-win32-x64.json",
+            "bytes": 515952,
+            "sha256": "8cd896ae9a47c5b492c5e58ffdbf5a826833ca51165e310e4dd0397044f3b6ba"
+          },
+          {
+            "relativePath": "dist/light-motion/light_renderer.py",
+            "bytes": 33766,
+            "sha256": "5420b8f718494f71a0020dce11afb545ec6353bb1b5c14d1b37c5b3c41f314db"
+          },
+          {
+            "relativePath": "dist/native-motion/native_math.py",
+            "bytes": 6703,
+            "sha256": "390341dc7b1b66e8241302d1d68a29f796357da82a9a0f6dfdfe623d8858705d"
+          },
+          {
+            "relativePath": "dist/native-motion/native_worker.py",
+            "bytes": 63795,
+            "sha256": "3270be35943b67d6c0467c03d839e42e81a3042e93eb9ea00a6e3a0abdbacd56"
+          },
+          {
+            "relativePath": "dist/native-motion/speech-motion-v3.json",
+            "bytes": 6543,
+            "sha256": "c85fae03ae1fb6c0e3adaf48061c422317c942b89218c24305b3b98fd34bd51d"
+          },
+          {
+            "relativePath": "dist/native-motion/speech-motion-v4-provenance.json",
+            "bytes": 2337,
+            "sha256": "61728252f5425158613d7056a4a466617d447337dd379223db470883b29744d7"
+          },
+          {
+            "relativePath": "dist/native-motion/speech-motion-v4.json",
+            "bytes": 11056,
+            "sha256": "8dc64513e7879a71609c57568929f3311e8af100cb26aa25212ff46953903478"
+          },
+          {
+            "relativePath": "dist/renderer/controller.css",
+            "bytes": 3325,
+            "sha256": "b8431f99cc7972d962fee3990d43a66e64fde15db56c46e9f01b174d7322852d"
+          },
+          {
+            "relativePath": "dist/renderer/controller.html",
+            "bytes": 4159,
+            "sha256": "243d50b4ceb396ca400672a5bc7a96246190669a451b34a3e95f953132876547"
+          },
+          {
+            "relativePath": "dist/renderer/controller.js",
+            "bytes": 18550,
+            "sha256": "2370ab4fbda407ca94873030fd2ac1212542a664f46fcda2a8faa97e4393ee1f"
+          },
+          {
+            "relativePath": "dist/renderer/controller.js.map",
+            "bytes": 31834,
+            "sha256": "fc1a674709f71f3eca91d943340ba19331dee5ae883e2a6a6b63f0e293596709"
+          },
+          {
+            "relativePath": "dist/renderer/index.html",
+            "bytes": 22229,
+            "sha256": "e4ce270c81088f10d0a54eef6138e013fc5001d27feecfaa2a650b3fba2835a7"
+          },
+          {
+            "relativePath": "dist/renderer/renderer.js",
+            "bytes": 673495,
+            "sha256": "9bedf28d754c285aac5038a20c7f4f968068ff10f80b4b8c341e8381b7aa16f0"
+          },
+          {
+            "relativePath": "dist/renderer/renderer.js.map",
+            "bytes": 1411513,
+            "sha256": "156b60f6f5cb3e1d83b26bdabe4a0fb7ca8178c5094867649134533cdb978cf3"
+          },
+          {
+            "relativePath": "dist/renderer/style.css",
+            "bytes": 13276,
+            "sha256": "a56c4c0db340146d109abd3862258f47889f7f911c6d8e8fecccf5c7fffcba69"
+          },
+          {
+            "relativePath": "dist/renderer/wasm/vision_wasm_internal.js",
+            "bytes": 204284,
+            "sha256": "4a97e2520ba506c680ecd6ba6acfb146888afa0e2746d57f205352bc6ebb82eb"
+          },
+          {
+            "relativePath": "dist/renderer/wasm/vision_wasm_internal.wasm",
+            "bytes": 9574032,
+            "sha256": "f00ec4731faa23b3e714d00e88d4d10e2df5c0a427d3a2b4ae6e3526fdd14ef7"
+          },
+          {
+            "relativePath": "dist/renderer/wasm/vision_wasm_nosimd_internal.js",
+            "bytes": 204137,
+            "sha256": "927def7b465c51b86e4b3060f93646aca4e27121f4b8fc0483786e407ea9cf1f"
+          },
+          {
+            "relativePath": "dist/renderer/wasm/vision_wasm_nosimd_internal.wasm",
+            "bytes": 9448638,
+            "sha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4"
+          },
+          {
+            "relativePath": "dist/speaking-motion/speaking_math.py",
+            "bytes": 3240,
+            "sha256": "41d7449041a17c61f756e09ddaf6856da970d6ffb32a6debf6679befab92f6ff"
+          },
+          {
+            "relativePath": "dist/speaking-motion/speaking_worker.py",
+            "bytes": 18496,
+            "sha256": "ce4580ecc294f860e3051327a4a9cba8de089d9de6a421ecab3e46e539a6b032"
+          }
+        ]
+      },
+      "compileExecutionReceipt": {
+        "file": "clean-28a-compile-v1.execution.json",
+        "bytes": 2243,
+        "sha256": "0836495bb952240d4ebe3a6b8fe53a5fa971141dc486a53750eff36b1c640071"
+      },
+      "actualSourceZipReceipt": {
+        "file": "actual-clean-source-28a.json",
+        "bytes": 590,
+        "sha256": "30018c75329c8b11fb3f974690a7872c7b0121e277ec3ffb20ea9f656e81c267"
+      }
+    },
+    {
+      "family": "94b",
+      "sourceRevision": "39176b737b123cb7ed0287332827ba9a675afcb4",
+      "parentCount": 0,
+      "cleanTrackedWorktree": true,
+      "totalGitFiles": 395,
+      "policy": {
+        "bytes": 78617,
+        "sha256": "0a3667245e1ed30e552b54ecf29bcf988abbe9808e183b434a51032d5af96041",
+        "listedFiles": 393,
+        "allOtherTrackedFileBytesAndModesChecked": true,
+        "rootPackageCanonicalBinding": "PASS"
+      },
+      "functionalComparison": {
+        "fileCount": 218,
+        "oldGitBlobOrModeDifferences": [],
+        "priorIdentityAliasOnly": "AUTHORIZED_PRIOR_REBUILD_SOURCE; private locator intentionally omitted"
+      },
+      "threeRawBytePins": [
+        {
+          "relativePath": "tools/motion-runtime-artifacts.json",
+          "currentRawBytes": 11550,
+          "newGitBlobBytes": 11303,
+          "originalRawBytes": 11550,
+          "currentRawSha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "newGitBlobSha256": "f3e90a8ad9e673cf91f41d25bedaf4d29ecc3909f02ea3b9924a2df1bb5634e6",
+          "priorOriginalRawSha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "allThreeRawBytesEqual": false,
+          "textAttributeUnset": true,
+          "eolAttributeUnset": true
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/installer.py",
+          "currentRawBytes": 20825,
+          "newGitBlobBytes": 20549,
+          "originalRawBytes": 20825,
+          "currentRawSha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "newGitBlobSha256": "68f82b74f0179b49fb5939752843c5da97065ece0fc34cd6f9dc341711b8718d",
+          "priorOriginalRawSha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "allThreeRawBytesEqual": false,
+          "textAttributeUnset": true,
+          "eolAttributeUnset": true
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+          "currentRawBytes": 2553227,
+          "newGitBlobBytes": 2488658,
+          "originalRawBytes": 2553227,
+          "currentRawSha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "newGitBlobSha256": "4cdf47720aeee5653fe5db11546f9a4c9abfc37edf9abf141e12cd85fcf38170",
+          "priorOriginalRawSha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "allThreeRawBytesEqual": false,
+          "textAttributeUnset": true,
+          "eolAttributeUnset": true
+        }
+      ],
+      "helper": {
+        "relativePath": "tools/historical_rebuild.py",
+        "bytes": 13782,
+        "sha256": "b4c210e16fe07ce1b662d8a2140398f438be9de56ef49f9ded63cbb9b79e01d6",
+        "ownerActualFixtureReceipt": {
+          "file": "new-clean-source-fixtures-20261214-batch-final.json",
+          "bytes": 1450,
+          "sha256": "ed5435f281c2ba0c33c56abb2ccd2358d32fb4875c8912d19299acd0baef2c77"
+        },
+        "testsRunByPeer": false
+      },
+      "consumerMetadataOnlyChanges": [
+        {
+          "relativePath": "tools/build-bootstrap-installer.py",
+          "change": "Exact single metadata-key tuple replacement only; old identity keys removed",
+          "newSha256": "1a90dfb1c6dc37e45e06ba52a88cdf4f1198246e22b8fc57a647b6167cec7f9a"
+        },
+        {
+          "relativePath": "tools/package-macos-bootstrap.py",
+          "change": "Exact single metadata-key tuple replacement only; old identity keys removed",
+          "newSha256": "aa5ad9566be9ac97d3be7dc1e560d69d16a4051818e2384b6a9c1d940723a4db"
+        }
+      ],
+      "retainedLegalNoticeAndArtifactPinPathCount": 6,
+      "missingLegalPaths": [],
+      "requiredScriptAndNativeGuidePresence": [
+        "tools/build.mjs",
+        "tools/build-fingerprint.mjs",
+        "tools/test.mjs",
+        "tools/photo-proof.mjs",
+        "tools/prepare-models.mjs",
+        "tools/build-bootstrap-installer.py",
+        "tools/package-bootstrap.mjs",
+        "tools/package.mjs",
+        "docs/native-camera-workflow.md",
+        "docs/native-windows-camera.md",
+        "docs/native-macos-camera.md",
+        "docs/asset-workflow.md",
+        "schemas/motion-bundle.schema.json"
+      ],
+      "optionalPriorFileExclusionOrReplacementCount": 96,
+      "knownProjectHistoryAndPrivateExactVariantHits": [],
+      "knownAnchorProbeScope": "All395 committed source file bytes; selected ASCII/UTF16/slash-escaped/URL/HTML/base64 representations of privately configured known prefixes/project identities only. General repo identity and unrelated upstream refs not classified as sensitive.",
+      "productionInputs": {
+        "count": 132,
+        "fingerprint": "9da873c28510ca06747a24e6115c374fbc1dce6a6f6fc9110af79ff888884a6c",
+        "independentlyDerivedFromReadBuildFingerprintRules": true
+      },
+      "compiledDist": {
+        "totalFiles": 28,
+        "identityFile": "dist/build-info.json",
+        "otherCompiledFilesUnchanged": 27,
+        "allComparedRawBytesEqual": true,
+        "unchangedFiles": [
+          {
+            "relativePath": "dist/controller-preload.cjs",
+            "bytes": 2757,
+            "sha256": "41904ae8b809e5352fa4bcd18fd9855a3e1400660d8765b7cce0727ebfb10767"
+          },
+          {
+            "relativePath": "dist/controller-preload.cjs.map",
+            "bytes": 3639,
+            "sha256": "8eeef509d6d2e71165c505882a8265299bb2d7188425b41555816a4d3d35c39a"
+          },
+          {
+            "relativePath": "dist/main.cjs",
+            "bytes": 1056169,
+            "sha256": "675c15e62d44fb447c6da1bb745312aa27a133f4b2b00f8560aef16d5131e1b4"
+          },
+          {
+            "relativePath": "dist/main.cjs.map",
+            "bytes": 1802792,
+            "sha256": "2face051fc679b83879cbc3424c433987b39e4151aa83184d30f3e10fe8f32a3"
+          },
+          {
+            "relativePath": "dist/preload.cjs",
+            "bytes": 7162,
+            "sha256": "93735fa88fc01f5f8a87036d79c89b7764a46f995f07d7b2ef4124ca3f44be9c"
+          },
+          {
+            "relativePath": "dist/preload.cjs.map",
+            "bytes": 9580,
+            "sha256": "1e9bd9f07dcbd4e99bc559b9f4b3495284f17dd3f167c78c41c4098528da81a3"
+          },
+          {
+            "relativePath": "dist/light-motion/component-manifest-win32-x64.json",
+            "bytes": 515952,
+            "sha256": "8cd896ae9a47c5b492c5e58ffdbf5a826833ca51165e310e4dd0397044f3b6ba"
+          },
+          {
+            "relativePath": "dist/light-motion/light_renderer.py",
+            "bytes": 33766,
+            "sha256": "5420b8f718494f71a0020dce11afb545ec6353bb1b5c14d1b37c5b3c41f314db"
+          },
+          {
+            "relativePath": "dist/native-motion/native_math.py",
+            "bytes": 6703,
+            "sha256": "390341dc7b1b66e8241302d1d68a29f796357da82a9a0f6dfdfe623d8858705d"
+          },
+          {
+            "relativePath": "dist/native-motion/native_worker.py",
+            "bytes": 63795,
+            "sha256": "3270be35943b67d6c0467c03d839e42e81a3042e93eb9ea00a6e3a0abdbacd56"
+          },
+          {
+            "relativePath": "dist/native-motion/speech-motion-v3.json",
+            "bytes": 6543,
+            "sha256": "c85fae03ae1fb6c0e3adaf48061c422317c942b89218c24305b3b98fd34bd51d"
+          },
+          {
+            "relativePath": "dist/native-motion/speech-motion-v4-provenance.json",
+            "bytes": 2337,
+            "sha256": "61728252f5425158613d7056a4a466617d447337dd379223db470883b29744d7"
+          },
+          {
+            "relativePath": "dist/native-motion/speech-motion-v4.json",
+            "bytes": 11056,
+            "sha256": "8dc64513e7879a71609c57568929f3311e8af100cb26aa25212ff46953903478"
+          },
+          {
+            "relativePath": "dist/renderer/controller.css",
+            "bytes": 3325,
+            "sha256": "b8431f99cc7972d962fee3990d43a66e64fde15db56c46e9f01b174d7322852d"
+          },
+          {
+            "relativePath": "dist/renderer/controller.html",
+            "bytes": 4159,
+            "sha256": "243d50b4ceb396ca400672a5bc7a96246190669a451b34a3e95f953132876547"
+          },
+          {
+            "relativePath": "dist/renderer/controller.js",
+            "bytes": 18550,
+            "sha256": "2370ab4fbda407ca94873030fd2ac1212542a664f46fcda2a8faa97e4393ee1f"
+          },
+          {
+            "relativePath": "dist/renderer/controller.js.map",
+            "bytes": 31834,
+            "sha256": "fc1a674709f71f3eca91d943340ba19331dee5ae883e2a6a6b63f0e293596709"
+          },
+          {
+            "relativePath": "dist/renderer/index.html",
+            "bytes": 22229,
+            "sha256": "e4ce270c81088f10d0a54eef6138e013fc5001d27feecfaa2a650b3fba2835a7"
+          },
+          {
+            "relativePath": "dist/renderer/renderer.js",
+            "bytes": 673495,
+            "sha256": "9bedf28d754c285aac5038a20c7f4f968068ff10f80b4b8c341e8381b7aa16f0"
+          },
+          {
+            "relativePath": "dist/renderer/renderer.js.map",
+            "bytes": 1411513,
+            "sha256": "156b60f6f5cb3e1d83b26bdabe4a0fb7ca8178c5094867649134533cdb978cf3"
+          },
+          {
+            "relativePath": "dist/renderer/style.css",
+            "bytes": 13276,
+            "sha256": "a56c4c0db340146d109abd3862258f47889f7f911c6d8e8fecccf5c7fffcba69"
+          },
+          {
+            "relativePath": "dist/renderer/wasm/vision_wasm_internal.js",
+            "bytes": 204284,
+            "sha256": "4a97e2520ba506c680ecd6ba6acfb146888afa0e2746d57f205352bc6ebb82eb"
+          },
+          {
+            "relativePath": "dist/renderer/wasm/vision_wasm_internal.wasm",
+            "bytes": 9574032,
+            "sha256": "f00ec4731faa23b3e714d00e88d4d10e2df5c0a427d3a2b4ae6e3526fdd14ef7"
+          },
+          {
+            "relativePath": "dist/renderer/wasm/vision_wasm_nosimd_internal.js",
+            "bytes": 204137,
+            "sha256": "927def7b465c51b86e4b3060f93646aca4e27121f4b8fc0483786e407ea9cf1f"
+          },
+          {
+            "relativePath": "dist/renderer/wasm/vision_wasm_nosimd_internal.wasm",
+            "bytes": 9448638,
+            "sha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4"
+          },
+          {
+            "relativePath": "dist/speaking-motion/speaking_math.py",
+            "bytes": 3240,
+            "sha256": "41d7449041a17c61f756e09ddaf6856da970d6ffb32a6debf6679befab92f6ff"
+          },
+          {
+            "relativePath": "dist/speaking-motion/speaking_worker.py",
+            "bytes": 18496,
+            "sha256": "ce4580ecc294f860e3051327a4a9cba8de089d9de6a421ecab3e46e539a6b032"
+          }
+        ]
+      },
+      "compileExecutionReceipt": {
+        "file": "clean-94b-compile-v1.execution.json",
+        "bytes": 2243,
+        "sha256": "2f579696d30ed249597abce541a93b2188cb7cbe5c2788ad0a6a0ad5c5eebac9"
+      },
+      "actualSourceZipReceipt": {
+        "file": "actual-clean-source-94b.json",
+        "bytes": 590,
+        "sha256": "1a322476d6939abd09a9f068ba70caf7f7ab6bae5bdc6eedfdf89f737d37570c"
+      }
+    }
+  ],
+  "limits": [
+    "Independent Git tree/file byte/policy/metadata review only; no import or execution of producer/helper/product, no build or test rerun.",
+    "Compile and source-ZIP gate execution were performed by root/owner and evidence read by peer; peer independently compared27 dist raw files per family and recomputed132 production inputs.",
+    "Necessary license/source-pin paths retained does not constitute a new complete legal opinion or full upstream source-tar audit. Existing pinned upstream corresponding-source evidence remains separate.",
+    "No claim of universal privacy/secret absence, no arbitrary ancestry/fork cleanup, no target OS/Webex acceptance or binary publication approval.",
+    "Known-anchor probe covers the new source roots only; it does not retroactively clear old packages, Git history or opaque runtime bytes."
+  ],
+  "publicRawPrivateLocatorOrHomeValueEmitted": false,
+  "sourceWorktreeOrCandidateEdited": false,
+  "networkOrForeground": false,
+  "publicationPermission": "NONE",
+  "supervisorBytes": "SUPERVISOR_BYTES_UNVERIFIED"
+}

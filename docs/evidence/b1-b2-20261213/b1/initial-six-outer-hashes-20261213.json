@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "B1_BEGIN_FRESH_SIX_CANDIDATE_SIZE_SHA_GATE",
+  "recordedUtc": "2026-12-13T12:46:58.259277+00:00",
+  "manifestBasis": "c5355e188ecf6aea8c1542296d25626bc48b726e",
+  "rows": [
+    {
+      "family": "28a",
+      "target": "win32-x64",
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-win32-x64-Setup.exe",
+      "bytes": 198710758,
+      "sha256": "fb189bb6dcf92d878a08c8ad1ddb34370eae1fb8513cdd1c4fc031b5e8fa1987",
+      "matchesDeclaredBytesAndSHA": true
+    },
+    {
+      "family": "28a",
+      "target": "darwin-arm64",
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-macOS-Apple-arm64-candidate.zip",
+      "bytes": 158243330,
+      "sha256": "04322c008e4b57a124930994085cab3f84c049b39910569de046b9e210a5a2eb",
+      "matchesDeclaredBytesAndSHA": true
+    },
+    {
+      "family": "28a",
+      "target": "darwin-x64",
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-macOS-Intel-x64-candidate.zip",
+      "bytes": 162698973,
+      "sha256": "18270a8afddb930229d95fd6702111a33cc90062970542afb8e123cb3dd0056d",
+      "matchesDeclaredBytesAndSHA": true
+    },
+    {
+      "family": "94b",
+      "target": "win32-x64",
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-win32-x64-Setup.exe",
+      "bytes": 198684916,
+      "sha256": "53afdce173546e0f495db44142aa44e482d4c104b83fa0ae776bd3009ab4749b",
+      "matchesDeclaredBytesAndSHA": true
+    },
+    {
+      "family": "94b",
+      "target": "darwin-arm64",
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-macOS-Apple-arm64-candidate.zip",
+      "bytes": 158217435,
+      "sha256": "a3711f8057be0961232bdddda6c8755e13788be9e6c7852c9267331abd7e38db",
+      "matchesDeclaredBytesAndSHA": true
+    },
+    {
+      "family": "94b",
+      "target": "darwin-x64",
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-macOS-Intel-x64-candidate.zip",
+      "bytes": 162673078,
+      "sha256": "2516d323f5fbebaea217a7fae457d3f88f0267e2230d83c9c27caf7cca56420f",
+      "matchesDeclaredBytesAndSHA": true
+    }
+  ],
+  "count": 6,
+  "filesModified": false,
+  "targetCodeExecuted": false,
+  "foreground": false
+}

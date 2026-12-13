@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "kind": "TWO_EMPTY_HISTORICAL_RELEASES_PUBLICATION_BEFORE_GUARDS",
+  "createdAtUTC": "2026-12-13T16:42:53.846739+00:00",
+  "method": "Anonymous GET, no Authorization/cookie; full response bytes retained only ignored private snapshots",
+  "rows": [
+    {
+      "family": "28a",
+      "releaseId": 474580723,
+      "releaseGetStatus": 200,
+      "bodyBytes": 362,
+      "bodySha256": "3c10f99d5062df4668e33e019da4a6dde1f60522ebb1cabc9710201adb5294f1",
+      "assetCount": 0,
+      "assetInventorySha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "updatedAt": "2026-12-09T05:14:25Z",
+      "draft": false,
+      "prerelease": true,
+      "tagNameMatchesExpectedHistoricalFamily": true,
+      "targetCommitishIdentifierSha256": "22407d2b131afbe8449d2fc1f700a56dfdc9f6f2b0863a91e2ea5cc7a28f978f",
+      "tagRefGetStatus": 200,
+      "tagRefObjectType": "commit",
+      "tagRefTargetIdentifierSha256": "22407d2b131afbe8449d2fc1f700a56dfdc9f6f2b0863a91e2ea5cc7a28f978f",
+      "privateBeforeSnapshot": {
+        "file": "new-publication-history-28a-before.private.json",
+        "bytes": 2327,
+        "sha256": "ae76904b0d420785cc5e57f9fcb0a2e89c08d01be93ebbbe0978f8684bfadb79"
+      },
+      "privateTagBeforeSnapshot": {
+        "file": "new-publication-history-28a-tag-before.private.json",
+        "bytes": 419,
+        "sha256": "f1e1e656a8d500e798ead5657314b79c36005c942d3e08d94a92813eef5a84a5"
+      },
+      "guardStatus": "EXPECTED_EMPTY_HISTORICAL_RELEASE",
+      "rawBodyTargetOrObjectIdentifiersEmitted": false
+    },
+    {
+      "family": "94b",
+      "releaseId": 473385866,
+      "releaseGetStatus": 200,
+      "bodyBytes": 365,
+      "bodySha256": "5699a23d35e25c3a281bea09a8315ec14bf834bc0263c2d53caced9ba38441b8",
+      "assetCount": 0,
+      "assetInventorySha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "updatedAt": "2026-12-09T05:14:36Z",
+      "draft": false,
+      "prerelease": true,
+      "tagNameMatchesExpectedHistoricalFamily": true,
+      "targetCommitishIdentifierSha256": "8fc9f6bad403ae8a070e4a4af73c7de4c3d8c22cf559c842948c6b3b7b763c5e",
+      "tagRefGetStatus": 200,
+      "tagRefObjectType": "commit",
+      "tagRefTargetIdentifierSha256": "8fc9f6bad403ae8a070e4a4af73c7de4c3d8c22cf559c842948c6b3b7b763c5e",
+      "privateBeforeSnapshot": {
+        "file": "new-publication-history-94b-before.private.json",
+        "bytes": 2324,
+        "sha256": "78b905f4723dc73d3f5a33ad7118a0d1457111d78ecb65299b294248451d71b7"
+      },
+      "privateTagBeforeSnapshot": {
+        "file": "new-publication-history-94b-tag-before.private.json",
+        "bytes": 419,
+        "sha256": "1f3472d11450fb2a4205b560837a1926a048db77dc8c6cc5040cc0625594d523"
+      },
+      "guardStatus": "EXPECTED_EMPTY_HISTORICAL_RELEASE",
+      "rawBodyTargetOrObjectIdentifiersEmitted": false
+    }
+  ],
+  "freshGetRequiredAtExecution": true,
+  "mutations": false
+}

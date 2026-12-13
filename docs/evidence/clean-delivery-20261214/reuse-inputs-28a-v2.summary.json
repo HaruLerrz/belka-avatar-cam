@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "kind": "CLEAN_BUILD_INPUT_REUSE_PLAN_SUMMARY",
+  "family": "28a",
+  "planFile": "reuse-inputs-28a-v2.plan.private.json",
+  "planSha256": "037d0d93d6116dce4bd971a46952dafe458ddac5fee03c34f7d61138d5a834db",
+  "helperSha256": "465d3d79ccb0b19b36384aa833fbb88658da201f4295363eddcd7f851a80ea6e",
+  "counts": {
+    "linkedFiles": 1766,
+    "verifiedExistingFiles": 16,
+    "linkApparentBytes": 274712275,
+    "bootstrapMissingUniqueFiles": 181,
+    "bootstrapMissingBytes": 2791249
+  },
+  "status": "PREPARED_NOT_APPLIED",
+  "noWorktreeWrites": true,
+  "hardlinksAreNotIndependentCopies": true,
+  "claimedFreedBytes": 0
+}
