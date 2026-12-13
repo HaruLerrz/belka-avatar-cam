@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "kind": "ACTUAL_INDEPENDENT_B1_VERIFIER_EXECUTION",
+  "family": "28a",
+  "target": "darwin-arm64",
+  "attempt": "v3",
+  "startedUtc": "2026-12-13T13:03:49.747245+00:00",
+  "finishedUtc": "2026-12-13T13:07:46.324361+00:00",
+  "exitCode": 3,
+  "tool": {
+    "file": "verify_release_candidate_readonly.py",
+    "sha256": "82f891adf79ae8506d0af57f35df02c13160a210e9fa4cec78055cce88b030b2"
+  },
+  "pythonVersion": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "foreground": false,
+  "targetAppExecuted": false,
+  "report": {
+    "file": "b1-28a-darwin-arm64-v3.json",
+    "bytes": 1600497,
+    "sha256": "d5953f2ca0177205a9e38f2a0d4abc9ef5a925487d8fb1627aab5dcb7963f761"
+  },
+  "stdout": {
+    "file": "b1-28a-darwin-arm64-v3.stdout.log",
+    "bytes": 354,
+    "sha256": "e388c686752144184725587db842885af435044beac4a900747093a72e51665f"
+  },
+  "stderr": {
+    "file": "b1-28a-darwin-arm64-v3.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "commandForReproduction": [
+    "python",
+    "-B",
+    "tools/verify_release_candidate_readonly.py",
+    "--expected-manifest",
+    "docs/evidence/release-restoration-review-20261213.json",
+    "--family",
+    "28a",
+    "--target",
+    "darwin-arm64",
+    "--candidate",
+    "<EXACT_LOCAL_CANDIDATE>",
+    "--sidecar",
+    "<EXACT_LOCAL_SIDECAR>",
+    "--git-root",
+    "<AUTHORIZED_GIT_REPOSITORY>",
+    "--dependency-root",
+    "<EXACT_HISTORICAL_NODE_MODULES>",
+    "--reference-cache",
+    "<PINNED_CORRESPONDING_SOURCE_CACHE>",
+    "--needles-file",
+    "<PRIVATE_WITHHELD_NEEDLE_INPUT>",
+    "--output",
+    "<NEW_REDACTED_REPORT>"
+  ],
+  "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED"
+}

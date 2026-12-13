@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "B1_NEW_READER_FINAL_PEER_CODE_REVIEW_NOT_SUPERVISOR_BYTES_ACCEPTANCE",
+  "status": "PASS_WITH_SCOPE_FOR_FROZEN_FIXED_SIX_READER_SOURCE",
+  "reviewedVersion": "1.0.3",
+  "reviewedToolSha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+  "reviewedToolBytes": 50150,
+  "reviewedFixtureSourceSha256": "30c56baaf25ff580a6d3ba16370c6051dc53ca3568d4347e41a1a6758adbcac6",
+  "actualFixtureReceiptRead": {
+    "file": "new-reader-fixtures-v1_0_3.json",
+    "sha256": "bf70d6177f49194e61d75d6c16bf434c764179a44834b5a7411cf19e567342c2",
+    "recordedTests": 20,
+    "recordedExitCode": 0,
+    "rawLog": {
+      "file": "new-reader-fixtures-v1_0_3.log",
+      "sha256": "2874fd1a747f23c2a41755f988a564f56293c23e818cf38157d40537b5974bfe",
+      "bytes": 2728
+    },
+    "reviewerReranFixtures": false
+  },
+  "method": "Read the complete original new-reader source, then actual frozen v1.0.2-to-v1.0.3 source diff and affected functions; parsed new fixture source/receipt and read its original log. No target/package code was imported, no package container re-scan and no source edits were performed by this reviewer.",
+  "closedFindings": [
+    "Configured-known-locator path redaction, case-insensitive exact needle matching and a recursive final output redaction gate are present.",
+    "Windows home-path heuristic now handles case variants.",
+    "Classic ZIP EOCD/central-directory size/count/expanded-size preflight runs before SOURCE ZipFile member reads; unsupported ZIP64/multidisk forms are refused.",
+    "Gzip expansion is bounded before TAR parsing; raw uncompressed TAR headers/PAX/padding are scanned and hashed. Header/member iteration is bounded before body reads.",
+    "Corresponding-source effective link/device metadata and strict redundant PAX/mode representation changes are checked.",
+    "Pinned Git source revisions, explicit protocol prohibition, disabled lazy-fetch/prompt/optional locks and batch size preflight preserve offline source reading.",
+    "Actual expected-manifest raw/LF SHA and size, configured needle digest, stub SHA and physical ranges are recorded.",
+    "Existing output paths are refused through a static non-overwriting exit2 response."
+  ],
+  "remainingScopeLimits": [
+    "This code-quality review covers the fixed six known candidates and their existing 64-bit PE/Mach-O formats, not arbitrary formats or all possible malformed operator metadata.",
+    "Actual final six executions must use this same frozen source SHA and be reported separately; this receipt does not claim they ran yet.",
+    "Pattern findings and opaque byte interpretation retain review items; no broad privacy clearance, legal opinion or product acceptance is provided.",
+    "External supervisor raw-byte access remains INDEPENDENT_BYTES_ACCESS_BLOCKED."
+  ],
+  "boundaries": {
+    "readerEdited": false,
+    "targetSourceImported": false,
+    "productExecuted": false,
+    "packageContainersRerun": false,
+    "supervisorFormalPrivacyAcceptance": false,
+    "publicationPermission": false
+  }
+}

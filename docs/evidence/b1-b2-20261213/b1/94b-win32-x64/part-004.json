@@ -1,0 +1,1300 @@
+{
+  "schemaVersion": 1,
+  "kind": "B1_ORDERED_LIST_SHARD",
+  "jsonPointer": "/outerMembers",
+  "firstIndex": 297,
+  "count": 41,
+  "rows": [
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/runtime-bootstrap/runtime-manifest-win32-x64-cuda.json",
+      "bytes": 3469588,
+      "sha256": "b26bb930b705eea9d8bac2a864b89f9b6feee85176dced5dbd7c642b72afcb00",
+      "crc32": "aa54e46d",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        186711403,
+        186711544
+      ],
+      "compressedDataRange": [
+        186711544,
+        187552195
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        3469588
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        186771960,
+        187612611
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/runtime-bootstrap/installer-cuda.py",
+      "bytes": 13692,
+      "sha256": "f7bb3dd2397e21cbea69e707c1b9445d331d60901e61858ae3b9505b9eac2f91",
+      "crc32": "eb7d5256",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        187552219,
+        187552341
+      ],
+      "compressedDataRange": [
+        187552341,
+        187557341
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        13692
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        187612757,
+        187617757
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/SOURCE-CODE.zip",
+      "bytes": 3457050,
+      "sha256": "504902ad3743b51cb614621dfb32a9b80da99bc0bc9837e65c52810fd04cdbef",
+      "crc32": "2bdfb80e",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        187557365,
+        187557457
+      ],
+      "compressedDataRange": [
+        187557457,
+        190957790
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        3457050
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "ZIP",
+        "magicRange": [
+          0,
+          4
+        ],
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        187617873,
+        191018206
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/BUILD-SOURCE-REVISION.txt",
+      "bytes": 190,
+      "sha256": "f66ebb5e653f27415f69764c322f1276b434bde9614c2080d867c7f8b3bcb29d",
+      "crc32": "14206a1a",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        190957814,
+        190957935
+      ],
+      "compressedDataRange": [
+        190957935,
+        190958103
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        190
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        191018351,
+        191018519
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/Microsoft-Windows-Camera-MIT.txt",
+      "bytes": 1183,
+      "sha256": "dea9265341829002e2c23a7372393eb2ed6e26085fb623f38a4ba0af833f30a6",
+      "crc32": "4e77c141",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        190958127,
+        190958255
+      ],
+      "compressedDataRange": [
+        190958255,
+        190958910
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1183
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        191018671,
+        191019326
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/models/mediapipe-apache-2.0.txt",
+      "bytes": 12331,
+      "sha256": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8",
+      "crc32": "ceee5d71",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        190958934,
+        190959061
+      ],
+      "compressedDataRange": [
+        190959061,
+        190963366
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        12331
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        191019477,
+        191023782
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/models/model-card-multiclass-segmentation.pdf",
+      "bytes": 1378158,
+      "sha256": "59372fce0666d4c75b3877540fa77f80ac4b2a0f75e914711417f85fc490a9e6",
+      "crc32": "8f617c25",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        190963390,
+        190963531
+      ],
+      "compressedDataRange": [
+        190963531,
+        192322685
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1378158
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "PDF",
+        "magicRange": [
+          0,
+          4
+        ],
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        191023947,
+        192383101
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/models/model-card-face-mesh-v2.pdf",
+      "bytes": 3476420,
+      "sha256": "c6add060f4ebfb37b2690136b6c711c7e5fcb7038baa2649ae3338b83979565a",
+      "crc32": "8087297d",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        192322709,
+        192322839
+      ],
+      "compressedDataRange": [
+        192322839,
+        195767781
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        3476420
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "PDF",
+        "magicRange": [
+          0,
+          4
+        ],
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        192383255,
+        195828197
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/models/model-card-blendshape-v2.pdf",
+      "bytes": 2324099,
+      "sha256": "c8e9cf60a39998f4b341740623917590e050d1c97004e2de4568d84e026445ae",
+      "crc32": "603331bf",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        195767805,
+        195767936
+      ],
+      "compressedDataRange": [
+        195767936,
+        198067194
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        2324099
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "PDF",
+        "magicRange": [
+          0,
+          4
+        ],
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        195828352,
+        198127610
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/models/model-card-blazeface-short-range.pdf",
+      "bytes": 434425,
+      "sha256": "cd335c06fc0de7807cd815a0777a697932598bcdb28fa98adaaabf847485f758",
+      "crc32": "f695fa6a",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198067218,
+        198067357
+      ],
+      "compressedDataRange": [
+        198067357,
+        198462902
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        434425
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "PDF",
+        "magicRange": [
+          0,
+          4
+        ],
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        198127773,
+        198523318
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/native/CppWinRT-MIT.txt",
+      "bytes": 1162,
+      "sha256": "9906940f61b1f0b533fa7d99baf55178b2808fbe113ea51dfbfad8572ccd5f2b",
+      "crc32": "d346a41d",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198462926,
+        198463045
+      ],
+      "compressedDataRange": [
+        198463045,
+        198463689
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1162
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198523461,
+        198524105
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/native/WIL-MIT.txt",
+      "bytes": 1183,
+      "sha256": "dea9265341829002e2c23a7372393eb2ed6e26085fb623f38a4ba0af833f30a6",
+      "crc32": "4e77c141",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198463713,
+        198463827
+      ],
+      "compressedDataRange": [
+        198463827,
+        198464482
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1183
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198524243,
+        198524898
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/native/WIL-ThirdPartyNotices.txt",
+      "bytes": 4248,
+      "sha256": "32403680d9c8b4a4c68c0bf650090dcfc063f99ad8a37d7ff84e00d9709a518f",
+      "crc32": "835f86ca",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198464506,
+        198464634
+      ],
+      "compressedDataRange": [
+        198464634,
+        198466077
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        4248
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198525050,
+        198526493
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/npm/@electron/get/LICENSE",
+      "bytes": 1088,
+      "sha256": "edab8abb78d9c5b36944c3e00aebf6a90eb32378993f49ac8a3904007029c629",
+      "crc32": "2bd24b4f",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198466101,
+        198466222
+      ],
+      "compressedDataRange": [
+        198466222,
+        198466854
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1088
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198526638,
+        198527270
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/npm/@electron-internal/extract-zip/LICENSE",
+      "bytes": 1088,
+      "sha256": "edab8abb78d9c5b36944c3e00aebf6a90eb32378993f49ac8a3904007029c629",
+      "crc32": "2bd24b4f",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198466878,
+        198467016
+      ],
+      "compressedDataRange": [
+        198467016,
+        198467648
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1088
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198527432,
+        198528064
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/npm/@types/node/LICENSE",
+      "bytes": 1141,
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "crc32": "40348758",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198467672,
+        198467791
+      ],
+      "compressedDataRange": [
+        198467791,
+        198468428
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1141
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198528207,
+        198528844
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/npm/@typescript/typescript-win32-x64/LICENSE",
+      "bytes": 9197,
+      "sha256": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47",
+      "crc32": "513a07e0",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198468452,
+        198468592
+      ],
+      "compressedDataRange": [
+        198468592,
+        198471906
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        9197
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198529008,
+        198532322
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/npm/@typescript/typescript-win32-x64/NOTICE.txt",
+      "bytes": 48860,
+      "sha256": "f5c708b59114507b8b27b48181b6883d106bbca0c1634bbee45b5e344237b66b",
+      "crc32": "aa277fd2",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198471930,
+        198472073
+      ],
+      "compressedDataRange": [
+        198472073,
+        198485278
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        48860
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198532489,
+        198545694
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/npm/ajv/LICENSE",
+      "bytes": 1090,
+      "sha256": "a05350a88e318e4f5f2c2a1ff1e2e88daa4dd38e6e78b71cccae422bdc762cc3",
+      "crc32": "52389ec3",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198485302,
+        198485413
+      ],
+      "compressedDataRange": [
+        198485413,
+        198486060
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1090
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198545829,
+        198546476
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/npm/debug/LICENSE",
+      "bytes": 1139,
+      "sha256": "3a61c6c96caf5c1d9b623fb9b04c822b783dfcb78aa7e49c76a3f643e6ed7f95",
+      "crc32": "b59fdfa9",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198486084,
+        198486197
+      ],
+      "compressedDataRange": [
+        198486197,
+        198486873
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1139
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198546613,
+        198547289
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/npm/electron/LICENSE",
+      "bytes": 1096,
+      "sha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d",
+      "crc32": "3958efaa",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198486897,
+        198487013
+      ],
+      "compressedDataRange": [
+        198487013,
+        198487653
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1096
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198547429,
+        198548069
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/npm/env-paths/license",
+      "bytes": 1117,
+      "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+      "crc32": "69df17c3",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198487677,
+        198487794
+      ],
+      "compressedDataRange": [
+        198487794,
+        198488436
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1117
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198548210,
+        198548852
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/npm/esbuild/LICENSE.md",
+      "bytes": 1069,
+      "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681",
+      "crc32": "d6f1b791",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198488460,
+        198488578
+      ],
+      "compressedDataRange": [
+        198488578,
+        198489206
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1069
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198548994,
+        198549622
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/npm/fast-deep-equal/LICENSE",
+      "bytes": 1074,
+      "sha256": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a",
+      "crc32": "d05aaede",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198489230,
+        198489353
+      ],
+      "compressedDataRange": [
+        198489353,
+        198489987
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1074
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198549769,
+        198550403
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/npm/fast-uri/LICENSE",
+      "bytes": 1813,
+      "sha256": "b010b0dfdfdb23d7396e03b82cd4621fc9bb8f95d6b0aea70b9c24e12074c786",
+      "crc32": "646bb5eb",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198490011,
+        198490127
+      ],
+      "compressedDataRange": [
+        198490127,
+        198491050
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1813
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198550543,
+        198551466
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/npm/fflate/LICENSE",
+      "bytes": 1069,
+      "sha256": "0a1df3a083d0c010560aa342e87959c8c1070e6fd54545741f083f22d0c8b551",
+      "crc32": "921361c6",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198491074,
+        198491188
+      ],
+      "compressedDataRange": [
+        198491188,
+        198491819
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1069
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198551604,
+        198552235
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/npm/graceful-fs/LICENSE.md",
+      "bytes": 1552,
+      "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004",
+      "crc32": "87beeced",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198491843,
+        198491965
+      ],
+      "compressedDataRange": [
+        198491965,
+        198492688
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1552
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198552381,
+        198553104
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/npm/json-schema-traverse/LICENSE",
+      "bytes": 1074,
+      "sha256": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a",
+      "crc32": "d05aaede",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198492712,
+        198492840
+      ],
+      "compressedDataRange": [
+        198492840,
+        198493474
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1074
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198553256,
+        198553890
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/npm/mesh-avatar/LICENSE",
+      "bytes": 1068,
+      "sha256": "dccdf15e74130a2298f8d9c6038645e27f493deb6f64ff2ff3fa27e770554fbd",
+      "crc32": "6e1e2492",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198493498,
+        198493617
+      ],
+      "compressedDataRange": [
+        198493617,
+        198494247
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1068
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198554033,
+        198554663
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/npm/ms/license.md",
+      "bytes": 1079,
+      "sha256": "1662fae9b5314d11cf51284e2dcd1f006a354f7343f08712a730fcff9a359801",
+      "crc32": "a62ce06a",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198494271,
+        198494384
+      ],
+      "compressedDataRange": [
+        198494384,
+        198495019
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1079
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198554800,
+        198555435
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/npm/progress/LICENSE",
+      "bytes": 1098,
+      "sha256": "d7d2a7786de7c7cfd96f920c6f12927d74e1d2a861ca4498bf465c3bc3f4c21c",
+      "crc32": "29c7bb96",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198495043,
+        198495159
+      ],
+      "compressedDataRange": [
+        198495159,
+        198495813
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1098
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198555575,
+        198556229
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/npm/require-from-string/license",
+      "bytes": 1128,
+      "sha256": "6ee0feb1f6ef996ff5a68600f8cf98909cf412d39ef3cdceaefd87d636fa1b7f",
+      "crc32": "b445bdb2",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198495837,
+        198495964
+      ],
+      "compressedDataRange": [
+        198495964,
+        198496630
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1128
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198556380,
+        198557046
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/npm/semver/LICENSE",
+      "bytes": 765,
+      "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
+      "crc32": "5747618f",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198496654,
+        198496768
+      ],
+      "compressedDataRange": [
+        198496768,
+        198497240
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        765
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198557184,
+        198557656
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/npm/sumchecker/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "crc32": "86e2b4b4",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198497264,
+        198497382
+      ],
+      "compressedDataRange": [
+        198497382,
+        198501331
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        11358
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198557798,
+        198561747
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/npm/typescript/LICENSE",
+      "bytes": 9197,
+      "sha256": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47",
+      "crc32": "513a07e0",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198501355,
+        198501473
+      ],
+      "compressedDataRange": [
+        198501473,
+        198504787
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        9197
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198561889,
+        198565203
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/npm/typescript/NOTICE.txt",
+      "bytes": 48860,
+      "sha256": "f5c708b59114507b8b27b48181b6883d106bbca0c1634bbee45b5e344237b66b",
+      "crc32": "aa277fd2",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198504811,
+        198504932
+      ],
+      "compressedDataRange": [
+        198504932,
+        198518137
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        48860
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198565348,
+        198578553
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/npm/undici-types/LICENSE",
+      "bytes": 1090,
+      "sha256": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27",
+      "crc32": "66f94cba",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198518161,
+        198518281
+      ],
+      "compressedDataRange": [
+        198518281,
+        198518917
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1090
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198578697,
+        198579333
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/Belka-Avatar-Cam-MIT.txt",
+      "bytes": 1066,
+      "sha256": "6d68fcb159c647e32920d1aea7a261f05d93a60a33ce1e98abda56b8666dcace",
+      "crc32": "f5f7d61a",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198518941,
+        198519061
+      ],
+      "compressedDataRange": [
+        198519061,
+        198519690
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1066
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198579477,
+        198580106
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/npm/undici/LICENSE",
+      "bytes": 1090,
+      "sha256": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27",
+      "crc32": "66f94cba",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198519714,
+        198519828
+      ],
+      "compressedDataRange": [
+        198519828,
+        198520464
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1090
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198580244,
+        198580880
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/START-HERE.txt",
+      "bytes": 1766,
+      "sha256": "533a5006748d71a8cf1470347bc31f01a27c276add16c1c152b50148b73193eb",
+      "crc32": "1e8821f4",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198520488,
+        198520579
+      ],
+      "compressedDataRange": [
+        198520579,
+        198521708
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1766
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198580995,
+        198582124
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/BOOTSTRAP-PACKAGE-INPUTS.json",
+      "bytes": 15197,
+      "sha256": "54282e16aa3d3bf5de48f8f10c4ee990da60b9211044311c98ccaa0b86a5d15b",
+      "crc32": "3b09aa3f",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        198521732,
+        198521848
+      ],
+      "compressedDataRange": [
+        198521848,
+        198526540
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        15197
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        198582264,
+        198586956
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    }
+  ]
+}

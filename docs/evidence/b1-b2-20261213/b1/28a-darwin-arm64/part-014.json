@@ -1,0 +1,3143 @@
+{
+  "schemaVersion": 1,
+  "kind": "B1_ORDERED_LIST_SHARD",
+  "jsonPointer": "/correspondingSourceTars/1/members",
+  "firstIndex": 0,
+  "count": 146,
+  "rows": [
+    {
+      "relativePath": ".clang-format",
+      "type": "file",
+      "bytes": 178,
+      "headerRange": [
+        0,
+        1536
+      ],
+      "dataRange": [
+        1536,
+        1714
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "4dd87c2e320364937fd3b26abc2d6c40df30101521d1afb123694c0012eade9b",
+      "sha256": "abb573fcfbf58a704dbcbe5cd95b6b13c7a8df73de54299ce1f6dc4fcd0ee4b6",
+      "crc32": "409ffd1b",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": ".gitignore",
+      "type": "file",
+      "bytes": 436,
+      "headerRange": [
+        2048,
+        3584
+      ],
+      "dataRange": [
+        3584,
+        4020
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "4dd87c2e320364937fd3b26abc2d6c40df30101521d1afb123694c0012eade9b",
+      "sha256": "398b9551aebffe2399f28debb81dc80afe40ba6da34d0d48929c0b9121c802d0",
+      "crc32": "69b945a8",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": ".gn",
+      "type": "file",
+      "bytes": 1505,
+      "headerRange": [
+        4096,
+        5632
+      ],
+      "dataRange": [
+        5632,
+        7137
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "b14202d26ceaf7ee085eeabb4ef8bc5dfbb354311bab422153790d9bb76b7111",
+      "sha256": "f7f82a8871adc5ec361c7a5b42b87e41e33c571c12c0da4b028b11269a14b0fa",
+      "crc32": "8992abbe",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": ".vpython",
+      "type": "file",
+      "bytes": 1870,
+      "headerRange": [
+        7168,
+        8704
+      ],
+      "dataRange": [
+        8704,
+        10574
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "b14202d26ceaf7ee085eeabb4ef8bc5dfbb354311bab422153790d9bb76b7111",
+      "sha256": "938135f028513e80afad94b0e2352d03074556bf152fb79380b2ed34e248688d",
+      "crc32": "cc0fc6fe",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "AUTHORS",
+      "type": "file",
+      "bytes": 98,
+      "headerRange": [
+        10752,
+        12288
+      ],
+      "dataRange": [
+        12288,
+        12386
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "d0859a1919a5145f7198728c4d7c41a1d3d9e6958c787c1606a284507e082edf",
+      "sha256": "1e8751834a0341c39c75a06021fdad56aa614fc6cd7cf0a7f8a18921689c9e2c",
+      "crc32": "4534578d",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "Android.bp",
+      "type": "file",
+      "bytes": 3587,
+      "headerRange": [
+        12800,
+        14336
+      ],
+      "dataRange": [
+        14336,
+        17923
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "d0859a1919a5145f7198728c4d7c41a1d3d9e6958c787c1606a284507e082edf",
+      "sha256": "04231a11a45ef968ffa1971479fc7f26d003416c706d73b016c3d9f63cda38cb",
+      "crc32": "c89d5a17",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "Android.mk",
+      "type": "file",
+      "bytes": 3262,
+      "headerRange": [
+        18432,
+        19968
+      ],
+      "dataRange": [
+        19968,
+        23230
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "499047b1a9937724f7875b922df9eade6e54fb7565dc474048b5d85dfdd08606",
+      "sha256": "b04bf57d455ef2df0a43b0f7c4297165fcebee48c4a8639fe9631169136236fe",
+      "crc32": "61376a05",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "BUILD.gn",
+      "type": "file",
+      "bytes": 10314,
+      "headerRange": [
+        23552,
+        25088
+      ],
+      "dataRange": [
+        25088,
+        35402
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "499047b1a9937724f7875b922df9eade6e54fb7565dc474048b5d85dfdd08606",
+      "sha256": "232d6f3001eae1505dd79aa5d678af8410ff03e437c3d3187b592fddd8300b80",
+      "crc32": "be533cbe",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "CM_linux_packages.cmake",
+      "type": "file",
+      "bytes": 2613,
+      "headerRange": [
+        35840,
+        37376
+      ],
+      "dataRange": [
+        37376,
+        39989
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "2d86871972b41048e2d8ee8cbb649cfe998bc8147af4747649fb5b1400ca8f50",
+      "sha256": "80df4d3bc35ff1998f21115b55e8e9cf3bd5fec41189daa57d68735a7ad944f2",
+      "crc32": "4f4cfd94",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "CMakeLists.txt",
+      "type": "file",
+      "bytes": 3061,
+      "headerRange": [
+        40448,
+        41984
+      ],
+      "dataRange": [
+        41984,
+        45045
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "c68a531312571b6350ac9677d5dc144cca777912bf9d37bff58969932ac12560",
+      "sha256": "59424649330521637ae46b249ca06c055a67419b7c4296a23d006704611bbf46",
+      "crc32": "9caee6ae",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "DEPS",
+      "type": "file",
+      "bytes": 101711,
+      "headerRange": [
+        45056,
+        46592
+      ],
+      "dataRange": [
+        46592,
+        148303
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "1747e5bfc3b7da69fd73f14657fac4891c272b76efdef58cbf4cb72ccd4202a6",
+      "sha256": "7acbcc73b572dade59296728d845ab89461339af80f6c3057233061a7be55734",
+      "crc32": "65dde61f",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "DIR_METADATA",
+      "type": "file",
+      "bytes": 52,
+      "headerRange": [
+        148480,
+        150016
+      ],
+      "dataRange": [
+        150016,
+        150068
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "53ccc73d25c4e60e4e1d9f3e3e46b11b175731dbd8dd1154a404821ec7450492",
+      "sha256": "e01d5c304e1832c6b4fd426d431cf362bc179eae2c8782830f97defd1975997f",
+      "crc32": "c24fe6d2",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "LICENSE",
+      "type": "file",
+      "bytes": 1506,
+      "headerRange": [
+        150528,
+        152064
+      ],
+      "dataRange": [
+        152064,
+        153570
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "53ccc73d25c4e60e4e1d9f3e3e46b11b175731dbd8dd1154a404821ec7450492",
+      "sha256": "2b2cc1180c7e6988328ad2033b04b80117419db9c4c584918bbb3cfec7e9364f",
+      "crc32": "2cb0c759",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "OWNERS",
+      "type": "file",
+      "bytes": 221,
+      "headerRange": [
+        153600,
+        155136
+      ],
+      "dataRange": [
+        155136,
+        155357
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "4ac5b8778cacb0807e03cc96b10033f0ee1f57270ce43c7071fc5f15a4fb93fa",
+      "sha256": "a25b210ef5f5611f7395bfff8418c7ad1064c587a5d14e345a12cdfddf9fed59",
+      "crc32": "dba53058",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "PATENTS",
+      "type": "file",
+      "bytes": 1387,
+      "headerRange": [
+        155648,
+        157184
+      ],
+      "dataRange": [
+        157184,
+        158571
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "4ac5b8778cacb0807e03cc96b10033f0ee1f57270ce43c7071fc5f15a4fb93fa",
+      "sha256": "4da84211f947c6f9f7dd8fbce513e1522e01833407ae732b8c9a2bbb75fed495",
+      "crc32": "4b4f8087",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "PRESUBMIT.py",
+      "type": "file",
+      "bytes": 2638,
+      "headerRange": [
+        158720,
+        160256
+      ],
+      "dataRange": [
+        160256,
+        162894
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "4ac5b8778cacb0807e03cc96b10033f0ee1f57270ce43c7071fc5f15a4fb93fa",
+      "sha256": "7144c376b788c9b45522f5d54f02c237479763c999d5b11d6e5c02acd7131049",
+      "crc32": "cbf51bdb",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "README.chromium",
+      "type": "file",
+      "bytes": 203,
+      "headerRange": [
+        163328,
+        164864
+      ],
+      "dataRange": [
+        164864,
+        165067
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "4ac5b8778cacb0807e03cc96b10033f0ee1f57270ce43c7071fc5f15a4fb93fa",
+      "sha256": "7d4f00b39a08c60407ab5003a1b8dcf651c4663bc32f5358d823801e54e25bed",
+      "crc32": "703afeac",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "README.md",
+      "type": "file",
+      "bytes": 663,
+      "headerRange": [
+        165376,
+        166912
+      ],
+      "dataRange": [
+        166912,
+        167575
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "e2b4086df3c67a8c50efd325b9059c00e307ce7309a1775397a10d5db7cac467",
+      "sha256": "56fce8bcb1b82b244a3a69c562068508a4592f47554509ea4638b19d948701bc",
+      "crc32": "631ad7ef",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "build_overrides",
+      "type": "directory",
+      "bytes": 0,
+      "headerRange": [
+        167936,
+        169472
+      ],
+      "dataRange": [
+        169472,
+        169472
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o755",
+      "metadataSha256": "fe0663222fa19427ed544d499f4a6dbefdccf8ce0723224b64edd79f04ccb109"
+    },
+    {
+      "relativePath": "build_overrides/build.gni",
+      "type": "file",
+      "bytes": 2256,
+      "headerRange": [
+        169472,
+        171008
+      ],
+      "dataRange": [
+        171008,
+        173264
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "70043c03adabb8633b64bdfbc21ba514f7b9f32b95daf366a2fbccd5ebfae209",
+      "sha256": "e119297ebeb11f69e0101414c5288a94002dd1c6258f5b2a797f02cd80a5e644",
+      "crc32": "c5cf94fb",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "build_overrides/gtest.gni",
+      "type": "file",
+      "bytes": 794,
+      "headerRange": [
+        173568,
+        175104
+      ],
+      "dataRange": [
+        175104,
+        175898
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "70043c03adabb8633b64bdfbc21ba514f7b9f32b95daf366a2fbccd5ebfae209",
+      "sha256": "78eae789f824735b6a93d0f73392d61c16c3f82e241bea893c542c9e5b6416e1",
+      "crc32": "60c93672",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "cleanup_links.py",
+      "type": "file",
+      "bytes": 3931,
+      "headerRange": [
+        176128,
+        177664
+      ],
+      "dataRange": [
+        177664,
+        181595
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o755",
+      "metadataSha256": "ff4a861e5761faa96e4bf6a3d5ae10653f489beefc0a7a94239bffc9aa6fa574",
+      "sha256": "ea1a1d5002f29dd28cbad2a7f3e91363c8c613113e8a7ff7f99317ef15d6987d",
+      "crc32": "ce9bab5c",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "codereview.settings",
+      "type": "file",
+      "bytes": 229,
+      "headerRange": [
+        181760,
+        183296
+      ],
+      "dataRange": [
+        183296,
+        183525
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "321d7b4b20608eeda7ff0a4f3598b167e14dc90f3d59e334a1c0b5e7165b6a5f",
+      "sha256": "2e31f7885fa47521e2dd851d2151078e443f2d1190ca5aa02493202de78f0e37",
+      "crc32": "5993e9c7",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "docs",
+      "type": "directory",
+      "bytes": 0,
+      "headerRange": [
+        183808,
+        185344
+      ],
+      "dataRange": [
+        185344,
+        185344
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o755",
+      "metadataSha256": "025a362d1f904ad1d65a60704f18dbc141c539335904ae2eb66e7bc2c27e619d"
+    },
+    {
+      "relativePath": "docs/deprecated_builds.md",
+      "type": "file",
+      "bytes": 13089,
+      "headerRange": [
+        185344,
+        186880
+      ],
+      "dataRange": [
+        186880,
+        199969
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "321d7b4b20608eeda7ff0a4f3598b167e14dc90f3d59e334a1c0b5e7165b6a5f",
+      "sha256": "933cab58e21259122d78ab848c3b1aaa66ce0ee8c5f1c369134c7db3e6d96c46",
+      "crc32": "f246f19e",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "docs/environment_variables.md",
+      "type": "file",
+      "bytes": 1410,
+      "headerRange": [
+        200192,
+        201728
+      ],
+      "dataRange": [
+        201728,
+        203138
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "21de4ba8227179c03dfb9767f6165639a6f56f5f8ea6daa6171892c5dfe20ede",
+      "sha256": "b092bc2c584b7f180f81fd74d902b065d8940458b5c2141386978f32d55eedd8",
+      "crc32": "8044de73",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "docs/filtering.md",
+      "type": "file",
+      "bytes": 10361,
+      "headerRange": [
+        203264,
+        204800
+      ],
+      "dataRange": [
+        204800,
+        215161
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "3ffa0683ba1842ccf052299fd996c87652f75d526d8df2a48687700adaa711f8",
+      "sha256": "e283adbb15d3563c890fc9c3d65d256801ba7750044871ae22a52669015c089e",
+      "crc32": "f6e37cf4",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "docs/formats.md",
+      "type": "file",
+      "bytes": 9050,
+      "headerRange": [
+        215552,
+        217088
+      ],
+      "dataRange": [
+        217088,
+        226138
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "3ffa0683ba1842ccf052299fd996c87652f75d526d8df2a48687700adaa711f8",
+      "sha256": "9d2129a4987f0f76c45d429dbecd076d9855cdd2e5384bf32045aa562d23536c",
+      "crc32": "59054834",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "docs/getting_started.md",
+      "type": "file",
+      "bytes": 9261,
+      "headerRange": [
+        226304,
+        227840
+      ],
+      "dataRange": [
+        227840,
+        237101
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "4acc83d54077cd8e20e828d3dc8dee8c99249cb0f378bc91c1bcb2a5800bc37c",
+      "sha256": "e49d6d54e224b93d4430d3f7041f1f1030ba8f92e77840288627678f951a3f44",
+      "crc32": "6c7240cd",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "docs/rotation.md",
+      "type": "file",
+      "bytes": 4909,
+      "headerRange": [
+        237568,
+        239104
+      ],
+      "dataRange": [
+        239104,
+        244013
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "0930d28dc7582ea7a6a2f6876f6916e078ab5d84be427c82fc59fb7ddc7d8f87",
+      "sha256": "65bcd3c97435b1e2258b9b8a2a5e6cf630097410a6f043648064519f277a9671",
+      "crc32": "19556899",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "download_vs_toolchain.py",
+      "type": "file",
+      "bytes": 982,
+      "headerRange": [
+        244224,
+        245760
+      ],
+      "dataRange": [
+        245760,
+        246742
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "0930d28dc7582ea7a6a2f6876f6916e078ab5d84be427c82fc59fb7ddc7d8f87",
+      "sha256": "f8ba2a5b7f20e77c0f753dc00ea438aeb7cc243daebef8b6483d880aba455833",
+      "crc32": "9af1c5e5",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "include",
+      "type": "directory",
+      "bytes": 0,
+      "headerRange": [
+        246784,
+        248320
+      ],
+      "dataRange": [
+        248320,
+        248320
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o755",
+      "metadataSha256": "4147e3adf3f6f46432a2b8089b1f699fa3e12b0684329240191d721bf21fbdfd"
+    },
+    {
+      "relativePath": "include/libyuv.h",
+      "type": "file",
+      "bytes": 1042,
+      "headerRange": [
+        248320,
+        249856
+      ],
+      "dataRange": [
+        249856,
+        250898
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "d02bb39d716a25cc47254f32f8c117ec5e2f82f74b89b04dc3d4340a5060aab1",
+      "sha256": "7c203717f4d26f9bbd125f15e01b389f59c20b7b4210f5fb6aff0af4b8ed1c36",
+      "crc32": "0042a958",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "include/libyuv",
+      "type": "directory",
+      "bytes": 0,
+      "headerRange": [
+        251392,
+        252928
+      ],
+      "dataRange": [
+        252928,
+        252928
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o755",
+      "metadataSha256": "db6375a67f09e4d9821e807a724bb95575e0336143ca4d908da43ad9a4c197e2"
+    },
+    {
+      "relativePath": "include/libyuv/basic_types.h",
+      "type": "file",
+      "bytes": 2158,
+      "headerRange": [
+        252928,
+        254464
+      ],
+      "dataRange": [
+        254464,
+        256622
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "5b197d023c372f6cb83a12e68d2bb3104327be3c676d6b1fc0932134173a3426",
+      "sha256": "7998d6fca7a3dcec5af765853e51019c8cd352ae4181a5f386c7a290d52f6681",
+      "crc32": "b13ea800",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "include/libyuv/compare.h",
+      "type": "file",
+      "bytes": 3407,
+      "headerRange": [
+        257024,
+        258560
+      ],
+      "dataRange": [
+        258560,
+        261967
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "5b197d023c372f6cb83a12e68d2bb3104327be3c676d6b1fc0932134173a3426",
+      "sha256": "30bb64438486a3f4e65e3fa68802affb48c44a1fd9cb338475ea55433e30d6ae",
+      "crc32": "2d1b2386",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "include/libyuv/compare_row.h",
+      "type": "file",
+      "bytes": 5134,
+      "headerRange": [
+        262144,
+        263680
+      ],
+      "dataRange": [
+        263680,
+        268814
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "bf644992570ded2a28de21dd058ab521dda907d76eea8438a1bfcc7bd2816651",
+      "sha256": "a0dd43a8c6def3204a17debea27a97421581a58448502879532c08e6d32f79d4",
+      "crc32": "cd853544",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "include/libyuv/convert.h",
+      "type": "file",
+      "bytes": 25185,
+      "headerRange": [
+        269312,
+        270848
+      ],
+      "dataRange": [
+        270848,
+        296033
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "90c5e5fc7fd31f2713d924416b4ac5693961b3e98b23501d58c0b95892e55787",
+      "sha256": "a00092e0081b48bfe0e8a01b8898b740bf11dd67987181dc681f0ea73e4fc680",
+      "crc32": "c39a1621",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "include/libyuv/convert_argb.h",
+      "type": "file",
+      "bytes": 62528,
+      "headerRange": [
+        296448,
+        297984
+      ],
+      "dataRange": [
+        297984,
+        360512
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "90c5e5fc7fd31f2713d924416b4ac5693961b3e98b23501d58c0b95892e55787",
+      "sha256": "e43f8f2c4af18da1a916701e6a9026efb83a3fdc300c3d9ee8c391943745ef53",
+      "crc32": "70c0f2fa",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "include/libyuv/convert_from.h",
+      "type": "file",
+      "bytes": 6007,
+      "headerRange": [
+        360960,
+        362496
+      ],
+      "dataRange": [
+        362496,
+        368503
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "8933004eb30ad13b6a7e2030a2661b6feacc990ab2ce30c08523166adfeded8c",
+      "sha256": "fb0ada27ec0fc3336313c6669e07354721c414bfefb5cfc3b372340e2ce26a9d",
+      "crc32": "9a3f1108",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "include/libyuv/convert_from_argb.h",
+      "type": "file",
+      "bytes": 8651,
+      "headerRange": [
+        368640,
+        370176
+      ],
+      "dataRange": [
+        370176,
+        378827
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "8933004eb30ad13b6a7e2030a2661b6feacc990ab2ce30c08523166adfeded8c",
+      "sha256": "5152a0b5c0b3bcb8b708bb0f8d00862c0c5f15f9deb74fc5d670c8c118a7e1ad",
+      "crc32": "1dab1284",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "include/libyuv/cpu_id.h",
+      "type": "file",
+      "bytes": 4293,
+      "headerRange": [
+        378880,
+        380416
+      ],
+      "dataRange": [
+        380416,
+        384709
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "bdf074f6ecee5c9473f710f271348f1b52da45d6f3aa9ad321865bfbd965b698",
+      "sha256": "c0b589246eab1ce81cd7b5bbf532f03279114690fb3deb6f859c9516cd16cca7",
+      "crc32": "c3486756",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "include/libyuv/macros_msa.h",
+      "type": "file",
+      "bytes": 10795,
+      "headerRange": [
+        385024,
+        386560
+      ],
+      "dataRange": [
+        386560,
+        397355
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "bdf074f6ecee5c9473f710f271348f1b52da45d6f3aa9ad321865bfbd965b698",
+      "sha256": "53aa0be12efc71985f8910658b42c0d76904ee0a6c478b41b94f1429f9b8e08d",
+      "crc32": "71b860e4",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "include/libyuv/mjpeg_decoder.h",
+      "type": "file",
+      "bytes": 5955,
+      "headerRange": [
+        397824,
+        399360
+      ],
+      "dataRange": [
+        399360,
+        405315
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "19e336cd9748bfddb0f350a8bab1a78a1b4f5195159ae8bd44206ca70bef7f77",
+      "sha256": "0d6696bd5b383c56b7237c550260de500bdeeaa19b29f060325c1d618aa267b2",
+      "crc32": "5427c336",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "include/libyuv/planar_functions.h",
+      "type": "file",
+      "bytes": 31443,
+      "headerRange": [
+        405504,
+        407040
+      ],
+      "dataRange": [
+        407040,
+        438483
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "566ee41f29483e4d5f8a80f6a54211acf524e4ca9d8f07b1755817583d6f65a6",
+      "sha256": "682ae76caa924b7301fa74f946da707a5e1e89b4f4c8e2766bb7c314afecb6da",
+      "crc32": "f1284b1c",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "include/libyuv/rotate.h",
+      "type": "file",
+      "bytes": 5280,
+      "headerRange": [
+        438784,
+        440320
+      ],
+      "dataRange": [
+        440320,
+        445600
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "9937b989708f0194bd98fcfc12a679581ee4d70c0e3bb5b2b07b6292f28a6b50",
+      "sha256": "1650cb672d098c2de462fcf794fb48e59e63a458ec349e179e5064db8cc11df3",
+      "crc32": "433c00b3",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "include/libyuv/rotate_argb.h",
+      "type": "file",
+      "bytes": 1015,
+      "headerRange": [
+        445952,
+        447488
+      ],
+      "dataRange": [
+        447488,
+        448503
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "9fab4bc61e8465d8d9361191238d86d460368d0c13841501058011d1ce64e49b",
+      "sha256": "f9de2116782f8f4730771ac4d27bd6d55bf1440d2b381ef6b283356e20bd9e55",
+      "crc32": "dcd2a26c",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "include/libyuv/rotate_row.h",
+      "type": "file",
+      "bytes": 8105,
+      "headerRange": [
+        448512,
+        450048
+      ],
+      "dataRange": [
+        450048,
+        458153
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "9fab4bc61e8465d8d9361191238d86d460368d0c13841501058011d1ce64e49b",
+      "sha256": "324c994a518b7c69e5403033a9c4f3de226fb641f85989b0169bb0bbd4dcbeb8",
+      "crc32": "0b75790b",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "include/libyuv/row.h",
+      "type": "file",
+      "bytes": 224015,
+      "headerRange": [
+        458240,
+        459776
+      ],
+      "dataRange": [
+        459776,
+        683791
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "9fab4bc61e8465d8d9361191238d86d460368d0c13841501058011d1ce64e49b",
+      "sha256": "04d2131dcf49e86727d602d73a74289d1f8e3dac681919d755bb7a325c04944e",
+      "crc32": "e9c8447d",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "include/libyuv/scale.h",
+      "type": "file",
+      "bytes": 8190,
+      "headerRange": [
+        684032,
+        685568
+      ],
+      "dataRange": [
+        685568,
+        693758
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "a9df4c4073168d1b14f30ff6a8520f39abaa4776fd850e1a20f65ad0cb45f5f3",
+      "sha256": "8ff7d20701a338a8a04d5ef3f6024d447869a8e14009da63431eebf8a5904381",
+      "crc32": "0fb0175d",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "include/libyuv/scale_argb.h",
+      "type": "file",
+      "bytes": 2444,
+      "headerRange": [
+        693760,
+        695296
+      ],
+      "dataRange": [
+        695296,
+        697740
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "a9df4c4073168d1b14f30ff6a8520f39abaa4776fd850e1a20f65ad0cb45f5f3",
+      "sha256": "dcdcfc5e6de4dd46ee8b66e2299be49b4e58e9f3e612e33ff46ae20370f5daf8",
+      "crc32": "280b7574",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "include/libyuv/scale_row.h",
+      "type": "file",
+      "bytes": 79941,
+      "headerRange": [
+        697856,
+        699392
+      ],
+      "dataRange": [
+        699392,
+        779333
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "f2f3e71da23008ea1f701fbf89d1938504094d03c76d56be46f6e4f004a1ef90",
+      "sha256": "dc4271c7d877f3c4fbd1883c01bf2bf925c5793143533bc133f80b4159cbb97f",
+      "crc32": "9fe478a8",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "include/libyuv/scale_uv.h",
+      "type": "file",
+      "bytes": 1424,
+      "headerRange": [
+        779776,
+        781312
+      ],
+      "dataRange": [
+        781312,
+        782736
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "74c539634c65e797ba04e363d107023822676767e31c65e39ba3b2e1ab30ba31",
+      "sha256": "f08d7d35029a47a280c1ba88eaba95aeb010bcd2be63786a9ac0b6b62f249d73",
+      "crc32": "eabcc99a",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "include/libyuv/version.h",
+      "type": "file",
+      "bytes": 544,
+      "headerRange": [
+        782848,
+        784384
+      ],
+      "dataRange": [
+        784384,
+        784928
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "c9bee7e54eb05e5ab02efe6332845306450402d7b6453525a498e394b9d0dcd2",
+      "sha256": "b77c27826f25e8c99b5c6a722fc9257513793c9926e0ca5b9a0c9ee0d89c86cb",
+      "crc32": "e28b7a70",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "include/libyuv/video_common.h",
+      "type": "file",
+      "bytes": 8628,
+      "headerRange": [
+        785408,
+        786944
+      ],
+      "dataRange": [
+        786944,
+        795572
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "c9bee7e54eb05e5ab02efe6332845306450402d7b6453525a498e394b9d0dcd2",
+      "sha256": "3caa19a5a56ff2a25aaecebc7b133f9ce0a8aaf6750fb1ee29859891c1bd1fa6",
+      "crc32": "53a93186",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "libyuv.gni",
+      "type": "file",
+      "bytes": 908,
+      "headerRange": [
+        795648,
+        797184
+      ],
+      "dataRange": [
+        797184,
+        798092
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "03ca82cfe77ada05840ea2368677cf6f054b488a1af366560034ede7466dca31",
+      "sha256": "946637ba31af258727b11422e227f387f979e2a4256c3fc5272c97fa68546035",
+      "crc32": "f71f4ae8",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "linux.mk",
+      "type": "file",
+      "bytes": 2882,
+      "headerRange": [
+        798208,
+        799744
+      ],
+      "dataRange": [
+        799744,
+        802626
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "03ca82cfe77ada05840ea2368677cf6f054b488a1af366560034ede7466dca31",
+      "sha256": "182ec1b2829eaf1baf560d558ba5ec6cef75b595c05727ad10e2dd2988bf5a00",
+      "crc32": "bfb68ff6",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "public.mk",
+      "type": "file",
+      "bytes": 315,
+      "headerRange": [
+        802816,
+        804352
+      ],
+      "dataRange": [
+        804352,
+        804667
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "3e66c436151fce97a43512d3c5be442a72c0026a43adbf950e5485c04e8c9a19",
+      "sha256": "132bc026a2f71365dbdafe2f91a7f3946e76865c45a4478bec2047fde52a4804",
+      "crc32": "6a6acf36",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "pylintrc",
+      "type": "file",
+      "bytes": 704,
+      "headerRange": [
+        804864,
+        806400
+      ],
+      "dataRange": [
+        806400,
+        807104
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "3e66c436151fce97a43512d3c5be442a72c0026a43adbf950e5485c04e8c9a19",
+      "sha256": "7dea3491c4771dcdafa7625b8843690bac398637965365cb233e3252e1a1f7e0",
+      "crc32": "b31d3b1f",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source",
+      "type": "directory",
+      "bytes": 0,
+      "headerRange": [
+        807424,
+        808960
+      ],
+      "dataRange": [
+        808960,
+        808960
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o755",
+      "metadataSha256": "c677110ea514f4617dbd5d10a0d36e4a99feeaa08d5df2c17eb64930d093fa88"
+    },
+    {
+      "relativePath": "source/compare.cc",
+      "type": "file",
+      "bytes": 12977,
+      "headerRange": [
+        808960,
+        810496
+      ],
+      "dataRange": [
+        810496,
+        823473
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "2fe3d3110b6ab4b31c0f4b4b415fed2e502fc11c627cb607603444d472cf2799",
+      "sha256": "52dd14e088351f23db533340d553217601f87f7a44dbe070a3eb8cc20daf5ff4",
+      "crc32": "80ae1ea0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/compare_common.cc",
+      "type": "file",
+      "bytes": 2457,
+      "headerRange": [
+        823808,
+        825344
+      ],
+      "dataRange": [
+        825344,
+        827801
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "ec3a874e9ad4e7488babd274c405f97898e7adf5233f4c3434d76a7d929e9f23",
+      "sha256": "3131317b68062716e05cb94240566e8bd0a0b2a500c5099e046b294752a373bc",
+      "crc32": "ed8456a3",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/compare_gcc.cc",
+      "type": "file",
+      "bytes": 14262,
+      "headerRange": [
+        827904,
+        829440
+      ],
+      "dataRange": [
+        829440,
+        843702
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "ec3a874e9ad4e7488babd274c405f97898e7adf5233f4c3434d76a7d929e9f23",
+      "sha256": "4b00bfa5288a591bb2fd4bccec7d687f8b8a7fb6b31156803ab7f5a3987250a9",
+      "crc32": "badad489",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/compare_mmi.cc",
+      "type": "file",
+      "bytes": 5103,
+      "headerRange": [
+        843776,
+        845312
+      ],
+      "dataRange": [
+        845312,
+        850415
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "b75e800cf0e69543932552c95d6eb198fa6d2c6ffbdd959fe64745a42dccd007",
+      "sha256": "f7321ed22424152f3e11bff436926b9f42cc79e547c328d97490ed0c926f96f8",
+      "crc32": "18365fa5",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/compare_msa.cc",
+      "type": "file",
+      "bytes": 2972,
+      "headerRange": [
+        850432,
+        851968
+      ],
+      "dataRange": [
+        851968,
+        854940
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "8c0b8f9b461ab0762f25ed65d118c72266c306d9975bf281f42d3ced953372aa",
+      "sha256": "e7c351a81667e8743ba58900de02bff6494754078229ca046c52dc9d19e3a9f0",
+      "crc32": "b5373b62",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/compare_neon.cc",
+      "type": "file",
+      "bytes": 3522,
+      "headerRange": [
+        855040,
+        856576
+      ],
+      "dataRange": [
+        856576,
+        860098
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "8c0b8f9b461ab0762f25ed65d118c72266c306d9975bf281f42d3ced953372aa",
+      "sha256": "534f6f47743ac6c9a375a00e854d741765ed15e4525ca6df893ea3e351320705",
+      "crc32": "34439853",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/compare_neon64.cc",
+      "type": "file",
+      "bytes": 3535,
+      "headerRange": [
+        860160,
+        861696
+      ],
+      "dataRange": [
+        861696,
+        865231
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "1f925e74d3efdfbe70b220ce5a0dd27e9b7e46cae0daf5f42d9264966e2fe6a1",
+      "sha256": "5f131397b120214b73d6f515cc2f9b75f274c3dc50384714575f1bb0d635c1be",
+      "crc32": "e8ceebe0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/compare_win.cc",
+      "type": "file",
+      "bytes": 6771,
+      "headerRange": [
+        865280,
+        866816
+      ],
+      "dataRange": [
+        866816,
+        873587
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "c4ec4020ef3763d42078ff928e53607f3242c254bd5d8586763cc320db77e806",
+      "sha256": "669d25526673cdc44539011c8d98c5aa6a13130063e994a7cb9dbc857323e0ae",
+      "crc32": "0c88b5c1",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/convert.cc",
+      "type": "file",
+      "bytes": 92830,
+      "headerRange": [
+        873984,
+        875520
+      ],
+      "dataRange": [
+        875520,
+        968350
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "fa3b5fc3ef44cdd3a44aaac84d17d95ec0af3519d2e66129cee4f322a7ea8088",
+      "sha256": "4704434bbbf1445a01075c528a24a98d287c0214cc18c907250e85839f9b57a9",
+      "crc32": "fe69a922",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/convert_argb.cc",
+      "type": "file",
+      "bytes": 162940,
+      "headerRange": [
+        968704,
+        970240
+      ],
+      "dataRange": [
+        970240,
+        1133180
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "bacb2770e0e8210c8cb42b710689f1070b5118a821055e0dae2032de65d95272",
+      "sha256": "975a7e677d3481c8d76095c50477b71d2bc1d70082fb7ef9ab1a7f60be966112",
+      "crc32": "f1cdfcca",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/convert_from.cc",
+      "type": "file",
+      "bytes": 27880,
+      "headerRange": [
+        1133568,
+        1135104
+      ],
+      "dataRange": [
+        1135104,
+        1162984
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "21d1dba04868c2463bbb841a229f69273265bde3cc45d4a2fa957785ad5a9b7d",
+      "sha256": "b82401ae04e1224bd7302ff609bc61d5f1c37d77127901b78dd4668a6ce2129d",
+      "crc32": "78694834",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/convert_from_argb.cc",
+      "type": "file",
+      "bytes": 60981,
+      "headerRange": [
+        1163264,
+        1164800
+      ],
+      "dataRange": [
+        1164800,
+        1225781
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "c1bfe9d81701da2af84d49095bc981062c1ab6f409ee3efe5b46b4236e8f92f6",
+      "sha256": "74b427fbca19e306646be44ebe66503c5acda339d5a32f05ac8151ca09d40636",
+      "crc32": "634d9f89",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/convert_jpeg.cc",
+      "type": "file",
+      "bytes": 23691,
+      "headerRange": [
+        1226240,
+        1227776
+      ],
+      "dataRange": [
+        1227776,
+        1251467
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "e0fbd9d7e0abf134e39153155f5781852ea9318cc57816202a69f4b027b8ada0",
+      "sha256": "6f672f3111a6d4a5f63aa94e99ed2eae334a3045c89684badfae81d0d18d7f45",
+      "crc32": "f175db59",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/convert_to_argb.cc",
+      "type": "file",
+      "bytes": 15269,
+      "headerRange": [
+        1251840,
+        1253376
+      ],
+      "dataRange": [
+        1253376,
+        1268645
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "e0fbd9d7e0abf134e39153155f5781852ea9318cc57816202a69f4b027b8ada0",
+      "sha256": "6a9a0b942b27f72be3adfc898241a7eb90c803df80f82ef1a4568b77d362ecb1",
+      "crc32": "5b4f478a",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/convert_to_i420.cc",
+      "type": "file",
+      "bytes": 11037,
+      "headerRange": [
+        1268736,
+        1270272
+      ],
+      "dataRange": [
+        1270272,
+        1281309
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "5419f50f14a7a2718f455f2eec334fb4ba8bfb75fd298e0f69d192161339ffed",
+      "sha256": "8938f4cf924a58fbdb85034ec54b58990eeddf7177c42e1a1f7e30b38b259ce1",
+      "crc32": "98afc547",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/cpu_id.cc",
+      "type": "file",
+      "bytes": 9315,
+      "headerRange": [
+        1281536,
+        1283072
+      ],
+      "dataRange": [
+        1283072,
+        1292387
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "1180052096e72d286045e5fd9d8ab26e7b631dc9029e7dc3eb43ded4a0ea1672",
+      "sha256": "a8436a3d2addaa5b5e2c94d37c4cf9de467e3f9e89f8709f69ff70329563ab86",
+      "crc32": "a0d3383e",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/mjpeg_decoder.cc",
+      "type": "file",
+      "bytes": 19226,
+      "headerRange": [
+        1292800,
+        1294336
+      ],
+      "dataRange": [
+        1294336,
+        1313562
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "014e7e65ccaecd648a8e4b4d58a30b97a404625189adeb0db2aee936cf8b0b2d",
+      "sha256": "5a0d663104df75ab13f4529f19495f4ffe30a3806cf085d10d815f31220a7b6e",
+      "crc32": "901ccad7",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/mjpeg_validate.cc",
+      "type": "file",
+      "bytes": 2300,
+      "headerRange": [
+        1313792,
+        1315328
+      ],
+      "dataRange": [
+        1315328,
+        1317628
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "946457d5de1c228672310c0cb9a57cfedf1f8a51901872e132b3471f97fb77fc",
+      "sha256": "b0931524633d7fc26434471a0ebb1f1925a4bde4b15ec0487bccad4ec292e578",
+      "crc32": "97d1c3e0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/planar_functions.cc",
+      "type": "file",
+      "bytes": 133150,
+      "headerRange": [
+        1317888,
+        1319424
+      ],
+      "dataRange": [
+        1319424,
+        1452574
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "946457d5de1c228672310c0cb9a57cfedf1f8a51901872e132b3471f97fb77fc",
+      "sha256": "4792434b690de920990d33f2905d0f7e81cb40e26e01001948a7327d86d9d6a2",
+      "crc32": "3c9ef353",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/rotate.cc",
+      "type": "file",
+      "bytes": 18853,
+      "headerRange": [
+        1453056,
+        1454592
+      ],
+      "dataRange": [
+        1454592,
+        1473445
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "9c62b773a92a589fe21d37f3b7e45bea4c8cb38f8208e89124c44b6498b9a7dc",
+      "sha256": "22b4f16388ba1f23d6a652d41b1a0492e53ab90ce077e84ba2342efc83467f0f",
+      "crc32": "8fa4d8f4",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/rotate_any.cc",
+      "type": "file",
+      "bytes": 3098,
+      "headerRange": [
+        1473536,
+        1475072
+      ],
+      "dataRange": [
+        1475072,
+        1478170
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "857aee2553800a7cc5062fcbe22390599e07654a49d2f7820fabb7a801780ca7",
+      "sha256": "03bf0e14e9bd79f95af038187f3ce1b3fb93f9e532235100fcb1f7189fabdc44",
+      "crc32": "651047ce",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/rotate_argb.cc",
+      "type": "file",
+      "bytes": 7859,
+      "headerRange": [
+        1478656,
+        1480192
+      ],
+      "dataRange": [
+        1480192,
+        1488051
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "857aee2553800a7cc5062fcbe22390599e07654a49d2f7820fabb7a801780ca7",
+      "sha256": "2300e83c01284e1b28fcd8d6862956b38fcc4d9b877b41aa474f51d181223249",
+      "crc32": "9c6b4a3c",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/rotate_common.cc",
+      "type": "file",
+      "bytes": 3078,
+      "headerRange": [
+        1488384,
+        1489920
+      ],
+      "dataRange": [
+        1489920,
+        1492998
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "cfaacb0980d7ae289f3a8f257c906ec1d088d76a7b52d4aaf4b8173978701c15",
+      "sha256": "5863a26442fa0d5f57696327e1d09c8bccdc0f3a3e2f046d7b31971c0a8c9849",
+      "crc32": "51806e22",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/rotate_gcc.cc",
+      "type": "file",
+      "bytes": 18074,
+      "headerRange": [
+        1493504,
+        1495040
+      ],
+      "dataRange": [
+        1495040,
+        1513114
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "3e98877b33365d4ec3e17e40578b6b4e2ca7e7780961beeddafbfd64accad17b",
+      "sha256": "364a225597a7f4ba45dfabe923b4087d69d99ae6b44b5952b5c061fcdc8792a3",
+      "crc32": "2350f422",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/rotate_mmi.cc",
+      "type": "file",
+      "bytes": 15384,
+      "headerRange": [
+        1513472,
+        1515008
+      ],
+      "dataRange": [
+        1515008,
+        1530392
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "3e98877b33365d4ec3e17e40578b6b4e2ca7e7780961beeddafbfd64accad17b",
+      "sha256": "61558b95a92be0df288f842e1719e05061a842015842cbe5f46b0b4a8f843858",
+      "crc32": "7c0e8d6e",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/rotate_msa.cc",
+      "type": "file",
+      "bytes": 9864,
+      "headerRange": [
+        1530880,
+        1532416
+      ],
+      "dataRange": [
+        1532416,
+        1542280
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "38949832f18ae5b1334129f04a027d274b786f3e7406d49d22a892f918362f51",
+      "sha256": "4d33e7380b5847799f3f052a5b0023ed26069f96339716b057b79194c2b276e7",
+      "crc32": "67efffd4",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/rotate_neon.cc",
+      "type": "file",
+      "bytes": 17472,
+      "headerRange": [
+        1542656,
+        1544192
+      ],
+      "dataRange": [
+        1544192,
+        1561664
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "e6268175c08a9cb8ab35976ffa635d5af87af34a2ab6941bf9f3449436efc59d",
+      "sha256": "616f1c721bc6df525e0e7798b8b7d83928f44159f4e722a9d46cfec9fe0a7887",
+      "crc32": "67083dac",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/rotate_neon64.cc",
+      "type": "file",
+      "bytes": 19554,
+      "headerRange": [
+        1562112,
+        1563648
+      ],
+      "dataRange": [
+        1563648,
+        1583202
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "98ba6757b4395222b7f749621312e975d1d42247d0c5350c1b6a2986487cc3d3",
+      "sha256": "c9bee0641a1ee514ec013715d9767b0bf0108e638b03ed9c5806ae7ae7b031f2",
+      "crc32": "c9f70a1c",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/rotate_win.cc",
+      "type": "file",
+      "bytes": 7722,
+      "headerRange": [
+        1583616,
+        1585152
+      ],
+      "dataRange": [
+        1585152,
+        1592874
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "7df9a29248f2f790bbd7f1abe4b56e0b4f59b37f6b48a4b633feccab7d05183d",
+      "sha256": "17c79e582b28704993502fcdcb663f4d61976df170cae24c69d987e8d1685341",
+      "crc32": "5adb871c",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/row_any.cc",
+      "type": "file",
+      "bytes": 76436,
+      "headerRange": [
+        1593344,
+        1594880
+      ],
+      "dataRange": [
+        1594880,
+        1671316
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "7df9a29248f2f790bbd7f1abe4b56e0b4f59b37f6b48a4b633feccab7d05183d",
+      "sha256": "3c3ba77bd372be6ce71f57b011b33618b8e7b7179c772f0267f796b4ac4ef4dc",
+      "crc32": "e841c9c7",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/row_common.cc",
+      "type": "file",
+      "bytes": 140344,
+      "headerRange": [
+        1671680,
+        1673216
+      ],
+      "dataRange": [
+        1673216,
+        1813560
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "7a70ae203eb143845e04f759ea63885d690a9c8500d4e24dbc260ac00d06ad5a",
+      "sha256": "cb9884d099cae2709b16eadf4f8cd11b7c1c72662ea1680521dfef272773fb4a",
+      "crc32": "165b979b",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/row_gcc.cc",
+      "type": "file",
+      "bytes": 378210,
+      "headerRange": [
+        1814016,
+        1815552
+      ],
+      "dataRange": [
+        1815552,
+        2193762
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "09ed70c40b48eaabeb6500f22e428070fe6f3d2876409d982b6ff749f0ba50a2",
+      "sha256": "cd8a662e54f792593259faa618b90270891f20d9972b195aa853b84f59fee921",
+      "crc32": "909dc75b",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/row_mmi.cc",
+      "type": "file",
+      "bytes": 478633,
+      "headerRange": [
+        2193920,
+        2195456
+      ],
+      "dataRange": [
+        2195456,
+        2674089
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "3e994c7e9d5f2bdc5ecf5d62c66f6e75cb055c381f06d15cfa1934db7f1a9f9b",
+      "sha256": "4764662a82c721cbe909f4486105fbafb5f440bdeba60a00f24c1ed566b80c5a",
+      "crc32": "1bd7e183",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/row_msa.cc",
+      "type": "file",
+      "bytes": 144988,
+      "headerRange": [
+        2674176,
+        2675712
+      ],
+      "dataRange": [
+        2675712,
+        2820700
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "5e758e7b59f82e6ece5e5b43656df0fa696aa8bc15cda6b998d00b030be875ac",
+      "sha256": "bbc2c33ccca2376f3199aefcae5f4d10ceeea531e0c5b48ff796a123dc416352",
+      "crc32": "33fee294",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/row_neon.cc",
+      "type": "file",
+      "bytes": 157542,
+      "headerRange": [
+        2821120,
+        2822656
+      ],
+      "dataRange": [
+        2822656,
+        2980198
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "dcc047b991952c3b3123fcc7a3e8275051758adc7ddf95ef1d918a61a0d7dbcb",
+      "sha256": "1607a9c0850e6586d5e5f62de610e447c0902a9c576b722aafc2404c69f3daf6",
+      "crc32": "c5144b8f",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/row_neon64.cc",
+      "type": "file",
+      "bytes": 171661,
+      "headerRange": [
+        2980352,
+        2981888
+      ],
+      "dataRange": [
+        2981888,
+        3153549
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "effd47c1e3b63a508ed31a28fe34b59ce0cb0519e1fd6c1e39be49de9e82357b",
+      "sha256": "7802a01325ace92d26c94a00db0a9f0df936b2fb18f8635c93f66145878bb22d",
+      "crc32": "83026cb8",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/row_win.cc",
+      "type": "file",
+      "bytes": 213014,
+      "headerRange": [
+        3153920,
+        3155456
+      ],
+      "dataRange": [
+        3155456,
+        3368470
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "892931354450f579703ab3f9fc8476a2752fcf51d82d7979db5f543d16d0938a",
+      "sha256": "0bdd77361ea71bc7041f7a6df040ae7f1eab242fc9a1b7fa6618298eaa9e6ebf",
+      "crc32": "6a23c2a3",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/scale.cc",
+      "type": "file",
+      "bytes": 80224,
+      "headerRange": [
+        3368960,
+        3370496
+      ],
+      "dataRange": [
+        3370496,
+        3450720
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "26d0050cd4732ea23b79bef4ae800287d0c0f866fc728a8600077b4ec5c1f5bc",
+      "sha256": "2f132cb42bd7a6bc0d4d059992f97bcd9a3427e5958326fdbb3323109a81ddf6",
+      "crc32": "2a9387f7",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/scale_any.cc",
+      "type": "file",
+      "bytes": 31167,
+      "headerRange": [
+        3450880,
+        3452416
+      ],
+      "dataRange": [
+        3452416,
+        3483583
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "476c6edd60ed59310d3d12027e9c138502ed40ae0fad6725c1ac718a1885c21f",
+      "sha256": "1d9d96e84af0a02b2fa3bcdf3e24ea523b241937e0898f26ae2dd6c8aa010cdc",
+      "crc32": "dd6edaa0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/scale_argb.cc",
+      "type": "file",
+      "bytes": 36651,
+      "headerRange": [
+        3483648,
+        3485184
+      ],
+      "dataRange": [
+        3485184,
+        3521835
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "b102c5b394407e8b28d1fab951812dfc59f4095ea28376824b18aad7fe69aaed",
+      "sha256": "d2f3d13f419920054284e1e8936e737c717d168d6e33253236f225adcb8c3f2c",
+      "crc32": "62e7d43c",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/scale_common.cc",
+      "type": "file",
+      "bytes": 54424,
+      "headerRange": [
+        3522048,
+        3523584
+      ],
+      "dataRange": [
+        3523584,
+        3578008
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "313c93b957b9563ea833299e8f9678bd910a7175e681b3a2758bfa02d05a79a3",
+      "sha256": "b1dc92076d881ef5cac4c4013ca743adc370834e0f8364a378a1eca312a30244",
+      "crc32": "051d7bc0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/scale_gcc.cc",
+      "type": "file",
+      "bytes": 141769,
+      "headerRange": [
+        3578368,
+        3579904
+      ],
+      "dataRange": [
+        3579904,
+        3721673
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "b2f149b3621e1579071a7b38591751dcb889a59193e7a36bda7cd62a8bdff29d",
+      "sha256": "e9396f5ead625ce08b8d93bb79f5ed11f64bf8419f0ec43ab9c79e7d87b5265d",
+      "crc32": "37fb25fa",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/scale_mmi.cc",
+      "type": "file",
+      "bytes": 57389,
+      "headerRange": [
+        3721728,
+        3723264
+      ],
+      "dataRange": [
+        3723264,
+        3780653
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "a8adefb6faea83033d0faf342e615dc8655261517b8691ff9df0bfe39508d41b",
+      "sha256": "d5278c82f7a97322d4f54a0407f25782390fbefef21fd11ca8816744ec916280",
+      "crc32": "47a4ebf5",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/scale_msa.cc",
+      "type": "file",
+      "bytes": 34673,
+      "headerRange": [
+        3781120,
+        3782656
+      ],
+      "dataRange": [
+        3782656,
+        3817329
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "ee23cca66596716af041982ae0c3d0cf2f8e5fe069ec424c72edfc30d3fc9e04",
+      "sha256": "782188a6a46b26daa6e26f63d6b4fca726f793fa0f7cdd0c50ff4240a11d1106",
+      "crc32": "22429c4f",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/scale_neon.cc",
+      "type": "file",
+      "bytes": 63140,
+      "headerRange": [
+        3817472,
+        3819008
+      ],
+      "dataRange": [
+        3819008,
+        3882148
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "612ba5b7d11763c432b12f6692c84dc6fcaf3f7ecf8ff4111241b80c883d1912",
+      "sha256": "ec5da376cd47251636850aca388eb8dea7fdcb509d0eb468e101ae0d6986bc9f",
+      "crc32": "ff2cd828",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/scale_neon64.cc",
+      "type": "file",
+      "bytes": 72394,
+      "headerRange": [
+        3882496,
+        3884032
+      ],
+      "dataRange": [
+        3884032,
+        3956426
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "4e5c68ca84db5d906b6a18c82a5e04734f6e98f9fb3e539d5ab33f9367120f1c",
+      "sha256": "53a7d8f3acd5cb54ca9b83e2ec3392d9ea3087a0f96fcc55853edaf7092435a8",
+      "crc32": "19fa760a",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/scale_uv.cc",
+      "type": "file",
+      "bytes": 38339,
+      "headerRange": [
+        3956736,
+        3958272
+      ],
+      "dataRange": [
+        3958272,
+        3996611
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "3a31454fad663ac1437913b430fcb309ae01e481a6c23a24ec934dd70c559b08",
+      "sha256": "b681a11ef9d2b21a9996b247a4640e1dd581c2df1bf86e6733b797b0bdc4c3c0",
+      "crc32": "e34c2b43",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/scale_win.cc",
+      "type": "file",
+      "bytes": 45024,
+      "headerRange": [
+        3996672,
+        3998208
+      ],
+      "dataRange": [
+        3998208,
+        4043232
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "fed1a34f0851d2353c35897a3694c075ceccbba0adb359800e1697218dca2494",
+      "sha256": "185493b0aca19b287da85cca59b1f7e076f29ef6e777c897bb5b2f244d9bddf9",
+      "crc32": "cfee4c2f",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/test.sh",
+      "type": "file",
+      "bytes": 988,
+      "headerRange": [
+        4043264,
+        4044800
+      ],
+      "dataRange": [
+        4044800,
+        4045788
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o755",
+      "metadataSha256": "b32230646c76548d755ba6b5f516fcf8dee65440d991ce3e13760ee019971186",
+      "sha256": "e9499662c73e0c0f7683fb8f1d50297adc429a903da8eee6b5792c8df3c140cc",
+      "crc32": "4aaa22a3",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "source/video_common.cc",
+      "type": "file",
+      "bytes": 1958,
+      "headerRange": [
+        4045824,
+        4047360
+      ],
+      "dataRange": [
+        4047360,
+        4049318
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "bc0f4d4b0195923a1cf626bb48dd9c3d3c6fd4cf78f30d3886a771aa8b40cab1",
+      "sha256": "6f952b415ccdf2dff6cb6e902da99d8083d6427cb27806e8dbe575431cfaee0c",
+      "crc32": "c95d403b",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools_libyuv",
+      "type": "directory",
+      "bytes": 0,
+      "headerRange": [
+        4049408,
+        4050944
+      ],
+      "dataRange": [
+        4050944,
+        4050944
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o755",
+      "metadataSha256": "012590735eb02b8450b0b7e5936b8f52cb6de16095ebc4547cc0daf610f13956"
+    },
+    {
+      "relativePath": "tools_libyuv/OWNERS",
+      "type": "file",
+      "bytes": 64,
+      "headerRange": [
+        4050944,
+        4052480
+      ],
+      "dataRange": [
+        4052480,
+        4052544
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "fc2b2fec570b5b0f5d33c4eb37e86861297e7234f66e5476520980e1e532f047",
+      "sha256": "4a45f15ad88611eb017120b707759949aa7404f9be324588f8149b0cd1b4b8a2",
+      "crc32": "34e71563",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools_libyuv/autoroller",
+      "type": "directory",
+      "bytes": 0,
+      "headerRange": [
+        4052992,
+        4054528
+      ],
+      "dataRange": [
+        4054528,
+        4054528
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o755",
+      "metadataSha256": "012590735eb02b8450b0b7e5936b8f52cb6de16095ebc4547cc0daf610f13956"
+    },
+    {
+      "relativePath": "tools_libyuv/autoroller/roll_deps.py",
+      "type": "file",
+      "bytes": 18299,
+      "headerRange": [
+        4054528,
+        4056064
+      ],
+      "dataRange": [
+        4056064,
+        4074363
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o755",
+      "metadataSha256": "93b8a67f1cad4456057453caa41ae288ce25c94f009108ff759c8536ebecf2a9",
+      "sha256": "63c130627b81c75c724bfd5d248687915eb83bb87592273a4f5c64ba41aa58b8",
+      "crc32": "d5381033",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools_libyuv/autoroller/unittests",
+      "type": "directory",
+      "bytes": 0,
+      "headerRange": [
+        4074496,
+        4076032
+      ],
+      "dataRange": [
+        4076032,
+        4076032
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o755",
+      "metadataSha256": "7c9fd7f494d408f43c1e704ab6d58f94eacc9bbf66859fce75101ed9d585e9ca"
+    },
+    {
+      "relativePath": "tools_libyuv/autoroller/unittests/roll_deps_test.py",
+      "type": "file",
+      "bytes": 5481,
+      "headerRange": [
+        4076032,
+        4077568
+      ],
+      "dataRange": [
+        4077568,
+        4083049
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o755",
+      "metadataSha256": "08e514fe0f762186674dc34dc386e021504ac598a67b612e29e94cc2b339581f",
+      "sha256": "61c6fa982a92b20e8a698283cfaa71dbd47692cdf1d2716023e88fb463124639",
+      "crc32": "e058f250",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools_libyuv/autoroller/unittests/testdata",
+      "type": "directory",
+      "bytes": 0,
+      "headerRange": [
+        4083200,
+        4084736
+      ],
+      "dataRange": [
+        4084736,
+        4084736
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o755",
+      "metadataSha256": "775b31af7f9510d582b0e5fe0e1aa42d827768e02057f55c9b37026e387a37f9"
+    },
+    {
+      "relativePath": "tools_libyuv/autoroller/unittests/testdata/DEPS",
+      "type": "file",
+      "bytes": 776,
+      "headerRange": [
+        4084736,
+        4086272
+      ],
+      "dataRange": [
+        4086272,
+        4087048
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "1114b83485fd58be082bc272210635c20e7530f5d23cbbe1d84eb188645fc1b5",
+      "sha256": "4a1df3ba3184d1604bf9ba64c4f2a4845e5b3a1aed6aa166eb78a56bc4067212",
+      "crc32": "8c29b403",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools_libyuv/autoroller/unittests/testdata/DEPS.chromium.new",
+      "type": "file",
+      "bytes": 347,
+      "headerRange": [
+        4087296,
+        4088832
+      ],
+      "dataRange": [
+        4088832,
+        4089179
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "1114b83485fd58be082bc272210635c20e7530f5d23cbbe1d84eb188645fc1b5",
+      "sha256": "ccdd61879694285271ed2799c99773ac6073899c9937ea6c40c83a4f4a6664fe",
+      "crc32": "43f6ad12",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools_libyuv/autoroller/unittests/testdata/DEPS.chromium.old",
+      "type": "file",
+      "bytes": 347,
+      "headerRange": [
+        4089344,
+        4090880
+      ],
+      "dataRange": [
+        4090880,
+        4091227
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "1114b83485fd58be082bc272210635c20e7530f5d23cbbe1d84eb188645fc1b5",
+      "sha256": "4250b812213d441293be89605ed85878f4b965ab283e61049df66daf99409354",
+      "crc32": "1c6db871",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools_libyuv/get_landmines.py",
+      "type": "file",
+      "bytes": 1249,
+      "headerRange": [
+        4091392,
+        4092928
+      ],
+      "dataRange": [
+        4092928,
+        4094177
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o755",
+      "metadataSha256": "2b7889725a356021c91ea8f090636ad73b1ec2f749938feeea940b248ec8fb5b",
+      "sha256": "142cac79f74bf7eb71009a7efb9258958470d1417c46d1923b22bf7341df878d",
+      "crc32": "e49c4f7b",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools_libyuv/msan",
+      "type": "directory",
+      "bytes": 0,
+      "headerRange": [
+        4094464,
+        4096000
+      ],
+      "dataRange": [
+        4096000,
+        4096000
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o755",
+      "metadataSha256": "775b31af7f9510d582b0e5fe0e1aa42d827768e02057f55c9b37026e387a37f9"
+    },
+    {
+      "relativePath": "tools_libyuv/msan/OWNERS",
+      "type": "file",
+      "bytes": 63,
+      "headerRange": [
+        4096000,
+        4097536
+      ],
+      "dataRange": [
+        4097536,
+        4097599
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "1114b83485fd58be082bc272210635c20e7530f5d23cbbe1d84eb188645fc1b5",
+      "sha256": "59b804146a10f6ddae2b8a2d66b4a53b48e0977838c4f3195a9b8e0c42850068",
+      "crc32": "86a6ef45",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools_libyuv/msan/blacklist.txt",
+      "type": "file",
+      "bytes": 380,
+      "headerRange": [
+        4098048,
+        4099584
+      ],
+      "dataRange": [
+        4099584,
+        4099964
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "1114b83485fd58be082bc272210635c20e7530f5d23cbbe1d84eb188645fc1b5",
+      "sha256": "b5a72b74c04d700617650174ad2db617dadbb5e98d5d8cb9ef692364b389cf5b",
+      "crc32": "34a9d3cc",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools_libyuv/ubsan",
+      "type": "directory",
+      "bytes": 0,
+      "headerRange": [
+        4100096,
+        4101632
+      ],
+      "dataRange": [
+        4101632,
+        4101632
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o755",
+      "metadataSha256": "775b31af7f9510d582b0e5fe0e1aa42d827768e02057f55c9b37026e387a37f9"
+    },
+    {
+      "relativePath": "tools_libyuv/ubsan/OWNERS",
+      "type": "file",
+      "bytes": 63,
+      "headerRange": [
+        4101632,
+        4103168
+      ],
+      "dataRange": [
+        4103168,
+        4103231
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "1114b83485fd58be082bc272210635c20e7530f5d23cbbe1d84eb188645fc1b5",
+      "sha256": "59b804146a10f6ddae2b8a2d66b4a53b48e0977838c4f3195a9b8e0c42850068",
+      "crc32": "86a6ef45",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools_libyuv/ubsan/blacklist.txt",
+      "type": "file",
+      "bytes": 575,
+      "headerRange": [
+        4103680,
+        4105216
+      ],
+      "dataRange": [
+        4105216,
+        4105791
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "1114b83485fd58be082bc272210635c20e7530f5d23cbbe1d84eb188645fc1b5",
+      "sha256": "97865d877667e01deaa17ac48686b14da80693c87c4421a177f552704b22165e",
+      "crc32": "a54453a9",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools_libyuv/ubsan/vptr_blacklist.txt",
+      "type": "file",
+      "bytes": 1102,
+      "headerRange": [
+        4106240,
+        4107776
+      ],
+      "dataRange": [
+        4107776,
+        4108878
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "1114b83485fd58be082bc272210635c20e7530f5d23cbbe1d84eb188645fc1b5",
+      "sha256": "f60bd0f19edce8081d24d720de670e99e56b6d214fd9e97a675da68a1632a26d",
+      "crc32": "2ebd3cb2",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools_libyuv/valgrind",
+      "type": "directory",
+      "bytes": 0,
+      "headerRange": [
+        4109312,
+        4110848
+      ],
+      "dataRange": [
+        4110848,
+        4110848
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o755",
+      "metadataSha256": "e3921f12d14592feb9ffe9d5056e41784ebab3aa9d80a0e1cf92c9b340d65ee1"
+    },
+    {
+      "relativePath": "tools_libyuv/valgrind/chrome_tests.bat",
+      "type": "file",
+      "bytes": 1598,
+      "headerRange": [
+        4110848,
+        4112384
+      ],
+      "dataRange": [
+        4112384,
+        4113982
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o755",
+      "metadataSha256": "fe76585b364ac954976b0c34069ad4b99a5c865f3710aa0e5e822b2e378451ef",
+      "sha256": "5a806f07d38c714d7c5bd8c71460731efae353a261911379952b81cf3cf2bf7c",
+      "crc32": "77bb7f65",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools_libyuv/valgrind/chrome_tests.py",
+      "type": "file",
+      "bytes": 34534,
+      "headerRange": [
+        4114432,
+        4115968
+      ],
+      "dataRange": [
+        4115968,
+        4150502
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o755",
+      "metadataSha256": "fe76585b364ac954976b0c34069ad4b99a5c865f3710aa0e5e822b2e378451ef",
+      "sha256": "9fb84534c9dd494172ae5e9fd68e41ea121b3c9c95b2f45fa6b9a31192f8089c",
+      "crc32": "711f7f10",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools_libyuv/valgrind/chrome_tests.sh",
+      "type": "file",
+      "bytes": 2759,
+      "headerRange": [
+        4150784,
+        4152320
+      ],
+      "dataRange": [
+        4152320,
+        4155079
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o755",
+      "metadataSha256": "1791b2e6ad7b488b76f72d48bf266952c1d3cadd11267303f6acbf1fb095db39",
+      "sha256": "00baa427d65edac8665f35e86d9a4182973529bbcaa0cb841f516115b7d245ed",
+      "crc32": "eafae1ed",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools_libyuv/valgrind/common.py",
+      "type": "file",
+      "bytes": 7861,
+      "headerRange": [
+        4155392,
+        4156928
+      ],
+      "dataRange": [
+        4156928,
+        4164789
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "7d8c1377fd257456c5bd73a861dd9c89bb97b28c87c1a68c0ec7af0fc8b1bf50",
+      "sha256": "442f333fb5c7bf131b876fd1655d1872e8eb3cf12b881ffd090aba6ee9f8154b",
+      "crc32": "1b7696dd",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools_libyuv/valgrind/gdb_helper.py",
+      "type": "file",
+      "bytes": 3053,
+      "headerRange": [
+        4165120,
+        4166656
+      ],
+      "dataRange": [
+        4166656,
+        4169709
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "7d8c1377fd257456c5bd73a861dd9c89bb97b28c87c1a68c0ec7af0fc8b1bf50",
+      "sha256": "b7f6c58aab7d8c91896b2fce103e67a5f72e7f9f95b3b94f7cf7138bd7c8fb8b",
+      "crc32": "7ad70e72",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools_libyuv/valgrind/libyuv_tests.bat",
+      "type": "file",
+      "bytes": 2830,
+      "headerRange": [
+        4169728,
+        4171264
+      ],
+      "dataRange": [
+        4171264,
+        4174094
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "7d8c1377fd257456c5bd73a861dd9c89bb97b28c87c1a68c0ec7af0fc8b1bf50",
+      "sha256": "1a6099eedf971af3a741e7a375edf4d48ecf1b5769a55fb9fb9bacf68a629b89",
+      "crc32": "8e963ea5",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools_libyuv/valgrind/libyuv_tests.py",
+      "type": "file",
+      "bytes": 6405,
+      "headerRange": [
+        4174336,
+        4175872
+      ],
+      "dataRange": [
+        4175872,
+        4182277
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o755",
+      "metadataSha256": "385f3fed6363e66002f57907bfcdf14db37875f2278ed4fe09986c0d3da079e2",
+      "sha256": "d4bab0d1208dea8113870223c134609f43d64d8700122e8c6e89bad1af00c99a",
+      "crc32": "a2e382a6",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools_libyuv/valgrind/libyuv_tests.sh",
+      "type": "file",
+      "bytes": 3837,
+      "headerRange": [
+        4182528,
+        4184064
+      ],
+      "dataRange": [
+        4184064,
+        4187901
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o755",
+      "metadataSha256": "e54d3bc2a56158db0932fb6c23ae974fb526f2ec1601014e043fb1849fdb464b",
+      "sha256": "618daf6bc2d5851be50d907cafbf17596172d1b77d659e59d392b6367f4d731c",
+      "crc32": "33300f57",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools_libyuv/valgrind/locate_valgrind.sh",
+      "type": "file",
+      "bytes": 2193,
+      "headerRange": [
+        4188160,
+        4189696
+      ],
+      "dataRange": [
+        4189696,
+        4191889
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o755",
+      "metadataSha256": "e54d3bc2a56158db0932fb6c23ae974fb526f2ec1601014e043fb1849fdb464b",
+      "sha256": "ef4cd95cef9c1509153e0bad0add5bd78e176f9bc186ea787b3ca44aa79dd5dd",
+      "crc32": "0837598e",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools_libyuv/valgrind/memcheck",
+      "type": "directory",
+      "bytes": 0,
+      "headerRange": [
+        4192256,
+        4193792
+      ],
+      "dataRange": [
+        4193792,
+        4193792
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o755",
+      "metadataSha256": "e37d0064e7000ca6bfac1ad03452719831b01009e6dd2fe92c61265c16c8e978"
+    },
+    {
+      "relativePath": "tools_libyuv/valgrind/memcheck/OWNERS",
+      "type": "file",
+      "bytes": 2,
+      "headerRange": [
+        4193792,
+        4195328
+      ],
+      "dataRange": [
+        4195328,
+        4195330
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "d29bebbf17a7c6e6e5b610bfc34083f3dc4b5def3229ffa78114089aa4eaf180",
+      "sha256": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b",
+      "crc32": "ce6737c9",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools_libyuv/valgrind/memcheck/PRESUBMIT.py",
+      "type": "file",
+      "bytes": 3923,
+      "headerRange": [
+        4195840,
+        4197376
+      ],
+      "dataRange": [
+        4197376,
+        4201299
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "d29bebbf17a7c6e6e5b610bfc34083f3dc4b5def3229ffa78114089aa4eaf180",
+      "sha256": "51d75f75a55fa651b02e8a6a7291586ffd8c241986e0e2aa10826950d6a17343",
+      "crc32": "8059030a",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools_libyuv/valgrind/memcheck/suppressions.txt",
+      "type": "file",
+      "bytes": 560,
+      "headerRange": [
+        4201472,
+        4203008
+      ],
+      "dataRange": [
+        4203008,
+        4203568
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "d29bebbf17a7c6e6e5b610bfc34083f3dc4b5def3229ffa78114089aa4eaf180",
+      "sha256": "55c4fab767e3556dcb9e0bd9c68317d627315fdcf51e18806eba2c0c9eab7da0",
+      "crc32": "2e59a60e",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools_libyuv/valgrind/memcheck/suppressions_mac.txt",
+      "type": "file",
+      "bytes": 206,
+      "headerRange": [
+        4204032,
+        4205568
+      ],
+      "dataRange": [
+        4205568,
+        4205774
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "d29bebbf17a7c6e6e5b610bfc34083f3dc4b5def3229ffa78114089aa4eaf180",
+      "sha256": "4f0794b1aff34c39f2cdfb1da3c317a262972f46c0da33293d32a683e3236828",
+      "crc32": "c3e35871",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools_libyuv/valgrind/memcheck/suppressions_win32.txt",
+      "type": "file",
+      "bytes": 206,
+      "headerRange": [
+        4206080,
+        4207616
+      ],
+      "dataRange": [
+        4207616,
+        4207822
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o644",
+      "metadataSha256": "d29bebbf17a7c6e6e5b610bfc34083f3dc4b5def3229ffa78114089aa4eaf180",
+      "sha256": "4f0794b1aff34c39f2cdfb1da3c317a262972f46c0da33293d32a683e3236828",
+      "crc32": "c3e35871",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools_libyuv/valgrind/memcheck_analyze.py",
+      "type": "file",
+      "bytes": 23153,
+      "headerRange": [
+        4208128,
+        4209664
+      ],
+      "dataRange": [
+        4209664,
+        4232817
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o755",
+      "metadataSha256": "e54d3bc2a56158db0932fb6c23ae974fb526f2ec1601014e043fb1849fdb464b",
+      "sha256": "b149716b67f7f24041e3703aefd358f06f7385fe22603217c8cdff1adb109c29",
+      "crc32": "e7859c21",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "tools_libyuv/valgrind/valgrind.sh",
+      "type": "file",
+      "bytes": 3588,
+      "headerRange": [
+        4233216,
+        4234752
+      ],
+      "dataRange": [
+        4234752,
+        4238340
+      ],
+      "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+      "modePermissions": "0o755",
+      "metadataSha256": "7a7cca96b38e914ed59d7b4646c74478c055f7e5e3f66fa07fad3f9ff042c78f",
+      "sha256": "b265f0a1ebb502ea2bac915ea5516eaa12ec54839b92b8fd53bc68046f3c6673",
+      "crc32": "a828bfd4",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    }
+  ]
+}

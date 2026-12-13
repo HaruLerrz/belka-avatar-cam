@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "ACTUAL_PUBLIC_B1_SHARD_REASSEMBLY_NOT_CANDIDATE_RESCAN",
+  "startedUtc": "2026-12-13T13:31:32.469507+00:00",
+  "finishedUtc": "2026-12-13T13:31:34.356762+00:00",
+  "exitCode": 0,
+  "pythonVersion": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "tool": {
+    "file": "tools/verify_b1_record_shards.py",
+    "bytes": 4494,
+    "sha256": "00befe0b6810e1caa6a331d8b90fb2bdea737476a8006dbe2fb9a1aa25aac8cf"
+  },
+  "manifest": {
+    "file": "manifest.json",
+    "bytes": 39510,
+    "sha256": "89d36144b571b45c174eccc583a9ba15e2e12fc4f5c92bcf353101855e06874d"
+  },
+  "commandForReproduction": [
+    "python",
+    "-B",
+    "tools/verify_b1_record_shards.py",
+    "--root",
+    "<PUBLIC_B1_ROOT>",
+    "--expected-manifest-sha256",
+    "89d36144b571b45c174eccc583a9ba15e2e12fc4f5c92bcf353101855e06874d"
+  ],
+  "stdout": {
+    "file": "reassembly/actual.stdout.log",
+    "bytes": 1822,
+    "sha256": "8cd1d0cf63f27e000d32decca57a479d5cc7884bd1a43fa61fab8671cc4d8af6"
+  },
+  "stderr": {
+    "file": "reassembly/actual.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidateBytesRead": false,
+  "targetCodeExecuted": false,
+  "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED"
+}

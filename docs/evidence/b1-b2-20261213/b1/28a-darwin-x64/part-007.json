@@ -1,0 +1,3545 @@
+{
+  "schemaVersion": 1,
+  "kind": "B1_ORDERED_LIST_SHARD",
+  "jsonPointer": "/embeddedSource/files",
+  "firstIndex": 139,
+  "count": 136,
+  "rows": [
+    {
+      "relativePath": "native/macos/camera-config.json",
+      "bytes": 568,
+      "sha256": "36f9dbcd7d8c832bc863cb619280ffb3b35670f80b891b47945541047abf77a2",
+      "crc32": "2c44e371",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        543534,
+        543604
+      ],
+      "compressedDataRange": [
+        543604,
+        543920
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        568
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/macos/common/",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "compressionMethod": 0,
+      "zipLocalHeaderRange": [
+        543920,
+        543979
+      ],
+      "compressedDataRange": [
+        543979,
+        543979
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        0
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/macos/common/BVCProtocol.swift",
+      "bytes": 6608,
+      "sha256": "c16d0b620c87accc9dd2cc47ad42c4eac42d811cceb0d67fe47b99e5e1213110",
+      "crc32": "eacc1648",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        543979,
+        544055
+      ],
+      "compressedDataRange": [
+        544055,
+        546264
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        6608
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/macos/extension/",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "compressionMethod": 0,
+      "zipLocalHeaderRange": [
+        546264,
+        546326
+      ],
+      "compressedDataRange": [
+        546326,
+        546326
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        0
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/macos/extension/CameraExtension.swift",
+      "bytes": 14452,
+      "sha256": "52f5ef1f1ac436ac6501894e247554b113182c819bd0688477dbff957ca36bf5",
+      "crc32": "282b0416",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        546326,
+        546409
+      ],
+      "compressedDataRange": [
+        546409,
+        550418
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        14452
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/macos/extension/main.swift",
+      "bytes": 166,
+      "sha256": "b81fca56dfb13781c4e1600c3b796d776a31c0a931e2b9b78f582ba9520fc156",
+      "crc32": "f97d0e7a",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        550418,
+        550490
+      ],
+      "compressedDataRange": [
+        550490,
+        550611
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        166
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/macos/fixtures/",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "compressionMethod": 0,
+      "zipLocalHeaderRange": [
+        550611,
+        550672
+      ],
+      "compressedDataRange": [
+        550672,
+        550672
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        0
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/macos/fixtures/manifest.json",
+      "bytes": 1165,
+      "sha256": "f037efc379a67b604478511d4292abd732a39c6c9a917fe88bfb5ffd05312677",
+      "crc32": "be818dfb",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        550672,
+        550746
+      ],
+      "compressedDataRange": [
+        550746,
+        551278
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1165
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/macos/fixtures/nonzero-stop-metadata.bvc1",
+      "bytes": 48,
+      "sha256": "3214a75ccdf452e6dfd461dd9b3b719c90b5c665de329053684d78e8f0de1cf9",
+      "crc32": "04734676",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        551278,
+        551365
+      ],
+      "compressedDataRange": [
+        551365,
+        551389
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        48
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      }
+    },
+    {
+      "relativePath": "native/macos/fixtures/oversized-length.bvc1",
+      "bytes": 48,
+      "sha256": "e4bf17e250d3b0df62a1bf23b073f3ee891f6cddd4cf9885129a1a378a53f013",
+      "crc32": "a386a114",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        551389,
+        551471
+      ],
+      "compressedDataRange": [
+        551471,
+        551508
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        48
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      }
+    },
+    {
+      "relativePath": "native/macos/fixtures/truncated-frame.bvc1",
+      "bytes": 63,
+      "sha256": "bb6a0affb1c9800dc9bcacbb63df7b8f32b415eb3b60de04c180d12d265edca1",
+      "crc32": "875abbce",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        551508,
+        551589
+      ],
+      "compressedDataRange": [
+        551589,
+        551633
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        63
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      }
+    },
+    {
+      "relativePath": "native/macos/fixtures/valid-2x2.bvc1",
+      "bytes": 64,
+      "sha256": "def9ef55c175d91b6dca4d77b5a94707623841690cc751787a217068d5fcc0a3",
+      "crc32": "835bb50c",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        551633,
+        551708
+      ],
+      "compressedDataRange": [
+        551708,
+        551752
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        64
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      }
+    },
+    {
+      "relativePath": "native/macos/fixtures/valid-stop.bvc1",
+      "bytes": 48,
+      "sha256": "8afa8f6c58c8479fcdf4a766f734ca328bdb12a7846613956f8ae342006102f4",
+      "crc32": "85562351",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        551752,
+        551828
+      ],
+      "compressedDataRange": [
+        551828,
+        551851
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        48
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      }
+    },
+    {
+      "relativePath": "native/macos/fixtures/wrong-session.bvc1",
+      "bytes": 64,
+      "sha256": "89cfc356da829364a031232b8f71fe2de2ce5b07350db7a06400c3c3c458a452",
+      "crc32": "85df8b4a",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        551851,
+        551930
+      ],
+      "compressedDataRange": [
+        551930,
+        551974
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        64
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      }
+    },
+    {
+      "relativePath": "native/macos/host-bridge/",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "compressionMethod": 0,
+      "zipLocalHeaderRange": [
+        551974,
+        552038
+      ],
+      "compressedDataRange": [
+        552038,
+        552038
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        0
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/macos/host-bridge/host-bridge.mm",
+      "bytes": 9817,
+      "sha256": "ee11ca5a964e7b0f64ca7bcdb2671bba27763a7fbe5830d1711db1ee8d9ffc2f",
+      "crc32": "665db44f",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        552038,
+        552116
+      ],
+      "compressedDataRange": [
+        552116,
+        555099
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        9817
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/macos/host-bridge/index.d.ts",
+      "bytes": 1399,
+      "sha256": "84b7499a1a2f1be12217419b0ff6c8110efeb42805420ad9d8ca17ab2aee1656",
+      "crc32": "be8b103a",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        555099,
+        555173
+      ],
+      "compressedDataRange": [
+        555173,
+        555824
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1399
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/macos/plists/",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "compressionMethod": 0,
+      "zipLocalHeaderRange": [
+        555824,
+        555883
+      ],
+      "compressedDataRange": [
+        555883,
+        555883
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        0
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/macos/plists/ElectronHelper.entitlements.plist.in",
+      "bytes": 243,
+      "sha256": "a225a557f217253ae8ca33273b40523b89c144f43714168ff209a1a79b378f66",
+      "crc32": "8d8357cd",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        555883,
+        555978
+      ],
+      "compressedDataRange": [
+        555978,
+        556166
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        243
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/macos/plists/Extension-Info.plist.in",
+      "bytes": 1028,
+      "sha256": "3de04b779396559cdee4138ac566cc463ecfb76bdf173a755803ad69f2a86662",
+      "crc32": "01eb36e5",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        556166,
+        556248
+      ],
+      "compressedDataRange": [
+        556248,
+        556727
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1028
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/macos/plists/Extension.entitlements.plist.in",
+      "bytes": 355,
+      "sha256": "a9a96e8668811de158545d4fd7b2133896d6b0e6dd372acbaf8b5c54a3411ded",
+      "crc32": "c6ebc28d",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        556727,
+        556817
+      ],
+      "compressedDataRange": [
+        556817,
+        557061
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        355
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/macos/plists/Host.entitlements.plist.in",
+      "bytes": 591,
+      "sha256": "0c257616e7a1efa2bfdde7190a0f488f0314b8b971caba9224081bf8900c9213",
+      "crc32": "841cf5d0",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        557061,
+        557146
+      ],
+      "compressedDataRange": [
+        557146,
+        557438
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        591
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/macos/plists/Producer-Info.plist.in",
+      "bytes": 453,
+      "sha256": "6799c2271b4f7e695c566f5656f5d0ea72794da1b634999d74d4a83620499880",
+      "crc32": "e7428786",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        557438,
+        557519
+      ],
+      "compressedDataRange": [
+        557519,
+        557788
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        453
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/macos/plists/Producer.entitlements.plist.in",
+      "bytes": 303,
+      "sha256": "b27087e28bf71098c709abde797618cf5e82a29eb6f0631b4d61aca0a3099672",
+      "crc32": "691c549a",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        557788,
+        557877
+      ],
+      "compressedDataRange": [
+        557877,
+        558104
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        303
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/macos/producer/",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "compressionMethod": 0,
+      "zipLocalHeaderRange": [
+        558104,
+        558165
+      ],
+      "compressedDataRange": [
+        558165,
+        558165
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        0
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/macos/producer/CMIOSink.h",
+      "bytes": 528,
+      "sha256": "f1f40af929d987700bf1a01f756db9a4c943c34f6a18cec36dfdbb4e9d567715",
+      "crc32": "213beb61",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        558165,
+        558236
+      ],
+      "compressedDataRange": [
+        558236,
+        558529
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        528
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/macos/producer/CMIOSink.mm",
+      "bytes": 10833,
+      "sha256": "bf3aac6577d72e6737b11c3f9a7f07bb1704096d1d5b7390ea88ae3c20c1972c",
+      "crc32": "76a1bb14",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        558529,
+        558601
+      ],
+      "compressedDataRange": [
+        558601,
+        561810
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        10833
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/macos/producer/main.swift",
+      "bytes": 11601,
+      "sha256": "3d80f4143fcd79f0fe378333bdd359d638e6ca971b735b8f8b844f781f15a2d6",
+      "crc32": "96dab739",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        561810,
+        561881
+      ],
+      "compressedDataRange": [
+        561881,
+        565735
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        11601
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/macos/tests/",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "compressionMethod": 0,
+      "zipLocalHeaderRange": [
+        565735,
+        565793
+      ],
+      "compressedDataRange": [
+        565793,
+        565793
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        0
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/macos/tests/main.swift",
+      "bytes": 3053,
+      "sha256": "1a73ed3eb0b61b4be39d7c46dd0d42bf6f6a81282e998761d0788f942f6c1a4c",
+      "crc32": "897bdd7c",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        565793,
+        565861
+      ],
+      "compressedDataRange": [
+        565861,
+        567168
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        3053
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/macos/tests/test_motion_runtime.py",
+      "bytes": 6126,
+      "sha256": "e6a5ffaee8fa7edc469a9f86a67ad86d764693eccf8176ba4a33ede6653695a7",
+      "crc32": "228935cd",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        567168,
+        567248
+      ],
+      "compressedDataRange": [
+        567248,
+        569386
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        6126
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/macos/tests/test_static.py",
+      "bytes": 6154,
+      "sha256": "f65cd020b9b1e131b9a05aa342d3c77f185d340521de89b9aa33819eb684029a",
+      "crc32": "11fda92b",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        569386,
+        569458
+      ],
+      "compressedDataRange": [
+        569458,
+        571635
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        6154
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/macos/tests/test_validation_mode.py",
+      "bytes": 4968,
+      "sha256": "6bd8b14921a41eeda28406c02b5a8a0a88e309601744e927880a71d7b45f54f3",
+      "crc32": "b13a238e",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        571635,
+        571716
+      ],
+      "compressedDataRange": [
+        571716,
+        573653
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        4968
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "compressionMethod": 0,
+      "zipLocalHeaderRange": [
+        573653,
+        573707
+      ],
+      "compressedDataRange": [
+        573707,
+        573707
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        0
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/LICENSE.microsoft.txt",
+      "bytes": 1183,
+      "sha256": "dea9265341829002e2c23a7372393eb2ed6e26085fb623f38a4ba0af833f30a6",
+      "crc32": "4e77c141",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        573707,
+        573782
+      ],
+      "compressedDataRange": [
+        573782,
+        574437
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1183
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/UPSTREAM.json",
+      "bytes": 4526,
+      "sha256": "db93ebe0aba6d0f53be4f800277bcb79025d5eff1aca94523ed3d179095f41e1",
+      "crc32": "20ea2c7a",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        574437,
+        574504
+      ],
+      "compressedDataRange": [
+        574504,
+        575643
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        4526
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/belka_ipc.hpp",
+      "bytes": 3354,
+      "sha256": "322ec30dd8c8a42d85e62fa54e9debbf33bac1df5bc30f28365d73cba298752e",
+      "crc32": "2dfed4f6",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        575643,
+        575710
+      ],
+      "compressedDataRange": [
+        575710,
+        577094
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        3354
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/bootstrap-installer/",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "compressionMethod": 0,
+      "zipLocalHeaderRange": [
+        577094,
+        577168
+      ],
+      "compressedDataRange": [
+        577168,
+        577168
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        0
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/bootstrap-installer/FullPackageProof.cs",
+      "bytes": 7715,
+      "sha256": "790687dbdec6b5af1939e1149034c24c95293dcefb54fabf3f020ff662a2f74f",
+      "crc32": "5a9ac482",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        577168,
+        577261
+      ],
+      "compressedDataRange": [
+        577261,
+        579987
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        7715
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/bootstrap-installer/SelfTest.cs",
+      "bytes": 34650,
+      "sha256": "adcf5f960909edab194c42821f6dc8708b1b786bf2d872496093739396695e00",
+      "crc32": "15881939",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        579987,
+        580072
+      ],
+      "compressedDataRange": [
+        580072,
+        587105
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        34650
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/bootstrap-installer/Setup.cs",
+      "bytes": 75941,
+      "sha256": "6412751179e3d3b002852be97ba3fef5df8c0e0e70a7c86e95f8bc88f71a321b",
+      "crc32": "2725be1e",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        587105,
+        587187
+      ],
+      "compressedDataRange": [
+        587187,
+        606394
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        75941
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/bootstrap-installer/UiContrastProof.cs",
+      "bytes": 9667,
+      "sha256": "0b4cf938563ca20fce6dc2eaf266205bef49e9d68b00379ab6548bf117833322",
+      "crc32": "ea2ce763",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        606394,
+        606486
+      ],
+      "compressedDataRange": [
+        606486,
+        609952
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        9667
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/broker.cpp",
+      "bytes": 39738,
+      "sha256": "54b20f86d073b7d780ed2857cbf4ea5099eadeb1fede00c36ad9367b68f65135",
+      "crc32": "45f0fc69",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        609952,
+        610016
+      ],
+      "compressedDataRange": [
+        610016,
+        621981
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        39738
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/installer/",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "compressionMethod": 0,
+      "zipLocalHeaderRange": [
+        621981,
+        622045
+      ],
+      "compressedDataRange": [
+        622045,
+        622045
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        0
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/installer/CameraSetup.cs",
+      "bytes": 34459,
+      "sha256": "1ed733e1ff5fef99a43cd2f6f25de6179461f0700d6670a4c9407100e3890138",
+      "crc32": "d8bf8772",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        622045,
+        622123
+      ],
+      "compressedDataRange": [
+        622123,
+        631654
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        34459
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/installer/InspectInstaller.ps1",
+      "bytes": 5091,
+      "sha256": "6600fc3bb7a4a5ee3f0cb76186a0aab318451052b09e3e1967b1325301b28bd7",
+      "crc32": "0f5b0c48",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        631654,
+        631738
+      ],
+      "compressedDataRange": [
+        631738,
+        633647
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        5091
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/installer/Lifecycle.cs",
+      "bytes": 27281,
+      "sha256": "6c765649d5a863674793ec0775c1f3bc25cf1a5fbae857f216c7cc1d173d3602",
+      "crc32": "57041127",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        633647,
+        633723
+      ],
+      "compressedDataRange": [
+        633723,
+        640516
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        27281
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/installer/LifecycleSelfTest.cs",
+      "bytes": 9564,
+      "sha256": "6aa99d506faac8f37f003b195c8e2c23437e680c9e7a7150951a1ec906f6564e",
+      "crc32": "5b33cbb0",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        640516,
+        640600
+      ],
+      "compressedDataRange": [
+        640600,
+        643040
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        9564
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/installer/README.md",
+      "bytes": 8414,
+      "sha256": "2a8055765498d8544fe0485e218f39a403bb328531810dd8b351ea070e7d8d23",
+      "crc32": "2ec86c83",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        643040,
+        643113
+      ],
+      "compressedDataRange": [
+        643113,
+        646762
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        8414
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/installer/require-admin.manifest",
+      "bytes": 898,
+      "sha256": "211be731dfb911c892c10d861f154a7a18b842ab7ef2f48cf49782970cc6adb3",
+      "crc32": "e60968c2",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        646762,
+        646848
+      ],
+      "compressedDataRange": [
+        646848,
+        647304
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        898
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/installer/verify-as-invoker.manifest",
+      "bytes": 448,
+      "sha256": "9028aeb96cb842b6d904578cf2488522a4b08555bbf626b1777a7b656f691f76",
+      "crc32": "d512a26f",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        647304,
+        647394
+      ],
+      "compressedDataRange": [
+        647394,
+        647666
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        448
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/licenses/",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "compressionMethod": 0,
+      "zipLocalHeaderRange": [
+        647666,
+        647729
+      ],
+      "compressedDataRange": [
+        647729,
+        647729
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        0
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/licenses/CppWinRT-MIT.txt",
+      "bytes": 1162,
+      "sha256": "9906940f61b1f0b533fa7d99baf55178b2808fbe113ea51dfbfad8572ccd5f2b",
+      "crc32": "d346a41d",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        647729,
+        647808
+      ],
+      "compressedDataRange": [
+        647808,
+        648452
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1162
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/licenses/WIL-MIT.txt",
+      "bytes": 1183,
+      "sha256": "dea9265341829002e2c23a7372393eb2ed6e26085fb623f38a4ba0af833f30a6",
+      "crc32": "4e77c141",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        648452,
+        648526
+      ],
+      "compressedDataRange": [
+        648526,
+        649181
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1183
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/licenses/WIL-ThirdPartyNotices.txt",
+      "bytes": 4248,
+      "sha256": "32403680d9c8b4a4c68c0bf650090dcfc063f99ad8a37d7ff84e00d9709a518f",
+      "crc32": "835f86ca",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        649181,
+        649269
+      ],
+      "compressedDataRange": [
+        649269,
+        650712
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        4248
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/media-source/",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "compressionMethod": 0,
+      "zipLocalHeaderRange": [
+        650712,
+        650779
+      ],
+      "compressedDataRange": [
+        650779,
+        650779
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        0
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/media-source/PipeSecurity.h",
+      "bytes": 4667,
+      "sha256": "ddec531f6b0a699baafa4cb19189cc737b5a4143902ce0fe5373683dcfc680ee",
+      "crc32": "39171df9",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        650779,
+        650860
+      ],
+      "compressedDataRange": [
+        650860,
+        652725
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        4667
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/media-source/SimpleFrameGenerator.cpp",
+      "bytes": 8879,
+      "sha256": "0124ee8f6088c6253675acc1d0b10ce6b7440a1b9576960900230ab12f92ea3b",
+      "crc32": "f615d003",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        652725,
+        652816
+      ],
+      "compressedDataRange": [
+        652816,
+        655845
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        8879
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/media-source/SimpleFrameGenerator.h",
+      "bytes": 982,
+      "sha256": "fb037aa9e1a66d487d5b95e7a3d9779b47286dcaac1a2c9b95d9852781c8c276",
+      "crc32": "b3bed069",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        655845,
+        655934
+      ],
+      "compressedDataRange": [
+        655934,
+        656486
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        982
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/media-source/SimpleMediaSource.cpp",
+      "bytes": 23001,
+      "sha256": "d32c95123f2fdaf498a334a8316b844fc088764aa84a731ed7ed299511b277c1",
+      "crc32": "41cce879",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        656486,
+        656574
+      ],
+      "compressedDataRange": [
+        656574,
+        661436
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        23001
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/media-source/SimpleMediaSource.h",
+      "bytes": 4772,
+      "sha256": "936669fdec86322e542b69fb8cd5751bf06f3f9d9cb1d9f3117293911970cd61",
+      "crc32": "7f043403",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        661436,
+        661522
+      ],
+      "compressedDataRange": [
+        661522,
+        662859
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        4772
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/media-source/SimpleMediaStream.cpp",
+      "bytes": 16482,
+      "sha256": "4a4b9462f4d38bab114969d3a20477640328ad9d97e65abe28268a3fcb520e4b",
+      "crc32": "258aa0e4",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        662859,
+        662947
+      ],
+      "compressedDataRange": [
+        662947,
+        666539
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        16482
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/media-source/SimpleMediaStream.h",
+      "bytes": 3379,
+      "sha256": "dec64f37b025f1e776236c3408182e25097c4f18860cb408499758e17edd6412",
+      "crc32": "01356480",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        666539,
+        666625
+      ],
+      "compressedDataRange": [
+        666625,
+        667713
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        3379
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/media-source/VirtualCameraMediaSource.def",
+      "bytes": 103,
+      "sha256": "3c90b47b8c116cc40248afaad64fab57a79427542c9d3b5fa06de506e126e05a",
+      "crc32": "03a1f28f",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        667713,
+        667808
+      ],
+      "compressedDataRange": [
+        667808,
+        667873
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        103
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/media-source/VirtualCameraMediaSource.h",
+      "bytes": 1457,
+      "sha256": "9fac47f486913e5aef100c174d78c2cfac60fb264d7a1ed91429681ca49b8cd3",
+      "crc32": "5e5d4df9",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        667873,
+        667966
+      ],
+      "compressedDataRange": [
+        667966,
+        668602
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1457
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/media-source/VirtualCameraMediaSourceActivate.cpp",
+      "bytes": 10942,
+      "sha256": "afa35d0f2e6b6900b1d7d7afdb519748eee3a921ae97ed8ac36051330a0fbe45",
+      "crc32": "e59288f1",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        668602,
+        668705
+      ],
+      "compressedDataRange": [
+        668705,
+        670080
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        10942
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/media-source/VirtualCameraMediaSourceActivate.h",
+      "bytes": 4904,
+      "sha256": "ecb227577ca2ba8c0ac453aa3adb99026711b69f6f1bdfb128bc9188e8075a78",
+      "crc32": "6bb0bde1",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        670080,
+        670181
+      ],
+      "compressedDataRange": [
+        670181,
+        671543
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        4904
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/media-source/dllmain.cpp",
+      "bytes": 1811,
+      "sha256": "4b57481b4991e3f7908c835e7589dba9964b76ea92d0878759b2ca37a09b9dbb",
+      "crc32": "c6fb9096",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        671543,
+        671621
+      ],
+      "compressedDataRange": [
+        671621,
+        672399
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1811
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/media-source/pch.h",
+      "bytes": 2935,
+      "sha256": "4fe8085c31b40e77b449bf466d6c1fb8b80ca441df0c6d9e04ab9b71bb8d1ee3",
+      "crc32": "248a941f",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        672399,
+        672471
+      ],
+      "compressedDataRange": [
+        672471,
+        673656
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        2935
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/media-source/winrtCommon.cpp",
+      "bytes": 632,
+      "sha256": "3fe17b367dc8181d422dea18a7a49e026779114e0f4e9c5d18a65d10bfec75f9",
+      "crc32": "f78c97ab",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        673656,
+        673738
+      ],
+      "compressedDataRange": [
+        673738,
+        673993
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        632
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/tests/",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "compressionMethod": 0,
+      "zipLocalHeaderRange": [
+        673993,
+        674053
+      ],
+      "compressedDataRange": [
+        674053,
+        674053
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        0
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/tests/run-tests.mjs",
+      "bytes": 12816,
+      "sha256": "0bd173fc2da7cc5bd76c82f6e0e51d9f382f7d48cf5ca8a18099ad412c8e8de4",
+      "crc32": "5d242942",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        674053,
+        674126
+      ],
+      "compressedDataRange": [
+        674126,
+        678106
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        12816
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "native/windows/tests/source-smoke.cpp",
+      "bytes": 8125,
+      "sha256": "1f8acfb8e7f6000c71abb978bf4ecb547490ec96eb0a9db558c57670d13e79a0",
+      "crc32": "9ed42975",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        678106,
+        678182
+      ],
+      "compressedDataRange": [
+        678182,
+        681437
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        8125
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "package-lock.json",
+      "bytes": 37475,
+      "sha256": "bb3c4b3975a6e196938eb541c913004f2c100670fca5b62c4177ccc1e8ad9846",
+      "crc32": "2a295847",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        681437,
+        681493
+      ],
+      "compressedDataRange": [
+        681493,
+        689236
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        37475
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "package.json",
+      "bytes": 1487,
+      "sha256": "0a7e67bd2471fb579c3310f2fdedac3f7a9495716b46d2a3c680f8846a98bae3",
+      "crc32": "d5db2213",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        689236,
+        689287
+      ],
+      "compressedDataRange": [
+        689287,
+        690028
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1487
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "compressionMethod": 0,
+      "zipLocalHeaderRange": [
+        690028,
+        690076
+      ],
+      "compressedDataRange": [
+        690076,
+        690076
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        0
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "compressionMethod": 0,
+      "zipLocalHeaderRange": [
+        690076,
+        690136
+      ],
+      "compressedDataRange": [
+        690136,
+        690136
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        0
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "compressionMethod": 0,
+      "zipLocalHeaderRange": [
+        690136,
+        690200
+      ],
+      "compressedDataRange": [
+        690200,
+        690200
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        0
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/aim-control.ts",
+      "bytes": 3954,
+      "sha256": "c7bf6365f70333fdbdc948ed8e883e76bb0df99bd93e1334e52154ac68ce9195",
+      "crc32": "fe5e6903",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        690200,
+        690278
+      ],
+      "compressedDataRange": [
+        690278,
+        691711
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        3954
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/asset-plan.ts",
+      "bytes": 9213,
+      "sha256": "bae2228e97d76c9752f78235ffa03775a995de5d4d9ac76dbc5f428fa84f3b11",
+      "crc32": "2acb0c75",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        691711,
+        691788
+      ],
+      "compressedDataRange": [
+        691788,
+        694845
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        9213
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/body-layer-instructions.ts",
+      "bytes": 7871,
+      "sha256": "45aa76ea1e718c4a42c5f64456e875e6372ce573c1631966f49fb9e11b041789",
+      "crc32": "a478c500",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        694845,
+        694935
+      ],
+      "compressedDataRange": [
+        694935,
+        697995
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        7871
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/body-layer-webgl.ts",
+      "bytes": 13598,
+      "sha256": "f8f74abef5b69923c85b91a69860afaf0da95eae86ad86170728fa796a55f2a3",
+      "crc32": "45d0ebf3",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        697995,
+        698078
+      ],
+      "compressedDataRange": [
+        698078,
+        702800
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        13598
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/body-layer.ts",
+      "bytes": 4977,
+      "sha256": "b595b1a90317e12e352755b7b17b1b78dba601888a85210eace0f873bbc39315",
+      "crc32": "1bc027e4",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        702800,
+        702877
+      ],
+      "compressedDataRange": [
+        702877,
+        704872
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        4977
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/body-lean-webgl.ts",
+      "bytes": 14514,
+      "sha256": "cecf135fad9ad90a90027af4062b0f8580abad08e732c3ae599808f7738f0045",
+      "crc32": "859cfc5c",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        704872,
+        704954
+      ],
+      "compressedDataRange": [
+        704954,
+        709979
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        14514
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/body-lean.ts",
+      "bytes": 13974,
+      "sha256": "1bba860599edfdf23abb6c0762d6b14de229eadc71cd2d5fe0ef901d2778441f",
+      "crc32": "249ae706",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        709979,
+        710055
+      ],
+      "compressedDataRange": [
+        710055,
+        714781
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        13974
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/camera-scene-instructions.ts",
+      "bytes": 5024,
+      "sha256": "0c0405f1db11f10299e3dfc7ad79d2f952f291f0b1e8f052d6bfa937fda6afbb",
+      "crc32": "4adb79f5",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        714781,
+        714873
+      ],
+      "compressedDataRange": [
+        714873,
+        717644
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        5024
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/ccd-sensor.ts",
+      "bytes": 17495,
+      "sha256": "53777526b741c5b3163bf9f06408586b25f9371ffe888c3e17964d8ed27dfba0",
+      "crc32": "518cc7e9",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        717644,
+        717721
+      ],
+      "compressedDataRange": [
+        717721,
+        722911
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        17495
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/clip-player.ts",
+      "bytes": 19420,
+      "sha256": "516db688ba419181d78d01c8d5ffb2a104985c2d32064c6842f7aeca34e4095a",
+      "crc32": "bb8e075b",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        722911,
+        722989
+      ],
+      "compressedDataRange": [
+        722989,
+        728708
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        19420
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/frame-protocol.ts",
+      "bytes": 12127,
+      "sha256": "37bb095e4cd16bbb05af0b49b7a17035d821579407675327f8321f4cc5fbbac8",
+      "crc32": "879a6653",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        728708,
+        728789
+      ],
+      "compressedDataRange": [
+        728789,
+        732286
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        12127
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/frame-view.ts",
+      "bytes": 1133,
+      "sha256": "d2f10bfad8d18d71e0e429f06f16431d0907fb8574e5f6df5512a77193059759",
+      "crc32": "1ed3dd32",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        732286,
+        732363
+      ],
+      "compressedDataRange": [
+        732363,
+        732953
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1133
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/generated-alignment.ts",
+      "bytes": 14339,
+      "sha256": "078b43917a0dc7b4736e08f300ef954b049644fed567445b59c4b6e907396bd4",
+      "crc32": "34c35303",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        732953,
+        733039
+      ],
+      "compressedDataRange": [
+        733039,
+        737854
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        14339
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/layered-motion.ts",
+      "bytes": 14092,
+      "sha256": "bbae76d319982f0b2d89b844647012f5b68c83d714c13f77cdc2307489245be4",
+      "crc32": "40318988",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        737854,
+        737935
+      ],
+      "compressedDataRange": [
+        737935,
+        742796
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        14092
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/motion-bundle.ts",
+      "bytes": 49429,
+      "sha256": "f5a1fc496268bb885597babf5be897a0fc54a990dfe7f085688ac58f908da489",
+      "crc32": "46d64dbb",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        742796,
+        742876
+      ],
+      "compressedDataRange": [
+        742876,
+        754339
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        49429
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/motion-clips.ts",
+      "bytes": 16556,
+      "sha256": "d85ec9c097d1c21e8a90e1ce419b04746fdad39154900f1d6a9d821e633df35c",
+      "crc32": "26695849",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        754339,
+        754418
+      ],
+      "compressedDataRange": [
+        754418,
+        758871
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        16556
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/motion-controller.ts",
+      "bytes": 3443,
+      "sha256": "0beb21417c2a7b1bbb518c64595914f077c727eb72a7944318ddf02ede39136b",
+      "crc32": "23bf09a4",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        758871,
+        758955
+      ],
+      "compressedDataRange": [
+        758955,
+        760343
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        3443
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/natural-idle.ts",
+      "bytes": 4807,
+      "sha256": "50e8466c50d42c1b177c6167507870ea760a0bb73cb48f0699900e0917a18d05",
+      "crc32": "496a888e",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        760343,
+        760422
+      ],
+      "compressedDataRange": [
+        760422,
+        762268
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        4807
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/natural-speech.ts",
+      "bytes": 3586,
+      "sha256": "f10e3f2f6f21fa2ac87e51455f6e4312b0aabc3c1def7a407d784a708c4069b4",
+      "crc32": "cd77afd8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        762268,
+        762349
+      ],
+      "compressedDataRange": [
+        762349,
+        763985
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        3586
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/photo-preparation.ts",
+      "bytes": 33973,
+      "sha256": "74b5f6624a9e1bbb458729044e5e43d9539a36569796fec8bea79fc84afd1807",
+      "crc32": "ed8ec5e1",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        763985,
+        764069
+      ],
+      "compressedDataRange": [
+        764069,
+        774955
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        33973
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/prepared-bundle.ts",
+      "bytes": 38445,
+      "sha256": "d7080efe93cc9b3fc3dd31a2ba71027b373bfdc04c16c0ed661a71b1f57dcba5",
+      "crc32": "9735c3ae",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        774955,
+        775037
+      ],
+      "compressedDataRange": [
+        775037,
+        788380
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        38445
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/rgba-png.ts",
+      "bytes": 12300,
+      "sha256": "64ac1ea1c2c106d2eb77394fa4cd94eeaf556ede93ccfe4bcf33851b259d6c31",
+      "crc32": "552c5d17",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        788380,
+        788455
+      ],
+      "compressedDataRange": [
+        788455,
+        793429
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        12300
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/scene-view.ts",
+      "bytes": 2062,
+      "sha256": "a735f171222767df84843fabf747fe8fef987a90278b96b04ab44a1e4503206e",
+      "crc32": "4c0dba2a",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        793429,
+        793506
+      ],
+      "compressedDataRange": [
+        793506,
+        794337
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        2062
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/signal-artifacts.ts",
+      "bytes": 6203,
+      "sha256": "b3bdcdce48e584ae3f0f06b095f9735b1722e2ec36d3dd8161ce43eb4fdaa43d",
+      "crc32": "866b50e3",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        794337,
+        794420
+      ],
+      "compressedDataRange": [
+        794420,
+        796937
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        6203
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/source-expression.ts",
+      "bytes": 3231,
+      "sha256": "f50d6edd08245dd11da0e53176542c1baa4f6ceaf473c1a3f54b3fe41b869df1",
+      "crc32": "6918ce82",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        796937,
+        797021
+      ],
+      "compressedDataRange": [
+        797021,
+        798429
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        3231
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/source-framing.ts",
+      "bytes": 4318,
+      "sha256": "7460ea66457b03d68e95c063b8fbcad961c6af262e5a3d9b17024cd76af57672",
+      "crc32": "dd58e0b6",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        798429,
+        798510
+      ],
+      "compressedDataRange": [
+        798510,
+        800224
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        4318
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/source-photo-error.ts",
+      "bytes": 671,
+      "sha256": "2054021fbab5a9231e897fd1ac73a142ec096799f411bb3d9a493050505eded0",
+      "crc32": "657753b5",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        800224,
+        800309
+      ],
+      "compressedDataRange": [
+        800309,
+        800667
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        671
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/src/webcam-sensor.ts",
+      "bytes": 11006,
+      "sha256": "fa3f0a3b3b49b83c6e952aabfd6c9f1ec289e52153f050fc4aadc7932c3bb1db",
+      "crc32": "257ab80a",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        800667,
+        800747
+      ],
+      "compressedDataRange": [
+        800747,
+        804518
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        11006
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "compressionMethod": 0,
+      "zipLocalHeaderRange": [
+        804518,
+        804583
+      ],
+      "compressedDataRange": [
+        804583,
+        804583
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        0
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/acceleration.test.ts",
+      "bytes": 15044,
+      "sha256": "9e2e2d97ebf603fe537f0fcf8eb1ef5e7e3c843219589f196e01e608ac7fdcc2",
+      "crc32": "eaf9b5fd",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        804583,
+        804668
+      ],
+      "compressedDataRange": [
+        804668,
+        808935
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        15044
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/actions-shortcuts.test.ts",
+      "bytes": 3114,
+      "sha256": "2eefb7557e54a6f12791a454916c2f5b9928de8efa491b28bb13fb8a2f3b4e01",
+      "crc32": "33ab586e",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        808935,
+        809025
+      ],
+      "compressedDataRange": [
+        809025,
+        809939
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        3114
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/aim-control.test.ts",
+      "bytes": 3876,
+      "sha256": "0ad8f1cb7a21624aca52b4cf0b29039549c616db4768f99c83e9e556e565f080",
+      "crc32": "6a9fe7fb",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        809939,
+        810023
+      ],
+      "compressedDataRange": [
+        810023,
+        811388
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        3876
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/asset-plan.test.ts",
+      "bytes": 6864,
+      "sha256": "89ffbe2274e4edfcdc08a7f305495c8d58642d52796c5cb286d5b69e49482b1d",
+      "crc32": "b06e21a1",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        811388,
+        811471
+      ],
+      "compressedDataRange": [
+        811471,
+        813660
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        6864
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/avatar-persistence.test.ts",
+      "bytes": 8583,
+      "sha256": "f6b963c55a3be517559e28c2bb2fc2007cef80d580b832001ece1f98d894d2af",
+      "crc32": "e3fcd253",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        813660,
+        813751
+      ],
+      "compressedDataRange": [
+        813751,
+        816505
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        8583
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/body-layer-instructions.test.ts",
+      "bytes": 7667,
+      "sha256": "3cd68e44a041a2d4a9bfbc64f7769f2e301c293021b6ada6783fb6af3a7c4f4a",
+      "crc32": "d827ab98",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        816505,
+        816601
+      ],
+      "compressedDataRange": [
+        816601,
+        819466
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        7667
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/body-layer.test.ts",
+      "bytes": 2988,
+      "sha256": "ae441f259bf6dc21a92b5481a309e7ceb51458a4fb684aede2c9869baf9143bf",
+      "crc32": "717678eb",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        819466,
+        819549
+      ],
+      "compressedDataRange": [
+        819549,
+        820588
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        2988
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/body-lean.test.ts",
+      "bytes": 9906,
+      "sha256": "d1831d61b56fa75d6d7cc9632737579d69b784c46592b1350a3823913f99124a",
+      "crc32": "f8143ac5",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        820588,
+        820670
+      ],
+      "compressedDataRange": [
+        820670,
+        823865
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        9906
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/build-identity.test.ts",
+      "bytes": 1412,
+      "sha256": "645b9dd443f847d3472eca4e1d7eda0698e7707c0eb9b71bf5d336374bc2a350",
+      "crc32": "a2063565",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        823865,
+        823952
+      ],
+      "compressedDataRange": [
+        823952,
+        824575
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1412
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/camera-backend.test.ts",
+      "bytes": 4344,
+      "sha256": "ca33d8de93c5958803132ec76af61aeeb414809e93a35e330faf545873964b40",
+      "crc32": "36668aa3",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        824575,
+        824662
+      ],
+      "compressedDataRange": [
+        824662,
+        826102
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        4344
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/camera-installer.test.ts",
+      "bytes": 1798,
+      "sha256": "83a953ec669c362be2eb19b8db34eab8cc3add955a91e20c4bade86edda57833",
+      "crc32": "e5c8b92e",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        826102,
+        826191
+      ],
+      "compressedDataRange": [
+        826191,
+        826958
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1798
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/camera-motion-recipe.test.ts",
+      "bytes": 1923,
+      "sha256": "a54e05b92185e6b649cbf0d4af56d1c19671ea03674989963ffda869e4fc3ab8",
+      "crc32": "83eb9312",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        826958,
+        827051
+      ],
+      "compressedDataRange": [
+        827051,
+        827880
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1923
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/camera-scene-instructions.test.ts",
+      "bytes": 4671,
+      "sha256": "6fb1e9aa114a3933673b688326cbc915b834ae291abbb6671e00375f9f93099b",
+      "crc32": "74178aac",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        827880,
+        827978
+      ],
+      "compressedDataRange": [
+        827978,
+        830039
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        4671
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/ccd-sensor.test.ts",
+      "bytes": 12073,
+      "sha256": "4289fde5070134256dc2d3a0b5614588f0b95f7e2a6a6323e0095cb7f95fcf6f",
+      "crc32": "09fbb84e",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        830039,
+        830122
+      ],
+      "compressedDataRange": [
+        830122,
+        833809
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        12073
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/clip-player-look-camera.test.ts",
+      "bytes": 4832,
+      "sha256": "4848eda9b8e29a2d84fc04fe3f68fa775d1692a1ec8fbb5d5460822b526fb8d4",
+      "crc32": "c1da5cfb",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        833809,
+        833905
+      ],
+      "compressedDataRange": [
+        833905,
+        835493
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        4832
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/clip-player.test.ts",
+      "bytes": 23718,
+      "sha256": "6aad0d09666925aba125bf8de4d56222514c798942a6b20fcdd9396eced1d443",
+      "crc32": "8ccdd099",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        835493,
+        835577
+      ],
+      "compressedDataRange": [
+        835577,
+        841958
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        23718
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/component-installation.test.ts",
+      "bytes": 34270,
+      "sha256": "70baa1589e7db419baadf986f45178a6671cfc8da0a57dffafbb33345b9c10cf",
+      "crc32": "c4f90f5f",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        841958,
+        842053
+      ],
+      "compressedDataRange": [
+        842053,
+        850770
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        34270
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/component-storage.test.ts",
+      "bytes": 17578,
+      "sha256": "f9ca01e164742e15b8652d9d3745a18ac00af56d56f438525456c4f3ee07ab3b",
+      "crc32": "266531a1",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        850770,
+        850860
+      ],
+      "compressedDataRange": [
+        850860,
+        855385
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        17578
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/expression-family-main.test.ts",
+      "bytes": 6764,
+      "sha256": "1e458bf0a74738cd4b4a2249421052f2cca67dee146436a6f673d04cf42047cb",
+      "crc32": "2a464e3f",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        855385,
+        855480
+      ],
+      "compressedDataRange": [
+        855480,
+        857973
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        6764
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/expression-family.test.ts",
+      "bytes": 10452,
+      "sha256": "48e58a692668c6ee6326bf546b986c957e69851309dd82c091b876c3be26823a",
+      "crc32": "e4a43bcc",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        857973,
+        858063
+      ],
+      "compressedDataRange": [
+        858063,
+        861310
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        10452
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/expression-main.test.ts",
+      "bytes": 7568,
+      "sha256": "da1e1ab67a51af53fe3d55d66f8c260175f01e7e75ae1edf5446ab3aab2eb307",
+      "crc32": "28b6f7f9",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        861310,
+        861398
+      ],
+      "compressedDataRange": [
+        861398,
+        864011
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        7568
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/expression-ui.test.ts",
+      "bytes": 1710,
+      "sha256": "4112e2cd7c843d3dbd962d7a1692f297988e50a3d543960478f9d1623ac7efee",
+      "crc32": "b06c3d70",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        864011,
+        864097
+      ],
+      "compressedDataRange": [
+        864097,
+        864838
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1710
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/foreground-texture-version.test.ts",
+      "bytes": 5195,
+      "sha256": "08cd23122b126c1390b6881e424634a68d1491160699871c54fe7bf7e65c9b8d",
+      "crc32": "19b5541f",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        864838,
+        864937
+      ],
+      "compressedDataRange": [
+        864937,
+        866644
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        5195
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/frame-protocol.test.ts",
+      "bytes": 6271,
+      "sha256": "477e102dd183c934646e1e2cf808582b2e3c4eec96b7e9e17afbccccdb6f5e02",
+      "crc32": "544f14af",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        866644,
+        866731
+      ],
+      "compressedDataRange": [
+        866731,
+        868718
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        6271
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/frame-view.test.ts",
+      "bytes": 1586,
+      "sha256": "53602f5dc78e12f6a9bd9481dcf007bc486c80a38a7be776779eeb37fa810c4c",
+      "crc32": "b1ea7921",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        868718,
+        868801
+      ],
+      "compressedDataRange": [
+        868801,
+        869483
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        1586
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/generated-alignment.test.ts",
+      "bytes": 2517,
+      "sha256": "a84f228693e86a919119a2fe1f0c0fa1642e4a782388ebbb467ea191870c3739",
+      "crc32": "05f4faaf",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        869483,
+        869575
+      ],
+      "compressedDataRange": [
+        869575,
+        870557
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        2517
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/layered-motion.test.ts",
+      "bytes": 23549,
+      "sha256": "9a605b7e479e4920d7534681949e7a274e830da4088253051fcb02e9c6b0465f",
+      "crc32": "f5331c48",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        870557,
+        870644
+      ],
+      "compressedDataRange": [
+        870644,
+        877330
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        23549
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/light-component-installation.test.ts",
+      "bytes": 23753,
+      "sha256": "d0183d219973eb5a9877af81d45260e7bc163ca600e8321af1fd15883a570fd0",
+      "crc32": "f8ff4fb4",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        877330,
+        877431
+      ],
+      "compressedDataRange": [
+        877431,
+        884478
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        23753
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    },
+    {
+      "relativePath": "packages/avatar-core/test/mac-component-installation.test.ts",
+      "bytes": 19697,
+      "sha256": "5691c61989bfbb489cd87ee2022a00d94b704f27fd7ede4d1039115d2154c7ab",
+      "crc32": "26714f81",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        884478,
+        884577
+      ],
+      "compressedDataRange": [
+        884577,
+        890811
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        19697
+      ],
+      "expandedRangeBase": "expanded SOURCE member bytes",
+      "mode": "0o0",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      }
+    }
+  ]
+}

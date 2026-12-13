@@ -1,0 +1,2946 @@
+{
+  "schemaVersion": 1,
+  "kind": "B1_ORDERED_LIST_SHARD",
+  "jsonPointer": "/outerMembers",
+  "firstIndex": 0,
+  "count": 94,
+  "rows": [
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/version",
+      "bytes": 6,
+      "sha256": "d991820dee8df87dcbdadba87c8c2b10dc9b127dfef0efbb055d8a6229857c33",
+      "crc32": "7d3a9bd7",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        0,
+        85
+      ],
+      "compressedDataRange": [
+        85,
+        93
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        6
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        85,
+        93
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/LICENSES.chromium.html",
+      "bytes": 5598206,
+      "sha256": "fc062f6fafed2689fda0d3e7d88b6375c9873fe18a73e38bebbca898cfc29618",
+      "crc32": "ee51cc19",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        117,
+        217
+      ],
+      "compressedDataRange": [
+        217,
+        682608
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        5598206
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        217,
+        682608
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/MacOS/Electron",
+      "bytes": 13080,
+      "sha256": "95f07280c932fd3fdb10b44ddf1caa77dc5b401587f7b78dfaec9a48ca99c04f",
+      "crc32": "26131fdc",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        682632,
+        682754
+      ],
+      "compressedDataRange": [
+        682754,
+        683902
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        13080
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100755",
+      "format": {
+        "format": "Mach-O",
+        "cpuTypes": [
+          "0x1000007"
+        ],
+        "headerRange": [
+          0,
+          32
+        ],
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        682754,
+        683902
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/electron.icns",
+      "bytes": 272259,
+      "sha256": "5a9a78d54c157f55672afea37037464858a87fd5f276fc8206787f366ed684cf",
+      "crc32": "a30c5fbb",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        683926,
+        684057
+      ],
+      "compressedDataRange": [
+        684057,
+        946203
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        272259
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        684057,
+        946203
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer)",
+      "bytes": 193680,
+      "sha256": "af7ff496c0cabb64f60d4200d4d4bfe299e8903d4eb6c1d349488cd01c7aff8f",
+      "crc32": "764cebcc",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        946227,
+        946418
+      ],
+      "compressedDataRange": [
+        946418,
+        1022871
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        193680
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100755",
+      "format": {
+        "format": "Mach-O",
+        "cpuTypes": [
+          "0x1000007"
+        ],
+        "headerRange": [
+          0,
+          32
+        ],
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        946418,
+        1022871
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/Info.plist",
+      "bytes": 837,
+      "sha256": "33cb04a5fbb8cea228504c81abaa224b16e8ac1770c1620df49b2e791104238a",
+      "crc32": "45ac3749",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1022895,
+        1023064
+      ],
+      "compressedDataRange": [
+        1023064,
+        1023459
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        837
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        1023064,
+        1023459
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/PkgInfo",
+      "bytes": 8,
+      "sha256": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0",
+      "crc32": "5b8a0449",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1023483,
+        1023649
+      ],
+      "compressedDataRange": [
+        1023649,
+        1023657
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        8
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        1023649,
+        1023657
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Electron Framework",
+      "bytes": 35,
+      "sha256": "36542878344780f376c0b91f24aeffb4cb21243d6c1dfd8f222add6cc617018e",
+      "crc32": "7b4f5977",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1023681,
+        1023847
+      ],
+      "compressedDataRange": [
+        1023847,
+        1023884
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        35
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o120755",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        1023847,
+        1023884
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings.",
+      "relativeSymlinkTargetSha256": "36542878344780f376c0b91f24aeffb4cb21243d6c1dfd8f222add6cc617018e"
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Resources",
+      "bytes": 26,
+      "sha256": "59991b51b8ee15b59f07ec45942957a4ce90494257766964f5df60b7c7998e42",
+      "crc32": "8702472c",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1023908,
+        1024065
+      ],
+      "compressedDataRange": [
+        1024065,
+        1024093
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        26
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o120755",
+      "format": {
+        "format": "UTF8_TEXT_PREFIX",
+        "formatRecognitionScope": "first 65536 bytes at most"
+      },
+      "candidateFileCompressedDataRange": [
+        1024065,
+        1024093
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings.",
+      "relativeSymlinkTargetSha256": "59991b51b8ee15b59f07ec45942957a4ce90494257766964f5df60b7c7998e42"
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+      "bytes": 224052600,
+      "sha256": "ceba29fd5d66b882298a55df1f331860e2f55e169e4258276791b25fbdc7807c",
+      "crc32": "e107c0a5",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        1024117,
+        1024294
+      ],
+      "compressedDataRange": [
+        1024294,
+        99151260
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        224052600
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100755",
+      "format": {
+        "format": "Mach-O",
+        "cpuTypes": [
+          "0x1000007"
+        ],
+        "headerRange": [
+          0,
+          32
+        ],
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        1024294,
+        99151260
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/id_FEMININE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99151284,
+        99151481
+      ],
+      "compressedDataRange": [
+        99151481,
+        99151493
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99151481,
+        99151493
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/de.lproj/locale.pak",
+      "bytes": 118968,
+      "sha256": "4f4d720569197db8f492dc6662d18af241b7e8bb78336a0f55a92017672bb579",
+      "crc32": "57ee87f4",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99151517,
+        99151705
+      ],
+      "compressedDataRange": [
+        99151705,
+        99193986
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        118968
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99151705,
+        99193986
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/sw_MASCULINE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99194010,
+        99194208
+      ],
+      "compressedDataRange": [
+        99194208,
+        99194220
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99194208,
+        99194220
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/sw_NEUTER.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99194244,
+        99194439
+      ],
+      "compressedDataRange": [
+        99194439,
+        99194451
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99194439,
+        99194451
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/ur.lproj/locale.pak",
+      "bytes": 172292,
+      "sha256": "74b9b02f559f0b2382456a1122c531030f53d6ee53d32edce5d29161b93a6916",
+      "crc32": "666c9e98",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99194475,
+        99194663
+      ],
+      "compressedDataRange": [
+        99194663,
+        99241468
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        172292
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99194663,
+        99241468
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/he.lproj/locale.pak",
+      "bytes": 146279,
+      "sha256": "0da87527fe4302218244e5d4f542f8cbfae286dd502070de789259594d396bba",
+      "crc32": "b65d8742",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99241492,
+        99241680
+      ],
+      "compressedDataRange": [
+        99241680,
+        99285722
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        146279
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99241680,
+        99285722
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/he_NEUTER.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99285746,
+        99285941
+      ],
+      "compressedDataRange": [
+        99285941,
+        99285953
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99285941,
+        99285953
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/ru_NEUTER.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99285977,
+        99286172
+      ],
+      "compressedDataRange": [
+        99286172,
+        99286184
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99286172,
+        99286184
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/sk_FEMININE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99286208,
+        99286405
+      ],
+      "compressedDataRange": [
+        99286405,
+        99286417
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99286405,
+        99286417
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/ar.lproj/locale.pak",
+      "bytes": 171229,
+      "sha256": "5709ace83ee2176c1c29a53d378c39f801f31c2e9ad5d18b01a0ea603a6dc721",
+      "crc32": "0f0093c7",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99286441,
+        99286629
+      ],
+      "compressedDataRange": [
+        99286629,
+        99334093
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        171229
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99286629,
+        99334093
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/es_MASCULINE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99334117,
+        99334315
+      ],
+      "compressedDataRange": [
+        99334315,
+        99334327
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99334315,
+        99334327
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/el.lproj/locale.pak",
+      "bytes": 210248,
+      "sha256": "a0e0a04741c9141dd60c1367cbe53cb4c316d2baca95df3ac3d1ec2451520488",
+      "crc32": "19e37459",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99334351,
+        99334539
+      ],
+      "compressedDataRange": [
+        99334539,
+        99386667
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        210248
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99334539,
+        99386667
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/ja.lproj/locale.pak",
+      "bytes": 137653,
+      "sha256": "d4a44319f53febb0a916c1b061609498770ed0bfee81adbcbf52934af3073d79",
+      "crc32": "f6bbd11e",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99386691,
+        99386879
+      ],
+      "compressedDataRange": [
+        99386879,
+        99428778
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        137653
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99386879,
+        99428778
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/th_MASCULINE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99428802,
+        99429000
+      ],
+      "compressedDataRange": [
+        99429000,
+        99429012
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99429000,
+        99429012
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/es_FEMININE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99429036,
+        99429233
+      ],
+      "compressedDataRange": [
+        99429233,
+        99429245
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99429233,
+        99429245
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/uk_NEUTER.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99429269,
+        99429464
+      ],
+      "compressedDataRange": [
+        99429464,
+        99429476
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99429464,
+        99429476
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/fa.lproj/locale.pak",
+      "bytes": 168124,
+      "sha256": "521ed615e934b11d55525ef3c09cf48d8874e80ade06d605325287d1517a7524",
+      "crc32": "8ae2e913",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99429500,
+        99429688
+      ],
+      "compressedDataRange": [
+        99429688,
+        99475771
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        168124
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99429688,
+        99475771
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/hi_FEMININE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99475795,
+        99475992
+      ],
+      "compressedDataRange": [
+        99475992,
+        99476004
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99475992,
+        99476004
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/mr.lproj/locale.pak",
+      "bytes": 237821,
+      "sha256": "64c0458a6e41ad9123e8737685c9d89eae6acda6ca061fa12d802d0c2f6973d1",
+      "crc32": "3537ba58",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99476028,
+        99476216
+      ],
+      "compressedDataRange": [
+        99476216,
+        99526877
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        237821
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99476216,
+        99526877
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/am_FEMININE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99526901,
+        99527098
+      ],
+      "compressedDataRange": [
+        99527098,
+        99527110
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99527098,
+        99527110
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/te_FEMININE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99527134,
+        99527331
+      ],
+      "compressedDataRange": [
+        99527331,
+        99527343
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99527331,
+        99527343
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/gu_NEUTER.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99527367,
+        99527562
+      ],
+      "compressedDataRange": [
+        99527562,
+        99527574
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99527562,
+        99527574
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/ja_NEUTER.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99527598,
+        99527793
+      ],
+      "compressedDataRange": [
+        99527793,
+        99527805
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99527793,
+        99527805
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/en_NEUTER.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99527829,
+        99528024
+      ],
+      "compressedDataRange": [
+        99528024,
+        99528036
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99528024,
+        99528036
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/ja_MASCULINE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99528060,
+        99528258
+      ],
+      "compressedDataRange": [
+        99528258,
+        99528270
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99528258,
+        99528270
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/mr_FEMININE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99528294,
+        99528491
+      ],
+      "compressedDataRange": [
+        99528491,
+        99528503
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99528491,
+        99528503
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/en.lproj/locale.pak",
+      "bytes": 99082,
+      "sha256": "57d63e7a79747d44d874f68397151eb4f0f94a993253591d823478af78bdc55b",
+      "crc32": "c5b002ba",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99528527,
+        99528715
+      ],
+      "compressedDataRange": [
+        99528715,
+        99566183
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        99082
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99528715,
+        99566183
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/nb_FEMININE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99566207,
+        99566404
+      ],
+      "compressedDataRange": [
+        99566404,
+        99566416
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99566404,
+        99566416
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/et_FEMININE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99566440,
+        99566637
+      ],
+      "compressedDataRange": [
+        99566637,
+        99566649
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99566637,
+        99566649
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/sl_FEMININE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99566673,
+        99566870
+      ],
+      "compressedDataRange": [
+        99566870,
+        99566882
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99566870,
+        99566882
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/he_MASCULINE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99566906,
+        99567104
+      ],
+      "compressedDataRange": [
+        99567104,
+        99567116
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99567104,
+        99567116
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/chrome_200_percent.pak",
+      "bytes": 995695,
+      "sha256": "4b7de2025e20eade5ac6e16794f575dd41abc551b9e79e6925424a41af78a96f",
+      "crc32": "a983b90d",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        99567140,
+        99567331
+      ],
+      "compressedDataRange": [
+        99567331,
+        100525037
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        995695
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        99567331,
+        100525037
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/uk.lproj/locale.pak",
+      "bytes": 190870,
+      "sha256": "78c870fc3e22009ae997a08f16a6dea0fab30e9937a78ee4dc7082964cc1f9c6",
+      "crc32": "4876b929",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        100525061,
+        100525249
+      ],
+      "compressedDataRange": [
+        100525249,
+        100574838
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        190870
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        100525249,
+        100574838
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/tr_MASCULINE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        100574862,
+        100575060
+      ],
+      "compressedDataRange": [
+        100575060,
+        100575072
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        100575060,
+        100575072
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/es_419.lproj/locale.pak",
+      "bytes": 119159,
+      "sha256": "800d7bc5bc58784d078139cad06fe2f56ff6f6b0f5b88eaf0a13e6932f29fb07",
+      "crc32": "39bb1388",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        100575096,
+        100575288
+      ],
+      "compressedDataRange": [
+        100575288,
+        100616775
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        119159
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        100575288,
+        100616775
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/en_MASCULINE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        100616799,
+        100616997
+      ],
+      "compressedDataRange": [
+        100616997,
+        100617009
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        100616997,
+        100617009
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/gu.lproj/locale.pak",
+      "bytes": 240063,
+      "sha256": "cf82b6b32bda7add658119f2876794fddb2a6f676f1386ab403c249be8d28d1b",
+      "crc32": "571a2430",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        100617033,
+        100617221
+      ],
+      "compressedDataRange": [
+        100617221,
+        100668203
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        240063
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        100617221,
+        100668203
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/ko_MASCULINE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        100668227,
+        100668425
+      ],
+      "compressedDataRange": [
+        100668425,
+        100668437
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        100668425,
+        100668437
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/zh_CN.lproj/locale.pak",
+      "bytes": 97413,
+      "sha256": "827445f8cd5e8b0159144091a37fd405fa805c33ddcec2f59082fa5e783ee3cf",
+      "crc32": "6bb31a3d",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        100668461,
+        100668652
+      ],
+      "compressedDataRange": [
+        100668652,
+        100707788
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        97413
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        100668652,
+        100707788
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/fi_NEUTER.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        100707812,
+        100708007
+      ],
+      "compressedDataRange": [
+        100708007,
+        100708019
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        100708007,
+        100708019
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/kn.lproj/locale.pak",
+      "bytes": 268552,
+      "sha256": "bd25c8f5b171bacc4ea2f560f1ee8fcad665cc27ebce4839d090e190804bb726",
+      "crc32": "79d460cf",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        100708043,
+        100708231
+      ],
+      "compressedDataRange": [
+        100708231,
+        100760254
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        268552
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        100708231,
+        100760254
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/sv_NEUTER.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        100760278,
+        100760473
+      ],
+      "compressedDataRange": [
+        100760473,
+        100760485
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        100760473,
+        100760485
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/bn_NEUTER.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        100760509,
+        100760704
+      ],
+      "compressedDataRange": [
+        100760704,
+        100760716
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        100760704,
+        100760716
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/nb.lproj/locale.pak",
+      "bytes": 108113,
+      "sha256": "409efadedddae7df1a33fde7e28a0aefdf1ff7bd662df30fb657cb0420f1a733",
+      "crc32": "51fb34e6",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        100760740,
+        100760928
+      ],
+      "compressedDataRange": [
+        100760928,
+        100800441
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        108113
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        100760928,
+        100800441
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/fil_NEUTER.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        100800465,
+        100800661
+      ],
+      "compressedDataRange": [
+        100800661,
+        100800673
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        100800661,
+        100800673
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/ml_MASCULINE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        100800697,
+        100800895
+      ],
+      "compressedDataRange": [
+        100800895,
+        100800907
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        100800895,
+        100800907
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/lv_FEMININE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        100800931,
+        100801128
+      ],
+      "compressedDataRange": [
+        100801128,
+        100801140
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        100801128,
+        100801140
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/ms_FEMININE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        100801164,
+        100801361
+      ],
+      "compressedDataRange": [
+        100801361,
+        100801373
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        100801361,
+        100801373
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/chrome_100_percent.pak",
+      "bytes": 511344,
+      "sha256": "d29236e396a20ee80676f2d2998ebc92f104e0e6683b9876d87b8d4607d0ec3d",
+      "crc32": "da42f735",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        100801397,
+        100801588
+      ],
+      "compressedDataRange": [
+        100801588,
+        101292114
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        511344
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        100801588,
+        101292114
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/th_NEUTER.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101292138,
+        101292333
+      ],
+      "compressedDataRange": [
+        101292333,
+        101292345
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101292333,
+        101292345
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/nl_FEMININE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101292369,
+        101292566
+      ],
+      "compressedDataRange": [
+        101292566,
+        101292578
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101292566,
+        101292578
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/id_MASCULINE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101292602,
+        101292800
+      ],
+      "compressedDataRange": [
+        101292800,
+        101292812
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101292800,
+        101292812
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/am.lproj/locale.pak",
+      "bytes": 168792,
+      "sha256": "b8bf0eba56fc69d47f3419a4cca9ddf0b0e437f7e1ce19d44e4aac9e25a652f9",
+      "crc32": "2773520a",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101292836,
+        101293024
+      ],
+      "compressedDataRange": [
+        101293024,
+        101340853
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        168792
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101293024,
+        101340853
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/es.lproj/locale.pak",
+      "bytes": 118880,
+      "sha256": "d39de2a33143439f378fa334125867e23db5528cf54788ae659a4f0b87555932",
+      "crc32": "a99856c4",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101340877,
+        101341065
+      ],
+      "compressedDataRange": [
+        101341065,
+        101381951
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        118880
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101341065,
+        101381951
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/ro_FEMININE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101381975,
+        101382172
+      ],
+      "compressedDataRange": [
+        101382172,
+        101382184
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101382172,
+        101382184
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/ur_NEUTER.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101382208,
+        101382403
+      ],
+      "compressedDataRange": [
+        101382403,
+        101382415
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101382403,
+        101382415
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/cs_NEUTER.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101382439,
+        101382634
+      ],
+      "compressedDataRange": [
+        101382634,
+        101382646
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101382634,
+        101382646
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/sw.lproj/locale.pak",
+      "bytes": 114923,
+      "sha256": "d091d8d2497651a06195ae2229e59f0968c38efc3f623bb755a3f1ea1652a297",
+      "crc32": "efc264cc",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101382670,
+        101382858
+      ],
+      "compressedDataRange": [
+        101382858,
+        101423367
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        114923
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101382858,
+        101423367
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/et_MASCULINE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101423391,
+        101423589
+      ],
+      "compressedDataRange": [
+        101423589,
+        101423601
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101423589,
+        101423601
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/sl.lproj/locale.pak",
+      "bytes": 116159,
+      "sha256": "9f750eff1937df07a2a422544a4a17f174472e17359f589635effd38d0e370a2",
+      "crc32": "d3a6de0e",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101423625,
+        101423813
+      ],
+      "compressedDataRange": [
+        101423813,
+        101465368
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        116159
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101423813,
+        101465368
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/pt_BR.lproj/locale.pak",
+      "bytes": 116147,
+      "sha256": "4605a46c8b5b56ec52b9d7160216c4c5e38fd4e05a1adf73edf992889d810bde",
+      "crc32": "0fef7f34",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101465392,
+        101465583
+      ],
+      "compressedDataRange": [
+        101465583,
+        101506319
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        116147
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101465583,
+        101506319
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/pt_PT_MASCULINE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101506343,
+        101506544
+      ],
+      "compressedDataRange": [
+        101506544,
+        101506556
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101506544,
+        101506556
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/da.lproj/locale.pak",
+      "bytes": 111355,
+      "sha256": "212cbf976059696ec2d59a252c97e7945a8cbec45240fffc2d1d11f72b64673a",
+      "crc32": "d2825d6f",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101506580,
+        101506768
+      ],
+      "compressedDataRange": [
+        101506768,
+        101546840
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        111355
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101506768,
+        101546840
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/zh_CN_FEMININE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101546864,
+        101547064
+      ],
+      "compressedDataRange": [
+        101547064,
+        101547076
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101547064,
+        101547076
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/af_MASCULINE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101547100,
+        101547298
+      ],
+      "compressedDataRange": [
+        101547298,
+        101547310
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101547298,
+        101547310
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/kn_MASCULINE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101547334,
+        101547532
+      ],
+      "compressedDataRange": [
+        101547532,
+        101547544
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101547532,
+        101547544
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/fil_FEMININE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101547568,
+        101547766
+      ],
+      "compressedDataRange": [
+        101547766,
+        101547778
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101547766,
+        101547778
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/zh_TW_NEUTER.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101547802,
+        101548000
+      ],
+      "compressedDataRange": [
+        101548000,
+        101548012
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101548000,
+        101548012
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/et.lproj/locale.pak",
+      "bytes": 107652,
+      "sha256": "fc8f2472d1be6c4cc0b58e59d657cf141980125031cc15a79b0f47366deda7db",
+      "crc32": "a8af213e",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101548036,
+        101548224
+      ],
+      "compressedDataRange": [
+        101548224,
+        101588533
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        107652
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101548224,
+        101588533
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/ms_NEUTER.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101588557,
+        101588752
+      ],
+      "compressedDataRange": [
+        101588752,
+        101588764
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101588752,
+        101588764
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/it.lproj/locale.pak",
+      "bytes": 117302,
+      "sha256": "fa878238c794f1b378a6e49040fd73e010362b51b1b1d812f680b70a182fe59b",
+      "crc32": "e4123b02",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101588788,
+        101588976
+      ],
+      "compressedDataRange": [
+        101588976,
+        101629494
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        117302
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101588976,
+        101629494
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/bg.lproj/locale.pak",
+      "bytes": 192663,
+      "sha256": "74e9ef262fa2aac8b4d08c0d1d37841c1a8c23c6da7ee0ec07723a01bc2584ca",
+      "crc32": "53411667",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101629518,
+        101629706
+      ],
+      "compressedDataRange": [
+        101629706,
+        101678514
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        192663
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101629706,
+        101678514
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/sk.lproj/locale.pak",
+      "bytes": 124487,
+      "sha256": "696b72b3b73b7216e4e213e0509432fd03006437214a0742e3e20789736bb92e",
+      "crc32": "15558814",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101678538,
+        101678726
+      ],
+      "compressedDataRange": [
+        101678726,
+        101723027
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        124487
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101678726,
+        101723027
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/lv_NEUTER.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101723051,
+        101723246
+      ],
+      "compressedDataRange": [
+        101723246,
+        101723258
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101723246,
+        101723258
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/it_NEUTER.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101723282,
+        101723477
+      ],
+      "compressedDataRange": [
+        101723477,
+        101723489
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101723477,
+        101723489
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/ta_MASCULINE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101723513,
+        101723711
+      ],
+      "compressedDataRange": [
+        101723711,
+        101723723
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101723711,
+        101723723
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/pt_PT.lproj/locale.pak",
+      "bytes": 117316,
+      "sha256": "32164968ad0dfbe5240bffe1a606c65ea3b3f92a1ade8539541940ed003a0667",
+      "crc32": "b82113de",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101723747,
+        101723938
+      ],
+      "compressedDataRange": [
+        101723938,
+        101764634
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        117316
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101723938,
+        101764634
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/ta_FEMININE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101764658,
+        101764855
+      ],
+      "compressedDataRange": [
+        101764855,
+        101764867
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101764855,
+        101764867
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/sk_MASCULINE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101764891,
+        101765089
+      ],
+      "compressedDataRange": [
+        101765089,
+        101765101
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101765089,
+        101765101
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/ko_NEUTER.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101765125,
+        101765320
+      ],
+      "compressedDataRange": [
+        101765320,
+        101765332
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101765320,
+        101765332
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/icudtl.dat",
+      "bytes": 10824576,
+      "sha256": "e1ed8f674bb8449731b79cae956042da59f9ecbd37c8d3f86586a22b4836e5b2",
+      "crc32": "122900bf",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        101765356,
+        101765535
+      ],
+      "compressedDataRange": [
+        101765535,
+        106388296
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        10824576
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        101765535,
+        106388296
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/cs_FEMININE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        106388320,
+        106388517
+      ],
+      "compressedDataRange": [
+        106388517,
+        106388529
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        106388517,
+        106388529
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/ur_MASCULINE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        106388553,
+        106388751
+      ],
+      "compressedDataRange": [
+        106388751,
+        106388763
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        106388751,
+        106388763
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/uk_FEMININE.lproj/locale.pak",
+      "bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+      "crc32": "e4fed0c8",
+      "compressionMethod": 8,
+      "zipLocalHeaderRange": [
+        106388787,
+        106388984
+      ],
+      "compressedDataRange": [
+        106388984,
+        106388996
+      ],
+      "rangeBase": "logical bytes of this ZIP container",
+      "expandedDataRange": [
+        0,
+        18
+      ],
+      "expandedRangeBase": "expanded outer member bytes",
+      "mode": "0o100644",
+      "format": {
+        "format": "OPAQUE_OR_UNRECOGNIZED",
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      },
+      "candidateFileCompressedDataRange": [
+        106388984,
+        106388996
+      ],
+      "candidateFileRangeNote": "Compressed bytes; not a direct byte mapping to expanded findings."
+    }
+  ]
+}

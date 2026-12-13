@@ -1,0 +1,1253 @@
+{
+  "schemaVersion": 1,
+  "kind": "B1_COMPLETE_REDACTED_RECORDS_AND_REASSEMBLY_MANIFEST",
+  "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED",
+  "candidateBytesUploaded": false,
+  "rows": [
+    {
+      "family": "28a",
+      "target": "win32-x64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-win32-x64-Setup.exe",
+        "bytes": 198710758,
+        "sha256": "fb189bb6dcf92d878a08c8ad1ddb34370eae1fb8513cdd1c4fc031b5e8fa1987",
+        "crc32": "55866027",
+        "format": {
+          "format": "PE",
+          "machine": "0x8664",
+          "headerOffset": 128,
+          "headerRange": [
+            128,
+            152
+          ],
+          "opaqueSemanticInterpretation": "UNDETERMINED"
+        }
+      },
+      "tool": {
+        "file": "verify_release_candidate_readonly.py",
+        "version": "1.0.3",
+        "sha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+        "implementation": "New standard-library implementation; no producer or earlier audit imports"
+      },
+      "exitCode": 3,
+      "technicalGateStatus": "PASS_ACTUAL_CONTAINER_SOURCE_IDENTITY_AND_KNOWN_LOCATOR_GATES",
+      "patternFindings": 1659,
+      "patternReviewRequired": 1659,
+      "tiers": {
+        "EMAIL_OR_SYNTAX_REVIEW_REQUIRED": 1435,
+        "ATTRIBUTION_OR_CONTACT_REVIEW_REQUIRED": 203,
+        "PATH_REVIEW_REQUIRED": 21
+      },
+      "knownLocatorCount": 0,
+      "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED",
+      "sourceContentBindings": 168,
+      "outerMembers": 338,
+      "summary": {
+        "file": "28a-win32-x64/summary.json",
+        "bytes": 101629,
+        "sha256": "a60f89f4ae9c7ad25c617a908560410ea1b00984426ad094dee17da80ded5a38"
+      },
+      "rawReportSha256": "73d04cf44e3415f960c20e477504e99c7b18092b8e2c918ec8bc0ccf49cc60e9",
+      "rawReportBytes": 2553659,
+      "publishedShardCount": 28
+    },
+    {
+      "family": "28a",
+      "target": "darwin-arm64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-macOS-Apple-arm64-candidate.zip",
+        "bytes": 158243330,
+        "sha256": "04322c008e4b57a124930994085cab3f84c049b39910569de046b9e210a5a2eb",
+        "crc32": "e65a542c",
+        "format": {
+          "format": "ZIP",
+          "magicRange": [
+            0,
+            4
+          ],
+          "opaqueSemanticInterpretation": "UNDETERMINED"
+        }
+      },
+      "tool": {
+        "file": "verify_release_candidate_readonly.py",
+        "version": "1.0.3",
+        "sha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+        "implementation": "New standard-library implementation; no producer or earlier audit imports"
+      },
+      "exitCode": 3,
+      "technicalGateStatus": "PASS_ACTUAL_CONTAINER_SOURCE_IDENTITY_AND_KNOWN_LOCATOR_GATES",
+      "patternFindings": 245,
+      "patternReviewRequired": 245,
+      "tiers": {
+        "EMAIL_OR_SYNTAX_REVIEW_REQUIRED": 88,
+        "PATH_REVIEW_REQUIRED": 23,
+        "ATTRIBUTION_OR_CONTACT_REVIEW_REQUIRED": 134
+      },
+      "knownLocatorCount": 0,
+      "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED",
+      "sourceContentBindings": 168,
+      "outerMembers": 395,
+      "summary": {
+        "file": "28a-darwin-arm64/summary.json",
+        "bytes": 54209,
+        "sha256": "aca1209687cd9134077fa6528d19c53ff20eb9883bd0bc07119d2dab9a6a5e8a"
+      },
+      "rawReportSha256": "066ed12afef71350a54bb3615e408451e7bb26ea35a2133213f907d493debfe7",
+      "rawReportBytes": 1625343,
+      "publishedShardCount": 21
+    },
+    {
+      "family": "28a",
+      "target": "darwin-x64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-macOS-Intel-x64-candidate.zip",
+        "bytes": 162698973,
+        "sha256": "18270a8afddb930229d95fd6702111a33cc90062970542afb8e123cb3dd0056d",
+        "crc32": "58a0fb15",
+        "format": {
+          "format": "ZIP",
+          "magicRange": [
+            0,
+            4
+          ],
+          "opaqueSemanticInterpretation": "UNDETERMINED"
+        }
+      },
+      "tool": {
+        "file": "verify_release_candidate_readonly.py",
+        "version": "1.0.3",
+        "sha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+        "implementation": "New standard-library implementation; no producer or earlier audit imports"
+      },
+      "exitCode": 3,
+      "technicalGateStatus": "PASS_ACTUAL_CONTAINER_SOURCE_IDENTITY_AND_KNOWN_LOCATOR_GATES",
+      "patternFindings": 250,
+      "patternReviewRequired": 250,
+      "tiers": {
+        "EMAIL_OR_SYNTAX_REVIEW_REQUIRED": 93,
+        "ATTRIBUTION_OR_CONTACT_REVIEW_REQUIRED": 134,
+        "PATH_REVIEW_REQUIRED": 23
+      },
+      "knownLocatorCount": 0,
+      "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED",
+      "sourceContentBindings": 168,
+      "outerMembers": 395,
+      "summary": {
+        "file": "28a-darwin-x64/summary.json",
+        "bytes": 54053,
+        "sha256": "6388ce8c5c505ea73739175df39ce137953493d37d930051ebbbd5519b6c4881"
+      },
+      "rawReportSha256": "60082923379d8853901017df6642f359b30839a802b4a04a631670cdb38130c8",
+      "rawReportBytes": 1629087,
+      "publishedShardCount": 21
+    },
+    {
+      "family": "94b",
+      "target": "win32-x64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-win32-x64-Setup.exe",
+        "bytes": 198684916,
+        "sha256": "53afdce173546e0f495db44142aa44e482d4c104b83fa0ae776bd3009ab4749b",
+        "crc32": "e2287b2b",
+        "format": {
+          "format": "PE",
+          "machine": "0x8664",
+          "headerOffset": 128,
+          "headerRange": [
+            128,
+            152
+          ],
+          "opaqueSemanticInterpretation": "UNDETERMINED"
+        }
+      },
+      "tool": {
+        "file": "verify_release_candidate_readonly.py",
+        "version": "1.0.3",
+        "sha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+        "implementation": "New standard-library implementation; no producer or earlier audit imports"
+      },
+      "exitCode": 3,
+      "technicalGateStatus": "PASS_ACTUAL_CONTAINER_SOURCE_IDENTITY_AND_KNOWN_LOCATOR_GATES",
+      "patternFindings": 1659,
+      "patternReviewRequired": 1659,
+      "tiers": {
+        "EMAIL_OR_SYNTAX_REVIEW_REQUIRED": 1435,
+        "ATTRIBUTION_OR_CONTACT_REVIEW_REQUIRED": 203,
+        "PATH_REVIEW_REQUIRED": 21
+      },
+      "knownLocatorCount": 0,
+      "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED",
+      "sourceContentBindings": 168,
+      "outerMembers": 338,
+      "summary": {
+        "file": "94b-win32-x64/summary.json",
+        "bytes": 101630,
+        "sha256": "e7b3db5d12ca1a044006b9b880c2fe185a30ca5103f9a9d415070bbb2b271c21"
+      },
+      "rawReportSha256": "d9497f2f0e451e10bb2f85aa432d69df07da277cda9d7fac499e020dc177b95e",
+      "rawReportBytes": 2549237,
+      "publishedShardCount": 28
+    },
+    {
+      "family": "94b",
+      "target": "darwin-arm64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-macOS-Apple-arm64-candidate.zip",
+        "bytes": 158217435,
+        "sha256": "a3711f8057be0961232bdddda6c8755e13788be9e6c7852c9267331abd7e38db",
+        "crc32": "08dfb50e",
+        "format": {
+          "format": "ZIP",
+          "magicRange": [
+            0,
+            4
+          ],
+          "opaqueSemanticInterpretation": "UNDETERMINED"
+        }
+      },
+      "tool": {
+        "file": "verify_release_candidate_readonly.py",
+        "version": "1.0.3",
+        "sha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+        "implementation": "New standard-library implementation; no producer or earlier audit imports"
+      },
+      "exitCode": 3,
+      "technicalGateStatus": "PASS_ACTUAL_CONTAINER_SOURCE_IDENTITY_AND_KNOWN_LOCATOR_GATES",
+      "patternFindings": 245,
+      "patternReviewRequired": 245,
+      "tiers": {
+        "EMAIL_OR_SYNTAX_REVIEW_REQUIRED": 88,
+        "PATH_REVIEW_REQUIRED": 23,
+        "ATTRIBUTION_OR_CONTACT_REVIEW_REQUIRED": 134
+      },
+      "knownLocatorCount": 0,
+      "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED",
+      "sourceContentBindings": 168,
+      "outerMembers": 395,
+      "summary": {
+        "file": "94b-darwin-arm64/summary.json",
+        "bytes": 54209,
+        "sha256": "34e9483102839be7457f180ea7c57c64ea33a8493f8a10157ac27523f2c089e9"
+      },
+      "rawReportSha256": "ef34c1b76f9c824f73b1a81ae17916324def1aa44392976ca74336860ae354c3",
+      "rawReportBytes": 1620920,
+      "publishedShardCount": 21
+    },
+    {
+      "family": "94b",
+      "target": "darwin-x64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-macOS-Intel-x64-candidate.zip",
+        "bytes": 162673078,
+        "sha256": "2516d323f5fbebaea217a7fae457d3f88f0267e2230d83c9c27caf7cca56420f",
+        "crc32": "e6a50835",
+        "format": {
+          "format": "ZIP",
+          "magicRange": [
+            0,
+            4
+          ],
+          "opaqueSemanticInterpretation": "UNDETERMINED"
+        }
+      },
+      "tool": {
+        "file": "verify_release_candidate_readonly.py",
+        "version": "1.0.3",
+        "sha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+        "implementation": "New standard-library implementation; no producer or earlier audit imports"
+      },
+      "exitCode": 3,
+      "technicalGateStatus": "PASS_ACTUAL_CONTAINER_SOURCE_IDENTITY_AND_KNOWN_LOCATOR_GATES",
+      "patternFindings": 250,
+      "patternReviewRequired": 250,
+      "tiers": {
+        "EMAIL_OR_SYNTAX_REVIEW_REQUIRED": 93,
+        "ATTRIBUTION_OR_CONTACT_REVIEW_REQUIRED": 134,
+        "PATH_REVIEW_REQUIRED": 23
+      },
+      "knownLocatorCount": 0,
+      "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED",
+      "sourceContentBindings": 168,
+      "outerMembers": 395,
+      "summary": {
+        "file": "94b-darwin-x64/summary.json",
+        "bytes": 54053,
+        "sha256": "11000ffa8bcc5bb4f837596a97a63c6e2e60a02f0d00632c7746103d75ee0d5c"
+      },
+      "rawReportSha256": "2d43e24e6bc6446d975822626f3453c176558b77c34e6d5db19c28f61e94518d",
+      "rawReportBytes": 1624664,
+      "publishedShardCount": 21
+    }
+  ],
+  "files": [
+    {
+      "file": "28a-win32-x64/part-001.json",
+      "bytes": 96219,
+      "sha256": "767da53d5e27e262709a9da8704bd84f60c85c30d2f4fba8a32ded82f7936e8f",
+      "firstIndex": 0,
+      "count": 103
+    },
+    {
+      "file": "28a-win32-x64/part-002.json",
+      "bytes": 95980,
+      "sha256": "2a6589b18340d8828634e13f7034bcd36e770f255ac2972d3336644704dfb37b",
+      "firstIndex": 103,
+      "count": 97
+    },
+    {
+      "file": "28a-win32-x64/part-003.json",
+      "bytes": 95771,
+      "sha256": "d10e601781ceed1d9aab364f4dcedb740fbbc6f891e550a97e152345abf677f9",
+      "firstIndex": 200,
+      "count": 97
+    },
+    {
+      "file": "28a-win32-x64/part-004.json",
+      "bytes": 39233,
+      "sha256": "b7de31edad7389bc52e8c8517ba58c37f37584ee20d6a111f75081a2f9b6d3f5",
+      "firstIndex": 297,
+      "count": 41
+    },
+    {
+      "file": "28a-win32-x64/part-005.json",
+      "bytes": 97256,
+      "sha256": "446e65853cf05fe582aff66412292c4fa32619e7d7079727400874f97233bf8c",
+      "firstIndex": 0,
+      "count": 139
+    },
+    {
+      "file": "28a-win32-x64/part-006.json",
+      "bytes": 96632,
+      "sha256": "b4d1d7cbe6b3343f62e12c50b7e98a16cdccef4a394ffb62c8e79da390b6796b",
+      "firstIndex": 139,
+      "count": 136
+    },
+    {
+      "file": "28a-win32-x64/part-007.json",
+      "bytes": 97049,
+      "sha256": "fe88c1b7c08440e3bd9a235129bab699b10bd84085e128010ed8f271bd7896ab",
+      "firstIndex": 275,
+      "count": 136
+    },
+    {
+      "file": "28a-win32-x64/part-008.json",
+      "bytes": 91225,
+      "sha256": "39bb7a49b24e6e062d98d84eb352386f6b13612f67133210cc924af7f856c5b6",
+      "firstIndex": 411,
+      "count": 128
+    },
+    {
+      "file": "28a-win32-x64/part-009.json",
+      "bytes": 93762,
+      "sha256": "7af37cd6b3ee0049cf189119dc7a5198da04269fe1e3151a3212df570155e870",
+      "firstIndex": 0,
+      "count": 308
+    },
+    {
+      "file": "28a-win32-x64/part-010.json",
+      "bytes": 54778,
+      "sha256": "af1acad7733526cae710711dd2176c007ac38b489c6eb7ecc1621856c2aca6ec",
+      "firstIndex": 308,
+      "count": 181
+    },
+    {
+      "file": "28a-win32-x64/part-011.json",
+      "bytes": 94213,
+      "sha256": "a64c707fd5f650e9cbd04ffea1ed719fbe743cebd7c84ef154482872d73db5d7",
+      "firstIndex": 0,
+      "count": 127
+    },
+    {
+      "file": "28a-win32-x64/part-012.json",
+      "bytes": 2297,
+      "sha256": "a04b8f2056b78b2eaec7cdd35f956582c57f0eb7b72853ff604e8616b3dad773",
+      "firstIndex": 127,
+      "count": 4
+    },
+    {
+      "file": "28a-win32-x64/part-013.json",
+      "bytes": 94033,
+      "sha256": "8548337360c0af0fe27f11b11c5f7e3763d4fa1b051f6af954b3a92e5fbb4a59",
+      "firstIndex": 0,
+      "count": 121
+    },
+    {
+      "file": "28a-win32-x64/part-014.json",
+      "bytes": 93382,
+      "sha256": "4890dcb88169400e93874bb1d3a90115dfdf0d3b540a500cc20a360f8320c25e",
+      "firstIndex": 121,
+      "count": 116
+    },
+    {
+      "file": "28a-win32-x64/part-015.json",
+      "bytes": 93446,
+      "sha256": "b8c47f513ab4595c599b55ae381470ac1bdcff3bc1853463c135d1bef91961c2",
+      "firstIndex": 237,
+      "count": 113
+    },
+    {
+      "file": "28a-win32-x64/part-016.json",
+      "bytes": 93534,
+      "sha256": "809d0e43b9729fe79cd43eabeaaac15b7d8845ae568b4b821ed0277aad08c8d3",
+      "firstIndex": 350,
+      "count": 114
+    },
+    {
+      "file": "28a-win32-x64/part-017.json",
+      "bytes": 93663,
+      "sha256": "ddbcd9dec4a26e46c57835cea46c21cfaaa802ed7df4d3d96ae06423aec909e5",
+      "firstIndex": 464,
+      "count": 114
+    },
+    {
+      "file": "28a-win32-x64/part-018.json",
+      "bytes": 93762,
+      "sha256": "3deb57e17a159ab034a5dc7dcba08b572ce60f6445427fc2a5794c370d4e1264",
+      "firstIndex": 578,
+      "count": 114
+    },
+    {
+      "file": "28a-win32-x64/part-019.json",
+      "bytes": 93762,
+      "sha256": "f874ea498503d15ced236ad1b0b8ebd8eb33f9f66d5df04eb40ee8c3d11b6108",
+      "firstIndex": 692,
+      "count": 114
+    },
+    {
+      "file": "28a-win32-x64/part-020.json",
+      "bytes": 93762,
+      "sha256": "235c9263395788da5bb18052bd328803f251b13c00e02a29285935ad41bef950",
+      "firstIndex": 806,
+      "count": 114
+    },
+    {
+      "file": "28a-win32-x64/part-021.json",
+      "bytes": 93762,
+      "sha256": "f4ed5833a6c325e7ff814e1ca17a08e21afc5cfe846434297607a2d75f1fb0a0",
+      "firstIndex": 920,
+      "count": 114
+    },
+    {
+      "file": "28a-win32-x64/part-022.json",
+      "bytes": 93763,
+      "sha256": "2471cccba698211830ce7df64fb26f9b111c3e1e14d6dbfbc6dcb121912138e5",
+      "firstIndex": 1034,
+      "count": 114
+    },
+    {
+      "file": "28a-win32-x64/part-023.json",
+      "bytes": 93763,
+      "sha256": "a2558e7497016ae53f8eb935ab68b827b4eb32456066a78da7a8e87255f10105",
+      "firstIndex": 1148,
+      "count": 114
+    },
+    {
+      "file": "28a-win32-x64/part-024.json",
+      "bytes": 93763,
+      "sha256": "1e68656c1bed35950292616007341d3bc915ebfa09757d05c040105a3e01dfff",
+      "firstIndex": 1262,
+      "count": 114
+    },
+    {
+      "file": "28a-win32-x64/part-025.json",
+      "bytes": 93762,
+      "sha256": "2965b6029101e0fcd4847ecfff9b9a37638b9551be659d8881e6ab2ee7dfdb0a",
+      "firstIndex": 1376,
+      "count": 114
+    },
+    {
+      "file": "28a-win32-x64/part-026.json",
+      "bytes": 93763,
+      "sha256": "31820f7727079841c9a5ed856323616cc3a8d0abc1c4ed24351293c8e7b410d7",
+      "firstIndex": 1490,
+      "count": 114
+    },
+    {
+      "file": "28a-win32-x64/part-027.json",
+      "bytes": 44446,
+      "sha256": "c8689bb5e2b92eaae859d6e1b5e21d32bb3caf99687c6e9191af30958d154dd9",
+      "firstIndex": 1604,
+      "count": 55
+    },
+    {
+      "file": "28a-win32-x64/summary.json",
+      "bytes": 101629,
+      "sha256": "a60f89f4ae9c7ad25c617a908560410ea1b00984426ad094dee17da80ded5a38"
+    },
+    {
+      "file": "28a-darwin-arm64/part-001.json",
+      "bytes": 95570,
+      "sha256": "c2ecbfd0d0c160166577ce41be142e53ccd7c65dc75cec66816e1ba5a12408e4",
+      "firstIndex": 0,
+      "count": 94
+    },
+    {
+      "file": "28a-darwin-arm64/part-002.json",
+      "bytes": 95660,
+      "sha256": "846d6aa42fd6619e48ef037cb65323d48574e4db38d5d9fa345bb7b4cab2de39",
+      "firstIndex": 94,
+      "count": 94
+    },
+    {
+      "file": "28a-darwin-arm64/part-003.json",
+      "bytes": 95493,
+      "sha256": "51a63cacfba30ac7f303495731ca566358655e48ddff3fbbe7494737b1f64065",
+      "firstIndex": 188,
+      "count": 93
+    },
+    {
+      "file": "28a-darwin-arm64/part-004.json",
+      "bytes": 95848,
+      "sha256": "136baf26986d9e006bb063cc0db0d16ad51e17b463438ff072b02e6ce43cdfcb",
+      "firstIndex": 281,
+      "count": 96
+    },
+    {
+      "file": "28a-darwin-arm64/part-005.json",
+      "bytes": 17650,
+      "sha256": "6d256a8b5c0e2cd8a9e6611121ba9bb33b1dbab90a65273399cfa477fb8b023d",
+      "firstIndex": 377,
+      "count": 18
+    },
+    {
+      "file": "28a-darwin-arm64/part-006.json",
+      "bytes": 97256,
+      "sha256": "446e65853cf05fe582aff66412292c4fa32619e7d7079727400874f97233bf8c",
+      "firstIndex": 0,
+      "count": 139
+    },
+    {
+      "file": "28a-darwin-arm64/part-007.json",
+      "bytes": 96632,
+      "sha256": "b4d1d7cbe6b3343f62e12c50b7e98a16cdccef4a394ffb62c8e79da390b6796b",
+      "firstIndex": 139,
+      "count": 136
+    },
+    {
+      "file": "28a-darwin-arm64/part-008.json",
+      "bytes": 97049,
+      "sha256": "fe88c1b7c08440e3bd9a235129bab699b10bd84085e128010ed8f271bd7896ab",
+      "firstIndex": 275,
+      "count": 136
+    },
+    {
+      "file": "28a-darwin-arm64/part-009.json",
+      "bytes": 91225,
+      "sha256": "39bb7a49b24e6e062d98d84eb352386f6b13612f67133210cc924af7f856c5b6",
+      "firstIndex": 411,
+      "count": 128
+    },
+    {
+      "file": "28a-darwin-arm64/part-010.json",
+      "bytes": 93762,
+      "sha256": "7af37cd6b3ee0049cf189119dc7a5198da04269fe1e3151a3212df570155e870",
+      "firstIndex": 0,
+      "count": 308
+    },
+    {
+      "file": "28a-darwin-arm64/part-011.json",
+      "bytes": 54778,
+      "sha256": "af1acad7733526cae710711dd2176c007ac38b489c6eb7ecc1621856c2aca6ec",
+      "firstIndex": 308,
+      "count": 181
+    },
+    {
+      "file": "28a-darwin-arm64/part-012.json",
+      "bytes": 94213,
+      "sha256": "a64c707fd5f650e9cbd04ffea1ed719fbe743cebd7c84ef154482872d73db5d7",
+      "firstIndex": 0,
+      "count": 127
+    },
+    {
+      "file": "28a-darwin-arm64/part-013.json",
+      "bytes": 2297,
+      "sha256": "a04b8f2056b78b2eaec7cdd35f956582c57f0eb7b72853ff604e8616b3dad773",
+      "firstIndex": 127,
+      "count": 4
+    },
+    {
+      "file": "28a-darwin-arm64/part-014.json",
+      "bytes": 95926,
+      "sha256": "12837d71038f655a0cf0303c78bcd1030fa6fc9cd5f1f542cfdbf782ca00b2cf",
+      "firstIndex": 0,
+      "count": 146
+    },
+    {
+      "file": "28a-darwin-arm64/part-015.json",
+      "bytes": 27952,
+      "sha256": "ec9f466adb12407f65ddca44ddcdbcbd2ed819046f0eee0b21ab2a2b6be377b8",
+      "firstIndex": 146,
+      "count": 42
+    },
+    {
+      "file": "28a-darwin-arm64/part-016.json",
+      "bytes": 81036,
+      "sha256": "64e6e84c41b7058184175e41255ae7bca5e13a69ed6042b5435084483901e1bf",
+      "firstIndex": 0,
+      "count": 1
+    },
+    {
+      "file": "28a-darwin-arm64/part-017.json",
+      "bytes": 42895,
+      "sha256": "2f17d6d5425e354fd4cb20846b44e2244c28f3acce8062eb5dab248dedb577d4",
+      "firstIndex": 1,
+      "count": 1
+    },
+    {
+      "file": "28a-darwin-arm64/part-018.json",
+      "bytes": 93604,
+      "sha256": "ebc51459fd2a2c0df8eee25e4b5f69ff2e2438afd37d0e7545fde89771ad2df6",
+      "firstIndex": 0,
+      "count": 117
+    },
+    {
+      "file": "28a-darwin-arm64/part-019.json",
+      "bytes": 94006,
+      "sha256": "74a0239a9c388354857657840dca4193f1e600c7f32f64d34000b38449fdccfd",
+      "firstIndex": 117,
+      "count": 116
+    },
+    {
+      "file": "28a-darwin-arm64/part-020.json",
+      "bytes": 10426,
+      "sha256": "6a30ae45c8100c8e435508038533b6249eb23cad06613331ccc4ba550e81bf15",
+      "firstIndex": 233,
+      "count": 12
+    },
+    {
+      "file": "28a-darwin-arm64/summary.json",
+      "bytes": 54209,
+      "sha256": "aca1209687cd9134077fa6528d19c53ff20eb9883bd0bc07119d2dab9a6a5e8a"
+    },
+    {
+      "file": "28a-darwin-x64/part-001.json",
+      "bytes": 95491,
+      "sha256": "957bf2558eb0ff1f1d40a0dc76ba01e89ca3d1097c54a4f5b18936fcae73f140",
+      "firstIndex": 0,
+      "count": 94
+    },
+    {
+      "file": "28a-darwin-x64/part-002.json",
+      "bytes": 95839,
+      "sha256": "6fee08ed8f0fcf2ddbe351ea013d2518fa075bcc679bda87927ffdbaf7600081",
+      "firstIndex": 94,
+      "count": 94
+    },
+    {
+      "file": "28a-darwin-x64/part-003.json",
+      "bytes": 95503,
+      "sha256": "3151d9288911993e70d04c1e9184188f35634047d0fe84f32a3af0add6d0e7e1",
+      "firstIndex": 188,
+      "count": 93
+    },
+    {
+      "file": "28a-darwin-x64/part-004.json",
+      "bytes": 95654,
+      "sha256": "53690dbeb1d45d82a345641e0184e92445f31a6136e1027a53679cdb8c4f2bf6",
+      "firstIndex": 281,
+      "count": 96
+    },
+    {
+      "file": "28a-darwin-x64/part-005.json",
+      "bytes": 17614,
+      "sha256": "047cdc180d2200f16ed9670ce4e8ebfa0ae177fd12ac56381d3b1dbdc729d0f1",
+      "firstIndex": 377,
+      "count": 18
+    },
+    {
+      "file": "28a-darwin-x64/part-006.json",
+      "bytes": 97256,
+      "sha256": "446e65853cf05fe582aff66412292c4fa32619e7d7079727400874f97233bf8c",
+      "firstIndex": 0,
+      "count": 139
+    },
+    {
+      "file": "28a-darwin-x64/part-007.json",
+      "bytes": 96632,
+      "sha256": "b4d1d7cbe6b3343f62e12c50b7e98a16cdccef4a394ffb62c8e79da390b6796b",
+      "firstIndex": 139,
+      "count": 136
+    },
+    {
+      "file": "28a-darwin-x64/part-008.json",
+      "bytes": 97049,
+      "sha256": "fe88c1b7c08440e3bd9a235129bab699b10bd84085e128010ed8f271bd7896ab",
+      "firstIndex": 275,
+      "count": 136
+    },
+    {
+      "file": "28a-darwin-x64/part-009.json",
+      "bytes": 91225,
+      "sha256": "39bb7a49b24e6e062d98d84eb352386f6b13612f67133210cc924af7f856c5b6",
+      "firstIndex": 411,
+      "count": 128
+    },
+    {
+      "file": "28a-darwin-x64/part-010.json",
+      "bytes": 93762,
+      "sha256": "7af37cd6b3ee0049cf189119dc7a5198da04269fe1e3151a3212df570155e870",
+      "firstIndex": 0,
+      "count": 308
+    },
+    {
+      "file": "28a-darwin-x64/part-011.json",
+      "bytes": 54778,
+      "sha256": "af1acad7733526cae710711dd2176c007ac38b489c6eb7ecc1621856c2aca6ec",
+      "firstIndex": 308,
+      "count": 181
+    },
+    {
+      "file": "28a-darwin-x64/part-012.json",
+      "bytes": 94213,
+      "sha256": "a64c707fd5f650e9cbd04ffea1ed719fbe743cebd7c84ef154482872d73db5d7",
+      "firstIndex": 0,
+      "count": 127
+    },
+    {
+      "file": "28a-darwin-x64/part-013.json",
+      "bytes": 2297,
+      "sha256": "a04b8f2056b78b2eaec7cdd35f956582c57f0eb7b72853ff604e8616b3dad773",
+      "firstIndex": 127,
+      "count": 4
+    },
+    {
+      "file": "28a-darwin-x64/part-014.json",
+      "bytes": 95926,
+      "sha256": "12837d71038f655a0cf0303c78bcd1030fa6fc9cd5f1f542cfdbf782ca00b2cf",
+      "firstIndex": 0,
+      "count": 146
+    },
+    {
+      "file": "28a-darwin-x64/part-015.json",
+      "bytes": 27952,
+      "sha256": "ec9f466adb12407f65ddca44ddcdbcbd2ed819046f0eee0b21ab2a2b6be377b8",
+      "firstIndex": 146,
+      "count": 42
+    },
+    {
+      "file": "28a-darwin-x64/part-016.json",
+      "bytes": 81034,
+      "sha256": "6652db0fe2c59dd044d07c66e66547255e8394e91c1d50d23d7151133252d55b",
+      "firstIndex": 0,
+      "count": 1
+    },
+    {
+      "file": "28a-darwin-x64/part-017.json",
+      "bytes": 42889,
+      "sha256": "01c90d36135d9a640707b35ac880905ade2f387fdbf2b0f1617ab8f53485006a",
+      "firstIndex": 1,
+      "count": 1
+    },
+    {
+      "file": "28a-darwin-x64/part-018.json",
+      "bytes": 94099,
+      "sha256": "ed06e3aa34ca75353b3ec6fcf448ab923b9152ea76c5565f9e5705c594486e17",
+      "firstIndex": 0,
+      "count": 121
+    },
+    {
+      "file": "28a-darwin-x64/part-019.json",
+      "bytes": 93900,
+      "sha256": "79fb85e420d9b3970fa789a1043040ff541137b7a8ab85fb077f6cdba5492cf0",
+      "firstIndex": 121,
+      "count": 113
+    },
+    {
+      "file": "28a-darwin-x64/part-020.json",
+      "bytes": 13756,
+      "sha256": "ad65531ec9f8fa62c76ac011d2a98f59aa64c918e9298094da6f0ae5d20f5416",
+      "firstIndex": 234,
+      "count": 16
+    },
+    {
+      "file": "28a-darwin-x64/summary.json",
+      "bytes": 54053,
+      "sha256": "6388ce8c5c505ea73739175df39ce137953493d37d930051ebbbd5519b6c4881"
+    },
+    {
+      "file": "94b-win32-x64/part-001.json",
+      "bytes": 96219,
+      "sha256": "870be712f2997ef49bb4f92a35042f2e7073eb3bedc22f0d1aa7e80bb2adeb3a",
+      "firstIndex": 0,
+      "count": 103
+    },
+    {
+      "file": "94b-win32-x64/part-002.json",
+      "bytes": 95980,
+      "sha256": "021931e156a2d81baa7ecec6a5d80f82a0a53042c8aa26b7f3fb9e53b633b0a3",
+      "firstIndex": 103,
+      "count": 97
+    },
+    {
+      "file": "94b-win32-x64/part-003.json",
+      "bytes": 95771,
+      "sha256": "646f5d706f4618279262039b7af0a2fbbe9759b9f2b790c63bea931defd12723",
+      "firstIndex": 200,
+      "count": 97
+    },
+    {
+      "file": "94b-win32-x64/part-004.json",
+      "bytes": 39233,
+      "sha256": "7eb16c071293beb9c5c8a0cf53b2922d813562190581e787eeb2884d7f53bcf3",
+      "firstIndex": 297,
+      "count": 41
+    },
+    {
+      "file": "94b-win32-x64/part-005.json",
+      "bytes": 97238,
+      "sha256": "6f4b812bdf97e7104ea95b04aaf6be2df3c43697a326c55ec3cf00013f40ef76",
+      "firstIndex": 0,
+      "count": 139
+    },
+    {
+      "file": "94b-win32-x64/part-006.json",
+      "bytes": 96692,
+      "sha256": "1020da60e585a31cf66e72650f5efcb776224680ba988a99347af8e461a2dadb",
+      "firstIndex": 139,
+      "count": 136
+    },
+    {
+      "file": "94b-win32-x64/part-007.json",
+      "bytes": 97028,
+      "sha256": "93ab6fca42f26b2e13dc709d22c95a89bc037949df587747046464faf5d9992e",
+      "firstIndex": 275,
+      "count": 136
+    },
+    {
+      "file": "94b-win32-x64/part-008.json",
+      "bytes": 88360,
+      "sha256": "2ec55b82220a4808eaf292f769f7c53384c488eae942c262b30c6402895764a6",
+      "firstIndex": 411,
+      "count": 124
+    },
+    {
+      "file": "94b-win32-x64/part-009.json",
+      "bytes": 93772,
+      "sha256": "d45903021594ab2f18160eeb24f6a9276c9617cdfa8488068f7a12d5b545c6ff",
+      "firstIndex": 0,
+      "count": 308
+    },
+    {
+      "file": "94b-win32-x64/part-010.json",
+      "bytes": 53573,
+      "sha256": "bd26705829821886822beb2b07316cbfcf9d6d4c90bc06a1847c7723fae30124",
+      "firstIndex": 308,
+      "count": 177
+    },
+    {
+      "file": "94b-win32-x64/part-011.json",
+      "bytes": 94213,
+      "sha256": "a64c707fd5f650e9cbd04ffea1ed719fbe743cebd7c84ef154482872d73db5d7",
+      "firstIndex": 0,
+      "count": 127
+    },
+    {
+      "file": "94b-win32-x64/part-012.json",
+      "bytes": 2297,
+      "sha256": "a04b8f2056b78b2eaec7cdd35f956582c57f0eb7b72853ff604e8616b3dad773",
+      "firstIndex": 127,
+      "count": 4
+    },
+    {
+      "file": "94b-win32-x64/part-013.json",
+      "bytes": 94033,
+      "sha256": "96c129cba4ba3c4309cef89739d10d4c19120d00135b7f38d9b7aa5a831184ee",
+      "firstIndex": 0,
+      "count": 121
+    },
+    {
+      "file": "94b-win32-x64/part-014.json",
+      "bytes": 93382,
+      "sha256": "4890dcb88169400e93874bb1d3a90115dfdf0d3b540a500cc20a360f8320c25e",
+      "firstIndex": 121,
+      "count": 116
+    },
+    {
+      "file": "94b-win32-x64/part-015.json",
+      "bytes": 93446,
+      "sha256": "b8c47f513ab4595c599b55ae381470ac1bdcff3bc1853463c135d1bef91961c2",
+      "firstIndex": 237,
+      "count": 113
+    },
+    {
+      "file": "94b-win32-x64/part-016.json",
+      "bytes": 93534,
+      "sha256": "809d0e43b9729fe79cd43eabeaaac15b7d8845ae568b4b821ed0277aad08c8d3",
+      "firstIndex": 350,
+      "count": 114
+    },
+    {
+      "file": "94b-win32-x64/part-017.json",
+      "bytes": 93663,
+      "sha256": "ddbcd9dec4a26e46c57835cea46c21cfaaa802ed7df4d3d96ae06423aec909e5",
+      "firstIndex": 464,
+      "count": 114
+    },
+    {
+      "file": "94b-win32-x64/part-018.json",
+      "bytes": 93762,
+      "sha256": "3deb57e17a159ab034a5dc7dcba08b572ce60f6445427fc2a5794c370d4e1264",
+      "firstIndex": 578,
+      "count": 114
+    },
+    {
+      "file": "94b-win32-x64/part-019.json",
+      "bytes": 93762,
+      "sha256": "f874ea498503d15ced236ad1b0b8ebd8eb33f9f66d5df04eb40ee8c3d11b6108",
+      "firstIndex": 692,
+      "count": 114
+    },
+    {
+      "file": "94b-win32-x64/part-020.json",
+      "bytes": 93762,
+      "sha256": "235c9263395788da5bb18052bd328803f251b13c00e02a29285935ad41bef950",
+      "firstIndex": 806,
+      "count": 114
+    },
+    {
+      "file": "94b-win32-x64/part-021.json",
+      "bytes": 93762,
+      "sha256": "f4ed5833a6c325e7ff814e1ca17a08e21afc5cfe846434297607a2d75f1fb0a0",
+      "firstIndex": 920,
+      "count": 114
+    },
+    {
+      "file": "94b-win32-x64/part-022.json",
+      "bytes": 93763,
+      "sha256": "2471cccba698211830ce7df64fb26f9b111c3e1e14d6dbfbc6dcb121912138e5",
+      "firstIndex": 1034,
+      "count": 114
+    },
+    {
+      "file": "94b-win32-x64/part-023.json",
+      "bytes": 93763,
+      "sha256": "a2558e7497016ae53f8eb935ab68b827b4eb32456066a78da7a8e87255f10105",
+      "firstIndex": 1148,
+      "count": 114
+    },
+    {
+      "file": "94b-win32-x64/part-024.json",
+      "bytes": 93763,
+      "sha256": "1e68656c1bed35950292616007341d3bc915ebfa09757d05c040105a3e01dfff",
+      "firstIndex": 1262,
+      "count": 114
+    },
+    {
+      "file": "94b-win32-x64/part-025.json",
+      "bytes": 93762,
+      "sha256": "2965b6029101e0fcd4847ecfff9b9a37638b9551be659d8881e6ab2ee7dfdb0a",
+      "firstIndex": 1376,
+      "count": 114
+    },
+    {
+      "file": "94b-win32-x64/part-026.json",
+      "bytes": 93763,
+      "sha256": "31820f7727079841c9a5ed856323616cc3a8d0abc1c4ed24351293c8e7b410d7",
+      "firstIndex": 1490,
+      "count": 114
+    },
+    {
+      "file": "94b-win32-x64/part-027.json",
+      "bytes": 44446,
+      "sha256": "c8689bb5e2b92eaae859d6e1b5e21d32bb3caf99687c6e9191af30958d154dd9",
+      "firstIndex": 1604,
+      "count": 55
+    },
+    {
+      "file": "94b-win32-x64/summary.json",
+      "bytes": 101630,
+      "sha256": "e7b3db5d12ca1a044006b9b880c2fe185a30ca5103f9a9d415070bbb2b271c21"
+    },
+    {
+      "file": "94b-darwin-arm64/part-001.json",
+      "bytes": 95570,
+      "sha256": "c2ecbfd0d0c160166577ce41be142e53ccd7c65dc75cec66816e1ba5a12408e4",
+      "firstIndex": 0,
+      "count": 94
+    },
+    {
+      "file": "94b-darwin-arm64/part-002.json",
+      "bytes": 95660,
+      "sha256": "846d6aa42fd6619e48ef037cb65323d48574e4db38d5d9fa345bb7b4cab2de39",
+      "firstIndex": 94,
+      "count": 94
+    },
+    {
+      "file": "94b-darwin-arm64/part-003.json",
+      "bytes": 95493,
+      "sha256": "75f2fc9887b469323a9576772e7613ef1f71ccb4a46e8505899930eed7589d93",
+      "firstIndex": 188,
+      "count": 93
+    },
+    {
+      "file": "94b-darwin-arm64/part-004.json",
+      "bytes": 95848,
+      "sha256": "4f360e4c7259dcc3b0163a79f6a5e090914a1968ef6b3733fc46b5ccfa2910ca",
+      "firstIndex": 281,
+      "count": 96
+    },
+    {
+      "file": "94b-darwin-arm64/part-005.json",
+      "bytes": 17650,
+      "sha256": "ecdbb38e4f29802623848d1b91ae287fcbc19a45387854c32b2cadb9abaa2a78",
+      "firstIndex": 377,
+      "count": 18
+    },
+    {
+      "file": "94b-darwin-arm64/part-006.json",
+      "bytes": 97238,
+      "sha256": "6f4b812bdf97e7104ea95b04aaf6be2df3c43697a326c55ec3cf00013f40ef76",
+      "firstIndex": 0,
+      "count": 139
+    },
+    {
+      "file": "94b-darwin-arm64/part-007.json",
+      "bytes": 96692,
+      "sha256": "1020da60e585a31cf66e72650f5efcb776224680ba988a99347af8e461a2dadb",
+      "firstIndex": 139,
+      "count": 136
+    },
+    {
+      "file": "94b-darwin-arm64/part-008.json",
+      "bytes": 97028,
+      "sha256": "93ab6fca42f26b2e13dc709d22c95a89bc037949df587747046464faf5d9992e",
+      "firstIndex": 275,
+      "count": 136
+    },
+    {
+      "file": "94b-darwin-arm64/part-009.json",
+      "bytes": 88360,
+      "sha256": "2ec55b82220a4808eaf292f769f7c53384c488eae942c262b30c6402895764a6",
+      "firstIndex": 411,
+      "count": 124
+    },
+    {
+      "file": "94b-darwin-arm64/part-010.json",
+      "bytes": 93772,
+      "sha256": "d45903021594ab2f18160eeb24f6a9276c9617cdfa8488068f7a12d5b545c6ff",
+      "firstIndex": 0,
+      "count": 308
+    },
+    {
+      "file": "94b-darwin-arm64/part-011.json",
+      "bytes": 53573,
+      "sha256": "bd26705829821886822beb2b07316cbfcf9d6d4c90bc06a1847c7723fae30124",
+      "firstIndex": 308,
+      "count": 177
+    },
+    {
+      "file": "94b-darwin-arm64/part-012.json",
+      "bytes": 94213,
+      "sha256": "a64c707fd5f650e9cbd04ffea1ed719fbe743cebd7c84ef154482872d73db5d7",
+      "firstIndex": 0,
+      "count": 127
+    },
+    {
+      "file": "94b-darwin-arm64/part-013.json",
+      "bytes": 2297,
+      "sha256": "a04b8f2056b78b2eaec7cdd35f956582c57f0eb7b72853ff604e8616b3dad773",
+      "firstIndex": 127,
+      "count": 4
+    },
+    {
+      "file": "94b-darwin-arm64/part-014.json",
+      "bytes": 95926,
+      "sha256": "12837d71038f655a0cf0303c78bcd1030fa6fc9cd5f1f542cfdbf782ca00b2cf",
+      "firstIndex": 0,
+      "count": 146
+    },
+    {
+      "file": "94b-darwin-arm64/part-015.json",
+      "bytes": 27952,
+      "sha256": "ec9f466adb12407f65ddca44ddcdbcbd2ed819046f0eee0b21ab2a2b6be377b8",
+      "firstIndex": 146,
+      "count": 42
+    },
+    {
+      "file": "94b-darwin-arm64/part-016.json",
+      "bytes": 81036,
+      "sha256": "64e6e84c41b7058184175e41255ae7bca5e13a69ed6042b5435084483901e1bf",
+      "firstIndex": 0,
+      "count": 1
+    },
+    {
+      "file": "94b-darwin-arm64/part-017.json",
+      "bytes": 42895,
+      "sha256": "accbcc7ce05dece6c9aa9dbb76cca86c0f5cc4ec152d96734e28de214703ae85",
+      "firstIndex": 1,
+      "count": 1
+    },
+    {
+      "file": "94b-darwin-arm64/part-018.json",
+      "bytes": 93604,
+      "sha256": "4587677f151716984905a73bf36da8e55f7d8ff700fcbe69e1bae67572755ec4",
+      "firstIndex": 0,
+      "count": 117
+    },
+    {
+      "file": "94b-darwin-arm64/part-019.json",
+      "bytes": 94006,
+      "sha256": "74a0239a9c388354857657840dca4193f1e600c7f32f64d34000b38449fdccfd",
+      "firstIndex": 117,
+      "count": 116
+    },
+    {
+      "file": "94b-darwin-arm64/part-020.json",
+      "bytes": 10426,
+      "sha256": "6a30ae45c8100c8e435508038533b6249eb23cad06613331ccc4ba550e81bf15",
+      "firstIndex": 233,
+      "count": 12
+    },
+    {
+      "file": "94b-darwin-arm64/summary.json",
+      "bytes": 54209,
+      "sha256": "34e9483102839be7457f180ea7c57c64ea33a8493f8a10157ac27523f2c089e9"
+    },
+    {
+      "file": "94b-darwin-x64/part-001.json",
+      "bytes": 95491,
+      "sha256": "957bf2558eb0ff1f1d40a0dc76ba01e89ca3d1097c54a4f5b18936fcae73f140",
+      "firstIndex": 0,
+      "count": 94
+    },
+    {
+      "file": "94b-darwin-x64/part-002.json",
+      "bytes": 95839,
+      "sha256": "6fee08ed8f0fcf2ddbe351ea013d2518fa075bcc679bda87927ffdbaf7600081",
+      "firstIndex": 94,
+      "count": 94
+    },
+    {
+      "file": "94b-darwin-x64/part-003.json",
+      "bytes": 95503,
+      "sha256": "d99606dc1fbf8f76338653cc15b5a8c64fcd6e041b2debe5e53438fb651b67af",
+      "firstIndex": 188,
+      "count": 93
+    },
+    {
+      "file": "94b-darwin-x64/part-004.json",
+      "bytes": 95654,
+      "sha256": "5f7b46e9f071778e662398c880cc848d4890e65f6c5770ffcdeb4ff069f22c47",
+      "firstIndex": 281,
+      "count": 96
+    },
+    {
+      "file": "94b-darwin-x64/part-005.json",
+      "bytes": 17614,
+      "sha256": "9063d1e4c93b5e1fc6e1d40d9e844d16a726755bd6da8ae73ba7a16fc5860cb7",
+      "firstIndex": 377,
+      "count": 18
+    },
+    {
+      "file": "94b-darwin-x64/part-006.json",
+      "bytes": 97238,
+      "sha256": "6f4b812bdf97e7104ea95b04aaf6be2df3c43697a326c55ec3cf00013f40ef76",
+      "firstIndex": 0,
+      "count": 139
+    },
+    {
+      "file": "94b-darwin-x64/part-007.json",
+      "bytes": 96692,
+      "sha256": "1020da60e585a31cf66e72650f5efcb776224680ba988a99347af8e461a2dadb",
+      "firstIndex": 139,
+      "count": 136
+    },
+    {
+      "file": "94b-darwin-x64/part-008.json",
+      "bytes": 97028,
+      "sha256": "93ab6fca42f26b2e13dc709d22c95a89bc037949df587747046464faf5d9992e",
+      "firstIndex": 275,
+      "count": 136
+    },
+    {
+      "file": "94b-darwin-x64/part-009.json",
+      "bytes": 88360,
+      "sha256": "2ec55b82220a4808eaf292f769f7c53384c488eae942c262b30c6402895764a6",
+      "firstIndex": 411,
+      "count": 124
+    },
+    {
+      "file": "94b-darwin-x64/part-010.json",
+      "bytes": 93772,
+      "sha256": "d45903021594ab2f18160eeb24f6a9276c9617cdfa8488068f7a12d5b545c6ff",
+      "firstIndex": 0,
+      "count": 308
+    },
+    {
+      "file": "94b-darwin-x64/part-011.json",
+      "bytes": 53573,
+      "sha256": "bd26705829821886822beb2b07316cbfcf9d6d4c90bc06a1847c7723fae30124",
+      "firstIndex": 308,
+      "count": 177
+    },
+    {
+      "file": "94b-darwin-x64/part-012.json",
+      "bytes": 94213,
+      "sha256": "a64c707fd5f650e9cbd04ffea1ed719fbe743cebd7c84ef154482872d73db5d7",
+      "firstIndex": 0,
+      "count": 127
+    },
+    {
+      "file": "94b-darwin-x64/part-013.json",
+      "bytes": 2297,
+      "sha256": "a04b8f2056b78b2eaec7cdd35f956582c57f0eb7b72853ff604e8616b3dad773",
+      "firstIndex": 127,
+      "count": 4
+    },
+    {
+      "file": "94b-darwin-x64/part-014.json",
+      "bytes": 95926,
+      "sha256": "12837d71038f655a0cf0303c78bcd1030fa6fc9cd5f1f542cfdbf782ca00b2cf",
+      "firstIndex": 0,
+      "count": 146
+    },
+    {
+      "file": "94b-darwin-x64/part-015.json",
+      "bytes": 27952,
+      "sha256": "ec9f466adb12407f65ddca44ddcdbcbd2ed819046f0eee0b21ab2a2b6be377b8",
+      "firstIndex": 146,
+      "count": 42
+    },
+    {
+      "file": "94b-darwin-x64/part-016.json",
+      "bytes": 81034,
+      "sha256": "6652db0fe2c59dd044d07c66e66547255e8394e91c1d50d23d7151133252d55b",
+      "firstIndex": 0,
+      "count": 1
+    },
+    {
+      "file": "94b-darwin-x64/part-017.json",
+      "bytes": 42889,
+      "sha256": "9ca2f133f74f851f1cf132a1850963b2bedbc1ce14fb6c2598d7d871e8bc30cf",
+      "firstIndex": 1,
+      "count": 1
+    },
+    {
+      "file": "94b-darwin-x64/part-018.json",
+      "bytes": 94099,
+      "sha256": "32f21a8d259e72f496dc560b34fc66e2e264bcb3f7bdfd06016cecb707ced437",
+      "firstIndex": 0,
+      "count": 121
+    },
+    {
+      "file": "94b-darwin-x64/part-019.json",
+      "bytes": 93900,
+      "sha256": "79fb85e420d9b3970fa789a1043040ff541137b7a8ab85fb077f6cdba5492cf0",
+      "firstIndex": 121,
+      "count": 113
+    },
+    {
+      "file": "94b-darwin-x64/part-020.json",
+      "bytes": 13756,
+      "sha256": "ad65531ec9f8fa62c76ac011d2a98f59aa64c918e9298094da6f0ae5d20f5416",
+      "firstIndex": 234,
+      "count": 16
+    },
+    {
+      "file": "94b-darwin-x64/summary.json",
+      "bytes": 54053,
+      "sha256": "11000ffa8bcc5bb4f837596a97a63c6e2e60a02f0d00632c7746103d75ee0d5c"
+    }
+  ],
+  "rangeAndPrivacyPolicy": "Collector source and README define distinct physical/logical ranges. Redacted evidence and reviewer-access status do not authorize publication."
+}

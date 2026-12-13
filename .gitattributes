@@ -34,3 +34,14 @@ tools/licenses/*.txt text eol=lf
 tools/licenses/*.provenance.json text eol=lf
 # Preserve the unabridged upstream EULA, including its two original trailing spaces.
 tools/licenses/Microsoft-DirectML-1.15.4.txt whitespace=-blank-at-eol
+
+# B1/B2 receipts and ordered JSON shards bind exact published bytes, including CRLF execution receipts.
+docs/evidence/b1-b2-20261213/** -text
+tools/verify_release_candidate_readonly.py text eol=lf
+tools/test_verify_release_candidate_readonly.py text eol=lf
+tools/shard_b1_records.py text eol=lf
+tools/verify_b1_record_shards.py text eol=lf
+tools/verify_release_candidate_readonly.md text eol=lf
+docs/verification-b1-b2-20261213.md text eol=lf
+docs/release-privacy-warning-proposed-prefix.md text eol=lf
+.gitattributes text eol=lf

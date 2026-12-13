@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "kind": "PUBLIC_B2_MINIMIZED_HISTORICAL_GIT_EXPOSURE_EVIDENCE",
+  "recordedUtc": "2026-12-13T13:28:05.288223+00:00",
+  "status": "BOUNDED_PUBLIC_HISTORICAL_HOME_PATH_FEATURES_CONFIRMED",
+  "historicalObjectAlias": "SUPPRESSED_HISTORICAL_SOURCE",
+  "correctedSource": "c953ea17ecc09d0a79842f4d0f421fe5e7f83be5",
+  "sourceObjects": [
+    {
+      "objectAlias": "suppressed-historical",
+      "anonymousCommitHttpStatus": 200,
+      "anonymousTreeHttpStatus": 200,
+      "treeEntries": 522,
+      "treeTruncated": false,
+      "connectorCommitAndTreeActuallyRead": true,
+      "bothTransportsBodyBytesSha256AndCountsAgree": true,
+      "files": [
+        {
+          "path": "tools/ccd-sensor-proof.mjs",
+          "bytes": 16235,
+          "sha256": "d94ddb634c2148ae2a568e551dd8a8dea25e6f3cd979af327bf9eccb9ffb0607",
+          "personalHomePathLikeCount": 1
+        },
+        {
+          "path": "tools/ccd-webcam-proof.mjs",
+          "bytes": 10576,
+          "sha256": "bf6a770efecaa968bb881ba4f79d0a1a17bf12b3735fe74bdf31de64960a17c6",
+          "personalHomePathLikeCount": 2
+        },
+        {
+          "path": "tools/mouth-atlas-player-proof.mjs",
+          "bytes": 18822,
+          "sha256": "1f2c2c0b7e8053f88b7636d0a4d0d11d96c427730606f858d94dfbbfff2911e9",
+          "personalHomePathLikeCount": 2
+        },
+        {
+          "path": "tools/native-renderer-proof/main.cjs",
+          "bytes": 102944,
+          "sha256": "7d0611b61d2773e303b91c821300eeff7cdbe91b3fff62a793882a5c7d0e31f3",
+          "personalHomePathLikeCount": 1
+        }
+      ]
+    },
+    {
+      "objectAlias": "corrected-source",
+      "anonymousCommitHttpStatus": 200,
+      "anonymousTreeHttpStatus": 200,
+      "treeEntries": 524,
+      "treeTruncated": false,
+      "connectorCommitAndTreeActuallyRead": true,
+      "bothTransportsBodyBytesSha256AndCountsAgree": true,
+      "files": [
+        {
+          "path": "tools/ccd-sensor-proof.mjs",
+          "bytes": 16196,
+          "sha256": "9825bf012ddde7d3781a611c235899a4ff22ce797d594b40ca66e2d9b84e6ae2",
+          "personalHomePathLikeCount": 0
+        },
+        {
+          "path": "tools/ccd-webcam-proof.mjs",
+          "bytes": 10493,
+          "sha256": "553bb69b0efd1c58b026330e292b3639db2a36bb84ca1cb7388f8d50e8185dd9",
+          "personalHomePathLikeCount": 0
+        },
+        {
+          "path": "tools/mouth-atlas-player-proof.mjs",
+          "bytes": 18733,
+          "sha256": "f0abadf457997d35c57041780dd279f2944e52656229eacbb58d2faca4b09d65",
+          "personalHomePathLikeCount": 0
+        },
+        {
+          "path": "tools/native-renderer-proof/main.cjs",
+          "bytes": 102924,
+          "sha256": "6b0dbe0dd29a5e82d8d98a73a9ed919b039e70b77f480538c09967b425a1f235",
+          "personalHomePathLikeCount": 0
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "historicalFourToolPersonalHomePathLike": 6,
+    "correctedFourToolPersonalHomePathLike": 0
+  },
+  "namedRefs": {
+    "publicBranches": 10,
+    "publicTagRefs": 4,
+    "directTipsToSuppressedHistoricalObject": 0,
+    "uniqueCompareRequests": 8,
+    "aliasRows": 10,
+    "comparisons": [
+      {
+        "targetAlias": "PR6-head",
+        "httpStatus": 404,
+        "ancestry": "UNKNOWN"
+      },
+      {
+        "targetAlias": "PR7-head",
+        "httpStatus": 404,
+        "ancestry": "UNKNOWN"
+      },
+      {
+        "targetAlias": "current-main",
+        "httpStatus": 404,
+        "ancestry": "UNKNOWN"
+      },
+      {
+        "targetAlias": "PR5-head",
+        "httpStatus": 404,
+        "ancestry": "UNKNOWN"
+      },
+      {
+        "targetAlias": "historical-tag-28a",
+        "httpStatus": 404,
+        "ancestry": "UNKNOWN"
+      },
+      {
+        "targetAlias": "published-tag-75eb",
+        "httpStatus": 404,
+        "ancestry": "UNKNOWN"
+      },
+      {
+        "targetAlias": "historical-tag-94b",
+        "httpStatus": 404,
+        "ancestry": "UNKNOWN"
+      },
+      {
+        "targetAlias": "published-tag-b6",
+        "httpStatus": 404,
+        "ancestry": "UNKNOWN"
+      },
+      {
+        "targetAlias": "published-package-source-75eb",
+        "httpStatus": 404,
+        "ancestry": "UNKNOWN"
+      },
+      {
+        "targetAlias": "published-package-source-b6",
+        "httpStatus": 404,
+        "ancestry": "UNKNOWN"
+      }
+    ]
+  },
+  "sourceEvidence": [
+    {
+      "file": "b2-git-anonymous-exposure-20261213.json",
+      "bytes": 12087,
+      "sha256": "f8c5af19a831b230053639df95adc45aee0ccfe22285448a185e719fc7c27677"
+    },
+    {
+      "file": "b2-git-connector-exposure-20261213.json",
+      "bytes": 7827,
+      "sha256": "84bf448d9523705a118f88aecfc270ffb158524d9922924e3b97f9e173535421"
+    },
+    {
+      "file": "b2-git-named-ref-ancestry-20261213.json",
+      "bytes": 11054,
+      "sha256": "813d6f26ad0f999a406959d4a1193735e659e8ee1bee4f14ffe995c0945ea324"
+    }
+  ],
+  "privacyMinimization": [
+    "Historical commit/tree/blob identifiers, retrieval URLs, node identifiers, encoded private inputs, raw source bodies, personal home strings and short home-prefix match hashes are omitted.",
+    "Only full-source SHA256, byte counts and feature counts are retained."
+  ],
+  "limits": [
+    "Only four named QA tools and Windows Users/Unix home path-like features; not a comprehensive personal-data, credential or image inventory.",
+    "Local object absence, direct-tip zero and compare404 do not establish dangling/cache-only state or erasure.",
+    "Changing a new package or current file does not erase an already reachable historical object, cached copy, clone or fork."
+  ],
+  "remoteMutation": false
+}

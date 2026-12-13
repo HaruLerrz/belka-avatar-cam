@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "kind": "LOCAL_ONLY_LOG_METADATA_NO_TRANSCRIPT",
+  "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+  "reason": "Raw .log files were excluded from this public packet after automatic approval review required individual safety proof. No force-add retry, log renaming, encoding or transcript publication is performed.",
+  "logCount": 35,
+  "logs": [
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-28a-darwin-arm64-final.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-28a-darwin-arm64-final.stdout.log",
+      "bytes": 357,
+      "sha256": "007b8f047f50c8c149d5e3253c9b642a0d921361066505f71c47b4cc786032c4",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-28a-darwin-arm64-v1.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-28a-darwin-arm64-v1.stdout.log",
+      "bytes": 303,
+      "sha256": "7f57957b41cadf1051bcef670589ffaf9a80715331a2be995357186d420bf531",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-28a-darwin-arm64-v2.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-28a-darwin-arm64-v2.stdout.log",
+      "bytes": 303,
+      "sha256": "59d269b9cfeb2f3edb3cc06ab5cf282d90439d86eb8e0f46476339a77744ebf3",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-28a-darwin-arm64-v3.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-28a-darwin-arm64-v3.stdout.log",
+      "bytes": 354,
+      "sha256": "e388c686752144184725587db842885af435044beac4a900747093a72e51665f",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-28a-darwin-x64-final.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-28a-darwin-x64-final.stdout.log",
+      "bytes": 355,
+      "sha256": "5ff891733b8ac446d9617d10da49d50af1a02724ac985c3a382e00110c8764e7",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-28a-darwin-x64-v3.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-28a-darwin-x64-v3.stdout.log",
+      "bytes": 352,
+      "sha256": "44c1ea4846ee150407e7acee92a91223315f2a07c43e87f526e344178f6a4ab7",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-28a-win32-x64-final.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-28a-win32-x64-final.stdout.log",
+      "bytes": 354,
+      "sha256": "cdcad20e5eb7c9fa3c087a7a1b739d99df63cc12c9d22016a025e8274d2ecd1c",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-28a-win32-x64-v1.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-28a-win32-x64-v1.stdout.log",
+      "bytes": 300,
+      "sha256": "fe69f25c48c0cc6729771dcf8b8a03bee60f047e4d7714b7dfcd62ab4004fd71",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-28a-win32-x64-v2.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-28a-win32-x64-v2.stdout.log",
+      "bytes": 351,
+      "sha256": "41a29559c769fc0d416f278a46fbe69b191300b68ade97950efb919c6a9420fa",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-28a-win32-x64-v3.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-28a-win32-x64-v3.stdout.log",
+      "bytes": 351,
+      "sha256": "c85e7f0fbe17722dc664a1c5496a79acb62798522257262294ebefd74e954bce",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-94b-darwin-arm64-final.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-94b-darwin-arm64-final.stdout.log",
+      "bytes": 357,
+      "sha256": "89089d4f7787a331c254018e3c7f2df1e75ef98847ae7c0e545d23d0750f830f",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-94b-darwin-arm64-v3.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-94b-darwin-arm64-v3.stdout.log",
+      "bytes": 354,
+      "sha256": "4cb86ea9bbc9ff6432c9df14b676eaca41a6a4049dc4eb1c41c523122eb3eb29",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-94b-darwin-x64-final.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-94b-darwin-x64-final.stdout.log",
+      "bytes": 355,
+      "sha256": "2c4abfb5368ff90495003edea9e286e1557065b8537fc455246bf189c4e8a0d8",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-94b-darwin-x64-v3.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-94b-darwin-x64-v3.stdout.log",
+      "bytes": 352,
+      "sha256": "7b3f5d2170b26063c32bbb40501578ae8be86a7744225b3a49049c8f091fee05",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-94b-win32-x64-final.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-94b-win32-x64-final.stdout.log",
+      "bytes": 354,
+      "sha256": "a94ac2d3bc0c0756d4b62d56fae779a1d90b21176fdd55402d5452c59c560bef",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-94b-win32-x64-v3.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/attempts/receipts/b1-94b-win32-x64-v3.stdout.log",
+      "bytes": 351,
+      "sha256": "d9d059c694782c557c8ffcad9a6190b0eb910398ced7d702ff6351e078ca5aa8",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/fixtures/new-reader-fixtures-v1_0_3.log",
+      "bytes": 2728,
+      "sha256": "2874fd1a747f23c2a41755f988a564f56293c23e818cf38157d40537b5974bfe",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/reassembly/actual.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    },
+    {
+      "localEvidenceAlias": "<LOCAL_B1_ORIGINAL_PACKET>/reassembly/actual.stdout.log",
+      "bytes": 1822,
+      "sha256": "8cd1d0cf63f27e000d32decca57a479d5cc7884bd1a43fa61fab8671cc4d8af6",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+      "contentIncluded": false
+    }
+  ],
+  "rawLogContentsIncluded": false,
+  "meaning": "Lengths and SHA bind the existing local logs referenced by actual execution JSON receipts; metadata publication does not give an external reviewer access to the logs.",
+  "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED"
+}

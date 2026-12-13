@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "kind": "READ_ONLY_MAIN_B1_B2_DRAFT_SCOPE_REVIEW",
+  "recordedUtc": "2026-12-13T13:32:58.193164+00:00",
+  "status": "PASS_WITH_SCOPE_NO_NEW_BLOCKING_FINDINGS",
+  "draftObserved": {
+    "file": "verification-b1-b2-20261213.md",
+    "bytes": 11684,
+    "sha256": "e530163565c75d7e48ff233b6e28143cdc746a82b95fa1af680f62cc84bfb78b"
+  },
+  "actualReadEvidence": [
+    {
+      "file": "b2-six-published-main-source-impact-summary-20261213.json",
+      "bytes": 18433,
+      "sha256": "ab5445b344237c87806a71c1b402b39652b2826163f8a45a5faadce9dbbc03a5"
+    },
+    {
+      "file": "b2-release-warning-proposal-20261213-v2.json",
+      "bytes": 16849,
+      "sha256": "2f98ac0082ac1a4b2c2385d687758780f1403594483efc31677b4db03746ab3c"
+    },
+    {
+      "file": "b2-release-warning-independent-review-20261213-v2.json",
+      "bytes": 2345,
+      "sha256": "f6a71eb8d85a2bbf3c7c81569c898ad83d4d4d338d2b7de549942d27126f5e59"
+    },
+    {
+      "file": "b1-independent-reader-code-review-20261213-v2.json",
+      "bytes": 3069,
+      "sha256": "c9d44a7ae904ac3bd2cec0f3a5f3608c157d7392a8631408fb5cd96467e886ba"
+    },
+    {
+      "file": "public-b1/reassembly/actual.execution.json",
+      "bytes": 1332,
+      "sha256": "6f575e85f15886c228de08fbfae63ff54f5219392aeb3799dbe5141f6aa213b3"
+    },
+    {
+      "file": "public-b1/reassembly/actual.stdout.log",
+      "bytes": 1822,
+      "sha256": "8cd1d0cf63f27e000d32decca57a479d5cc7884bd1a43fa61fab8671cc4d8af6"
+    },
+    {
+      "file": "public-b1/reassembly/actual.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "sixFinalRecordChecks": [
+    {
+      "report": {
+        "file": "b1-28a-darwin-arm64-final.json",
+        "bytes": 1625343,
+        "sha256": "066ed12afef71350a54bb3615e408451e7bb26ea35a2133213f907d493debfe7"
+      },
+      "execution": {
+        "file": "b1-28a-darwin-arm64-final.execution.json",
+        "bytes": 1858,
+        "sha256": "ae8912e78b99559a3541791c7156f403261abb27cd7e2f240a45af82e350fb6e"
+      },
+      "toolSha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+      "toolVersion": "1.0.3",
+      "reportExitCode": 3,
+      "executionExitCode": 3,
+      "knownWithheldLocatorCount": 0,
+      "patternCount": 245,
+      "reviewRequired": 245,
+      "sourceMapsCount": 5,
+      "sourcesContentCount": 168,
+      "executionArtifactsByteShaBound": {
+        "report": true,
+        "stdout": true,
+        "stderr": true
+      }
+    },
+    {
+      "report": {
+        "file": "b1-28a-darwin-x64-final.json",
+        "bytes": 1629087,
+        "sha256": "60082923379d8853901017df6642f359b30839a802b4a04a631670cdb38130c8"
+      },
+      "execution": {
+        "file": "b1-28a-darwin-x64-final.execution.json",
+        "bytes": 1848,
+        "sha256": "383508b41938f721e706399f7e2eccbee0a3defd2ab3fa1d2443863fef9e49b6"
+      },
+      "toolSha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+      "toolVersion": "1.0.3",
+      "reportExitCode": 3,
+      "executionExitCode": 3,
+      "knownWithheldLocatorCount": 0,
+      "patternCount": 250,
+      "reviewRequired": 250,
+      "sourceMapsCount": 5,
+      "sourcesContentCount": 168,
+      "executionArtifactsByteShaBound": {
+        "report": true,
+        "stdout": true,
+        "stderr": true
+      }
+    },
+    {
+      "report": {
+        "file": "b1-28a-win32-x64-final.json",
+        "bytes": 2553659,
+        "sha256": "73d04cf44e3415f960c20e477504e99c7b18092b8e2c918ec8bc0ccf49cc60e9"
+      },
+      "execution": {
+        "file": "b1-28a-win32-x64-final.execution.json",
+        "bytes": 1843,
+        "sha256": "9dc5a055e670ee1e8dc3530ed07868f8c2fb7e516ff012c8638bcbf290b50b85"
+      },
+      "toolSha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+      "toolVersion": "1.0.3",
+      "reportExitCode": 3,
+      "executionExitCode": 3,
+      "knownWithheldLocatorCount": 0,
+      "patternCount": 1659,
+      "reviewRequired": 1659,
+      "sourceMapsCount": 5,
+      "sourcesContentCount": 168,
+      "executionArtifactsByteShaBound": {
+        "report": true,
+        "stdout": true,
+        "stderr": true
+      }
+    },
+    {
+      "report": {
+        "file": "b1-94b-darwin-arm64-final.json",
+        "bytes": 1620920,
+        "sha256": "ef34c1b76f9c824f73b1a81ae17916324def1aa44392976ca74336860ae354c3"
+      },
+      "execution": {
+        "file": "b1-94b-darwin-arm64-final.execution.json",
+        "bytes": 1858,
+        "sha256": "d4f33df05b5c2aab631bafe514a8409015254e436399f242793a2470608d2869"
+      },
+      "toolSha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+      "toolVersion": "1.0.3",
+      "reportExitCode": 3,
+      "executionExitCode": 3,
+      "knownWithheldLocatorCount": 0,
+      "patternCount": 245,
+      "reviewRequired": 245,
+      "sourceMapsCount": 5,
+      "sourcesContentCount": 168,
+      "executionArtifactsByteShaBound": {
+        "report": true,
+        "stdout": true,
+        "stderr": true
+      }
+    },
+    {
+      "report": {
+        "file": "b1-94b-darwin-x64-final.json",
+        "bytes": 1624664,
+        "sha256": "2d43e24e6bc6446d975822626f3453c176558b77c34e6d5db19c28f61e94518d"
+      },
+      "execution": {
+        "file": "b1-94b-darwin-x64-final.execution.json",
+        "bytes": 1848,
+        "sha256": "643aaf4e5b5cb868c78038c9851e8bc617c3be6b035f7347849a26e75d99ef63"
+      },
+      "toolSha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+      "toolVersion": "1.0.3",
+      "reportExitCode": 3,
+      "executionExitCode": 3,
+      "knownWithheldLocatorCount": 0,
+      "patternCount": 250,
+      "reviewRequired": 250,
+      "sourceMapsCount": 5,
+      "sourcesContentCount": 168,
+      "executionArtifactsByteShaBound": {
+        "report": true,
+        "stdout": true,
+        "stderr": true
+      }
+    },
+    {
+      "report": {
+        "file": "b1-94b-win32-x64-final.json",
+        "bytes": 2549237,
+        "sha256": "d9497f2f0e451e10bb2f85aa432d69df07da277cda9d7fac499e020dc177b95e"
+      },
+      "execution": {
+        "file": "b1-94b-win32-x64-final.execution.json",
+        "bytes": 1843,
+        "sha256": "ca871b6cd21f7b9cc9668b466038d0166b8e2dafa45ef98c039b1dfcb617c397"
+      },
+      "toolSha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+      "toolVersion": "1.0.3",
+      "reportExitCode": 3,
+      "executionExitCode": 3,
+      "knownWithheldLocatorCount": 0,
+      "patternCount": 1659,
+      "reviewRequired": 1659,
+      "sourceMapsCount": 5,
+      "sourcesContentCount": 168,
+      "executionArtifactsByteShaBound": {
+        "report": true,
+        "stdout": true,
+        "stderr": true
+      }
+    }
+  ],
+  "supportedScope": [
+    "Six final report/execution tool SHA and actual exits match; all 18 report/stdout/stderr byte and SHA bindings independently re-read and matched.",
+    "Pattern counts equal reviewRequired: 1659,245,250 per family; configured known-locator count zero, five maps and168 source contents per package.",
+    "Read actual reassembly execution and complete stdout: exit0, six exact raw-report SHA reassemblies PASS; no candidate rescan by helper.",
+    "B2 source-only result limited to six published main packages; no all-assets or opaque-runtime privacy clearance.",
+    "Draft separates local independently implemented reader from external supervisor byte access; formal publication HOLD retained.",
+    "TAR whole raw scan/effective-metadata matches do not imply every original TAR serialization byte equal.",
+    "Literal zero does not prove all historical Git references removed; ancestry remains UNKNOWN.",
+    "Release proposal retains explicit director approval, authorized write-channel prerequisite, two-request non-atomic handling, timeout GET reconciliation and conditional compensation."
+  ],
+  "wordingFindings": [
+    {
+      "issue": "Draft says all values/context masked although normal public identity/version values remain visible.",
+      "severity": "WORDING",
+      "suggestedClosure": "Specify sensitive matched raw values and context only."
+    },
+    {
+      "issue": "Original draft conflates current reader source EOL comparisons with prior three Windows notice exceptions.",
+      "severity": "WORDING",
+      "suggestedClosure": "Parent plans explicit current-source EOL scope and prior c535 three-notice evidence separation; no new reader scan requested."
+    },
+    {
+      "issue": "GET-before-PATCH has a per-page concurrent-edit race absent server-side CAS; batch rollback cannot guarantee never overwriting unrelated concurrent edits.",
+      "severity": "LIMITATION",
+      "suggestedClosure": "Existing peer proposal review already disclaims atomic concurrency protection. An explicit draft sentence is recommended; not a new scope blocker."
+    },
+    {
+      "issue": "Uninterpreted nested or opaque formats must remain scoped.",
+      "severity": "LIMITATION",
+      "suggestedClosure": "Parent plans explicit opaque/nested DOCX and other-format limitation; no expanded scans requested."
+    }
+  ],
+  "boundaries": {
+    "candidateContainersRescanned": false,
+    "readerOrTargetImportedOrExecuted": false,
+    "testsRerun": false,
+    "sourceManifestPackageMetadataEdited": false,
+    "cloudMutation": false,
+    "foreground": false,
+    "privateValuesEmitted": false,
+    "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED",
+    "publicationPermission": "NOT_GRANTED"
+  }
+}

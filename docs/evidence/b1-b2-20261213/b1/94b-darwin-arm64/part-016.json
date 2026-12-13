@@ -1,0 +1,2126 @@
+{
+  "schemaVersion": 1,
+  "kind": "B1_ORDERED_LIST_SHARD",
+  "jsonPointer": "/correspondingSourceTars",
+  "firstIndex": 0,
+  "count": 1,
+  "rows": [
+    {
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/pyvirtualcam-dbac4732-source-no-demo-media.tar.gz",
+      "gzipBytes": 86927,
+      "sha256": "bd90a9ef5b81a2b83c50d1f12403a04d5169fffb219f42e6d86a298e98fb055f",
+      "ungzippedTarBytes": 471040,
+      "ungzippedTarSha256": "b619d002b4c1604c228322fbf791857087800f6b8bdb4a7bf7ea9489d2722405",
+      "wholeTarIncludingHeaderPaxPaddingScanned": true,
+      "format": "gzip-compressed TAR",
+      "members": [
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058",
+          "type": "directory",
+          "bytes": 0,
+          "headerRange": [
+            0,
+            1536
+          ],
+          "dataRange": [
+            1536,
+            1536
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "0a0b0d09503abbc3e4f10293da86da944aef269926e848cd513d4b6ef7d96208"
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/.github",
+          "type": "directory",
+          "bytes": 0,
+          "headerRange": [
+            1536,
+            3072
+          ],
+          "dataRange": [
+            3072,
+            3072
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "0a0b0d09503abbc3e4f10293da86da944aef269926e848cd513d4b6ef7d96208"
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/.github/ISSUE_TEMPLATE",
+          "type": "directory",
+          "bytes": 0,
+          "headerRange": [
+            3072,
+            4608
+          ],
+          "dataRange": [
+            4608,
+            4608
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "0a0b0d09503abbc3e4f10293da86da944aef269926e848cd513d4b6ef7d96208"
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/.github/ISSUE_TEMPLATE/bug_report.md",
+          "type": "file",
+          "bytes": 410,
+          "headerRange": [
+            4608,
+            6144
+          ],
+          "dataRange": [
+            6144,
+            6554
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "f63323a2b87b71d21b443ea4c4145db9eff4e5634ec09b15c393a0f4ee85e734",
+          "crc32": "bc2f1e17",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/.github/ISSUE_TEMPLATE/config.yml",
+          "type": "file",
+          "bytes": 344,
+          "headerRange": [
+            6656,
+            8192
+          ],
+          "dataRange": [
+            8192,
+            8536
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "89f13d5f8475f31557d243d0fd20abc16323e909f8be8453f720128be1db5f12",
+          "crc32": "ada3aba9",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/.github/ISSUE_TEMPLATE/feature_request.md",
+          "type": "file",
+          "bytes": 280,
+          "headerRange": [
+            8704,
+            10240
+          ],
+          "dataRange": [
+            10240,
+            10520
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "3ca3ea36945fba9cedc638724aede35f77ecf4606f0a0ebb1e29aaa7797019d9",
+          "crc32": "b1bfb5d6",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/.github/scripts",
+          "type": "directory",
+          "bytes": 0,
+          "headerRange": [
+            10752,
+            12288
+          ],
+          "dataRange": [
+            12288,
+            12288
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "0a0b0d09503abbc3e4f10293da86da944aef269926e848cd513d4b6ef7d96208"
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/.github/scripts/build-linux.sh",
+          "type": "file",
+          "bytes": 1005,
+          "headerRange": [
+            12288,
+            13824
+          ],
+          "dataRange": [
+            13824,
+            14829
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "8cf837d6ea84b959c9ffe1eb02f9c96e265e902c06f538c9bcc223ee4f9b0bc3",
+          "sha256": "cb9d4977bb7acbaf9c0088be5935cea57522a3ad882b6da791e67af083f4eb74",
+          "crc32": "bcef71f4",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/.github/scripts/build-macos.sh",
+          "type": "file",
+          "bytes": 2866,
+          "headerRange": [
+            14848,
+            16384
+          ],
+          "dataRange": [
+            16384,
+            19250
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "8cf837d6ea84b959c9ffe1eb02f9c96e265e902c06f538c9bcc223ee4f9b0bc3",
+          "sha256": "de97fcb76e3be445ff9190d30e307d49bfc8429dd9f1c3d4f487a295bae5efbe",
+          "crc32": "065b6277",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/.github/scripts/build-windows.ps1",
+          "type": "file",
+          "bytes": 2296,
+          "headerRange": [
+            19456,
+            20992
+          ],
+          "dataRange": [
+            20992,
+            23288
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "43df2b3c605c2b3d2493a725d348fa34c7993c2ee418d1ce0f2adb6a631be0eb",
+          "crc32": "dd1b43b0",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/.github/scripts/download-file.ps1",
+          "type": "file",
+          "bytes": 955,
+          "headerRange": [
+            23552,
+            25088
+          ],
+          "dataRange": [
+            25088,
+            26043
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "5c634d90564c9bb26e4a0ccdfcc4564e784d9fd16c20bd09ae607871e6c08c61",
+          "crc32": "b89411de",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/.github/scripts/install-macos-obs-virtual-cam.sh",
+          "type": "file",
+          "bytes": 642,
+          "headerRange": [
+            26112,
+            27648
+          ],
+          "dataRange": [
+            27648,
+            28290
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "2d21da204ff03a7aad58334439e28e04d1c69c87a86bf22f8ed64bec77838f9e",
+          "sha256": "53b24eb065c88ae2e7eede52f8ffc46d2b8af60d8ec98aedb74004b54b830988",
+          "crc32": "0afebfa1",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/.github/scripts/install-miniconda.ps1",
+          "type": "file",
+          "bytes": 1596,
+          "headerRange": [
+            28672,
+            30208
+          ],
+          "dataRange": [
+            30208,
+            31804
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "a94ea3a18390c79626341d1aac19b6598cce4234b70816f0dbcd58fbc3e85b2d",
+          "crc32": "aa6f687c",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/.github/scripts/install-windows-obs-virtual-cam.ps1",
+          "type": "file",
+          "bytes": 800,
+          "headerRange": [
+            32256,
+            33792
+          ],
+          "dataRange": [
+            33792,
+            34592
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "f6daa7899eaf6d37c83e7e7c84589aebdfeea74b182f9f095f81b080501db634",
+          "sha256": "39865eca0de8bfdf1ea1d015cccbbb3360f5f41d44e40d3877d7f1aa79c31cb5",
+          "crc32": "ca9bba44",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/.github/scripts/install-windows-unity-capture.ps1",
+          "type": "file",
+          "bytes": 443,
+          "headerRange": [
+            34816,
+            36352
+          ],
+          "dataRange": [
+            36352,
+            36795
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "52f69d79cc4a3d6cca8689adb6e02732bf919471e5fde25e7839393b3d80280b",
+          "sha256": "b5a2225c5137fe7e21ca54fd90a358c38014758a84bcd7b5aa3d35f69fede87f",
+          "crc32": "de945165",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/.github/scripts/test-linux.sh",
+          "type": "file",
+          "bytes": 1199,
+          "headerRange": [
+            36864,
+            38400
+          ],
+          "dataRange": [
+            38400,
+            39599
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "8cf837d6ea84b959c9ffe1eb02f9c96e265e902c06f538c9bcc223ee4f9b0bc3",
+          "sha256": "96ac1f5f6d0b38401c23c0895f252a20a5acff287377b0bd668b282964792cd6",
+          "crc32": "accec004",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/.github/scripts/test-macos.sh",
+          "type": "file",
+          "bytes": 401,
+          "headerRange": [
+            39936,
+            41472
+          ],
+          "dataRange": [
+            41472,
+            41873
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "8cf837d6ea84b959c9ffe1eb02f9c96e265e902c06f538c9bcc223ee4f9b0bc3",
+          "sha256": "b4b63bae8efbf5ec0376e2509a422bba16a53721b0e3a454990ce4ed0ec0c505",
+          "crc32": "d6a2e346",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/.github/scripts/test-windows.ps1",
+          "type": "file",
+          "bytes": 3100,
+          "headerRange": [
+            41984,
+            43520
+          ],
+          "dataRange": [
+            43520,
+            46620
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "80ad860f999d8885c1fdfc8b519741956a1ee2b35f850ddba9ea0a61dd5a159d",
+          "crc32": "9004a070",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/.github/workflows",
+          "type": "directory",
+          "bytes": 0,
+          "headerRange": [
+            47104,
+            48640
+          ],
+          "dataRange": [
+            48640,
+            48640
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "0a0b0d09503abbc3e4f10293da86da944aef269926e848cd513d4b6ef7d96208"
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/.github/workflows/ci.yml",
+          "type": "file",
+          "bytes": 17256,
+          "headerRange": [
+            48640,
+            50176
+          ],
+          "dataRange": [
+            50176,
+            67432
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "e271d5ab059bc27146e07bd220fb5803da44a62d429066622e0042188fbcbd0b",
+          "crc32": "ba82bafb",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/.gitignore",
+          "type": "file",
+          "bytes": 121,
+          "headerRange": [
+            67584,
+            69120
+          ],
+          "dataRange": [
+            69120,
+            69241
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "60604c9576261d67dea9bd69f4cecc6654491e630df9fb61b9590b54c6dacd1e",
+          "crc32": "bf1f5689",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/.gitmodules",
+          "type": "file",
+          "bytes": 109,
+          "headerRange": [
+            69632,
+            71168
+          ],
+          "dataRange": [
+            71168,
+            71277
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "02ceda2bc818bec6376b8cf23b1953969b8c12f0693195457a2126ae13e946c2",
+          "crc32": "010ca366",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/CHANGELOG.md",
+          "type": "file",
+          "bytes": 6244,
+          "headerRange": [
+            71680,
+            73216
+          ],
+          "dataRange": [
+            73216,
+            79460
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "cf22187d2375d0a855e582d3421bcc50e47378d183875e4a13fb5de93835c69e",
+          "crc32": "a3e9970e",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/LICENSE",
+          "type": "file",
+          "bytes": 18092,
+          "headerRange": [
+            79872,
+            81408
+          ],
+          "dataRange": [
+            81408,
+            99500
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+          "crc32": "4e46f4a1",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/README.md",
+          "type": "file",
+          "bytes": 4484,
+          "headerRange": [
+            99840,
+            101376
+          ],
+          "dataRange": [
+            101376,
+            105860
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "11aecebc5e0896c2e7bbf3a886f1b07e3686fccd2343bbf9b3bae6bb698ad406",
+          "crc32": "56c88ac2",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/dev-requirements.txt",
+          "type": "file",
+          "bytes": 251,
+          "headerRange": [
+            105984,
+            107520
+          ],
+          "dataRange": [
+            107520,
+            107771
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "52a68837593e979e4cb289ba2652e1508445ad881a115a9b5f15bf896b679fc6",
+          "crc32": "e1c9ff33",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/docs",
+          "type": "directory",
+          "bytes": 0,
+          "headerRange": [
+            108032,
+            109568
+          ],
+          "dataRange": [
+            109568,
+            109568
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "0a0b0d09503abbc3e4f10293da86da944aef269926e848cd513d4b6ef7d96208"
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/docs/conf.py",
+          "type": "file",
+          "bytes": 5987,
+          "headerRange": [
+            109568,
+            111104
+          ],
+          "dataRange": [
+            111104,
+            117091
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "8028f59fb4865b6917d4d8c82a63ab8a521954f96abc39c5d84efc3602d4b6e5",
+          "crc32": "473147d6",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/docs/gh-pages",
+          "type": "directory",
+          "bytes": 0,
+          "headerRange": [
+            117248,
+            118784
+          ],
+          "dataRange": [
+            118784,
+            118784
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "0a0b0d09503abbc3e4f10293da86da944aef269926e848cd513d4b6ef7d96208"
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/docs/gh-pages/.nojekyll",
+          "type": "file",
+          "bytes": 0,
+          "headerRange": [
+            118784,
+            120320
+          ],
+          "dataRange": [
+            120320,
+            120320
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "crc32": "00000000",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/docs/index.rst",
+          "type": "file",
+          "bytes": 328,
+          "headerRange": [
+            120320,
+            121856
+          ],
+          "dataRange": [
+            121856,
+            122184
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "318b0805a8717ba60b36778dc5846da3ca3b91ba9d4fdfcad0d6bbc76b4af408",
+          "crc32": "ba361ab9",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples",
+          "type": "directory",
+          "bytes": 0,
+          "headerRange": [
+            122368,
+            123904
+          ],
+          "dataRange": [
+            123904,
+            123904
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "0a0b0d09503abbc3e4f10293da86da944aef269926e848cd513d4b6ef7d96208"
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples/README.md",
+          "type": "file",
+          "bytes": 1286,
+          "headerRange": [
+            123904,
+            125440
+          ],
+          "dataRange": [
+            125440,
+            126726
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "dbdb74263027f775f9f29bd02c49bb57bf69372104d0bbe51df4e7ab42e5d9c2",
+          "crc32": "e209fb1e",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples/latency.py",
+          "type": "file",
+          "bytes": 885,
+          "headerRange": [
+            126976,
+            128512
+          ],
+          "dataRange": [
+            128512,
+            129397
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "aac575876ed63ca1bf223afba8e3997eb2d0b9372a3dde4e8db48f3783ad9916",
+          "crc32": "7dff5cdd",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples/nyancat.txt",
+          "type": "file",
+          "bytes": 56,
+          "headerRange": [
+            129536,
+            131072
+          ],
+          "dataRange": [
+            131072,
+            131128
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "2b100c708a829a4c9264e341d66d5118be524fa7a721aa0b3d5412879be664e9",
+          "crc32": "2dc482e0",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples/rgba_gif.py",
+          "type": "file",
+          "bytes": 2203,
+          "headerRange": [
+            131584,
+            133120
+          ],
+          "dataRange": [
+            133120,
+            135323
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "068c26f6a3468688b3454bb57e983dd60c2ecde5b2ad49c6cf0ea2bbb8de299b",
+          "crc32": "e27c6225",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples/screencasts",
+          "type": "directory",
+          "bytes": 0,
+          "headerRange": [
+            135680,
+            137216
+          ],
+          "dataRange": [
+            137216,
+            137216
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "0a0b0d09503abbc3e4f10293da86da944aef269926e848cd513d4b6ef7d96208"
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples/simple.py",
+          "type": "file",
+          "bytes": 527,
+          "headerRange": [
+            137216,
+            138752
+          ],
+          "dataRange": [
+            138752,
+            139279
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "245738b65c741c02c44b526bc01e85306d748e44eb661759b8c6580fb3733a25",
+          "crc32": "e80fc041",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples/video.py",
+          "type": "file",
+          "bytes": 1558,
+          "headerRange": [
+            139776,
+            141312
+          ],
+          "dataRange": [
+            141312,
+            142870
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "a4568e43c4acd033489ddbb4472545862aeba21b39513532b28ec2f9ea6ba00e",
+          "crc32": "46eaf91a",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples/webcam_filter.py",
+          "type": "file",
+          "bytes": 1973,
+          "headerRange": [
+            143360,
+            144896
+          ],
+          "dataRange": [
+            144896,
+            146869
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "b3afdc2b4c4491430a2dd893a8cb2f3be4e7eb4073f0efd88273c10b72f69a75",
+          "crc32": "dc425cf4",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/external",
+          "type": "directory",
+          "bytes": 0,
+          "headerRange": [
+            146944,
+            148480
+          ],
+          "dataRange": [
+            148480,
+            148480
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "0a0b0d09503abbc3e4f10293da86da944aef269926e848cd513d4b6ef7d96208"
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/external/libyuv",
+          "type": "directory",
+          "bytes": 0,
+          "headerRange": [
+            148480,
+            150016
+          ],
+          "dataRange": [
+            150016,
+            150016
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "0a0b0d09503abbc3e4f10293da86da944aef269926e848cd513d4b6ef7d96208"
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam",
+          "type": "directory",
+          "bytes": 0,
+          "headerRange": [
+            150016,
+            151552
+          ],
+          "dataRange": [
+            151552,
+            151552
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "0a0b0d09503abbc3e4f10293da86da944aef269926e848cd513d4b6ef7d96208"
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/__init__.py",
+          "type": "file",
+          "bytes": 102,
+          "headerRange": [
+            151552,
+            153088
+          ],
+          "dataRange": [
+            153088,
+            153190
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "2655b7d4ac23c7a52ef2a82fb52a47341e66cc46d0333c6f0ac006a7dec9e340",
+          "crc32": "23caeed6",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/_version.py",
+          "type": "file",
+          "bytes": 23,
+          "headerRange": [
+            153600,
+            155136
+          ],
+          "dataRange": [
+            155136,
+            155159
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "c06220c483517dc20aca4d0b8c86dcf5417d530b9c97209066ffdac53533c0dc",
+          "crc32": "98dd4dba",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/camera.py",
+          "type": "file",
+          "bytes": 13633,
+          "headerRange": [
+            155648,
+            157184
+          ],
+          "dataRange": [
+            157184,
+            170817
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "fd00a1c4ecc1fa509f75f949fa35b3a9172cafca1ec4990762e3868a32878e20",
+          "crc32": "c3bb33f5",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_linux_v4l2loopback",
+          "type": "directory",
+          "bytes": 0,
+          "headerRange": [
+            171008,
+            172544
+          ],
+          "dataRange": [
+            172544,
+            172544
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "0a0b0d09503abbc3e4f10293da86da944aef269926e848cd513d4b6ef7d96208"
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_linux_v4l2loopback/main.cpp",
+          "type": "file",
+          "bytes": 1347,
+          "headerRange": [
+            172544,
+            174080
+          ],
+          "dataRange": [
+            174080,
+            175427
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "3aa0acf53ddad2ec99b083ea4ef141ba921d888bcdaf7f4dfe94cfe5d2dc6238",
+          "sha256": "c1c12f64313907ca26f37567f4175a15ea65f422a815d071abc02a602343511e",
+          "crc32": "f8953333",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_linux_v4l2loopback/virtual_output.h",
+          "type": "file",
+          "bytes": 8272,
+          "headerRange": [
+            175616,
+            177152
+          ],
+          "dataRange": [
+            177152,
+            185424
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "e0efe53cd9b9cd10aa7f12040b0b41985085f6f8d150ac5b280e7bc77271f5dc",
+          "sha256": "9a8f2584e7745ea8a7e0e5d4b26674c2f38481570de74ef11d0fcc990d98d6a0",
+          "crc32": "7502936d",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_macos_obs_cmioextension",
+          "type": "directory",
+          "bytes": 0,
+          "headerRange": [
+            185856,
+            187392
+          ],
+          "dataRange": [
+            187392,
+            187392
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "0a0b0d09503abbc3e4f10293da86da944aef269926e848cd513d4b6ef7d96208"
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_macos_obs_cmioextension/main.mm",
+          "type": "file",
+          "bytes": 1362,
+          "headerRange": [
+            187392,
+            188928
+          ],
+          "dataRange": [
+            188928,
+            190290
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "3c2f79aad09da258f5b87bd7ea5e0cfa30ca4f504b4de2d2f9c10ff9e3b77322",
+          "sha256": "2c3abdde94bcba5929161c169df97a068b36874b8df257816585fdfd69881891",
+          "crc32": "d40f13a8",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_macos_obs_cmioextension/virtual_output.hpp",
+          "type": "file",
+          "bytes": 10602,
+          "headerRange": [
+            190464,
+            192000
+          ],
+          "dataRange": [
+            192000,
+            202602
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "b29454d59ad117d812a1f3f7705e0eb631a67c6da1f3ecdc9cfd558979d88241",
+          "sha256": "e249e94221a3e6877a2189e541d8aa5ad75c6ee63c52b3a188793979550c6221",
+          "crc32": "c856966a",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_macos_obs_dal",
+          "type": "directory",
+          "bytes": 0,
+          "headerRange": [
+            202752,
+            204288
+          ],
+          "dataRange": [
+            204288,
+            204288
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "0a0b0d09503abbc3e4f10293da86da944aef269926e848cd513d4b6ef7d96208"
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_macos_obs_dal/main.mm",
+          "type": "file",
+          "bytes": 1367,
+          "headerRange": [
+            204288,
+            205824
+          ],
+          "dataRange": [
+            205824,
+            207191
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "bec836554385eedc3178a2548bc95ecd7cdb9ed4e9326432b77967158f0d699c",
+          "crc32": "f74176d6",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_macos_obs_dal/server",
+          "type": "directory",
+          "bytes": 0,
+          "headerRange": [
+            207360,
+            208896
+          ],
+          "dataRange": [
+            208896,
+            208896
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "0a0b0d09503abbc3e4f10293da86da944aef269926e848cd513d4b6ef7d96208"
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_macos_obs_dal/server/Defines.h",
+          "type": "file",
+          "bytes": 932,
+          "headerRange": [
+            208896,
+            210432
+          ],
+          "dataRange": [
+            210432,
+            211364
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "b4400a73b5b3e853676ed7fe66fb8194d17cf2bd24dfed17ac100172f780d87f",
+          "sha256": "664ce1a011cd799cb78ba822cf04924f451e3b755f2e1d17e40f5766dfc5efc4",
+          "crc32": "b546a6e6",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_macos_obs_dal/server/LICENSE",
+          "type": "file",
+          "bytes": 17998,
+          "headerRange": [
+            211456,
+            212992
+          ],
+          "dataRange": [
+            212992,
+            230990
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "83763ba2c2959405febeaa4eb7f7284e0521af061b2819c7900baa512fee6818",
+          "sha256": "f93ae87f375c442e0c24b4fc0a41fe637e39ca2cd7ce1257d39fb7866ced0d22",
+          "crc32": "0eb150b1",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_macos_obs_dal/server/MachProtocol.h",
+          "type": "file",
+          "bytes": 440,
+          "headerRange": [
+            231424,
+            232960
+          ],
+          "dataRange": [
+            232960,
+            233400
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "41173a91538c98ea9c832d7d1ef49ac6b75a39af58392df3ac47a4dc3b543035",
+          "sha256": "7ff6224ddb44ab749e9af51c99670a87064c9b00d3341debd23daa8f8eceedce",
+          "crc32": "f6565915",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_macos_obs_dal/server/OBSDALMachServer.h",
+          "type": "file",
+          "bytes": 524,
+          "headerRange": [
+            233472,
+            235008
+          ],
+          "dataRange": [
+            235008,
+            235532
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "6508c647c62cb6d8b16145e82bcf02409eda0cf4a1abb050a5faf9526dfcdd18",
+          "sha256": "ca4e984757bd1bf08f5f3e9349efe54d78d7d2378ebc53cba91b68db2957eb6b",
+          "crc32": "dbbae317",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_macos_obs_dal/server/OBSDALMachServer.mm",
+          "type": "file",
+          "bytes": 4881,
+          "headerRange": [
+            236032,
+            237568
+          ],
+          "dataRange": [
+            237568,
+            242449
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "d3dcf3a1faf9c5d3e53f97a45005956ccb1f6dac5ffbd8d450b1810a653ca6c8",
+          "sha256": "f2637f0584da4f0f4cc70870a7a90ae89bef56532b1ee7cac0a897701a8662ba",
+          "crc32": "265455cb",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_macos_obs_dal/server/README",
+          "type": "file",
+          "bytes": 239,
+          "headerRange": [
+            242688,
+            244224
+          ],
+          "dataRange": [
+            244224,
+            244463
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "9a08e440ecb3180669bad0f4f04b23579b9a058b3da3bdd4a9166c7803d5061c",
+          "sha256": "089fd937abaf44e7df7d9b1b94cf41c1665bcf455090089d45fccdfd5ed51ca7",
+          "crc32": "e3cd3391",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_macos_obs_dal/virtual_output.h",
+          "type": "file",
+          "bytes": 10406,
+          "headerRange": [
+            244736,
+            246272
+          ],
+          "dataRange": [
+            246272,
+            256678
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "0b42cdf527a6e8b181df0551626ec1acd2504f5a7e36645149142209a0dc6c97",
+          "sha256": "7f02d667a9539c87db6b4e7f167bf37943c64dc9880d1fbff3267b3683471bd0",
+          "crc32": "d1ff94bb",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_shared",
+          "type": "directory",
+          "bytes": 0,
+          "headerRange": [
+            257024,
+            258560
+          ],
+          "dataRange": [
+            258560,
+            258560
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "0a0b0d09503abbc3e4f10293da86da944aef269926e848cd513d4b6ef7d96208"
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_shared/image_formats.h",
+          "type": "file",
+          "bytes": 9003,
+          "headerRange": [
+            258560,
+            260096
+          ],
+          "dataRange": [
+            260096,
+            269099
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "fa71afe0ebc9ac6aaeb3afa27cbbaf5fa989d4310442601b5f31029a48761f1d",
+          "crc32": "e4cf9d2d",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_windows_obs",
+          "type": "directory",
+          "bytes": 0,
+          "headerRange": [
+            269312,
+            270848
+          ],
+          "dataRange": [
+            270848,
+            270848
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "0a0b0d09503abbc3e4f10293da86da944aef269926e848cd513d4b6ef7d96208"
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_windows_obs/main.cpp",
+          "type": "file",
+          "bytes": 1328,
+          "headerRange": [
+            270848,
+            272384
+          ],
+          "dataRange": [
+            272384,
+            273712
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "af6af41a47a7ad4f768b2eb958b8e0bedfffc2d41ef1eb18994497763ad6a7cb",
+          "crc32": "b1ab4dc5",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_windows_obs/queue",
+          "type": "directory",
+          "bytes": 0,
+          "headerRange": [
+            273920,
+            275456
+          ],
+          "dataRange": [
+            275456,
+            275456
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "0a0b0d09503abbc3e4f10293da86da944aef269926e848cd513d4b6ef7d96208"
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_windows_obs/queue/LICENSE",
+          "type": "file",
+          "bytes": 18092,
+          "headerRange": [
+            275456,
+            276992
+          ],
+          "dataRange": [
+            276992,
+            295084
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+          "crc32": "4e46f4a1",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_windows_obs/queue/README",
+          "type": "file",
+          "bytes": 151,
+          "headerRange": [
+            295424,
+            296960
+          ],
+          "dataRange": [
+            296960,
+            297111
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "858e50cd769a9f45109f8b6b527534e4081da9ff9a67cd158c5c1ddc7ae9e296",
+          "crc32": "aaee7a28",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_windows_obs/queue/shared-memory-queue.c",
+          "type": "file",
+          "bytes": 4716,
+          "headerRange": [
+            297472,
+            299008
+          ],
+          "dataRange": [
+            299008,
+            303724
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "2c8fdf7df855dc0e82748eb499f0d55f0652847b4bdebd62c3da428870c993c8",
+          "sha256": "6ba23f94c7b03b582b059b0b1922243226571ba7d4cc8f6ea79bdae042c399f1",
+          "crc32": "fe4ea40f",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_windows_obs/queue/shared-memory-queue.h",
+          "type": "file",
+          "bytes": 958,
+          "headerRange": [
+            304128,
+            305664
+          ],
+          "dataRange": [
+            305664,
+            306622
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "b80023086ac286cf1aa29fb8dfd3ff36f97d47da303236506721c41e32a2b460",
+          "sha256": "65d304caf43cc3fc00529364f5b51cc5f94142cfb008c9436bdc4b9e75237efd",
+          "crc32": "c98f28a8",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_windows_obs/virtual_output.h",
+          "type": "file",
+          "bytes": 5718,
+          "headerRange": [
+            306688,
+            308224
+          ],
+          "dataRange": [
+            308224,
+            313942
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "148fc86153a7aeee6389ad751527ef715ed19230e4831d914e653cb8dba99bf7",
+          "sha256": "dd01392d87f9387a9dc703af3fdc47778f9e154f3f66d5ce5e720fa4857df85a",
+          "crc32": "17bae9fe",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_windows_unity_capture",
+          "type": "directory",
+          "bytes": 0,
+          "headerRange": [
+            314368,
+            315904
+          ],
+          "dataRange": [
+            315904,
+            315904
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "0a0b0d09503abbc3e4f10293da86da944aef269926e848cd513d4b6ef7d96208"
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_windows_unity_capture/main.cpp",
+          "type": "file",
+          "bytes": 1409,
+          "headerRange": [
+            315904,
+            317440
+          ],
+          "dataRange": [
+            317440,
+            318849
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "79e73041a934c7e69be3c47f044c5d7e2805cac0211cc5ddc88e45e47deb9113",
+          "sha256": "502b27151f5d2db77b4e60f76383f63f2a985cb65c7534758a2a669e45cce66d",
+          "crc32": "4d25db6e",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_windows_unity_capture/shared_memory",
+          "type": "directory",
+          "bytes": 0,
+          "headerRange": [
+            318976,
+            320512
+          ],
+          "dataRange": [
+            320512,
+            320512
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "fcf68a09db884116ae467d9dbc79c45fb3a155a4f6e0e5239df4ba7684b9a03b"
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_windows_unity_capture/shared_memory/LICENSE",
+          "type": "file",
+          "bytes": 1189,
+          "headerRange": [
+            320512,
+            322048
+          ],
+          "dataRange": [
+            322048,
+            323237
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "5d41a7a3b3ecb758b9efbdcabea5fb4bf986463f18b94d1dae08f48b0aa0debc",
+          "sha256": "cfc8f34c64857774860d9106092a955448245be374450d78bab6d4a9e0bed695",
+          "crc32": "68374d4a",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_windows_unity_capture/shared_memory/README",
+          "type": "file",
+          "bytes": 146,
+          "headerRange": [
+            323584,
+            325120
+          ],
+          "dataRange": [
+            325120,
+            325266
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "a549feec4599517c342aa572e89dd31e39d66b9600547302becbb7e421834bff",
+          "sha256": "b852f8ba2b08e6eda935d7b60845b741e369b6ef47688a7ad974972678cafc91",
+          "crc32": "efc9a68f",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_windows_unity_capture/shared_memory/shared.inl",
+          "type": "file",
+          "bytes": 5961,
+          "headerRange": [
+            325632,
+            327168
+          ],
+          "dataRange": [
+            327168,
+            333129
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "9cfa39d0cc123e4f44303604c037d46aea511c9a692fdd8c0a5ef5b24f6bfb1c",
+          "sha256": "3068dd94ac0d70f163120fff93996d80cb0d30c0c33fd427e32e8ae4ec964dd0",
+          "crc32": "564c0770",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_windows_unity_capture/virtual_output.h",
+          "type": "file",
+          "bytes": 6903,
+          "headerRange": [
+            333312,
+            334848
+          ],
+          "dataRange": [
+            334848,
+            341751
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "bd1e384e106d9772e32451e2569f6db025445b6a79f18ebeef660c8049a5dc40",
+          "sha256": "5f84d292e41fe1c3e1adfa40af3e077ddee0d54f6892d3295391593c7d2bbe44",
+          "crc32": "719a3d8b",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/util.py",
+          "type": "file",
+          "bytes": 962,
+          "headerRange": [
+            342016,
+            343552
+          ],
+          "dataRange": [
+            343552,
+            344514
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "4d25bc2d309d7f630af9ddb103a6c9f6f3e419ce289fa8a734473b9836bb630d",
+          "crc32": "91e41d23",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/setup.py",
+          "type": "file",
+          "bytes": 6333,
+          "headerRange": [
+            344576,
+            346112
+          ],
+          "dataRange": [
+            346112,
+            352445
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "e9486b8d68897ab045cd45c4865929ea4eeab665bf7fff483d047d66d0320988",
+          "crc32": "9f054226",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/test",
+          "type": "directory",
+          "bytes": 0,
+          "headerRange": [
+            352768,
+            354304
+          ],
+          "dataRange": [
+            354304,
+            354304
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "0a0b0d09503abbc3e4f10293da86da944aef269926e848cd513d4b6ef7d96208"
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/test/test_camera.py",
+          "type": "file",
+          "bytes": 7093,
+          "headerRange": [
+            354304,
+            355840
+          ],
+          "dataRange": [
+            355840,
+            362933
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "e6ef714d710615a87cc81024028444c542310a15ceaa159d66be8a15e9ab9fe9",
+          "crc32": "36309991",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/test/test_capture.py",
+          "type": "file",
+          "bytes": 10931,
+          "headerRange": [
+            363008,
+            364544
+          ],
+          "dataRange": [
+            364544,
+            375475
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "197957cd79c0823474b9914732daf85cb10d5aad1533792688136d92b4ea3b41",
+          "crc32": "93422ec4",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/test/test_samples.py",
+          "type": "file",
+          "bytes": 553,
+          "headerRange": [
+            375808,
+            377344
+          ],
+          "dataRange": [
+            377344,
+            377897
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "915ded3a488a1d61d1aba2533b31e88ab49e401e10a7c5baf894f2f9eb67753c",
+          "crc32": "a85ce286",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/test/test_util.py",
+          "type": "file",
+          "bytes": 697,
+          "headerRange": [
+            378368,
+            379904
+          ],
+          "dataRange": [
+            379904,
+            380601
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "b002be0789113d6aa0a999a2955c6dcb253c20af22cd5e3d83404c4dbec72de0",
+          "crc32": "389effe1",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/test/win-dshow-capture",
+          "type": "directory",
+          "bytes": 0,
+          "headerRange": [
+            380928,
+            382464
+          ],
+          "dataRange": [
+            382464,
+            382464
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "0a0b0d09503abbc3e4f10293da86da944aef269926e848cd513d4b6ef7d96208"
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/test/win-dshow-capture/CommandCam.cpp",
+          "type": "file",
+          "bytes": 42681,
+          "headerRange": [
+            382464,
+            384000
+          ],
+          "dataRange": [
+            384000,
+            426681
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "4d36e02bd6d12a3a36ae81cc24249d6366ae0134f1ef4a486d03f040b7804c92",
+          "crc32": "5b62a723",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/test/win-dshow-capture/CommandCam.h",
+          "type": "file",
+          "bytes": 255,
+          "headerRange": [
+            427008,
+            428544
+          ],
+          "dataRange": [
+            428544,
+            428799
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "35dd0f7a01a824eabae9505270635134aa762777f1d25384cbc3c37217bb8315",
+          "crc32": "28608738",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/test/win-dshow-capture/README.md",
+          "type": "file",
+          "bytes": 223,
+          "headerRange": [
+            429056,
+            430592
+          ],
+          "dataRange": [
+            430592,
+            430815
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "76d16d26288bd97e2910d92400647d335f7a6d959053dfeb65942b1581674a22",
+          "crc32": "fb6f46cd",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/test/win-dshow-capture/main.cpp",
+          "type": "file",
+          "bytes": 1540,
+          "headerRange": [
+            431104,
+            432640
+          ],
+          "dataRange": [
+            432640,
+            434180
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "7806ed547be52ec0d61a470714660bc76053f6d7097537146046dc7b17196e0a",
+          "crc32": "f6915bcb",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/test/win-dshow-capture/pyvirtualcam_win_dshow_capture",
+          "type": "directory",
+          "bytes": 0,
+          "headerRange": [
+            434688,
+            436224
+          ],
+          "dataRange": [
+            436224,
+            436224
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o775",
+          "metadataSha256": "e432fccd0f030e7ffff444d8d41dad8950ea168e21ff2a0ac656ad671184b583"
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/test/win-dshow-capture/pyvirtualcam_win_dshow_capture/__init__.py",
+          "type": "file",
+          "bytes": 502,
+          "headerRange": [
+            436224,
+            437760
+          ],
+          "dataRange": [
+            437760,
+            438262
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "8a4da69266621c1879f2e1b10e2acf5828371c3ae955997aee122e9f644e0f4f",
+          "sha256": "3af2f4ba3c175e66986d0aaf0d2e7b6da9813b1b6d560f11492c4aeed869e979",
+          "crc32": "aa5337f9",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/test/win-dshow-capture/setup.py",
+          "type": "file",
+          "bytes": 3097,
+          "headerRange": [
+            438272,
+            439808
+          ],
+          "dataRange": [
+            439808,
+            442905
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o664",
+          "metadataSha256": "c572ec8c36c1eb9d9ac0dd9879268aec484117e7513b26fae8d649021c4b9064",
+          "sha256": "916c6ff2bbca399aa2abf49888f16c5ee3097234e6e0254f62ed17f2ced6aebe",
+          "crc32": "5d841e7d",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/BELKA-SOURCE-OMISSIONS.json",
+          "type": "file",
+          "bytes": 17012,
+          "headerRange": [
+            443392,
+            443904
+          ],
+          "dataRange": [
+            443904,
+            460916
+          ],
+          "rangeBase": "ungzipped TAR logical bytes; no direct gzip physical mapping",
+          "modePermissions": "0o644",
+          "metadataSha256": "1e5b8b6add1c9fbd26885f0f5fa3a557f0ed025bc1e0acbf31776b38622b1570",
+          "sha256": "7bc0c7f90695d1a840f58a7a9224c9ae2db552318773100771400a7ea382e72a",
+          "crc32": "b5356bf2",
+          "format": {
+            "format": "UTF8_TEXT_PREFIX",
+            "formatRecognitionScope": "first 65536 bytes at most"
+          }
+        }
+      ],
+      "originalPinnedTarSha256": "c4a706bc192a5914b0aa02761daa755ba5d72c2724b77b207c6b17a4c6609782",
+      "removedNonBuildMedia": [
+        "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples/nyancat.gif",
+        "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples/screencasts/latency.gif",
+        "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples/screencasts/simple.gif",
+        "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/examples/screencasts/video.gif"
+      ],
+      "retainedContentAndEffectiveMetadata": "MATCH",
+      "serializationNotes": [
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/.github/scripts/install-macos-obs-virtual-cam.sh",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": true,
+          "rawPaxEqual": false
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/.github/scripts/install-windows-obs-virtual-cam.ps1",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": true,
+          "rawPaxEqual": false
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/.github/scripts/install-windows-unity-capture.ps1",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": true,
+          "rawPaxEqual": false
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_linux_v4l2loopback/main.cpp",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": true,
+          "rawPaxEqual": false
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_linux_v4l2loopback/virtual_output.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": true,
+          "rawPaxEqual": false
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_macos_obs_cmioextension/main.mm",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": true,
+          "rawPaxEqual": false
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_macos_obs_cmioextension/virtual_output.hpp",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": true,
+          "rawPaxEqual": false
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_macos_obs_dal/server/Defines.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": true,
+          "rawPaxEqual": false
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_macos_obs_dal/server/LICENSE",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": true,
+          "rawPaxEqual": false
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_macos_obs_dal/server/MachProtocol.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": true,
+          "rawPaxEqual": false
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_macos_obs_dal/server/OBSDALMachServer.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": true,
+          "rawPaxEqual": false
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_macos_obs_dal/server/OBSDALMachServer.mm",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": true,
+          "rawPaxEqual": false
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_macos_obs_dal/server/README",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": true,
+          "rawPaxEqual": false
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_macos_obs_dal/virtual_output.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": true,
+          "rawPaxEqual": false
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_windows_obs/queue/shared-memory-queue.c",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": true,
+          "rawPaxEqual": false
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_windows_obs/queue/shared-memory-queue.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": true,
+          "rawPaxEqual": false
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_windows_obs/virtual_output.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": true,
+          "rawPaxEqual": false
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_windows_unity_capture/main.cpp",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": true,
+          "rawPaxEqual": false
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_windows_unity_capture/shared_memory",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": true,
+          "rawPaxEqual": false
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_windows_unity_capture/shared_memory/LICENSE",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": true,
+          "rawPaxEqual": false
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_windows_unity_capture/shared_memory/README",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": true,
+          "rawPaxEqual": false
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_windows_unity_capture/shared_memory/shared.inl",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": true,
+          "rawPaxEqual": false
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/pyvirtualcam/native_windows_unity_capture/virtual_output.h",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": true,
+          "rawPaxEqual": false
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/test/win-dshow-capture/pyvirtualcam_win_dshow_capture",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": true,
+          "rawPaxEqual": false
+        },
+        {
+          "relativePath": "pyvirtualcam-dbac4732168c21f1337e30182957130f678aa058/test/win-dshow-capture/pyvirtualcam_win_dshow_capture/__init__.py",
+          "representationDifferenceOnlyAfterEffectiveMetadataAndBytesEqual": true,
+          "rawModeEqual": true,
+          "rawPaxEqual": false
+        }
+      ]
+    }
+  ]
+}

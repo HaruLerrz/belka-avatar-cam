@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "kind": "B2_RELEASE_WARNING_CLIENT_CONCURRENCY_RESIDUAL_RISK_ADDENDUM",
+  "recordedUtc": "2026-12-13T13:34:10.326936+00:00",
+  "status": "REQUIRED_EXECUTION_AND_INFORMED_APPROVAL_CONDITION_NOT_EXECUTED",
+  "appliesTo": {
+    "proposalFile": "b2-release-warning-proposal-20261213-v2.json",
+    "proposalSha256": "2f98ac0082ac1a4b2c2385d687758780f1403594483efc31677b4db03746ab3c",
+    "releaseIds": [
+      477626135,
+      474699740
+    ],
+    "originalProposalPrefixPeerReviewBytesUnchanged": true
+  },
+  "serverCompareAndSwap": {
+    "verified": false,
+    "mustNotAssume": true,
+    "etagOrIfMatchWriteEnforcementVerified": false
+  },
+  "clientGuardsOnly": [
+    "Original/planned/third-value SHA comparisons are observations made by the client, not an atomic server lock.",
+    "A third party can edit after GET and before PATCH; this batch could overwrite that unseen edit even if our subsequent GET returns the planned SHA.",
+    "Compensation/rollback has the same GET-to-PATCH race; an exact planned hash observed before restore is not a guarantee that no intervening edit occurred.",
+    "Never overwrite unrelated edits is a safety intent and stopping rule, not a proved atomic guarantee of the present proposal."
+  ],
+  "executionConditions": [
+    "Before any write, confirm no known concurrent writer and arrange an owner-approved editing window for these two Release bodies.",
+    "If drift, a known concurrent writer, or indications of parallel editing are found, stop with CONCURRENCY_BLOCKED and record the actual per-page state; do not retry or compensate blindly.",
+    "Repeat applicable current-body/tag/asset guards before each write and compensation; keep all existing v2 partial/unknown/rollback failure states.",
+    "A quiet agreed window and client-side rechecks do not eliminate unknown concurrent edits. Director approval must acknowledge this residual lost-update risk.",
+    "If a suitable server-enforced conditional-write mechanism is later verified, record that evidence separately; do not infer it from GET ETags or Git HTTPS push capability."
+  ],
+  "unchangedOperationScope": {
+    "bodyPayloadsAndAllBeforeAfterShaUnchanged": true,
+    "protectedAssets": 28,
+    "tagOrAssetOperation": false,
+    "publicationOrHistoryRewrite": false
+  },
+  "relationToV2": "Supplement only. Existing prefix, two prepared after-payload hashes, original body suffix preservation, approved write-channel prerequisite and non-atomic failure rules remain unchanged.",
+  "limits": [
+    "This addendum does not authorize public action or prove concurrency safety.",
+    "Successful postflight only establishes the observed final state; it does not prove no earlier edit was lost.",
+    "Text rollback cannot recall reads/caches or remove Git object exposure."
+  ],
+  "boundaries": {
+    "documentAssemblyOnly": true,
+    "productOrVerifierExecuted": false,
+    "remoteMutation": false
+  }
+}

@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "kind": "B2_SINGLE_RECOMMENDED_REVERSIBLE_PUBLIC_OPERATION_PROPOSAL",
+  "createdUtc": "2026-12-13T13:04:54.263642+00:00",
+  "status": "PREPARED_NOT_EXECUTED_REQUIRES_DIRECTOR_APPROVAL",
+  "recommendedAction": "One bounded advisory batch: prepend the same redacted privacy notice to the two precisely confirmed existing Release bodies, preserving original body text and all28 assets/tags.",
+  "operations": [
+    {
+      "releaseId": 477626135,
+      "tag": "v0.1.0-dev.6-b6e7b2a5ead7",
+      "method": "PATCH_RELEASE_BODY_ONLY_AFTER_EXPLICIT_APPROVAL",
+      "expectedCurrentBodySha256": "65c7ae5222cb0e9db7523cd014236ba9a627d2eaeb1e276db0257ec77e663f39",
+      "expectedCurrentBodyBytes": 3299,
+      "plannedBodySha256": "b6a23c3d879c6d546b24aa5d198c2a325fbe522e1fecb6ddbe9fee13ee2e02a1",
+      "plannedBodyBytes": 4096,
+      "prefixFile": "docs/release-privacy-warning-proposed-prefix.md",
+      "prefixSha256": "a5173f8c6acc6aefe5e453f4ba98db4c0cbd7966b6f8171297ca295e3eaf593c",
+      "construction": "prefix.rstrip(newline) + two newlines + --- + two newlines + original body exact Unicode/UTF-8",
+      "originalBodyPreservedAsExactSuffix": true,
+      "originalBodyPrivateBackup": {
+        "alias": "b6-release-before.private.json",
+        "fileSha256": "a3c631021afd71251fefd1c87973f29227405d97c3dd732c9c84d09cdfbc3cc0"
+      },
+      "preparedPayloadPrivateFile": {
+        "alias": "b6-release-warning-after.private.json",
+        "sha256": "627bc2551e835f86d7d99fada5ed7ae10899e1137dcd3a4ea1b1fa91a319f57a"
+      },
+      "expectedTagObject": {
+        "type": "commit",
+        "sha": "e53515ed04f76e8a90d40cb88095c458fdb55a45"
+      },
+      "unchangedReleaseProperties": {
+        "name": "dev.6 b6｜啟動載入改善・Windows 安裝版／Mac 候選",
+        "draft": false,
+        "prerelease": true,
+        "targetCommitish": "e53515ed04f76e8a90d40cb88095c458fdb55a45"
+      },
+      "protectedAssets": [
+        {
+          "id": 863509614,
+          "name": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Apple-arm64-candidate.receipt.json",
+          "size": 116548,
+          "digest": "sha256:185d8415b0d311f430c8a6db7def7822f3d20685de58eb3e441eb69e23cbbf85",
+          "state": "uploaded"
+        },
+        {
+          "id": 863502059,
+          "name": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Apple-arm64-candidate.zip",
+          "size": 158388930,
+          "digest": "sha256:88b5935c387189fcdc3b81f8524d72f1f6504dea187950587c26ada7578e5c71",
+          "state": "uploaded"
+        },
+        {
+          "id": 863509755,
+          "name": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Intel-x64-candidate.receipt.json",
+          "size": 115701,
+          "digest": "sha256:e30c0d6e0a392a73ef67c715bb2c0639c65b77c48b69c9abfc4a6cea92d8e781",
+          "state": "uploaded"
+        },
+        {
+          "id": 863503652,
+          "name": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Intel-x64-candidate.zip",
+          "size": 162844580,
+          "digest": "sha256:aadeb6e35441d1c3f1267e05efe84b372458239e2f26dd31b04647a14c270b15",
+          "state": "uploaded"
+        },
+        {
+          "id": 863500520,
+          "name": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-win32-x64-Setup.exe",
+          "size": 198855274,
+          "digest": "sha256:346298a6fc32313edf89a219c85019440d8ff37b7b25cafe6b2064094d9e1ea1",
+          "state": "uploaded"
+        },
+        {
+          "id": 863509891,
+          "name": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-win32-x64-Setup.exe.sha256",
+          "size": 128,
+          "digest": "sha256:0b020ba325ba09423a5ec458be0e4950f4ddadfc74983f91678dd30fa3acffac",
+          "state": "uploaded"
+        },
+        {
+          "id": 863509982,
+          "name": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-win32-x64-Setup.receipt.json",
+          "size": 2408,
+          "digest": "sha256:4d4c57c5dcc094c2f937dda28a6c601e148a3fb897d58d5f4e5b1e7bbc9d05bc",
+          "state": "uploaded"
+        },
+        {
+          "id": 863504971,
+          "name": "Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip",
+          "size": 381796438,
+          "digest": "sha256:2e381d5d48ad5b130e67241495254779e8bffc8e9674cb09e327f619825aa2db",
+          "state": "uploaded"
+        },
+        {
+          "id": 863510060,
+          "name": "Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip.evidence.json",
+          "size": 1756,
+          "digest": "sha256:ba01e191ff1a4a66c7647c4160b86142a57228ebad6fa6e3c24d06a22923f0c3",
+          "state": "uploaded"
+        },
+        {
+          "id": 863510182,
+          "name": "Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip.sha256",
+          "size": 113,
+          "digest": "sha256:e9bde9cf3809052fe40e93bfe6ae3fe359732218278065d37299b975af7b034b",
+          "state": "uploaded"
+        },
+        {
+          "id": 863510295,
+          "name": "CHOOSE-PLATFORM-zh-TW.txt",
+          "size": 715,
+          "digest": "sha256:84c5ac34f454f15e9adf4c933d701d2fcfe87d42fe328c4a5e833ae623c3184e",
+          "state": "uploaded"
+        },
+        {
+          "id": 863510423,
+          "name": "delivery.json",
+          "size": 7381,
+          "digest": "sha256:900a54c825a052de171e7b4dcfd952bcbdfea847d8de72d48215d716ad4e566b",
+          "state": "uploaded"
+        },
+        {
+          "id": 863510511,
+          "name": "SHA256SUMS.txt",
+          "size": 519,
+          "digest": "sha256:fca584127efa96198137ddc16b4581b9afa31601c961ceb5749341865fcf40b5",
+          "state": "uploaded"
+        },
+        {
+          "id": 863510651,
+          "name": "START-HERE-zh-TW.txt",
+          "size": 3252,
+          "digest": "sha256:ad79f339e0e2070b14f48d0a7f4185ef2f2276d516cc9346dbb2274ac91851fa",
+          "state": "uploaded"
+        }
+      ],
+      "affectedMainAssetIds": [
+        863500520,
+        863502059,
+        863503652
+      ],
+      "rollback": "Only restore the exact original body from private backup if current body SHA still equals plannedBodySha256 and approved rollback conditions permit; otherwise stop on drift. No tag or asset operation."
+    },
+    {
+      "releaseId": 474699740,
+      "tag": "v0.1.0-dev.6-75eb2d3e1ba6",
+      "method": "PATCH_RELEASE_BODY_ONLY_AFTER_EXPLICIT_APPROVAL",
+      "expectedCurrentBodySha256": "eedbccca17c32cfde0f48148d9549601a5bb1bc596090f848a31f587d42ab81c",
+      "expectedCurrentBodyBytes": 3432,
+      "plannedBodySha256": "bbd49d74e60950e161f245de4c61a6ada7011b07ff66f4e306ccca0e6400f1c0",
+      "plannedBodyBytes": 4229,
+      "prefixFile": "docs/release-privacy-warning-proposed-prefix.md",
+      "prefixSha256": "a5173f8c6acc6aefe5e453f4ba98db4c0cbd7966b6f8171297ca295e3eaf593c",
+      "construction": "prefix.rstrip(newline) + two newlines + --- + two newlines + original body exact Unicode/UTF-8",
+      "originalBodyPreservedAsExactSuffix": true,
+      "originalBodyPrivateBackup": {
+        "alias": "75eb-release-before.private.json",
+        "fileSha256": "db41055b392b1d520751de9f47c9734a19b2b0071e00899ed18c382ff99d3232"
+      },
+      "preparedPayloadPrivateFile": {
+        "alias": "75eb-release-warning-after.private.json",
+        "sha256": "70f2cdaead40c35703806ebdec5cbe68293c807f26797c9af739664f69eadbd2"
+      },
+      "expectedTagObject": {
+        "type": "commit",
+        "sha": "54f2d72ce0dd0ee5256737694edfcd6083d659e5"
+      },
+      "unchangedReleaseProperties": {
+        "name": "Belka Avatar Cam 0.1.0-dev.6 · 75eb2d3e1ba6 開發預覽版",
+        "draft": false,
+        "prerelease": true,
+        "targetCommitish": "54f2d72ce0dd0ee5256737694edfcd6083d659e5"
+      },
+      "protectedAssets": [
+        {
+          "id": 853780841,
+          "name": "belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-macOS-Apple-arm64-candidate.receipt.json",
+          "size": 261348,
+          "digest": "sha256:c38427688b12f4e9922d0a493c71f6779837cb34bfdee821f7913658dbc33659",
+          "state": "uploaded"
+        },
+        {
+          "id": 853783234,
+          "name": "belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-macOS-Apple-arm64-candidate.zip",
+          "size": 158235346,
+          "digest": "sha256:55cbfe5c03caa02aff4acc56faa484204f82d21ca5d1b93a01ea5eba6770f170",
+          "state": "uploaded"
+        },
+        {
+          "id": 853780912,
+          "name": "belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-macOS-Intel-x64-candidate.receipt.json",
+          "size": 260530,
+          "digest": "sha256:8d5d15766cb677167834f3aa9488f73a64505696e9c61ed7cdf78b0e617cadc6",
+          "state": "uploaded"
+        },
+        {
+          "id": 853785546,
+          "name": "belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-macOS-Intel-x64-candidate.zip",
+          "size": 162690993,
+          "digest": "sha256:ea66014ec6958b2e6751e9b821b157f745063bc81b9000723228841b9c9898b6",
+          "state": "uploaded"
+        },
+        {
+          "id": 853781124,
+          "name": "belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-win32-x64-Setup.exe",
+          "size": 198701029,
+          "digest": "sha256:696450649dbcb18412931e0608506494096ed683f6980de0284cadc3b0f31083",
+          "state": "uploaded"
+        },
+        {
+          "id": 853780960,
+          "name": "belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-win32-x64-Setup.exe.sha256",
+          "size": 128,
+          "digest": "sha256:1c57540a409042da8241b96cacde1814348094ba86754abe6fdc61480cfdff1a",
+          "state": "uploaded"
+        },
+        {
+          "id": 853781040,
+          "name": "belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-win32-x64-Setup.receipt.json",
+          "size": 2997,
+          "digest": "sha256:553ed7d61964621356ad9249d5892234830bde4527a2a6ad8e9654fd14930cce",
+          "state": "uploaded"
+        },
+        {
+          "id": 853787575,
+          "name": "Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip",
+          "size": 381796438,
+          "digest": "sha256:2e381d5d48ad5b130e67241495254779e8bffc8e9674cb09e327f619825aa2db",
+          "state": "uploaded"
+        },
+        {
+          "id": 853780642,
+          "name": "Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip.evidence.json",
+          "size": 1756,
+          "digest": "sha256:ba01e191ff1a4a66c7647c4160b86142a57228ebad6fa6e3c24d06a22923f0c3",
+          "state": "uploaded"
+        },
+        {
+          "id": 853780700,
+          "name": "Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip.sha256",
+          "size": 113,
+          "digest": "sha256:e9bde9cf3809052fe40e93bfe6ae3fe359732218278065d37299b975af7b034b",
+          "state": "uploaded"
+        },
+        {
+          "id": 853780591,
+          "name": "CHOOSE-PLATFORM-zh-TW.txt",
+          "size": 793,
+          "digest": "sha256:eed2caf665d0fea467003ab8945eb3db50c4803bcb2111eaef971f0d3abd18d9",
+          "state": "uploaded"
+        },
+        {
+          "id": 853781090,
+          "name": "delivery.json",
+          "size": 3522,
+          "digest": "sha256:4bf8f510c71700e2709e84b200dbcc4cfeacb855597294621785699ebebdbcd2",
+          "state": "uploaded"
+        },
+        {
+          "id": 853780753,
+          "name": "SHA256SUMS.txt",
+          "size": 519,
+          "digest": "sha256:83ca9d25d18835b885852bbdeaa9df7594a3684fb92c435a6363bca82de71aee",
+          "state": "uploaded"
+        },
+        {
+          "id": 853780531,
+          "name": "START-HERE-zh-TW.txt",
+          "size": 2703,
+          "digest": "sha256:68a0e23946e700e5a33af189e3b45b56346c69cf4e304f012da6ee15ee937eb4",
+          "state": "uploaded"
+        }
+      ],
+      "affectedMainAssetIds": [
+        853783234,
+        853785546,
+        853781124
+      ],
+      "rollback": "Only restore the exact original body from private backup if current body SHA still equals plannedBodySha256 and approved rollback conditions permit; otherwise stop on drift. No tag or asset operation."
+    }
+  ],
+  "preflight": [
+    "Re-GET each exact release ID and tag; original body SHA, tag object and all14 asset ID/name/bytes/digests must match. Stop on drift.",
+    "Use an already authorized write channel; current connector has no Release PATCH method and local gh is absent. No new tool install, credential/account change or foreground inspection was performed.",
+    "Inspect current default-branch workflow triggers for a Release edit; do not start any potentially paid CI. No workflow dispatch is included."
+  ],
+  "postflight": [
+    "Re-GET body; SHA equals plannedBodySha256.",
+    "Compare tag and all asset IDs/names/bytes/digests plus name/draft/prerelease/targetCommitish unchanged.",
+    "Preserve before/after receipt separately; never rewrite build-time package receipt."
+  ],
+  "exclusions": [
+    "No new binary upload/publication/rebuild",
+    "No existing asset deletion/replacement/renaming",
+    "No tag/ref/history rewrite, force push or main/PR merge",
+    "No source locator/private string/image publication",
+    "No GitHub Support submission or external message"
+  ],
+  "limits": [
+    "Notice does not remove historical Git objects or recalled copies.",
+    "Restoring text does not erase prior reads/caches or remove the object.",
+    "Any later asset retirement or history intervention needs a separate exact impact/approval plan."
+  ],
+  "executionCapability": {
+    "currentGitHubConnectorReleaseWrite": false,
+    "localGitHubCliAvailable": false,
+    "newInstallOrPermissionChange": false,
+    "foregroundBrowserOrLoginInspected": false,
+    "remainingPrecondition": "Authorized Release-body write channel required after explicit approval; no claim that current read connector can PATCH.",
+    "otherExistingAuthenticatedRoutes": "NOT_PROBED; no credential reads, foreground login or account change was requested/performed. Existing Git HTTPS push capability is not treated as proof of an available Release PATCH method."
+  },
+  "remoteMutation": false,
+  "previousProposal": {
+    "file": "b2-release-warning-proposal-20261213.json",
+    "sha256": "ac381f0826e1689e36665a7110d92ca39bd4caa39c4faff3f5099cfd3ccaffb9",
+    "reason": "Independent review requested explicit non-atomic partial/timeout/rollback states; body payloads unchanged."
+  },
+  "nonAtomicBatch": {
+    "isAtomic": false,
+    "approvalIncludes": "Only two exact body changes plus conditional compensation of changes made by this batch after technical failure; never restore over unrelated edits.",
+    "states": [
+      "PREPARED",
+      "PREFLIGHT_VALIDATED",
+      "FIRST_APPLIED_VERIFIED",
+      "APPLIED_ALL_VERIFIED",
+      "PARTIAL_APPLIED",
+      "APPLY_STATUS_UNKNOWN",
+      "DRIFT_BLOCKED",
+      "ROLLED_BACK_VERIFIED",
+      "ROLLBACK_FAILED_PARTIAL",
+      "ROLLBACK_STATUS_UNKNOWN",
+      "WRITE_CHANNEL_BLOCKED"
+    ],
+    "failureRules": [
+      {
+        "when": "No authorized write channel or preflight mismatch before any PATCH",
+        "state": "WRITE_CHANNEL_BLOCKED or DRIFT_BLOCKED",
+        "action": "No mutation. Record actual blocker; do not install tools, prompt login or change permissions under this approval."
+      },
+      {
+        "when": "PATCH transport timeout or unknown result",
+        "state": "APPLY_STATUS_UNKNOWN",
+        "action": "GET that release first. Planned body SHA means applied; original SHA means not applied; any third value or unreadable result stops further writes. Never blindly repeat prefix or PATCH."
+      },
+      {
+        "when": "First body verified applied, second PATCH fails or cannot be verified",
+        "state": "PARTIAL_APPLIED",
+        "action": "Record both release IDs and verified/unknown per-page state. GET both; do not claim all-or-none completion. Compensate only if the approved conditions below hold."
+      },
+      {
+        "when": "Preapproved compensation after technical batch failure",
+        "state": "ROLLED_BACK_VERIFIED only after GET confirmation",
+        "action": "For a body verified as this batch exact planned hash, restore its private original body only; re-GET SHA and protected tag/assets. If current body is any third value, stop DRIFT_BLOCKED without overwrite."
+      },
+      {
+        "when": "Compensation request fails or result cannot be determined",
+        "state": "ROLLBACK_FAILED_PARTIAL or ROLLBACK_STATUS_UNKNOWN",
+        "action": "GET and report each page as original/planned/third-value/unknown. Preserve before/after receipts; no blind retries, tag/asset operation or claim of complete rollback."
+      }
+    ],
+    "rollbackLimits": "Restoring text does not recall reads/caches. Two independent REST updates cannot guarantee atomic all-or-none delivery."
+  }
+}

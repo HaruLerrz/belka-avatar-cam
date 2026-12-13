@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "kind": "B2_SIX_PUBLISHED_MAIN_PACKAGE_COMPACT_SOURCE_IMPACT",
+  "recordedUtc": "2026-12-13T12:54:14.163472+00:00",
+  "status": "ACTUAL_SOURCE_REFERENCE_CONFIRMED_SIX_BYTE_BOUND_PUBLISHED_MAIN_ASSETS",
+  "fullLocalRedactedEvidence": {
+    "file": "b2-six-published-main-source-impact-20261213-v3.json",
+    "bytes": 734802,
+    "sha256": "baa6c6712a986062a4725923a81965cdbf5340315bb1b9add4b3b1f0d679bb74"
+  },
+  "sourceProbeRuns": [
+    {
+      "receipt": {
+        "file": "b2-existing-local-package-source-impact-20261213.run.json",
+        "bytes": 770,
+        "sha256": "509e073eff0c68904c5ddca5a81f6bdb555634ca91ab7cab400a9705e02c6621"
+      },
+      "actualExitCode": 0
+    },
+    {
+      "receipt": {
+        "file": "b2-existing-local-package-source-impact-20261213-v2.run.json",
+        "bytes": 1003,
+        "sha256": "01708905e06d7b447a8292a7a8aff278110655c4162bc3a00461bf4cc6100599"
+      },
+      "actualExitCode": 0
+    },
+    {
+      "receipt": {
+        "file": "b2-six-published-main-source-impact-20261213-v3.run.json",
+        "bytes": 934,
+        "sha256": "1f1887c7751c332d02e901f91f3dd95438f7ea7e65adf8b7399806d2720fb2c8"
+      },
+      "actualExitCode": 0
+    }
+  ],
+  "currentGithubMetadata": {
+    "file": "b2-github-release-snapshot-20261213.json",
+    "bytes": 15790,
+    "sha256": "1cfec97e46b1f34761f1067c1a6ca2bc8adb1d60f6898489caad8e05c95d843a"
+  },
+  "privateKnownHomeInput": {
+    "file": "historical-home-prefixes.private.json",
+    "sha256": "0525df0af594a3dea0021ffddfec865332256f6a11fd62d7f2f81818f41bb1ca",
+    "uniqueRawPrefixCount": 2,
+    "valuesPublished": false
+  },
+  "rows": [
+    {
+      "releaseId": 477626135,
+      "tag": "v0.1.0-dev.6-b6e7b2a5ead7",
+      "target": "win32-x64",
+      "file": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-win32-x64-Setup.exe",
+      "bytes": 198855274,
+      "sha256": "346298a6fc32313edf89a219c85019440d8ff37b7b25cafe6b2064094d9e1ea1",
+      "currentServerAssetId": 863500520,
+      "currentServerDigest": "sha256:346298a6fc32313edf89a219c85019440d8ff37b7b25cafe6b2064094d9e1ea1",
+      "wholeLocalShaAndBytesMatchCurrentServer": true,
+      "buildIdentity": {
+        "schemaVersion": 1,
+        "version": "0.1.0-dev.6",
+        "buildHash": "b6e7b2a5ead7",
+        "sourceFingerprint": "b6e7b2a5ead75350454945407fd8297c2eac63340e91a49e36545c71c193777a",
+        "sourceRevision": "e53515ed04f76e8a90d40cb88095c458fdb55a45",
+        "productionFiles": 135
+      },
+      "sourceArchive": {
+        "relativePath": "Belka Avatar Cam-win32-x64/SOURCE-CODE.zip",
+        "bytes": 3601219,
+        "sha256": "d61dea55439bd969f02547adb7eb3752c9dd86c03aa3a794affde2be02b60528",
+        "crcReadVerified": true
+      },
+      "sourceEntriesReadAndCrcShaChecked": 515,
+      "document": {
+        "relativePath": "docs/verification-expression-profile-consistency.md",
+        "bytes": 14984,
+        "sha256": "2dda6428e8c098a14dc16d39cce02bd852cfe04e1e44cef5aadb749983f62123",
+        "knownHistoricalLocatorCounts": {
+          "ascii": 1,
+          "utf16le": 0,
+          "utf16be": 0
+        }
+      },
+      "fourQaFiles": [
+        {
+          "relativePath": "tools/ccd-sensor-proof.mjs",
+          "sha256": "6e0d1ecba3a5f51bf68e336e101773db7eedf27943de583b116d96aa1e320cf4",
+          "personalHomeFeatureCount": 0
+        },
+        {
+          "relativePath": "tools/ccd-webcam-proof.mjs",
+          "sha256": "21e1ec55ca23751ad92ef111a60785c525e22395ed48f2cd507574312bbefb9b",
+          "personalHomeFeatureCount": 0
+        },
+        {
+          "relativePath": "tools/mouth-atlas-player-proof.mjs",
+          "sha256": "acf0bbf9ec7e8af68d0e6f251051d2776dad0f516f937bcbb417b05a0e467743",
+          "personalHomeFeatureCount": 0
+        },
+        {
+          "relativePath": "tools/native-renderer-proof/main.cjs",
+          "sha256": "670666b6b78487a372bf54b0a1aacd2ec6f87d9bc665425dd583e651b9f60173",
+          "personalHomeFeatureCount": 0
+        }
+      ],
+      "knownOriginalHomePrefixOccurrencesAcrossSource": 0,
+      "knownUnsafeBuildIdentityReference": false,
+      "classification": "SCOPED_REFERENCE_ONLY_NO_KNOWN_ORIGINAL_HOME_PREFIX_IN_SOURCE",
+      "evidenceEpoch": "previousActualV2"
+    },
+    {
+      "releaseId": 474699740,
+      "tag": "v0.1.0-dev.6-75eb2d3e1ba6",
+      "target": "darwin-arm64",
+      "file": "belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-macOS-Apple-arm64-candidate.zip",
+      "bytes": 158235346,
+      "sha256": "55cbfe5c03caa02aff4acc56faa484204f82d21ca5d1b93a01ea5eba6770f170",
+      "currentServerAssetId": 853783234,
+      "currentServerDigest": "sha256:55cbfe5c03caa02aff4acc56faa484204f82d21ca5d1b93a01ea5eba6770f170",
+      "wholeLocalShaAndBytesMatchCurrentServer": true,
+      "buildIdentity": {
+        "schemaVersion": 1,
+        "version": "0.1.0-dev.6",
+        "buildHash": "75eb2d3e1ba6",
+        "sourceFingerprint": "75eb2d3e1ba6da55b1de87e395490677e980369a1cf7f5633efb7e633d8d2cf5",
+        "sourceRevision": "54f2d72ce0dd0ee5256737694edfcd6083d659e5",
+        "productionFiles": 132
+      },
+      "sourceArchive": {
+        "relativePath": "Belka Avatar Cam-darwin-arm64/BelkaAvatarCam/SOURCE-CODE.zip",
+        "bytes": 3476023,
+        "sha256": "0521ef1aa77745d60d51f57345de697bc6cf7819154a5e45aa3cb4ca69ed5807",
+        "crcReadVerified": true
+      },
+      "sourceEntriesReadAndCrcShaChecked": 483,
+      "document": {
+        "relativePath": "docs/verification-expression-profile-consistency.md",
+        "bytes": 14946,
+        "sha256": "97c0c3f9c2453472d473b49f217384c428a2cacb4193c661ed36157fa2567e82",
+        "knownHistoricalLocatorCounts": {
+          "ascii": 1,
+          "utf16le": 0,
+          "utf16be": 0
+        }
+      },
+      "fourQaFiles": [
+        {
+          "relativePath": "tools/ccd-sensor-proof.mjs",
+          "sha256": "6e0d1ecba3a5f51bf68e336e101773db7eedf27943de583b116d96aa1e320cf4",
+          "personalHomeFeatureCount": 0
+        },
+        {
+          "relativePath": "tools/ccd-webcam-proof.mjs",
+          "sha256": "21e1ec55ca23751ad92ef111a60785c525e22395ed48f2cd507574312bbefb9b",
+          "personalHomeFeatureCount": 0
+        },
+        {
+          "relativePath": "tools/mouth-atlas-player-proof.mjs",
+          "sha256": "acf0bbf9ec7e8af68d0e6f251051d2776dad0f516f937bcbb417b05a0e467743",
+          "personalHomeFeatureCount": 0
+        },
+        {
+          "relativePath": "tools/native-renderer-proof/main.cjs",
+          "sha256": "670666b6b78487a372bf54b0a1aacd2ec6f87d9bc665425dd583e651b9f60173",
+          "personalHomeFeatureCount": 0
+        }
+      ],
+      "knownOriginalHomePrefixOccurrencesAcrossSource": 0,
+      "knownUnsafeBuildIdentityReference": false,
+      "classification": "SCOPED_REFERENCE_ONLY_NO_KNOWN_ORIGINAL_HOME_PREFIX_IN_SOURCE",
+      "evidenceEpoch": "previousActualV2"
+    },
+    {
+      "releaseId": 474699740,
+      "tag": "v0.1.0-dev.6-75eb2d3e1ba6",
+      "target": "darwin-x64",
+      "file": "belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-macOS-Intel-x64-candidate.zip",
+      "bytes": 162690993,
+      "sha256": "ea66014ec6958b2e6751e9b821b157f745063bc81b9000723228841b9c9898b6",
+      "currentServerAssetId": 853785546,
+      "currentServerDigest": "sha256:ea66014ec6958b2e6751e9b821b157f745063bc81b9000723228841b9c9898b6",
+      "wholeLocalShaAndBytesMatchCurrentServer": true,
+      "buildIdentity": {
+        "schemaVersion": 1,
+        "version": "0.1.0-dev.6",
+        "buildHash": "75eb2d3e1ba6",
+        "sourceFingerprint": "75eb2d3e1ba6da55b1de87e395490677e980369a1cf7f5633efb7e633d8d2cf5",
+        "sourceRevision": "54f2d72ce0dd0ee5256737694edfcd6083d659e5",
+        "productionFiles": 132
+      },
+      "sourceArchive": {
+        "relativePath": "Belka Avatar Cam-darwin-x64/BelkaAvatarCam/SOURCE-CODE.zip",
+        "bytes": 3476023,
+        "sha256": "0521ef1aa77745d60d51f57345de697bc6cf7819154a5e45aa3cb4ca69ed5807",
+        "crcReadVerified": true
+      },
+      "sourceEntriesReadAndCrcShaChecked": 483,
+      "document": {
+        "relativePath": "docs/verification-expression-profile-consistency.md",
+        "bytes": 14946,
+        "sha256": "97c0c3f9c2453472d473b49f217384c428a2cacb4193c661ed36157fa2567e82",
+        "knownHistoricalLocatorCounts": {
+          "ascii": 1,
+          "utf16le": 0,
+          "utf16be": 0
+        }
+      },
+      "fourQaFiles": [
+        {
+          "relativePath": "tools/ccd-sensor-proof.mjs",
+          "sha256": "6e0d1ecba3a5f51bf68e336e101773db7eedf27943de583b116d96aa1e320cf4",
+          "personalHomeFeatureCount": 0
+        },
+        {
+          "relativePath": "tools/ccd-webcam-proof.mjs",
+          "sha256": "21e1ec55ca23751ad92ef111a60785c525e22395ed48f2cd507574312bbefb9b",
+          "personalHomeFeatureCount": 0
+        },
+        {
+          "relativePath": "tools/mouth-atlas-player-proof.mjs",
+          "sha256": "acf0bbf9ec7e8af68d0e6f251051d2776dad0f516f937bcbb417b05a0e467743",
+          "personalHomeFeatureCount": 0
+        },
+        {
+          "relativePath": "tools/native-renderer-proof/main.cjs",
+          "sha256": "670666b6b78487a372bf54b0a1aacd2ec6f87d9bc665425dd583e651b9f60173",
+          "personalHomeFeatureCount": 0
+        }
+      ],
+      "knownOriginalHomePrefixOccurrencesAcrossSource": 0,
+      "knownUnsafeBuildIdentityReference": false,
+      "classification": "SCOPED_REFERENCE_ONLY_NO_KNOWN_ORIGINAL_HOME_PREFIX_IN_SOURCE",
+      "evidenceEpoch": "previousActualV2"
+    },
+    {
+      "releaseId": 474699740,
+      "tag": "v0.1.0-dev.6-75eb2d3e1ba6",
+      "target": "win32-x64",
+      "file": "belka-avatar-cam-0.1.0-dev.6-75eb2d3e1ba6-win32-x64-Setup.exe",
+      "bytes": 198701029,
+      "sha256": "696450649dbcb18412931e0608506494096ed683f6980de0284cadc3b0f31083",
+      "currentServerAssetId": 853781124,
+      "currentServerDigest": "sha256:696450649dbcb18412931e0608506494096ed683f6980de0284cadc3b0f31083",
+      "wholeLocalShaAndBytesMatchCurrentServer": true,
+      "buildIdentity": {
+        "schemaVersion": 1,
+        "version": "0.1.0-dev.6",
+        "buildHash": "75eb2d3e1ba6",
+        "sourceFingerprint": "75eb2d3e1ba6da55b1de87e395490677e980369a1cf7f5633efb7e633d8d2cf5",
+        "sourceRevision": "54f2d72ce0dd0ee5256737694edfcd6083d659e5",
+        "productionFiles": 132
+      },
+      "sourceArchive": {
+        "relativePath": "Belka Avatar Cam-win32-x64/SOURCE-CODE.zip",
+        "bytes": 3476023,
+        "sha256": "0521ef1aa77745d60d51f57345de697bc6cf7819154a5e45aa3cb4ca69ed5807",
+        "crcReadVerified": true
+      },
+      "sourceEntriesReadAndCrcShaChecked": 483,
+      "document": {
+        "relativePath": "docs/verification-expression-profile-consistency.md",
+        "bytes": 14946,
+        "sha256": "97c0c3f9c2453472d473b49f217384c428a2cacb4193c661ed36157fa2567e82",
+        "knownHistoricalLocatorCounts": {
+          "ascii": 1,
+          "utf16le": 0,
+          "utf16be": 0
+        }
+      },
+      "fourQaFiles": [
+        {
+          "relativePath": "tools/ccd-sensor-proof.mjs",
+          "sha256": "6e0d1ecba3a5f51bf68e336e101773db7eedf27943de583b116d96aa1e320cf4",
+          "personalHomeFeatureCount": 0
+        },
+        {
+          "relativePath": "tools/ccd-webcam-proof.mjs",
+          "sha256": "21e1ec55ca23751ad92ef111a60785c525e22395ed48f2cd507574312bbefb9b",
+          "personalHomeFeatureCount": 0
+        },
+        {
+          "relativePath": "tools/mouth-atlas-player-proof.mjs",
+          "sha256": "acf0bbf9ec7e8af68d0e6f251051d2776dad0f516f937bcbb417b05a0e467743",
+          "personalHomeFeatureCount": 0
+        },
+        {
+          "relativePath": "tools/native-renderer-proof/main.cjs",
+          "sha256": "670666b6b78487a372bf54b0a1aacd2ec6f87d9bc665425dd583e651b9f60173",
+          "personalHomeFeatureCount": 0
+        }
+      ],
+      "knownOriginalHomePrefixOccurrencesAcrossSource": 0,
+      "knownUnsafeBuildIdentityReference": false,
+      "classification": "SCOPED_REFERENCE_ONLY_NO_KNOWN_ORIGINAL_HOME_PREFIX_IN_SOURCE",
+      "evidenceEpoch": "previousActualV2"
+    },
+    {
+      "releaseId": 477626135,
+      "tag": "v0.1.0-dev.6-b6e7b2a5ead7",
+      "target": "darwin-arm64",
+      "file": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Apple-arm64-candidate.zip",
+      "bytes": 158388930,
+      "sha256": "88b5935c387189fcdc3b81f8524d72f1f6504dea187950587c26ada7578e5c71",
+      "currentServerAssetId": 863502059,
+      "currentServerDigest": "sha256:88b5935c387189fcdc3b81f8524d72f1f6504dea187950587c26ada7578e5c71",
+      "wholeLocalShaAndBytesMatchCurrentServer": true,
+      "buildIdentity": {
+        "schemaVersion": 1,
+        "version": "0.1.0-dev.6",
+        "buildHash": "b6e7b2a5ead7",
+        "sourceFingerprint": "b6e7b2a5ead75350454945407fd8297c2eac63340e91a49e36545c71c193777a",
+        "sourceRevision": "e53515ed04f76e8a90d40cb88095c458fdb55a45",
+        "productionFiles": 135
+      },
+      "sourceArchive": {
+        "relativePath": "Belka Avatar Cam-darwin-arm64/BelkaAvatarCam/SOURCE-CODE.zip",
+        "bytes": 3601219,
+        "sha256": "63a3085eb0f493665e1eff781f6e12dd8a2be685bdebb59a219f34e7c7446407"
+      },
+      "sourceEntriesReadAndCrcShaChecked": 515,
+      "document": {
+        "relativePath": "docs/verification-expression-profile-consistency.md",
+        "bytes": 14984,
+        "sha256": "2dda6428e8c098a14dc16d39cce02bd852cfe04e1e44cef5aadb749983f62123",
+        "knownHistoricalLocatorCounts": {
+          "ascii": 1,
+          "utf16le": 0,
+          "utf16be": 0
+        }
+      },
+      "fourQaFiles": [
+        {
+          "relativePath": "tools/ccd-sensor-proof.mjs",
+          "sha256": "6e0d1ecba3a5f51bf68e336e101773db7eedf27943de583b116d96aa1e320cf4",
+          "personalHomeFeatureCount": 0
+        },
+        {
+          "relativePath": "tools/ccd-webcam-proof.mjs",
+          "sha256": "21e1ec55ca23751ad92ef111a60785c525e22395ed48f2cd507574312bbefb9b",
+          "personalHomeFeatureCount": 0
+        },
+        {
+          "relativePath": "tools/mouth-atlas-player-proof.mjs",
+          "sha256": "acf0bbf9ec7e8af68d0e6f251051d2776dad0f516f937bcbb417b05a0e467743",
+          "personalHomeFeatureCount": 0
+        },
+        {
+          "relativePath": "tools/native-renderer-proof/main.cjs",
+          "sha256": "670666b6b78487a372bf54b0a1aacd2ec6f87d9bc665425dd583e651b9f60173",
+          "personalHomeFeatureCount": 0
+        }
+      ],
+      "knownOriginalHomePrefixOccurrencesAcrossSource": 0,
+      "knownUnsafeBuildIdentityReference": false,
+      "classification": "SCOPED_REFERENCE_ONLY_NO_KNOWN_ORIGINAL_HOME_PREFIX_IN_SOURCE",
+      "evidenceEpoch": "newActualV3"
+    },
+    {
+      "releaseId": 477626135,
+      "tag": "v0.1.0-dev.6-b6e7b2a5ead7",
+      "target": "darwin-x64",
+      "file": "belka-avatar-cam-0.1.0-dev.6-b6e7b2a5ead7-macOS-Intel-x64-candidate.zip",
+      "bytes": 162844580,
+      "sha256": "aadeb6e35441d1c3f1267e05efe84b372458239e2f26dd31b04647a14c270b15",
+      "currentServerAssetId": 863503652,
+      "currentServerDigest": "sha256:aadeb6e35441d1c3f1267e05efe84b372458239e2f26dd31b04647a14c270b15",
+      "wholeLocalShaAndBytesMatchCurrentServer": true,
+      "buildIdentity": {
+        "schemaVersion": 1,
+        "version": "0.1.0-dev.6",
+        "buildHash": "b6e7b2a5ead7",
+        "sourceFingerprint": "b6e7b2a5ead75350454945407fd8297c2eac63340e91a49e36545c71c193777a",
+        "sourceRevision": "e53515ed04f76e8a90d40cb88095c458fdb55a45",
+        "productionFiles": 135
+      },
+      "sourceArchive": {
+        "relativePath": "Belka Avatar Cam-darwin-x64/BelkaAvatarCam/SOURCE-CODE.zip",
+        "bytes": 3601219,
+        "sha256": "e1e8381c69b0c433570f0f2c094ace9e212415c6223b958e7ab683cfee8d310f"
+      },
+      "sourceEntriesReadAndCrcShaChecked": 515,
+      "document": {
+        "relativePath": "docs/verification-expression-profile-consistency.md",
+        "bytes": 14984,
+        "sha256": "2dda6428e8c098a14dc16d39cce02bd852cfe04e1e44cef5aadb749983f62123",
+        "knownHistoricalLocatorCounts": {
+          "ascii": 1,
+          "utf16le": 0,
+          "utf16be": 0
+        }
+      },
+      "fourQaFiles": [
+        {
+          "relativePath": "tools/ccd-sensor-proof.mjs",
+          "sha256": "6e0d1ecba3a5f51bf68e336e101773db7eedf27943de583b116d96aa1e320cf4",
+          "personalHomeFeatureCount": 0
+        },
+        {
+          "relativePath": "tools/ccd-webcam-proof.mjs",
+          "sha256": "21e1ec55ca23751ad92ef111a60785c525e22395ed48f2cd507574312bbefb9b",
+          "personalHomeFeatureCount": 0
+        },
+        {
+          "relativePath": "tools/mouth-atlas-player-proof.mjs",
+          "sha256": "acf0bbf9ec7e8af68d0e6f251051d2776dad0f516f937bcbb417b05a0e467743",
+          "personalHomeFeatureCount": 0
+        },
+        {
+          "relativePath": "tools/native-renderer-proof/main.cjs",
+          "sha256": "670666b6b78487a372bf54b0a1aacd2ec6f87d9bc665425dd583e651b9f60173",
+          "personalHomeFeatureCount": 0
+        }
+      ],
+      "knownOriginalHomePrefixOccurrencesAcrossSource": 0,
+      "knownUnsafeBuildIdentityReference": false,
+      "classification": "SCOPED_REFERENCE_ONLY_NO_KNOWN_ORIGINAL_HOME_PREFIX_IN_SOURCE",
+      "evidenceEpoch": "newActualV3"
+    }
+  ],
+  "finding": "Each of six actual main packages has one reference in the same embedded historical verification document. Four selected QA tools show zero personal-home-path-like features; two exact original home-prefix byte patterns and their explicit UTF16 encodings show zero hits across every SOURCE ZIP member.",
+  "limits": [
+    "This is scoped evidence of an indirect reference to separately reachable historical source. It does not declare every opaque executable/runtime byte or every PII class safe.",
+    "Source package data is read-only; historical Git API reachability and old four-tool six-versus-zero findings are independently supplied by another B2 task, not claimed as executed by this local inspector.",
+    "Six main assets only: Light components, guides, receipts and other GitHub assets are not automatically classified as affected or cleared.",
+    "V1 inability to read the old Git object remains in its original record; v2/v3 use a separately captured private two-prefix input without fetching new local Git objects.",
+    "No download, source/package/manifest mutation, target execution, disk extraction, cloud action or foreground operation.",
+    "All original candidate bytes, cloud assets, tags and old evidence remain retained."
+  ]
+}

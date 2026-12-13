@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "kind": "MINIMAL_PUBLIC_B2_EVIDENCE_PACKAGE",
+  "recordedUtc": "2026-12-13T13:34:10.342655+00:00",
+  "status": "READY_FOR_READONLY_REVIEW_NOT_PUBLIC_ACTION_APPROVAL",
+  "files": [
+    {
+      "file": "B2-OPTIONS-20261213.md",
+      "bytes": 2505,
+      "sha256": "1543ed93925de7028cfd86b9b10afa0db63f18c272c8f5586bcf0a856f8d0c3c",
+      "originalInputBytesPreserved": false
+    },
+    {
+      "file": "B2-RESULTS-20261213.md",
+      "bytes": 4028,
+      "sha256": "a03f13dcc0d0d7919f591ae6dab05f1de746cc5e466d753ca6867a7878ad8a03",
+      "originalInputBytesPreserved": false
+    },
+    {
+      "file": "README.md",
+      "bytes": 2580,
+      "sha256": "8e17d860ff3bf368f7e145c284dea955d545f5dc6d2d08118150b26be2fb60d4",
+      "originalInputBytesPreserved": false
+    },
+    {
+      "file": "b2-git-exposure-summary-20261213.json",
+      "bytes": 5615,
+      "sha256": "915c7d0c7bf31685200d675bff92e0a67c70fa824e2c832f30297d44d7fc70f8",
+      "originalInputBytesPreserved": false
+    },
+    {
+      "file": "b2-release-warning-concurrency-addendum-20261213.json",
+      "bytes": 2932,
+      "sha256": "dd42a4ab88409ab2e2ecae45f21c14d3bfb933cd993eece0e061ed53b5ba394b",
+      "originalInputBytesPreserved": false
+    },
+    {
+      "file": "b2-release-warning-independent-review-20261213-v2.json",
+      "bytes": 2345,
+      "sha256": "f6a71eb8d85a2bbf3c7c81569c898ad83d4d4d338d2b7de549942d27126f5e59",
+      "originalInputBytesPreserved": true
+    },
+    {
+      "file": "b2-release-warning-proposal-20261213-v2.json",
+      "bytes": 16849,
+      "sha256": "2f98ac0082ac1a4b2c2385d687758780f1403594483efc31677b4db03746ab3c",
+      "originalInputBytesPreserved": true
+    },
+    {
+      "file": "b2-six-published-main-source-impact-summary-20261213.json",
+      "bytes": 18433,
+      "sha256": "ab5445b344237c87806a71c1b402b39652b2826163f8a45a5faadce9dbbc03a5",
+      "originalInputBytesPreserved": true
+    },
+    {
+      "file": "privacy-guard.json",
+      "bytes": 3824,
+      "sha256": "5d1a23573f5c64151c2fd1ce99b3e421e5c25fdee61ee134c8d322928b5f5279",
+      "originalInputBytesPreserved": false
+    },
+    {
+      "file": "proposed-release-warning-prefix.md",
+      "bytes": 791,
+      "sha256": "a5173f8c6acc6aefe5e453f4ba98db4c0cbd7966b6f8171297ca295e3eaf593c",
+      "originalInputBytesPreserved": true
+    }
+  ],
+  "prefixPathMapping": {
+    "metadataRootLogicalPath": "docs/release-privacy-warning-proposed-prefix.md",
+    "packetCopy": "proposed-release-warning-prefix.md",
+    "bytes": 791,
+    "sha256": "a5173f8c6acc6aefe5e453f4ba98db4c0cbd7966b6f8171297ca295e3eaf593c",
+    "rootAssemblyRequirement": "Materialize same bytes at logical path; immutable proposal v2 is not rewritten."
+  },
+  "previousUnpublishedLayoutPreserved": {
+    "indexSha256": "8791fba887d890d2a4b3bc070cda8d5c1c53afea2a19191b466e7e5a44224c1c",
+    "privacyGuardSha256": "5f06b530b1d130459338ca2aaf1931c296c396dff14e9334802a99bd53508692"
+  },
+  "onlyRecommendedPublicOperation": "Explicit-approval bounded batch: prepend warning to b6 Release477626135 and75eb Release474699740; preserve28 assets/tags. Not executed.",
+  "candidateBinariesOrPrivateInputsIncluded": false,
+  "cloudOrGitHistoryMutation": false,
+  "executionChannelStatus": "Connector lacks Release PATCH; gh absent; other authenticated routes NOT_PROBED. Authorized channel and fresh guards required.",
+  "concurrencyAddendum": {
+    "file": "b2-release-warning-concurrency-addendum-20261213.json",
+    "sha256": "dd42a4ab88409ab2e2ecae45f21c14d3bfb933cd993eece0e061ed53b5ba394b",
+    "requiredBeforeApprovalAndExecution": true,
+    "serverCasVerified": false,
+    "unknownRaceRemains": true
+  },
+  "priorFrozenPackageBeforeConcurrency": {
+    "files": {
+      "index.json": {
+        "bytes": 3148,
+        "sha256": "1f39192d6007490e2e3c5298e62f353478437b31cf7da8b82007d63fa2420f6b"
+      },
+      "privacy-guard.json": {
+        "bytes": 3496,
+        "sha256": "8c59638097b1f8fcafbb25cd2a985d0013db0adb485646ec71903cfe4fb1d9a7"
+      },
+      "README.md": {
+        "bytes": 2025,
+        "sha256": "2a3f7c899dc91352523e346dc47c90ae41b00abaaef099bb0d1b1645a5636d16"
+      },
+      "B2-RESULTS-20261213.md": {
+        "bytes": 3589,
+        "sha256": "81612fa539172af30d17dceb18195c492047a02821c98beb83ccb038fb349405"
+      }
+    },
+    "preservedOutsidePublicPacket": true
+  }
+}

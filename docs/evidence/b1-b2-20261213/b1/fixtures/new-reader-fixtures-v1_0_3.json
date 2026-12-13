@@ -1,0 +1,11 @@
+{
+  "tests": 20,
+  "exitCode": 0,
+  "toolSha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+  "log": {
+    "file": "new-reader-fixtures-v1_0_3.log",
+    "bytes": 2728,
+    "sha256": "2874fd1a747f23c2a41755f988a564f56293c23e818cf38157d40537b5974bfe"
+  },
+  "scope": "New verifier parser/format/redaction/bounds fixtures only; no product regression, package rebuild, old audit or target execution."
+}

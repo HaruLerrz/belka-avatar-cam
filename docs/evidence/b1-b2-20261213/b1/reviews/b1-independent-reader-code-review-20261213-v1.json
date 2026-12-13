@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "B1_NEW_READER_PEER_CODE_REVIEW_NOT_SUPERVISOR_BYTES_ACCEPTANCE",
+  "reviewedVersion": "1.0.2",
+  "reviewedToolSha256": "82f891adf79ae8506d0af57f35df02c13160a210e9fa4cec78055cce88b030b2",
+  "status": "CONCRETE_FINDINGS_SENT_TO_IMPLEMENTATION_OWNER_AND_PARENT",
+  "readScope": "All 565 lines of the new reader and its new small security fixture source were read in bounded segments; actual v3 execution metadata and one Windows result were parsed. No container re-scan, target import or product execution was done by this reviewer.",
+  "findings": [
+    {
+      "id": "R1",
+      "priority": "REQUIRED_PUBLIC_TOOL_PRIVACY_FIX",
+      "area": "label and failed-input reports",
+      "finding": "Configured withheld locator bytes are not included in path-label redaction. A synthetic member filename carrying that value can be emitted in a relativePath even though the later known-needle gate fails.",
+      "requestedAction": "Configured-needle-aware path redaction and a final report-value guard; tiny fixture must show no literal value emitted.",
+      "currentSixImpact": "No new leak was found in the pinned six reports; their known filename needle counts were already zero."
+    },
+    {
+      "id": "R2",
+      "priority": "REQUIRED_EARLY_RESOURCE_BOUND_OR_EXPLICIT_LIMIT",
+      "area": "source_inventory",
+      "finding": "The 48MiB source limit is applied after generic ZIP streaming and bodies reads. Validate source declared entry count and total expanded sizes before body processing.",
+      "currentSixImpact": "Pinned six actual source archives are small and no mismatch was found."
+    },
+    {
+      "id": "R3",
+      "priority": "REQUIRED_EARLY_RESOURCE_BOUND_OR_EXPLICIT_LIMIT",
+      "area": "tar_inventory",
+      "finding": "getmembers can decompress the archive before the count/64MiB sum is checked. Bound decompression and header/member iteration before reads.",
+      "requestedAction": "A bounded raw TAR stream can simultaneously establish a raw uncompressed TAR SHA and scan all header fields. Current selected metadata omits linkname/device fields, so a whole-TAR scan claim otherwise needs narrowing.",
+      "currentSixImpact": "No current pinned archive defect was found; this is a reader completeness/resource-bound correction."
+    },
+    {
+      "id": "R4",
+      "priority": "REPRODUCIBILITY_BINDING",
+      "area": "input records",
+      "finding": "Actual expected-manifest bytes/SHA are absent from reader and execution records; the reproduction command only names a path.",
+      "requestedAction": "Record actual manifest size/raw SHA and canonical LF SHA, plus configured withheld needle digests even on zero hits."
+    },
+    {
+      "id": "R5",
+      "priority": "SMALL_COVERAGE_OR_DOCUMENTATION",
+      "area": "personal-home heuristic",
+      "finding": "Windows Users is case sensitive in the current regex; lower-case users forms are not matched.",
+      "requestedAction": "Use case-insensitive matching for the home rule or explicitly state this restriction."
+    },
+    {
+      "id": "R6",
+      "priority": "OPTIONAL",
+      "area": "SFX range evidence and early errors",
+      "finding": "Whole package SHA covers the stub, but a stub SHA would make all physical ranges independently identifiable. Existing-output rejection currently occurs outside the redacted error block and can print a raw traceback on a bad retry.",
+      "requestedAction": "Consider a cheap stub range SHA and static non-overwriting exit2 for an existing output path."
+    }
+  ],
+  "positiveScope": [
+    "SFX payload and manifest ranges and SHA are independently checked.",
+    "ZIP entry CRC/size/SHA, bounded read windows and relative symlink escape/cycle handling are present; legitimate implicit framework directories are covered by new fixtures.",
+    "Nested source is compared to exact supplied Git revision with explicit raw versus CRLF/LF evidence.",
+    "Five maps and decoded source content bind to embedded Git source or explicit dependency bytes/version; notices/configuration/sidecars are scanned and recorded.",
+    "Sensitive matches use relative labels, digest-only contexts and conservative review tiers. Opaque interpretation and legal/product limitations remain explicit.",
+    "Actual v3 Windows execution parsed by reviewer had exit3, technical gates passed, 1654 pattern items, and still declared INDEPENDENT_BYTES_ACCESS_BLOCKED."
+  ],
+  "boundaries": {
+    "readerEdited": false,
+    "targetSourceImported": false,
+    "productExecuted": false,
+    "largeContainerAuditRerun": false,
+    "supervisorFormalPrivacyAcceptance": false,
+    "publicationPermission": false
+  }
+}
