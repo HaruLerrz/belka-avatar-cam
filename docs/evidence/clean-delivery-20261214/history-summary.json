@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "kind": "MINIMIZED_PUBLIC_HISTORY_REACHABILITY_WITHOUT_DIRECT_BREADCRUMB",
+  "probeCreatedUtc": "2026-12-13T16:15:03.715824+00:00",
+  "status": "HISTORY_EXPOSURE_OPEN",
+  "localOriginalCaptureSha256": "c3d2c82f9cff91ef32346e69a6d814da716a141c44a1ee7b11b6c67df4f5e045",
+  "exactLegacyPRAndObjectMapping": "RETAINED_PRIVATELY_NOT_PUBLISHED",
+  "rows": [
+    {
+      "surface": "Existing LEGACY_PR_HEAD_A ancestry",
+      "status": "CONFIRMED",
+      "observed": {
+        "compareStatus": 200,
+        "aheadBy": 3,
+        "behindBy": 0,
+        "mergeBaseExactlyHistorical": true,
+        "independentAnonymousConfirmation": true
+      },
+      "effect": "Old source is an ancestor of a currently returned internal PR head ref; not merely an unknown/cache-only claim."
+    },
+    {
+      "surface": "LEGACY_PR_A public body",
+      "status": "CONFIRMED_METADATA_BREADCRUMB",
+      "observed": {
+        "bodyExactHistoricalLocatorOccurrences": 1,
+        "headAndBaseExactHistoricalTarget": false,
+        "associatedLegacyPRCount": 1
+      },
+      "effect": "Public repository PR metadata independently discloses the known locator, even if a new delivery removes it."
+    },
+    {
+      "surface": "Current named heads and tags",
+      "status": "FIXED_COMPARISONS_NO_COMMON_ANCESTOR",
+      "observed": {
+        "branches": 10,
+        "tags": 4,
+        "directHistoricalTips": 0,
+        "noCommonAncestorResponses": 14
+      },
+      "effect": "These fixed current head/tag pairs do not provide the observed LEGACY_PR_A ancestor path; not proof of global object removal."
+    },
+    {
+      "surface": "Other returned PR refs",
+      "status": "FIXED_COMPARISONS_NO_COMMON_ANCESTOR",
+      "observed": {
+        "allPrRefs": 11,
+        "heads": 7,
+        "merges": 4,
+        "directHistoricalTips": 0,
+        "otherPairsNoCommonAncestor": 10
+      },
+      "effect": "LEGACY_PR_A ancestry is separately confirmed; internal refs beyond those returned were not exhaustively assessed."
+    },
+    {
+      "surface": "Anonymous direct API/source retrieval",
+      "status": "CONFIRMED",
+      "observed": {
+        "gitCommitStatus": 200,
+        "restCommitStatus": 200,
+        "gitTreeStatus": 200,
+        "oneQaContentsStatus": 200,
+        "oneQaRawStatus": 200,
+        "oneQaPathLikeFeatures": 1
+      },
+      "effect": "Known historical source remains readable without GitHub Authorization/cookies. Four-file 1/2/2/1 findings are reused from 20261213; only one fixed QA file re-read now."
+    },
+    {
+      "surface": "Compare 404 interpretation",
+      "status": "ERROR_BODY_AND_POSITIVE_CONTROLS_CONFIRMED",
+      "observed": {
+        "oldSelfStatus": 200,
+        "oldSelfRelationship": "identical",
+        "safeParentPositiveStatus": 200,
+        "oldToCorrectedAndReverseErrorCategory": "NO_COMMON_ANCESTOR"
+      },
+      "effect": "Method and old full identifier are accepted in positive controls. The requested failed pairs report no common ancestor; retention reason remains unknown."
+    },
+    {
+      "surface": "Public fork inventory",
+      "status": "PUBLIC_ZERO_WITH_LIMITS",
+      "observed": {
+        "forkListStatus": 200,
+        "returned": 0,
+        "nextPageAdvertised": false,
+        "forksCount": 0,
+        "networkCount": 0
+      },
+      "effect": "No public fork returned now; private forks, clones, mirrors, prior downloads and server retention UNKNOWN."
+    },
+    {
+      "surface": "HTML cached/direct view and backend retention",
+      "status": "UNKNOWN",
+      "observed": {
+        "htmlReadResult": "IncompleteRead",
+        "rawSourceViewStatus": 200,
+        "rawCacheHeaderPresence": true
+      },
+      "effect": "HTML full-page success unverified. Raw URL delivery and existing PR ref do not reveal the exclusive internal retention/cache mechanism."
+    },
+    {
+      "surface": "New clean source island",
+      "status": "NO_NEW_ISLAND_CREATED_BY_THIS_SUBTASK",
+      "observed": {
+        "oldToCorrectedErrorCategory": "NO_COMMON_ANCESTOR",
+        "sameRepositoryLegacyHeadHistoricalAncestor": true
+      },
+      "effect": "No-parent source identity only addresses its parent graph. Source content/provenance can still link old objects; a general same-repository identity also permits navigating to existing LEGACY_PR_A. Exact delivery-reference findings require the package agent evidence."
+    }
+  ],
+  "laterRootSourceSnapshotStatus": "Two clean source-only zero-parent branches were created after this history subtask; this does not erase the legacy PR ref or copies.",
+  "limitations": [
+    "Not an all-PII, secret, private-image or all-assets audit.",
+    "No full history crawl, Git fetch, rewrite, ref change, Release edit, binary download, foreground or Support message.",
+    "Clean new delivery, local verification, external supervisor byte access and complete public-history removal are separate acceptance states.",
+    "Official Support eligibility and eventual cleanup effect have not been confirmed by Support."
+  ],
+  "officialSources": [
+    {
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+      "readNow": true
+    },
+    {
+      "url": "https://docs.github.com/en/rest/git/refs#list-matching-references",
+      "readNow": true
+    },
+    {
+      "url": "https://docs.github.com/en/rest/commits/commits#compare-two-commits",
+      "readNow": true
+    },
+    {
+      "url": "https://docs.github.com/en/rest/repos/forks#list-forks",
+      "readNow": true
+    }
+  ]
+}

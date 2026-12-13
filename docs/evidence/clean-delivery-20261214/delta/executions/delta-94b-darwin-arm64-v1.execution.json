@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "kind": "ACTUAL_INDEPENDENT_CLEAN_DELTA_VERIFIER_EXECUTION",
+  "family": "94b",
+  "target": "darwin-arm64",
+  "attempt": "v1",
+  "startedUtc": "2026-12-13T17:16:52.774593+00:00",
+  "finishedUtc": "2026-12-13T17:19:10.520750+00:00",
+  "actualVerifierExitCode": 3,
+  "tool": {
+    "file": "verify_clean_candidate_delta.py",
+    "bytes": 32574,
+    "sha256": "9446f2e0c574e796b4c3ff22a2902b97adb43d0bdd3837667c359c1a87bc809d"
+  },
+  "pythonVersion": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "manifestRawSha256": "8cad72f68d10a3112ac8558f2d4723b293b75eec9073641be85f6932c41f845d",
+  "report": {
+    "file": "delta-94b-darwin-arm64-v1.json",
+    "bytes": 673222,
+    "sha256": "cd9e1280593a7e0df7a255be33987a1022ae2053acf7366d749f8652f74e3fa1"
+  },
+  "stdout": {
+    "file": "delta-94b-darwin-arm64-v1.stdout.local.log",
+    "bytes": 465,
+    "sha256": "b86e319aca46cc7ca0328a995d3f10c62ec07df319845028cac47b7f9661a2fc",
+    "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED"
+  },
+  "stderr": {
+    "file": "delta-94b-darwin-arm64-v1.stderr.local.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED"
+  },
+  "commandForReproduction": [
+    "python",
+    "-B",
+    "tools/verify_clean_candidate_delta.py",
+    "--manifest",
+    "<MANIFEST>",
+    "--candidate",
+    "<CANDIDATE>",
+    "--sidecar",
+    "<SIDECAR>",
+    "--git-root",
+    "<GIT_ROOT>",
+    "--dependency-root",
+    "<DEPENDENCY_ROOT>",
+    "--baseline-report",
+    "<BASELINE_REPORT>",
+    "--reader-source",
+    "<READER_SOURCE>",
+    "--needle-catalog",
+    "<NEEDLE_CATALOG>",
+    "--private-input",
+    "<PRIVATE_INPUT>",
+    "--output",
+    "<OUTPUT>",
+    "--family",
+    "94b",
+    "--target",
+    "darwin-arm64",
+    "--manifest-sha256",
+    "8cad72f68d10a3112ac8558f2d4723b293b75eec9073641be85f6932c41f845d"
+  ],
+  "targetAppExecuted": false,
+  "foreground": false,
+  "status": {
+    "supervisorBytes": "SUPERVISOR_BYTES_UNVERIFIED",
+    "historyExposure": "HISTORY_EXPOSURE_OPEN",
+    "publication": "NOT_PUBLISHED"
+  },
+  "wrapperExitPolicy": "Wrapper0 means actual child0or3 collected; actual child exit is recorded separately."
+}

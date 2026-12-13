@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "kind": "PUBLICATION_PLAN_V2_LIMITED_LOCAL_ARTIFACT_PEER_REVIEW_NOT_GO",
+  "status": "PASS_WITH_SCOPE_REQUIRED_GATES_REMAIN_PENDING",
+  "reviewedUtc": "2026-12-13T17:21:20.023020+00:00",
+  "plan": {
+    "file": "new-publication-plan-20261214-v2.json",
+    "bytes": 30194,
+    "sha256": "fbc405f610cd7f13e7bd7e366d78d47dca42d48ce9e25402773ce84499ddcfb2"
+  },
+  "assetManifest": {
+    "file": "new-publication-assets-20261214-v2.json",
+    "bytes": 9158,
+    "sha256": "e0e940979e017fe7781085d8057e9d41c73b278f2427c30894037d720305f0b4"
+  },
+  "checks": [
+    {
+      "family": "28a",
+      "eightAssetManifestMatchesNewSixDeclaration": true,
+      "canonicalSourceAssetMatchesCompletedIndependentDeltaReports": 3,
+      "draftAndPrereleaseFlagsExact": true
+    },
+    {
+      "family": "94b",
+      "eightAssetManifestMatchesNewSixDeclaration": true,
+      "canonicalSourceAssetMatchesCompletedIndependentDeltaReports": 3,
+      "draftAndPrereleaseFlagsExact": true
+    },
+    {
+      "family": "28a",
+      "preparedBodyOnlyPayload": true,
+      "preparedOriginalBodyIsExactPrefix": true,
+      "preparedAppendAndAfterBodyBytesShaMatch": true,
+      "freshServerStateReadByThisReviewer": false
+    },
+    {
+      "family": "94b",
+      "preparedBodyOnlyPayload": true,
+      "preparedOriginalBodyIsExactPrefix": true,
+      "preparedAppendAndAfterBodyBytesShaMatch": true,
+      "freshServerStateReadByThisReviewer": false
+    }
+  ],
+  "reviewedOperationalBoundaries": [
+    "Exactly two new SANITIZED_REBUILD draft prereleases,8 assets each; source roots and12 main/receipt identities match fixed declaration.",
+    "Prepared legacy payloads change body only and preserve original body bytes as exact prefix; fresh server guards remain required.",
+    "Draft lists differ from published-by-tag404; timeout requires observation before retry and never proves ownership from matching data alone.",
+    "No atomic lock/CAS guarantee; residual race and conditional owner-preapproved compensation are explicit.",
+    "No automatic cloud asset/tag deletion, overwrite, force push or protected75eb/b6 mutation.",
+    "HEAD/4KiB Range is availability-only; independent full package bytes and role104 opaque remain unverified/UNKNOWN."
+  ],
+  "notClaimed": [
+    "No network/current server recheck by this reviewer.",
+    "No source/candidate/producer execution was performed as part of this publication-plan review.",
+    "No director approval, formal supervisor privacy/legal clearance, publication or release write-channel verification."
+  ],
+  "remainingPreconditions": [
+    "Final six independent delta report bundle and formal scoped supervisor disposition",
+    "Explicit exact-batch director approval including unresolved byte/opaque disposition",
+    "Fresh server/source/ref/workflow/collision/concurrency checks and an adequate existing authenticated write route"
+  ],
+  "cloudMutations": false
+}

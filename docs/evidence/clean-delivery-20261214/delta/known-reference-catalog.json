@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "kind": "KNOWN_REFERENCE_SCAN_CATALOG_NO_RAW_LOCATORS",
+  "privateInputSha256": "f66c27a0b7693144154ffda6ed3f52f293b007a283ac487d93234cfed61aed5e",
+  "encodings": [
+    "ASCII_OR_UTF8",
+    "UTF16LE",
+    "UTF16BE"
+  ],
+  "matching": "ASCII case insensitive; minimum7 explicit prefix for configured Git/fingerprint hex catches all longer prefixes including tag12. Known private homes use the complete configured personal prefix only, plus full separator, backslash/JSON escaping and JSON-pointer variants. Decoded JSON string/key and map content scans supplement physical bytes. No short or private match digest is published.",
+  "groups": [
+    {
+      "alias": "sensitive-seed",
+      "kind": "PROJECT_GIT_LOCATOR",
+      "fullLength": 40,
+      "minimumPrefix": 7,
+      "fullTokenSha256": "8942cf3f0dd85b9b5096f68421a6bb04d1c7b1a8d09b53f56b683b159a63d781"
+    },
+    {
+      "alias": "prior-source-28a",
+      "kind": "PROJECT_GIT_LOCATOR",
+      "fullLength": 40,
+      "minimumPrefix": 7,
+      "fullTokenSha256": "1275ea95c7cb44e6e7974f5ab10acdd6caec94ad82b0e6589978cf0504890769"
+    },
+    {
+      "alias": "prior-base-28a",
+      "kind": "PROJECT_GIT_LOCATOR",
+      "fullLength": 40,
+      "minimumPrefix": 7,
+      "fullTokenSha256": "22407d2b131afbe8449d2fc1f700a56dfdc9f6f2b0863a91e2ea5cc7a28f978f"
+    },
+    {
+      "alias": "historical-fingerprint-28a",
+      "kind": "HISTORICAL_FINGERPRINT_OR_TAG",
+      "fullLength": 64,
+      "minimumPrefix": 7,
+      "fullTokenSha256": "5aa02a7235254f7ee605a85e10437ff6f3a1996ca5c2cc9606859608305b72c1"
+    },
+    {
+      "alias": "prior-source-94b",
+      "kind": "PROJECT_GIT_LOCATOR",
+      "fullLength": 40,
+      "minimumPrefix": 7,
+      "fullTokenSha256": "7ff7a57fe5129b8f789784473447e869b7168e2903e61b679778e282fb03948d"
+    },
+    {
+      "alias": "prior-base-94b",
+      "kind": "PROJECT_GIT_LOCATOR",
+      "fullLength": 40,
+      "minimumPrefix": 7,
+      "fullTokenSha256": "8fc9f6bad403ae8a070e4a4af73c7de4c3d8c22cf559c842948c6b3b7b763c5e"
+    },
+    {
+      "alias": "historical-fingerprint-94b",
+      "kind": "HISTORICAL_FINGERPRINT_OR_TAG",
+      "fullLength": 64,
+      "minimumPrefix": 7,
+      "fullTokenSha256": "323eac4bc0c2fdae1e0c490e4f066c89a69b7f84257112c2b5b9dff490f2e8e3"
+    },
+    {
+      "alias": "baseline-blob",
+      "kind": "PROJECT_GIT_LOCATOR",
+      "fullLength": 40,
+      "minimumPrefix": 7,
+      "fullTokenSha256": "a2ccd26a1d27318e087c980bd76ab942e91deb2b60ce71ae5fef78579d3fb405"
+    },
+    {
+      "alias": "personal-home-1",
+      "kind": "KNOWN_PRIVATE_HOME_PREFIX",
+      "fullLength": 14,
+      "minimumPrefix": 14,
+      "valueDigest": "NOT_PUBLIC_LOW_ENTROPY_PRIVATE_PATH"
+    },
+    {
+      "alias": "personal-home-2",
+      "kind": "KNOWN_PRIVATE_HOME_PREFIX",
+      "fullLength": 16,
+      "minimumPrefix": 16,
+      "valueDigest": "NOT_PUBLIC_LOW_ENTROPY_PRIVATE_PATH"
+    }
+  ],
+  "escapePolicy": "Complete private-home variants retain the full personal component; generic C:/Users or C:/Users fragments are not configured private needles. Other dynamic/opaque encoding is not universally decoded."
+}

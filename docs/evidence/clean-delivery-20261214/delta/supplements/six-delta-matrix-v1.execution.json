@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "manifestRawSha256": "8cad72f68d10a3112ac8558f2d4723b293b75eec9073641be85f6932c41f845d",
+  "attempt": "v1",
+  "rows": [
+    {
+      "family": "28a",
+      "target": "darwin-arm64",
+      "wrapperExitCode": 0,
+      "wrapperStdoutSha256": "9df9c2c984a4a1fb2e02b2954f344c2f8873f863facea3731711520dc61c9e1a",
+      "wrapperStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "family": "28a",
+      "target": "win32-x64",
+      "wrapperExitCode": 0,
+      "wrapperStdoutSha256": "f54b10e28cde1b78e493e8a999d76181122579fb38d382367cdfd70a8101e67d",
+      "wrapperStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "family": "28a",
+      "target": "darwin-x64",
+      "wrapperExitCode": 0,
+      "wrapperStdoutSha256": "f6373914d4410a40786176cd869120a33b70eeb8170690e5e443f04d0543d79c",
+      "wrapperStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "family": "94b",
+      "target": "win32-x64",
+      "wrapperExitCode": 0,
+      "wrapperStdoutSha256": "80ddd27d855d270b87736440b0a19bd7d00579191c11547d0eee0f2ce125b243",
+      "wrapperStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "family": "94b",
+      "target": "darwin-arm64",
+      "wrapperExitCode": 0,
+      "wrapperStdoutSha256": "bf1de8863224b75a268f872afd6669ef4e9ca8ebd1c73253eea922a4057ea85d",
+      "wrapperStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "family": "94b",
+      "target": "darwin-x64",
+      "wrapperExitCode": 0,
+      "wrapperStdoutSha256": "0a3beaaa99fff06cb0364f9f881ffe9ba2a284c137dd1dfb4aa733ce92e7c2f5",
+      "wrapperStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "parallelism": 2,
+  "foreground": false,
+  "targetAppExecuted": false,
+  "scope": "Wrapper statuses only; actual verifier exit and complete reports are separately pinned in per-candidate receipts."
+}

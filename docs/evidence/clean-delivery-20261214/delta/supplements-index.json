@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "kind": "SAFE_DELTA_PACKET_SUPPLEMENTAL_BYTE_INDEX",
+  "coreManifest": {
+    "file": "manifest.json",
+    "bytes": 24864,
+    "sha256": "63336a03e8fca01d779ee6e5c988331d128093db42698f7a4e920faa2335165e"
+  },
+  "files": [
+    {
+      "file": "local-only-log-evidence.json",
+      "bytes": 6121,
+      "sha256": "3372baa2d5264c202f85dc815dce20c81b4c9db870b41d45c06822a40f40b2ec"
+    },
+    {
+      "file": "README.md",
+      "bytes": 3564,
+      "sha256": "0299a76c5a4304df48ae99d9d7c92d13a37c38094686fc5e281f28e3c1512ed5"
+    },
+    {
+      "file": "reassembly/actual.execution.json",
+      "bytes": 1575,
+      "sha256": "c273517f2e4e717b19b8d319bf576284d507a72a66c2fef7a3886d114ab951d4"
+    },
+    {
+      "file": "sources/run_clean_candidate_delta.py",
+      "bytes": 3368,
+      "sha256": "5febaa85f72174877a615a1b2a120f47bc1ce676bdf37debbd95a81dc54d80bb"
+    },
+    {
+      "file": "sources/test_clean_candidate_delta.py",
+      "bytes": 8033,
+      "sha256": "c5d253440524965b0777a2d8c583a7237d1f587919b958170d3fc484df495d61"
+    },
+    {
+      "file": "sources/verify_clean_candidate_delta.md",
+      "bytes": 4403,
+      "sha256": "9edbddb931f977e6c22193f44bf0fa68fad60a907fe0fc84df1b2782af6c73b7"
+    },
+    {
+      "file": "sources/verify_clean_candidate_delta.py",
+      "bytes": 32574,
+      "sha256": "9446f2e0c574e796b4c3ff22a2902b97adb43d0bdd3837667c359c1a87bc809d"
+    },
+    {
+      "file": "supplements/independent-six-delta-summary-20261214.json",
+      "bytes": 17641,
+      "sha256": "1742f2601d3d35a7c40ffdbb3f66453c15aa499817b8bd028a3c25a916606652"
+    },
+    {
+      "file": "supplements/six-delta-matrix-v1.execution.json",
+      "bytes": 2076,
+      "sha256": "b3e6c076f12e15ed1414842637ef3cca053badc7881679ed1c74dcc969609f99"
+    }
+  ],
+  "rawLogContentsIncluded": false,
+  "privateInputsIncluded": false,
+  "candidateBytesIncluded": false,
+  "status": {
+    "local": "LOCAL_VERIFIED_WITH_SCOPED_LIMITS",
+    "supervisorBytes": "SUPERVISOR_BYTES_UNVERIFIED",
+    "historyExposure": "HISTORY_EXPOSURE_OPEN",
+    "publication": "NOT_PUBLISHED",
+    "overallPrivacy": "NOT_A_COMPLETE_PRIVACY_PASS"
+  }
+}

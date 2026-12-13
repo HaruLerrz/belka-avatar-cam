@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "kind": "SAFE_B1_ROLE_CLASSIFICATION_HANDOFF_WITH_EXPLICIT_OPAQUE_LIMITS",
+  "recordedUtc": "2026-12-13T16:32:06.607068+00:00",
+  "baseSummary": {
+    "file": "b1-targeted-finding-classification-summary-20261214-v1.json",
+    "bytes": 163483,
+    "sha256": "3ffd2ded56e06d532414458d60297f907080ad2ad8faea6c511937ddb9e3e1ab"
+  },
+  "fullOriginMatrix": {
+    "file": "b1-targeted-finding-classification-20261214-v2.json",
+    "bytes": 11346010,
+    "sha256": "55352a8c508ceb67ec84f2e17ef43612db2b5bfac5137c3c3c01c3d169a19db3"
+  },
+  "supplements": [
+    {
+      "file": "b1-unknown-minimal-second-pass-20261214-v1.json",
+      "bytes": 179363,
+      "sha256": "b8490db1ecf25e4b47639a3c8b5f5b7f95e1f2f7fbc2b8896efdeefff6e51836"
+    },
+    {
+      "file": "b1-existing-runtime-member-binding-20261214-v1.json",
+      "bytes": 45852,
+      "sha256": "248911090c1db59ab94022b98ad0460f167ea9697f841069898272a4265a3f36"
+    },
+    {
+      "file": "b1-existing-macos-runtime-member-binding-20261214-v1.json",
+      "bytes": 24251,
+      "sha256": "3c6e1bea7fa4f4a768f6c208966522e647744ec4bc597668eda4b6e547d46602"
+    }
+  ],
+  "actualExecutionReceipts": [
+    {
+      "file": "targeted-classifier-observed-execution-20261214-v1.json",
+      "bytes": 1928,
+      "sha256": "e3ad2949e9b1278989a94623a722bc3def9056052f2684b95de8431e7e22fc00"
+    },
+    {
+      "file": "b1-unknown-second-pass.execution.json",
+      "bytes": 786,
+      "sha256": "b02ce52ceab117093c23665b382e42f045c7a84b8404f7c533e5c8541ea2fe28"
+    },
+    {
+      "file": "b1-runtime-member-binding.execution.json",
+      "bytes": 806,
+      "sha256": "0b88a8f2973c74f031f8b71447ccbb569a1c33ed3b4e5b5bd5e2bc91bf2ae5db"
+    },
+    {
+      "file": "b1-macos-runtime-member-binding.execution.json",
+      "bytes": 831,
+      "sha256": "caff68036336c79cb452dda916616528a77f3acfc829705602028f4f7b25bb31"
+    }
+  ],
+  "totalInitialFindings": 4308,
+  "initialRuleBasedClassCounts": {
+    "BINARY_CONTAINER_PATTERN_MATCH_ONLY": 58,
+    "BINARY_SYNTAX_MATCH_SCOPED": 218,
+    "UNKNOWN_REQUIRES_CONTEXT_REVIEW": 240,
+    "UPSTREAM_ATTRIBUTION_OR_CONTACT_SCOPED": 3724,
+    "TEMPLATE_IDENTIFIER_SYNTAX": 30,
+    "DECLARED_SYNTHETIC_TEST_INPUT": 36,
+    "RESERVED_EXAMPLE_CONTACT": 2
+  },
+  "initialRoleUnknownCount": 240,
+  "furtherRoleExplained": 136,
+  "furtherRoleCounts": {
+    "CONFIRMED_PYTHON_MATRIX_MULTIPLICATION_SYNTAX": 16,
+    "CONFIRMED_GENERIC_HOME_PREFIX_TEST_PATTERN": 6,
+    "DECLARED_GENERIC_SAMPLE_TEST_LITERAL": 6,
+    "STATIC_TEST_INPUT_ROLE_CONFIRMED_IDENTITY_UNKNOWN": 6,
+    "EXACT_PINNED_UPSTREAM_CONFIGURATION_PATH_LITERAL": 8,
+    "EXACT_PINNED_UPSTREAM_TEXT_ROLE_ONLY": 16,
+    "EXACT_PINNED_UPSTREAM_OWNER_CONTACT_FIELD": 48,
+    "EXACT_LOCAL_DEPENDENCY_VIRTUAL_RUNTIME_HOME_LITERAL": 24,
+    "EXACT_PINNED_ELECTRON_NOTICE_CONTENT": 2,
+    "EXACT_PINNED_MAC_ELECTRON_NOTICE_CONTENT": 4
+  },
+  "remainingRoleUnknownCount": 104,
+  "remainingRoleUnknownGroups": [
+    {
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+      "rule": "email-like",
+      "countAcrossReports": 14
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+      "rule": "personal-home-path-like",
+      "countAcrossReports": 10
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_internal.wasm",
+      "rule": "personal-home-path-like",
+      "countAcrossReports": 2
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_internal.wasm",
+      "rule": "email-like",
+      "countAcrossReports": 2
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_nosimd_internal.wasm",
+      "rule": "personal-home-path-like",
+      "countAcrossReports": 2
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_nosimd_internal.wasm",
+      "rule": "email-like",
+      "countAcrossReports": 2
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/runtime-bootstrap/assets/source/readme.md",
+      "rule": "email-like",
+      "countAcrossReports": 2
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+      "rule": "email-like",
+      "countAcrossReports": 14
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+      "rule": "personal-home-path-like",
+      "countAcrossReports": 10
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_internal.wasm",
+      "rule": "personal-home-path-like",
+      "countAcrossReports": 2
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_internal.wasm",
+      "rule": "email-like",
+      "countAcrossReports": 2
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_nosimd_internal.wasm",
+      "rule": "personal-home-path-like",
+      "countAcrossReports": 2
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/wasm/vision_wasm_nosimd_internal.wasm",
+      "rule": "email-like",
+      "countAcrossReports": 2
+    },
+    {
+      "relativePath": "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/runtime-bootstrap/assets/source/readme.md",
+      "rule": "email-like",
+      "countAcrossReports": 2
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/Belka Avatar Cam.exe",
+      "rule": "email-like",
+      "countAcrossReports": 16
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/Belka Avatar Cam.exe",
+      "rule": "personal-home-path-like",
+      "countAcrossReports": 10
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/app/dist/renderer/wasm/vision_wasm_internal.wasm",
+      "rule": "personal-home-path-like",
+      "countAcrossReports": 2
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/app/dist/renderer/wasm/vision_wasm_internal.wasm",
+      "rule": "email-like",
+      "countAcrossReports": 2
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/app/dist/renderer/wasm/vision_wasm_nosimd_internal.wasm",
+      "rule": "personal-home-path-like",
+      "countAcrossReports": 2
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/app/dist/renderer/wasm/vision_wasm_nosimd_internal.wasm",
+      "rule": "email-like",
+      "countAcrossReports": 2
+    },
+    {
+      "relativePath": "Belka Avatar Cam-win32-x64/resources/runtime-bootstrap/assets/source/readme.md",
+      "rule": "email-like",
+      "countAcrossReports": 2
+    }
+  ],
+  "knownPrivatePrefixAndLocatorProbe": "Zero only in original targeted selected textual members/contexts; no new universal absence claim.",
+  "upstreamBindings": "Existing full-pinned Electron archives and selected member byte equality; MediaPipe installed-file byte equality with fixed lock version only, official npm tarball NOT_REVALIDATED.",
+  "nextByteJudgmentNeeded": [
+    "Remaining104 role-unknown occurrences comprise Electron/MediaPipe PE/Mach-O/WASM windows plus runtime source readme. Use exact context/member SHA; do not replace binary semantics with control-rich-window heuristics.",
+    "Six static motion-diagnostics test input occurrences have known test role but invented-person identity is still UNKNOWN; do not call them conclusively synthetic personal data.",
+    "Author/contact-document role does not alone authenticate every upstream source; READ_ACTUAL_BYTES entries retain unknown provenance unless a later exact pin supplies evidence.",
+    "Complete opaque semantic/privacy acceptance, all secret classes, indirect graph references and URL/HTML/base64 representations are not globally cleared."
+  ],
+  "safePreparationOptions": [
+    "Keep exact license/notice/required corresponding-source content whose byte origin is evidenced; do not strip author attributions solely because an email regex matched.",
+    "Retain source/Git-policy cleanup separately from runtime origin facts; these reports do not authorize binary rebuild, publication or historical-object mutation.",
+    "Use the new clean-source helper peer review v2 for source/archive contract only, not a privacy verdict."
+  ],
+  "privacyAcceptance": "NOT_GRANTED",
+  "formalSupervisorBytesAccess": "INDEPENDENT_BYTES_ACCESS_BLOCKED",
+  "publicationPermission": "NONE",
+  "rawValuesOrContextsEmitted": false,
+  "candidateOrProductExecutedByAggregate": false
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "kind": "PUBLICATION_PLAN_V3_OPERATIVE_DELTA_ADOPTION_LIMITED_PEER_REVIEW",
+  "status": "PASS_WITH_SCOPE_NOT_GO",
+  "reviewedUtc": "2026-12-13T17:30:51.846277+00:00",
+  "reviewedPlan": {
+    "file": "new-publication-plan-20261214-v3.json",
+    "bytes": 48892,
+    "sha256": "4dc4a29ccee008510a3d094162f62428aff3b152bd47800a0a764c99e43d8cc3"
+  },
+  "priorOperationalReview": {
+    "file": "new-publication-plan-peer-review-20261214-v1.json",
+    "sha256": "28552a1df227ffbd59519be13b4f851817ab61c53c441e7b126dd94964b7f746"
+  },
+  "deepUnchangedFromV2": [
+    "newReleases",
+    "historyEntryOperations",
+    "preservedCloudScope",
+    "executionChannel",
+    "orderedPhases",
+    "nonAtomicFailureAndCompensation",
+    "candidateManifestBinding",
+    "sourcePinClosureBinding"
+  ],
+  "actualSixReceiptAndCompleteReportBindingsChecked": 6,
+  "frozen9446AndInput8cadAndMatrixB3e6AndCore63336MatchActualFiles": true,
+  "allSixActualChild3TechnicalPassKnown0Source395OriginalPins3": true,
+  "formalSupervisorAndDirectorApprovalStillNotGranted": true,
+  "supervisorBytesUnverifiedAndOpaqueUnknownPreserved": true,
+  "newCandidateOrProductExecutionByThisReview": false,
+  "networkUsed": false,
+  "cloudMutation": false,
+  "limits": "Metadata adoption review only. Does not substitute for formal monitor/director decision, external bytes, fresh server/concurrency/workflow preflight or write-channel capability."
+}

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "kind": "FRESH_ACTUAL_CORRECTED_CANDIDATE_ASSEMBLY",
+  "manifest": {
+    "file": "corrected-six-candidate-manifest-20261214.json",
+    "bytes": 4268,
+    "sha256": "8cad72f68d10a3112ac8558f2d4723b293b75eec9073641be85f6932c41f845d"
+  },
+  "mainFiles": 6,
+  "mainBytes": 1036771778,
+  "allMainFilesBelowDecimal200MB": true,
+  "producerExecutionReceipts": [
+    {
+      "family": "28a",
+      "target": "win32-x64",
+      "file": "clean-28a-windows-v2.execution.json",
+      "bytes": 3531,
+      "sha256": "22de1325fbba398fa9e272e2dab4ef3b5069676edc1fdb9468f6b27a3f949faf",
+      "actualChildExitCodes": [
+        0,
+        0
+      ]
+    },
+    {
+      "family": "28a",
+      "target": "darwin-arm64",
+      "file": "clean-28a-darwin-arm64-v2.execution.json",
+      "bytes": 2828,
+      "sha256": "9fd4a168d7d5b8397e6904ad2d5a49856ca0dd078b4706e2460a96f70852aa55",
+      "actualChildExitCodes": [
+        0
+      ]
+    },
+    {
+      "family": "28a",
+      "target": "darwin-x64",
+      "file": "clean-28a-darwin-x64-v2.execution.json",
+      "bytes": 2812,
+      "sha256": "fe867eec050c9ca6cba5313d42520c0f77a3851bf37d69d2afe7abdb699f1daf",
+      "actualChildExitCodes": [
+        0
+      ]
+    },
+    {
+      "family": "94b",
+      "target": "win32-x64",
+      "file": "clean-94b-windows-v2.execution.json",
+      "bytes": 3531,
+      "sha256": "79a97f593e44be3d3f521c23e127ec422b998fde4b595de08d9b61ec52be46c8",
+      "actualChildExitCodes": [
+        0,
+        0
+      ]
+    },
+    {
+      "family": "94b",
+      "target": "darwin-arm64",
+      "file": "clean-94b-darwin-arm64-v2.execution.json",
+      "bytes": 2828,
+      "sha256": "370bcfb7ec0314e03551f27d9d42a9dec594b654982b82baefb468777d1f7697",
+      "actualChildExitCodes": [
+        0
+      ]
+    },
+    {
+      "family": "94b",
+      "target": "darwin-x64",
+      "file": "clean-94b-darwin-x64-v2.execution.json",
+      "bytes": 2812,
+      "sha256": "3859fe318137ad282a0dbbbeef7dfbdf44f74fe87eaac80e0dbd59fbc23b7453",
+      "actualChildExitCodes": [
+        0
+      ]
+    }
+  ],
+  "sourcePublications": "SOURCE_ONLY_BRANCHES; no binary upload",
+  "candidateBytesModified": false,
+  "supervisorBytes": "SUPERVISOR_BYTES_UNVERIFIED",
+  "historyExposure": "HISTORY_EXPOSURE_OPEN",
+  "publication": "NOT_PUBLISHED"
+}

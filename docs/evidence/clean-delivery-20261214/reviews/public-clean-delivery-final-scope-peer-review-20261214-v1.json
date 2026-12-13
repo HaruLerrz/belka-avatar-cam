@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "kind": "FINAL_PUBLIC_CLEAN_DELIVERY_REPORT_SCOPE_AND_ALIAS_CLOSURE_PEER_REVIEW",
+  "recordedUtc": "2026-12-13T17:40:08.766190+00:00",
+  "status": "PASS_WITH_SCOPE_NO_UNRESOLVED_BLOCKING_FINDINGS",
+  "observedPublicIndexBeforeAddingThisReceipt": {
+    "file": "docs/evidence/clean-delivery-20261214/index.json",
+    "bytes": 30987,
+    "sha256": "12f901485a5b89970ac0966b47fa5024ef0091f15850f85f207c0a9fdf21eec6"
+  },
+  "observedMainReport": {
+    "file": "docs/verification-clean-delivery-20261214.md",
+    "bytes": 14023,
+    "sha256": "8ecf95e02329db656b16b200243cb3a014e4fa2c2173128408d0fe21ef429303"
+  },
+  "observedHistoryProjection": {
+    "file": "docs/evidence/clean-delivery-20261214/history-summary.json",
+    "bytes": 5574,
+    "sha256": "eb2f69965cb2ee1ea121e6f3c4297ea28ee7e6c2f89dc4b1af2d5df4e62f3cbe"
+  },
+  "observedSourceOnlyGithubReadbackRecord": {
+    "file": "docs/evidence/clean-delivery-20261214/github-clean-source-readback-20261214.json",
+    "bytes": 1994,
+    "sha256": "aa016758795a4133cd347949d07b407aa89f2555c05d670efba0f125d688da3d"
+  },
+  "observedOperativePublicationPlan": {
+    "file": "docs/evidence/clean-delivery-20261214/publication/new-publication-plan-20261214-v3.json",
+    "bytes": 48892,
+    "sha256": "4dc4a29ccee008510a3d094162f62428aff3b152bd47800a0a764c99e43d8cc3"
+  },
+  "observedCompleteDeltaManifest": {
+    "file": "docs/evidence/clean-delivery-20261214/delta/manifest.json",
+    "bytes": 24864,
+    "sha256": "63336a03e8fca01d779ee6e5c988331d128093db42698f7a4e920faa2335165e"
+  },
+  "sixActualExecutionEvidenceRowsRead": [
+    {
+      "family": "28a",
+      "target": "darwin-arm64",
+      "actualChildExitCode": 3,
+      "rawReportSha256": "ba8701fb2d978b99439c468acbca5d655c723076a98d37822db120eb86013a20",
+      "sourceCommit": "538e6ccb566bd14415f6f7f5badf49bab6d0a116",
+      "sourcePolicySha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7",
+      "executionReceipt": {
+        "file": "docs/evidence/clean-delivery-20261214/delta/executions/delta-28a-darwin-arm64-v1.execution.json",
+        "bytes": 2273,
+        "sha256": "5c47bf3ac44bc32b416e53c8b11d41c2daef57c34831b955cdc3f6462f35e386"
+      },
+      "summary": {
+        "file": "docs/evidence/clean-delivery-20261214/delta/28a-darwin-arm64/summary.json",
+        "bytes": 56653,
+        "sha256": "00df477e6a7407e6766b16af70c8f580659d474dfac9a75b0077f8a4110b43ad"
+      }
+    },
+    {
+      "family": "28a",
+      "target": "darwin-x64",
+      "actualChildExitCode": 3,
+      "rawReportSha256": "de1770fe829be7d18962a45bdaab340a21a976e8ba189d810feedadb08457c13",
+      "sourceCommit": "538e6ccb566bd14415f6f7f5badf49bab6d0a116",
+      "sourcePolicySha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7",
+      "executionReceipt": {
+        "file": "docs/evidence/clean-delivery-20261214/delta/executions/delta-28a-darwin-x64-v1.execution.json",
+        "bytes": 2263,
+        "sha256": "4b8c154daf9f6ef7a2650488fced035c4d93662e8fcf683d6f987ad0f1698e95"
+      },
+      "summary": {
+        "file": "docs/evidence/clean-delivery-20261214/delta/28a-darwin-x64/summary.json",
+        "bytes": 56589,
+        "sha256": "d569751b21b362961e4522c06341e638ddfb3f82f71089db7cf70a34a17d895a"
+      }
+    },
+    {
+      "family": "28a",
+      "target": "win32-x64",
+      "actualChildExitCode": 3,
+      "rawReportSha256": "f5b345fde35829b023cf54945e8c83fcb11400415a0440d5e88f6c198b939b94",
+      "sourceCommit": "538e6ccb566bd14415f6f7f5badf49bab6d0a116",
+      "sourcePolicySha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7",
+      "executionReceipt": {
+        "file": "docs/evidence/clean-delivery-20261214/delta/executions/delta-28a-win32-x64-v1.execution.json",
+        "bytes": 2258,
+        "sha256": "02ab9e90d0d41f20d48344be5ba325e812d2d21aa8ea8ef78e900bd796c1fa98"
+      },
+      "summary": {
+        "file": "docs/evidence/clean-delivery-20261214/delta/28a-win32-x64/summary.json",
+        "bytes": 56490,
+        "sha256": "377cb90fc6205acd72753774909d4f5e1d00e1f333bd002befb7d9c8ddd31c8c"
+      }
+    },
+    {
+      "family": "94b",
+      "target": "darwin-arm64",
+      "actualChildExitCode": 3,
+      "rawReportSha256": "cd9e1280593a7e0df7a255be33987a1022ae2053acf7366d749f8652f74e3fa1",
+      "sourceCommit": "390d058423050bdfa76a3a75bc1d1909550d41ee",
+      "sourcePolicySha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7",
+      "executionReceipt": {
+        "file": "docs/evidence/clean-delivery-20261214/delta/executions/delta-94b-darwin-arm64-v1.execution.json",
+        "bytes": 2273,
+        "sha256": "0145f30a2c334b20b17f36de8a34b7e45696a4ed93ae93d31d9080b9d3a6ed2e"
+      },
+      "summary": {
+        "file": "docs/evidence/clean-delivery-20261214/delta/94b-darwin-arm64/summary.json",
+        "bytes": 56653,
+        "sha256": "802852cc638323665f1e1c3013f116a9d845a59a745fa5837114d08e9e37ea7a"
+      }
+    },
+    {
+      "family": "94b",
+      "target": "darwin-x64",
+      "actualChildExitCode": 3,
+      "rawReportSha256": "0af396d92f63355bc17746d46c5521a3bfd57d0e8991ba069b5048ade1584fa0",
+      "sourceCommit": "390d058423050bdfa76a3a75bc1d1909550d41ee",
+      "sourcePolicySha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7",
+      "executionReceipt": {
+        "file": "docs/evidence/clean-delivery-20261214/delta/executions/delta-94b-darwin-x64-v1.execution.json",
+        "bytes": 2263,
+        "sha256": "345c85d41d9c024d16b2f45f62368820b7472fd20709653c1b93af85161d7283"
+      },
+      "summary": {
+        "file": "docs/evidence/clean-delivery-20261214/delta/94b-darwin-x64/summary.json",
+        "bytes": 56589,
+        "sha256": "1b0f20cab9193568a7e9459fde72bd4fe2875a48f338d0e0eae904acfbdd5e48"
+      }
+    },
+    {
+      "family": "94b",
+      "target": "win32-x64",
+      "actualChildExitCode": 3,
+      "rawReportSha256": "fd0cce36c30a5f9c192d8314fadbdb5a27f3ae4e79ee6e7d06cd9fa8d08a7ec9",
+      "sourceCommit": "390d058423050bdfa76a3a75bc1d1909550d41ee",
+      "sourcePolicySha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7",
+      "executionReceipt": {
+        "file": "docs/evidence/clean-delivery-20261214/delta/executions/delta-94b-win32-x64-v1.execution.json",
+        "bytes": 2258,
+        "sha256": "aa9ad693bbe2d9b0cfa8edfdc9118343dc58503ca3c71eef4dff44f796b7eb9a"
+      },
+      "summary": {
+        "file": "docs/evidence/clean-delivery-20261214/delta/94b-win32-x64/summary.json",
+        "bytes": 56490,
+        "sha256": "d1560058d7e738f7616be02b28b5eb3f5a80dfdee511d2febd31fb1684859a92"
+      }
+    }
+  ],
+  "projectionReceiptIndex": {
+    "file": "docs/evidence/clean-delivery-20261214/projection-receipts.json",
+    "bytes": 11664,
+    "sha256": "18785644de6061408d6d79aea0b87550a07bc74af84e387b4a3be709dd6039e7"
+  },
+  "explicitNonRawProjectionWrappers": [
+    {
+      "file": "docs/evidence/clean-delivery-20261214/b1-unknown-minimal-second-pass-20261214-v1.json",
+      "localOriginalSha256": "b8490db1ecf25e4b47639a3c8b5f5b7f95e1f2f7fbc2b8896efdeefff6e51836",
+      "publicSha256": "b1834d1e976a222b59a8980ae4b8d1a3698deb8b949b0ae079f532290d83c088",
+      "notRawByteEquivalentToLocalOriginal": true
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/b1-existing-runtime-member-binding-20261214-v1.json",
+      "localOriginalSha256": "248911090c1db59ab94022b98ad0460f167ea9697f841069898272a4265a3f36",
+      "publicSha256": "6f8a51abb53c6a37e1b6d0a994c38c655e62181bd794fa6d1969f5ce8b68c198",
+      "notRawByteEquivalentToLocalOriginal": true
+    },
+    {
+      "file": "docs/evidence/clean-delivery-20261214/b1-existing-macos-runtime-member-binding-20261214-v1.json",
+      "localOriginalSha256": "3c6e1bea7fa4f4a768f6c208966522e647744ec4bc597668eda4b6e547d46602",
+      "publicSha256": "494d3ee9df1de35f1096635aeda2692b707859f2822feac50716ac0bf325f279",
+      "notRawByteEquivalentToLocalOriginal": true
+    }
+  ],
+  "closureFindings": [
+    {
+      "issue": "A numeric legacy PR identity was embedded in a public observed-field key despite role-alias policy.",
+      "closure": "Public history field is role-only; original private capture SHA unchanged. The concrete old number/key is intentionally not repeated here."
+    },
+    {
+      "issue": "Role104 UNKNOWN and six already-role-classified test identity UNKNOWN could be read as one population.",
+      "closure": "Main now separately states six identified test roles retain unknown input identity; they are not counted as part of the remaining104 role uncertainty."
+    }
+  ],
+  "scopeAssessment": [
+    "Main separates limited local gates, supervisor full-byte access, open history exposure, source-only publication and unpublished binaries.",
+    "Known reference zero, exact metadata/member SHA and role240-to104 are not universal privacy/legal/upstream-origin or opaque-runtime clearance.",
+    "Source/raw-pin peer checks and owner compile evidence are distinct from product execution; maps/code equality is limited to declared compared bytes.",
+    "V3 prepares two new prereleases plus two empty-history-page entries. It does not authorize warnings, old b6/75eb changes, execution, supervisor acceptance or director approval.",
+    "Source-only readback record supports two zero-parent source pushes. This reviewer read that record, made no fresh GitHub GET and claims no new independent remote verification.",
+    "Three JSON wrappers retain local original SHA and explicitly deny raw-byte equivalence for public projections.",
+    "Six indexed execution receipts/summaries match fixed9446 tool,8cad manifest, child exit3, known-reference0 and corrected current source roots. Reviewer did not rerun reassembly or candidate scans."
+  ],
+  "notPerformedByReviewer": [
+    "No product/installer/camera/microphone/Webex/foreground or target OS test.",
+    "No build/fixture/reader/sharder or independent packet-reassembly execution.",
+    "No source-worktree/public-review/candidate/cloud/original-private-record mutation. Only this new primary review receipt written.",
+    "No universal privacy/legal acceptance, history erasure or binary publication permission."
+  ],
+  "publicationPermission": "NONE",
+  "supervisorBytes": "SUPERVISOR_BYTES_UNVERIFIED",
+  "historyExposure": "HISTORY_EXPOSURE_OPEN",
+  "binaryPublication": "NOT_PUBLISHED",
+  "rawPrivateValuesOrLegacyLocatorsEmitted": false
+}

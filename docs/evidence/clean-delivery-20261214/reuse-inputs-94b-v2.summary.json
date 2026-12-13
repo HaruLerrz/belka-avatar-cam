@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "kind": "CLEAN_BUILD_INPUT_REUSE_PLAN_SUMMARY",
+  "family": "94b",
+  "planFile": "reuse-inputs-94b-v2.plan.private.json",
+  "planSha256": "1b9656c55084b9c7c6fcaf10966db65b2c063fca1073fce6a41d70b45c536be2",
+  "helperSha256": "465d3d79ccb0b19b36384aa833fbb88658da201f4295363eddcd7f851a80ea6e",
+  "counts": {
+    "linkedFiles": 1766,
+    "verifiedExistingFiles": 16,
+    "linkApparentBytes": 274712275,
+    "bootstrapMissingUniqueFiles": 181,
+    "bootstrapMissingBytes": 2791249
+  },
+  "status": "PREPARED_NOT_APPLIED",
+  "noWorktreeWrites": true,
+  "hardlinksAreNotIndependentCopies": true,
+  "claimedFreedBytes": 0
+}

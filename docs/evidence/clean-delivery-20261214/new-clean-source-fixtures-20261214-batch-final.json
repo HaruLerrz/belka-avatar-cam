@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "kind": "FROZEN_BOUNDED_BATCH_CLEAN_SOURCE_HELPER_FIXTURES_NOT_PRODUCT_OR_PACKAGE_EXECUTION",
+  "tests": 12,
+  "exitCode": 0,
+  "reportedSeconds": 35.344,
+  "tool": {
+    "bytes": 13782,
+    "sha256": "b4c210e16fe07ce1b662d8a2140398f438be9de56ef49f9ded63cbb9b79e01d6"
+  },
+  "fixtureSource": {
+    "bytes": 6506,
+    "sha256": "a9008a1c34e5dbcbbb46b6730dd00a3540d220a84bd6380d88c66c137939c2d1"
+  },
+  "rawLog": {
+    "file": "new-clean-source-fixtures-v4-batch.local.log",
+    "bytes": 1082,
+    "sha256": "8879714cde9932e34e9d6ea6884027565c0060b5de9a44b2a05cdb627a000141",
+    "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED"
+  },
+  "previous11Receipt": {
+    "file": "new-clean-source-fixtures-20261214-final.json",
+    "status": "SUPERSEDED_ONLY_BY_NECESSARY_BOUNDED_BATCH_PERFORMANCE_PATCH"
+  },
+  "batchScope": "Fixed HEAD tree object IDs only; preflight blob type/size/count and aggregate64MiB before complete content fetch. Bounded stdout plus separate pipe writer/reader prevent deadlock. Exact per-file SHA/mode and full archive-byte comparison retained.",
+  "newFixture": "256 distinct tiny source files exercise multi-file bindings with Git stdin/output exceeding the Windows pipe buffer; all prior11 cases rerun.",
+  "pythonVersion": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "candidatePackagesModified": false,
+  "targetAppExecuted": false,
+  "networkUsed": false
+}

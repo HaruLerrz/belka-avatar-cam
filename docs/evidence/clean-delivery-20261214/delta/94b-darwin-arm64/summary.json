@@ -1,0 +1,1301 @@
+{
+  "schemaVersion": 1,
+  "rawReport": {
+    "file": "delta-94b-darwin-arm64-v1.json",
+    "bytes": 673222,
+    "sha256": "cd9e1280593a7e0df7a255be33987a1022ae2053acf7366d749f8652f74e3fa1",
+    "lineEnding": "LF"
+  },
+  "rawExecutionReceipt": {
+    "file": "delta-94b-darwin-arm64-v1.execution.json",
+    "bytes": 2273,
+    "sha256": "0145f30a2c334b20b17f36de8a34b7e45696a4ed93ae93d31d9080b9d3a6ed2e"
+  },
+  "actualExecution": {
+    "schemaVersion": 1,
+    "kind": "ACTUAL_INDEPENDENT_CLEAN_DELTA_VERIFIER_EXECUTION",
+    "family": "94b",
+    "target": "darwin-arm64",
+    "attempt": "v1",
+    "startedUtc": "2026-12-13T17:16:52.774593+00:00",
+    "finishedUtc": "2026-12-13T17:19:10.520750+00:00",
+    "actualVerifierExitCode": 3,
+    "tool": {
+      "file": "verify_clean_candidate_delta.py",
+      "bytes": 32574,
+      "sha256": "9446f2e0c574e796b4c3ff22a2902b97adb43d0bdd3837667c359c1a87bc809d"
+    },
+    "pythonVersion": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "manifestRawSha256": "8cad72f68d10a3112ac8558f2d4723b293b75eec9073641be85f6932c41f845d",
+    "report": {
+      "file": "delta-94b-darwin-arm64-v1.json",
+      "bytes": 673222,
+      "sha256": "cd9e1280593a7e0df7a255be33987a1022ae2053acf7366d749f8652f74e3fa1"
+    },
+    "stdout": {
+      "file": "delta-94b-darwin-arm64-v1.stdout.local.log",
+      "bytes": 465,
+      "sha256": "b86e319aca46cc7ca0328a995d3f10c62ec07df319845028cac47b7f9661a2fc",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED"
+    },
+    "stderr": {
+      "file": "delta-94b-darwin-arm64-v1.stderr.local.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED"
+    },
+    "commandForReproduction": [
+      "python",
+      "-B",
+      "tools/verify_clean_candidate_delta.py",
+      "--manifest",
+      "<MANIFEST>",
+      "--candidate",
+      "<CANDIDATE>",
+      "--sidecar",
+      "<SIDECAR>",
+      "--git-root",
+      "<GIT_ROOT>",
+      "--dependency-root",
+      "<DEPENDENCY_ROOT>",
+      "--baseline-report",
+      "<BASELINE_REPORT>",
+      "--reader-source",
+      "<READER_SOURCE>",
+      "--needle-catalog",
+      "<NEEDLE_CATALOG>",
+      "--private-input",
+      "<PRIVATE_INPUT>",
+      "--output",
+      "<OUTPUT>",
+      "--family",
+      "94b",
+      "--target",
+      "darwin-arm64",
+      "--manifest-sha256",
+      "8cad72f68d10a3112ac8558f2d4723b293b75eec9073641be85f6932c41f845d"
+    ],
+    "targetAppExecuted": false,
+    "foreground": false,
+    "status": {
+      "supervisorBytes": "SUPERVISOR_BYTES_UNVERIFIED",
+      "historyExposure": "HISTORY_EXPOSURE_OPEN",
+      "publication": "NOT_PUBLISHED"
+    },
+    "wrapperExitPolicy": "Wrapper0 means actual child0or3 collected; actual child exit is recorded separately."
+  },
+  "completeReport": {
+    "schemaVersion": 1,
+    "kind": "INDEPENDENT_CLEAN_CANDIDATE_DELTA_AND_KNOWN_REFERENCE_EVIDENCE",
+    "startedUtc": "2026-12-13T17:16:52.958735+00:00",
+    "tool": {
+      "file": "verify_clean_candidate_delta.py",
+      "version": "1.0.0",
+      "sha256": "9446f2e0c574e796b4c3ff22a2902b97adb43d0bdd3837667c359c1a87bc809d"
+    },
+    "status": {
+      "local": "LOCAL_VERIFIED_WITH_SCOPED_LIMITS",
+      "supervisorBytes": "SUPERVISOR_BYTES_UNVERIFIED",
+      "historyExposure": "HISTORY_EXPOSURE_OPEN",
+      "publication": "NOT_PUBLISHED",
+      "overallPrivacy": "NOT_A_COMPLETE_PRIVACY_PASS"
+    },
+    "boundaries": {
+      "network": false,
+      "targetCodeExecuted": false,
+      "producerOrNewHelperImported": false,
+      "payloadWrittenToDisk": false,
+      "candidateModified": false,
+      "foreground": false
+    },
+    "scanConfiguration": {
+      "catalogSha256": "75cf73c2861d9d4c7e71cac2e5bf0a1452d948afe7071f7a95cb9e525377425a",
+      "privateInputSha256": "f66c27a0b7693144154ffda6ed3f52f293b007a283ac487d93234cfed61aed5e",
+      "referenceGroups": [
+        {
+          "alias": "sensitive-seed",
+          "kind": "PROJECT_GIT_LOCATOR",
+          "minimumExplicitPrefix": 7
+        },
+        {
+          "alias": "prior-source-28a",
+          "kind": "PROJECT_GIT_LOCATOR",
+          "minimumExplicitPrefix": 7
+        },
+        {
+          "alias": "prior-base-28a",
+          "kind": "PROJECT_GIT_LOCATOR",
+          "minimumExplicitPrefix": 7
+        },
+        {
+          "alias": "historical-fingerprint-28a",
+          "kind": "HISTORICAL_FINGERPRINT_OR_TAG",
+          "minimumExplicitPrefix": 7
+        },
+        {
+          "alias": "prior-source-94b",
+          "kind": "PROJECT_GIT_LOCATOR",
+          "minimumExplicitPrefix": 7
+        },
+        {
+          "alias": "prior-base-94b",
+          "kind": "PROJECT_GIT_LOCATOR",
+          "minimumExplicitPrefix": 7
+        },
+        {
+          "alias": "historical-fingerprint-94b",
+          "kind": "HISTORICAL_FINGERPRINT_OR_TAG",
+          "minimumExplicitPrefix": 7
+        },
+        {
+          "alias": "baseline-blob",
+          "kind": "PROJECT_GIT_LOCATOR",
+          "minimumExplicitPrefix": 7
+        },
+        {
+          "alias": "personal-home-1",
+          "kind": "KNOWN_PRIVATE_HOME_PREFIX",
+          "minimumExplicitPrefix": 14
+        },
+        {
+          "alias": "personal-home-2",
+          "kind": "KNOWN_PRIVATE_HOME_PREFIX",
+          "minimumExplicitPrefix": 16
+        }
+      ],
+      "encodings": [
+        "ASCII_OR_UTF8",
+        "UTF16LE",
+        "UTF16BE"
+      ],
+      "caseInsensitive": true,
+      "shortMatchDigestsPublished": false
+    },
+    "expectedManifest": {
+      "file": "corrected-six-candidate-manifest-20261214.json",
+      "bytes": 4268,
+      "sha256": "8cad72f68d10a3112ac8558f2d4723b293b75eec9073641be85f6932c41f845d"
+    },
+    "baselineB1Evidence": {
+      "file": "b1-94b-darwin-arm64-final.json",
+      "bytes": 1620920,
+      "sha256": "ef34c1b76f9c824f73b1a81ae17916324def1aa44392976ca74336860ae354c3",
+      "actualPriorExitCode": 3,
+      "scope": "Prior independent byte evidence; no old producer audit imported"
+    },
+    "family": "94b",
+    "target": "darwin-arm64",
+    "candidate": {
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261214-r4-89bf63e37230-macOS-Apple-arm64-candidate.zip",
+      "bytes": 157821006,
+      "sha256": "9d82e2fbe7a05300927047078cbf73df6d045b69b969b38b435e5b395b38c46c",
+      "crc32": "782a94fd",
+      "format": {
+        "format": "ZIP",
+        "magicRange": [
+          0,
+          4
+        ],
+        "opaqueSemanticInterpretation": "UNDETERMINED"
+      }
+    },
+    "sidecar": {
+      "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261214-r4-89bf63e37230-macOS-Apple-arm64-candidate.receipt.json",
+      "bytes": 116729,
+      "sha256": "f5d0ff6ad93f1d4785d344b02f1f44d386e0776d5e3038b17d06a888eb910272"
+    },
+    "container": {
+      "payloadRange": [
+        0,
+        157821006
+      ],
+      "rangeBase": "candidate physical bytes"
+    },
+    "outerCentralDirectoryPreflight": {
+      "centralDirectoryRange": [
+        157750994,
+        157820984
+      ],
+      "eocdRange": [
+        157820984,
+        157821006
+      ],
+      "declaredEntries": 395,
+      "declaredExpandedBytes": 327121142,
+      "rangeBase": "logical ZIP container bytes",
+      "ZIP64EOCD": "UNSUPPORTED_AND_REFUSED"
+    },
+    "outerMembers": {
+      "$listShards": [
+        {
+          "file": "94b-darwin-arm64/part-0000.json",
+          "count": 83,
+          "sha256": "cf55bb2595b916b888aa48f1db49812c7b0e90e85f66fb4979d277066d9d5433"
+        },
+        {
+          "file": "94b-darwin-arm64/part-0001.json",
+          "count": 83,
+          "sha256": "31a1d43e5c3fb32359009efb040575babdb93815e7e2755f210b7dc5180443af"
+        },
+        {
+          "file": "94b-darwin-arm64/part-0002.json",
+          "count": 82,
+          "sha256": "97a515204dea22e1565932d977a14233b0e6d3d00f8015e9e6bb0a07135bfde0"
+        },
+        {
+          "file": "94b-darwin-arm64/part-0003.json",
+          "count": 85,
+          "sha256": "42c040e003871946bf0d77a12736d77496f37f3c1fa64b6b5ad7dcc5a09b6574"
+        },
+        {
+          "file": "94b-darwin-arm64/part-0004.json",
+          "count": 62,
+          "sha256": "bb6c9274ef776a70fc11671e475f681b7287f1470167e8b6036e0220cbb94b3f"
+        }
+      ],
+      "length": 395,
+      "sha256OfOriginalList": "f0f7693777d19b899eb9a2f51b9fdf3e06748ae9230c52dc90c0f8a30ee65d12"
+    },
+    "outerDelta": {
+      "memberCount": 395,
+      "unchangedMemberCount": 390,
+      "changedMembers": [
+        {
+          "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/package.json",
+          "oldBytes": 572,
+          "oldSha256": "4a4f74990671164f935197a3aa4b0a3c96861d3e9c438fd927da8174bd882fe2",
+          "newBytes": 454,
+          "newSha256": "ed272b49b946987f94ec6f0264c704e45976c6de4d463e73e0b5fe249b3a6111",
+          "role": "ALLOWLISTED_SOURCE_OR_IDENTITY_METADATA_CHANGE"
+        },
+        {
+          "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/build-info.json",
+          "oldBytes": 265,
+          "oldSha256": "bb59b707a568347e9e71c5472b43af3ab3adee0377f49fa2bc7005d0f39196b2",
+          "newBytes": 265,
+          "newSha256": "37257af304e306e25b948bd0d548c132b519f98da6e358522f7ec0b30105efc0",
+          "role": "ALLOWLISTED_SOURCE_OR_IDENTITY_METADATA_CHANGE"
+        },
+        {
+          "relativePath": "Belka Avatar Cam-darwin-arm64/BelkaAvatarCam/SOURCE-CODE.zip",
+          "oldBytes": 3457050,
+          "oldSha256": "504902ad3743b51cb614621dfb32a9b80da99bc0bc9837e65c52810fd04cdbef",
+          "newBytes": 3052318,
+          "newSha256": "cad49a715571c68e62958da0552ca9359cf4a41e9cc3b86fe2c223bb6d216c7e",
+          "role": "ALLOWLISTED_SOURCE_OR_IDENTITY_METADATA_CHANGE"
+        },
+        {
+          "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/REBUILD-PROVENANCE.json",
+          "oldBytes": 2913,
+          "oldSha256": "f9b2a475b8d394add644ee9a0bed836344e00f45e299014f250d2e5ad7f21390",
+          "newBytes": 2072,
+          "newSha256": "c5c9dc0f81bb2385a47434ad4fae0a3973c2bc0f9bbd5122121231f68f122c5a",
+          "role": "ALLOWLISTED_SOURCE_OR_IDENTITY_METADATA_CHANGE"
+        },
+        {
+          "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/BOOTSTRAP-PACKAGE-INPUTS.json",
+          "oldBytes": 2788,
+          "oldSha256": "e302329b0045d8f50870c00973499b49d15edd0548948f108bc00fc446f9fcd5",
+          "newBytes": 2670,
+          "newSha256": "293892d26addbee8d42c41378a9e090cb95df546c97adab4b0d4ce6dfe1f48d6",
+          "role": "ALLOWLISTED_SOURCE_OR_IDENTITY_METADATA_CHANGE"
+        }
+      ],
+      "allOuterMembersCrcAndFullShaRead": true,
+      "memberSetAndModesIdenticalToPrior": true,
+      "unexpectedChanges": []
+    },
+    "sourceGate": {
+      "sourceCommit": "390d058423050bdfa76a3a75bc1d1909550d41ee",
+      "parentCount": 0,
+      "sourceZipBytes": 3052318,
+      "sourceZipSha256": "cad49a715571c68e62958da0552ca9359cf4a41e9cc3b86fe2c223bb6d216c7e",
+      "independentCanonicalGitArchiveBytesMatch": true,
+      "originalSourceBytePins": [
+        {
+          "relativePath": "tools/motion-runtime-artifacts.json",
+          "bytes": 11550,
+          "sha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/installer.py",
+          "bytes": 20825,
+          "sha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+          "bytes": 2553227,
+          "sha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        }
+      ],
+      "archiveCommentMatchesRoot": true,
+      "regularFileCount": 395,
+      "allGitBlobComparisons": "RAW_EXACT",
+      "policy": {
+        "path": "SOURCE-POLICY.json",
+        "bytes": 78617,
+        "sha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7",
+        "fileCount": 393
+      },
+      "centralDirectoryPreflight": {
+        "centralDirectoryRange": [
+          3011340,
+          3052256
+        ],
+        "eocdRange": [
+          3052256,
+          3052318
+        ],
+        "declaredEntries": 439,
+        "declaredExpandedBytes": 10624898,
+        "rangeBase": "logical ZIP container bytes",
+        "ZIP64EOCD": "UNSUPPORTED_AND_REFUSED"
+      },
+      "sourceMemberBindings": {
+        "$listShards": [
+          {
+            "file": "94b-darwin-arm64/part-0005.json",
+            "count": 296,
+            "sha256": "4998459285bfa1668f2bca4e9a196beddf8ca36d543f588eb8216b54f83c36c2"
+          },
+          {
+            "file": "94b-darwin-arm64/part-0006.json",
+            "count": 99,
+            "sha256": "c6e58c78d01e1d1a38a2de78a52389346e7c1041ebdf169c4911eec25a3bf5f7"
+          }
+        ],
+        "length": 395,
+        "sha256OfOriginalList": "dca23714c0b60c46a5a7cd1a533b4ea473b39a946b7114eeaeb1138dda7643c8"
+      },
+      "newOrRawChangedSourceFiles": 332,
+      "priorSourceFilesRemoved": 93
+    },
+    "identityBinding": {
+      "rootMarker": {
+        "schemaVersion": 2,
+        "kind": "SANITIZED_REBUILD",
+        "family": "94b",
+        "label": "rebuild-94b-20261214-r4",
+        "rebuildDate": "2026-12-14",
+        "sourcePolicySha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7"
+      },
+      "buildIdentity": {
+        "schemaVersion": 1,
+        "version": "0.1.0-dev.6",
+        "buildHash": "89bf63e37230",
+        "sourceFingerprint": "89bf63e37230e6abfcf2f5f6d4e40a7207fad681f8b36c23fd4b8dfaffb1a6cd",
+        "sourceRevision": "390d058423050bdfa76a3a75bc1d1909550d41ee",
+        "productionFiles": 132
+      },
+      "provenanceSha256": "c5c9dc0f81bb2385a47434ad4fae0a3973c2bc0f9bbd5122121231f68f122c5a",
+      "sourcePolicySha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7",
+      "metadataSchemasAndSidecarBindings": "EXACT_SCHEMA2_AND_FIXED_SOURCE_ROOT",
+      "sourceRevisionNotices": []
+    },
+    "sourceMaps": [
+      {
+        "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/controller-preload.cjs.map",
+        "sha256": "8eeef509d6d2e71165c505882a8265299bb2d7188425b41555816a4d3d35c39a",
+        "sourceCount": 1,
+        "bindings": [
+          {
+            "sourceIndex": 0,
+            "relativeSourcePath": "apps/desktop/controller-preload.ts",
+            "contentBytes": 2222,
+            "contentSha256": "bcc80b19d53a98aa98b7b3a9a53fced00e818568858d0714042c9a3e333f0858",
+            "referenceSha256": "19178ef19382a439ad5117089046573729bb70673728b68883ab4957ba247968",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              2222
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          }
+        ]
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/main.cjs.map",
+        "sha256": "2face051fc679b83879cbc3424c433987b39e4151aa83184d30f3e10fe8f32a3",
+        "sourceCount": 131,
+        "bindings": {
+          "$listShards": [
+            {
+              "file": "94b-darwin-arm64/part-0007.json",
+              "count": 107,
+              "sha256": "82dc96a1302bb2a8868621e1faaef220d4de8da506ea5b445cca7ba8bc8fdbd1"
+            },
+            {
+              "file": "94b-darwin-arm64/part-0008.json",
+              "count": 24,
+              "sha256": "498bc0f782984ed174df719048b818c9000c7bd427bdf248372399fa59888fd9"
+            }
+          ],
+          "length": 131,
+          "sha256OfOriginalList": "54c5a5d4fca5b56d31964ad97a9f96ca8a6916e7677d63b03c56a93ea59a01c2"
+        }
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/preload.cjs.map",
+        "sha256": "1e9bd9f07dcbd4e99bc559b9f4b3495284f17dd3f167c78c41c4098528da81a3",
+        "sourceCount": 1,
+        "bindings": [
+          {
+            "sourceIndex": 0,
+            "relativeSourcePath": "apps/desktop/preload.ts",
+            "contentBytes": 5831,
+            "contentSha256": "4f7bd48bad619bb56e603eef925b0b61fb8b58f61ea2821c6f10a9ee62d47868",
+            "referenceSha256": "16bf0da1c6213e2264060bf5f87edd7d665b25558c017fb3022a23181947a9d4",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              5831
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          }
+        ]
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/controller.js.map",
+        "sha256": "fc1a674709f71f3eca91d943340ba19331dee5ae883e2a6a6b63f0e293596709",
+        "sourceCount": 3,
+        "bindings": [
+          {
+            "sourceIndex": 0,
+            "relativeSourcePath": "apps/desktop/expression-ui.ts",
+            "contentBytes": 1344,
+            "contentSha256": "e78636ae22c2ba5f2e88f543548b4a60118341e34c2f046efa09c07acfc5ab43",
+            "referenceSha256": "33bc0669947f45f18d5b7d5fbe8f5896a13f5e3ceae1050fa2545ba30b4b5b10",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              1344
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 1,
+            "relativeSourcePath": "packages/avatar-core/src/aim-control.ts",
+            "contentBytes": 3954,
+            "contentSha256": "c7bf6365f70333fdbdc948ed8e883e76bb0df99bd93e1334e52154ac68ce9195",
+            "referenceSha256": "5f5da1d160de039608b1e9f000488939c99cd1892f9c1c7b04685a128670438f",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              3954
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 2,
+            "relativeSourcePath": "apps/desktop/controller.ts",
+            "contentBytes": 12518,
+            "contentSha256": "3c4fb079b031cf1f58a8ccc71b477fe8dd2f0625699ea99bb7917c1577c392c5",
+            "referenceSha256": "ec8093158b42bba601da4d4a45de4a72f0663feb411a790c4e761fe6c09dee42",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              12518
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          }
+        ]
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/renderer/renderer.js.map",
+        "sha256": "156b60f6f5cb3e1d83b26bdabe4a0fb7ca8178c5094867649134533cdb978cf3",
+        "sourceCount": 32,
+        "bindings": [
+          {
+            "sourceIndex": 0,
+            "relativeSourcePath": "apps/desktop/expression-ui.ts",
+            "contentBytes": 1344,
+            "contentSha256": "e78636ae22c2ba5f2e88f543548b4a60118341e34c2f046efa09c07acfc5ab43",
+            "referenceSha256": "33bc0669947f45f18d5b7d5fbe8f5896a13f5e3ceae1050fa2545ba30b4b5b10",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              1344
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 1,
+            "relativeSourcePath": "packages/avatar-core/src/frame-view.ts",
+            "contentBytes": 1133,
+            "contentSha256": "d2f10bfad8d18d71e0e429f06f16431d0907fb8574e5f6df5512a77193059759",
+            "referenceSha256": "a89c64c96b936e984bb296f7f55318601df704380ed93621309b555e84478e79",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              1133
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 2,
+            "relativeSourcePath": "packages/avatar-core/src/scene-view.ts",
+            "contentBytes": 2062,
+            "contentSha256": "a735f171222767df84843fabf747fe8fef987a90278b96b04ab44a1e4503206e",
+            "referenceSha256": "64f275a91615537af1612008f7d20121f908346b4784d2b765eccc1f1477eecc",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              2062
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 3,
+            "relativeSourcePath": "node_modules/fflate/esm/browser.js",
+            "contentBytes": 90922,
+            "contentSha256": "b7ca4450b19559a1d50eb381adcee94b82449674be4cd17789d9beba7e6122a1",
+            "referenceSha256": "b7ca4450b19559a1d50eb381adcee94b82449674be4cd17789d9beba7e6122a1",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              90922
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": {
+              "name": "fflate",
+              "version": "0.8.3",
+              "lockIntegrity": "sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==",
+              "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+            }
+          },
+          {
+            "sourceIndex": 4,
+            "relativeSourcePath": "packages/avatar-core/src/rgba-png.ts",
+            "contentBytes": 12300,
+            "contentSha256": "64ac1ea1c2c106d2eb77394fa4cd94eeaf556ede93ccfe4bcf33851b259d6c31",
+            "referenceSha256": "e5f550824a778f399473bb2bedf568013d1efa9a59302273f7e310b478b93416",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              12300
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 5,
+            "relativeSourcePath": "apps/desktop/body-layer-source.ts",
+            "contentBytes": 7596,
+            "contentSha256": "2923f891957b93387c02523d17132ee77635b9d7254a7c68ce4d13adaf750fb4",
+            "referenceSha256": "350618020892e40719da74c8873fec3a9611dd870f792b31710769e45351bd2e",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              7596
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 6,
+            "relativeSourcePath": "apps/desktop/frame-editor.ts",
+            "contentBytes": 5931,
+            "contentSha256": "4774f9e1c0a64166da64644a0ee6b20c57c400b726285435d6891f6e06a3fc1a",
+            "referenceSha256": "765d3c4a129bdfe9d1bb70ea7c40666e1114b9c44ef2a9d90d9fd9c20fcc24c8",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              5931
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 7,
+            "relativeSourcePath": "packages/avatar-core/src/body-lean.ts",
+            "contentBytes": 13974,
+            "contentSha256": "1bba860599edfdf23abb6c0762d6b14de229eadc71cd2d5fe0ef901d2778441f",
+            "referenceSha256": "de957e22485e9b0d7d603ee7ddf11eb40b79f06a2180ce5e9fa2565f6402865d",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              13974
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 8,
+            "relativeSourcePath": "packages/avatar-core/src/body-layer.ts",
+            "contentBytes": 4977,
+            "contentSha256": "b595b1a90317e12e352755b7b17b1b78dba601888a85210eace0f873bbc39315",
+            "referenceSha256": "7bcd0aef0df4eda636880d010d4d8bbb78b6d54092dd78e05720805e3f09533d",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              4977
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 9,
+            "relativeSourcePath": "packages/avatar-core/src/body-lean-webgl.ts",
+            "contentBytes": 14514,
+            "contentSha256": "cecf135fad9ad90a90027af4062b0f8580abad08e732c3ae599808f7738f0045",
+            "referenceSha256": "39f2e1d2518fc58a653898728cb71059f6230d78e01b2eeefe9a9ae515e85992",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              14514
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 10,
+            "relativeSourcePath": "packages/avatar-core/src/body-layer-webgl.ts",
+            "contentBytes": 13598,
+            "contentSha256": "f8f74abef5b69923c85b91a69860afaf0da95eae86ad86170728fa796a55f2a3",
+            "referenceSha256": "88226a2d9d61ad5777b766efeebd78299cb311b877662d4dce5078b19717d575",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              13598
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 11,
+            "relativeSourcePath": "packages/avatar-core/src/aim-control.ts",
+            "contentBytes": 3954,
+            "contentSha256": "c7bf6365f70333fdbdc948ed8e883e76bb0df99bd93e1334e52154ac68ce9195",
+            "referenceSha256": "5f5da1d160de039608b1e9f000488939c99cd1892f9c1c7b04685a128670438f",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              3954
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 12,
+            "relativeSourcePath": "packages/avatar-core/src/signal-artifacts.ts",
+            "contentBytes": 6203,
+            "contentSha256": "b3bdcdce48e584ae3f0f06b095f9735b1722e2ec36d3dd8161ce43eb4fdaa43d",
+            "referenceSha256": "10aef43f09a50e13ad08f3af32455eb651989757ccba9a8e1132c324f2b4e158",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              6203
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 13,
+            "relativeSourcePath": "apps/desktop/mac-obs-guide.ts",
+            "contentBytes": 3658,
+            "contentSha256": "de519efd4f78e7612c1ffc17d61ecd29981d963e250983b31199304091c7707c",
+            "referenceSha256": "ada3143e6c23c602aa450411a79018f9f2064ddeaab23ee47ac0d5acc3d5104f",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              3658
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 14,
+            "relativeSourcePath": "packages/avatar-core/src/natural-speech.ts",
+            "contentBytes": 3586,
+            "contentSha256": "f10e3f2f6f21fa2ac87e51455f6e4312b0aabc3c1def7a407d784a708c4069b4",
+            "referenceSha256": "969f8ddce864781b1a02571a7e025523e5fa4f1fe0fedfe6f138fdbfe382f75b",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              3586
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 15,
+            "relativeSourcePath": "packages/avatar-core/src/natural-idle.ts",
+            "contentBytes": 4807,
+            "contentSha256": "50e8466c50d42c1b177c6167507870ea760a0bb73cb48f0699900e0917a18d05",
+            "referenceSha256": "e04e86ad03662fe961c05de6b402132e737383433bbcc554beda5651be8ca09a",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              4807
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 16,
+            "relativeSourcePath": "packages/avatar-core/src/motion-clips.ts",
+            "contentBytes": 16556,
+            "contentSha256": "d85ec9c097d1c21e8a90e1ce419b04746fdad39154900f1d6a9d821e633df35c",
+            "referenceSha256": "542cc5af8527b5b19fccd82ce9f24ef1116f815ffb8c8ed221010fda69903103",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              16556
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 17,
+            "relativeSourcePath": "packages/avatar-core/src/clip-player.ts",
+            "contentBytes": 19420,
+            "contentSha256": "516db688ba419181d78d01c8d5ffb2a104985c2d32064c6842f7aeca34e4095a",
+            "referenceSha256": "673f3ddbdf9f1e19b9bd8eeca2e593d8b9d9768e3025472a80115b149d8b7197",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              19420
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 18,
+            "relativeSourcePath": "packages/avatar-core/src/ccd-sensor.ts",
+            "contentBytes": 17495,
+            "contentSha256": "53777526b741c5b3163bf9f06408586b25f9371ffe888c3e17964d8ed27dfba0",
+            "referenceSha256": "ee75aa05c5f686da82d2bf649b4afe4df44a59d987f9fd2c356395a5966f1436",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              17495
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 19,
+            "relativeSourcePath": "node_modules/mesh-avatar/dist/index.js",
+            "contentBytes": 183954,
+            "contentSha256": "c7cd7af3e168ee7077799eb66333bbfced1bf4445f563b7a267206adfefed805",
+            "referenceSha256": "c7cd7af3e168ee7077799eb66333bbfced1bf4445f563b7a267206adfefed805",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              183954
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": {
+              "name": "mesh-avatar",
+              "version": "0.9.0",
+              "lockIntegrity": "sha512-djAzEZ8Ij9/0zF/GdYbvAZ+LQqlCCXLdnn4xHzlKCPFtmqntL4ca9grZ9KzxPZtOmXE6BiWu31wIUkpd+g/4Mg==",
+              "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+            }
+          },
+          {
+            "sourceIndex": 20,
+            "relativeSourcePath": "apps/desktop/progress-eta.ts",
+            "contentBytes": 2559,
+            "contentSha256": "3cf87ee9d3b3cd387578f84ec17fa8f5f5815e97f04f3f1fc3265c77246d05d7",
+            "referenceSha256": "49ce1ded4a136c6e43437e95fa789efe997cc12faf27ab40ce4ebe6bda50447b",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              2559
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 21,
+            "relativeSourcePath": "apps/desktop/build-identity.ts",
+            "contentBytes": 1734,
+            "contentSha256": "bee37bda4173f00b42aa4c0ba9e9d31e38cdace5244a6137353c3aa31d172362",
+            "referenceSha256": "53ac319483dd4fc1feeb79215bd0e6a5cf315b2fbfbe41743e86af14d89d3ec3",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              1734
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 22,
+            "relativeSourcePath": "apps/desktop/camera-guidance.ts",
+            "contentBytes": 826,
+            "contentSha256": "0313cb0c3e0424ea591a91b877ffa9b521a09de1a22e4fae32006fc5fd559700",
+            "referenceSha256": "5afae161eba540b4b148c7fa2896db4911954f26e835c5a9f6df9497258c4a41",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              826
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 23,
+            "relativeSourcePath": "apps/desktop/shortcut-labels.ts",
+            "contentBytes": 6184,
+            "contentSha256": "a97d278d7aa096a939547db4d61b8817f600de732e4bb42ece174f9946d8f94d",
+            "referenceSha256": "69cdb0ae36afe2080c330ae391f8d7fdf19e376f2037ced20174372b2c036cbc",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              6184
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 24,
+            "relativeSourcePath": "node_modules/@mediapipe/tasks-vision/vision_bundle.mjs",
+            "contentBytes": 137735,
+            "contentSha256": "40f4123dfcd75cfa58add046919cc6f52fde66f009ff582997c09ba54c6ba27c",
+            "referenceSha256": "40f4123dfcd75cfa58add046919cc6f52fde66f009ff582997c09ba54c6ba27c",
+            "comparison": "RAW_EXACT",
+            "range": [
+              0,
+              137735
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": {
+              "name": "@mediapipe/tasks-vision",
+              "version": "0.10.21",
+              "lockIntegrity": "sha512-TuhKH+credq4zLksGbYrnvJ1aLIWMc5r0UHwzxzql4BHECJwIAoBR61ZrqwGOW6ZmSBIzU1t4VtKj8hbxFaKeA==",
+              "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+            }
+          },
+          {
+            "sourceIndex": 25,
+            "relativeSourcePath": "packages/avatar-core/src/source-photo-error.ts",
+            "contentBytes": 671,
+            "contentSha256": "2054021fbab5a9231e897fd1ac73a142ec096799f411bb3d9a493050505eded0",
+            "referenceSha256": "274d8f4909fc1accdfa05acc3807e7191bf6cdad4a4f32b149462001398be5f1",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              671
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 26,
+            "relativeSourcePath": "packages/avatar-core/src/source-expression.ts",
+            "contentBytes": 3231,
+            "contentSha256": "f50d6edd08245dd11da0e53176542c1baa4f6ceaf473c1a3f54b3fe41b869df1",
+            "referenceSha256": "cfaa12cf7960d34d628fbb258f43f4446c690de413ff7684afed519b43cd8689",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              3231
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 27,
+            "relativeSourcePath": "packages/avatar-core/src/source-framing.ts",
+            "contentBytes": 4318,
+            "contentSha256": "7460ea66457b03d68e95c063b8fbcad961c6af262e5a3d9b17024cd76af57672",
+            "referenceSha256": "e75e960adaa547b088e8e32640e8e0aa6f4cabb12cdbfb914669289903d6ddca",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              4318
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 28,
+            "relativeSourcePath": "packages/avatar-core/src/photo-preparation.ts",
+            "contentBytes": 33973,
+            "contentSha256": "74b5f6624a9e1bbb458729044e5e43d9539a36569796fec8bea79fc84afd1807",
+            "referenceSha256": "0bbd5380f3872a2bcfa7653adc4f4961f47c9f3eefe3650968bb552ea4e09a78",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              33973
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 29,
+            "relativeSourcePath": "packages/avatar-core/src/motion-controller.ts",
+            "contentBytes": 3443,
+            "contentSha256": "0beb21417c2a7b1bbb518c64595914f077c727eb72a7944318ddf02ede39136b",
+            "referenceSha256": "a22232d0c18235f95af5b0899bbe5fe2ef52a546e37a82f873e14cd5eb6e62cc",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              3443
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 30,
+            "relativeSourcePath": "apps/desktop/shared.ts",
+            "contentBytes": 16488,
+            "contentSha256": "23d0c8247635eabecb393624489f6fc68e01f6b48a7be33d35a6d1b19eaf8ce0",
+            "referenceSha256": "1d65b2852ffb1c5eb7deb69ebd1fee95e5cf2241c185935945d9c769a07d757b",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              16488
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          },
+          {
+            "sourceIndex": 31,
+            "relativeSourcePath": "apps/desktop/renderer.ts",
+            "contentBytes": 135973,
+            "contentSha256": "ea065d1e6ff8677f5c5b5736c4f88a1beab6e83b7c200a0ab0b9c8f933b585dc",
+            "referenceSha256": "2bd7a01cd4368179b6665ae3247309b9d48901df90e9483d33fd950c5439ae82",
+            "comparison": "CRLF_LF_ONLY",
+            "range": [
+              0,
+              135973
+            ],
+            "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+            "dependency": null
+          }
+        ]
+      }
+    ],
+    "sourceContentCount": 168,
+    "correspondingSourceTars": [
+      {
+        "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/pyvirtualcam-dbac4732-source-no-demo-media.tar.gz",
+        "compressedSha256": "bd90a9ef5b81a2b83c50d1f12403a04d5169fffb219f42e6d86a298e98fb055f",
+        "rawTarBytes": 471040,
+        "rawTarSha256": "b619d002b4c1604c228322fbf791857087800f6b8bdb4a7bf7ea9489d2722405",
+        "oldCorrespondingSourceBindingInheritedByExactCompressedSha": true,
+        "fullKnownReferenceRawTarScan": true
+      },
+      {
+        "relativePath": "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/sources/libyuv-19bbedfd-source-no-test-media.tar.gz",
+        "compressedSha256": "fa08fc0f21303a7c7f6e1fdf1b070947f8d3450c55c6c0cbfb173a0de905d155",
+        "rawTarBytes": 5027840,
+        "rawTarSha256": "234d5c75c3f71d68cd7459329fdae64e02f81221c88379afc192a8f29a660c7d",
+        "oldCorrespondingSourceBindingInheritedByExactCompressedSha": true,
+        "fullKnownReferenceRawTarScan": true
+      }
+    ],
+    "riskBoundary": {
+      "inheritedPatternFindingCountByIdenticalExpandedBytes": 224,
+      "inheritedPatternTierCounts": {
+        "EMAIL_OR_SYNTAX_REVIEW_REQUIRED": 76,
+        "PATH_REVIEW_REQUIRED": 14,
+        "ATTRIBUTION_OR_CONTACT_REVIEW_REQUIRED": 134
+      },
+      "newOrChangedContentPatternFindings": [
+        {
+          "relativePath": "SOURCE-CODE.zip!native/macos/plists/Extension-Info.plist.in",
+          "originalPathSha256": "6b15474d6ce19dd3e3044ce833bb998ab5191f334fe0da511a882a5ac1695f32",
+          "rangeBase": "new or raw-changed SOURCE file bytes",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 931,
+          "matchBytes": 35,
+          "matchSha256": "3191d340f15b71f48da09bd5bb3480a824e6f0fe55a29ab815faf1552562d125",
+          "contextByteOffset": 867,
+          "contextBytes": 145,
+          "maskedContext": "[CONTENT WITHHELD; SHA256 ONLY]",
+          "contextSha256": "fbd82af1f6f3871ab3abbcb7f74c7b76aa454e3c16b88f5d350b351cd89bcaf8",
+          "tier": "EMAIL_OR_SYNTAX_REVIEW_REQUIRED",
+          "reviewRequired": true,
+          "rawValueEmitted": false
+        },
+        {
+          "relativePath": "SOURCE-CODE.zip!native/macos/plists/Extension.entitlements.plist.in",
+          "originalPathSha256": "f19ebe8830d7d7b5ff539e77e5ac6fdfc39744b4e69cf43d60e4a489f21cfaed",
+          "rangeBase": "new or raw-changed SOURCE file bytes",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 287,
+          "matchBytes": 24,
+          "matchSha256": "490451c0c21e6cdff084a489277d6cfeb4343f756bd09cfe4c9e83987d562f3e",
+          "contextByteOffset": 223,
+          "contextBytes": 126,
+          "maskedContext": "[CONTENT WITHHELD; SHA256 ONLY]",
+          "contextSha256": "c9a138ce1de3dec006c0b952af775688ef71d118dd20563a4382d49d374b0e89",
+          "tier": "EMAIL_OR_SYNTAX_REVIEW_REQUIRED",
+          "reviewRequired": true,
+          "rawValueEmitted": false
+        },
+        {
+          "relativePath": "SOURCE-CODE.zip!native/macos/plists/Host.entitlements.plist.in",
+          "originalPathSha256": "e61010d57983f5d653f349c235b9be162a2c0c8d6cc7d075180b0776501d1650",
+          "rangeBase": "new or raw-changed SOURCE file bytes",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 224,
+          "matchBytes": 24,
+          "matchSha256": "490451c0c21e6cdff084a489277d6cfeb4343f756bd09cfe4c9e83987d562f3e",
+          "contextByteOffset": 160,
+          "contextBytes": 152,
+          "maskedContext": "[CONTENT WITHHELD; SHA256 ONLY]",
+          "contextSha256": "3042cbd8d47cecbca6abd35c0fa15248b6a1ec828a8ef42096546185a3705c85",
+          "tier": "EMAIL_OR_SYNTAX_REVIEW_REQUIRED",
+          "reviewRequired": true,
+          "rawValueEmitted": false
+        },
+        {
+          "relativePath": "SOURCE-CODE.zip!native/macos/plists/Host.entitlements.plist.in",
+          "originalPathSha256": "e61010d57983f5d653f349c235b9be162a2c0c8d6cc7d075180b0776501d1650",
+          "rangeBase": "new or raw-changed SOURCE file bytes",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 468,
+          "matchBytes": 24,
+          "matchSha256": "490451c0c21e6cdff084a489277d6cfeb4343f756bd09cfe4c9e83987d562f3e",
+          "contextByteOffset": 404,
+          "contextBytes": 152,
+          "maskedContext": "[CONTENT WITHHELD; SHA256 ONLY]",
+          "contextSha256": "0e3884fd07355b3e93dc4c7a7112ab810ada085b99fa90110ceaa0d437217eee",
+          "tier": "EMAIL_OR_SYNTAX_REVIEW_REQUIRED",
+          "reviewRequired": true,
+          "rawValueEmitted": false
+        },
+        {
+          "relativePath": "SOURCE-CODE.zip!native/macos/plists/Producer.entitlements.plist.in",
+          "originalPathSha256": "4c39fee30ecc6b6647d81f1f72baca381ef6378f03661a391b54369b6eaac3e8",
+          "rangeBase": "new or raw-changed SOURCE file bytes",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 236,
+          "matchBytes": 24,
+          "matchSha256": "490451c0c21e6cdff084a489277d6cfeb4343f756bd09cfe4c9e83987d562f3e",
+          "contextByteOffset": 172,
+          "contextBytes": 126,
+          "maskedContext": "[CONTENT WITHHELD; SHA256 ONLY]",
+          "contextSha256": "c9a138ce1de3dec006c0b952af775688ef71d118dd20563a4382d49d374b0e89",
+          "tier": "EMAIL_OR_SYNTAX_REVIEW_REQUIRED",
+          "reviewRequired": true,
+          "rawValueEmitted": false
+        },
+        {
+          "relativePath": "SOURCE-CODE.zip!native/windows/bootstrap-installer/SelfTest.cs",
+          "originalPathSha256": "319b0d481aa7c58414b34ea601298b63c3a45bca73dd5734fe6f459540ce3fad",
+          "rangeBase": "new or raw-changed SOURCE file bytes",
+          "rule": "personal-home-path-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 14658,
+          "matchBytes": 11,
+          "matchSha256": "309e5fa0afe8051d225a3d1a6dafe7b2d65d23b6d224cc39077ce5090efdfecd",
+          "contextByteOffset": 14594,
+          "contextBytes": 139,
+          "maskedContext": "[CONTENT WITHHELD; SHA256 ONLY]",
+          "contextSha256": "c6493a933de0cddddd22a8694ab3ac022f4a480ec5d537c91c88e7760198fcc9",
+          "tier": "PATH_REVIEW_REQUIRED",
+          "reviewRequired": true,
+          "rawValueEmitted": false
+        },
+        {
+          "relativePath": "SOURCE-CODE.zip!packages/avatar-core/test/acceleration.test.ts",
+          "originalPathSha256": "1de5dc8820ef781b4758760c9ea30a2ec50d29226231b6f04f85ac491513381f",
+          "rangeBase": "new or raw-changed SOURCE file bytes",
+          "rule": "personal-home-path-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 4004,
+          "matchBytes": 34,
+          "matchSha256": "504a0801759b1711152326bfd4a440aefabab3de44b60e9c39ad65fdf4e22176",
+          "contextByteOffset": 3940,
+          "contextBytes": 162,
+          "maskedContext": "[CONTENT WITHHELD; SHA256 ONLY]",
+          "contextSha256": "f7a235058a670f65c882f2ce5e0394eaa8d9533049caae26c5d89edbb5bb18b7",
+          "tier": "PATH_REVIEW_REQUIRED",
+          "reviewRequired": true,
+          "rawValueEmitted": false
+        },
+        {
+          "relativePath": "SOURCE-CODE.zip!packages/avatar-core/test/mac-obs-setup.test.ts",
+          "originalPathSha256": "6db6d3e16cd179abef41b110bd39c4ba38557b3317e3a605d9528eafc5ee6824",
+          "rangeBase": "new or raw-changed SOURCE file bytes",
+          "rule": "personal-home-path-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 13643,
+          "matchBytes": 14,
+          "matchSha256": "e37ccd978a9a169832a4ccd536ed1e46be57b6d3d274b6029746526bc9480622",
+          "contextByteOffset": 13579,
+          "contextBytes": 142,
+          "maskedContext": "[CONTENT WITHHELD; SHA256 ONLY]",
+          "contextSha256": "56176f3d395e8c3dbf09cf66b75730035c7ea9147ab39fc17b51e65bdfdc968e",
+          "tier": "PATH_REVIEW_REQUIRED",
+          "reviewRequired": true,
+          "rawValueEmitted": false
+        },
+        {
+          "relativePath": "SOURCE-CODE.zip!packages/avatar-core/test/mac-obs-setup.test.ts",
+          "originalPathSha256": "6db6d3e16cd179abef41b110bd39c4ba38557b3317e3a605d9528eafc5ee6824",
+          "rangeBase": "new or raw-changed SOURCE file bytes",
+          "rule": "personal-home-path-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 13964,
+          "matchBytes": 14,
+          "matchSha256": "e37ccd978a9a169832a4ccd536ed1e46be57b6d3d274b6029746526bc9480622",
+          "contextByteOffset": 13900,
+          "contextBytes": 142,
+          "maskedContext": "[CONTENT WITHHELD; SHA256 ONLY]",
+          "contextSha256": "23b6cecb1b7087ab0e79e3c2959d468c31206c15e68ba86ba2d3c1b40637a5db",
+          "tier": "PATH_REVIEW_REQUIRED",
+          "reviewRequired": true,
+          "rawValueEmitted": false
+        },
+        {
+          "relativePath": "SOURCE-CODE.zip!packages/avatar-core/test/mac-obs-setup.test.ts",
+          "originalPathSha256": "6db6d3e16cd179abef41b110bd39c4ba38557b3317e3a605d9528eafc5ee6824",
+          "rangeBase": "new or raw-changed SOURCE file bytes",
+          "rule": "personal-home-path-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 14466,
+          "matchBytes": 14,
+          "matchSha256": "e37ccd978a9a169832a4ccd536ed1e46be57b6d3d274b6029746526bc9480622",
+          "contextByteOffset": 14402,
+          "contextBytes": 142,
+          "maskedContext": "[CONTENT WITHHELD; SHA256 ONLY]",
+          "contextSha256": "5e36cdbb8dce6b26dc19f76cbefb2046f85d15f0d85d74893874fe57cc4aac6c",
+          "tier": "PATH_REVIEW_REQUIRED",
+          "reviewRequired": true,
+          "rawValueEmitted": false
+        },
+        {
+          "relativePath": "SOURCE-CODE.zip!packages/avatar-core/test/mac-obs-setup.test.ts",
+          "originalPathSha256": "6db6d3e16cd179abef41b110bd39c4ba38557b3317e3a605d9528eafc5ee6824",
+          "rangeBase": "new or raw-changed SOURCE file bytes",
+          "rule": "personal-home-path-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 14606,
+          "matchBytes": 35,
+          "matchSha256": "1f101f44b96149f563b60a40b9e960c33988701248fcddaa5c856c6e59c31765",
+          "contextByteOffset": 14542,
+          "contextBytes": 163,
+          "maskedContext": "[CONTENT WITHHELD; SHA256 ONLY]",
+          "contextSha256": "f39ade3e855c6978bae021ad9c9155da909ca483d10d9177d49e84824a507d86",
+          "tier": "PATH_REVIEW_REQUIRED",
+          "reviewRequired": true,
+          "rawValueEmitted": false
+        },
+        {
+          "relativePath": "SOURCE-CODE.zip!packages/avatar-core/test/mac-obs-setup.test.ts",
+          "originalPathSha256": "6db6d3e16cd179abef41b110bd39c4ba38557b3317e3a605d9528eafc5ee6824",
+          "rangeBase": "new or raw-changed SOURCE file bytes",
+          "rule": "personal-home-path-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 14711,
+          "matchBytes": 14,
+          "matchSha256": "e37ccd978a9a169832a4ccd536ed1e46be57b6d3d274b6029746526bc9480622",
+          "contextByteOffset": 14647,
+          "contextBytes": 142,
+          "maskedContext": "[CONTENT WITHHELD; SHA256 ONLY]",
+          "contextSha256": "9d41e9e268ef2cf4e89fb5c744e28bb0145a833ff4ad3c8898e33fb77d20950a",
+          "tier": "PATH_REVIEW_REQUIRED",
+          "reviewRequired": true,
+          "rawValueEmitted": false
+        },
+        {
+          "relativePath": "SOURCE-CODE.zip!packages/avatar-core/test/mac-obs-setup.test.ts",
+          "originalPathSha256": "6db6d3e16cd179abef41b110bd39c4ba38557b3317e3a605d9528eafc5ee6824",
+          "rangeBase": "new or raw-changed SOURCE file bytes",
+          "rule": "personal-home-path-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 14805,
+          "matchBytes": 35,
+          "matchSha256": "1f101f44b96149f563b60a40b9e960c33988701248fcddaa5c856c6e59c31765",
+          "contextByteOffset": 14741,
+          "contextBytes": 163,
+          "maskedContext": "[CONTENT WITHHELD; SHA256 ONLY]",
+          "contextSha256": "e5e3ff6ad9f5850688181d009e8da2e4d4ec3ac24fe3cf78de7be1fe2b3a7365",
+          "tier": "PATH_REVIEW_REQUIRED",
+          "reviewRequired": true,
+          "rawValueEmitted": false
+        },
+        {
+          "relativePath": "SOURCE-CODE.zip!packages/avatar-core/test/motion-diagnostics.test.ts",
+          "originalPathSha256": "f83770fb734b9e3ccf7f6504872748aa39478195df543b8b35e3ffe59dffb173",
+          "rangeBase": "new or raw-changed SOURCE file bytes",
+          "rule": "personal-home-path-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 2903,
+          "matchBytes": 29,
+          "matchSha256": "13ef7dd0bceadbe3a11a0d247ee0b25e9c195855f1ff99a36e3655c6a6eb964e",
+          "contextByteOffset": 2839,
+          "contextBytes": 157,
+          "maskedContext": "[CONTENT WITHHELD; SHA256 ONLY]",
+          "contextSha256": "d92e8f404fdfc46d10aea4d75b6010619c6059f4d24a36a29630d861767b6c53",
+          "tier": "PATH_REVIEW_REQUIRED",
+          "reviewRequired": true,
+          "rawValueEmitted": false
+        },
+        {
+          "relativePath": "SOURCE-CODE.zip!tools/test_clean_source_helper.py",
+          "originalPathSha256": "8c764eb798d161d16b98c247c2865f05e36fb355be736f8511087c7dd725643f",
+          "rangeBase": "new or raw-changed SOURCE file bytes",
+          "rule": "email-like",
+          "encoding": "byte-ascii-or-utf8",
+          "byteOffset": 1115,
+          "matchBytes": 23,
+          "matchSha256": "cc6d96611cffa9f02c3626f0b9ee897dc171e2d540a5cae349d4ec316104997b",
+          "contextByteOffset": 1051,
+          "contextBytes": 151,
+          "maskedContext": "[CONTENT WITHHELD; SHA256 ONLY]",
+          "contextSha256": "71dbd3840c4d3b26e9724901d1c9b505a68f4d55d89b75e2071f76b16615768a",
+          "tier": "RESERVED_EXAMPLE_DOMAIN",
+          "reviewRequired": false,
+          "rawValueEmitted": false
+        }
+      ],
+      "newOrChangedContentPatternCount": 15,
+      "unchangedOpaqueObjectCount": 253,
+      "opaqueSemanticInterpretation": "UNKNOWN_NOT_CLEARED_BY_IDENTICAL_SHA",
+      "priorWholeContainerOffsetsNotReused": true,
+      "priorB1Limitations": [
+        "External supervisor still has no safe access channel to the complete candidate byte streams; local execution cannot remove INDEPENDENT_BYTES_ACCESS_BLOCKED.",
+        "Opaque PE/Mach-O/WASM/model/PDF/image bytes are hashed and scanned, not completely decoded for all possible secrets or personal images.",
+        "No legal opinion, no target OS installation/upgrade, signing, Gatekeeper, Webex, camera, microphone, runtime/model inference or product acceptance.",
+        "Source maps are bound to embedded Git source or explicitly supplied dependency file bytes/version; no remote npm archive download or full upstream rebuild.",
+        "Logical expanded/nested ranges do not establish a direct physical mapping through ZIP/gzip/JSON escaping."
+      ],
+      "freshFullGenericPatternAuditOfUnchangedRuntime": false
+    },
+    "technicalGateStatus": "PASS_FIXED_SOURCE_DELTA_AND_KNOWN_REFERENCE_GATES",
+    "knownReferenceScan": {
+      "count": 0,
+      "hits": [],
+      "scannedBytesByRangeBase": {
+        "candidate complete physical bytes": 157821006,
+        "sidecar complete physical bytes": 116729,
+        "decoded JSON key UTF8 bytes": 551099,
+        "decoded JSON string UTF8 bytes": 7914017,
+        "expanded outer member bytes:filename-utf8": 51820,
+        "expanded outer member bytes": 327121142,
+        "logical SOURCE ZIP bytes after outer decompression": 3052318,
+        "expanded clean SOURCE member bytes:filename-utf8": 16771,
+        "expanded clean SOURCE member bytes": 10624898,
+        "decoded sourcesContent UTF8 logical bytes": 1887917,
+        "ungzipped logical TAR bytes including headers/PAX/padding": 5498880
+      },
+      "rawValuesEmitted": false
+    },
+    "exitCode": 3,
+    "finishedUtc": "2026-12-13T17:19:09.668009+00:00",
+    "seconds": 136.703
+  }
+}

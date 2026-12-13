@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "kind": "ACTUAL_NEW_CLEAN_CANDIDATE_LOCAL_BUILD_EXECUTION",
+  "family": "94b",
+  "task": "compile",
+  "sourceRevision": "390d058423050bdfa76a3a75bc1d1909550d41ee",
+  "label": "rebuild-94b-20261214-r4",
+  "startedUtc": "2026-12-13T16:51:39.420102+00:00",
+  "finishedUtc": "2026-12-13T16:51:43.338607+00:00",
+  "actualExitCode": 0,
+  "steps": [
+    {
+      "commandAlias": [
+        "node24-background",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "startedUtc": "2026-12-13T16:51:39.421098+00:00",
+      "finishedUtc": "2026-12-13T16:51:40.759630+00:00",
+      "actualExitCode": 0
+    },
+    {
+      "commandAlias": [
+        "node24-background",
+        "tools/build.mjs"
+      ],
+      "startedUtc": "2026-12-13T16:51:40.759630+00:00",
+      "finishedUtc": "2026-12-13T16:51:42.313118+00:00",
+      "actualExitCode": 0
+    }
+  ],
+  "nodeVersion": "v24.23.0",
+  "nodeModeOnly": true,
+  "runtimeExeSha256": "31ad458e4d8d04164652574f4cbf9cf05e3e661975110e58585bbdcd1b035f32",
+  "stdout": {
+    "file": "clean-94b-compile-v2.stdout.local.log",
+    "bytes": 110,
+    "sha256": "b092ba42e54ae9b43a18dcda7a470710b28c2d44763284b236a98bd20e8d0002"
+  },
+  "stderr": {
+    "file": "clean-94b-compile-v2.stderr.local.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "rawLogs": "LOCAL_ONLY_NOT_PUBLISHED",
+  "outputs": [
+    {
+      "file": "build-info.json",
+      "bytes": 265,
+      "sha256": "37257af304e306e25b948bd0d548c132b519f98da6e358522f7ec0b30105efc0"
+    }
+  ],
+  "binding": {
+    "buildIdentity": {
+      "schemaVersion": 1,
+      "version": "0.1.0-dev.6",
+      "buildHash": "89bf63e37230",
+      "sourceFingerprint": "89bf63e37230e6abfcf2f5f6d4e40a7207fad681f8b36c23fd4b8dfaffb1a6cd",
+      "sourceRevision": "390d058423050bdfa76a3a75bc1d1909550d41ee",
+      "productionFiles": 132
+    },
+    "distFiles": 28,
+    "onlyDistChange": "build-info.json",
+    "otherCompiledRuntimeAndMapsExact": true
+  },
+  "foreground": false,
+  "productEntryPointExecuted": false,
+  "cameraOrMicrophone": false,
+  "remoteRequests": "FAIL_CLOSED",
+  "binaryPublication": "NOT_PUBLISHED",
+  "supervisorBytes": "SUPERVISOR_BYTES_UNVERIFIED"
+}

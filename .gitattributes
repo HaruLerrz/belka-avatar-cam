@@ -45,3 +45,11 @@ tools/verify_release_candidate_readonly.md text eol=lf
 docs/verification-b1-b2-20261213.md text eol=lf
 docs/release-privacy-warning-proposed-prefix.md text eol=lf
 .gitattributes text eol=lf
+
+# Clean-delivery evidence binds exact redacted bytes; no raw logs or packages.
+docs/evidence/clean-delivery-20261214/** -text
+docs/verification-clean-delivery-20261214.md text eol=lf
+tools/verify_clean_candidate_delta.py text eol=lf
+tools/test_clean_candidate_delta.py text eol=lf
+tools/verify_clean_candidate_delta.md text eol=lf
+tools/clean_delta_record_shards.py text eol=lf

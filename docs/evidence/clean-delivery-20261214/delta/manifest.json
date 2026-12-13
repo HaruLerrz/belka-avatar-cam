@@ -1,0 +1,681 @@
+{
+  "schemaVersion": 1,
+  "kind": "COMPLETE_REDACTED_CLEAN_DELTA_RECORDS",
+  "status": {
+    "local": "LOCAL_VERIFIED_WITH_SCOPED_LIMITS",
+    "supervisorBytes": "SUPERVISOR_BYTES_UNVERIFIED",
+    "historyExposure": "HISTORY_EXPOSURE_OPEN",
+    "publication": "NOT_PUBLISHED",
+    "overallPrivacy": "NOT_A_COMPLETE_PRIVACY_PASS"
+  },
+  "verifierSourceSha256": "9446f2e0c574e796b4c3ff22a2902b97adb43d0bdd3837667c359c1a87bc809d",
+  "rows": [
+    {
+      "family": "28a",
+      "target": "darwin-arm64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-macOS-Apple-arm64-candidate.zip",
+        "bytes": 157821008,
+        "sha256": "2cb6dece09339eb9d77e696e4e86dea2a0ec2645d43553286301e643fc989656",
+        "crc32": "43926989",
+        "format": {
+          "format": "ZIP",
+          "magicRange": [
+            0,
+            4
+          ],
+          "opaqueSemanticInterpretation": "UNDETERMINED"
+        }
+      },
+      "sourceCommit": "538e6ccb566bd14415f6f7f5badf49bab6d0a116",
+      "sourcePolicySha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7",
+      "originalThreeBytePins": [
+        {
+          "relativePath": "tools/motion-runtime-artifacts.json",
+          "bytes": 11550,
+          "sha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/installer.py",
+          "bytes": 20825,
+          "sha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+          "bytes": 2553227,
+          "sha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        }
+      ],
+      "knownReferenceCount": 0,
+      "actualVerifierExitCode": 3,
+      "outerUnchangedMembers": 390,
+      "outerChangedMembers": 5,
+      "unchangedOpaqueObjects": 253,
+      "summary": {
+        "file": "28a-darwin-arm64/summary.json",
+        "bytes": 56653,
+        "sha256": "00df477e6a7407e6766b16af70c8f580659d474dfac9a75b0077f8a4110b43ad"
+      },
+      "rawReportSha256": "ba8701fb2d978b99439c468acbca5d655c723076a98d37822db120eb86013a20",
+      "rawReportBytes": 673222
+    },
+    {
+      "family": "28a",
+      "target": "darwin-x64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-macOS-Intel-x64-candidate.zip",
+        "bytes": 162276653,
+        "sha256": "79f06565d719e56a2ab0afaf28b41bb720a3d0c2cbbb811f4398de3145bda4da",
+        "crc32": "a05e1eab",
+        "format": {
+          "format": "ZIP",
+          "magicRange": [
+            0,
+            4
+          ],
+          "opaqueSemanticInterpretation": "UNDETERMINED"
+        }
+      },
+      "sourceCommit": "538e6ccb566bd14415f6f7f5badf49bab6d0a116",
+      "sourcePolicySha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7",
+      "originalThreeBytePins": [
+        {
+          "relativePath": "tools/motion-runtime-artifacts.json",
+          "bytes": 11550,
+          "sha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/installer.py",
+          "bytes": 20825,
+          "sha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+          "bytes": 2553227,
+          "sha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        }
+      ],
+      "knownReferenceCount": 0,
+      "actualVerifierExitCode": 3,
+      "outerUnchangedMembers": 390,
+      "outerChangedMembers": 5,
+      "unchangedOpaqueObjects": 253,
+      "summary": {
+        "file": "28a-darwin-x64/summary.json",
+        "bytes": 56589,
+        "sha256": "d569751b21b362961e4522c06341e638ddfb3f82f71089db7cf70a34a17d895a"
+      },
+      "rawReportSha256": "de1770fe829be7d18962a45bdaab340a21a976e8ba189d810feedadb08457c13",
+      "rawReportBytes": 673070
+    },
+    {
+      "family": "28a",
+      "target": "win32-x64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-win32-x64-Setup.exe",
+        "bytes": 198288232,
+        "sha256": "3c19152a079b8c418d159acff4ada6cc813392586545ccb7b423bd1545bf1250",
+        "crc32": "10a50209",
+        "format": {
+          "format": "PE",
+          "machine": "0x8664",
+          "headerOffset": 128,
+          "headerRange": [
+            128,
+            152
+          ],
+          "opaqueSemanticInterpretation": "UNDETERMINED"
+        }
+      },
+      "sourceCommit": "538e6ccb566bd14415f6f7f5badf49bab6d0a116",
+      "sourcePolicySha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7",
+      "originalThreeBytePins": [
+        {
+          "relativePath": "tools/motion-runtime-artifacts.json",
+          "bytes": 11550,
+          "sha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/installer.py",
+          "bytes": 20825,
+          "sha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+          "bytes": 2553227,
+          "sha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        }
+      ],
+      "knownReferenceCount": 0,
+      "actualVerifierExitCode": 3,
+      "outerUnchangedMembers": 332,
+      "outerChangedMembers": 6,
+      "unchangedOpaqueObjects": 91,
+      "summary": {
+        "file": "28a-win32-x64/summary.json",
+        "bytes": 56490,
+        "sha256": "377cb90fc6205acd72753774909d4f5e1d00e1f333bd002befb7d9c8ddd31c8c"
+      },
+      "rawReportSha256": "f5b345fde35829b023cf54945e8c83fcb11400415a0440d5e88f6c198b939b94",
+      "rawReportBytes": 600380
+    },
+    {
+      "family": "94b",
+      "target": "darwin-arm64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261214-r4-89bf63e37230-macOS-Apple-arm64-candidate.zip",
+        "bytes": 157821006,
+        "sha256": "9d82e2fbe7a05300927047078cbf73df6d045b69b969b38b435e5b395b38c46c",
+        "crc32": "782a94fd",
+        "format": {
+          "format": "ZIP",
+          "magicRange": [
+            0,
+            4
+          ],
+          "opaqueSemanticInterpretation": "UNDETERMINED"
+        }
+      },
+      "sourceCommit": "390d058423050bdfa76a3a75bc1d1909550d41ee",
+      "sourcePolicySha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7",
+      "originalThreeBytePins": [
+        {
+          "relativePath": "tools/motion-runtime-artifacts.json",
+          "bytes": 11550,
+          "sha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/installer.py",
+          "bytes": 20825,
+          "sha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+          "bytes": 2553227,
+          "sha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        }
+      ],
+      "knownReferenceCount": 0,
+      "actualVerifierExitCode": 3,
+      "outerUnchangedMembers": 390,
+      "outerChangedMembers": 5,
+      "unchangedOpaqueObjects": 253,
+      "summary": {
+        "file": "94b-darwin-arm64/summary.json",
+        "bytes": 56653,
+        "sha256": "802852cc638323665f1e1c3013f116a9d845a59a745fa5837114d08e9e37ea7a"
+      },
+      "rawReportSha256": "cd9e1280593a7e0df7a255be33987a1022ae2053acf7366d749f8652f74e3fa1",
+      "rawReportBytes": 673222
+    },
+    {
+      "family": "94b",
+      "target": "darwin-x64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261214-r4-89bf63e37230-macOS-Intel-x64-candidate.zip",
+        "bytes": 162276649,
+        "sha256": "141b6c893b2250a1b1000755500c7e98e05db3cc45f538cd30950e8d2b136f53",
+        "crc32": "911c298c",
+        "format": {
+          "format": "ZIP",
+          "magicRange": [
+            0,
+            4
+          ],
+          "opaqueSemanticInterpretation": "UNDETERMINED"
+        }
+      },
+      "sourceCommit": "390d058423050bdfa76a3a75bc1d1909550d41ee",
+      "sourcePolicySha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7",
+      "originalThreeBytePins": [
+        {
+          "relativePath": "tools/motion-runtime-artifacts.json",
+          "bytes": 11550,
+          "sha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/installer.py",
+          "bytes": 20825,
+          "sha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+          "bytes": 2553227,
+          "sha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        }
+      ],
+      "knownReferenceCount": 0,
+      "actualVerifierExitCode": 3,
+      "outerUnchangedMembers": 390,
+      "outerChangedMembers": 5,
+      "unchangedOpaqueObjects": 253,
+      "summary": {
+        "file": "94b-darwin-x64/summary.json",
+        "bytes": 56589,
+        "sha256": "1b0f20cab9193568a7e9459fde72bd4fe2875a48f338d0e0eae904acfbdd5e48"
+      },
+      "rawReportSha256": "0af396d92f63355bc17746d46c5521a3bfd57d0e8991ba069b5048ade1584fa0",
+      "rawReportBytes": 673070
+    },
+    {
+      "family": "94b",
+      "target": "win32-x64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261214-r4-89bf63e37230-win32-x64-Setup.exe",
+        "bytes": 198288230,
+        "sha256": "d8ad6bb4f47a7e1a8ea508bb888d5543e39002a1e0c47d57ee87c2c7fb658488",
+        "crc32": "b75b122c",
+        "format": {
+          "format": "PE",
+          "machine": "0x8664",
+          "headerOffset": 128,
+          "headerRange": [
+            128,
+            152
+          ],
+          "opaqueSemanticInterpretation": "UNDETERMINED"
+        }
+      },
+      "sourceCommit": "390d058423050bdfa76a3a75bc1d1909550d41ee",
+      "sourcePolicySha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7",
+      "originalThreeBytePins": [
+        {
+          "relativePath": "tools/motion-runtime-artifacts.json",
+          "bytes": 11550,
+          "sha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/installer.py",
+          "bytes": 20825,
+          "sha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+          "bytes": 2553227,
+          "sha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        }
+      ],
+      "knownReferenceCount": 0,
+      "actualVerifierExitCode": 3,
+      "outerUnchangedMembers": 332,
+      "outerChangedMembers": 6,
+      "unchangedOpaqueObjects": 91,
+      "summary": {
+        "file": "94b-win32-x64/summary.json",
+        "bytes": 56490,
+        "sha256": "d1560058d7e738f7616be02b28b5eb3f5a80dfdee511d2febd31fb1684859a92"
+      },
+      "rawReportSha256": "fd0cce36c30a5f9c192d8314fadbdb5a27f3ae4e79ee6e7d06cd9fa8d08a7ec9",
+      "rawReportBytes": 600380
+    }
+  ],
+  "files": [
+    {
+      "file": "28a-darwin-arm64/part-0000.json",
+      "bytes": 84383,
+      "sha256": "cf55bb2595b916b888aa48f1db49812c7b0e90e85f66fb4979d277066d9d5433"
+    },
+    {
+      "file": "28a-darwin-arm64/part-0001.json",
+      "bytes": 84336,
+      "sha256": "31a1d43e5c3fb32359009efb040575babdb93815e7e2755f210b7dc5180443af"
+    },
+    {
+      "file": "28a-darwin-arm64/part-0002.json",
+      "bytes": 84567,
+      "sha256": "97a515204dea22e1565932d977a14233b0e6d3d00f8015e9e6bb0a07135bfde0"
+    },
+    {
+      "file": "28a-darwin-arm64/part-0003.json",
+      "bytes": 85197,
+      "sha256": "30effad2f6930cf5aa915f347c8b233fe2188bdc5e9eb62bfdb884b16fa7292e"
+    },
+    {
+      "file": "28a-darwin-arm64/part-0004.json",
+      "bytes": 61563,
+      "sha256": "162a4d41d4dee3e68d37e201b81f162150afad9992853183828d2b794353ca2c"
+    },
+    {
+      "file": "28a-darwin-arm64/part-0005.json",
+      "bytes": 84614,
+      "sha256": "0f179e1edeb97f2ad23bfeedff65795996e7bdc0f25d876df4d03bbd2ea181e9"
+    },
+    {
+      "file": "28a-darwin-arm64/part-0006.json",
+      "bytes": 28327,
+      "sha256": "c6e58c78d01e1d1a38a2de78a52389346e7c1041ebdf169c4911eec25a3bf5f7"
+    },
+    {
+      "file": "28a-darwin-arm64/part-0007.json",
+      "bytes": 83576,
+      "sha256": "82dc96a1302bb2a8868621e1faaef220d4de8da506ea5b445cca7ba8bc8fdbd1"
+    },
+    {
+      "file": "28a-darwin-arm64/part-0008.json",
+      "bytes": 12991,
+      "sha256": "498bc0f782984ed174df719048b818c9000c7bd427bdf248372399fa59888fd9"
+    },
+    {
+      "file": "28a-darwin-arm64/summary.json",
+      "bytes": 56653,
+      "sha256": "00df477e6a7407e6766b16af70c8f580659d474dfac9a75b0077f8a4110b43ad"
+    },
+    {
+      "file": "executions/delta-28a-darwin-arm64-v1.execution.json",
+      "bytes": 2273,
+      "sha256": "5c47bf3ac44bc32b416e53c8b11d41c2daef57c34831b955cdc3f6462f35e386"
+    },
+    {
+      "file": "28a-darwin-x64/part-0000.json",
+      "bytes": 85281,
+      "sha256": "d651aababd4f2f98b6e7959094a1e876e51f66ac8cd1012de8b7fdbe28c08246"
+    },
+    {
+      "file": "28a-darwin-x64/part-0001.json",
+      "bytes": 84589,
+      "sha256": "704c182fdf47898b8374d4b0c3a300bf8089b8d0d1238d79f8a1d7bd6a57dfc5"
+    },
+    {
+      "file": "28a-darwin-x64/part-0002.json",
+      "bytes": 84346,
+      "sha256": "d59031fa971908d98d815df966e493a2da8ae68846c0ea93a5240b942007aa5d"
+    },
+    {
+      "file": "28a-darwin-x64/part-0003.json",
+      "bytes": 85266,
+      "sha256": "7676520944f20840eccb4ddcf1f523e4f4353ce67488687411fbbffa0e8441db"
+    },
+    {
+      "file": "28a-darwin-x64/part-0004.json",
+      "bytes": 60444,
+      "sha256": "5d109d9e97f14c41559912f027cb279b71f2b5c56342d9ec28ad5cb53776ebf8"
+    },
+    {
+      "file": "28a-darwin-x64/part-0005.json",
+      "bytes": 84614,
+      "sha256": "0f179e1edeb97f2ad23bfeedff65795996e7bdc0f25d876df4d03bbd2ea181e9"
+    },
+    {
+      "file": "28a-darwin-x64/part-0006.json",
+      "bytes": 28327,
+      "sha256": "c6e58c78d01e1d1a38a2de78a52389346e7c1041ebdf169c4911eec25a3bf5f7"
+    },
+    {
+      "file": "28a-darwin-x64/part-0007.json",
+      "bytes": 83576,
+      "sha256": "82dc96a1302bb2a8868621e1faaef220d4de8da506ea5b445cca7ba8bc8fdbd1"
+    },
+    {
+      "file": "28a-darwin-x64/part-0008.json",
+      "bytes": 12991,
+      "sha256": "498bc0f782984ed174df719048b818c9000c7bd427bdf248372399fa59888fd9"
+    },
+    {
+      "file": "28a-darwin-x64/summary.json",
+      "bytes": 56589,
+      "sha256": "d569751b21b362961e4522c06341e638ddfb3f82f71089db7cf70a34a17d895a"
+    },
+    {
+      "file": "executions/delta-28a-darwin-x64-v1.execution.json",
+      "bytes": 2263,
+      "sha256": "4b8c154daf9f6ef7a2650488fced035c4d93662e8fcf683d6f987ad0f1698e95"
+    },
+    {
+      "file": "28a-win32-x64/part-0000.json",
+      "bytes": 85499,
+      "sha256": "7995a8d1c39565190a8b09a59914b1736a75b2e33020c04475aea31c3a3d2def"
+    },
+    {
+      "file": "28a-win32-x64/part-0001.json",
+      "bytes": 84945,
+      "sha256": "fd8a5c4cd277c78f608f5915ecd26b871f49e9bc75121a3caf719b9e69b11121"
+    },
+    {
+      "file": "28a-win32-x64/part-0002.json",
+      "bytes": 84556,
+      "sha256": "c1ef2e85bde78d0650b6d166440d4b49277923da27fcdc27f52469182ec27268"
+    },
+    {
+      "file": "28a-win32-x64/part-0003.json",
+      "bytes": 72061,
+      "sha256": "e09885e18398140afdeb17707627bd94691d669eb99b3c66081dadcc3ce0ebe8"
+    },
+    {
+      "file": "28a-win32-x64/part-0004.json",
+      "bytes": 84614,
+      "sha256": "0f179e1edeb97f2ad23bfeedff65795996e7bdc0f25d876df4d03bbd2ea181e9"
+    },
+    {
+      "file": "28a-win32-x64/part-0005.json",
+      "bytes": 28327,
+      "sha256": "c6e58c78d01e1d1a38a2de78a52389346e7c1041ebdf169c4911eec25a3bf5f7"
+    },
+    {
+      "file": "28a-win32-x64/part-0006.json",
+      "bytes": 83576,
+      "sha256": "82dc96a1302bb2a8868621e1faaef220d4de8da506ea5b445cca7ba8bc8fdbd1"
+    },
+    {
+      "file": "28a-win32-x64/part-0007.json",
+      "bytes": 12991,
+      "sha256": "498bc0f782984ed174df719048b818c9000c7bd427bdf248372399fa59888fd9"
+    },
+    {
+      "file": "28a-win32-x64/summary.json",
+      "bytes": 56490,
+      "sha256": "377cb90fc6205acd72753774909d4f5e1d00e1f333bd002befb7d9c8ddd31c8c"
+    },
+    {
+      "file": "executions/delta-28a-win32-x64-v1.execution.json",
+      "bytes": 2258,
+      "sha256": "02ab9e90d0d41f20d48344be5ba325e812d2d21aa8ea8ef78e900bd796c1fa98"
+    },
+    {
+      "file": "94b-darwin-arm64/part-0000.json",
+      "bytes": 84383,
+      "sha256": "cf55bb2595b916b888aa48f1db49812c7b0e90e85f66fb4979d277066d9d5433"
+    },
+    {
+      "file": "94b-darwin-arm64/part-0001.json",
+      "bytes": 84336,
+      "sha256": "31a1d43e5c3fb32359009efb040575babdb93815e7e2755f210b7dc5180443af"
+    },
+    {
+      "file": "94b-darwin-arm64/part-0002.json",
+      "bytes": 84567,
+      "sha256": "97a515204dea22e1565932d977a14233b0e6d3d00f8015e9e6bb0a07135bfde0"
+    },
+    {
+      "file": "94b-darwin-arm64/part-0003.json",
+      "bytes": 85197,
+      "sha256": "42c040e003871946bf0d77a12736d77496f37f3c1fa64b6b5ad7dcc5a09b6574"
+    },
+    {
+      "file": "94b-darwin-arm64/part-0004.json",
+      "bytes": 61563,
+      "sha256": "bb6c9274ef776a70fc11671e475f681b7287f1470167e8b6036e0220cbb94b3f"
+    },
+    {
+      "file": "94b-darwin-arm64/part-0005.json",
+      "bytes": 84614,
+      "sha256": "4998459285bfa1668f2bca4e9a196beddf8ca36d543f588eb8216b54f83c36c2"
+    },
+    {
+      "file": "94b-darwin-arm64/part-0006.json",
+      "bytes": 28327,
+      "sha256": "c6e58c78d01e1d1a38a2de78a52389346e7c1041ebdf169c4911eec25a3bf5f7"
+    },
+    {
+      "file": "94b-darwin-arm64/part-0007.json",
+      "bytes": 83576,
+      "sha256": "82dc96a1302bb2a8868621e1faaef220d4de8da506ea5b445cca7ba8bc8fdbd1"
+    },
+    {
+      "file": "94b-darwin-arm64/part-0008.json",
+      "bytes": 12991,
+      "sha256": "498bc0f782984ed174df719048b818c9000c7bd427bdf248372399fa59888fd9"
+    },
+    {
+      "file": "94b-darwin-arm64/summary.json",
+      "bytes": 56653,
+      "sha256": "802852cc638323665f1e1c3013f116a9d845a59a745fa5837114d08e9e37ea7a"
+    },
+    {
+      "file": "executions/delta-94b-darwin-arm64-v1.execution.json",
+      "bytes": 2273,
+      "sha256": "0145f30a2c334b20b17f36de8a34b7e45696a4ed93ae93d31d9080b9d3a6ed2e"
+    },
+    {
+      "file": "94b-darwin-x64/part-0000.json",
+      "bytes": 85281,
+      "sha256": "d651aababd4f2f98b6e7959094a1e876e51f66ac8cd1012de8b7fdbe28c08246"
+    },
+    {
+      "file": "94b-darwin-x64/part-0001.json",
+      "bytes": 84589,
+      "sha256": "704c182fdf47898b8374d4b0c3a300bf8089b8d0d1238d79f8a1d7bd6a57dfc5"
+    },
+    {
+      "file": "94b-darwin-x64/part-0002.json",
+      "bytes": 84346,
+      "sha256": "d59031fa971908d98d815df966e493a2da8ae68846c0ea93a5240b942007aa5d"
+    },
+    {
+      "file": "94b-darwin-x64/part-0003.json",
+      "bytes": 85266,
+      "sha256": "67654a4382d4fd0ee2dddc078d816db443ea293f173b647ce56a25666533ce54"
+    },
+    {
+      "file": "94b-darwin-x64/part-0004.json",
+      "bytes": 60444,
+      "sha256": "12908a1fc50c48e826471d26d15787f2cfc558800764dbdb275b53827a7e27f3"
+    },
+    {
+      "file": "94b-darwin-x64/part-0005.json",
+      "bytes": 84614,
+      "sha256": "4998459285bfa1668f2bca4e9a196beddf8ca36d543f588eb8216b54f83c36c2"
+    },
+    {
+      "file": "94b-darwin-x64/part-0006.json",
+      "bytes": 28327,
+      "sha256": "c6e58c78d01e1d1a38a2de78a52389346e7c1041ebdf169c4911eec25a3bf5f7"
+    },
+    {
+      "file": "94b-darwin-x64/part-0007.json",
+      "bytes": 83576,
+      "sha256": "82dc96a1302bb2a8868621e1faaef220d4de8da506ea5b445cca7ba8bc8fdbd1"
+    },
+    {
+      "file": "94b-darwin-x64/part-0008.json",
+      "bytes": 12991,
+      "sha256": "498bc0f782984ed174df719048b818c9000c7bd427bdf248372399fa59888fd9"
+    },
+    {
+      "file": "94b-darwin-x64/summary.json",
+      "bytes": 56589,
+      "sha256": "1b0f20cab9193568a7e9459fde72bd4fe2875a48f338d0e0eae904acfbdd5e48"
+    },
+    {
+      "file": "executions/delta-94b-darwin-x64-v1.execution.json",
+      "bytes": 2263,
+      "sha256": "345c85d41d9c024d16b2f45f62368820b7472fd20709653c1b93af85161d7283"
+    },
+    {
+      "file": "94b-win32-x64/part-0000.json",
+      "bytes": 85499,
+      "sha256": "a3f09899eec765558e29e6421e36dafc062771eaf99fe83d32fa25f8804398d3"
+    },
+    {
+      "file": "94b-win32-x64/part-0001.json",
+      "bytes": 84945,
+      "sha256": "0a8235422d585e8a0145feb8abebfcb5cfaced6187bd88718c5b28055ad8472b"
+    },
+    {
+      "file": "94b-win32-x64/part-0002.json",
+      "bytes": 84556,
+      "sha256": "48e7958be14fceaa9460ea65f8b446d3ae558e9f070afce364968caf1381fa68"
+    },
+    {
+      "file": "94b-win32-x64/part-0003.json",
+      "bytes": 72061,
+      "sha256": "8fcdb932379c0d721313e3fd6884c234deb065263d3098aab48a8202dd3c10a6"
+    },
+    {
+      "file": "94b-win32-x64/part-0004.json",
+      "bytes": 84614,
+      "sha256": "4998459285bfa1668f2bca4e9a196beddf8ca36d543f588eb8216b54f83c36c2"
+    },
+    {
+      "file": "94b-win32-x64/part-0005.json",
+      "bytes": 28327,
+      "sha256": "c6e58c78d01e1d1a38a2de78a52389346e7c1041ebdf169c4911eec25a3bf5f7"
+    },
+    {
+      "file": "94b-win32-x64/part-0006.json",
+      "bytes": 83576,
+      "sha256": "82dc96a1302bb2a8868621e1faaef220d4de8da506ea5b445cca7ba8bc8fdbd1"
+    },
+    {
+      "file": "94b-win32-x64/part-0007.json",
+      "bytes": 12991,
+      "sha256": "498bc0f782984ed174df719048b818c9000c7bd427bdf248372399fa59888fd9"
+    },
+    {
+      "file": "94b-win32-x64/summary.json",
+      "bytes": 56490,
+      "sha256": "d1560058d7e738f7616be02b28b5eb3f5a80dfdee511d2febd31fb1684859a92"
+    },
+    {
+      "file": "executions/delta-94b-win32-x64-v1.execution.json",
+      "bytes": 2258,
+      "sha256": "aa9ad693bbe2d9b0cfa8edfdc9118343dc58503ca3c71eef4dff44f796b7eb9a"
+    },
+    {
+      "file": "reviews/new-delta-reader-fixtures-20261214-final.json",
+      "bytes": 1789,
+      "sha256": "df26eb88ca593e82f20c3e7446a9441c18ae9c4042366a39b17b0f637840c90c"
+    },
+    {
+      "file": "reviews/clean-delta-reader-source-peer-review-20261214-v1.json",
+      "bytes": 3823,
+      "sha256": "6b241c6bc3422e9605ee16eb21ea87e084de149d6a4a0b3b62ea8488cd1bbca6"
+    },
+    {
+      "file": "supplements/new-windows-setup-stub-supplement-20261214.json",
+      "bytes": 4007,
+      "sha256": "d91a2f77d1d584fa411871adf8fec6cfe0f1662691e193ec9e23f7708485c5ae"
+    },
+    {
+      "file": "known-reference-catalog.json",
+      "bytes": 3141,
+      "sha256": "75cf73c2861d9d4c7e71cac2e5bf0a1452d948afe7071f7a95cb9e525377425a"
+    },
+    {
+      "file": "tools/clean_delta_record_shards.py",
+      "bytes": 11911,
+      "sha256": "5e19a654c6f46ef26fae22c5b0b1107ff37b765ba950324644641563ef65e97b"
+    }
+  ],
+  "candidateBytesIncluded": false,
+  "privateLocatorsIncluded": false,
+  "rawLogContentsIncluded": false,
+  "meaning": "Exact reconstruction of complete locally collected delta reports only. No supervisor raw candidate access, universal privacy clearance or publication permission."
+}

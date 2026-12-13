@@ -1,0 +1,97 @@
+{
+  "kind": "CORRECTED_CONTENT_AND_ORIGINAL_RAW_BOUND_CLEAN_ROOTS",
+  "rows": [
+    {
+      "family": "28a",
+      "label": "rebuild-28a-20261214-r5",
+      "sourceRevision": "538e6ccb566bd14415f6f7f5badf49bab6d0a116",
+      "parentCount": 0,
+      "sourcePolicySha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7",
+      "sourcePolicyBytes": 78617,
+      "publicSourceFileCount": 395,
+      "functionalSourceFilesChanged": 0,
+      "functionalFileComparisonCount": 218,
+      "helperSha256": "b4c210e16fe07ce1b662d8a2140398f438be9de56ef49f9ded63cbb9b79e01d6",
+      "helperFixtureCount": 12,
+      "helperFixtureActualExit": 0,
+      "rawBytePins": [
+        {
+          "path": "tools/motion-runtime-artifacts.json",
+          "bytes": 11550,
+          "sha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "newGitBlobEqualsOriginalRaw": true,
+          "workingTreeEqualsOriginalRaw": true,
+          "sourceArchiveEqualsOriginalRaw": true
+        },
+        {
+          "path": "tools/runtime-bootstrap/installer.py",
+          "bytes": 20825,
+          "sha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "newGitBlobEqualsOriginalRaw": true,
+          "workingTreeEqualsOriginalRaw": true,
+          "sourceArchiveEqualsOriginalRaw": true
+        },
+        {
+          "path": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+          "bytes": 2553227,
+          "sha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "newGitBlobEqualsOriginalRaw": true,
+          "workingTreeEqualsOriginalRaw": true,
+          "sourceArchiveEqualsOriginalRaw": true
+        }
+      ],
+      "sourceArchiveBytes": 3052319,
+      "sourceArchiveSha256": "aa24cff2712ac13dd77eac0d7b874a84df58ce065337f5a57aa8599d1a74777f",
+      "status": "LOCAL_SOURCE_VERIFIED_RAW_PIN_GATE_PASSED",
+      "supervisorBytes": "SUPERVISOR_BYTES_UNVERIFIED",
+      "historyExposure": "HISTORY_EXPOSURE_OPEN",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "family": "94b",
+      "label": "rebuild-94b-20261214-r4",
+      "sourceRevision": "390d058423050bdfa76a3a75bc1d1909550d41ee",
+      "parentCount": 0,
+      "sourcePolicySha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7",
+      "sourcePolicyBytes": 78617,
+      "publicSourceFileCount": 395,
+      "functionalSourceFilesChanged": 0,
+      "functionalFileComparisonCount": 218,
+      "helperSha256": "b4c210e16fe07ce1b662d8a2140398f438be9de56ef49f9ded63cbb9b79e01d6",
+      "helperFixtureCount": 12,
+      "helperFixtureActualExit": 0,
+      "rawBytePins": [
+        {
+          "path": "tools/motion-runtime-artifacts.json",
+          "bytes": 11550,
+          "sha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "newGitBlobEqualsOriginalRaw": true,
+          "workingTreeEqualsOriginalRaw": true,
+          "sourceArchiveEqualsOriginalRaw": true
+        },
+        {
+          "path": "tools/runtime-bootstrap/installer.py",
+          "bytes": 20825,
+          "sha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "newGitBlobEqualsOriginalRaw": true,
+          "workingTreeEqualsOriginalRaw": true,
+          "sourceArchiveEqualsOriginalRaw": true
+        },
+        {
+          "path": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+          "bytes": 2553227,
+          "sha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "newGitBlobEqualsOriginalRaw": true,
+          "workingTreeEqualsOriginalRaw": true,
+          "sourceArchiveEqualsOriginalRaw": true
+        }
+      ],
+      "sourceArchiveBytes": 3052318,
+      "sourceArchiveSha256": "cad49a715571c68e62958da0552ca9359cf4a41e9cc3b86fe2c223bb6d216c7e",
+      "status": "LOCAL_SOURCE_VERIFIED_RAW_PIN_GATE_PASSED",
+      "supervisorBytes": "SUPERVISOR_BYTES_UNVERIFIED",
+      "historyExposure": "HISTORY_EXPOSURE_OPEN",
+      "publication": "NOT_PUBLISHED"
+    }
+  ]
+}

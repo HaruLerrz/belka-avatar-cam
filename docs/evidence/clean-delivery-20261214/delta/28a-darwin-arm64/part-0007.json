@@ -1,0 +1,1951 @@
+{
+  "schemaVersion": 1,
+  "jsonPointer": "/sourceMaps/1/bindings",
+  "firstIndex": 0,
+  "count": 107,
+  "rows": [
+    {
+      "sourceIndex": 0,
+      "relativeSourcePath": "node_modules/ajv/lib/compile/codegen/code.ts",
+      "contentBytes": 4474,
+      "contentSha256": "3e088cc949e98ccef11611d64f11b3035182c257dd055587f3cc3081b59b8f85",
+      "referenceSha256": "3e088cc949e98ccef11611d64f11b3035182c257dd055587f3cc3081b59b8f85",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        4474
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 1,
+      "relativeSourcePath": "node_modules/ajv/lib/compile/codegen/scope.ts",
+      "contentBytes": 5981,
+      "contentSha256": "a4cc6bc51633c0a67e09d61926a769a4d805f13931fd3541957a8e80d2b86a16",
+      "referenceSha256": "a4cc6bc51633c0a67e09d61926a769a4d805f13931fd3541957a8e80d2b86a16",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        5981
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 2,
+      "relativeSourcePath": "node_modules/ajv/lib/compile/codegen/index.ts",
+      "contentBytes": 23051,
+      "contentSha256": "5d36911057430b7beedd1acf8026afb6529a09bf8b974c47d68d9a72be252ea6",
+      "referenceSha256": "5d36911057430b7beedd1acf8026afb6529a09bf8b974c47d68d9a72be252ea6",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        23051
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 3,
+      "relativeSourcePath": "node_modules/ajv/lib/compile/util.ts",
+      "contentBytes": 6639,
+      "contentSha256": "2f9441df72d2d7996f90403f5f31d6d156036a9e8e39a773a3e52812462dbcad",
+      "referenceSha256": "2f9441df72d2d7996f90403f5f31d6d156036a9e8e39a773a3e52812462dbcad",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        6639
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 4,
+      "relativeSourcePath": "node_modules/ajv/lib/compile/names.ts",
+      "contentBytes": 1116,
+      "contentSha256": "7e985cf51593c03cfac0317c9cceecddc70ab630673a3f5af739885255b2be64",
+      "referenceSha256": "7e985cf51593c03cfac0317c9cceecddc70ab630673a3f5af739885255b2be64",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        1116
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 5,
+      "relativeSourcePath": "node_modules/ajv/lib/compile/errors.ts",
+      "contentBytes": 5269,
+      "contentSha256": "088cd10b6fb1e7ee6fde64d791f17d06f9b79cb126c35f98ae02cffafec44480",
+      "referenceSha256": "088cd10b6fb1e7ee6fde64d791f17d06f9b79cb126c35f98ae02cffafec44480",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        5269
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 6,
+      "relativeSourcePath": "node_modules/ajv/lib/compile/validate/boolSchema.ts",
+      "contentBytes": 1298,
+      "contentSha256": "e5c41cd20170d246d1d40ac54bf7df4cbef084238d27f2a8d69faa2d597600cf",
+      "referenceSha256": "e5c41cd20170d246d1d40ac54bf7df4cbef084238d27f2a8d69faa2d597600cf",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        1298
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 7,
+      "relativeSourcePath": "node_modules/ajv/lib/compile/rules.ts",
+      "contentBytes": 1456,
+      "contentSha256": "d736019109db360c5bb5d5fb12132a0d518ff3c01238c93b8f317a2879cbdf85",
+      "referenceSha256": "d736019109db360c5bb5d5fb12132a0d518ff3c01238c93b8f317a2879cbdf85",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        1456
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 8,
+      "relativeSourcePath": "node_modules/ajv/lib/compile/validate/applicability.ts",
+      "contentBytes": 739,
+      "contentSha256": "22a43ed9cc6d17524013990d049d96494db39c95f1122e103c01dfc87a820497",
+      "referenceSha256": "22a43ed9cc6d17524013990d049d96494db39c95f1122e103c01dfc87a820497",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        739
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 9,
+      "relativeSourcePath": "node_modules/ajv/lib/compile/validate/dataType.ts",
+      "contentBytes": 7094,
+      "contentSha256": "37adffaf46b9648699ea8b08a3caf6d5d031de027b955dd5f69ad2a72e7f03e3",
+      "referenceSha256": "37adffaf46b9648699ea8b08a3caf6d5d031de027b955dd5f69ad2a72e7f03e3",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        7094
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 10,
+      "relativeSourcePath": "node_modules/ajv/lib/compile/validate/defaults.ts",
+      "contentBytes": 1215,
+      "contentSha256": "8ae3dec515bbf81721af940ed1ca3ff1edbbb5e2c24187f441822c89e3925c27",
+      "referenceSha256": "8ae3dec515bbf81721af940ed1ca3ff1edbbb5e2c24187f441822c89e3925c27",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        1215
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 11,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/code.ts",
+      "contentBytes": 5247,
+      "contentSha256": "f4bf46f24e44512addfc8b34e8ef1cd6320025236839e176deb59ee8b20c7ee7",
+      "referenceSha256": "f4bf46f24e44512addfc8b34e8ef1cd6320025236839e176deb59ee8b20c7ee7",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        5247
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 12,
+      "relativeSourcePath": "node_modules/ajv/lib/compile/validate/keyword.ts",
+      "contentBytes": 5337,
+      "contentSha256": "83e14ccb96fb8e24bb81af1c0d12a724472f713faf5ff2af2a8fd1be43da273f",
+      "referenceSha256": "83e14ccb96fb8e24bb81af1c0d12a724472f713faf5ff2af2a8fd1be43da273f",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        5337
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 13,
+      "relativeSourcePath": "node_modules/ajv/lib/compile/validate/subschema.ts",
+      "contentBytes": 4366,
+      "contentSha256": "79eb0fbb091074cdbc7149f3fe6bf0c174f76f53f82cf90f346285505eb4113e",
+      "referenceSha256": "79eb0fbb091074cdbc7149f3fe6bf0c174f76f53f82cf90f346285505eb4113e",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        4366
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 14,
+      "relativeSourcePath": "node_modules/fast-deep-equal/index.js",
+      "contentBytes": 1177,
+      "contentSha256": "eb469e206280321a3878f2335ec98aa2104a155079d8ed83a23029098dccd215",
+      "referenceSha256": "eb469e206280321a3878f2335ec98aa2104a155079d8ed83a23029098dccd215",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        1177
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "fast-deep-equal",
+        "version": "3.1.3",
+        "lockIntegrity": "sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 15,
+      "relativeSourcePath": "node_modules/json-schema-traverse/index.js",
+      "contentBytes": 2428,
+      "contentSha256": "024191b747afac01b28ff11d744e9f82720bbad5f716163ba5c962eb62aa2350",
+      "referenceSha256": "024191b747afac01b28ff11d744e9f82720bbad5f716163ba5c962eb62aa2350",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        2428
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "json-schema-traverse",
+        "version": "1.0.0",
+        "lockIntegrity": "sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 16,
+      "relativeSourcePath": "node_modules/ajv/lib/compile/resolve.ts",
+      "contentBytes": 4674,
+      "contentSha256": "83fa181288f15f4be781fe8baa6735fcfee169efbf3f7710a86a50c6cac5acb5",
+      "referenceSha256": "83fa181288f15f4be781fe8baa6735fcfee169efbf3f7710a86a50c6cac5acb5",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        4674
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 17,
+      "relativeSourcePath": "node_modules/ajv/lib/compile/validate/index.ts",
+      "contentBytes": 19445,
+      "contentSha256": "841338dea0ff90d44bde71f0651879edad186fd50d7bb6d03243b0085e557c48",
+      "referenceSha256": "841338dea0ff90d44bde71f0651879edad186fd50d7bb6d03243b0085e557c48",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        19445
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 18,
+      "relativeSourcePath": "node_modules/ajv/lib/runtime/validation_error.ts",
+      "contentBytes": 336,
+      "contentSha256": "abf8375d3a5d74512cc4d229e4839cf03b84d2e3904804401ca83cf7639e0a64",
+      "referenceSha256": "abf8375d3a5d74512cc4d229e4839cf03b84d2e3904804401ca83cf7639e0a64",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        336
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 19,
+      "relativeSourcePath": "node_modules/ajv/lib/compile/ref_error.ts",
+      "contentBytes": 513,
+      "contentSha256": "1a3246eb3a9a09e185099600b550185a5fe84b22e27d854ddc7273d5e35315ac",
+      "referenceSha256": "1a3246eb3a9a09e185099600b550185a5fe84b22e27d854ddc7273d5e35315ac",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        513
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 20,
+      "relativeSourcePath": "node_modules/ajv/lib/compile/index.ts",
+      "contentBytes": 12299,
+      "contentSha256": "fd39c4872a98fd27d899345d92da8b5e9c92a3b311a9f91e156080349f85c869",
+      "referenceSha256": "fd39c4872a98fd27d899345d92da8b5e9c92a3b311a9f91e156080349f85c869",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        12299
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 21,
+      "relativeSourcePath": "node_modules/ajv/dist/refs/data.json",
+      "contentBytes": 409,
+      "contentSha256": "d24ab8a97c18b3f5afdde7d7024a0e0ac1df0614a16a41cb88f81379edcc2db3",
+      "referenceSha256": "d24ab8a97c18b3f5afdde7d7024a0e0ac1df0614a16a41cb88f81379edcc2db3",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        409
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 22,
+      "relativeSourcePath": "node_modules/fast-uri/lib/utils.js",
+      "contentBytes": 22505,
+      "contentSha256": "f97791a6c193027083b654d7428e0101aa2aaf5c2ab07a813cb8c1bf71d4ceb6",
+      "referenceSha256": "f97791a6c193027083b654d7428e0101aa2aaf5c2ab07a813cb8c1bf71d4ceb6",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        22505
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "fast-uri",
+        "version": "3.1.9",
+        "lockIntegrity": "sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 23,
+      "relativeSourcePath": "node_modules/fast-uri/lib/schemes.js",
+      "contentBytes": 7367,
+      "contentSha256": "c2c61d3fd0bc63a587100928a399e75be8c420d210c439d75f7346da4aa4f3c3",
+      "referenceSha256": "c2c61d3fd0bc63a587100928a399e75be8c420d210c439d75f7346da4aa4f3c3",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        7367
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "fast-uri",
+        "version": "3.1.9",
+        "lockIntegrity": "sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 24,
+      "relativeSourcePath": "node_modules/fast-uri/index.js",
+      "contentBytes": 25881,
+      "contentSha256": "528ad63bf9d97d888d716ea0c7fff01b5d7054980bb671f0353065b7a7e093f4",
+      "referenceSha256": "528ad63bf9d97d888d716ea0c7fff01b5d7054980bb671f0353065b7a7e093f4",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        25881
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "fast-uri",
+        "version": "3.1.9",
+        "lockIntegrity": "sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 25,
+      "relativeSourcePath": "node_modules/ajv/lib/runtime/uri.ts",
+      "contentBytes": 162,
+      "contentSha256": "4723aa43822e1cf2291029fe9038f317cca49ee685f59b2e48eb154f716a8edb",
+      "referenceSha256": "4723aa43822e1cf2291029fe9038f317cca49ee685f59b2e48eb154f716a8edb",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        162
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 26,
+      "relativeSourcePath": "node_modules/ajv/lib/core.ts",
+      "contentBytes": 30790,
+      "contentSha256": "c9a2785949f4ba6dbe26c536a95437f38cf688cf74301666c8a33a816ae5030d",
+      "referenceSha256": "c9a2785949f4ba6dbe26c536a95437f38cf688cf74301666c8a33a816ae5030d",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        30790
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 27,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/core/id.ts",
+      "contentBytes": 224,
+      "contentSha256": "241606f9c18746cb35cb74c728c6d972bd6100edad70692bb27f841ac8b1b4b1",
+      "referenceSha256": "241606f9c18746cb35cb74c728c6d972bd6100edad70692bb27f841ac8b1b4b1",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        224
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 28,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/core/ref.ts",
+      "contentBytes": 4384,
+      "contentSha256": "0d932d49ef57d32449923e5687e57715f4d08252f749d34d1d9410e8f88711f8",
+      "referenceSha256": "0d932d49ef57d32449923e5687e57715f4d08252f749d34d1d9410e8f88711f8",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        4384
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 29,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/core/index.ts",
+      "contentBytes": 274,
+      "contentSha256": "43e089e25baac37f7665f0451e51956ec154f60a058b83f86cc3e577ab800f62",
+      "referenceSha256": "43e089e25baac37f7665f0451e51956ec154f60a058b83f86cc3e577ab800f62",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        274
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 30,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/validation/limitNumber.ts",
+      "contentBytes": 1350,
+      "contentSha256": "61bedba4a12924a84924b096f3b401356805cc24593f4b800bab4ad05be06298",
+      "referenceSha256": "61bedba4a12924a84924b096f3b401356805cc24593f4b800bab4ad05be06298",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        1350
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 31,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/validation/multipleOf.ts",
+      "contentBytes": 1072,
+      "contentSha256": "5130cb4147d60dbec590b1e153f0f69b3c7ab552da9dd12eb2e1c22ca36daf7c",
+      "referenceSha256": "5130cb4147d60dbec590b1e153f0f69b3c7ab552da9dd12eb2e1c22ca36daf7c",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        1072
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 32,
+      "relativeSourcePath": "node_modules/ajv/lib/runtime/ucs2length.ts",
+      "contentBytes": 629,
+      "contentSha256": "a001c95dd2e835b9c61080254c117f02d425eb6760bd2c1d682ab63ed00d12f6",
+      "referenceSha256": "a001c95dd2e835b9c61080254c117f02d425eb6760bd2c1d682ab63ed00d12f6",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        629
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 33,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/validation/limitLength.ts",
+      "contentBytes": 1025,
+      "contentSha256": "72afbaaa2718abe23156d8bb4af09fdc98a12054fe3c559b82e22718dbedb7de",
+      "referenceSha256": "72afbaaa2718abe23156d8bb4af09fdc98a12054fe3c559b82e22718dbedb7de",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        1025
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 34,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/validation/pattern.ts",
+      "contentBytes": 1299,
+      "contentSha256": "7de916ef56aba5ef4d0b03e69b0e206224d1226728700afc7ccd76d216ff7829",
+      "referenceSha256": "7de916ef56aba5ef4d0b03e69b0e206224d1226728700afc7ccd76d216ff7829",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        1299
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 35,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/validation/limitProperties.ts",
+      "contentBytes": 851,
+      "contentSha256": "d55088c19cd829be5ff23dc7bb98dde9bb0bc9fb3baa2a4a141797044a668048",
+      "referenceSha256": "d55088c19cd829be5ff23dc7bb98dde9bb0bc9fb3baa2a4a141797044a668048",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        851
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 36,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/validation/required.ts",
+      "contentBytes": 2961,
+      "contentSha256": "73f26a08d78ace7a164eca526843086bfbb986799d9a7ecc02fb67a87d2456aa",
+      "referenceSha256": "73f26a08d78ace7a164eca526843086bfbb986799d9a7ecc02fb67a87d2456aa",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        2961
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 37,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/validation/limitItems.ts",
+      "contentBytes": 812,
+      "contentSha256": "32098cc56bcd9ff44bfa83b1015a3bc2bb7d2f8f7eecb3113929df732faa8176",
+      "referenceSha256": "32098cc56bcd9ff44bfa83b1015a3bc2bb7d2f8f7eecb3113929df732faa8176",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        812
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 38,
+      "relativeSourcePath": "node_modules/ajv/lib/runtime/equal.ts",
+      "contentBytes": 236,
+      "contentSha256": "013de4ec7e4006015ef49ec787737636dc048a913aad0922295fc8b0eb15aa10",
+      "referenceSha256": "013de4ec7e4006015ef49ec787737636dc048a913aad0922295fc8b0eb15aa10",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        236
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 39,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/validation/uniqueItems.ts",
+      "contentBytes": 2690,
+      "contentSha256": "9d978fd6b3dc81c07c60f5067253490b54962571a4b510e18f4e257508809ee0",
+      "referenceSha256": "9d978fd6b3dc81c07c60f5067253490b54962571a4b510e18f4e257508809ee0",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        2690
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 40,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/validation/const.ts",
+      "contentBytes": 863,
+      "contentSha256": "9dc3c40d6260158b2ee34dadadbc0e738cad939fc725cc1d2f5120bd43768ed5",
+      "referenceSha256": "9dc3c40d6260158b2ee34dadadbc0e738cad939fc725cc1d2f5120bd43768ed5",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        863
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 41,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/validation/enum.ts",
+      "contentBytes": 1837,
+      "contentSha256": "f62f760dda52c2dbc053ef7b7012aa9db10d3af65e8b1dc5defcaf2ba9c25911",
+      "referenceSha256": "f62f760dda52c2dbc053ef7b7012aa9db10d3af65e8b1dc5defcaf2ba9c25911",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        1837
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 42,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/validation/index.ts",
+      "contentBytes": 1271,
+      "contentSha256": "72a7be83642b3da6317dc9661bfbc8a8f521773812ac6e5c58ddee1c4386a86c",
+      "referenceSha256": "72a7be83642b3da6317dc9661bfbc8a8f521773812ac6e5c58ddee1c4386a86c",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        1271
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 43,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/applicator/additionalItems.ts",
+      "contentBytes": 1824,
+      "contentSha256": "0593c60f31db5cea9022a353e56fd3066a8dac4e35607affb4e556d4d84c3f2a",
+      "referenceSha256": "0593c60f31db5cea9022a353e56fd3066a8dac4e35607affb4e556d4d84c3f2a",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        1824
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 44,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/applicator/items.ts",
+      "contentBytes": 1892,
+      "contentSha256": "9ccc7f93f03988881f366885fd3cc1a1490f36712b7932f3735f2f72136990e3",
+      "referenceSha256": "9ccc7f93f03988881f366885fd3cc1a1490f36712b7932f3735f2f72136990e3",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        1892
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 45,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/applicator/prefixItems.ts",
+      "contentBytes": 292,
+      "contentSha256": "ddddd4d635a17c56713d8938e78a7dc0c7688044ce1a5de033a6fd8e8ff96b0b",
+      "referenceSha256": "ddddd4d635a17c56713d8938e78a7dc0c7688044ce1a5de033a6fd8e8ff96b0b",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        292
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 46,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/applicator/items2020.ts",
+      "contentBytes": 1053,
+      "contentSha256": "939a853b1f7b3a1ba3907453435dac558d11ba5c059ffc02c87107871ed2a668",
+      "referenceSha256": "939a853b1f7b3a1ba3907453435dac558d11ba5c059ffc02c87107871ed2a668",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        1053
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 47,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/applicator/contains.ts",
+      "contentBytes": 3278,
+      "contentSha256": "731c74710381d5484725d7e2bfa97e1f809a495ddae9bd0226a7c91578aeef05",
+      "referenceSha256": "731c74710381d5484725d7e2bfa97e1f809a495ddae9bd0226a7c91578aeef05",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        3278
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 48,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/applicator/dependencies.ts",
+      "contentBytes": 3391,
+      "contentSha256": "d2e648e8fe45621558c8f14ff5684954a91f6d800d1b2bf3d90f43941c84df65",
+      "referenceSha256": "d2e648e8fe45621558c8f14ff5684954a91f6d800d1b2bf3d90f43941c84df65",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        3391
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 49,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/applicator/propertyNames.ts",
+      "contentBytes": 1247,
+      "contentSha256": "ab1b80a1a99dbf16578091b96b1347fda8f0177bfdee7ddbec161af54d01fa8f",
+      "referenceSha256": "ab1b80a1a99dbf16578091b96b1347fda8f0177bfdee7ddbec161af54d01fa8f",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        1247
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 50,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/applicator/additionalProperties.ts",
+      "contentBytes": 3782,
+      "contentSha256": "1ea5e25fd12131cae2278b7fc4fda354dad5a60d65234b67aaa09adf10268f55",
+      "referenceSha256": "1ea5e25fd12131cae2278b7fc4fda354dad5a60d65234b67aaa09adf10268f55",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        3782
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 51,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/applicator/properties.ts",
+      "contentBytes": 1845,
+      "contentSha256": "76cd23a45c08a679f196d61e5b937e2a4361c92d9fc958a72d47ebc7efdba1f1",
+      "referenceSha256": "76cd23a45c08a679f196d61e5b937e2a4361c92d9fc958a72d47ebc7efdba1f1",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        1845
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 52,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/applicator/patternProperties.ts",
+      "contentBytes": 2870,
+      "contentSha256": "80cb5e80c22228e2ce276b0703627f9057e40993b431a063a93abad5f92c3f75",
+      "referenceSha256": "80cb5e80c22228e2ce276b0703627f9057e40993b431a063a93abad5f92c3f75",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        2870
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 53,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/applicator/not.ts",
+      "contentBytes": 859,
+      "contentSha256": "a458fd0c8a2386906e5e55a2095c6176dc02dcfa19e13ec4ba775b51e2b56971",
+      "referenceSha256": "a458fd0c8a2386906e5e55a2095c6176dc02dcfa19e13ec4ba775b51e2b56971",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        859
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 54,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/applicator/anyOf.ts",
+      "contentBytes": 380,
+      "contentSha256": "2449024f686a1d8d51dc414849ae039465406adcf7ba04565d8ad2ba7448f594",
+      "referenceSha256": "2449024f686a1d8d51dc414849ae039465406adcf7ba04565d8ad2ba7448f594",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        380
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 55,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/applicator/oneOf.ts",
+      "contentBytes": 2197,
+      "contentSha256": "ec3681fffbe66ae13befecacc4a400b3986b7819846b8e264320c189eff31ad0",
+      "referenceSha256": "ec3681fffbe66ae13befecacc4a400b3986b7819846b8e264320c189eff31ad0",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        2197
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 56,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/applicator/allOf.ts",
+      "contentBytes": 717,
+      "contentSha256": "cce43c2f5c51e2c1f40d9e773d052fc9e73beb775c5d6c0ae93e0bdb5a2a32fa",
+      "referenceSha256": "cce43c2f5c51e2c1f40d9e773d052fc9e73beb775c5d6c0ae93e0bdb5a2a32fa",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        717
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 57,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/applicator/if.ts",
+      "contentBytes": 2395,
+      "contentSha256": "676949dae0592465efcfdb3f15c8700fcc5e0b95bf0674c3b8723acbf2c3285f",
+      "referenceSha256": "676949dae0592465efcfdb3f15c8700fcc5e0b95bf0674c3b8723acbf2c3285f",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        2395
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 58,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/applicator/thenElse.ts",
+      "contentBytes": 441,
+      "contentSha256": "29a4fc78180fa88c422b01d2168c29087235238a2516d4c1800542503b5060e4",
+      "referenceSha256": "29a4fc78180fa88c422b01d2168c29087235238a2516d4c1800542503b5060e4",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        441
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 59,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/applicator/index.ts",
+      "contentBytes": 1592,
+      "contentSha256": "85f01326e6589c9b0a8cc38939ac0520c5d213d55f6fefe2a9c23c7bdea680f6",
+      "referenceSha256": "85f01326e6589c9b0a8cc38939ac0520c5d213d55f6fefe2a9c23c7bdea680f6",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        1592
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 60,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/dynamic/dynamicAnchor.ts",
+      "contentBytes": 1122,
+      "contentSha256": "bc8bb7636e8fff1add5d8c36577978f357731c2877fd4d4c59b620d6a8af1d8f",
+      "referenceSha256": "bc8bb7636e8fff1add5d8c36577978f357731c2877fd4d4c59b620d6a8af1d8f",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        1122
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 61,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/dynamic/dynamicRef.ts",
+      "contentBytes": 1797,
+      "contentSha256": "92884e9923f4053155e5c1f13d5e176c17b47f0db65616bf031a4bb93faf969d",
+      "referenceSha256": "92884e9923f4053155e5c1f13d5e176c17b47f0db65616bf031a4bb93faf969d",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        1797
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 62,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/dynamic/recursiveAnchor.ts",
+      "contentBytes": 401,
+      "contentSha256": "7d9e31d581249212f5c831d30d5398c43b6d7ce4d3dcb735880524016b3e8d6a",
+      "referenceSha256": "7d9e31d581249212f5c831d30d5398c43b6d7ce4d3dcb735880524016b3e8d6a",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        401
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 63,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/dynamic/recursiveRef.ts",
+      "contentBytes": 253,
+      "contentSha256": "6202321b7ce13fb3aec6d0180c3e78b6f91d768be57afef6b1693bd143577ee3",
+      "referenceSha256": "6202321b7ce13fb3aec6d0180c3e78b6f91d768be57afef6b1693bd143577ee3",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        253
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 64,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/dynamic/index.ts",
+      "contentBytes": 328,
+      "contentSha256": "c5188cd455c45b486350ed74bb08b6fb47db13bea6f218cce9d2cbf88044352b",
+      "referenceSha256": "c5188cd455c45b486350ed74bb08b6fb47db13bea6f218cce9d2cbf88044352b",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        328
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 65,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/validation/dependentRequired.ts",
+      "contentBytes": 510,
+      "contentSha256": "082d569e899aca88dbe28bdf6a0c6c2efa120e107fe4d1244ecf3a0b17fef45b",
+      "referenceSha256": "082d569e899aca88dbe28bdf6a0c6c2efa120e107fe4d1244ecf3a0b17fef45b",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        510
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 66,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/applicator/dependentSchemas.ts",
+      "contentBytes": 280,
+      "contentSha256": "ba8f82eb99b70d5e128c69719a15a703f3b5b95844923487fd8d12c5015200cc",
+      "referenceSha256": "ba8f82eb99b70d5e128c69719a15a703f3b5b95844923487fd8d12c5015200cc",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        280
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 67,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/validation/limitContains.ts",
+      "contentBytes": 485,
+      "contentSha256": "3097c6f451ff7a527cbce136a08817114ee615f1b29221195cee45dfc89675e5",
+      "referenceSha256": "3097c6f451ff7a527cbce136a08817114ee615f1b29221195cee45dfc89675e5",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        485
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 68,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/next.ts",
+      "contentBytes": 320,
+      "contentSha256": "b953c63e395e4e0c95e048ae8778473a744e1d7a7b5fa8c57733c1bfbf7ce443",
+      "referenceSha256": "b953c63e395e4e0c95e048ae8778473a744e1d7a7b5fa8c57733c1bfbf7ce443",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        320
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 69,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/unevaluated/unevaluatedProperties.ts",
+      "contentBytes": 2440,
+      "contentSha256": "7d725ffb348774d31cc697cc6b632a43431b3d2d92edb819fd7341902340c6de",
+      "referenceSha256": "7d725ffb348774d31cc697cc6b632a43431b3d2d92edb819fd7341902340c6de",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        2440
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 70,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/unevaluated/unevaluatedItems.ts",
+      "contentBytes": 1524,
+      "contentSha256": "c19c3d3e0b290171f674d3dbacc52d946f9e4325f2223355a055e741c5dbbbb2",
+      "referenceSha256": "c19c3d3e0b290171f674d3dbacc52d946f9e4325f2223355a055e741c5dbbbb2",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        1524
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 71,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/unevaluated/index.ts",
+      "contentBytes": 257,
+      "contentSha256": "0d44afd298469f01304d72a5cf7da11303367fa506200c46785cee4bd3350f40",
+      "referenceSha256": "0d44afd298469f01304d72a5cf7da11303367fa506200c46785cee4bd3350f40",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        257
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 72,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/format/format.ts",
+      "contentBytes": 3987,
+      "contentSha256": "5cd796fed502ebe7f2c650b47daae97c28967dd17fa020df56ec861986d30148",
+      "referenceSha256": "5cd796fed502ebe7f2c650b47daae97c28967dd17fa020df56ec861986d30148",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        3987
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 73,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/format/index.ts",
+      "contentBytes": 148,
+      "contentSha256": "804a833df34f93e7cd1a1809782f65c1ac89610ac736045308d27b659264a40a",
+      "referenceSha256": "804a833df34f93e7cd1a1809782f65c1ac89610ac736045308d27b659264a40a",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        148
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 74,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/metadata.ts",
+      "contentBytes": 304,
+      "contentSha256": "a0b32538e6d2c93c7fd10aef9963d990d24d9579d2494350a23f3501300817d1",
+      "referenceSha256": "a0b32538e6d2c93c7fd10aef9963d990d24d9579d2494350a23f3501300817d1",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        304
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 75,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/draft2020.ts",
+      "contentBytes": 698,
+      "contentSha256": "840c49657713cbbd6467274f270c77bf16a7ed8b3aedbee6bb5c587550282aea",
+      "referenceSha256": "840c49657713cbbd6467274f270c77bf16a7ed8b3aedbee6bb5c587550282aea",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        698
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 76,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/discriminator/types.ts",
+      "contentBytes": 251,
+      "contentSha256": "537bcd41ac270d1a43417d742a1f9f55b319e6f213323f6b00edfbe38e88e7da",
+      "referenceSha256": "537bcd41ac270d1a43417d742a1f9f55b319e6f213323f6b00edfbe38e88e7da",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        251
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 77,
+      "relativeSourcePath": "node_modules/ajv/lib/vocabularies/discriminator/index.ts",
+      "contentBytes": 4304,
+      "contentSha256": "9b89f8b9ab15e49b326bb3505424a1c0cd234397bf7db13a80e74e627fc381a3",
+      "referenceSha256": "9b89f8b9ab15e49b326bb3505424a1c0cd234397bf7db13a80e74e627fc381a3",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        4304
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 78,
+      "relativeSourcePath": "node_modules/ajv/dist/refs/json-schema-2020-12/schema.json",
+      "contentBytes": 2166,
+      "contentSha256": "5333c7df76bceee098e865881d0808238dea836126c6c60b49299ec85c6c7a56",
+      "referenceSha256": "5333c7df76bceee098e865881d0808238dea836126c6c60b49299ec85c6c7a56",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        2166
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 79,
+      "relativeSourcePath": "node_modules/ajv/dist/refs/json-schema-2020-12/meta/applicator.json",
+      "contentBytes": 1441,
+      "contentSha256": "f1e465ff0c0cc86bee5c0cc4b51d2734c532e6ea12c75b60a2ac093a4577b2d4",
+      "referenceSha256": "f1e465ff0c0cc86bee5c0cc4b51d2734c532e6ea12c75b60a2ac093a4577b2d4",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        1441
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 80,
+      "relativeSourcePath": "node_modules/ajv/dist/refs/json-schema-2020-12/meta/unevaluated.json",
+      "contentBytes": 472,
+      "contentSha256": "8f7f75f4274745faa32e4abdba12de99f49b21df225f52f723b5c62043b0edca",
+      "referenceSha256": "8f7f75f4274745faa32e4abdba12de99f49b21df225f52f723b5c62043b0edca",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        472
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 81,
+      "relativeSourcePath": "node_modules/ajv/dist/refs/json-schema-2020-12/meta/content.json",
+      "contentBytes": 479,
+      "contentSha256": "7ede86f2c48d646202bf1332aefaf46db268c943d59752727db7247dc2920516",
+      "referenceSha256": "7ede86f2c48d646202bf1332aefaf46db268c943d59752727db7247dc2920516",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        479
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 82,
+      "relativeSourcePath": "node_modules/ajv/dist/refs/json-schema-2020-12/meta/core.json",
+      "contentBytes": 1344,
+      "contentSha256": "c3a5947992d4fe67c95cda7910911207376bbae41c0a124ec9e7e699172e7a49",
+      "referenceSha256": "c3a5947992d4fe67c95cda7910911207376bbae41c0a124ec9e7e699172e7a49",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        1344
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 83,
+      "relativeSourcePath": "node_modules/ajv/dist/refs/json-schema-2020-12/meta/format-annotation.json",
+      "contentBytes": 420,
+      "contentSha256": "1e31131b1ed21f98c007f04deb501343b8c4dd77f1c5a8494a9c2085f68d769d",
+      "referenceSha256": "1e31131b1ed21f98c007f04deb501343b8c4dd77f1c5a8494a9c2085f68d769d",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        420
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 84,
+      "relativeSourcePath": "node_modules/ajv/dist/refs/json-schema-2020-12/meta/meta-data.json",
+      "contentBytes": 758,
+      "contentSha256": "eb008c756b29bdaa237c1f06d32ea4a21f6ef22148b03c6372cea5e4c0782273",
+      "referenceSha256": "eb008c756b29bdaa237c1f06d32ea4a21f6ef22148b03c6372cea5e4c0782273",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        758
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 85,
+      "relativeSourcePath": "node_modules/ajv/dist/refs/json-schema-2020-12/meta/validation.json",
+      "contentBytes": 2264,
+      "contentSha256": "3cae7069843679429e4ada7df261bb8961fa34cac15be89296026e69af312092",
+      "referenceSha256": "3cae7069843679429e4ada7df261bb8961fa34cac15be89296026e69af312092",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        2264
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 86,
+      "relativeSourcePath": "node_modules/ajv/lib/refs/json-schema-2020-12/index.ts",
+      "contentBytes": 982,
+      "contentSha256": "9c4f608142c423538ffee89094935d3dede32664a1fc47c3cb4b248550946000",
+      "referenceSha256": "9c4f608142c423538ffee89094935d3dede32664a1fc47c3cb4b248550946000",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        982
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 87,
+      "relativeSourcePath": "node_modules/ajv/lib/2020.ts",
+      "contentBytes": 2217,
+      "contentSha256": "0172fbdd0f09d7cec4243374ef3148da91ac504b436c1b058bbb482fdb1ad603",
+      "referenceSha256": "0172fbdd0f09d7cec4243374ef3148da91ac504b436c1b058bbb482fdb1ad603",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        2217
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "ajv",
+        "version": "8.20.0",
+        "lockIntegrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 88,
+      "relativeSourcePath": "node_modules/fflate/esm/index.mjs",
+      "contentBytes": 91765,
+      "contentSha256": "8d75534a30a0580608e1271c13d70943ed4cd3589fddff7b1197748036a5116e",
+      "referenceSha256": "8d75534a30a0580608e1271c13d70943ed4cd3589fddff7b1197748036a5116e",
+      "comparison": "RAW_EXACT",
+      "range": [
+        0,
+        91765
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": {
+        "name": "fflate",
+        "version": "0.8.3",
+        "lockIntegrity": "sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==",
+        "scope": "Explicit installed file bytes/version, not a complete npm tarball attestation"
+      }
+    },
+    {
+      "sourceIndex": 89,
+      "relativeSourcePath": "apps/desktop/expression-family-storage.ts",
+      "contentBytes": 7524,
+      "contentSha256": "233648a2aa674183816464f0dafd172e8525f62a52e0d5bfc101dc2ee84917a8",
+      "referenceSha256": "a641fe081507e0668afb89e019fe7f49d8686ee48a7b6638ab5dc826e89ec438",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        7524
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 90,
+      "relativeSourcePath": "packages/avatar-core/src/motion-bundle.ts",
+      "contentBytes": 49429,
+      "contentSha256": "f5a1fc496268bb885597babf5be897a0fc54a990dfe7f085688ac58f908da489",
+      "referenceSha256": "842c81cc4f007ebd493e07fb765ef71096f751e31cf148ce8489daeff9f22768",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        49429
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 91,
+      "relativeSourcePath": "schemas/motion-bundle.schema.json",
+      "contentBytes": 32420,
+      "contentSha256": "bf6b9b95e204c8b3469ca0e15151bffdd0947ccd963bb0a57e2afdc6e11df5a8",
+      "referenceSha256": "006d9a57ca2ddaa2e6024623e8a4b43e165cd21bfb4a7386ff7795c5e2130ce9",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        32420
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 92,
+      "relativeSourcePath": "packages/avatar-core/src/prepared-bundle.ts",
+      "contentBytes": 38445,
+      "contentSha256": "d7080efe93cc9b3fc3dd31a2ba71027b373bfdc04c16c0ed661a71b1f57dcba5",
+      "referenceSha256": "e5c2986ef6c6964415a5161fda720619ce2d9210a33eebd1ad1cde6520e75ca2",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        38445
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 93,
+      "relativeSourcePath": "schemas/prepared-bundle.schema.json",
+      "contentBytes": 1651,
+      "contentSha256": "985a8a67f2a14db344ac1cb0701a6b706478db9e50a6b3de2b0e9c7bca9761c9",
+      "referenceSha256": "b3513013bb9e52939a2f81777c227a5608371f3857b60b05c633504ec09a6989",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        1651
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 94,
+      "relativeSourcePath": "packages/avatar-core/src/body-layer-instructions.ts",
+      "contentBytes": 7871,
+      "contentSha256": "45aa76ea1e718c4a42c5f64456e875e6372ce573c1631966f49fb9e11b041789",
+      "referenceSha256": "0bbec01b6f8132e143a8f4bca17f679ae603e6480bba60c772f19ef624788e47",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        7871
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 95,
+      "relativeSourcePath": "packages/avatar-core/src/camera-scene-instructions.ts",
+      "contentBytes": 5024,
+      "contentSha256": "0c0405f1db11f10299e3dfc7ad79d2f952f291f0b1e8f052d6bfa937fda6afbb",
+      "referenceSha256": "21f185fdd07eb8354e0143c963c19e6d1c7b356cbd914b5bf3cb0d979776b121",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        5024
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 96,
+      "relativeSourcePath": "packages/avatar-core/src/motion-clips.ts",
+      "contentBytes": 16556,
+      "contentSha256": "d85ec9c097d1c21e8a90e1ce419b04746fdad39154900f1d6a9d821e633df35c",
+      "referenceSha256": "542cc5af8527b5b19fccd82ce9f24ef1116f815ffb8c8ed221010fda69903103",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        16556
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 97,
+      "relativeSourcePath": "apps/desktop/avatar-change-protocol.ts",
+      "contentBytes": 3182,
+      "contentSha256": "908dbbdaa0cd44cb7e5d4d8899bdcf3ace1104c32cc74f243f89e56779567f1e",
+      "referenceSha256": "5bbcdd48825b93228192ece8be9131ef6135d14ea44cf6dc5c3669642173c391",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        3182
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 98,
+      "relativeSourcePath": "apps/desktop/expression-family-backup.ts",
+      "contentBytes": 7445,
+      "contentSha256": "09bfc78561493e30cb74478f4fa1e9f135682b9b705b2f2b0c953e791a8effba",
+      "referenceSha256": "e5f7ee130ed611dcef7b7f8436191cff9bb31baefeca04a693ec55ffbd814d4c",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        7445
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 99,
+      "relativeSourcePath": "apps/desktop/preferences.ts",
+      "contentBytes": 8745,
+      "contentSha256": "5bd901efa41668079c166f51dffd548672a7b40ac42e474d324a74a558c2d2d8",
+      "referenceSha256": "97da1b6cd330c5730550914d437c14eab6eecfbee8323c417541687b626b8d61",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        8745
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 100,
+      "relativeSourcePath": "packages/avatar-core/src/source-expression.ts",
+      "contentBytes": 3231,
+      "contentSha256": "f50d6edd08245dd11da0e53176542c1baa4f6ceaf473c1a3f54b3fe41b869df1",
+      "referenceSha256": "cfaa12cf7960d34d628fbb258f43f4446c690de413ff7684afed519b43cd8689",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        3231
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 101,
+      "relativeSourcePath": "packages/avatar-core/src/motion-controller.ts",
+      "contentBytes": 3443,
+      "contentSha256": "0beb21417c2a7b1bbb518c64595914f077c727eb72a7944318ddf02ede39136b",
+      "referenceSha256": "a22232d0c18235f95af5b0899bbe5fe2ef52a546e37a82f873e14cd5eb6e62cc",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        3443
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 102,
+      "relativeSourcePath": "apps/desktop/shared.ts",
+      "contentBytes": 16488,
+      "contentSha256": "23d0c8247635eabecb393624489f6fc68e01f6b48a7be33d35a6d1b19eaf8ce0",
+      "referenceSha256": "1d65b2852ffb1c5eb7deb69ebd1fee95e5cf2241c185935945d9c769a07d757b",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        16488
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 103,
+      "relativeSourcePath": "apps/desktop/shortcut-labels.ts",
+      "contentBytes": 6184,
+      "contentSha256": "a97d278d7aa096a939547db4d61b8817f600de732e4bb42ece174f9946d8f94d",
+      "referenceSha256": "69cdb0ae36afe2080c330ae391f8d7fdf19e376f2037ced20174372b2c036cbc",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        6184
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 104,
+      "relativeSourcePath": "packages/avatar-core/src/aim-control.ts",
+      "contentBytes": 3954,
+      "contentSha256": "c7bf6365f70333fdbdc948ed8e883e76bb0df99bd93e1334e52154ac68ce9195",
+      "referenceSha256": "5f5da1d160de039608b1e9f000488939c99cd1892f9c1c7b04685a128670438f",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        3954
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 105,
+      "relativeSourcePath": "apps/desktop/light-component-installation.ts",
+      "contentBytes": 31388,
+      "contentSha256": "b96961617d44de4f58a28a981c8e04e36df361e6b6bd5d3c8f3b9caa787c5124",
+      "referenceSha256": "297d278abd6f84658842882314fe91fcffbc129853fd110c14c5c7a350d251ae",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        31388
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    },
+    {
+      "sourceIndex": 106,
+      "relativeSourcePath": "apps/desktop/component-installation.ts",
+      "contentBytes": 56182,
+      "contentSha256": "f94b04a0efbbfe925f1b7b44bf1c3c7fb4287d6773dfdb72019cc4f4eb9dd416",
+      "referenceSha256": "72037749e074d11288b10a9970f6172c4f83bfbe5009b2d1e34b1395c18b1ed9",
+      "comparison": "CRLF_LF_ONLY",
+      "range": [
+        0,
+        56182
+      ],
+      "rangeBase": "decoded UTF8 sourcesContent value; JSON escaping prevents direct physical byte mapping",
+      "dependency": null
+    }
+  ]
+}

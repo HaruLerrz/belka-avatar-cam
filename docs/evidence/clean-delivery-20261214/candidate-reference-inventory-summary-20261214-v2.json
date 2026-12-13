@@ -1,0 +1,636 @@
+{
+  "schemaVersion": 2,
+  "kind": "TARGETED_SIX_CANDIDATE_REFERENCE_INVENTORY_SUMMARY",
+  "workOrder": "PR7_COMMENT_7675324289",
+  "headBasis": "bba28f774f309612e3ccc16a23f9160989601b32",
+  "method": {
+    "candidatesReadOnly": 6,
+    "candidateModified": false,
+    "productExecuted": false,
+    "networkUsed": false,
+    "foreground": false,
+    "wholeAuditRerun": false,
+    "freshWholeOuterShaRerun": false,
+    "sourceMapDecodedContentsInspected": true,
+    "candidateIdentityAndSelectedBytesBoundToExistingB1Evidence": true
+  },
+  "candidateRows": [
+    {
+      "family": "28a",
+      "target": "win32-x64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-win32-x64-Setup.exe",
+        "bytes": 198710758,
+        "sha256": "fb189bb6dcf92d878a08c8ad1ddb34370eae1fb8513cdd1c4fc031b5e8fa1987",
+        "crc32": "55866027",
+        "format": {
+          "format": "PE",
+          "machine": "0x8664",
+          "headerOffset": 128,
+          "headerRange": [
+            128,
+            152
+          ],
+          "opaqueSemanticInterpretation": "UNDETERMINED"
+        }
+      },
+      "selectedOuterTextMembersRead": 250,
+      "sourceArchiveFilesRead": 489,
+      "correspondingSourceTarStreamsRead": 0,
+      "actualSelectedMemberShaBinding": "ALL_SELECTED_MEMBERS_MATCH_EXISTING_B1_SHA",
+      "candidateSizeAndMtimeUnchangedDuringRead": true,
+      "freshFullOuterShaRerun": false,
+      "fullOuterShaBasis": {
+        "family": "28a",
+        "target": "win32-x64",
+        "file": "b1-28a-win32-x64-final.json",
+        "bytes": 2553659,
+        "sha256": "73d04cf44e3415f960c20e477504e99c7b18092b8e2c918ec8bc0ccf49cc60e9",
+        "toolSha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+        "actualExitCode": 3
+      },
+      "priorKnownLocatorCount": 0,
+      "priorVerifierExitCode": 3,
+      "priorPatternTierCounts": {
+        "EMAIL_OR_SYNTAX_REVIEW_REQUIRED": 1435,
+        "ATTRIBUTION_OR_CONTACT_REVIEW_REQUIRED": 203,
+        "PATH_REVIEW_REQUIRED": 21
+      }
+    },
+    {
+      "family": "28a",
+      "target": "darwin-arm64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-macOS-Apple-arm64-candidate.zip",
+        "bytes": 158243330,
+        "sha256": "04322c008e4b57a124930994085cab3f84c049b39910569de046b9e210a5a2eb",
+        "crc32": "e65a542c",
+        "format": {
+          "format": "ZIP",
+          "magicRange": [
+            0,
+            4
+          ],
+          "opaqueSemanticInterpretation": "UNDETERMINED"
+        }
+      },
+      "selectedOuterTextMembersRead": 125,
+      "sourceArchiveFilesRead": 489,
+      "correspondingSourceTarStreamsRead": 2,
+      "actualSelectedMemberShaBinding": "ALL_SELECTED_MEMBERS_MATCH_EXISTING_B1_SHA",
+      "candidateSizeAndMtimeUnchangedDuringRead": true,
+      "freshFullOuterShaRerun": false,
+      "fullOuterShaBasis": {
+        "family": "28a",
+        "target": "darwin-arm64",
+        "file": "b1-28a-darwin-arm64-final.json",
+        "bytes": 1625343,
+        "sha256": "066ed12afef71350a54bb3615e408451e7bb26ea35a2133213f907d493debfe7",
+        "toolSha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+        "actualExitCode": 3
+      },
+      "priorKnownLocatorCount": 0,
+      "priorVerifierExitCode": 3,
+      "priorPatternTierCounts": {
+        "EMAIL_OR_SYNTAX_REVIEW_REQUIRED": 88,
+        "PATH_REVIEW_REQUIRED": 23,
+        "ATTRIBUTION_OR_CONTACT_REVIEW_REQUIRED": 134
+      }
+    },
+    {
+      "family": "28a",
+      "target": "darwin-x64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261213-r3-17e2a663c8a4-macOS-Intel-x64-candidate.zip",
+        "bytes": 162698973,
+        "sha256": "18270a8afddb930229d95fd6702111a33cc90062970542afb8e123cb3dd0056d",
+        "crc32": "58a0fb15",
+        "format": {
+          "format": "ZIP",
+          "magicRange": [
+            0,
+            4
+          ],
+          "opaqueSemanticInterpretation": "UNDETERMINED"
+        }
+      },
+      "selectedOuterTextMembersRead": 125,
+      "sourceArchiveFilesRead": 489,
+      "correspondingSourceTarStreamsRead": 2,
+      "actualSelectedMemberShaBinding": "ALL_SELECTED_MEMBERS_MATCH_EXISTING_B1_SHA",
+      "candidateSizeAndMtimeUnchangedDuringRead": true,
+      "freshFullOuterShaRerun": false,
+      "fullOuterShaBasis": {
+        "family": "28a",
+        "target": "darwin-x64",
+        "file": "b1-28a-darwin-x64-final.json",
+        "bytes": 1629087,
+        "sha256": "60082923379d8853901017df6642f359b30839a802b4a04a631670cdb38130c8",
+        "toolSha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+        "actualExitCode": 3
+      },
+      "priorKnownLocatorCount": 0,
+      "priorVerifierExitCode": 3,
+      "priorPatternTierCounts": {
+        "EMAIL_OR_SYNTAX_REVIEW_REQUIRED": 93,
+        "ATTRIBUTION_OR_CONTACT_REVIEW_REQUIRED": 134,
+        "PATH_REVIEW_REQUIRED": 23
+      }
+    },
+    {
+      "family": "94b",
+      "target": "win32-x64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-win32-x64-Setup.exe",
+        "bytes": 198684916,
+        "sha256": "53afdce173546e0f495db44142aa44e482d4c104b83fa0ae776bd3009ab4749b",
+        "crc32": "e2287b2b",
+        "format": {
+          "format": "PE",
+          "machine": "0x8664",
+          "headerOffset": 128,
+          "headerRange": [
+            128,
+            152
+          ],
+          "opaqueSemanticInterpretation": "UNDETERMINED"
+        }
+      },
+      "selectedOuterTextMembersRead": 250,
+      "sourceArchiveFilesRead": 485,
+      "correspondingSourceTarStreamsRead": 0,
+      "actualSelectedMemberShaBinding": "ALL_SELECTED_MEMBERS_MATCH_EXISTING_B1_SHA",
+      "candidateSizeAndMtimeUnchangedDuringRead": true,
+      "freshFullOuterShaRerun": false,
+      "fullOuterShaBasis": {
+        "family": "94b",
+        "target": "win32-x64",
+        "file": "b1-94b-win32-x64-final.json",
+        "bytes": 2549237,
+        "sha256": "d9497f2f0e451e10bb2f85aa432d69df07da277cda9d7fac499e020dc177b95e",
+        "toolSha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+        "actualExitCode": 3
+      },
+      "priorKnownLocatorCount": 0,
+      "priorVerifierExitCode": 3,
+      "priorPatternTierCounts": {
+        "EMAIL_OR_SYNTAX_REVIEW_REQUIRED": 1435,
+        "ATTRIBUTION_OR_CONTACT_REVIEW_REQUIRED": 203,
+        "PATH_REVIEW_REQUIRED": 21
+      }
+    },
+    {
+      "family": "94b",
+      "target": "darwin-arm64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-macOS-Apple-arm64-candidate.zip",
+        "bytes": 158217435,
+        "sha256": "a3711f8057be0961232bdddda6c8755e13788be9e6c7852c9267331abd7e38db",
+        "crc32": "08dfb50e",
+        "format": {
+          "format": "ZIP",
+          "magicRange": [
+            0,
+            4
+          ],
+          "opaqueSemanticInterpretation": "UNDETERMINED"
+        }
+      },
+      "selectedOuterTextMembersRead": 125,
+      "sourceArchiveFilesRead": 485,
+      "correspondingSourceTarStreamsRead": 2,
+      "actualSelectedMemberShaBinding": "ALL_SELECTED_MEMBERS_MATCH_EXISTING_B1_SHA",
+      "candidateSizeAndMtimeUnchangedDuringRead": true,
+      "freshFullOuterShaRerun": false,
+      "fullOuterShaBasis": {
+        "family": "94b",
+        "target": "darwin-arm64",
+        "file": "b1-94b-darwin-arm64-final.json",
+        "bytes": 1620920,
+        "sha256": "ef34c1b76f9c824f73b1a81ae17916324def1aa44392976ca74336860ae354c3",
+        "toolSha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+        "actualExitCode": 3
+      },
+      "priorKnownLocatorCount": 0,
+      "priorVerifierExitCode": 3,
+      "priorPatternTierCounts": {
+        "EMAIL_OR_SYNTAX_REVIEW_REQUIRED": 88,
+        "PATH_REVIEW_REQUIRED": 23,
+        "ATTRIBUTION_OR_CONTACT_REVIEW_REQUIRED": 134
+      }
+    },
+    {
+      "family": "94b",
+      "target": "darwin-x64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261213-r2-38e085f4429e-macOS-Intel-x64-candidate.zip",
+        "bytes": 162673078,
+        "sha256": "2516d323f5fbebaea217a7fae457d3f88f0267e2230d83c9c27caf7cca56420f",
+        "crc32": "e6a50835",
+        "format": {
+          "format": "ZIP",
+          "magicRange": [
+            0,
+            4
+          ],
+          "opaqueSemanticInterpretation": "UNDETERMINED"
+        }
+      },
+      "selectedOuterTextMembersRead": 125,
+      "sourceArchiveFilesRead": 485,
+      "correspondingSourceTarStreamsRead": 2,
+      "actualSelectedMemberShaBinding": "ALL_SELECTED_MEMBERS_MATCH_EXISTING_B1_SHA",
+      "candidateSizeAndMtimeUnchangedDuringRead": true,
+      "freshFullOuterShaRerun": false,
+      "fullOuterShaBasis": {
+        "family": "94b",
+        "target": "darwin-x64",
+        "file": "b1-94b-darwin-x64-final.json",
+        "bytes": 1624664,
+        "sha256": "2d43e24e6bc6446d975822626f3453c176558b77c34e6d5db19c28f61e94518d",
+        "toolSha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+        "actualExitCode": 3
+      },
+      "priorKnownLocatorCount": 0,
+      "priorVerifierExitCode": 3,
+      "priorPatternTierCounts": {
+        "EMAIL_OR_SYNTAX_REVIEW_REQUIRED": 93,
+        "ATTRIBUTION_OR_CONTACT_REVIEW_REQUIRED": 134,
+        "PATH_REVIEW_REQUIRED": 23
+      }
+    }
+  ],
+  "evidence": {
+    "completeTargetedRecord": {
+      "file": "candidate-reference-inventory-20261214.json",
+      "bytes": 10493245,
+      "sha256": "07d02438d4db38fb1c9caa7883594ae2691f950025da78cd8f092fe080c2142b",
+      "publicationStatus": "LOCAL_ONLY_LARGE_REDACTED_RECORD"
+    },
+    "actualExecution": {
+      "file": "candidate-reference-inventory-20261214.execution.json",
+      "bytes": 1210,
+      "sha256": "ff01e5ac9a9ae9e262bcc04064a714dfb017d186a63f6442e4706c9c455a6395"
+    },
+    "originalB1Reports": [
+      {
+        "family": "28a",
+        "target": "win32-x64",
+        "file": "b1-28a-win32-x64-final.json",
+        "bytes": 2553659,
+        "sha256": "73d04cf44e3415f960c20e477504e99c7b18092b8e2c918ec8bc0ccf49cc60e9",
+        "toolSha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+        "actualExitCode": 3
+      },
+      {
+        "family": "28a",
+        "target": "darwin-arm64",
+        "file": "b1-28a-darwin-arm64-final.json",
+        "bytes": 1625343,
+        "sha256": "066ed12afef71350a54bb3615e408451e7bb26ea35a2133213f907d493debfe7",
+        "toolSha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+        "actualExitCode": 3
+      },
+      {
+        "family": "28a",
+        "target": "darwin-x64",
+        "file": "b1-28a-darwin-x64-final.json",
+        "bytes": 1629087,
+        "sha256": "60082923379d8853901017df6642f359b30839a802b4a04a631670cdb38130c8",
+        "toolSha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+        "actualExitCode": 3
+      },
+      {
+        "family": "94b",
+        "target": "win32-x64",
+        "file": "b1-94b-win32-x64-final.json",
+        "bytes": 2549237,
+        "sha256": "d9497f2f0e451e10bb2f85aa432d69df07da277cda9d7fac499e020dc177b95e",
+        "toolSha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+        "actualExitCode": 3
+      },
+      {
+        "family": "94b",
+        "target": "darwin-arm64",
+        "file": "b1-94b-darwin-arm64-final.json",
+        "bytes": 1620920,
+        "sha256": "ef34c1b76f9c824f73b1a81ae17916324def1aa44392976ca74336860ae354c3",
+        "toolSha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+        "actualExitCode": 3
+      },
+      {
+        "family": "94b",
+        "target": "darwin-x64",
+        "file": "b1-94b-darwin-x64-final.json",
+        "bytes": 1624664,
+        "sha256": "2d43e24e6bc6446d975822626f3453c176558b77c34e6d5db19c28f61e94518d",
+        "toolSha256": "6201405163e783b036fe59bc7c75de1f57a9f266e497b1ee4f9ec30a31e8c522",
+        "actualExitCode": 3
+      }
+    ],
+    "exactCommittedTreeContentLinks": {
+      "file": "candidate-reference-object-links-20261214.json",
+      "bytes": 2735,
+      "sha256": "9425bb191dd2179c4b7e07fd30ac76b71fc11a690841b616e05e389e4b7d15be"
+    }
+  },
+  "directKnownPrivateMatchCount": 0,
+  "privateSeedOrTreeExplicitTokenPrefixMatches7To40": 0,
+  "importantDistinction": "The prior exact sensitive commit locator is absent, but a different published baseline blob locator retrieves a document containing it. New-source integrity and historical public exposure are separate.",
+  "projectObjectAnchors": [
+    {
+      "refAlias": "REF_0005",
+      "tokenLength": 40,
+      "tokenSha256": "1275ea95c7cb44e6e7974f5ab10acdd6caec94ad82b0e6589978cf0504890769",
+      "resolvedLocalObjectType": "commit",
+      "classification": "GENERAL_SOURCE_IDENTITY_AND_CONFIRMED_COMMITTED_TREE_CONTENT_ROUTE_TO_SENSITIVE_HISTORY_LOCATOR",
+      "parentHopsToConfirmedPrivateSeed": null,
+      "referencedBlobContainsConfirmedPrivateOrLocator": false,
+      "referencedBlobBytesRead": null,
+      "occurrenceCount": 27,
+      "identityFieldCount": 26,
+      "locationClassCounts": {
+        "SIDECAR": 10,
+        "OUTER_PROVENANCE": 6,
+        "OUTER_BUILD_IDENTITY": 3,
+        "OUTER_LICENSE_SOURCE_IDENTITY": 1,
+        "OUTER_PACKAGE_INPUTS": 7
+      },
+      "familyTargetCounts": {
+        "28a/win32-x64": 11,
+        "28a/darwin-arm64": 8,
+        "28a/darwin-x64": 8
+      },
+      "committedTreeContentRoute": [
+        {
+          "role": "KNOWN_SENSITIVE_LOCATOR",
+          "matchingTrackedFiles": 0,
+          "readStatus": "EXACT_FIXED_STRING_IN_COMMITTED_TREE"
+        },
+        {
+          "role": "CONFIRMED_BASELINE_BLOB_REF_0008",
+          "matchingTrackedFiles": 1,
+          "readStatus": "EXACT_FIXED_STRING_IN_COMMITTED_TREE"
+        }
+      ],
+      "publicEndpointAvailability": "NOT_TESTED_BY_THIS_OFFLINE_PROBE"
+    },
+    {
+      "refAlias": "REF_0007",
+      "tokenLength": 40,
+      "tokenSha256": "22407d2b131afbe8449d2fc1f700a56dfdc9f6f2b0863a91e2ea5cc7a28f978f",
+      "resolvedLocalObjectType": "commit",
+      "classification": "GENERAL_SOURCE_IDENTITY_AND_CONFIRMED_COMMITTED_TREE_CONTENT_ROUTE_TO_SENSITIVE_HISTORY_LOCATOR",
+      "parentHopsToConfirmedPrivateSeed": null,
+      "referencedBlobContainsConfirmedPrivateOrLocator": false,
+      "referencedBlobBytesRead": null,
+      "occurrenceCount": 42,
+      "identityFieldCount": 15,
+      "locationClassCounts": {
+        "SIDECAR": 3,
+        "OUTER_APPLICATION_METADATA": 3,
+        "OUTER_PROVENANCE": 3,
+        "SOURCE_REBUILD_OVERVIEW": 6,
+        "SOURCE_ROOT_PACKAGE": 3,
+        "SOURCE_REBUILD_HELPER": 6,
+        "SOURCE_OLD_REBUILD_QA": 15,
+        "OUTER_PACKAGE_INPUTS": 3
+      },
+      "familyTargetCounts": {
+        "28a/win32-x64": 10,
+        "28a/darwin-arm64": 10,
+        "28a/darwin-x64": 10,
+        "94b/win32-x64": 4,
+        "94b/darwin-arm64": 4,
+        "94b/darwin-x64": 4
+      },
+      "committedTreeContentRoute": [
+        {
+          "role": "KNOWN_SENSITIVE_LOCATOR",
+          "matchingTrackedFiles": 1,
+          "readStatus": "EXACT_FIXED_STRING_IN_COMMITTED_TREE"
+        },
+        {
+          "role": "CONFIRMED_BASELINE_BLOB_REF_0008",
+          "matchingTrackedFiles": 0,
+          "readStatus": "EXACT_FIXED_STRING_IN_COMMITTED_TREE"
+        }
+      ],
+      "publicEndpointAvailability": "NOT_TESTED_BY_THIS_OFFLINE_PROBE"
+    },
+    {
+      "refAlias": "REF_0008",
+      "tokenLength": 40,
+      "tokenSha256": "a2ccd26a1d27318e087c980bd76ab942e91deb2b60ce71ae5fef78579d3fb405",
+      "resolvedLocalObjectType": "blob",
+      "classification": "CONFIRMED_GIT_BLOB_REFERENCE_TO_PRIVATE_VALUE_OR_SENSITIVE_HISTORY_LOCATOR",
+      "parentHopsToConfirmedPrivateSeed": null,
+      "referencedBlobContainsConfirmedPrivateOrLocator": true,
+      "referencedBlobBytesRead": 14822,
+      "occurrenceCount": 16,
+      "identityFieldCount": 10,
+      "locationClassCounts": {
+        "SIDECAR": 2,
+        "OUTER_PROVENANCE": 6,
+        "SOURCE_REBUILD_HELPER": 6,
+        "OUTER_PACKAGE_INPUTS": 2
+      },
+      "familyTargetCounts": {
+        "28a/win32-x64": 4,
+        "28a/darwin-arm64": 2,
+        "28a/darwin-x64": 2,
+        "94b/win32-x64": 4,
+        "94b/darwin-arm64": 2,
+        "94b/darwin-x64": 2
+      }
+    },
+    {
+      "refAlias": "REF_0457",
+      "tokenLength": 40,
+      "tokenSha256": "8fc9f6bad403ae8a070e4a4af73c7de4c3d8c22cf559c842948c6b3b7b763c5e",
+      "resolvedLocalObjectType": "commit",
+      "classification": "GENERAL_SOURCE_IDENTITY_AND_CONFIRMED_COMMITTED_TREE_CONTENT_ROUTE_TO_SENSITIVE_HISTORY_LOCATOR",
+      "parentHopsToConfirmedPrivateSeed": null,
+      "referencedBlobContainsConfirmedPrivateOrLocator": false,
+      "referencedBlobBytesRead": null,
+      "occurrenceCount": 27,
+      "identityFieldCount": 15,
+      "locationClassCounts": {
+        "SOURCE_REBUILD_HELPER": 6,
+        "SIDECAR": 3,
+        "OUTER_APPLICATION_METADATA": 3,
+        "OUTER_PROVENANCE": 3,
+        "SOURCE_REBUILD_OVERVIEW": 3,
+        "SOURCE_ROOT_PACKAGE": 3,
+        "SOURCE_OLD_REBUILD_QA": 3,
+        "OUTER_PACKAGE_INPUTS": 3
+      },
+      "familyTargetCounts": {
+        "28a/win32-x64": 1,
+        "28a/darwin-arm64": 1,
+        "28a/darwin-x64": 1,
+        "94b/win32-x64": 8,
+        "94b/darwin-arm64": 8,
+        "94b/darwin-x64": 8
+      },
+      "committedTreeContentRoute": [
+        {
+          "role": "KNOWN_SENSITIVE_LOCATOR",
+          "matchingTrackedFiles": 1,
+          "readStatus": "EXACT_FIXED_STRING_IN_COMMITTED_TREE"
+        },
+        {
+          "role": "CONFIRMED_BASELINE_BLOB_REF_0008",
+          "matchingTrackedFiles": 0,
+          "readStatus": "EXACT_FIXED_STRING_IN_COMMITTED_TREE"
+        }
+      ],
+      "publicEndpointAvailability": "NOT_TESTED_BY_THIS_OFFLINE_PROBE"
+    },
+    {
+      "refAlias": "REF_0626",
+      "tokenLength": 40,
+      "tokenSha256": "7ff7a57fe5129b8f789784473447e869b7168e2903e61b679778e282fb03948d",
+      "resolvedLocalObjectType": "commit",
+      "classification": "GENERAL_SOURCE_IDENTITY_AND_CONFIRMED_COMMITTED_TREE_CONTENT_ROUTE_TO_SENSITIVE_HISTORY_LOCATOR",
+      "parentHopsToConfirmedPrivateSeed": null,
+      "referencedBlobContainsConfirmedPrivateOrLocator": false,
+      "referencedBlobBytesRead": null,
+      "occurrenceCount": 27,
+      "identityFieldCount": 26,
+      "locationClassCounts": {
+        "SIDECAR": 10,
+        "OUTER_PROVENANCE": 6,
+        "OUTER_BUILD_IDENTITY": 3,
+        "OUTER_LICENSE_SOURCE_IDENTITY": 1,
+        "OUTER_PACKAGE_INPUTS": 7
+      },
+      "familyTargetCounts": {
+        "94b/win32-x64": 11,
+        "94b/darwin-arm64": 8,
+        "94b/darwin-x64": 8
+      },
+      "committedTreeContentRoute": [
+        {
+          "role": "KNOWN_SENSITIVE_LOCATOR",
+          "matchingTrackedFiles": 0,
+          "readStatus": "EXACT_FIXED_STRING_IN_COMMITTED_TREE"
+        },
+        {
+          "role": "CONFIRMED_BASELINE_BLOB_REF_0008",
+          "matchingTrackedFiles": 1,
+          "readStatus": "EXACT_FIXED_STRING_IN_COMMITTED_TREE"
+        }
+      ],
+      "publicEndpointAvailability": "NOT_TESTED_BY_THIS_OFFLINE_PROBE"
+    }
+  ],
+  "historicalFingerprintOrTagPrefixes": [
+    {
+      "refAlias": "REF_0006",
+      "tokenLength": 12,
+      "tokenSha256": "dd1beb0284c4a772df67b69e6090f742aea457d14b8fe63e1d9cc47041076b41",
+      "resolvedLocalObjectType": null,
+      "classification": "HISTORICAL_FINGERPRINT_OR_TAG_PREFIX_NOT_A_GIT_COMMIT_IDENTITY",
+      "parentHopsToConfirmedPrivateSeed": null,
+      "referencedBlobContainsConfirmedPrivateOrLocator": false,
+      "referencedBlobBytesRead": null,
+      "occurrenceCount": 24,
+      "identityFieldCount": 0,
+      "locationClassCounts": {
+        "SIDECAR": 3,
+        "OUTER_APPLICATION_METADATA": 3,
+        "OUTER_PROVENANCE": 3,
+        "SOURCE_ROOT_PACKAGE": 3,
+        "SOURCE_OLD_REBUILD_QA": 9,
+        "OUTER_PACKAGE_INPUTS": 3
+      },
+      "familyTargetCounts": {
+        "28a/win32-x64": 7,
+        "28a/darwin-arm64": 7,
+        "28a/darwin-x64": 7,
+        "94b/win32-x64": 1,
+        "94b/darwin-arm64": 1,
+        "94b/darwin-x64": 1
+      }
+    },
+    {
+      "refAlias": "REF_0332",
+      "tokenLength": 12,
+      "tokenSha256": "9da48272432fe79b73be63e376ed4af6d8183510089fd611d74d867b184564e2",
+      "resolvedLocalObjectType": null,
+      "classification": "HISTORICAL_FINGERPRINT_OR_TAG_PREFIX_NOT_A_GIT_COMMIT_IDENTITY",
+      "parentHopsToConfirmedPrivateSeed": null,
+      "referencedBlobContainsConfirmedPrivateOrLocator": false,
+      "referencedBlobBytesRead": null,
+      "occurrenceCount": 69,
+      "identityFieldCount": 0,
+      "locationClassCounts": {
+        "SOURCE_README": 6,
+        "SOURCE_HISTORY_DOCUMENTATION": 42,
+        "SOURCE_OTHER": 3,
+        "SIDECAR": 3,
+        "OUTER_APPLICATION_METADATA": 3,
+        "OUTER_PROVENANCE": 3,
+        "SOURCE_ROOT_PACKAGE": 3,
+        "SOURCE_OLD_REBUILD_QA": 3,
+        "OUTER_PACKAGE_INPUTS": 3
+      },
+      "familyTargetCounts": {
+        "28a/win32-x64": 10,
+        "28a/darwin-arm64": 10,
+        "28a/darwin-x64": 10,
+        "94b/win32-x64": 13,
+        "94b/darwin-arm64": 13,
+        "94b/darwin-x64": 13
+      }
+    }
+  ],
+  "ownRepositoryEntryPoints": {
+    "count": 27,
+    "locationClassCounts": {
+      "SOURCE_REBUILD_OVERVIEW": 6,
+      "SOURCE_README": 12,
+      "SOURCE_HISTORY_DOCUMENTATION": 9
+    },
+    "classification": "GENERAL_REPOSITORY_IDENTITY_WITH_SEPARATE_PR_METADATA_HISTORY_ROUTE; not itself the exact sensitive locator"
+  },
+  "requiredComponentFinding": {
+    "knownProjectObjectAnchorOrOwnRepositoryLinkInRequiredNativeRuntimeMetadata": 0,
+    "scope": "Fresh selected outer text/JSON/maps and complete SOURCE member bytes of all6 candidates; local object classification and exact known identifiers. Additional 33 required native/runtime/light source metadata files read.",
+    "decision": "No present reference evidence requires rebuilding native/runtime components. Preserve their exact bytes, dependency pins, notices and required corresponding source; replace public source/provenance and generate new app build identity.",
+    "limits": "No unqualified privacy clearance for opaque binaries, dynamic constructed references, arbitrary abbreviations or unresolved digests."
+  },
+  "requiredCorrespondingSource": {
+    "macArchiveStreamsRead": 8,
+    "perMacCandidate": 2,
+    "windowsArchiveStreamsRead": 0,
+    "policy": "Preserve existing complete required corresponding source, licensing and upstream identity references. New Belka source content can be verified by a zero-parent clean-root archive without embedding old Belka Git lineage. This inventory is not a legal compliance opinion."
+  },
+  "recommendedMinimumChange": [
+    "Create a new committed zero-parent clean source root, preserving required runtime/build source and dependency/legally required source content.",
+    "Replace root provenance marker with schema2 family/label/date/sourcePolicySha256; remove historicalTag/historicalFingerprint/safeSourceRef/baselineGitBlob and old-line correction lineage.",
+    "Use SOURCE-POLICY.json content SHA256 bindings plus exact root Git archive; app sourceRevision is the new root commit. Keep old lineage solely in private local review records.",
+    "Rewrite packaged source README/rebuild overview and omit nonbuild history/audit/old QA material. Classify and preserve necessary upstream refs and ordinary author/repository identity; do not claim the new island is unsearchable.",
+    "Generate new filenames, fingerprints, SHA and sidecars after source/provenance changes; preserve the six current candidates and historical cloud records unchanged."
+  ],
+  "publicRouteLimits": {
+    "sensitiveSeedCommitAvailableLocally": false,
+    "localParentRouteToSensitiveSeedConfirmed": false,
+    "why": "The private seed is not present in the local object database; no parent ancestry route is claimed. Exact committed-tree content reads confirm all four existing source/base commit anchors lead to a known sensitive locator directly through a source document or via the referenced baseline blob. Current anonymous GitHub endpoint availability is separate B2 evidence.",
+    "generalRepositoryIdentityDoesNotEqualExactPrivateLocator": true,
+    "localCommittedTreeContentRoutesConfirmed": 4
+  },
+  "remainingLimits": [
+    "No universal privacy clearance: prior B1 review-required pattern results remain.",
+    "Opaque binary interpretation and undiscovered encodings/dynamic URL construction remain unknown.",
+    "Only one previously confirmed sensitive source seed and its parents/tree are classified; no claim that all historical sensitive commits are exhausted.",
+    "A repository entry link is a risk route; exact current public endpoint proof must be joined with separate B2 GitHub evidence.",
+    "Complete candidate outer SHA was not rerun; exact fresh selected member SHA and size/mtime stability bind this targeted read to the existing B1 report."
+  ],
+  "publicationPermission": "NONE",
+  "supersedesSummary": {
+    "file": "candidate-reference-inventory-summary-20261214.json",
+    "reason": "Additional exact committed-tree content probe confirmed routes beyond parent-ancestry checks."
+  }
+}

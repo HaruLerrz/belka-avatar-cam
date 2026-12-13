@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 3,
+  "kind": "OPERATIVE_DOWNLOAD_RESTORATION_PROPOSAL_V3_INDEX",
+  "createdAtUTC": "2026-12-13T17:29:31.510780+00:00",
+  "status": "LOCAL_DELTA_VERIFIED_SCOPED_NOT_GO_AWAIT_FORMAL_REVIEW_AND_DIRECTOR",
+  "operativeProposal": {
+    "file": "new-publication-plan-20261214-v3.json",
+    "bytes": 48892,
+    "sha256": "4dc4a29ccee008510a3d094162f62428aff3b152bd47800a0a764c99e43d8cc3"
+  },
+  "files": [
+    {
+      "file": "new-publication-plan-20261214-v3.json",
+      "bytes": 48892,
+      "sha256": "4dc4a29ccee008510a3d094162f62428aff3b152bd47800a0a764c99e43d8cc3"
+    },
+    {
+      "file": "new-publication-v3-v2-input-mapping-20261214.json",
+      "bytes": 3754,
+      "sha256": "7e4a8e1ee7139401e54abe3d4cf80da53c66c98c15749a978bb41cb2d167d9ab"
+    },
+    {
+      "file": "NEW-PUBLICATION-PLAN-README-20261214-v3.md",
+      "bytes": 2673,
+      "sha256": "b11233334a258fb5d6d88a5de406cd1182227c69c10b51308f1d9d183f59fff7"
+    },
+    {
+      "file": "new-publication-plan-privacy-guard-20261214-v3.json",
+      "bytes": 1446,
+      "sha256": "d5f1404cc4833b30563c42f911554e6a80b0d7869466ffbc0255e27cddea03cf"
+    }
+  ],
+  "reusedV2AssetManifest": {
+    "file": "new-publication-assets-20261214-v2.json",
+    "bytes": 9158,
+    "sha256": "e0e940979e017fe7781085d8057e9d41c73b278f2427c30894037d720305f0b4"
+  },
+  "v2PriorSnapshot": {
+    "file": "new-publication-plan-20261214-v2.json",
+    "bytes": 30194,
+    "sha256": "fbc405f610cd7f13e7bd7e366d78d47dca42d48ce9e25402773ce84499ddcfb2"
+  },
+  "v2Disposition": "Historical pending-delta snapshot; not a standalone approval/execution target",
+  "metadataEvidenceDependencies": [
+    {
+      "file": "corrected-six-candidate-manifest-20261214.json",
+      "bytes": 4268,
+      "sha256": "8cad72f68d10a3112ac8558f2d4723b293b75eec9073641be85f6932c41f845d"
+    },
+    {
+      "file": "six-delta-matrix-v1.execution.json",
+      "bytes": 2076,
+      "sha256": "b3e6c076f12e15ed1414842637ef3cca053badc7881679ed1c74dcc969609f99"
+    },
+    {
+      "file": "public-clean-delta-v1/manifest.json",
+      "bytes": 24864,
+      "sha256": "63336a03e8fca01d779ee6e5c988331d128093db42698f7a4e920faa2335165e"
+    },
+    {
+      "file": "new-windows-setup-stub-supplement-20261214.json",
+      "bytes": 4007,
+      "sha256": "d91a2f77d1d584fa411871adf8fec6cfe0f1662691e193ec9e23f7708485c5ae"
+    },
+    {
+      "file": "new-publication-plan-peer-review-20261214-v1.json",
+      "bytes": 2925,
+      "sha256": "28552a1df227ffbd59519be13b4f851817ab61c53c441e7b126dd94964b7f746"
+    },
+    {
+      "file": "verify_clean_candidate_delta.py",
+      "bytes": 32574,
+      "sha256": "9446f2e0c574e796b4c3ff22a2902b97adb43d0bdd3837667c359c1a87bc809d"
+    }
+  ],
+  "approvalBinding": "External approval must bind immutable v3 final SHA plus all six explicit main SHA identities; no approval granted here",
+  "acceptanceBoundary": {
+    "localDelta": "LOCAL_DELTA_VERIFIED_SCOPED",
+    "supervisorBytes": "SUPERVISOR_BYTES_UNVERIFIED",
+    "monitorFormalReview": "NOT_GRANTED",
+    "directorExactApproval": "NOT_GRANTED",
+    "opaqueRole104": "UNKNOWN",
+    "historyExposure": "HISTORY_EXPOSURE_OPEN",
+    "publication": "NOT_PUBLISHED"
+  },
+  "noNewAssetOrPayloadBytes": true,
+  "noMainPackageOrFourSmallUploadRehash": true,
+  "noGitHubReleaseNetworkOrCloudMutation": true
+}

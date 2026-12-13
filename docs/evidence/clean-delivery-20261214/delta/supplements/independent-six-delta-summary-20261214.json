@@ -1,0 +1,448 @@
+{
+  "schemaVersion": 1,
+  "kind": "ACTUAL_INDEPENDENT_SIX_DELTA_SUMMARY_NOT_SUPERVISOR_ACCEPTANCE",
+  "verifierSha256": "9446f2e0c574e796b4c3ff22a2902b97adb43d0bdd3837667c359c1a87bc809d",
+  "inputManifestSha256": "8cad72f68d10a3112ac8558f2d4723b293b75eec9073641be85f6932c41f845d",
+  "rows": [
+    {
+      "family": "28a",
+      "target": "darwin-arm64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-macOS-Apple-arm64-candidate.zip",
+        "bytes": 157821008,
+        "sha256": "2cb6dece09339eb9d77e696e4e86dea2a0ec2645d43553286301e643fc989656",
+        "crc32": "43926989",
+        "format": {
+          "format": "ZIP",
+          "magicRange": [
+            0,
+            4
+          ],
+          "opaqueSemanticInterpretation": "UNDETERMINED"
+        }
+      },
+      "rawReport": {
+        "file": "delta-28a-darwin-arm64-v1.json",
+        "bytes": 673222,
+        "sha256": "ba8701fb2d978b99439c468acbca5d655c723076a98d37822db120eb86013a20"
+      },
+      "sourceCommit": "538e6ccb566bd14415f6f7f5badf49bab6d0a116",
+      "sourcePolicySha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7",
+      "sourceFilesRawExactToGit": 395,
+      "originalSourceBytePinsRawExact": [
+        {
+          "relativePath": "tools/motion-runtime-artifacts.json",
+          "bytes": 11550,
+          "sha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/installer.py",
+          "bytes": 20825,
+          "sha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+          "bytes": 2553227,
+          "sha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        }
+      ],
+      "outerMemberCount": 395,
+      "unchangedOuterMembers": 390,
+      "changedOuterMetadataMembers": 5,
+      "sourceMapsUnchanged": 5,
+      "sourceContentBindings": 168,
+      "sourceContentComparisonCounts": {
+        "CRLF_LF_ONLY": 76,
+        "RAW_EXACT": 92
+      },
+      "knownReferenceCount": 0,
+      "inheritedOpaqueObjectsStillUnknown": 253,
+      "newOrChangedPatternFindingCount": 15,
+      "newOrChangedPatternTierCounts": {
+        "EMAIL_OR_SYNTAX_REVIEW_REQUIRED": 5,
+        "PATH_REVIEW_REQUIRED": 9,
+        "RESERVED_EXAMPLE_DOMAIN": 1
+      },
+      "technicalGateStatus": "PASS_FIXED_SOURCE_DELTA_AND_KNOWN_REFERENCE_GATES",
+      "actualVerifierExitCode": 3,
+      "seconds": 140.031
+    },
+    {
+      "family": "28a",
+      "target": "darwin-x64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-macOS-Intel-x64-candidate.zip",
+        "bytes": 162276653,
+        "sha256": "79f06565d719e56a2ab0afaf28b41bb720a3d0c2cbbb811f4398de3145bda4da",
+        "crc32": "a05e1eab",
+        "format": {
+          "format": "ZIP",
+          "magicRange": [
+            0,
+            4
+          ],
+          "opaqueSemanticInterpretation": "UNDETERMINED"
+        }
+      },
+      "rawReport": {
+        "file": "delta-28a-darwin-x64-v1.json",
+        "bytes": 673070,
+        "sha256": "de1770fe829be7d18962a45bdaab340a21a976e8ba189d810feedadb08457c13"
+      },
+      "sourceCommit": "538e6ccb566bd14415f6f7f5badf49bab6d0a116",
+      "sourcePolicySha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7",
+      "sourceFilesRawExactToGit": 395,
+      "originalSourceBytePinsRawExact": [
+        {
+          "relativePath": "tools/motion-runtime-artifacts.json",
+          "bytes": 11550,
+          "sha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/installer.py",
+          "bytes": 20825,
+          "sha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+          "bytes": 2553227,
+          "sha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        }
+      ],
+      "outerMemberCount": 395,
+      "unchangedOuterMembers": 390,
+      "changedOuterMetadataMembers": 5,
+      "sourceMapsUnchanged": 5,
+      "sourceContentBindings": 168,
+      "sourceContentComparisonCounts": {
+        "CRLF_LF_ONLY": 76,
+        "RAW_EXACT": 92
+      },
+      "knownReferenceCount": 0,
+      "inheritedOpaqueObjectsStillUnknown": 253,
+      "newOrChangedPatternFindingCount": 15,
+      "newOrChangedPatternTierCounts": {
+        "EMAIL_OR_SYNTAX_REVIEW_REQUIRED": 5,
+        "PATH_REVIEW_REQUIRED": 9,
+        "RESERVED_EXAMPLE_DOMAIN": 1
+      },
+      "technicalGateStatus": "PASS_FIXED_SOURCE_DELTA_AND_KNOWN_REFERENCE_GATES",
+      "actualVerifierExitCode": 3,
+      "seconds": 141.235
+    },
+    {
+      "family": "28a",
+      "target": "win32-x64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-28a-20261214-r5-547ac3e63e51-win32-x64-Setup.exe",
+        "bytes": 198288232,
+        "sha256": "3c19152a079b8c418d159acff4ada6cc813392586545ccb7b423bd1545bf1250",
+        "crc32": "10a50209",
+        "format": {
+          "format": "PE",
+          "machine": "0x8664",
+          "headerOffset": 128,
+          "headerRange": [
+            128,
+            152
+          ],
+          "opaqueSemanticInterpretation": "UNDETERMINED"
+        }
+      },
+      "rawReport": {
+        "file": "delta-28a-win32-x64-v1.json",
+        "bytes": 600380,
+        "sha256": "f5b345fde35829b023cf54945e8c83fcb11400415a0440d5e88f6c198b939b94"
+      },
+      "sourceCommit": "538e6ccb566bd14415f6f7f5badf49bab6d0a116",
+      "sourcePolicySha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7",
+      "sourceFilesRawExactToGit": 395,
+      "originalSourceBytePinsRawExact": [
+        {
+          "relativePath": "tools/motion-runtime-artifacts.json",
+          "bytes": 11550,
+          "sha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/installer.py",
+          "bytes": 20825,
+          "sha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+          "bytes": 2553227,
+          "sha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        }
+      ],
+      "outerMemberCount": 338,
+      "unchangedOuterMembers": 332,
+      "changedOuterMetadataMembers": 6,
+      "sourceMapsUnchanged": 5,
+      "sourceContentBindings": 168,
+      "sourceContentComparisonCounts": {
+        "CRLF_LF_ONLY": 76,
+        "RAW_EXACT": 92
+      },
+      "knownReferenceCount": 0,
+      "inheritedOpaqueObjectsStillUnknown": 91,
+      "newOrChangedPatternFindingCount": 15,
+      "newOrChangedPatternTierCounts": {
+        "EMAIL_OR_SYNTAX_REVIEW_REQUIRED": 5,
+        "PATH_REVIEW_REQUIRED": 9,
+        "RESERVED_EXAMPLE_DOMAIN": 1
+      },
+      "technicalGateStatus": "PASS_FIXED_SOURCE_DELTA_AND_KNOWN_REFERENCE_GATES",
+      "actualVerifierExitCode": 3,
+      "seconds": 180.453,
+      "sfxStub": {
+        "oldPhysicalSha256": "2d7eb564ee42845ed43e5bab7bc9dba4d3d5766627a733bdcdfe48d589edfc4c",
+        "newPhysicalSha256": "e7f4fe39567b90ae5e1589fe029db5fa2985ce035ccc48a6e22c72c685a59a54",
+        "identicalToPrior": false,
+        "semanticStatus": "OPAQUE_UNKNOWN",
+        "freshGenericAndSourceSupplement": {
+          "file": "supplements/new-windows-setup-stub-supplement-20261214.json",
+          "sha256": "d91a2f77d1d584fa411871adf8fec6cfe0f1662691e193ec9e23f7708485c5ae"
+        },
+        "notClearedByUnchangedPayload": true
+      }
+    },
+    {
+      "family": "94b",
+      "target": "darwin-arm64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261214-r4-89bf63e37230-macOS-Apple-arm64-candidate.zip",
+        "bytes": 157821006,
+        "sha256": "9d82e2fbe7a05300927047078cbf73df6d045b69b969b38b435e5b395b38c46c",
+        "crc32": "782a94fd",
+        "format": {
+          "format": "ZIP",
+          "magicRange": [
+            0,
+            4
+          ],
+          "opaqueSemanticInterpretation": "UNDETERMINED"
+        }
+      },
+      "rawReport": {
+        "file": "delta-94b-darwin-arm64-v1.json",
+        "bytes": 673222,
+        "sha256": "cd9e1280593a7e0df7a255be33987a1022ae2053acf7366d749f8652f74e3fa1"
+      },
+      "sourceCommit": "390d058423050bdfa76a3a75bc1d1909550d41ee",
+      "sourcePolicySha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7",
+      "sourceFilesRawExactToGit": 395,
+      "originalSourceBytePinsRawExact": [
+        {
+          "relativePath": "tools/motion-runtime-artifacts.json",
+          "bytes": 11550,
+          "sha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/installer.py",
+          "bytes": 20825,
+          "sha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+          "bytes": 2553227,
+          "sha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        }
+      ],
+      "outerMemberCount": 395,
+      "unchangedOuterMembers": 390,
+      "changedOuterMetadataMembers": 5,
+      "sourceMapsUnchanged": 5,
+      "sourceContentBindings": 168,
+      "sourceContentComparisonCounts": {
+        "CRLF_LF_ONLY": 76,
+        "RAW_EXACT": 92
+      },
+      "knownReferenceCount": 0,
+      "inheritedOpaqueObjectsStillUnknown": 253,
+      "newOrChangedPatternFindingCount": 15,
+      "newOrChangedPatternTierCounts": {
+        "EMAIL_OR_SYNTAX_REVIEW_REQUIRED": 5,
+        "PATH_REVIEW_REQUIRED": 9,
+        "RESERVED_EXAMPLE_DOMAIN": 1
+      },
+      "technicalGateStatus": "PASS_FIXED_SOURCE_DELTA_AND_KNOWN_REFERENCE_GATES",
+      "actualVerifierExitCode": 3,
+      "seconds": 136.703
+    },
+    {
+      "family": "94b",
+      "target": "darwin-x64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261214-r4-89bf63e37230-macOS-Intel-x64-candidate.zip",
+        "bytes": 162276649,
+        "sha256": "141b6c893b2250a1b1000755500c7e98e05db3cc45f538cd30950e8d2b136f53",
+        "crc32": "911c298c",
+        "format": {
+          "format": "ZIP",
+          "magicRange": [
+            0,
+            4
+          ],
+          "opaqueSemanticInterpretation": "UNDETERMINED"
+        }
+      },
+      "rawReport": {
+        "file": "delta-94b-darwin-x64-v1.json",
+        "bytes": 673070,
+        "sha256": "0af396d92f63355bc17746d46c5521a3bfd57d0e8991ba069b5048ade1584fa0"
+      },
+      "sourceCommit": "390d058423050bdfa76a3a75bc1d1909550d41ee",
+      "sourcePolicySha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7",
+      "sourceFilesRawExactToGit": 395,
+      "originalSourceBytePinsRawExact": [
+        {
+          "relativePath": "tools/motion-runtime-artifacts.json",
+          "bytes": 11550,
+          "sha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/installer.py",
+          "bytes": 20825,
+          "sha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+          "bytes": 2553227,
+          "sha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        }
+      ],
+      "outerMemberCount": 395,
+      "unchangedOuterMembers": 390,
+      "changedOuterMetadataMembers": 5,
+      "sourceMapsUnchanged": 5,
+      "sourceContentBindings": 168,
+      "sourceContentComparisonCounts": {
+        "CRLF_LF_ONLY": 76,
+        "RAW_EXACT": 92
+      },
+      "knownReferenceCount": 0,
+      "inheritedOpaqueObjectsStillUnknown": 253,
+      "newOrChangedPatternFindingCount": 15,
+      "newOrChangedPatternTierCounts": {
+        "EMAIL_OR_SYNTAX_REVIEW_REQUIRED": 5,
+        "PATH_REVIEW_REQUIRED": 9,
+        "RESERVED_EXAMPLE_DOMAIN": 1
+      },
+      "technicalGateStatus": "PASS_FIXED_SOURCE_DELTA_AND_KNOWN_REFERENCE_GATES",
+      "actualVerifierExitCode": 3,
+      "seconds": 130.547
+    },
+    {
+      "family": "94b",
+      "target": "win32-x64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-rebuild-94b-20261214-r4-89bf63e37230-win32-x64-Setup.exe",
+        "bytes": 198288230,
+        "sha256": "d8ad6bb4f47a7e1a8ea508bb888d5543e39002a1e0c47d57ee87c2c7fb658488",
+        "crc32": "b75b122c",
+        "format": {
+          "format": "PE",
+          "machine": "0x8664",
+          "headerOffset": 128,
+          "headerRange": [
+            128,
+            152
+          ],
+          "opaqueSemanticInterpretation": "UNDETERMINED"
+        }
+      },
+      "rawReport": {
+        "file": "delta-94b-win32-x64-v1.json",
+        "bytes": 600380,
+        "sha256": "fd0cce36c30a5f9c192d8314fadbdb5a27f3ae4e79ee6e7d06cd9fa8d08a7ec9"
+      },
+      "sourceCommit": "390d058423050bdfa76a3a75bc1d1909550d41ee",
+      "sourcePolicySha256": "400df939f8a6119bdcee82efb869afc0400ea1f1841bb6324af40da0ba1cc9b7",
+      "sourceFilesRawExactToGit": 395,
+      "originalSourceBytePinsRawExact": [
+        {
+          "relativePath": "tools/motion-runtime-artifacts.json",
+          "bytes": 11550,
+          "sha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/installer.py",
+          "bytes": 20825,
+          "sha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+          "bytes": 2553227,
+          "sha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "comparison": "RAW_EXACT_ORIGINAL_BYTE_PIN_NO_EOL_NORMALIZATION"
+        }
+      ],
+      "outerMemberCount": 338,
+      "unchangedOuterMembers": 332,
+      "changedOuterMetadataMembers": 6,
+      "sourceMapsUnchanged": 5,
+      "sourceContentBindings": 168,
+      "sourceContentComparisonCounts": {
+        "CRLF_LF_ONLY": 76,
+        "RAW_EXACT": 92
+      },
+      "knownReferenceCount": 0,
+      "inheritedOpaqueObjectsStillUnknown": 91,
+      "newOrChangedPatternFindingCount": 15,
+      "newOrChangedPatternTierCounts": {
+        "EMAIL_OR_SYNTAX_REVIEW_REQUIRED": 5,
+        "PATH_REVIEW_REQUIRED": 9,
+        "RESERVED_EXAMPLE_DOMAIN": 1
+      },
+      "technicalGateStatus": "PASS_FIXED_SOURCE_DELTA_AND_KNOWN_REFERENCE_GATES",
+      "actualVerifierExitCode": 3,
+      "seconds": 179.687,
+      "sfxStub": {
+        "oldPhysicalSha256": "8c812dff2052facd221022ac0605ac84d254d43f993679b5eb947e6f7acef253",
+        "newPhysicalSha256": "1c925e2a1143119d8c04e6b64260cbdfb0cb77d7bb86862c6630255bff70dca2",
+        "identicalToPrior": false,
+        "semanticStatus": "OPAQUE_UNKNOWN",
+        "freshGenericAndSourceSupplement": {
+          "file": "supplements/new-windows-setup-stub-supplement-20261214.json",
+          "sha256": "d91a2f77d1d584fa411871adf8fec6cfe0f1662691e193ec9e23f7708485c5ae"
+        },
+        "notClearedByUnchangedPayload": true
+      }
+    }
+  ],
+  "status": {
+    "local": "LOCAL_VERIFIED_WITH_SCOPED_LIMITS",
+    "supervisorBytes": "SUPERVISOR_BYTES_UNVERIFIED",
+    "historyExposure": "HISTORY_EXPOSURE_OPEN",
+    "publication": "NOT_PUBLISHED",
+    "overallPrivacy": "NOT_A_COMPLETE_PRIVACY_PASS"
+  },
+  "candidatePackagesModified": false,
+  "foregroundOrProductExecution": false,
+  "fingerprintScope": "Declared fingerprint identity is cross-bound to build-info, sidecar and fixed source declaration; no producer fingerprint function was imported or executed by this verifier.",
+  "notProven": [
+    "Universal privacy or secret absence",
+    "Opaque-binary semantic safety",
+    "Formal supervisor raw-byte acceptance",
+    "Windows installation/upgrade or Mac hardware/signing/notarization/Webex/visual-naturalness acceptance",
+    "Erasure of historical public Git exposure",
+    "Publication approval"
+  ]
+}

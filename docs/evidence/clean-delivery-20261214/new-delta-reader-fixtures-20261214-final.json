@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "kind": "FINAL_NEW_INDEPENDENT_DELTA_READER_GATE_REDACTION_AND_DECLARATION_FIXTURES",
+  "tests": 12,
+  "exitCode": 0,
+  "verifier": {
+    "bytes": 32574,
+    "sha256": "9446f2e0c574e796b4c3ff22a2902b97adb43d0bdd3837667c359c1a87bc809d"
+  },
+  "fixtureSource": {
+    "bytes": 8033,
+    "sha256": "c5d253440524965b0777a2d8c583a7237d1f587919b958170d3fc484df495d61"
+  },
+  "wrapper": {
+    "bytes": 3368,
+    "sha256": "5febaa85f72174877a615a1b2a120f47bc1ce676bdf37debbd95a81dc54d80bb"
+  },
+  "readme": {
+    "bytes": 4403,
+    "sha256": "9edbddb931f977e6c22193f44bf0fa68fad60a907fe0fc84df1b2782af6c73b7"
+  },
+  "knownReferenceCatalog": {
+    "bytes": 3141,
+    "sha256": "75cf73c2861d9d4c7e71cac2e5bf0a1452d948afe7071f7a95cb9e525377425a"
+  },
+  "rawLog": {
+    "file": "new-delta-reader-fixtures-v5-inventory.local.log",
+    "bytes": 1209,
+    "sha256": "3cb5260841163d76e17c52706cde364de7101903e72f5ba37e5f1d839e915cc3",
+    "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED"
+  },
+  "actualFixtureScope": [
+    "Independent clean-root Git/policy/raw archive including original CRLF3 bytepin negative case",
+    "Source revision notice wrong-root/appended-content refusal",
+    "Declared inventory duplicate path refusal",
+    "Root-parent/ZIP injection/schema2 extra-key refusal",
+    "Known prefix UTF8/UTF16/chunk boundary, full home escape variants and decoded JSON, public failed-output redaction"
+  ],
+  "candidatePackagesRead": false,
+  "productExecuted": false,
+  "networkUsed": false,
+  "priorReceipt": {
+    "file": "new-delta-reader-fixtures-20261214-v1.json",
+    "status": "SUPERSEDED_BY_NOTICE_CAPTURE_BINDING_AND_INVENTORY_UNIQUENESS_CLOSURES"
+  },
+  "pythonVersion": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]"
+}
