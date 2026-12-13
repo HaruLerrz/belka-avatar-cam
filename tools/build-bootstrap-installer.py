@@ -90,7 +90,7 @@ def compile_stub(destination, *, selftest=False):
         command += ['/define:SELFTEST']
     command += ['/reference:' + name for name in ['System.dll', 'System.Core.dll', 'System.Drawing.dll', 'System.Windows.Forms.dll', 'System.Web.Extensions.dll', 'System.IO.Compression.dll']]
     command += [str(normal_path(SOURCE / 'Setup.cs')), str(normal_path(SOURCE / 'SelfTest.cs'))]
-    result = subprocess.run(command, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=60)
+    result = subprocess.run(command, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=60, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
     if result.returncode:
         raise RuntimeError('C# compile failed:\n' + result.stdout + result.stderr)
     if not destination.is_file() or not 4096 <= destination.stat().st_size <= 2_097_152:
@@ -112,7 +112,50 @@ def app_payload_identity(receipt):
     revision = value.get('sourceRevision')
     if value.get('schemaVersion') != 1 or value.get('version') != VERSION or not isinstance(fingerprint, str) or not re.fullmatch('[a-f0-9]{64}', fingerprint) or value.get('buildHash') != fingerprint[:12] or revision is not None and (not isinstance(revision, str) or not re.fullmatch('[a-f0-9]{40}', revision)):
         raise ValueError('Payload receipt application identity is invalid')
-    return {'buildIdentity': json.loads(json.dumps(value)), 'appBuildHash': value['buildHash'], 'appSourceRevision': revision}
+    identity = {'buildIdentity': json.loads(json.dumps(value)), 'appBuildHash': value['buildHash'], 'appSourceRevision': revision}
+    if 'rebuildProvenance' in receipt:
+        provenance = receipt['rebuildProvenance']
+        if (not isinstance(provenance, dict) or provenance.get('kind') != 'SANITIZED_REBUILD'
+                or provenance.get('rebuiltSourceCommit') != revision or provenance.get('buildIdentity') != value
+                or provenance.get('publicationStatus') != 'NOT_PUBLISHED'):
+            raise ValueError('Rebuild receipt identity or build-time publication snapshot differs')
+        identity['rebuildProvenance'] = json.loads(json.dumps(provenance))
+        identity['rebuildPublicationStatusScope'] = 'Build-time snapshot only; later server publication evidence is recorded separately without rewriting this receipt.'
+    return identity
+
+
+def verify_rebuild_binding(receipt, known, payload_json):
+    """Bind optional new metadata to payload bytes and the exact clean source commit.
+
+    Tiny historical fixtures without either provenance field/member keep their
+    existing contract. A sidecar alone cannot add or strip rebuild identity.
+    """
+    member = 'resources/rebuild-provenance.json'
+    has_receipt = 'rebuildProvenance' in receipt
+    if has_receipt != (member in known):
+        raise ValueError('Rebuild provenance must exist in both payload and receipt')
+    if not has_receipt:
+        return
+    identity = app_payload_identity(receipt)['buildIdentity']
+    names = ['resources/REBUILD-PROVENANCE.json', 'resources/app/dist/build-info.json', 'resources/app/package.json']
+    if any(name not in payload_json for name in names) or 'source-code.zip' not in known:
+        raise ValueError('Rebuild payload requires provenance, build-info, app metadata and clean source snapshot')
+    provenance = payload_json[names[0]]
+    if provenance != receipt['rebuildProvenance'] or payload_json[names[1]] != identity:
+        raise ValueError('Payload provenance/build-info differs from its sidecar identity')
+    from historical_rebuild import git_source_zip, rebuild_provenance_bytes
+    canonical_source, context = git_source_zip(ROOT)
+    source = known['source-code.zip']
+    if source['bytes'] != len(canonical_source) or source['sha256'] != hashlib.sha256(canonical_source).hexdigest():
+        raise ValueError('Embedded source snapshot differs from the exact clean committed rebuild source')
+    expected = json.loads(rebuild_provenance_bytes(ROOT, identity, canonical_source))
+    if provenance != expected or provenance.get('rebuiltSourceCommit') != context['rebuiltSourceCommit']:
+        raise ValueError('Payload rebuild provenance differs from the reviewed clean source context')
+    app = payload_json[names[2]]
+    marker = {key: provenance[key] for key in ('schemaVersion', 'kind', 'family', 'label', 'historicalTag', 'historicalFingerprint', 'safeSourceRef', 'rebuildDate')}
+    if (not isinstance(app, dict) or app.get('belkaHistoricalRebuild') != marker
+            or app.get('version') != identity['version'] or app.get('main') != 'dist/main.cjs'):
+        raise ValueError('Packaged application metadata differs from its historical rebuild identity')
 
 
 def validate_payload(payload, receipt):
@@ -147,6 +190,9 @@ def validate_payload(payload, receipt):
         parts = name.split('/')
         if any('/'.join(parts[:index]) in known for index in range(1, len(parts))):
             raise ValueError('Payload file/directory collision')
+    payload_json = {}
+    binding_required = 'rebuildProvenance' in receipt or 'resources/rebuild-provenance.json' in known
+    json_limits = {'resources/REBUILD-PROVENANCE.json': 65536, 'resources/app/dist/build-info.json': 16384, 'resources/app/package.json': 16384} if binding_required else {}
     with zipfile.ZipFile(payload) as archive:
         if len(archive.infolist()) != len(files):
             raise ValueError('ZIP entries differ from receipt')
@@ -164,19 +210,27 @@ def validate_payload(payload, receipt):
                 calculated = hashlib.sha256()
                 count = 0
                 marker_bytes = bytearray()
+                binding_bytes = bytearray()
                 for chunk in iter(lambda: source.read(CHUNK), b''):
                     calculated.update(chunk)
                     count += len(chunk)
+                    if name in json_limits:
+                        if count > json_limits[name]:
+                            raise ValueError('Rebuild JSON metadata exceeds its bound')
+                        binding_bytes.extend(chunk)
                     if name == 'belka-portable.json':
                         if count > 4096:
                             raise ValueError('Application data marker exceeds its bound')
                         marker_bytes.extend(chunk)
                 if count != row['bytes'] or calculated.hexdigest() != row['sha256']:
                     raise ValueError('ZIP file hash differs from receipt')
+                if name in json_limits:
+                    payload_json[name] = json.loads(binding_bytes.decode('utf-8'))
                 if name == 'belka-portable.json':
                     marker_value = json.loads(marker_bytes)
                     if not isinstance(marker_value, dict) or type(marker_value.get('schemaVersion')) is not int or marker_value != {'schemaVersion': 1, 'kind': 'belka-portable', 'dataDirectory': 'data'}:
                         raise ValueError('Application data marker differs from its fixed schema')
+    verify_rebuild_binding(receipt, known, payload_json)
     expanded = sum(row['bytes'] for row in files)
     if not 0 < expanded <= 1_000_000_000 or 'belka avatar cam.exe' not in known or 'belka-portable.json' not in known:
         raise ValueError('Payload expansion or entry point is invalid')
@@ -206,7 +260,7 @@ def append_bundle(stub, payload, manifest, destination):
     return {'bytes': predicted, 'sha256': digest(destination), 'manifestBytes': len(encoded), 'manifestSha256': hashlib.sha256(encoded).hexdigest(), 'payloadBytes': payload.stat().st_size, 'payloadSha256': manifest['payloadSha256'], 'appExpandedBytes': manifest['expandedBytes'], 'entryCount': len(manifest['files']), **FIRST_USE}
 
 def invoke_verifier(stub, bundle):
-    result = subprocess.run([str(stub), '--verify-payload', str(bundle)], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=600)
+    result = subprocess.run([str(stub), '--verify-payload', str(bundle)], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=600, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
     try:
         value = json.loads(result.stdout)
     except ValueError as error:
@@ -296,7 +350,7 @@ def selftest_package():
     with bad_footer.open('r+b') as output:
         output.seek(-FOOTER.size + 16, 2)
         output.write(struct.pack('<Q', 2**63 - 1))
-    result = subprocess.run([str(stub), '--selftest-package', str(fixture)], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=120)
+    result = subprocess.run([str(stub), '--selftest-package', str(fixture)], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=120, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
     try:
         evidence = json.loads(result.stdout)
     except ValueError as error:

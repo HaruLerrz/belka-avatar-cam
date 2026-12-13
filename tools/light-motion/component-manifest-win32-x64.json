@@ -5,16 +5,21 @@
   "target": "win32-x64",
   "modelManifestSha256": "1e50a628c13e041b0f3a849a0f60ea005500ef5986171c09daf7f7e754d87e33",
   "archive": {
-    "file": "Belka-Light-win32-x64-onnx-v1-8d95d0d36c26.zip",
-    "bytes": 381790103,
-    "sha256": "2fb27d701b634da979dc174d97f6a1b5f7ab5a9718770e581f0f7812028fb338"
+    "file": "Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip",
+    "bytes": 381796438,
+    "sha256": "2e381d5d48ad5b130e67241495254779e8bffc8e9674cb09e327f619825aa2db"
   },
   "sizes": {
-    "downloadBytes": 381790103,
-    "expandedBytes": 580705648,
-    "peakDiskBytes": 1029604615
+    "downloadBytes": 381796438,
+    "expandedBytes": 580718964,
+    "peakDiskBytes": 1029624266
   },
   "files": [
+    {
+      "path": "licenses/Belka-Avatar-Cam-MIT.txt",
+      "bytes": 1066,
+      "sha256": "6d68fcb159c647e32920d1aea7a261f05d93a60a33ce1e98abda56b8666dcace"
+    },
     {
       "path": "licenses/LIGHT-COMPONENT-SOURCES.json",
       "bytes": 1081,
@@ -29,6 +34,16 @@
       "path": "licenses/MODEL-CARD.md",
       "bytes": 12619,
       "sha256": "7b87dad3b06451aa0dd701d647556da0fa6b6b03fc93e1c7090c506b457bd9dd"
+    },
+    {
+      "path": "licenses/Microsoft-DirectML-1.15.4.provenance.json",
+      "bytes": 1860,
+      "sha256": "bcd2a3a8832b1924ec775d995b2d023844d231716153644071a0a3775a2b7e3c"
+    },
+    {
+      "path": "licenses/Microsoft-DirectML-1.15.4.txt",
+      "bytes": 10390,
+      "sha256": "d1c4da7fca4b95ac69736e59e7c61363371ba27c12b6696a9e78e6a514138b20"
     },
     {
       "path": "licenses/Microsoft-VS2022-redistribution.html",
