@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "kind": "retained-mit-notice-content-binding",
+  "notice": {
+    "file": "Undici-MIT.txt",
+    "bytes": 1090,
+    "sha256": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27"
+  },
+  "purpose": "Preserve the complete retained MIT notice by exact content identity. Prior delivery recovery lineage remains in the private transition ledger; no dependency version or active runtime consumer is inferred from notice text.",
+  "version": "NOT_INFERRED_FROM_NOTICE",
+  "newDependencyAdded": false
+}

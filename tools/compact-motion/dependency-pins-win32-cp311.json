@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "target": "win32-cp311-x64",
+  "maximumNewBytes": 120000000,
+  "reservedProofBytes": 8000000,
+  "wheelBytes": 26351692,
+  "packages": [
+    {"name":"onnx","version":"1.23.2","file":"onnx-1.23.2-cp311-cp311-win_amd64.whl","bytes":7875390,"sha256":"a40265d62b7a614041593e11370d316880f9628eb5a0d49d9028c9c0e7f1cc08","url":"https://files.pythonhosted.org/packages/81/0d/3aaf8f1fea3430282bd65acb3808d80fbdfeb90f20cfecb4072604e37ca6/onnx-1.23.2-cp311-cp311-win_amd64.whl"},
+    {"name":"onnxruntime","version":"1.32.0","file":"onnxruntime-1.32.0-cp311-cp311-win_amd64.whl","bytes":16695880,"sha256":"d7e0c45cc5f456ad7805e6dd256a7662736cda9c2fd17becae194eb3c2f6df72","url":"https://files.pythonhosted.org/packages/07/ff/c797464da311c580ec477077a5c65d7841599a46c35392b5978c0a5ae9a4/onnxruntime-1.32.0-cp311-cp311-win_amd64.whl"},
+    {"name":"onnxscript","version":"0.7.2","file":"onnxscript-0.7.2-py3-none-any.whl","bytes":754215,"sha256":"d0e7121c6a1eefd608058928e111cbdb76709f70d269ff0d07aee493bd1d13c9","url":"https://files.pythonhosted.org/packages/b9/3b/06260997cdc41138e58718588a6c87d0eb342bbe0dda8a6aae91d163c384/onnxscript-0.7.2-py3-none-any.whl"},
+    {"name":"onnx_ir","version":"1.1.0","file":"onnx_ir-1.1.0-py3-none-any.whl","bytes":192241,"sha256":"76cc313a788c073b75271c1b6abb172aaf90fcc6335ed40f9f3238b2064a2fa3","url":"https://files.pythonhosted.org/packages/eb/80/1a63440081d94e25b96be6b29119f41119fe5c9521063edbdb7baeeb9589/onnx_ir-1.1.0-py3-none-any.whl"},
+    {"name":"protobuf","version":"7.36.2","file":"protobuf-7.36.2-cp310-abi3-win_amd64.whl","bytes":456514,"sha256":"a300819d441e078a5608c0d3c709796bb548136058fda017ae51d425b44fd353","url":"https://files.pythonhosted.org/packages/8a/55/b77bda4e5e5f5971fb51b07663694690e9afdb9402136c16a522bd621cad/protobuf-7.36.2-cp310-abi3-win_amd64.whl"},
+    {"name":"flatbuffers","version":"25.12.19","file":"flatbuffers-25.12.19-py2.py3-none-any.whl","bytes":26661,"sha256":"7634f50c427838bb021c2d66a3d1168e9d199b0607e6329399f04846d42e20b4","url":"https://files.pythonhosted.org/packages/e8/2d/d2a548598be01649e2d46231d151a6c56d10b964d94043a335ae56ea2d92/flatbuffers-25.12.19-py2.py3-none-any.whl"},
+    {"name":"packaging","version":"26.4","file":"packaging-26.4-py3-none-any.whl","bytes":140049,"sha256":"81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2","url":"https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl"},
+    {"name":"ml_dtypes","version":"0.5.4","file":"ml_dtypes-0.5.4-cp311-cp311-win_amd64.whl","bytes":210742,"sha256":"7c23c54a00ae43edf48d44066a7ec31e05fdc2eee0be2b8b50dd1903a1db94bb","url":"https://files.pythonhosted.org/packages/b4/24/70bd59276883fdd91600ca20040b41efd4902a923283c4d6edcb1de128d2/ml_dtypes-0.5.4-cp311-cp311-win_amd64.whl"}
+  ]
+}
