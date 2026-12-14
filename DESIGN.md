@@ -229,3 +229,15 @@ Native v3說話以共用物理時間取樣，兩個相同24格半段可視為同
 未快取選擇先顯示需要準備，原人物繼續預覽，不偷跑模型或先展示舊待機效果。本人明確按下準備且停止輸出後才生成；已快取表情可在輸出中切換。所選與正在使用不同時不能開始新輸出，Stop 保持可用。切換期間鎖住來源、匯入與相關選擇；保留畫面直到兩 consumer 載入同一 revision，維持共用時間、姿勢、說話與取景。失敗回原人物，準備取消與最後不可取消的保存階段分清楚。
 
 同時只持有一套圖包的解碼資源；rollback 也必須等舊非同步載入完全 settle 並關閉 bitmap 才開始下一套。備份以原照 0 為基底，包含已快取表情與原始三素材，不能只存當前表情而丟失原照。偏好存 desired，磁碟 selector 決定 active，兩者不能互相冒充成功。詳細測試範圍與未驗證平台見 [完整表情一致性驗證](docs/verification-expression-profile-consistency.md)。
+
+## 2026-12-14：下載入口的資訊層級
+
+README 與 Release 以一般使用者「選自己的平台並取得主程式」為首要目的：b6 清理版下載在前，使用限制與必要元件相鄰，較早版本及查核證據在後。保留既有兩階段圖片 AI 與 GUI 流程。黑格爾式設計思辨用於檢查順序：若先列來源雜湊與內部稽核細節，會遮住下載決策，因此將其放在次要入口；未驗證的安裝與真機能力仍明示。
+
+本輪實讀與採用：
+
+- **awesome-design-md**：`references/raycast.md` 的 Typography／Hierarchy、Layout 與主要／次要操作層級，採用單一推薦版本與清楚分組；沿用本專案 Raycast 方向。GitHub 原生 Markdown 負責字級、色彩與響應式呈現，本輪未新增 CSS、字型或框架。
+- **awesome-design-systems**：`references/catalog.md` 的 GitHub Primer 入口，續讀官方 [Content](https://primer.style/product/getting-started/foundations/content/) 與 [Heading accessibility](https://primer.style/product/components/heading/accessibility/)。採用可獨立辨識平台的下載連結文字、連續的標題層級與簡短指引，長檔名留在連結目標。
+- **open-design**：`references/craft/typography-hierarchy.md` 的單一主要入口與可追蹤閱讀順序，以及 `references/craft/laws-of-ux.md` 的鄰近分組與選擇負擔原則。三平台列成同一張精簡表格，Windows 額外元件與 Mac 限制緊鄰下載，繁中說明維持短段落。
+
+本節僅規範文件導覽，未改動 App 的主視覺、製作流程或功能驗收標準。

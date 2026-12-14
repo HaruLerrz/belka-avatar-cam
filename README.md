@@ -18,17 +18,29 @@
 
 ## 目前能下載嗎？
 
-**2026 年 12 月 9 日核對：[新版 dev.6 下載頁](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-75eb2d3e1ba6)提供開發預覽版，共 14 個附件，大小與伺服器 hash 核對一致。** 只下載自己平台的一份主程式；其他收據與核對檔不必全部下載。
+**建議下載 [b6 隱私參照清理版](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01)。** 這一版延續照片與人物製作流程，並改善已準備人物的啟動等待：先顯示主畫面，再於背景還原人物與檢查製作元件。
 
-| 你的電腦 | 應選檔案與目前狀態 |
-| --- | --- |
-| Windows 11（x64） | 完整 Setup，約 198.7 MB；新候選已做靜態核對，本輪未重新實測安裝、啟動與 Webex |
-| Mac（Apple M 系列） | Apple-arm64 候選 ZIP，約 158.2 MB；未簽章／公證，尚待真機啟動與 Webex 驗證 |
-| Mac（Intel） | Intel-x64 候選 ZIP，約 162.7 MB；未簽章／公證，尚待真機啟動與 Webex 驗證 |
+只需下載自己平台的一份主程式。以下為 2026 年 12 月 14 日已發布的檔案；原始碼、收據與雜湊清單供查核，日常使用不必全部下載。
 
-Windows 第一次選用輕量製作、尚未安裝元件時，另需下載約 **381.8 MB** 的 Light ZIP，由程式引導安裝，不必自己解壓縮；全新下載合計約 **580.5 MB**。已有同版元件可沿用。Mac 不使用這份 Windows Light 包，首次元件依程式與平台指南取得，並需設定官方 OBS 與系統權限。
+| 你的電腦 | 主程式下載 | 大小 |
+| --- | --- | ---: |
+| Windows 11（x64） | [Windows 安裝程式](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-win32-x64-Setup.exe) | 197.6 MB |
+| Mac（Apple M 系列） | [Mac Apple Silicon 候選包](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Apple-arm64-candidate.zip) | 157.6 MB |
+| Mac（Intel） | [Mac Intel 候選包](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Intel-x64-candidate.zip) | 161.9 MB |
 
-此版本已完成指定原始碼與安裝包的公開前檢查，仍屬開發預覽版。完整檢查結果與待驗證項目見[公開前核對報告](docs/publication-audit-report.md#11-2026-12-09-一般使用者預覽版整合與公開收尾)。下載若無法開啟，請確認該版本及其附件是否仍可取得。
+### 使用前須知
+
+- **目前仍是開發預覽版。** Windows 新包的實際安裝／升級、虛擬鏡頭輸出與 Webex 使用尚待驗收。
+- **Mac 仍需要官方 OBS 虛擬攝影機元件。** 兩種 Mac 包尚未簽章／公證，Mac 真機、Gatekeeper 與 Webex 尚待驗證。
+- Windows 首次使用人物製作功能、程式提示缺少元件時，才另取 [Windows Light 元件（381.8 MB）](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-75eb2d3e1ba6/Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip)，由程式引導安裝；已有同版元件可沿用。Mac 不使用這份 Windows 元件。
+
+### 其他版本與檢查紀錄
+
+[75eb 隱私參照清理版](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5)是較早的功能版本，已提供「照片準備完整場景，再拆分透明人物與無人房間」的兩階段流程；b6 在此基礎上改善啟動流程。兩版都保留程式內的圖片 AI 指引與圖形介面操作。
+
+需要回看更早功能時，可選擇 [28a 歷史功能重建版](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-sanitized-rebuild-28a-20261214-r5-547ac3e63e51)或 [94b 歷史功能重建版](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-sanitized-rebuild-94b-20261214-r4-89bf63e37230)。這些重建版採用新的來源與檔案身分，實測限制請依各下載頁說明。
+
+上述清理版已完成限定範圍的已知私人參照清理、檔案完整性與下載驗證；這不代表真機使用驗收完成，也沒有清除 GitHub 既有的舊歷史物件。詳細範圍與檔案校驗見[隱私清理與驗證紀錄](https://github.com/HaruLerrz/belka-avatar-cam/blob/d81ddfb3c79ba11651e02fb831ddd7433e26bcf1/docs/privacy-aftermath-publication-20261214.md)。
 
 **GitHub 的「Code → Download ZIP」下載的是程式原始碼，無法直接當成安裝程式。**
 
