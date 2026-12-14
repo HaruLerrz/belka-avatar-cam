@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "kind": "READONLY_TWO_ROOT_STARTUP_ORDER_EVIDENCE",
+  "rows": [
+    {
+      "family": "75eb",
+      "sourceRevision": "89375a25a2b9f35ddda6477058df3ac6cfcb354d",
+      "relativePath": "apps/desktop/main.ts",
+      "bytes": 114127,
+      "sha256": "03d83a4a803b9eccb175be1934ee6e78dd2f0b53761ef8fde13c79b41eb935e6",
+      "selectedEvidence": [
+        {
+          "line": 488,
+          "code": " avatar=await restoreAvatar();"
+        },
+        {
+          "line": 493,
+          "code": " await initializeAcceleration(bootstrapRoot);"
+        },
+        {
+          "line": 682,
+          "code": " mainWindow=new BrowserWindow({width:1100,height:850,minWidth:540,minHeight:480,show:process.env.BELKA_SMOKE!=='1',title:formatBuildTitle(buildIdentity),backgroundColor:'#07080A',webPreferences:{preload:path.join(root,'dist','preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,backgroundThrottling:false}});"
+        }
+      ]
+    },
+    {
+      "family": "b6",
+      "sourceRevision": "f54437f566aef8eda675cba6cb49705367627573",
+      "relativePath": "apps/desktop/main.ts",
+      "bytes": 122809,
+      "sha256": "661ed2bc241079ba93c4af5bb92a4db6c121362ae3009dc6e6b22bc78f6219f9",
+      "selectedEvidence": [
+        {
+          "line": 524,
+          "code": " startupComponentsTask=createStartupTask<void>({load:async context=>{context.phase('checking-components');startupTimeline.mark('acceleration-start',{run:context.run},false);try{await initializeAcceleration(bootstrapRoot);context.current();startupTimeline.mark('acceleration-end',{run:context.run,outcome:'ready'},false);}catch(error){startupTimeline.mark('acceleration-end',{run:context.run,outcome:context.signal.aborted?'cancelled':'error'},false);throw error;}},empty:()=>false,failureMessage:'製作元件檢查尚未完成；已保存人物仍可播放，請按元件區的「重新檢查」。',changed:publishStartup});"
+        },
+        {
+          "line": 528,
+          "code": " ipcMain.handle('startup:ui-ready',event=>{startupSender(event);startupTimeline.mark('ui-interactive');startupWork!.uiInteractive();return startupSnapshot();});"
+        },
+        {
+          "line": 721,
+          "code": " mainWindow=new BrowserWindow({width:1100,height:850,minWidth:540,minHeight:480,show:false,title:formatBuildTitle(buildIdentity),backgroundColor:'#07080A',webPreferences:{preload:path.join(root,'dist','preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,backgroundThrottling:false}});"
+        },
+        {
+          "line": 722,
+          "code": " startupTimeline.mark('window-created');mainWindow.once('show',()=>startupTimeline.mark('first-window-visible'));mainWindow.once('ready-to-show',()=>{if(closing||!mainWindow||mainWindow.isDestroyed())return;if(process.env.BELKA_SMOKE!=='1')mainWindow.show();startupWork!.windowPainted();});"
+        }
+      ]
+    }
+  ],
+  "scope": "Static source ordering and lifecycle only; no product, foreground, installation, CPU/performance, device or Webex test."
+}

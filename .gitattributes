@@ -30,3 +30,7 @@ tools/licenses/*.txt text eol=lf
 tools/licenses/*.provenance.json text eol=lf
 # Preserve the unabridged upstream EULA, including its two original trailing spaces.
 tools/licenses/Microsoft-DirectML-1.15.4.txt whitespace=-blank-at-eol
+
+# Preserve exact raw review evidence bytes.
+docs/evidence/release-information-20261214/** -text
+docs/evidence/release-information-20261214/startup-source-evidence.json whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
