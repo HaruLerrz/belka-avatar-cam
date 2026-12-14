@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "kind": "EXTRA_CURRENT_PULL_MERGE_METADATA_NOT_RETURNED_AS_REF",
+  "createdAtUTC": "2026-12-14T01:38:35.671692+00:00",
+  "extraTargets": [
+    {
+      "alias": "MERGE_META_07",
+      "locatorSha256": "879a11f414645438e46872ee5d416103fbc050367832efe0fd721ecd34421809",
+      "directGet": {
+        "alias": "MERGE_META_07_DIRECT",
+        "status": 200,
+        "responseBytes": 2759,
+        "responseSha256": "0399f6b5ce71597fb37e674cdf727c0753951a4e8a54acbbfe8aed4ad90c9b2e",
+        "anonymousNoAuthorizationOrCookies": true
+      },
+      "personalContactFields": 0,
+      "parentCount": 2,
+      "comparisonGet": {
+        "alias": "MERGE_META_07_COMPARE",
+        "status": 200,
+        "responseBytes": 52175,
+        "responseSha256": "d178eb5cdc0982f8ab7961d7953a7ba50ba3c53fce43f5950ff9690dffc50392",
+        "anonymousNoAuthorizationOrCookies": true
+      },
+      "historicalSeedIsAncestor": true,
+      "relationship": "ahead",
+      "aheadBy": 4,
+      "behindBy": 0,
+      "mergeBaseExactlyHistorical": true
+    }
+  ],
+  "requests": [
+    {
+      "alias": "MERGE_META_07_DIRECT",
+      "status": 200,
+      "responseBytes": 2759,
+      "responseSha256": "0399f6b5ce71597fb37e674cdf727c0753951a4e8a54acbbfe8aed4ad90c9b2e",
+      "anonymousNoAuthorizationOrCookies": true
+    },
+    {
+      "alias": "MERGE_META_07_COMPARE",
+      "status": 200,
+      "responseBytes": 52175,
+      "responseSha256": "d178eb5cdc0982f8ab7961d7953a7ba50ba3c53fce43f5950ff9690dffc50392",
+      "anonymousNoAuthorizationOrCookies": true
+    }
+  ],
+  "limits": [
+    "These are current PR metadata merge identifiers not matching any of the current 29 returned refs.",
+    "Does not turn an error into absence or erasure; raw identifiers/contact values remain private.",
+    "Only read-only anonymous GETs, no fetch/ref edits or cloud mutation."
+  ]
+}

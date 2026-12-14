@@ -1,0 +1,378 @@
+{
+  "schemaVersion": 1,
+  "kind": "EXPLICIT_TEXT_ONLY_PRIVACY_RESULT_EXPORT",
+  "files": [
+    {
+      "file": ".gitattributes",
+      "bytes": 1735,
+      "sha256": "81d3c04c9d047a1ce3e6ab6bab663389e4c60890f63bebd40de5ab3cf1e414d5"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/cleanup-75win-generic-context-disposition-20261214-v1.json",
+      "bytes": 10033,
+      "sha256": "9eeae557557afd1fb1cef20e8d6f27c4d0d59b71556650210cd9e401545326a1"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/cleanup-candidates-six-20261214-v1.json",
+      "bytes": 13095,
+      "sha256": "16b8551d58f59c00885e9fbddee9d63b45da34d59676a77c551a02f860662486"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/cleanup-delivery-sixteen-20261214-v1.json",
+      "bytes": 6608,
+      "sha256": "2ee7cc0570923f39492be77d1abff8ab036585918ff7794e6cdd42bbdeb6e7ee"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/cleanup-delivery-sixteen-20261214-v2.json",
+      "bytes": 7098,
+      "sha256": "b004249c1f7fb385e328918710e9cc93ab4183456357b75bfcf8417602b0f2ba"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/cleanup-final-source-readiness-20261214.json",
+      "bytes": 7016,
+      "sha256": "d713ce5abfeaeee83565fb68b6cd2a6f79d2ac984b142502231644c276bdf543"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/cleanup-producer-peer-review-20261214-v2.json",
+      "bytes": 3219,
+      "sha256": "4bd7312e1fe26787ec8580405bb317845448b449e84399fa40abe69ec5dbc5eb"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/cleanup-production-launcher-supplement-20261214.json",
+      "bytes": 658,
+      "sha256": "b42ae8773a843050394ff83362f76939adb11fcf8a12fbddd57645b5b37f52f7"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/cleanup-reader-contract-fixtures-20261214-v1.json",
+      "bytes": 909,
+      "sha256": "3e9579cb6b6a6f544fab2a1cb2adae88504f91f370a0cbd815146715d8f9f0a3"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/cleanup-reader-contract-fixtures-20261214-v2.json",
+      "bytes": 869,
+      "sha256": "acc3b886ec6cf8ff979fd533ef5e4760470f162542c6f864e68063d3569c6339"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/cleanup-reader-source-peer-review-20261214-v1.json",
+      "bytes": 1709,
+      "sha256": "25fd60dade34a903d492bc3486bdae6388b1e284dd7beab0abda0377af8297b8"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/cleanup-reader-v2-prefilter-source-peer-20261214.json",
+      "bytes": 2114,
+      "sha256": "230e7a92b3d84722cc6fe5155828f6bf1ef8850795c009515824cca40b5dd51b"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/cleanup-six-independent-safe-aggregate-20261214-v1.json",
+      "bytes": 22075,
+      "sha256": "2d79c634e79a6bf6fa99b6ab5143ab456a7f2818702ea51543b4aabef1373e6e"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/cleanup-source-context-fixtures-20261214.json",
+      "bytes": 1090,
+      "sha256": "f08d4c17fc9922f9fc17c51c0e5bec224ab0903845f9255a59991c877b26e4d6"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/cleanup-source-context-launcher-supplement-20261214.json",
+      "bytes": 818,
+      "sha256": "9658fdda5ce600fd493e69bfbb8b368947ab081b2142fc8d745dca116d31ad01"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/cloud-plan-technical-gate-closure-20261214.json",
+      "bytes": 1117,
+      "sha256": "ae2229122081533381fbaf19b9ed933c1a335335f557b4832be0ff3a0c716bc2"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/current-cloud-boundary-20261214.json",
+      "bytes": 828,
+      "sha256": "d50644068c78e4ca4d3913e48733b8daa77b1139c40b2c312c0c68bc8bfbde5b"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/existing-release-check-20261214.json",
+      "bytes": 618,
+      "sha256": "93aa8b16802fb963a42b4e5046b4c638c2bd434dbd0ffb3575ab196dce97618c"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/fresh-old-release-body-readback-20261214.json",
+      "bytes": 536,
+      "sha256": "005579ffb97ee4a20563a31c7bb66766ab38520ec4de5b4eb32e77b085172c69"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/known-prefilter-synthetic-diagnostic-20261214.json",
+      "bytes": 2588,
+      "sha256": "9b5db4696e8d52c1d7d875601917193e5098f981fb7f06cedfdf4158fe84ef51"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/old-two-receipt-route-supplement-20261214-v1.json",
+      "bytes": 6533,
+      "sha256": "a1cdf93803804251d0e6405df781d9b5f542ceed8bfb3b8bf71fa79238907b8c"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/optional-old-assets-retirement-plan-20261214-v1.index.json",
+      "bytes": 1055,
+      "sha256": "d85905577ed60a1ab22088df95679ecfe4b44a1f8ba5b78b5aba459ae81899bc"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/optional-old-assets-retirement-plan-20261214-v1.json",
+      "bytes": 18526,
+      "sha256": "7debf820bb614c44fc88b3e32de546c411643313ec57bc85bc336b8bc6fdb602"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/optional-old-assets-retirement-plan-20261214-v1.md",
+      "bytes": 4353,
+      "sha256": "83dfb4f9c41d98fd0b938a517289b9c6968cd01ca7263c37d03e7122fbb04260"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/optional-old-assets-retirement-plan-20261214-v1.privacyguard.json",
+      "bytes": 594,
+      "sha256": "12784245fb5e78b6b0b7fa55cff9c4716a9671ef6d7503cc4b84d1a3cfe4bd5e"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-cleanup-reader-v1/cleanup-75eb-darwin-arm64-final-v2.execution.json",
+      "bytes": 2741,
+      "sha256": "885a14095a050cafe67a305be2658acb8a86040f04ed280be81741533c1c7131"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-cleanup-reader-v1/cleanup-75eb-darwin-x64-final-v2.execution.json",
+      "bytes": 2729,
+      "sha256": "364eebf350d2b2b46076c0590c950714edc21c26e71aa28ac481f821a97eb19c"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-cleanup-reader-v1/cleanup-75eb-win32-x64-final-v1.execution.json",
+      "bytes": 2718,
+      "sha256": "d42274e94bb4dbc8c811f186e88140aa3a45f6d00921f09f8bd0db2c793a2c9b"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-cleanup-reader-v1/cleanup-75win-generic-context-disposition-20261214-v1.json",
+      "bytes": 10033,
+      "sha256": "9eeae557557afd1fb1cef20e8d6f27c4d0d59b71556650210cd9e401545326a1"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-cleanup-reader-v1/cleanup-b6-darwin-arm64-final-v2.execution.json",
+      "bytes": 2729,
+      "sha256": "edeff2095f5d265cbbee56ea20b374fb1ffbf790344486a8ae9addd963846a11"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-cleanup-reader-v1/cleanup-b6-darwin-x64-final-v2.execution.json",
+      "bytes": 2719,
+      "sha256": "6e1086010dffeddeff1392599f410265c4a55fcffd78450d5f3a1fe0d796ed39"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-cleanup-reader-v1/cleanup-b6-win32-x64-final-v2.execution.json",
+      "bytes": 2770,
+      "sha256": "8f30ecd9aedb50edc06e459f0b61c28355beecdc46885e49971cb23de196e5b2"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-cleanup-reader-v1/cleanup-reader-contract-fixtures-20261214-v1.json",
+      "bytes": 909,
+      "sha256": "3e9579cb6b6a6f544fab2a1cb2adae88504f91f370a0cbd815146715d8f9f0a3"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-cleanup-reader-v1/cleanup-reader-contract-fixtures-20261214-v2.json",
+      "bytes": 869,
+      "sha256": "acc3b886ec6cf8ff979fd533ef5e4760470f162542c6f864e68063d3569c6339"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-cleanup-reader-v1/CLEANUP-READER-README-20261214.md",
+      "bytes": 4660,
+      "sha256": "519ae14204d2c4e895e5d5be5a54e562b741c00ed560f6f8ce2c792c7b647e1a"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-cleanup-reader-v1/cleanup-reader-v2-prefilter-source-peer-20261214.json",
+      "bytes": 2114,
+      "sha256": "230e7a92b3d84722cc6fe5155828f6bf1ef8850795c009515824cca40b5dd51b"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-cleanup-reader-v1/cleanup-six-independent-safe-aggregate-20261214-v1.json",
+      "bytes": 22075,
+      "sha256": "2d79c634e79a6bf6fa99b6ab5143ab456a7f2818702ea51543b4aabef1373e6e"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-cleanup-reader-v1/cleanup-source-helper-peer-review-20261214-v1.json",
+      "bytes": 1636,
+      "sha256": "82df872d3a645c79e93f081b7399f0a213b95ab5721ba2892806789adabde763"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-cleanup-reader-v1/independent-source-vs-outer-pin-eol-20261214.json",
+      "bytes": 1730,
+      "sha256": "4c5ab9506092625334aa8641e9826e0f3c2e454a673164dd3969f18e0b090f45"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-cleanup-reader-v1/index.json",
+      "bytes": 4024,
+      "sha256": "b9cc9a346b7ffc06c009a24f03051654034f95810196414eaba18923e4654461"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-cleanup-reader-v1/known-prefilter-synthetic-diagnostic-20261214.json",
+      "bytes": 2588,
+      "sha256": "9b5db4696e8d52c1d7d875601917193e5098f981fb7f06cedfdf4158fe84ef51"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-cleanup-reader-v1/known_nohit_prefilter.py",
+      "bytes": 1263,
+      "sha256": "23c8222e6361d59052dff704f2b7a7059244cba85ef810a597a63a9a25edd8de"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-cleanup-reader-v1/shared-light-upstream-reference-classification-20261214.json",
+      "bytes": 2134,
+      "sha256": "93093b8549b9f91f379d3838c584ea06b7342a20aa66dd42431dd4e838ec169e"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-cleanup-reader-v1/test_cleanup_candidate_reader.py",
+      "bytes": 3708,
+      "sha256": "61c4578457d07961704da11cbc2789a987d9ab8e5cad6b00f70524f736a05d9c"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-cleanup-reader-v1/verify_cleanup_candidate_readonly.py",
+      "bytes": 28574,
+      "sha256": "31fe09695e11b9a99da9832b52d2b1c2ba3e0971593698396e09e1ec841bf58c"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-cleanup-reader-v1/verify_cleanup_candidate_readonly_v2.py",
+      "bytes": 28779,
+      "sha256": "0b73ad02131b1712b262b5c5897690cab755ebe76e24493bcff33ee1d4d6527d"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-git-history/github-support-request-masked-draft.md",
+      "bytes": 2245,
+      "sha256": "2f00107cba01aa2fc1c05babbb111f75fb380fb8a3610bb48832bb4c574f543d"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-git-history/history-audit-lineage-20261214.json",
+      "bytes": 2892,
+      "sha256": "7fe030f9b13d06c712df54312bc66a5c3c8129ca728e2b087502c2b90fa7efe4"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-git-history/history-current-connector-crosscheck-20261214.json",
+      "bytes": 13961,
+      "sha256": "ab723647ca087c7a5e89c2d59f3884838af405e00e276b5f11a54b85af3a967a"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-git-history/history-extra-merge-connector-20261214.json",
+      "bytes": 353,
+      "sha256": "9e803cba37595d9e8b830daee09a270ee4868965f84c34c37de3bce5480fd640"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-git-history/history-extra-merge-metadata-20261214.json",
+      "bytes": 1868,
+      "sha256": "b3a68c7f77eb211b281ed6bfcf2810d5507bfc1911a561f8877c5b6b71f9907b"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-git-history/history-fixed-anonymous-20261214.json",
+      "bytes": 33179,
+      "sha256": "4b6e65395bb14c57e1876cfb2f672ea3e89b22ca514efc8940bfbaeb654742a4"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-git-history/history-four-path-chain-supplement-20261214.json",
+      "bytes": 18780,
+      "sha256": "11bc4f80442b54ba8bbdba7c82ab5124b3b1d8f084af0325cbd2d228a82668e5"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-git-history/history-impact-matrix-20261214.json",
+      "bytes": 10045,
+      "sha256": "b4adcfae19eaeaec2ae04a73429a28245bd8531aebc5a26a641ee014c5d6b03f"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-git-history/history-risk-options-20261214.md",
+      "bytes": 3097,
+      "sha256": "658297a984856bae208a96a470a81f77494e639db81f2166bbe7648b3faec6a3"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-git-history/index.json",
+      "bytes": 2449,
+      "sha256": "872c070c8c691a80f9263a836cb021fe1f06e0ef0d757f094323534ca52b0f2f"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-git-history/privacyguard.json",
+      "bytes": 806,
+      "sha256": "0f8363cbfd8f31880183cd23613557474a3ea965a03f746521f97a797a57cb0c"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-git-history/pull-metadata-coverage-20261214.json",
+      "bytes": 2119,
+      "sha256": "00846e05a0ef87bf5d99f00c335a34a4e703c57ff005710abf66d4d3c85d87a9"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-git-history/README.md",
+      "bytes": 3109,
+      "sha256": "cde7ded475bd5dfabeac3b22ae58cd0e5683c0e1d28f4eaf9c8ecc3a91b2a990"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-next-steps-plan-20261214-v2.index.json",
+      "bytes": 2301,
+      "sha256": "ac42f497c4cacebe3b98ab43bfc7ddffe37a06a20388ab156a92217a8e9572a2"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-next-steps-plan-20261214-v2.json",
+      "bytes": 43981,
+      "sha256": "5a5611e58e258ddd603e1e8427d5068e7a6b5ff368c2f30c76677bab7876ace8"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-next-steps-plan-20261214-v2.md",
+      "bytes": 7877,
+      "sha256": "f930990c35edda7daa6a413de63ff2559c81abf1dfc50e50b085bd90adcbb2f8"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/public-next-steps-plan-20261214-v2.privacyguard.json",
+      "bytes": 621,
+      "sha256": "646a15062221ed3242acdc9875c3188f753e207b54082d758999a984673b37f6"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/publication-plan-v2/existing-release-474699740.append.md",
+      "bytes": 572,
+      "sha256": "faa70e83da5fae3187583ab71fb7dd7554f2cfe4af875ef83326edd74bd36a1f"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/publication-plan-v2/existing-release-477626135.append.md",
+      "bytes": 568,
+      "sha256": "e04c04cf7652121d201e7b0084706b7ce4bf499b7d65aca6410b84aa33c2f2fe"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/publication-plan-v2/new-release-75eb.body.md",
+      "bytes": 2127,
+      "sha256": "f48d0d6219917c8cf2c6a4d24789c456ec470c3aec5470bd606ba660e4c72e5e"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/publication-plan-v2/new-release-75eb.create.json",
+      "bytes": 2451,
+      "sha256": "b8773826bab290b2c7711274c037b404e689eb3a1c33851172d43c144457c221"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/publication-plan-v2/new-release-75eb.publish.json",
+      "bytes": 69,
+      "sha256": "1fe3e41db1ed67d006547b61589dcb44bcec5446b1362232eacc706c5d3989d8"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/publication-plan-v2/new-release-b6.body.md",
+      "bytes": 2107,
+      "sha256": "a2d43dc403e89f19fbabb9f65a08b7cd3e30cea2d021a812d42655ea630511d2"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/publication-plan-v2/new-release-b6.create.json",
+      "bytes": 2427,
+      "sha256": "fdba971df99d80de229ac8a9dbd881e5f3695f6fc4f948b05c0c2480571824f0"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214/publication-plan-v2/new-release-b6.publish.json",
+      "bytes": 69,
+      "sha256": "1fe3e41db1ed67d006547b61589dcb44bcec5446b1362232eacc706c5d3989d8"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-20261214.json",
+      "bytes": 8224,
+      "sha256": "ba5b26f0c2ce5b1370e4570861070d48d5380119b8d31fea04979b01f0f16460"
+    },
+    {
+      "file": "docs/privacy-aftermath-20261214.md",
+      "bytes": 11242,
+      "sha256": "bc7ff7cd9314aa0e9ddfcfee460394527c4c4df74703f46b0c0d9856658a3838"
+    }
+  ],
+  "excludes": [
+    "docs/evidence/privacy-aftermath-20261214/public-export-index.json",
+    "docs/evidence/privacy-aftermath-20261214/public-report-final-privacyguard.json"
+  ],
+  "binaryArtifactsIncluded": false,
+  "rawPrivateInputsOrLogsIncluded": false,
+  "noCloudReleaseOrGitHistoryMutation": true
+}

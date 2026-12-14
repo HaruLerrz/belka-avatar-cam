@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "kind": "CONCRETE_CLOUD_PROPOSAL_V2_PUBLIC_EXPORT_WHITELIST",
+  "status": "FROZEN_READER_PENDING_NOT_AUTHORIZED_NOT_EXECUTED",
+  "files": [
+    {
+      "file": "public-next-steps-plan-20261214-v2.md",
+      "bytes": 7877,
+      "sha256": "f930990c35edda7daa6a413de63ff2559c81abf1dfc50e50b085bd90adcbb2f8"
+    },
+    {
+      "file": "public-next-steps-plan-20261214-v2.json",
+      "bytes": 43981,
+      "sha256": "5a5611e58e258ddd603e1e8427d5068e7a6b5ff368c2f30c76677bab7876ace8"
+    },
+    {
+      "file": "publication-plan-v2/existing-release-474699740.append.md",
+      "bytes": 572,
+      "sha256": "faa70e83da5fae3187583ab71fb7dd7554f2cfe4af875ef83326edd74bd36a1f"
+    },
+    {
+      "file": "publication-plan-v2/existing-release-477626135.append.md",
+      "bytes": 568,
+      "sha256": "e04c04cf7652121d201e7b0084706b7ce4bf499b7d65aca6410b84aa33c2f2fe"
+    },
+    {
+      "file": "publication-plan-v2/new-release-75eb.body.md",
+      "bytes": 2127,
+      "sha256": "f48d0d6219917c8cf2c6a4d24789c456ec470c3aec5470bd606ba660e4c72e5e"
+    },
+    {
+      "file": "publication-plan-v2/new-release-75eb.create.json",
+      "bytes": 2451,
+      "sha256": "b8773826bab290b2c7711274c037b404e689eb3a1c33851172d43c144457c221"
+    },
+    {
+      "file": "publication-plan-v2/new-release-75eb.publish.json",
+      "bytes": 69,
+      "sha256": "1fe3e41db1ed67d006547b61589dcb44bcec5446b1362232eacc706c5d3989d8"
+    },
+    {
+      "file": "publication-plan-v2/new-release-b6.body.md",
+      "bytes": 2107,
+      "sha256": "a2d43dc403e89f19fbabb9f65a08b7cd3e30cea2d021a812d42655ea630511d2"
+    },
+    {
+      "file": "publication-plan-v2/new-release-b6.create.json",
+      "bytes": 2427,
+      "sha256": "fdba971df99d80de229ac8a9dbd881e5f3695f6fc4f948b05c0c2480571824f0"
+    },
+    {
+      "file": "publication-plan-v2/new-release-b6.publish.json",
+      "bytes": 69,
+      "sha256": "1fe3e41db1ed67d006547b61589dcb44bcec5446b1362232eacc706c5d3989d8"
+    },
+    {
+      "file": "public-next-steps-plan-20261214-v2.privacyguard.json",
+      "bytes": 621,
+      "sha256": "646a15062221ed3242acdc9875c3188f753e207b54082d758999a984673b37f6"
+    }
+  ],
+  "privatePayloadsAndLocatorMappingsIncluded": false,
+  "doNotRecursivelyExportParentDirectory": true,
+  "sourceCloudMutation": false
+}

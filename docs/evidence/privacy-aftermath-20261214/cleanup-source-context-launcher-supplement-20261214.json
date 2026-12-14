@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "kind": "FIXTURE_LAUNCHER_COMPLETION_SUPPLEMENT",
+  "fixtureReceipt": {
+    "file": "cleanup-source-context-fixtures-20261214.json",
+    "bytes": 1090,
+    "sha256": "f08d4c17fc9922f9fc17c51c0e5bec224ab0903845f9255a59991c877b26e4d6"
+  },
+  "observedActualPassed": 6,
+  "observedActualTotal": 6,
+  "allSixChecksCompletedAndPassPrinted": true,
+  "cleanLauncherExitObserved": false,
+  "launcherFinalExitCode": 1,
+  "launcherInterruptedAfterCompletedPassOutput": true,
+  "reason": "Launcher remained open with no new output after completed fixture receipt and PASS output; this session alone was interrupted. No test rerun or product execution followed.",
+  "scope": "The six completed assertion outcomes are recorded separately from the interrupted launcher exit. This is not exit0 evidence."
+}

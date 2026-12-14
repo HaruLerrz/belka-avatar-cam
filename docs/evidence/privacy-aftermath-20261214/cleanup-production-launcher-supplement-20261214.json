@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "kind": "CANDIDATE_PRODUCTION_LAUNCHER_SUPPLEMENT",
+  "producerSha256": "c8208b6fd9effa52723249b332a18044042a3fdc5b11ca6b9592744cf4bb53f1",
+  "candidateCount": 6,
+  "completedResultRows": 6,
+  "actualCleanHostingExit0": [
+    "b6/darwin-arm64"
+  ],
+  "fiveOtherHostingWrappers": "All five printed complete producer result and wrote exclusive final receipt/row. Their idle hosts were subsequently terminated with Ctrl-C and exited 1; no exit-0 claim for these wrappers. Actual byte validity is a separate frozen independent-reader gate.",
+  "productOrInstallerExecuted": false,
+  "cloudMutation": false,
+  "outputsPreserved": true
+}

@@ -1,0 +1,532 @@
+{
+  "schemaVersion": 1,
+  "kind": "FIXED_FOUR_PATH_HISTORY_TO_CURRENT_RETAINED_PR_REF",
+  "createdAtUTC": "2026-12-14T01:35:12.298694+00:00",
+  "retainedRefAlias": "PR_REF_01",
+  "method": "Four known QA paths only, commits listed from the current retained PR ref head. Matching changed-file blob identities bind known historical content to commits in those path histories. No broad history traversal.",
+  "pathQueries": [
+    {
+      "pathAlias": "PATH_01",
+      "get": {
+        "alias": "PATH_HISTORY_01",
+        "status": 200,
+        "responseBytes": 6711,
+        "responseSha256": "eb02e89533e82ede567b276d5ff5585cbb6f3b6f1792f82c50c9905de94f2b52",
+        "anonymousNoAuthorizationOrCookies": true,
+        "readEpoch": "CACHED_FROM_SAME_TASK_BOUND_STOP",
+        "paginationHeaders": "NOT_PERSISTED"
+      },
+      "returnedPathCommits": 2,
+      "completeWithinPage": "UNKNOWN_CACHED_HEADERS_NOT_PERSISTED"
+    },
+    {
+      "pathAlias": "PATH_02",
+      "get": {
+        "alias": "PATH_HISTORY_02",
+        "status": 200,
+        "responseBytes": 3341,
+        "responseSha256": "cc0979ffe8183aa9e02d3c1cc18f2773826f7381d20b95e056e986f29a85e03b",
+        "anonymousNoAuthorizationOrCookies": true,
+        "readEpoch": "CACHED_FROM_SAME_TASK_BOUND_STOP",
+        "paginationHeaders": "NOT_PERSISTED"
+      },
+      "returnedPathCommits": 1,
+      "completeWithinPage": "UNKNOWN_CACHED_HEADERS_NOT_PERSISTED"
+    },
+    {
+      "pathAlias": "PATH_03",
+      "get": {
+        "alias": "PATH_HISTORY_03",
+        "status": 200,
+        "responseBytes": 6735,
+        "responseSha256": "935485568810079dcf7f8dba8a6c1f36f61b6209ad71e51f27e387ba361c813d",
+        "anonymousNoAuthorizationOrCookies": true,
+        "readEpoch": "CACHED_FROM_SAME_TASK_BOUND_STOP",
+        "paginationHeaders": "NOT_PERSISTED"
+      },
+      "returnedPathCommits": 2,
+      "completeWithinPage": "UNKNOWN_CACHED_HEADERS_NOT_PERSISTED"
+    },
+    {
+      "pathAlias": "PATH_04",
+      "get": {
+        "alias": "PATH_HISTORY_04",
+        "status": 200,
+        "responseBytes": 26852,
+        "responseSha256": "a62326d2823fc5709656c333a3390931f61f887cd21442d9270498e5479a8583",
+        "anonymousNoAuthorizationOrCookies": true,
+        "readEpoch": "CACHED_FROM_SAME_TASK_BOUND_STOP",
+        "paginationHeaders": "NOT_PERSISTED"
+      },
+      "returnedPathCommits": 8,
+      "completeWithinPage": "UNKNOWN_CACHED_HEADERS_NOT_PERSISTED"
+    }
+  ],
+  "commitDetails": [
+    {
+      "alias": "PATH_COMMIT_01",
+      "locatorSha256": "f9352277054396474bf67fb65378bca35f6c0952a2aae6fb1161f0f2a11be0c0",
+      "get": {
+        "alias": "PATH_COMMIT_01",
+        "status": 200,
+        "responseBytes": 30710,
+        "responseSha256": "51b92c4ca5757f80e6cee155d09405ae561b99869a038dcc5eab3072928ba3ab",
+        "anonymousNoAuthorizationOrCookies": true,
+        "nextPage": false,
+        "rateRemaining": "29"
+      },
+      "personalContactFields": 2,
+      "returnedFiles": 3,
+      "filesPaginationUnknown": false
+    },
+    {
+      "alias": "PATH_COMMIT_02",
+      "locatorSha256": "ead945dac8d76cd0e874cd49431bbad5a6d0635cc872f2440b1bd94452418f4a",
+      "get": {
+        "alias": "PATH_COMMIT_02",
+        "status": 200,
+        "responseBytes": 23463,
+        "responseSha256": "94f546b59bd6abf7fb4324f28859934c5fb34194a309f8f11f312f2eb7ee8671",
+        "anonymousNoAuthorizationOrCookies": true,
+        "nextPage": false,
+        "rateRemaining": "28"
+      },
+      "personalContactFields": 2,
+      "returnedFiles": 3,
+      "filesPaginationUnknown": false
+    },
+    {
+      "alias": "PATH_COMMIT_03",
+      "locatorSha256": "b76cdce503018d8b8509cf1327fca092b6e3f58bab7f0550ed6db3ed3f39576b",
+      "get": {
+        "alias": "PATH_COMMIT_03",
+        "status": 200,
+        "responseBytes": 32117,
+        "responseSha256": "a38c95f223da54db6c22b8e8f7f1cfefe7df8558f39c1f14788d84335adc613f",
+        "anonymousNoAuthorizationOrCookies": true,
+        "nextPage": false,
+        "rateRemaining": "27"
+      },
+      "personalContactFields": 2,
+      "returnedFiles": 3,
+      "filesPaginationUnknown": false
+    },
+    {
+      "alias": "PATH_COMMIT_04",
+      "locatorSha256": "d3ab4e4356adf59c2625db6f4f042a0936b22aba90d4410adc2a1eb0e6daa39e",
+      "get": {
+        "alias": "PATH_COMMIT_04",
+        "status": 200,
+        "responseBytes": 55564,
+        "responseSha256": "1d85095685bb35971b6c03c38dee3834792101843dd8254cdab93012bc43746c",
+        "anonymousNoAuthorizationOrCookies": true,
+        "nextPage": false,
+        "rateRemaining": "26"
+      },
+      "personalContactFields": 2,
+      "returnedFiles": 7,
+      "filesPaginationUnknown": false
+    },
+    {
+      "alias": "PATH_COMMIT_05",
+      "locatorSha256": "129ce47d5ab3f691f445de3a18137249e90163bb25c382e92778bb200749361f",
+      "get": {
+        "alias": "PATH_COMMIT_05",
+        "status": 200,
+        "responseBytes": 22524,
+        "responseSha256": "07dd53a070253460232bbadf25d7ef3b02c163365011445bb5b1d7a3702f28df",
+        "anonymousNoAuthorizationOrCookies": true,
+        "nextPage": false,
+        "rateRemaining": "25"
+      },
+      "personalContactFields": 2,
+      "returnedFiles": 1,
+      "filesPaginationUnknown": false
+    },
+    {
+      "alias": "PATH_COMMIT_06",
+      "locatorSha256": "4ae6bdf482b00e4192aa988bb93ca731de78c697e985b0b07a69bb76205db088",
+      "get": {
+        "alias": "PATH_COMMIT_06",
+        "status": 200,
+        "responseBytes": 58256,
+        "responseSha256": "8dc23cfa9cdfa00e21b3a449a0986da34dbaeec428ef116e9753f952ce0157fa",
+        "anonymousNoAuthorizationOrCookies": true,
+        "nextPage": false,
+        "rateRemaining": "24"
+      },
+      "personalContactFields": 2,
+      "returnedFiles": 3,
+      "filesPaginationUnknown": false
+    },
+    {
+      "alias": "PATH_COMMIT_07",
+      "locatorSha256": "aacfbd17eafc2b4ea1a083567284fd47f2b81a0b8066b8cf2ddf3b7cf0612996",
+      "get": {
+        "alias": "PATH_COMMIT_07",
+        "status": 200,
+        "responseBytes": 69764,
+        "responseSha256": "cf54b2093fa93a233c04283fca7c4713523583881933520585b8219e04912dc6",
+        "anonymousNoAuthorizationOrCookies": true,
+        "nextPage": false,
+        "rateRemaining": "23"
+      },
+      "personalContactFields": 2,
+      "returnedFiles": 4,
+      "filesPaginationUnknown": false
+    },
+    {
+      "alias": "PATH_COMMIT_08",
+      "locatorSha256": "430564ac3c98a44a1a7f37708c7b5a953b6603412801bb6524fac000f2f89a3e",
+      "get": {
+        "alias": "PATH_COMMIT_08",
+        "status": 200,
+        "responseBytes": 36257,
+        "responseSha256": "56fdaec8081590c591f929af1413fedf9457b20f10f112c896436722e093e081",
+        "anonymousNoAuthorizationOrCookies": true,
+        "nextPage": false,
+        "rateRemaining": "22"
+      },
+      "personalContactFields": 2,
+      "returnedFiles": 1,
+      "filesPaginationUnknown": false
+    },
+    {
+      "alias": "PATH_COMMIT_09",
+      "locatorSha256": "37b53190753d84f094a6452379128e62584a53893bc6f897a20c0935160f2225",
+      "get": {
+        "alias": "PATH_COMMIT_09",
+        "status": 200,
+        "responseBytes": 71733,
+        "responseSha256": "bb2d7286bbabe5d5f1943dedcd18d95902dfd2b723485c391d3499637a07462b",
+        "anonymousNoAuthorizationOrCookies": true,
+        "nextPage": false,
+        "rateRemaining": "21"
+      },
+      "personalContactFields": 2,
+      "returnedFiles": 3,
+      "filesPaginationUnknown": false
+    },
+    {
+      "alias": "PATH_COMMIT_10",
+      "locatorSha256": "5c29d85c046f25d10446d26d10b70032465171541df0cf79e320bb9a886b6a57",
+      "get": {
+        "alias": "PATH_COMMIT_10",
+        "status": 200,
+        "responseBytes": 38310,
+        "responseSha256": "d5c117e8c9c532374505821e48f8f56aca79d73b6b8766a3b5c115dac7a46ca4",
+        "anonymousNoAuthorizationOrCookies": true,
+        "nextPage": false,
+        "rateRemaining": "20"
+      },
+      "personalContactFields": 2,
+      "returnedFiles": 3,
+      "filesPaginationUnknown": false
+    },
+    {
+      "alias": "PATH_COMMIT_11",
+      "locatorSha256": "2345aa27f87ef2957178cfaf4bc10f798083cd8538c8c7e97c05246f3458bc90",
+      "get": {
+        "alias": "PATH_COMMIT_11",
+        "status": 200,
+        "responseBytes": 46108,
+        "responseSha256": "aa79928d9b0228a1a139c2d08c8f1ffb684a9730fc2eb80b5ed7c5487cf7a97b",
+        "anonymousNoAuthorizationOrCookies": true,
+        "nextPage": false,
+        "rateRemaining": "19"
+      },
+      "personalContactFields": 2,
+      "returnedFiles": 3,
+      "filesPaginationUnknown": false
+    },
+    {
+      "alias": "PATH_COMMIT_12",
+      "locatorSha256": "35f9afab87a22a9570c6780bf0a969f38c0cf4b99b75fb3f48b0471355e4076c",
+      "get": {
+        "alias": "PATH_COMMIT_12",
+        "status": 200,
+        "responseBytes": 72222,
+        "responseSha256": "81625a442aeb0e7037c2df933023858385e7efd916cf7d3aa2bf1fee624d07dd",
+        "anonymousNoAuthorizationOrCookies": true,
+        "nextPage": false,
+        "rateRemaining": "18"
+      },
+      "personalContactFields": 2,
+      "returnedFiles": 5,
+      "filesPaginationUnknown": false
+    },
+    {
+      "alias": "PATH_COMMIT_13",
+      "locatorSha256": "716544a11e091789f45c6815778b1a0c364648567aa1c813380927a753dc7c5e",
+      "get": {
+        "alias": "PATH_COMMIT_13",
+        "status": 200,
+        "responseBytes": 37222,
+        "responseSha256": "5b5d4e098883aa9bd28459d964f15e48726578be372b8d8c6f1c9875a784f504",
+        "anonymousNoAuthorizationOrCookies": true,
+        "nextPage": false,
+        "rateRemaining": "17"
+      },
+      "personalContactFields": 2,
+      "returnedFiles": 4,
+      "filesPaginationUnknown": false
+    }
+  ],
+  "blobJoins": [
+    {
+      "alias": "BLOB_01",
+      "knownHistoricalBlobLocatorSha256": "5739e0ec4a2d9a6f2d3cd794c1ecbb1fffce4e62594a846d4c7d6a68e99a8c9f",
+      "currentRetainedRefReachability": "CONFIRMED_VIA_PATH_HISTORY_AND_CHANGED_FILE_ID",
+      "proofs": [
+        {
+          "commitAlias": "PATH_COMMIT_03",
+          "commitIdentifierSha256": "b76cdce503018d8b8509cf1327fca092b6e3f58bab7f0550ed6db3ed3f39576b",
+          "changedPathAlias": "PATH_02"
+        }
+      ]
+    },
+    {
+      "alias": "BLOB_02",
+      "knownHistoricalBlobLocatorSha256": "fd3736868ad7950aa52e4a0a96cd5382a991e70e1d5b039866abf8f458fbdd1d",
+      "currentRetainedRefReachability": "CONFIRMED_VIA_PATH_HISTORY_AND_CHANGED_FILE_ID",
+      "proofs": [
+        {
+          "commitAlias": "PATH_COMMIT_05",
+          "commitIdentifierSha256": "129ce47d5ab3f691f445de3a18137249e90163bb25c382e92778bb200749361f",
+          "changedPathAlias": "PATH_03"
+        }
+      ]
+    },
+    {
+      "alias": "BLOB_03",
+      "knownHistoricalBlobLocatorSha256": "cefc34c9e7a47d2bd493d1817cb219514089e0e46ac621c8e96e0a5305bbc357",
+      "currentRetainedRefReachability": "CONFIRMED_VIA_PATH_HISTORY_AND_CHANGED_FILE_ID",
+      "proofs": [
+        {
+          "commitAlias": "PATH_COMMIT_08",
+          "commitIdentifierSha256": "430564ac3c98a44a1a7f37708c7b5a953b6603412801bb6524fac000f2f89a3e",
+          "changedPathAlias": "PATH_04"
+        }
+      ]
+    },
+    {
+      "alias": "BLOB_04",
+      "knownHistoricalBlobLocatorSha256": "000e544639e88610ebfe36117bbc1c99e85156bfdc737241435ec2f1f47a1650",
+      "currentRetainedRefReachability": "CONFIRMED_VIA_PATH_HISTORY_AND_CHANGED_FILE_ID",
+      "proofs": [
+        {
+          "commitAlias": "PATH_COMMIT_01",
+          "commitIdentifierSha256": "f9352277054396474bf67fb65378bca35f6c0952a2aae6fb1161f0f2a11be0c0",
+          "changedPathAlias": "PATH_01"
+        }
+      ]
+    },
+    {
+      "alias": "BLOB_05",
+      "knownHistoricalBlobLocatorSha256": "a196b626af0769e8f8c0002e738bfdd83361df373fccae28ae675452b93c464d",
+      "currentRetainedRefReachability": "CONFIRMED_VIA_PATH_HISTORY_AND_CHANGED_FILE_ID",
+      "proofs": [
+        {
+          "commitAlias": "PATH_COMMIT_07",
+          "commitIdentifierSha256": "aacfbd17eafc2b4ea1a083567284fd47f2b81a0b8066b8cf2ddf3b7cf0612996",
+          "changedPathAlias": "PATH_04"
+        }
+      ]
+    },
+    {
+      "alias": "BLOB_06",
+      "knownHistoricalBlobLocatorSha256": "731685ec35c34841bee377e37ea55a1f9d1a3beb1774e69ff9bf07d3fffada44",
+      "currentRetainedRefReachability": "CONFIRMED_VIA_PATH_HISTORY_AND_CHANGED_FILE_ID",
+      "proofs": [
+        {
+          "commitAlias": "PATH_COMMIT_04",
+          "commitIdentifierSha256": "d3ab4e4356adf59c2625db6f4f042a0936b22aba90d4410adc2a1eb0e6daa39e",
+          "changedPathAlias": "PATH_03"
+        }
+      ]
+    },
+    {
+      "alias": "BLOB_07",
+      "knownHistoricalBlobLocatorSha256": "e984db955a590131261138022cb452478669ca78f9c5b59223af433727a5f581",
+      "currentRetainedRefReachability": "CONFIRMED_VIA_PATH_HISTORY_AND_CHANGED_FILE_ID",
+      "proofs": [
+        {
+          "commitAlias": "PATH_COMMIT_06",
+          "commitIdentifierSha256": "4ae6bdf482b00e4192aa988bb93ca731de78c697e985b0b07a69bb76205db088",
+          "changedPathAlias": "PATH_04"
+        }
+      ]
+    }
+  ],
+  "matchedKnownBlobs": 7,
+  "metadataPersonalContactFields": 26,
+  "metadataPersonalCommitLowerBound": 13,
+  "requests": [
+    {
+      "alias": "PATH_HISTORY_01",
+      "status": 200,
+      "responseBytes": 6711,
+      "responseSha256": "eb02e89533e82ede567b276d5ff5585cbb6f3b6f1792f82c50c9905de94f2b52",
+      "anonymousNoAuthorizationOrCookies": true,
+      "readEpoch": "CACHED_FROM_SAME_TASK_BOUND_STOP",
+      "paginationHeaders": "NOT_PERSISTED"
+    },
+    {
+      "alias": "PATH_HISTORY_02",
+      "status": 200,
+      "responseBytes": 3341,
+      "responseSha256": "cc0979ffe8183aa9e02d3c1cc18f2773826f7381d20b95e056e986f29a85e03b",
+      "anonymousNoAuthorizationOrCookies": true,
+      "readEpoch": "CACHED_FROM_SAME_TASK_BOUND_STOP",
+      "paginationHeaders": "NOT_PERSISTED"
+    },
+    {
+      "alias": "PATH_HISTORY_03",
+      "status": 200,
+      "responseBytes": 6735,
+      "responseSha256": "935485568810079dcf7f8dba8a6c1f36f61b6209ad71e51f27e387ba361c813d",
+      "anonymousNoAuthorizationOrCookies": true,
+      "readEpoch": "CACHED_FROM_SAME_TASK_BOUND_STOP",
+      "paginationHeaders": "NOT_PERSISTED"
+    },
+    {
+      "alias": "PATH_HISTORY_04",
+      "status": 200,
+      "responseBytes": 26852,
+      "responseSha256": "a62326d2823fc5709656c333a3390931f61f887cd21442d9270498e5479a8583",
+      "anonymousNoAuthorizationOrCookies": true,
+      "readEpoch": "CACHED_FROM_SAME_TASK_BOUND_STOP",
+      "paginationHeaders": "NOT_PERSISTED"
+    },
+    {
+      "alias": "PATH_COMMIT_01",
+      "status": 200,
+      "responseBytes": 30710,
+      "responseSha256": "51b92c4ca5757f80e6cee155d09405ae561b99869a038dcc5eab3072928ba3ab",
+      "anonymousNoAuthorizationOrCookies": true,
+      "nextPage": false,
+      "rateRemaining": "29"
+    },
+    {
+      "alias": "PATH_COMMIT_02",
+      "status": 200,
+      "responseBytes": 23463,
+      "responseSha256": "94f546b59bd6abf7fb4324f28859934c5fb34194a309f8f11f312f2eb7ee8671",
+      "anonymousNoAuthorizationOrCookies": true,
+      "nextPage": false,
+      "rateRemaining": "28"
+    },
+    {
+      "alias": "PATH_COMMIT_03",
+      "status": 200,
+      "responseBytes": 32117,
+      "responseSha256": "a38c95f223da54db6c22b8e8f7f1cfefe7df8558f39c1f14788d84335adc613f",
+      "anonymousNoAuthorizationOrCookies": true,
+      "nextPage": false,
+      "rateRemaining": "27"
+    },
+    {
+      "alias": "PATH_COMMIT_04",
+      "status": 200,
+      "responseBytes": 55564,
+      "responseSha256": "1d85095685bb35971b6c03c38dee3834792101843dd8254cdab93012bc43746c",
+      "anonymousNoAuthorizationOrCookies": true,
+      "nextPage": false,
+      "rateRemaining": "26"
+    },
+    {
+      "alias": "PATH_COMMIT_05",
+      "status": 200,
+      "responseBytes": 22524,
+      "responseSha256": "07dd53a070253460232bbadf25d7ef3b02c163365011445bb5b1d7a3702f28df",
+      "anonymousNoAuthorizationOrCookies": true,
+      "nextPage": false,
+      "rateRemaining": "25"
+    },
+    {
+      "alias": "PATH_COMMIT_06",
+      "status": 200,
+      "responseBytes": 58256,
+      "responseSha256": "8dc23cfa9cdfa00e21b3a449a0986da34dbaeec428ef116e9753f952ce0157fa",
+      "anonymousNoAuthorizationOrCookies": true,
+      "nextPage": false,
+      "rateRemaining": "24"
+    },
+    {
+      "alias": "PATH_COMMIT_07",
+      "status": 200,
+      "responseBytes": 69764,
+      "responseSha256": "cf54b2093fa93a233c04283fca7c4713523583881933520585b8219e04912dc6",
+      "anonymousNoAuthorizationOrCookies": true,
+      "nextPage": false,
+      "rateRemaining": "23"
+    },
+    {
+      "alias": "PATH_COMMIT_08",
+      "status": 200,
+      "responseBytes": 36257,
+      "responseSha256": "56fdaec8081590c591f929af1413fedf9457b20f10f112c896436722e093e081",
+      "anonymousNoAuthorizationOrCookies": true,
+      "nextPage": false,
+      "rateRemaining": "22"
+    },
+    {
+      "alias": "PATH_COMMIT_09",
+      "status": 200,
+      "responseBytes": 71733,
+      "responseSha256": "bb2d7286bbabe5d5f1943dedcd18d95902dfd2b723485c391d3499637a07462b",
+      "anonymousNoAuthorizationOrCookies": true,
+      "nextPage": false,
+      "rateRemaining": "21"
+    },
+    {
+      "alias": "PATH_COMMIT_10",
+      "status": 200,
+      "responseBytes": 38310,
+      "responseSha256": "d5c117e8c9c532374505821e48f8f56aca79d73b6b8766a3b5c115dac7a46ca4",
+      "anonymousNoAuthorizationOrCookies": true,
+      "nextPage": false,
+      "rateRemaining": "20"
+    },
+    {
+      "alias": "PATH_COMMIT_11",
+      "status": 200,
+      "responseBytes": 46108,
+      "responseSha256": "aa79928d9b0228a1a139c2d08c8f1ffb684a9730fc2eb80b5ed7c5487cf7a97b",
+      "anonymousNoAuthorizationOrCookies": true,
+      "nextPage": false,
+      "rateRemaining": "19"
+    },
+    {
+      "alias": "PATH_COMMIT_12",
+      "status": 200,
+      "responseBytes": 72222,
+      "responseSha256": "81625a442aeb0e7037c2df933023858385e7efd916cf7d3aa2bf1fee624d07dd",
+      "anonymousNoAuthorizationOrCookies": true,
+      "nextPage": false,
+      "rateRemaining": "18"
+    },
+    {
+      "alias": "PATH_COMMIT_13",
+      "status": 200,
+      "responseBytes": 37222,
+      "responseSha256": "5b5d4e098883aa9bd28459d964f15e48726578be372b8d8c6f1c9875a784f504",
+      "anonymousNoAuthorizationOrCookies": true,
+      "nextPage": false,
+      "rateRemaining": "17"
+    }
+  ],
+  "priorBoundStop": {
+    "initialMaximum": 12,
+    "actualFourPathUniqueCommitCount": 13,
+    "initialStoppedBeforeAnyCommitDetails": true,
+    "v2Bound": 13,
+    "fourPagesReusedNoRepeatGET": true
+  },
+  "limits": [
+    "This is a fixed-four-path metadata join, not a renewed full-history or all-157-author scan.",
+    "Known personal path text and author contact are different data classes; no raw values or old source locators emitted.",
+    "An unmatched blob is UNKNOWN here, never proof of removal.",
+    "No Git fetch/refs/cloud mutations/Support messages."
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "kind": "HISTORICAL_AUDIT_AND_PRIOR_REWRITE_METADATA_ONLY",
+  "auditSnapshot": {
+    "blobs": 7,
+    "homeOccurrences": 10,
+    "repositoryPaths": 4,
+    "placeholderCandidates": 12,
+    "allIdentityRecords": 340,
+    "personalIdentityRecordsExcludingPublicWebflow": 314,
+    "personalCommitsExcludingPublicWebflow": 157,
+    "distinctPersonalContacts": 1,
+    "publicWebflowRecordsExcluded": 5
+  },
+  "originalAudit": {
+    "commitCount": 170,
+    "trees": 878,
+    "blobs": 1295,
+    "totalObjects": 2343,
+    "note": "Original dated audit counts, not a fresh whole-history scan."
+  },
+  "priorRewrite": {
+    "completedUtc": "2026-12-09T01:42:04.416577+00:00",
+    "tool": "git-filter-repo2.47.0",
+    "status": "PRIVATE_MIRROR_REWRITTEN",
+    "commitCountBefore": 171,
+    "commitCountAfter": 171,
+    "fixedBlobs": 7,
+    "pathLiterals": 10,
+    "authorRecords": 157,
+    "committerRecords": 157,
+    "actualFirstChangedMetadata": {
+      "bytes": 82,
+      "sha256": "41a969bd43612377ea6bdbc01ac001afa1a0b9d01a182e34b94c9b89027bc9bd",
+      "identifierCount": 2,
+      "matchesRecordedFirstChangedMapping": true
+    },
+    "actualChangedRefsMetadata": {
+      "bytes": 806,
+      "sha256": "ceeda3a07e61dfe654062aaed91650ec1482bb401ffcb5c7a24f804c2f7b08e9",
+      "lines": 20,
+      "matchesPriorRecordedSHA": true
+    },
+    "historicallyAffectedPullRequests": 4,
+    "localChangedAliasCount": 20,
+    "ownerRefsActuallyPushedThen": 6,
+    "historicalCountsDoNotEqualCurrentResidualRefCount": true
+  },
+  "priorContactDecision": {
+    "timestampUtc": "2026-12-09T03:32:59.270939+00:00",
+    "status": "GO_WITH_NOTES_FOR_AUDITED_SOURCE_AND_FOUR_CANDIDATES",
+    "sameContactAlreadyPublicConditionConfirmedThen": true,
+    "ownerConditionalAcceptanceIsHistoricalAndScoped": true,
+    "notBlanketWaiverOrProofOfErasure": true,
+    "supportContactedThen": false
+  },
+  "sourceFileBindings": {
+    "historyLocator": {
+      "file": "../publication-audit-20261209/history-locators-private.json",
+      "sha256": "70a9f08220a60502800f5ad318016354a95988d9aef2bbc860b3fa84b2e2ab5d"
+    },
+    "contentTriage": {
+      "file": "../publication-audit-20261209/content-candidate-triage.json",
+      "sha256": "a92b6d39846928515a6fe394383c4cd6dc0c68d7859a9b2cc1ba3b09f3510f09"
+    },
+    "historyTriage": {
+      "file": "../publication-audit-20261209/history-triage.json",
+      "sha256": "34949f493b39d16ab3ac7860594cf85dab107e797c856018a4c5dd82927cef51"
+    }
+  },
+  "limits": [
+    "170 audit commits and 171 prior rewrite commits refer to different dated scopes; not silently merged.",
+    "157 personal commits / 314 author-and-committer records are the historical audit total after excluding five GitHub web-flow records; not all re-read now.",
+    "Exact contacts, source identifiers, First Changed Commit identifiers and legacy PR numbers are private only."
+  ]
+}

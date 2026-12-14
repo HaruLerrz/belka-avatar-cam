@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "kind": "READ_ONLY_GIT_PRIVACY_AFTERMATH_IMPACT_MATRIX",
+  "status": "HISTORICAL_EXPOSURE_STILL_PUBLIC_NO_URGENT_SECRET_CONFIRMED_WITHIN_FIXED_SCOPE",
+  "createdAtUTC": "2026-12-14T01:37:32.148707+00:00",
+  "authorization": {
+    "workOrderCommentId": 7684241649,
+    "mode": "Read-only GitHub and ignored local evidence; no Git ref/history/Release/Support mutation."
+  },
+  "currentScope": {
+    "repositoryPublic": true,
+    "currentWorkOrderHead": {
+      "locatorSha256": "1786359ca9680d13ff87afe061856042a6a7c061cf26ac9e20951963afe16ba6",
+      "matchesRootFreshHint": true,
+      "draft": true,
+      "state": "open"
+    },
+    "heads": 12,
+    "tags": 6,
+    "pullRefs": 11,
+    "pullRequests": 7,
+    "configuredConnectorAndAnonymousRefSetsExact": true,
+    "confirmedAffectedCurrentReadonlyPullRefAliases": [
+      "PR_REF_01"
+    ],
+    "confirmedAffectedCurrentPullRequestsLowerBound": 1,
+    "historicalPriorRewriteAffectedPullRequests": 4,
+    "otherCurrentCompareAliases": 28,
+    "otherCompareResult": "NO_COMMON_ANCESTOR API error; historical ancestry UNKNOWN, not removal proof",
+    "currentPublicForksReturned": 0,
+    "forkPageComplete": true,
+    "privateForksExternalClonesAndAllCaches": "UNKNOWN",
+    "currentPullHeadsCoveredByReturnedRefs": 7,
+    "additionalMergeMetadataEntriesOutsideReturnedRefs": 1,
+    "additionalMergeSameConfirmedLegacyPullCase": true,
+    "additionalMergeAlias": "MERGE_META_07",
+    "additionalMergeAnonymousHTTP": 200,
+    "additionalMergeHistoricalSeedIsAncestor": true,
+    "additionalMergeConfiguredConnectorRead": true
+  },
+  "contentDedup": {
+    "knownHistoricalBlobs": 7,
+    "uniqueFullContentSha256": 7,
+    "fixedRepositoryPathAliases": 4,
+    "knownHomePathOccurrences": 10,
+    "earlierFourBlobQAProof": "Subset of this seven-blob inventory; six occurrences then, not a separate extra six.",
+    "placeholderCandidatesExcludedFromPersonalCount": 12
+  },
+  "objects": [
+    {
+      "alias": "BLOB_01",
+      "locatorSha256": "5739e0ec4a2d9a6f2d3cd794c1ecbb1fffce4e62594a846d4c7d6a68e99a8c9f",
+      "contentSha256": "bf6a770efecaa968bb881ba4f79d0a1a17bf12b3735fe74bdf31de64960a17c6",
+      "bytes": 10576,
+      "pathAliases": [
+        "PATH_02"
+      ],
+      "knownHomePathOccurrences": 2,
+      "anonymousHTTP": 200,
+      "configuredConnectorRead": true,
+      "crossChannelBytesAndFullSha256Exact": true,
+      "currentRetainedRefChain": "CONFIRMED_VIA_PATH_HISTORY_AND_CHANGED_FILE_ID",
+      "dataClass": "UTF8_QA_SOURCE_WITH_LOCAL_PROFILE_PATH_TEXT",
+      "credentialPatternCandidates": 0,
+      "embeddedImageOrVideoDataUriCandidates": 0,
+      "imageMagic": false,
+      "imageFilenameMentionsAreNotImageBytes": true
+    },
+    {
+      "alias": "BLOB_02",
+      "locatorSha256": "fd3736868ad7950aa52e4a0a96cd5382a991e70e1d5b039866abf8f458fbdd1d",
+      "contentSha256": "dc8e776283061195915fa93e2830e15aa878e4e41d7f4e3fdfdf4d5257c273db",
+      "bytes": 18285,
+      "pathAliases": [
+        "PATH_03"
+      ],
+      "knownHomePathOccurrences": 2,
+      "anonymousHTTP": 200,
+      "configuredConnectorRead": true,
+      "crossChannelBytesAndFullSha256Exact": true,
+      "currentRetainedRefChain": "CONFIRMED_VIA_PATH_HISTORY_AND_CHANGED_FILE_ID",
+      "dataClass": "UTF8_QA_SOURCE_WITH_LOCAL_PROFILE_PATH_TEXT",
+      "credentialPatternCandidates": 0,
+      "embeddedImageOrVideoDataUriCandidates": 0,
+      "imageMagic": false,
+      "imageFilenameMentionsAreNotImageBytes": true
+    },
+    {
+      "alias": "BLOB_03",
+      "locatorSha256": "cefc34c9e7a47d2bd493d1817cb219514089e0e46ac621c8e96e0a5305bbc357",
+      "contentSha256": "d76c99b93900215fa5237a4b3829279641e74f8f4cd2818ddaf338865097ca21",
+      "bytes": 72236,
+      "pathAliases": [
+        "PATH_04"
+      ],
+      "knownHomePathOccurrences": 1,
+      "anonymousHTTP": 200,
+      "configuredConnectorRead": true,
+      "crossChannelBytesAndFullSha256Exact": true,
+      "currentRetainedRefChain": "CONFIRMED_VIA_PATH_HISTORY_AND_CHANGED_FILE_ID",
+      "dataClass": "UTF8_QA_SOURCE_WITH_LOCAL_PROFILE_PATH_TEXT",
+      "credentialPatternCandidates": 0,
+      "embeddedImageOrVideoDataUriCandidates": 0,
+      "imageMagic": false,
+      "imageFilenameMentionsAreNotImageBytes": true
+    },
+    {
+      "alias": "BLOB_04",
+      "locatorSha256": "000e544639e88610ebfe36117bbc1c99e85156bfdc737241435ec2f1f47a1650",
+      "contentSha256": "d94ddb634c2148ae2a568e551dd8a8dea25e6f3cd979af327bf9eccb9ffb0607",
+      "bytes": 16235,
+      "pathAliases": [
+        "PATH_01"
+      ],
+      "knownHomePathOccurrences": 1,
+      "anonymousHTTP": 200,
+      "configuredConnectorRead": true,
+      "crossChannelBytesAndFullSha256Exact": true,
+      "currentRetainedRefChain": "CONFIRMED_VIA_PATH_HISTORY_AND_CHANGED_FILE_ID",
+      "dataClass": "UTF8_QA_SOURCE_WITH_LOCAL_PROFILE_PATH_TEXT",
+      "credentialPatternCandidates": 0,
+      "embeddedImageOrVideoDataUriCandidates": 0,
+      "imageMagic": false,
+      "imageFilenameMentionsAreNotImageBytes": true
+    },
+    {
+      "alias": "BLOB_05",
+      "locatorSha256": "a196b626af0769e8f8c0002e738bfdd83361df373fccae28ae675452b93c464d",
+      "contentSha256": "7c5740d5b57db48819186fa7f72ffbea9a8c457e99bcb73252b4b11b84763a5b",
+      "bytes": 90444,
+      "pathAliases": [
+        "PATH_04"
+      ],
+      "knownHomePathOccurrences": 1,
+      "anonymousHTTP": 200,
+      "configuredConnectorRead": true,
+      "crossChannelBytesAndFullSha256Exact": true,
+      "currentRetainedRefChain": "CONFIRMED_VIA_PATH_HISTORY_AND_CHANGED_FILE_ID",
+      "dataClass": "UTF8_QA_SOURCE_WITH_LOCAL_PROFILE_PATH_TEXT",
+      "credentialPatternCandidates": 0,
+      "embeddedImageOrVideoDataUriCandidates": 0,
+      "imageMagic": false,
+      "imageFilenameMentionsAreNotImageBytes": true
+    },
+    {
+      "alias": "BLOB_06",
+      "locatorSha256": "731685ec35c34841bee377e37ea55a1f9d1a3beb1774e69ff9bf07d3fffada44",
+      "contentSha256": "1f2c2c0b7e8053f88b7636d0a4d0d11d96c427730606f858d94dfbbfff2911e9",
+      "bytes": 18822,
+      "pathAliases": [
+        "PATH_03"
+      ],
+      "knownHomePathOccurrences": 2,
+      "anonymousHTTP": 200,
+      "configuredConnectorRead": true,
+      "crossChannelBytesAndFullSha256Exact": true,
+      "currentRetainedRefChain": "CONFIRMED_VIA_PATH_HISTORY_AND_CHANGED_FILE_ID",
+      "dataClass": "UTF8_QA_SOURCE_WITH_LOCAL_PROFILE_PATH_TEXT",
+      "credentialPatternCandidates": 0,
+      "embeddedImageOrVideoDataUriCandidates": 0,
+      "imageMagic": false,
+      "imageFilenameMentionsAreNotImageBytes": true
+    },
+    {
+      "alias": "BLOB_07",
+      "locatorSha256": "e984db955a590131261138022cb452478669ca78f9c5b59223af433727a5f581",
+      "contentSha256": "7d0611b61d2773e303b91c821300eeff7cdbe91b3fff62a793882a5c7d0e31f3",
+      "bytes": 102944,
+      "pathAliases": [
+        "PATH_04"
+      ],
+      "knownHomePathOccurrences": 1,
+      "anonymousHTTP": 200,
+      "configuredConnectorRead": true,
+      "crossChannelBytesAndFullSha256Exact": true,
+      "currentRetainedRefChain": "CONFIRMED_VIA_PATH_HISTORY_AND_CHANGED_FILE_ID",
+      "dataClass": "UTF8_QA_SOURCE_WITH_LOCAL_PROFILE_PATH_TEXT",
+      "credentialPatternCandidates": 0,
+      "embeddedImageOrVideoDataUriCandidates": 0,
+      "imageMagic": false,
+      "imageFilenameMentionsAreNotImageBytes": true
+    }
+  ],
+  "authorContact": {
+    "historicalPersonalCommits": 157,
+    "historicalPersonalAuthorAndCommitterRecords": 314,
+    "historicalDistinctContacts": 1,
+    "publicGitHubWebflowExcludedRecords": 5,
+    "currentSeedAnonymousContactFields": 2,
+    "currentFixedPathCommitMetadataPersonalCommitLowerBound": 13,
+    "currentFixedPathCommitMetadataContactFieldLowerBound": 26,
+    "alreadyPublicConditionalAcceptanceIsHistoricalNotGeneralPermission": true,
+    "noRawNameOrContactEmitted": true
+  },
+  "currentFixedFourPathProfiles": {
+    "refAliases": [
+      "CURRENT_MAIN",
+      "CURRENT_WORK_ORDER_HEAD",
+      "CURRENT_CLOSED_REVIEW_HEAD"
+    ],
+    "filesRead": 12,
+    "knownOriginalPrefixOccurrences": 0,
+    "genericHomePathFormOccurrences": 0,
+    "notProofOfAllSourceTreesOrReleaseBytesClean": true
+  },
+  "classification": {
+    "urgentUsableSecretFound": false,
+    "basis": "Zero candidates for the stated token/key/authenticated-URL patterns in these seven exact text blobs only. No general security clearance.",
+    "privateImageBytesFoundInFixedBlobs": false,
+    "basisImages": "All seven are verified UTF-8 text, no selected image magic or embedded image/video data URI. QA filename mentions do not establish photo uploads.",
+    "privacyRiskStillPresent": "Personal local-profile path identifiers remain publicly retrievable through seven old source objects and a current retained PR-history chain. Historical author contact also remains retrievable.",
+    "severity": "IDENTIFYING_TEXT_EXPOSURE_REQUIRES_OWNER_DISPOSITION; no specific emergency credential/image incident confirmed here"
+  },
+  "recommendedNextDecision": "Approve or decline the prepared bounded Support request and its possible legacy PR-diff effects; do not perform another broad force-push or delete Releases on this evidence alone.",
+  "operationsPerformed": {
+    "anonymousFixedBlobAndMetadataGET": 26,
+    "anonymousFixedPathHistoryPages": 4,
+    "anonymousFixedPathCommitDetails": 13,
+    "configuredCompareUniqueTargets": 21,
+    "gitReadOnlyExistenceChecks": 8,
+    "newGitFetch": false,
+    "gitMutation": false,
+    "cloudMutation": false,
+    "supportMessageSent": false,
+    "foregroundOrAppOrCamera": false,
+    "anonymousAdditionalMergeMetadataGET": 2,
+    "anonymousTotalGET": 45
+  },
+  "limits": [
+    "This matrix distinguishes exact content, current public retrieval, current retained ref linkage, and historical totals.",
+    "Current checks do not prove absence in private forks, external clones, other caches, all comments, or all repository objects.",
+    "Named-ref compare API errors do not establish graph isolation or erasure.",
+    "No new packages are rebuilt or published by this Git-history task."
+  ]
+}

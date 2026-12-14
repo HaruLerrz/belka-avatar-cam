@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "kind": "TARGETED_CLOUD_PROPOSAL_PUBLICATION_PRIVACY_GUARD",
+  "status": "PASS",
+  "filesActuallyRead": 10,
+  "configuredPrivateGroups": 22,
+  "knownHistoricalBlobLocators": 7,
+  "additionalOriginalHomeContactAndCommitLocatorNeedles": true,
+  "issues": [],
+  "bodyAndAssetIdentityChecks": {
+    "twoCreatePayloadBodiesMatchUtf8Files": true,
+    "twoAppendsMatchExactTextAndHash": true,
+    "checksumsMatchSevenOtherFilesEach": true
+  },
+  "scope": "Known fixed values/forms only, not universal PII/security clearance. No large-main rehash or network.",
+  "oldDraftAndGitPacketUnchanged": true
+}

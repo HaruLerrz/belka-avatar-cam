@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "kind": "OPTIONAL_B1_PUBLIC_SUPPLEMENT_FIXED_PRIVACY_AND_SCOPE_GUARD",
+  "status": "PASS",
+  "publicFilesRead": 3,
+  "configuredPrivateGroups": 22,
+  "exactHistoricalBlobs": 7,
+  "knownHomeAndContactNeedlesChecked": true,
+  "issues": [],
+  "scopeArithmetic": {
+    "selected": 8,
+    "main": 6,
+    "receipts": 2,
+    "oldRetained": 20,
+    "LightRetained": 2,
+    "smallMetadataRetained": 18,
+    "historyClean16Retained": true
+  },
+  "scope": "Targeted known values/forms and exact asset partition only; not universal privacy clearance or deletion authorization."
+}

@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "kind": "LOCAL_SANITIZED_CLEANUP_CANDIDATES",
+  "rows": [
+    {
+      "family": "b6",
+      "target": "win32-x64",
+      "file": "candidates/b6/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-win32-x64-Setup.exe",
+      "bytes": 197570755,
+      "sha256": "30b85b3f4263d0f464e0018630b547bd77f5678405a5665d436856011c67dd2f",
+      "sourceRevision": "f54437f566aef8eda675cba6cb49705367627573",
+      "sourceFingerprint": "152c72e1db01e1676ccfe2f580d306778331f7fde369cbdbd45b99002499322d",
+      "buildHash": "152c72e1db01",
+      "productionFiles": 135,
+      "sidecar": {
+        "file": "candidates/b6/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-win32-x64-Setup.receipt.json",
+        "bytes": 97827,
+        "sha256": "de727bf6a2eb0a3c6066dd31e5118404859e508cef003dbc8cf0b4023e1d5d19"
+      },
+      "sourceZip": {
+        "file": "candidates/b6/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-SOURCE.zip",
+        "bytes": 3106222,
+        "sha256": "47d873849acfb9eb2b1fdac2bcf0b4069a5d3e44f2f711e2376088263d888708"
+      },
+      "metadataChanged": [
+        "Belka Avatar Cam-win32-x64/SOURCE-CLEANUP-PROVENANCE.json",
+        "Belka Avatar Cam-win32-x64/SOURCE-CODE.zip",
+        "Belka Avatar Cam-win32-x64/resources/BOOTSTRAP-PACKAGE-INPUTS.json",
+        "Belka Avatar Cam-win32-x64/resources/app/dist/build-info.json",
+        "Belka Avatar Cam-win32-x64/resources/licenses/BUILD-SOURCE-REVISION.txt"
+      ],
+      "added": [
+        "Belka Avatar Cam-win32-x64/SOURCE-CLEANUP-PROVENANCE.json"
+      ],
+      "stub": {
+        "bytes": 60416,
+        "sha256": "fbd29bbd916e745feb6ff2ee69a7d4c4832e45028197456cebd9d1237e16585c",
+        "sourceFiles": [
+          {
+            "path": "native/windows/bootstrap-installer/FullPackageProof.cs",
+            "bytes": 7630,
+            "sha256": "4476c3eb41fb7980757c44f1ff3f999e8a9f0cbeafc781c50bbfc7ef33eb2303"
+          },
+          {
+            "path": "native/windows/bootstrap-installer/SelfTest.cs",
+            "bytes": 34335,
+            "sha256": "0bcd2a1c3c71b4ccea1dee15e0285050ba35e0d8bc1c9f81d0b515ec84daae85"
+          },
+          {
+            "path": "native/windows/bootstrap-installer/Setup.cs",
+            "bytes": 75218,
+            "sha256": "0a7bf69c645e7b710630606adb351e5b7c4fe1e9bae9ddee521162c8dd649c4b"
+          },
+          {
+            "path": "native/windows/bootstrap-installer/UiContrastProof.cs",
+            "bytes": 9586,
+            "sha256": "09c3b533b522091cfc7cb18bd06d7e12061339c4e09fa363fa711acc41b6a480"
+          }
+        ],
+        "builderSha256": "3a7c868d81892fc802e2e445f5662f6cf6e46ec8b375a119d27d818c0a9d0d94",
+        "compilerSha256": "eca02e6b15cde93009a59a3d129d5a77fb5008f2e1cf62cf573b6737c747ecc3",
+        "compileDiskBytesBoundToCanonicalSourceBeforeAndAfter": true,
+        "originalSourceFunctionalityPreserved": true,
+        "executed": false
+      },
+      "status": "BUILT_LOCAL_AWAIT_INDEPENDENT_DELTA",
+      "publicationStatus": "NOT_PUBLISHED"
+    },
+    {
+      "family": "b6",
+      "target": "darwin-arm64",
+      "file": "candidates/b6/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Apple-arm64-candidate.zip",
+      "bytes": 157607555,
+      "sha256": "ac93e5144359dc4790d1e97d355dcb583b5fa62d98b9d64665683cbeddcfdfaf",
+      "sourceRevision": "f54437f566aef8eda675cba6cb49705367627573",
+      "sourceFingerprint": "152c72e1db01e1676ccfe2f580d306778331f7fde369cbdbd45b99002499322d",
+      "buildHash": "152c72e1db01",
+      "productionFiles": 135,
+      "sidecar": {
+        "file": "candidates/b6/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Apple-arm64-candidate.receipt.json",
+        "bytes": 130920,
+        "sha256": "8288924e77cfaeb32d88d07d83e63d38307198c4039bb32fa170c62f4bbe493f"
+      },
+      "sourceZip": {
+        "file": "candidates/b6/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-SOURCE.zip",
+        "bytes": 3106222,
+        "sha256": "47d873849acfb9eb2b1fdac2bcf0b4069a5d3e44f2f711e2376088263d888708"
+      },
+      "metadataChanged": [
+        "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/BOOTSTRAP-PACKAGE-INPUTS.json",
+        "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/build-info.json",
+        "Belka Avatar Cam-darwin-arm64/BelkaAvatarCam/SOURCE-CLEANUP-PROVENANCE.json",
+        "Belka Avatar Cam-darwin-arm64/BelkaAvatarCam/SOURCE-CODE.zip"
+      ],
+      "added": [
+        "Belka Avatar Cam-darwin-arm64/BelkaAvatarCam/SOURCE-CLEANUP-PROVENANCE.json"
+      ],
+      "stub": null,
+      "status": "BUILT_LOCAL_AWAIT_INDEPENDENT_DELTA",
+      "publicationStatus": "NOT_PUBLISHED"
+    },
+    {
+      "family": "b6",
+      "target": "darwin-x64",
+      "file": "candidates/b6/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Intel-x64-candidate.zip",
+      "bytes": 161909109,
+      "sha256": "fb4cc7387cf7f509ea8eae9105c75871526dc488cf07d107359a565c41853f4e",
+      "sourceRevision": "f54437f566aef8eda675cba6cb49705367627573",
+      "sourceFingerprint": "152c72e1db01e1676ccfe2f580d306778331f7fde369cbdbd45b99002499322d",
+      "buildHash": "152c72e1db01",
+      "productionFiles": 135,
+      "sidecar": {
+        "file": "candidates/b6/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Intel-x64-candidate.receipt.json",
+        "bytes": 130114,
+        "sha256": "b61039fbb616c5092a85f7061cf3fe2aef5f22c14799f332510c3794afe8932d"
+      },
+      "sourceZip": {
+        "file": "candidates/b6/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-SOURCE.zip",
+        "bytes": 3106222,
+        "sha256": "47d873849acfb9eb2b1fdac2bcf0b4069a5d3e44f2f711e2376088263d888708"
+      },
+      "metadataChanged": [
+        "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/BOOTSTRAP-PACKAGE-INPUTS.json",
+        "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/app/dist/build-info.json",
+        "Belka Avatar Cam-darwin-x64/BelkaAvatarCam/SOURCE-CLEANUP-PROVENANCE.json",
+        "Belka Avatar Cam-darwin-x64/BelkaAvatarCam/SOURCE-CODE.zip"
+      ],
+      "added": [
+        "Belka Avatar Cam-darwin-x64/BelkaAvatarCam/SOURCE-CLEANUP-PROVENANCE.json"
+      ],
+      "stub": null,
+      "status": "BUILT_LOCAL_AWAIT_INDEPENDENT_DELTA",
+      "publicationStatus": "NOT_PUBLISHED"
+    },
+    {
+      "family": "75eb",
+      "target": "win32-x64",
+      "file": "candidates/75eb/belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-win32-x64-Setup.exe",
+      "bytes": 197494113,
+      "sha256": "60336e6375fc02eae0ac5a01b0aad8b939f9f96abf7967fd25e176cbf65aa22e",
+      "sourceRevision": "89375a25a2b9f35ddda6477058df3ac6cfcb354d",
+      "sourceFingerprint": "269fe7d25bd5bcdf86b4b3f2c34c6b0a0175125c57226eab6ea2ef62965b3720",
+      "buildHash": "269fe7d25bd5",
+      "productionFiles": 132,
+      "sidecar": {
+        "file": "candidates/75eb/belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-win32-x64-Setup.receipt.json",
+        "bytes": 97840,
+        "sha256": "60d2104e1320d6208071ead34100cf68204cf6ece922232ace95416d5ad778cb"
+      },
+      "sourceZip": {
+        "file": "candidates/75eb/belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-SOURCE.zip",
+        "bytes": 3044856,
+        "sha256": "db21309a347e2a288821bea5903a85d9ad8ce385a0146b5140833f15c37045f2"
+      },
+      "metadataChanged": [
+        "Belka Avatar Cam-win32-x64/SOURCE-CLEANUP-PROVENANCE.json",
+        "Belka Avatar Cam-win32-x64/SOURCE-CODE.zip",
+        "Belka Avatar Cam-win32-x64/resources/BOOTSTRAP-PACKAGE-INPUTS.json",
+        "Belka Avatar Cam-win32-x64/resources/app/dist/build-info.json",
+        "Belka Avatar Cam-win32-x64/resources/licenses/BUILD-SOURCE-REVISION.txt"
+      ],
+      "added": [
+        "Belka Avatar Cam-win32-x64/SOURCE-CLEANUP-PROVENANCE.json"
+      ],
+      "stub": {
+        "bytes": 60416,
+        "sha256": "d9f49763483ebfe4ad9ef7ef4981697594b349d0c03e03b400eb8b061a081738",
+        "sourceFiles": [
+          {
+            "path": "native/windows/bootstrap-installer/FullPackageProof.cs",
+            "bytes": 7630,
+            "sha256": "4476c3eb41fb7980757c44f1ff3f999e8a9f0cbeafc781c50bbfc7ef33eb2303"
+          },
+          {
+            "path": "native/windows/bootstrap-installer/SelfTest.cs",
+            "bytes": 34335,
+            "sha256": "0bcd2a1c3c71b4ccea1dee15e0285050ba35e0d8bc1c9f81d0b515ec84daae85"
+          },
+          {
+            "path": "native/windows/bootstrap-installer/Setup.cs",
+            "bytes": 75218,
+            "sha256": "0a7bf69c645e7b710630606adb351e5b7c4fe1e9bae9ddee521162c8dd649c4b"
+          },
+          {
+            "path": "native/windows/bootstrap-installer/UiContrastProof.cs",
+            "bytes": 9586,
+            "sha256": "09c3b533b522091cfc7cb18bd06d7e12061339c4e09fa363fa711acc41b6a480"
+          }
+        ],
+        "builderSha256": "3a7c868d81892fc802e2e445f5662f6cf6e46ec8b375a119d27d818c0a9d0d94",
+        "compilerSha256": "eca02e6b15cde93009a59a3d129d5a77fb5008f2e1cf62cf573b6737c747ecc3",
+        "compileDiskBytesBoundToCanonicalSourceBeforeAndAfter": true,
+        "originalSourceFunctionalityPreserved": true,
+        "executed": false
+      },
+      "status": "BUILT_LOCAL_AWAIT_INDEPENDENT_DELTA",
+      "publicationStatus": "NOT_PUBLISHED"
+    },
+    {
+      "family": "75eb",
+      "target": "darwin-arm64",
+      "file": "candidates/75eb/belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Apple-arm64-candidate.zip",
+      "bytes": 157531369,
+      "sha256": "043e52aae1190183602e36ea9ef7c0f55f6aeeac213e561d01621674ae93c471",
+      "sourceRevision": "89375a25a2b9f35ddda6477058df3ac6cfcb354d",
+      "sourceFingerprint": "269fe7d25bd5bcdf86b4b3f2c34c6b0a0175125c57226eab6ea2ef62965b3720",
+      "buildHash": "269fe7d25bd5",
+      "productionFiles": 132,
+      "sidecar": {
+        "file": "candidates/75eb/belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Apple-arm64-candidate.receipt.json",
+        "bytes": 131344,
+        "sha256": "342df9783bc34e3162980e5cc69f5e903af13c5b634c48277c81490c5ca40d67"
+      },
+      "sourceZip": {
+        "file": "candidates/75eb/belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-SOURCE.zip",
+        "bytes": 3044856,
+        "sha256": "db21309a347e2a288821bea5903a85d9ad8ce385a0146b5140833f15c37045f2"
+      },
+      "metadataChanged": [
+        "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/BOOTSTRAP-PACKAGE-INPUTS.json",
+        "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/app/dist/build-info.json",
+        "Belka Avatar Cam-darwin-arm64/Belka Avatar Cam.app/Contents/Resources/licenses/BUILD-SOURCE-REVISION.txt",
+        "Belka Avatar Cam-darwin-arm64/BelkaAvatarCam/SOURCE-CLEANUP-PROVENANCE.json",
+        "Belka Avatar Cam-darwin-arm64/BelkaAvatarCam/SOURCE-CODE.zip"
+      ],
+      "added": [
+        "Belka Avatar Cam-darwin-arm64/BelkaAvatarCam/SOURCE-CLEANUP-PROVENANCE.json"
+      ],
+      "stub": null,
+      "status": "BUILT_LOCAL_AWAIT_INDEPENDENT_DELTA",
+      "publicationStatus": "NOT_PUBLISHED"
+    },
+    {
+      "family": "75eb",
+      "target": "darwin-x64",
+      "file": "candidates/75eb/belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Intel-x64-candidate.zip",
+      "bytes": 161832925,
+      "sha256": "fdc395aee1660a1e50caaca43094214ef22fe18de3c3b7aa451b332a84b9d6dd",
+      "sourceRevision": "89375a25a2b9f35ddda6477058df3ac6cfcb354d",
+      "sourceFingerprint": "269fe7d25bd5bcdf86b4b3f2c34c6b0a0175125c57226eab6ea2ef62965b3720",
+      "buildHash": "269fe7d25bd5",
+      "productionFiles": 132,
+      "sidecar": {
+        "file": "candidates/75eb/belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Intel-x64-candidate.receipt.json",
+        "bytes": 130534,
+        "sha256": "e6fdcd474e190788ac7916e9b5daeb8ba0083c7a828764eae68f335bc2c69f34"
+      },
+      "sourceZip": {
+        "file": "candidates/75eb/belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-SOURCE.zip",
+        "bytes": 3044856,
+        "sha256": "db21309a347e2a288821bea5903a85d9ad8ce385a0146b5140833f15c37045f2"
+      },
+      "metadataChanged": [
+        "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/BOOTSTRAP-PACKAGE-INPUTS.json",
+        "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/app/dist/build-info.json",
+        "Belka Avatar Cam-darwin-x64/Belka Avatar Cam.app/Contents/Resources/licenses/BUILD-SOURCE-REVISION.txt",
+        "Belka Avatar Cam-darwin-x64/BelkaAvatarCam/SOURCE-CLEANUP-PROVENANCE.json",
+        "Belka Avatar Cam-darwin-x64/BelkaAvatarCam/SOURCE-CODE.zip"
+      ],
+      "added": [
+        "Belka Avatar Cam-darwin-x64/BelkaAvatarCam/SOURCE-CLEANUP-PROVENANCE.json"
+      ],
+      "stub": null,
+      "status": "BUILT_LOCAL_AWAIT_INDEPENDENT_DELTA",
+      "publicationStatus": "NOT_PUBLISHED"
+    }
+  ]
+}

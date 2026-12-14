@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "kind": "OPTIONAL_B1_PUBLIC_EVIDENCE_EXPORT_WHITELIST",
+  "status": "FROZEN_OPTIONAL_NOT_AUTHORIZED_NOT_EXECUTED",
+  "files": [
+    {
+      "file": "old-two-receipt-route-supplement-20261214-v1.json",
+      "bytes": 6533,
+      "sha256": "a1cdf93803804251d0e6405df781d9b5f542ceed8bfb3b8bf71fa79238907b8c"
+    },
+    {
+      "file": "optional-old-assets-retirement-plan-20261214-v1.json",
+      "bytes": 18526,
+      "sha256": "7debf820bb614c44fc88b3e32de546c411643313ec57bc85bc336b8bc6fdb602"
+    },
+    {
+      "file": "optional-old-assets-retirement-plan-20261214-v1.md",
+      "bytes": 4353,
+      "sha256": "83dfb4f9c41d98fd0b938a517289b9c6968cd01ca7263c37d03e7122fbb04260"
+    },
+    {
+      "file": "optional-old-assets-retirement-plan-20261214-v1.privacyguard.json",
+      "bytes": 594,
+      "sha256": "12784245fb5e78b6b0b7fa55cff9c4716a9671ef6d7503cc4b84d1a3cfe4bd5e"
+    }
+  ],
+  "privateOriginalNamesPathsAndValuesIncluded": false,
+  "doNotExportParentRecursively": true,
+  "noExistingPlanOrGitPacketModified": true
+}

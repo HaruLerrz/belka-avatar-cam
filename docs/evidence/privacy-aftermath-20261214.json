@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "kind": "PR3_PRIVACY_AFTERMATH_LOCAL_REPAIR_WITH_PUBLIC_EXPOSURE_OPEN",
+  "date": "2026-12-14",
+  "timezone": "Asia/Taipei",
+  "mainShaAtRead": "2f41154ab6d99ead61cae034cde3b73b7abb8cbb",
+  "initialPr3Head": "82b5cda95dc685851c148bfa5c086212790170d4",
+  "initialPr3Base": "PR3_INITIAL_BASE",
+  "publicExposure": {
+    "distinctAffectedBlobsAnonymousHttp200": 7,
+    "privateHomeFeatures": 10,
+    "retainedPrCasesConfirmed": 1,
+    "retainedPrRefConfirmed": 1,
+    "samePrExtraMergeMetadataEntry": 1,
+    "otherRefAliasesAncestorRelation": "UNKNOWN_NO_COMMON_ANCESTOR_NOT_DELETION_PROOF",
+    "freshAuthorContactFieldsLowerBound": 26,
+    "originalAuditAuthorContactFields": 314,
+    "originalAuditCommits": 157,
+    "oldMainsWithKnownIndirectHistoricalRoute": 6,
+    "standaloneSourceAttachmentsInOldTwoReleases": 0,
+    "publicGitExposureResolved": false,
+    "oldMacReceiptsWithIndirectHistoricalPackageRoute": 2
+  },
+  "localRepair": {
+    "newSourceRootParentCounts": [
+      0,
+      0
+    ],
+    "mainCandidates": 6,
+    "deliveryAssets": 16,
+    "mainBytes": 1033945826,
+    "deliveryBytes": 1040817735,
+    "everyAssetBelowDecimal200MB": true,
+    "deliveryManifest": {
+      "file": "cleanup-delivery-sixteen-20261214-v2.json",
+      "bytes": 7098,
+      "sha256": "b004249c1f7fb385e328918710e9cc93ab4183456357b75bfcf8417602b0f2ba"
+    },
+    "verification": {
+      "file": "cleanup-six-independent-safe-aggregate-20261214-v1.json",
+      "bytes": 22075,
+      "sha256": "2d79c634e79a6bf6fa99b6ab5143ab456a7f2818702ea51543b4aabef1373e6e"
+    },
+    "reports": [
+      {
+        "family": "b6",
+        "target": "win32-x64",
+        "report": {
+          "file": "cleanup-b6-win32-x64-final-v2.json",
+          "bytes": 606348,
+          "sha256": "c555052cb4118ccd35ec07f891bc6ddb2ff6ed9935661c5470985b4879d8b46e"
+        },
+        "execution": {
+          "file": "cleanup-b6-win32-x64-final-v2.execution.json",
+          "bytes": 2770,
+          "sha256": "8f30ecd9aedb50edc06e459f0b61c28355beecdc46885e49971cb23de196e5b2"
+        },
+        "actualVerifierExitCode": 3,
+        "technicalGate": "PASS_SCOPED",
+        "knownMatches": 0,
+        "reader": {
+          "file": "verify_cleanup_candidate_readonly_v2.py",
+          "version": "0.1.1",
+          "sha256": "0b73ad02131b1712b262b5c5897690cab755ebe76e24493bcff33ee1d4d6527d"
+        },
+        "seconds": 69.265
+      },
+      {
+        "family": "b6",
+        "target": "darwin-arm64",
+        "report": {
+          "file": "cleanup-b6-darwin-arm64-final-v2.json",
+          "bytes": 678780,
+          "sha256": "d15aa98ffca09598c3d21231ec815162de9993885c4fafcebe448223fea867cc"
+        },
+        "execution": {
+          "file": "cleanup-b6-darwin-arm64-final-v2.execution.json",
+          "bytes": 2729,
+          "sha256": "edeff2095f5d265cbbee56ea20b374fb1ffbf790344486a8ae9addd963846a11"
+        },
+        "actualVerifierExitCode": 3,
+        "technicalGate": "PASS_SCOPED",
+        "knownMatches": 0,
+        "reader": {
+          "file": "verify_cleanup_candidate_readonly_v2.py",
+          "version": "0.1.1",
+          "sha256": "0b73ad02131b1712b262b5c5897690cab755ebe76e24493bcff33ee1d4d6527d"
+        },
+        "seconds": 51.954
+      },
+      {
+        "family": "b6",
+        "target": "darwin-x64",
+        "report": {
+          "file": "cleanup-b6-darwin-x64-final-v2.json",
+          "bytes": 678631,
+          "sha256": "856a464eba6e9b7a2d9b73ef9d438fe40b50d5a32ad4f2dbcd002e0bee730cea"
+        },
+        "execution": {
+          "file": "cleanup-b6-darwin-x64-final-v2.execution.json",
+          "bytes": 2719,
+          "sha256": "6e1086010dffeddeff1392599f410265c4a55fcffd78450d5f3a1fe0d796ed39"
+        },
+        "actualVerifierExitCode": 3,
+        "technicalGate": "PASS_SCOPED",
+        "knownMatches": 0,
+        "reader": {
+          "file": "verify_cleanup_candidate_readonly_v2.py",
+          "version": "0.1.1",
+          "sha256": "0b73ad02131b1712b262b5c5897690cab755ebe76e24493bcff33ee1d4d6527d"
+        },
+        "seconds": 29.219
+      },
+      {
+        "family": "75eb",
+        "target": "win32-x64",
+        "report": {
+          "file": "cleanup-75eb-win32-x64-final-v1.json",
+          "bytes": 598061,
+          "sha256": "3ff084b6a0089e521a134ed5c7e143205e17b335efebefae1d02b3568421f9f9"
+        },
+        "execution": {
+          "file": "cleanup-75eb-win32-x64-final-v1.execution.json",
+          "bytes": 2718,
+          "sha256": "d42274e94bb4dbc8c811f186e88140aa3a45f6d00921f09f8bd0db2c793a2c9b"
+        },
+        "actualVerifierExitCode": 3,
+        "technicalGate": "PASS_SCOPED",
+        "knownMatches": 0,
+        "reader": {
+          "file": "verify_cleanup_candidate_readonly.py",
+          "version": "0.1.0",
+          "sha256": "31fe09695e11b9a99da9832b52d2b1c2ba3e0971593698396e09e1ec841bf58c"
+        },
+        "seconds": 524.672
+      },
+      {
+        "family": "75eb",
+        "target": "darwin-arm64",
+        "report": {
+          "file": "cleanup-75eb-darwin-arm64-final-v2.json",
+          "bytes": 671829,
+          "sha256": "a37ee6ca0de68e242d1fb0962c8e4e8c53312bb6b0ed9f97f8f1212cd4f9112c"
+        },
+        "execution": {
+          "file": "cleanup-75eb-darwin-arm64-final-v2.execution.json",
+          "bytes": 2741,
+          "sha256": "885a14095a050cafe67a305be2658acb8a86040f04ed280be81741533c1c7131"
+        },
+        "actualVerifierExitCode": 3,
+        "technicalGate": "PASS_SCOPED",
+        "knownMatches": 0,
+        "reader": {
+          "file": "verify_cleanup_candidate_readonly_v2.py",
+          "version": "0.1.1",
+          "sha256": "0b73ad02131b1712b262b5c5897690cab755ebe76e24493bcff33ee1d4d6527d"
+        },
+        "seconds": 52.484
+      },
+      {
+        "family": "75eb",
+        "target": "darwin-x64",
+        "report": {
+          "file": "cleanup-75eb-darwin-x64-final-v2.json",
+          "bytes": 671676,
+          "sha256": "38852bb09b5a7c0a6b024001750c738892c8d8bdc595445fb8204c65616e742d"
+        },
+        "execution": {
+          "file": "cleanup-75eb-darwin-x64-final-v2.execution.json",
+          "bytes": 2729,
+          "sha256": "364eebf350d2b2b46076c0590c950714edc21c26e71aa28ac481f821a97eb19c"
+        },
+        "actualVerifierExitCode": 3,
+        "technicalGate": "PASS_SCOPED",
+        "knownMatches": 0,
+        "reader": {
+          "file": "verify_cleanup_candidate_readonly_v2.py",
+          "version": "0.1.1",
+          "sha256": "0b73ad02131b1712b262b5c5897690cab755ebe76e24493bcff33ee1d4d6527d"
+        },
+        "seconds": 51.391
+      }
+    ],
+    "independentMeaning": "Separate read-only reader implementation executed in the same local Windows environment; no external supervisor full-binary download claimed.",
+    "newSourceOrBinaryPublished": false
+  },
+  "testsAndLimits": {
+    "sourceHelperSyntheticCases": 6,
+    "readerContractCasesPerVersion": 13,
+    "sourceHelperOldCasesRepeatedForR2": false,
+    "noHitPrefilterSyntheticEquivalenceCases": 3,
+    "newMainWholeShaAndEntryCrcShaActuallyRead": 6,
+    "opaqueSemantics": "UNKNOWN",
+    "productExecution": false,
+    "foreground": false,
+    "installerUpgradeOrDataPreservationAcceptance": false,
+    "macDeviceOrGatekeeper": false,
+    "webex": false,
+    "universalPrivacyClearance": false
+  },
+  "preservation": {
+    "existingCloudAssets": 44,
+    "existingPublishedHistoricalCleanAssetsIncluded": 16,
+    "oldReleaseAssetDeletion": false,
+    "remoteHistoryRewrite": false,
+    "forcePush": false,
+    "prMerge": false,
+    "supportSubmission": false
+  },
+  "remainingAuthorization": [
+    "A exact two clean source roots and two prereleases with sixteen declared files",
+    "B0 append exact reviewed payloads to two existing pages without retiring assets",
+    "C private GitHub Support inquiry; unknown purge/history effects need separate concrete consent"
+  ],
+  "optionalAssetRetirement": {
+    "file": "optional-old-assets-retirement-plan-20261214-v1.json",
+    "sha256": "7debf820bb614c44fc88b3e32de546c411643313ec57bc85bc336b8bc6fdb602",
+    "exactAssets": 8,
+    "authorized": false,
+    "includedInMinimumRequest": false,
+    "oldAssetsRetainedIfChosen": 20,
+    "historyCleanAssetsRetained": 16
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "kind": "EXTRA_MERGE_CONFIGURED_CONNECTOR_ACCESS",
+  "reads": [
+    {
+      "alias": "MERGE_META_07",
+      "configuredConnectorRead": true,
+      "channel": "Configured GitHub connector; upstream headers not inspected"
+    }
+  ],
+  "scope": "Metadata read only; exact source identifiers and raw commit data remain private."
+}

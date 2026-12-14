@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "SYNTHETIC_ONLY_KNOWN_NOHIT_PREFILTER_DIFFERENTIAL",
+  "status": "PASS",
+  "fakeGroups": 22,
+  "distinctEncodedLiteralCounts": {
+    "utf-8": 29,
+    "utf-16-le": 29,
+    "utf-16-be": 29
+  },
+  "fixtures": [
+    {
+      "fixture": "zero-no-hit",
+      "bytes": 2097152,
+      "fixtureSha256": "5647f05ec18958947d32874eeb788fa396a05d0bab7c1b71f112ceb7e9b31eee",
+      "originalSeconds": 1.5990863999995781,
+      "prefilterSeconds": 0.2265081999994436,
+      "speedRatioOriginalOverPrefilter": 7.059728521985103,
+      "exactOrderedHitsAndContexts": true,
+      "exactSeenAndFacts": true,
+      "hits": 0,
+      "hitsProjectionSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "fixture": "fixed-byte-cycle-no-hit",
+      "bytes": 2097152,
+      "fixtureSha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938",
+      "originalSeconds": 1.2913542999995116,
+      "prefilterSeconds": 0.06958719999965979,
+      "speedRatioOriginalOverPrefilter": 18.557353938739094,
+      "exactOrderedHitsAndContexts": true,
+      "exactSeenAndFacts": true,
+      "hits": 0,
+      "hitsProjectionSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "fixture": "case-prefix-overlap-utf16-cross-chunk",
+      "bytes": 2097152,
+      "fixtureSha256": "3af5e54996a25a2038a1d77dea4bb0ea07a34a41a6482d6aa568d8caf854f01f",
+      "originalSeconds": 2.0985341000005064,
+      "prefilterSeconds": 2.423009600000114,
+      "speedRatioOriginalOverPrefilter": 0.8660857555002703,
+      "exactOrderedHitsAndContexts": true,
+      "exactSeenAndFacts": true,
+      "hits": 14,
+      "hitsProjectionSha256": "c519cb29c2ec89bda9b4a8cd1abf3cfe9a96307ad623975b92964c1ba0441be9"
+    }
+  ],
+  "wrapper": {
+    "file": "known_nohit_prefilter.py",
+    "bytes": 1263,
+    "sha256": "23c8222e6361d59052dff704f2b7a7059244cba85ef810a597a63a9a25edd8de"
+  },
+  "semantics": "No-hit chunks skip original regex; any literal possibility in any encoding falls back to the unchanged entire original _piece. Thus original leftmost/longest/nonoverlap/alias/seen/context behavior is retained. Not an all-find rewrite.",
+  "actualPackageRead": false,
+  "privateValueRead": false,
+  "originalReaderModified": false,
+  "runningReaderInterrupted": false,
+  "network": false,
+  "limits": [
+    "Small synthetic timing only; host is concurrently running existing readers. Not a promised actual-package speedup.",
+    "No actual new-version gate or publication approval is established by this diagnostic."
+  ]
+}

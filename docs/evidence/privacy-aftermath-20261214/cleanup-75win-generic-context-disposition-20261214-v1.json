@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "kind": "FIRST_CLEANUP_75WIN_GENERIC_CANDIDATE_MANUAL_CONTEXT_DISPOSITION",
+  "recordedUtc": "2026-12-14T02:11:08.414522+00:00",
+  "report": {
+    "file": "cleanup-75eb-win32-x64-final-v1.json",
+    "bytes": 598061,
+    "sha256": "3ff084b6a0089e521a134ed5c7e143205e17b335efebefae1d02b3568421f9f9"
+  },
+  "actualSelectedContextReads": 14,
+  "classificationCounts": {
+    "MAC_TEAM_ID_TEMPLATE_IDENTIFIER_SYNTAX": 5,
+    "SYNTHETIC_PROFILE_OR_REDACTION_TEST_FIXTURE": 9
+  },
+  "rows": [
+    {
+      "contextAlias": "FIRST_75WIN_CONTEXT_01",
+      "sourceRelativePath": "native/macos/plists/Extension-Info.plist.in",
+      "sourceSha256": "1e0188fed8e56eb19cb00fb70a037dd99b399fd1b94da301b2e7ff048076fb09",
+      "rule": "email-like",
+      "byteOffset": 931,
+      "matchSha256": "3191d340f15b71f48da09bd5bb3480a824e6f0fe55a29ab815faf1552562d125",
+      "contextSha256": "fbd82af1f6f3871ab3abbcb7f74c7b76aa454e3c16b88f5d350b351cd89bcaf8",
+      "actualBytesRereadAndMatchedReport": true,
+      "classification": "MAC_TEAM_ID_TEMPLATE_IDENTIFIER_SYNTAX",
+      "specificMajorPrivacyBlocker": false
+    },
+    {
+      "contextAlias": "FIRST_75WIN_CONTEXT_02",
+      "sourceRelativePath": "native/macos/plists/Extension.entitlements.plist.in",
+      "sourceSha256": "c376d4da798b83b3932e3d606904b9c7d7aa7c9631388339eb95e5ce12ccd045",
+      "rule": "email-like",
+      "byteOffset": 287,
+      "matchSha256": "490451c0c21e6cdff084a489277d6cfeb4343f756bd09cfe4c9e83987d562f3e",
+      "contextSha256": "c9a138ce1de3dec006c0b952af775688ef71d118dd20563a4382d49d374b0e89",
+      "actualBytesRereadAndMatchedReport": true,
+      "classification": "MAC_TEAM_ID_TEMPLATE_IDENTIFIER_SYNTAX",
+      "specificMajorPrivacyBlocker": false
+    },
+    {
+      "contextAlias": "FIRST_75WIN_CONTEXT_03",
+      "sourceRelativePath": "native/macos/plists/Host.entitlements.plist.in",
+      "sourceSha256": "2eb328c613455e0a6e7e910a16465143f184be97017a5b241e2a17209cc1cfb2",
+      "rule": "email-like",
+      "byteOffset": 224,
+      "matchSha256": "490451c0c21e6cdff084a489277d6cfeb4343f756bd09cfe4c9e83987d562f3e",
+      "contextSha256": "3042cbd8d47cecbca6abd35c0fa15248b6a1ec828a8ef42096546185a3705c85",
+      "actualBytesRereadAndMatchedReport": true,
+      "classification": "MAC_TEAM_ID_TEMPLATE_IDENTIFIER_SYNTAX",
+      "specificMajorPrivacyBlocker": false
+    },
+    {
+      "contextAlias": "FIRST_75WIN_CONTEXT_04",
+      "sourceRelativePath": "native/macos/plists/Host.entitlements.plist.in",
+      "sourceSha256": "2eb328c613455e0a6e7e910a16465143f184be97017a5b241e2a17209cc1cfb2",
+      "rule": "email-like",
+      "byteOffset": 468,
+      "matchSha256": "490451c0c21e6cdff084a489277d6cfeb4343f756bd09cfe4c9e83987d562f3e",
+      "contextSha256": "0e3884fd07355b3e93dc4c7a7112ab810ada085b99fa90110ceaa0d437217eee",
+      "actualBytesRereadAndMatchedReport": true,
+      "classification": "MAC_TEAM_ID_TEMPLATE_IDENTIFIER_SYNTAX",
+      "specificMajorPrivacyBlocker": false
+    },
+    {
+      "contextAlias": "FIRST_75WIN_CONTEXT_05",
+      "sourceRelativePath": "native/macos/plists/Producer.entitlements.plist.in",
+      "sourceSha256": "c3f2b9987a651ccd5c05981f93c318d7bdc9f2110ecdaf17c9464b7297d1fc58",
+      "rule": "email-like",
+      "byteOffset": 236,
+      "matchSha256": "490451c0c21e6cdff084a489277d6cfeb4343f756bd09cfe4c9e83987d562f3e",
+      "contextSha256": "c9a138ce1de3dec006c0b952af775688ef71d118dd20563a4382d49d374b0e89",
+      "actualBytesRereadAndMatchedReport": true,
+      "classification": "MAC_TEAM_ID_TEMPLATE_IDENTIFIER_SYNTAX",
+      "specificMajorPrivacyBlocker": false
+    },
+    {
+      "contextAlias": "FIRST_75WIN_CONTEXT_06",
+      "sourceRelativePath": "native/windows/bootstrap-installer/SelfTest.cs",
+      "sourceSha256": "0bcd2a1c3c71b4ccea1dee15e0285050ba35e0d8bc1c9f81d0b515ec84daae85",
+      "rule": "personal-home-path-like",
+      "byteOffset": 14658,
+      "matchSha256": "309e5fa0afe8051d225a3d1a6dafe7b2d65d23b6d224cc39077ce5090efdfecd",
+      "contextSha256": "c6493a933de0cddddd22a8694ab3ac022f4a480ec5d537c91c88e7760198fcc9",
+      "actualBytesRereadAndMatchedReport": true,
+      "classification": "SYNTHETIC_PROFILE_OR_REDACTION_TEST_FIXTURE",
+      "specificMajorPrivacyBlocker": false
+    },
+    {
+      "contextAlias": "FIRST_75WIN_CONTEXT_07",
+      "sourceRelativePath": "packages/avatar-core/test/acceleration.test.ts",
+      "sourceSha256": "f2f0d3467504515fddebab75aaf471bbe85c62adc79fd12b5031eb8ac2f23091",
+      "rule": "personal-home-path-like",
+      "byteOffset": 4004,
+      "matchSha256": "504a0801759b1711152326bfd4a440aefabab3de44b60e9c39ad65fdf4e22176",
+      "contextSha256": "f7a235058a670f65c882f2ce5e0394eaa8d9533049caae26c5d89edbb5bb18b7",
+      "actualBytesRereadAndMatchedReport": true,
+      "classification": "SYNTHETIC_PROFILE_OR_REDACTION_TEST_FIXTURE",
+      "specificMajorPrivacyBlocker": false
+    },
+    {
+      "contextAlias": "FIRST_75WIN_CONTEXT_08",
+      "sourceRelativePath": "packages/avatar-core/test/mac-obs-setup.test.ts",
+      "sourceSha256": "e4b384fe7a47c36d185c637c5c74cf91a01076edb05d26db4a1231c485822a81",
+      "rule": "personal-home-path-like",
+      "byteOffset": 13643,
+      "matchSha256": "e37ccd978a9a169832a4ccd536ed1e46be57b6d3d274b6029746526bc9480622",
+      "contextSha256": "56176f3d395e8c3dbf09cf66b75730035c7ea9147ab39fc17b51e65bdfdc968e",
+      "actualBytesRereadAndMatchedReport": true,
+      "classification": "SYNTHETIC_PROFILE_OR_REDACTION_TEST_FIXTURE",
+      "specificMajorPrivacyBlocker": false
+    },
+    {
+      "contextAlias": "FIRST_75WIN_CONTEXT_09",
+      "sourceRelativePath": "packages/avatar-core/test/mac-obs-setup.test.ts",
+      "sourceSha256": "e4b384fe7a47c36d185c637c5c74cf91a01076edb05d26db4a1231c485822a81",
+      "rule": "personal-home-path-like",
+      "byteOffset": 13964,
+      "matchSha256": "e37ccd978a9a169832a4ccd536ed1e46be57b6d3d274b6029746526bc9480622",
+      "contextSha256": "23b6cecb1b7087ab0e79e3c2959d468c31206c15e68ba86ba2d3c1b40637a5db",
+      "actualBytesRereadAndMatchedReport": true,
+      "classification": "SYNTHETIC_PROFILE_OR_REDACTION_TEST_FIXTURE",
+      "specificMajorPrivacyBlocker": false
+    },
+    {
+      "contextAlias": "FIRST_75WIN_CONTEXT_10",
+      "sourceRelativePath": "packages/avatar-core/test/mac-obs-setup.test.ts",
+      "sourceSha256": "e4b384fe7a47c36d185c637c5c74cf91a01076edb05d26db4a1231c485822a81",
+      "rule": "personal-home-path-like",
+      "byteOffset": 14466,
+      "matchSha256": "e37ccd978a9a169832a4ccd536ed1e46be57b6d3d274b6029746526bc9480622",
+      "contextSha256": "5e36cdbb8dce6b26dc19f76cbefb2046f85d15f0d85d74893874fe57cc4aac6c",
+      "actualBytesRereadAndMatchedReport": true,
+      "classification": "SYNTHETIC_PROFILE_OR_REDACTION_TEST_FIXTURE",
+      "specificMajorPrivacyBlocker": false
+    },
+    {
+      "contextAlias": "FIRST_75WIN_CONTEXT_11",
+      "sourceRelativePath": "packages/avatar-core/test/mac-obs-setup.test.ts",
+      "sourceSha256": "e4b384fe7a47c36d185c637c5c74cf91a01076edb05d26db4a1231c485822a81",
+      "rule": "personal-home-path-like",
+      "byteOffset": 14606,
+      "matchSha256": "1f101f44b96149f563b60a40b9e960c33988701248fcddaa5c856c6e59c31765",
+      "contextSha256": "f39ade3e855c6978bae021ad9c9155da909ca483d10d9177d49e84824a507d86",
+      "actualBytesRereadAndMatchedReport": true,
+      "classification": "SYNTHETIC_PROFILE_OR_REDACTION_TEST_FIXTURE",
+      "specificMajorPrivacyBlocker": false
+    },
+    {
+      "contextAlias": "FIRST_75WIN_CONTEXT_12",
+      "sourceRelativePath": "packages/avatar-core/test/mac-obs-setup.test.ts",
+      "sourceSha256": "e4b384fe7a47c36d185c637c5c74cf91a01076edb05d26db4a1231c485822a81",
+      "rule": "personal-home-path-like",
+      "byteOffset": 14711,
+      "matchSha256": "e37ccd978a9a169832a4ccd536ed1e46be57b6d3d274b6029746526bc9480622",
+      "contextSha256": "9d41e9e268ef2cf4e89fb5c744e28bb0145a833ff4ad3c8898e33fb77d20950a",
+      "actualBytesRereadAndMatchedReport": true,
+      "classification": "SYNTHETIC_PROFILE_OR_REDACTION_TEST_FIXTURE",
+      "specificMajorPrivacyBlocker": false
+    },
+    {
+      "contextAlias": "FIRST_75WIN_CONTEXT_13",
+      "sourceRelativePath": "packages/avatar-core/test/mac-obs-setup.test.ts",
+      "sourceSha256": "e4b384fe7a47c36d185c637c5c74cf91a01076edb05d26db4a1231c485822a81",
+      "rule": "personal-home-path-like",
+      "byteOffset": 14805,
+      "matchSha256": "1f101f44b96149f563b60a40b9e960c33988701248fcddaa5c856c6e59c31765",
+      "contextSha256": "e5e3ff6ad9f5850688181d009e8da2e4d4ec3ac24fe3cf78de7be1fe2b3a7365",
+      "actualBytesRereadAndMatchedReport": true,
+      "classification": "SYNTHETIC_PROFILE_OR_REDACTION_TEST_FIXTURE",
+      "specificMajorPrivacyBlocker": false
+    },
+    {
+      "contextAlias": "FIRST_75WIN_CONTEXT_14",
+      "sourceRelativePath": "packages/avatar-core/test/motion-diagnostics.test.ts",
+      "sourceSha256": "0d99cd7cb1932f8ce4e1410773ac0cfa1f22aa8c936a682f32b2a1202c5895c8",
+      "rule": "personal-home-path-like",
+      "byteOffset": 2903,
+      "matchSha256": "13ef7dd0bceadbe3a11a0d247ee0b25e9c195855f1ff99a36e3655c6a6eb964e",
+      "contextSha256": "d92e8f404fdfc46d10aea4d75b6010619c6059f4d24a36a29630d861767b6c53",
+      "actualBytesRereadAndMatchedReport": true,
+      "classification": "SYNTHETIC_PROFILE_OR_REDACTION_TEST_FIXTURE",
+      "specificMajorPrivacyBlocker": false
+    }
+  ],
+  "conclusion": "NO_SPECIFIC_MAJOR_PRIVACY_BLOCKER_IN_THESE_14_FRESH_GENERIC_CONTEXTS",
+  "limits": [
+    "Each current source file and context bytes were independently read and bound to exact report SHA/offset/context SHA; target code was not executed.",
+    "Compiled/runtime opaque interpretation and physical-device acceptance remain UNKNOWN/NOT_RUN. This local disposition is not publication authority."
+  ],
+  "rawPrivateValuesEmitted": false
+}

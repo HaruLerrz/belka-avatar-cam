@@ -1,0 +1,554 @@
+{
+  "schemaVersion": 1,
+  "kind": "SIX_LOCAL_CLEANUP_CANDIDATES_INDEPENDENT_READONLY_AGGREGATE",
+  "recordedUtc": "2026-12-14T02:22:38.075129+00:00",
+  "status": "LOCAL_VERIFIED_WITH_LIMITS_NO_NEW_PUBLICATION",
+  "fixedCandidateManifest": {
+    "file": "cleanup-candidates-six-20261214-v1.json",
+    "bytes": 13095,
+    "sha256": "16b8551d58f59c00885e9fbddee9d63b45da34d59676a77c551a02f860662486"
+  },
+  "rows": [
+    {
+      "family": "b6",
+      "target": "win32-x64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-win32-x64-Setup.exe",
+        "bytes": 197570755,
+        "sha256": "30b85b3f4263d0f464e0018630b547bd77f5678405a5665d436856011c67dd2f"
+      },
+      "sidecar": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-win32-x64-Setup.receipt.json",
+        "bytes": 97827,
+        "sha256": "de727bf6a2eb0a3c6066dd31e5118404859e508cef003dbc8cf0b4023e1d5d19"
+      },
+      "standaloneAndEmbeddedSource": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-SOURCE.zip",
+        "bytes": 3106222,
+        "sha256": "47d873849acfb9eb2b1fdac2bcf0b4069a5d3e44f2f711e2376088263d888708"
+      },
+      "source": {
+        "newLocalRootCommit": "f54437f566aef8eda675cba6cb49705367627573",
+        "parentCount": 0,
+        "fileCount": 414,
+        "policySha256": "16a15158898c1ba9a3ab15c9ad937f3500aeb731380c6aa20c6f64e82d53c375",
+        "originalRawBytePins": 3,
+        "standaloneEmbeddedGitArchiveRawEquality": true
+      },
+      "newBuildIdentity": {
+        "schemaVersion": 1,
+        "version": "0.1.0-dev.6",
+        "buildHash": "152c72e1db01",
+        "sourceFingerprint": "152c72e1db01e1676ccfe2f580d306778331f7fde369cbdbd45b99002499322d",
+        "sourceRevision": "f54437f566aef8eda675cba6cb49705367627573",
+        "productionFiles": 135
+      },
+      "actualVerifier": {
+        "file": "verify_cleanup_candidate_readonly_v2.py",
+        "sha256": "0b73ad02131b1712b262b5c5897690cab755ebe76e24493bcff33ee1d4d6527d",
+        "exitCode": 3,
+        "technicalGate": "PASS_SCOPED_SOURCE_METADATA_DELTA_AND_KNOWN_ANCHORS",
+        "seconds": 69.265
+      },
+      "report": {
+        "file": "cleanup-b6-win32-x64-final-v2.json",
+        "bytes": 606348,
+        "sha256": "c555052cb4118ccd35ec07f891bc6ddb2ff6ed9935661c5470985b4879d8b46e"
+      },
+      "actualExecutionReceipt": {
+        "file": "cleanup-b6-win32-x64-final-v2.execution.json",
+        "bytes": 2770,
+        "sha256": "8f30ecd9aedb50edc06e459f0b61c28355beecdc46885e49971cb23de196e5b2"
+      },
+      "knownReferenceGroupCount": 22,
+      "knownReferenceOccurrences": 0,
+      "outerDelta": {
+        "unchanged": 333,
+        "changed": 4,
+        "added": 1,
+        "removed": 0,
+        "freshAllMemberCrcAndSha": true,
+        "existingModesPreserved": true
+      },
+      "maps": {
+        "count": 5,
+        "sourceContentBindings": 171,
+        "rawIdenticalToOriginal": true,
+        "decodedContentPolicy": "RAW_EXACT_OR_CRLF_LF_ONLY"
+      },
+      "genericContexts": {
+        "count": 14,
+        "same14CompleteContextIdentitiesAsFirstActualDisposition": true,
+        "classifications": {
+          "MAC_TEAM_ID_TEMPLATE_IDENTIFIER_SYNTAX": 5,
+          "SYNTHETIC_PROFILE_OR_REDACTION_TEST_FIXTURE": 9
+        }
+      },
+      "opaque": {
+        "unchangedOpaqueObjects": 91,
+        "semantics": "UNKNOWN",
+        "windowsNewStub": "UNKNOWN_WITH_DECLARED_AND_INDEPENDENTLY_READ_PE_SOURCE_BUILDER_COMPILER_SHA"
+      },
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED"
+    },
+    {
+      "family": "b6",
+      "target": "darwin-arm64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Apple-arm64-candidate.zip",
+        "bytes": 157607555,
+        "sha256": "ac93e5144359dc4790d1e97d355dcb583b5fa62d98b9d64665683cbeddcfdfaf"
+      },
+      "sidecar": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Apple-arm64-candidate.receipt.json",
+        "bytes": 130920,
+        "sha256": "8288924e77cfaeb32d88d07d83e63d38307198c4039bb32fa170c62f4bbe493f"
+      },
+      "standaloneAndEmbeddedSource": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-SOURCE.zip",
+        "bytes": 3106222,
+        "sha256": "47d873849acfb9eb2b1fdac2bcf0b4069a5d3e44f2f711e2376088263d888708"
+      },
+      "source": {
+        "newLocalRootCommit": "f54437f566aef8eda675cba6cb49705367627573",
+        "parentCount": 0,
+        "fileCount": 414,
+        "policySha256": "16a15158898c1ba9a3ab15c9ad937f3500aeb731380c6aa20c6f64e82d53c375",
+        "originalRawBytePins": 3,
+        "standaloneEmbeddedGitArchiveRawEquality": true
+      },
+      "newBuildIdentity": {
+        "schemaVersion": 1,
+        "version": "0.1.0-dev.6",
+        "buildHash": "152c72e1db01",
+        "sourceFingerprint": "152c72e1db01e1676ccfe2f580d306778331f7fde369cbdbd45b99002499322d",
+        "sourceRevision": "f54437f566aef8eda675cba6cb49705367627573",
+        "productionFiles": 135
+      },
+      "actualVerifier": {
+        "file": "verify_cleanup_candidate_readonly_v2.py",
+        "sha256": "0b73ad02131b1712b262b5c5897690cab755ebe76e24493bcff33ee1d4d6527d",
+        "exitCode": 3,
+        "technicalGate": "PASS_SCOPED_SOURCE_METADATA_DELTA_AND_KNOWN_ANCHORS",
+        "seconds": 51.954
+      },
+      "report": {
+        "file": "cleanup-b6-darwin-arm64-final-v2.json",
+        "bytes": 678780,
+        "sha256": "d15aa98ffca09598c3d21231ec815162de9993885c4fafcebe448223fea867cc"
+      },
+      "actualExecutionReceipt": {
+        "file": "cleanup-b6-darwin-arm64-final-v2.execution.json",
+        "bytes": 2729,
+        "sha256": "edeff2095f5d265cbbee56ea20b374fb1ffbf790344486a8ae9addd963846a11"
+      },
+      "knownReferenceGroupCount": 22,
+      "knownReferenceOccurrences": 0,
+      "outerDelta": {
+        "unchanged": 391,
+        "changed": 3,
+        "added": 1,
+        "removed": 0,
+        "freshAllMemberCrcAndSha": true,
+        "existingModesPreserved": true
+      },
+      "maps": {
+        "count": 5,
+        "sourceContentBindings": 171,
+        "rawIdenticalToOriginal": true,
+        "decodedContentPolicy": "RAW_EXACT_OR_CRLF_LF_ONLY"
+      },
+      "genericContexts": {
+        "count": 14,
+        "same14CompleteContextIdentitiesAsFirstActualDisposition": true,
+        "classifications": {
+          "MAC_TEAM_ID_TEMPLATE_IDENTIFIER_SYNTAX": 5,
+          "SYNTHETIC_PROFILE_OR_REDACTION_TEST_FIXTURE": 9
+        }
+      },
+      "opaque": {
+        "unchangedOpaqueObjects": 253,
+        "semantics": "UNKNOWN",
+        "windowsNewStub": "NOT_APPLICABLE"
+      },
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED"
+    },
+    {
+      "family": "b6",
+      "target": "darwin-x64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Intel-x64-candidate.zip",
+        "bytes": 161909109,
+        "sha256": "fb4cc7387cf7f509ea8eae9105c75871526dc488cf07d107359a565c41853f4e"
+      },
+      "sidecar": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Intel-x64-candidate.receipt.json",
+        "bytes": 130114,
+        "sha256": "b61039fbb616c5092a85f7061cf3fe2aef5f22c14799f332510c3794afe8932d"
+      },
+      "standaloneAndEmbeddedSource": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-SOURCE.zip",
+        "bytes": 3106222,
+        "sha256": "47d873849acfb9eb2b1fdac2bcf0b4069a5d3e44f2f711e2376088263d888708"
+      },
+      "source": {
+        "newLocalRootCommit": "f54437f566aef8eda675cba6cb49705367627573",
+        "parentCount": 0,
+        "fileCount": 414,
+        "policySha256": "16a15158898c1ba9a3ab15c9ad937f3500aeb731380c6aa20c6f64e82d53c375",
+        "originalRawBytePins": 3,
+        "standaloneEmbeddedGitArchiveRawEquality": true
+      },
+      "newBuildIdentity": {
+        "schemaVersion": 1,
+        "version": "0.1.0-dev.6",
+        "buildHash": "152c72e1db01",
+        "sourceFingerprint": "152c72e1db01e1676ccfe2f580d306778331f7fde369cbdbd45b99002499322d",
+        "sourceRevision": "f54437f566aef8eda675cba6cb49705367627573",
+        "productionFiles": 135
+      },
+      "actualVerifier": {
+        "file": "verify_cleanup_candidate_readonly_v2.py",
+        "sha256": "0b73ad02131b1712b262b5c5897690cab755ebe76e24493bcff33ee1d4d6527d",
+        "exitCode": 3,
+        "technicalGate": "PASS_SCOPED_SOURCE_METADATA_DELTA_AND_KNOWN_ANCHORS",
+        "seconds": 29.219
+      },
+      "report": {
+        "file": "cleanup-b6-darwin-x64-final-v2.json",
+        "bytes": 678631,
+        "sha256": "856a464eba6e9b7a2d9b73ef9d438fe40b50d5a32ad4f2dbcd002e0bee730cea"
+      },
+      "actualExecutionReceipt": {
+        "file": "cleanup-b6-darwin-x64-final-v2.execution.json",
+        "bytes": 2719,
+        "sha256": "6e1086010dffeddeff1392599f410265c4a55fcffd78450d5f3a1fe0d796ed39"
+      },
+      "knownReferenceGroupCount": 22,
+      "knownReferenceOccurrences": 0,
+      "outerDelta": {
+        "unchanged": 391,
+        "changed": 3,
+        "added": 1,
+        "removed": 0,
+        "freshAllMemberCrcAndSha": true,
+        "existingModesPreserved": true
+      },
+      "maps": {
+        "count": 5,
+        "sourceContentBindings": 171,
+        "rawIdenticalToOriginal": true,
+        "decodedContentPolicy": "RAW_EXACT_OR_CRLF_LF_ONLY"
+      },
+      "genericContexts": {
+        "count": 14,
+        "same14CompleteContextIdentitiesAsFirstActualDisposition": true,
+        "classifications": {
+          "MAC_TEAM_ID_TEMPLATE_IDENTIFIER_SYNTAX": 5,
+          "SYNTHETIC_PROFILE_OR_REDACTION_TEST_FIXTURE": 9
+        }
+      },
+      "opaque": {
+        "unchangedOpaqueObjects": 253,
+        "semantics": "UNKNOWN",
+        "windowsNewStub": "NOT_APPLICABLE"
+      },
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED"
+    },
+    {
+      "family": "75eb",
+      "target": "win32-x64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-win32-x64-Setup.exe",
+        "bytes": 197494113,
+        "sha256": "60336e6375fc02eae0ac5a01b0aad8b939f9f96abf7967fd25e176cbf65aa22e"
+      },
+      "sidecar": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-win32-x64-Setup.receipt.json",
+        "bytes": 97840,
+        "sha256": "60d2104e1320d6208071ead34100cf68204cf6ece922232ace95416d5ad778cb"
+      },
+      "standaloneAndEmbeddedSource": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-SOURCE.zip",
+        "bytes": 3044856,
+        "sha256": "db21309a347e2a288821bea5903a85d9ad8ce385a0146b5140833f15c37045f2"
+      },
+      "source": {
+        "newLocalRootCommit": "89375a25a2b9f35ddda6477058df3ac6cfcb354d",
+        "parentCount": 0,
+        "fileCount": 392,
+        "policySha256": "2764fa41377394f6d9f9ff6eb5e8fe2fe0fb9ea3a5cee291dad13c736f0917cc",
+        "originalRawBytePins": 3,
+        "standaloneEmbeddedGitArchiveRawEquality": true
+      },
+      "newBuildIdentity": {
+        "schemaVersion": 1,
+        "version": "0.1.0-dev.6",
+        "buildHash": "269fe7d25bd5",
+        "sourceFingerprint": "269fe7d25bd5bcdf86b4b3f2c34c6b0a0175125c57226eab6ea2ef62965b3720",
+        "sourceRevision": "89375a25a2b9f35ddda6477058df3ac6cfcb354d",
+        "productionFiles": 132
+      },
+      "actualVerifier": {
+        "file": "verify_cleanup_candidate_readonly.py",
+        "sha256": "31fe09695e11b9a99da9832b52d2b1c2ba3e0971593698396e09e1ec841bf58c",
+        "exitCode": 3,
+        "technicalGate": "PASS_SCOPED_SOURCE_METADATA_DELTA_AND_KNOWN_ANCHORS",
+        "seconds": 524.672
+      },
+      "report": {
+        "file": "cleanup-75eb-win32-x64-final-v1.json",
+        "bytes": 598061,
+        "sha256": "3ff084b6a0089e521a134ed5c7e143205e17b335efebefae1d02b3568421f9f9"
+      },
+      "actualExecutionReceipt": {
+        "file": "cleanup-75eb-win32-x64-final-v1.execution.json",
+        "bytes": 2718,
+        "sha256": "d42274e94bb4dbc8c811f186e88140aa3a45f6d00921f09f8bd0db2c793a2c9b"
+      },
+      "knownReferenceGroupCount": 22,
+      "knownReferenceOccurrences": 0,
+      "outerDelta": {
+        "unchanged": 333,
+        "changed": 4,
+        "added": 1,
+        "removed": 0,
+        "freshAllMemberCrcAndSha": true,
+        "existingModesPreserved": true
+      },
+      "maps": {
+        "count": 5,
+        "sourceContentBindings": 168,
+        "rawIdenticalToOriginal": true,
+        "decodedContentPolicy": "RAW_EXACT_OR_CRLF_LF_ONLY"
+      },
+      "genericContexts": {
+        "count": 14,
+        "same14CompleteContextIdentitiesAsFirstActualDisposition": true,
+        "classifications": {
+          "MAC_TEAM_ID_TEMPLATE_IDENTIFIER_SYNTAX": 5,
+          "SYNTHETIC_PROFILE_OR_REDACTION_TEST_FIXTURE": 9
+        }
+      },
+      "opaque": {
+        "unchangedOpaqueObjects": 91,
+        "semantics": "UNKNOWN",
+        "windowsNewStub": "UNKNOWN_WITH_DECLARED_AND_INDEPENDENTLY_READ_PE_SOURCE_BUILDER_COMPILER_SHA"
+      },
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED"
+    },
+    {
+      "family": "75eb",
+      "target": "darwin-arm64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Apple-arm64-candidate.zip",
+        "bytes": 157531369,
+        "sha256": "043e52aae1190183602e36ea9ef7c0f55f6aeeac213e561d01621674ae93c471"
+      },
+      "sidecar": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Apple-arm64-candidate.receipt.json",
+        "bytes": 131344,
+        "sha256": "342df9783bc34e3162980e5cc69f5e903af13c5b634c48277c81490c5ca40d67"
+      },
+      "standaloneAndEmbeddedSource": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-SOURCE.zip",
+        "bytes": 3044856,
+        "sha256": "db21309a347e2a288821bea5903a85d9ad8ce385a0146b5140833f15c37045f2"
+      },
+      "source": {
+        "newLocalRootCommit": "89375a25a2b9f35ddda6477058df3ac6cfcb354d",
+        "parentCount": 0,
+        "fileCount": 392,
+        "policySha256": "2764fa41377394f6d9f9ff6eb5e8fe2fe0fb9ea3a5cee291dad13c736f0917cc",
+        "originalRawBytePins": 3,
+        "standaloneEmbeddedGitArchiveRawEquality": true
+      },
+      "newBuildIdentity": {
+        "schemaVersion": 1,
+        "version": "0.1.0-dev.6",
+        "buildHash": "269fe7d25bd5",
+        "sourceFingerprint": "269fe7d25bd5bcdf86b4b3f2c34c6b0a0175125c57226eab6ea2ef62965b3720",
+        "sourceRevision": "89375a25a2b9f35ddda6477058df3ac6cfcb354d",
+        "productionFiles": 132
+      },
+      "actualVerifier": {
+        "file": "verify_cleanup_candidate_readonly_v2.py",
+        "sha256": "0b73ad02131b1712b262b5c5897690cab755ebe76e24493bcff33ee1d4d6527d",
+        "exitCode": 3,
+        "technicalGate": "PASS_SCOPED_SOURCE_METADATA_DELTA_AND_KNOWN_ANCHORS",
+        "seconds": 52.484
+      },
+      "report": {
+        "file": "cleanup-75eb-darwin-arm64-final-v2.json",
+        "bytes": 671829,
+        "sha256": "a37ee6ca0de68e242d1fb0962c8e4e8c53312bb6b0ed9f97f8f1212cd4f9112c"
+      },
+      "actualExecutionReceipt": {
+        "file": "cleanup-75eb-darwin-arm64-final-v2.execution.json",
+        "bytes": 2741,
+        "sha256": "885a14095a050cafe67a305be2658acb8a86040f04ed280be81741533c1c7131"
+      },
+      "knownReferenceGroupCount": 22,
+      "knownReferenceOccurrences": 0,
+      "outerDelta": {
+        "unchanged": 391,
+        "changed": 4,
+        "added": 1,
+        "removed": 0,
+        "freshAllMemberCrcAndSha": true,
+        "existingModesPreserved": true
+      },
+      "maps": {
+        "count": 5,
+        "sourceContentBindings": 168,
+        "rawIdenticalToOriginal": true,
+        "decodedContentPolicy": "RAW_EXACT_OR_CRLF_LF_ONLY"
+      },
+      "genericContexts": {
+        "count": 14,
+        "same14CompleteContextIdentitiesAsFirstActualDisposition": true,
+        "classifications": {
+          "MAC_TEAM_ID_TEMPLATE_IDENTIFIER_SYNTAX": 5,
+          "SYNTHETIC_PROFILE_OR_REDACTION_TEST_FIXTURE": 9
+        }
+      },
+      "opaque": {
+        "unchangedOpaqueObjects": 253,
+        "semantics": "UNKNOWN",
+        "windowsNewStub": "NOT_APPLICABLE"
+      },
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED"
+    },
+    {
+      "family": "75eb",
+      "target": "darwin-x64",
+      "candidate": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Intel-x64-candidate.zip",
+        "bytes": 161832925,
+        "sha256": "fdc395aee1660a1e50caaca43094214ef22fe18de3c3b7aa451b332a84b9d6dd"
+      },
+      "sidecar": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Intel-x64-candidate.receipt.json",
+        "bytes": 130534,
+        "sha256": "e6fdcd474e190788ac7916e9b5daeb8ba0083c7a828764eae68f335bc2c69f34"
+      },
+      "standaloneAndEmbeddedSource": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-SOURCE.zip",
+        "bytes": 3044856,
+        "sha256": "db21309a347e2a288821bea5903a85d9ad8ce385a0146b5140833f15c37045f2"
+      },
+      "source": {
+        "newLocalRootCommit": "89375a25a2b9f35ddda6477058df3ac6cfcb354d",
+        "parentCount": 0,
+        "fileCount": 392,
+        "policySha256": "2764fa41377394f6d9f9ff6eb5e8fe2fe0fb9ea3a5cee291dad13c736f0917cc",
+        "originalRawBytePins": 3,
+        "standaloneEmbeddedGitArchiveRawEquality": true
+      },
+      "newBuildIdentity": {
+        "schemaVersion": 1,
+        "version": "0.1.0-dev.6",
+        "buildHash": "269fe7d25bd5",
+        "sourceFingerprint": "269fe7d25bd5bcdf86b4b3f2c34c6b0a0175125c57226eab6ea2ef62965b3720",
+        "sourceRevision": "89375a25a2b9f35ddda6477058df3ac6cfcb354d",
+        "productionFiles": 132
+      },
+      "actualVerifier": {
+        "file": "verify_cleanup_candidate_readonly_v2.py",
+        "sha256": "0b73ad02131b1712b262b5c5897690cab755ebe76e24493bcff33ee1d4d6527d",
+        "exitCode": 3,
+        "technicalGate": "PASS_SCOPED_SOURCE_METADATA_DELTA_AND_KNOWN_ANCHORS",
+        "seconds": 51.391
+      },
+      "report": {
+        "file": "cleanup-75eb-darwin-x64-final-v2.json",
+        "bytes": 671676,
+        "sha256": "38852bb09b5a7c0a6b024001750c738892c8d8bdc595445fb8204c65616e742d"
+      },
+      "actualExecutionReceipt": {
+        "file": "cleanup-75eb-darwin-x64-final-v2.execution.json",
+        "bytes": 2729,
+        "sha256": "364eebf350d2b2b46076c0590c950714edc21c26e71aa28ac481f821a97eb19c"
+      },
+      "knownReferenceGroupCount": 22,
+      "knownReferenceOccurrences": 0,
+      "outerDelta": {
+        "unchanged": 391,
+        "changed": 4,
+        "added": 1,
+        "removed": 0,
+        "freshAllMemberCrcAndSha": true,
+        "existingModesPreserved": true
+      },
+      "maps": {
+        "count": 5,
+        "sourceContentBindings": 168,
+        "rawIdenticalToOriginal": true,
+        "decodedContentPolicy": "RAW_EXACT_OR_CRLF_LF_ONLY"
+      },
+      "genericContexts": {
+        "count": 14,
+        "same14CompleteContextIdentitiesAsFirstActualDisposition": true,
+        "classifications": {
+          "MAC_TEAM_ID_TEMPLATE_IDENTIFIER_SYNTAX": 5,
+          "SYNTHETIC_PROFILE_OR_REDACTION_TEST_FIXTURE": 9
+        }
+      },
+      "opaque": {
+        "unchangedOpaqueObjects": 253,
+        "semantics": "UNKNOWN",
+        "windowsNewStub": "NOT_APPLICABLE"
+      },
+      "publicationStatus": "LOCAL_ONLY_NOT_PUBLISHED"
+    }
+  ],
+  "allSix": {
+    "actualTechnicalGatePassed": 6,
+    "actualExit3": 6,
+    "known22GroupsZero": 6,
+    "newSourceZeroParent": 6,
+    "rawRuntimeAndCompiledApplicationPreserved": true,
+    "fiveMapsBindings": {
+      "b6": 171,
+      "75eb": 168
+    },
+    "genericObservationCount": 84,
+    "uniqueGenericContextIdentities": 14,
+    "uniqueGenericClassifications": {
+      "MAC_TEAM_ID_TEMPLATE_IDENTIFIER_SYNTAX": 5,
+      "SYNTHETIC_PROFILE_OR_REDACTION_TEST_FIXTURE": 9
+    },
+    "specificMajorPrivacyBlockerInFreshChangedContent": "NONE_CONFIRMED_WITHIN_STATED_TARGETED_RULES",
+    "opaqueSemantics": "UNKNOWN",
+    "oldPublicGitExposure": "HISTORY_EXPOSURE_OPEN",
+    "targetOrForegroundExecuted": false,
+    "candidateOrOriginalModifiedByVerifier": false,
+    "newBinaryDownloads": false,
+    "cloudMutationsByVerifier": false
+  },
+  "genericContextDisposition": {
+    "file": "cleanup-75win-generic-context-disposition-20261214-v1.json",
+    "bytes": 10033,
+    "sha256": "9eeae557557afd1fb1cef20e8d6f27c4d0d59b71556650210cd9e401545326a1"
+  },
+  "performanceChange": {
+    "firstPackageRetainedWithoutRepeat": true,
+    "firstReaderSha256": "31fe09695e11b9a99da9832b52d2b1c2ba3e0971593698396e09e1ec841bf58c",
+    "remainingFiveReaderSha256": "0b73ad02131b1712b262b5c5897690cab755ebe76e24493bcff33ee1d4d6527d",
+    "noHitPrefilterSha256": "23c8222e6361d59052dff704f2b7a7059244cba85ef810a597a63a9a25edd8de",
+    "syntheticDifferentialEvidence": {
+      "file": "known-prefilter-synthetic-diagnostic-20261214.json",
+      "bytes": 2588,
+      "sha256": "9b5db4696e8d52c1d7d875601917193e5098f981fb7f06cedfdf4158fe84ef51"
+    },
+    "unchangedHitLogicAndGates": true
+  },
+  "limits": [
+    "Technical source/delta/known-reference verification and 14 reviewed generic contexts do not prove all possible private data, native binary/model semantics or legal compliance.",
+    "Mac remains unsigned OBS-based candidate. Windows install/upgrade/data retention, physical devices, Webex and naturalness acceptance were not executed.",
+    "All six previous SANITIZED_REBUILD deliveries and all existing 28 b6/75eb cloud assets are outside candidate mutation; this work provides no cloud deletion/replacement/publication authorization.",
+    "Old sensitive Git routes remain externally retrievable as covered by the separate Git-history packet; new zero-parent source does not erase history.",
+    "External monitor access to actual full candidate bytes is not asserted. Raw reports/logs/private locator catalog remain local."
+  ],
+  "rawPrivateValuesEmitted": false
+}

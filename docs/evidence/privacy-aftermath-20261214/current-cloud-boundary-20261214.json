@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "kind": "CURRENT_CLOUD_BOUNDARY_READ_ONLY",
+  "mainSha": "2f41154ab6d99ead61cae034cde3b73b7abb8cbb",
+  "pr3Head": "82b5cda95dc685851c148bfa5c086212790170d4",
+  "pr3Draft": true,
+  "pr3Merged": false,
+  "totalAssets": 44,
+  "releases": [
+    {
+      "id": 480751112,
+      "assets": 8
+    },
+    {
+      "id": 480751069,
+      "assets": 8
+    },
+    {
+      "id": 477626135,
+      "assets": 14
+    },
+    {
+      "id": 474699740,
+      "assets": 14
+    },
+    {
+      "id": 474580723,
+      "assets": 0
+    },
+    {
+      "id": 473385866,
+      "assets": 0
+    }
+  ],
+  "cloudReleaseChanged": false,
+  "workflowRead": {
+    "connectorCollection": "INVALID_ARGUMENT",
+    "localPr3WorkflowRead": "workflow_dispatch only; job if false; no push-triggered runner",
+    "manualDispatchExecuted": false
+  }
+}

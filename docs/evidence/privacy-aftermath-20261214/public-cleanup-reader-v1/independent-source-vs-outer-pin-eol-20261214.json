@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "kind": "ACTUAL_ORIGINAL_75EB_SOURCE_VS_OUTER_PIN_EOL_COMPARISON",
+  "rows": [
+    {
+      "sourceRole": "tools/motion-runtime-artifacts.json",
+      "sourceBytes": 11550,
+      "originalOuterPinBytes": 11550,
+      "sourceSha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+      "originalOuterPinSha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+      "normalizedBytesEqual": true,
+      "rawEqual": true
+    },
+    {
+      "sourceRole": "tools/runtime-bootstrap/installer.py",
+      "sourceBytes": 20549,
+      "originalOuterPinBytes": 20825,
+      "sourceSha256": "68f82b74f0179b49fb5939752843c5da97065ece0fc34cd6f9dc341711b8718d",
+      "originalOuterPinSha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+      "normalizedBytesEqual": true,
+      "rawEqual": false
+    },
+    {
+      "sourceRole": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+      "sourceBytes": 2488658,
+      "originalOuterPinBytes": 2553227,
+      "sourceSha256": "4cdf47720aeee5653fe5db11546f9a4c9abfc37edf9abf141e12cd85fcf38170",
+      "originalOuterPinSha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+      "normalizedBytesEqual": true,
+      "rawEqual": false
+    }
+  ],
+  "outerPinsOrigin": "Freshly read peer origin record cleanup-original-packaging-raw-pins-20261214.json; this comparison freshly reads its preserved exact raw files and actual SOURCE bytes",
+  "conclusion": "EOL_REPRESENTATION_ONLY_NOT_A_SEMANTIC_OLDER_VERSION",
+  "sourcePolicyRecommendation": "Use original actual outer CRLF raw pins for new packaging source and preserve functional contents"
+}

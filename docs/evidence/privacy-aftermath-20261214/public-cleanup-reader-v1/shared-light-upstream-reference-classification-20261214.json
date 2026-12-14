@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "SHARED_LIGHT_SELECTED_PROVENANCE_ORIGIN_CLASSIFICATION",
+  "declaredUpstreamUrl": "https://github.com/KlingAIResearch/LivePortrait",
+  "rows": [
+    {
+      "role": "source-receipt.json",
+      "bytes": 5223,
+      "sha256": "ad8c54c60adbcca5a5dad680eb7a38189680eeb294eed310bf6a878ee041bef6",
+      "git40IdentityCount": 1,
+      "allGit40AreSameDeclaredLivePortraitUpstreamRevision": true,
+      "knownOldPublishedProjectSourceOrFpFullTokenHits": 0,
+      "projectRepositoryUrlMentions": 0
+    },
+    {
+      "role": "licenses/LIGHT-COMPONENT-SOURCES.json",
+      "bytes": 1081,
+      "sha256": "cd3f34dcf83079c079c184df1348e61a4bc7e329e6bb4d31ee018dbdaf1545f0",
+      "git40IdentityCount": 1,
+      "allGit40AreSameDeclaredLivePortraitUpstreamRevision": true,
+      "knownOldPublishedProjectSourceOrFpFullTokenHits": 0,
+      "projectRepositoryUrlMentions": 0
+    },
+    {
+      "role": "licenses/Microsoft-DirectML-1.15.4.provenance.json",
+      "bytes": 1860,
+      "sha256": "bcd2a3a8832b1924ec775d995b2d023844d231716153644071a0a3775a2b7e3c",
+      "git40IdentityCount": 0,
+      "allGit40AreSameDeclaredLivePortraitUpstreamRevision": true,
+      "knownOldPublishedProjectSourceOrFpFullTokenHits": 0,
+      "projectRepositoryUrlMentions": 0
+    },
+    {
+      "role": "models/model-manifest.json",
+      "bytes": 3124,
+      "sha256": "1e50a628c13e041b0f3a849a0f60ea005500ef5986171c09daf7f7e754d87e33",
+      "git40IdentityCount": 1,
+      "allGit40AreSameDeclaredLivePortraitUpstreamRevision": true,
+      "knownOldPublishedProjectSourceOrFpFullTokenHits": 0,
+      "projectRepositoryUrlMentions": 0
+    }
+  ],
+  "conclusion": "Selected source/model/component Git identities are the declared LivePortrait upstream, not an exact Belka historical-source locator. Ordinary project copyright/attribution remains legitimate.",
+  "scope": "Fresh four small provenance reads plus the broader 37 member targeted read; no full runtime content audit repeated, no universal opaque privacy guarantee. Remote upstream was not fetched by this classification."
+}

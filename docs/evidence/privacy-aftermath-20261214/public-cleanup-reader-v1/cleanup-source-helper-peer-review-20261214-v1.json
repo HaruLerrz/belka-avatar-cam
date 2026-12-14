@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "kind": "CLEANUP_SOURCE_HELPER_NARROW_DIFF_PEER_REVIEW",
+  "recordedUtc": "2026-12-14T01:46:41.395018+00:00",
+  "status": "PASS_WITH_SCOPE_NO_BLOCKING_FINDINGS",
+  "currentSource": {
+    "bytes": 13843,
+    "sha256": "860807bffde9aa57c886ec72b4b1c03c6fa7add1b533c7ae9b90730fe59d91e2"
+  },
+  "priorReviewedSource": {
+    "bytes": 13782,
+    "sha256": "b4c210e16fe07ce1b662d8a2140398f438be9de56ef49f9ded63cbb9b79e01d6"
+  },
+  "actualRead": [
+    "Entire old-to-new unified diff; four changed locations and surrounding contracts",
+    "New helper bytes independently hashed; both family ready declarations bind the same helper SHA"
+  ],
+  "changesReviewed": [
+    "SANITIZED_CLEANUP with b6/75eb family and cleanup label regexp",
+    "Removed originalBytesRecovered field because these originals are available, without changing package-byte handling",
+    "identityNotice accurately separates new source/delivery identity from separately established compiled/runtime preservation"
+  ],
+  "unchangedCriticalContract": [
+    "Three public helper API names",
+    "Offline bounded batch Git object reads",
+    "Clean zero-parent root and exact complete tree/policy bytes/modes checks",
+    "Exact six-key generated build identity allowlist",
+    "Canonical source archive raw-byte equality and original byte pin handling"
+  ],
+  "limits": [
+    "Source/diff review only; reviewer did not execute helper, fixtures, product or new candidate packages",
+    "No cloud write, publication authority, legal clearance, full privacy guarantee or physical-device acceptance is inferred"
+  ]
+}

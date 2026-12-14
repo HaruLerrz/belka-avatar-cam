@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 1,
+  "kind": "CURRENT_CONFIGURED_CONNECTOR_CROSSCHECK",
+  "createdAtUTC": "2026-12-14 01:32:00 UTC",
+  "channel": "Configured GitHub connector using linked access; upstream Authorization headers not inspected",
+  "sourceBodies": [
+    {
+      "alias": "BLOB_01",
+      "success": true,
+      "normalizedUtf8Bytes": 10576,
+      "normalizedUtf8Sha256": "bf6a770efecaa968bb881ba4f79d0a1a17bf12b3735fe74bdf31de64960a17c6"
+    },
+    {
+      "alias": "BLOB_02",
+      "success": true,
+      "normalizedUtf8Bytes": 18285,
+      "normalizedUtf8Sha256": "dc8e776283061195915fa93e2830e15aa878e4e41d7f4e3fdfdf4d5257c273db"
+    },
+    {
+      "alias": "BLOB_03",
+      "success": true,
+      "normalizedUtf8Bytes": 72236,
+      "normalizedUtf8Sha256": "d76c99b93900215fa5237a4b3829279641e74f8f4cd2818ddaf338865097ca21"
+    },
+    {
+      "alias": "BLOB_04",
+      "success": true,
+      "normalizedUtf8Bytes": 16235,
+      "normalizedUtf8Sha256": "d94ddb634c2148ae2a568e551dd8a8dea25e6f3cd979af327bf9eccb9ffb0607"
+    },
+    {
+      "alias": "BLOB_05",
+      "success": true,
+      "normalizedUtf8Bytes": 90444,
+      "normalizedUtf8Sha256": "7c5740d5b57db48819186fa7f72ffbea9a8c457e99bcb73252b4b11b84763a5b"
+    },
+    {
+      "alias": "BLOB_06",
+      "success": true,
+      "normalizedUtf8Bytes": 18822,
+      "normalizedUtf8Sha256": "1f2c2c0b7e8053f88b7636d0a4d0d11d96c427730606f858d94dfbbfff2911e9"
+    },
+    {
+      "alias": "BLOB_07",
+      "success": true,
+      "normalizedUtf8Bytes": 102944,
+      "normalizedUtf8Sha256": "7d0611b61d2773e303b91c821300eeff7cdbe91b3fff62a793882a5c7d0e31f3"
+    }
+  ],
+  "sourceByteComparison": "Connector text encoded as UTF-8 for exact comparison against explicitly anonymous Git-blob bodies; see joined matrix",
+  "referenceCounts": {
+    "heads": 12,
+    "tags": 6,
+    "pullRefs": 11,
+    "uniqueComparedTargets": 21
+  },
+  "refComparisons": [
+    {
+      "alias": "HEAD_01",
+      "kind": "HEAD",
+      "comparison": {
+        "read": "ERROR",
+        "responseCategory": "NO_COMMON_ANCESTOR",
+        "historicalIsAncestor": "UNKNOWN"
+      },
+      "refNameSha256": "f78af804b09258f816c3ca0b71a479d8adfae028d19bfceddc1178d6328c35fb",
+      "targetIdentifierSha256": "437246f17f2529894e25a89edd97d82b6d7539afe732ccc5109e753e85c6b0d3"
+    },
+    {
+      "alias": "HEAD_02",
+      "kind": "HEAD",
+      "comparison": {
+        "read": "ERROR",
+        "responseCategory": "NO_COMMON_ANCESTOR",
+        "historicalIsAncestor": "UNKNOWN"
+      },
+      "refNameSha256": "c662f36dc13a566fadb7ead9b3876b964ca92829aba4d9e4773379d8086dd207",
+      "targetIdentifierSha256": "c0410177e009ad633bf62898fcabcca445d0a1e208aa740301e3b9091dc848ff"
+    },
+    {
+      "alias": "HEAD_03",
+      "kind": "HEAD",
+      "comparison": {
+        "read": "ERROR",
+        "responseCategory": "NO_COMMON_ANCESTOR",
+        "historicalIsAncestor": "UNKNOWN"
+      },
+      "refNameSha256": "88a7d5417b84efe6d3ddda5d15e1a8ee36004808cdc034632cdcb0c7fe7e4af6",
+      "targetIdentifierSha256": "e76549c1b851095016473a0528e04a1d883fc2c14174c1229890bbda62adc755"
+    },
+    {
+      "alias": "HEAD_04",
+      "kind": "HEAD",
+      "comparison": {
+        "read": "ERROR",
+        "responseCategory": "NO_COMMON_ANCESTOR",
+        "historicalIsAncestor": "UNKNOWN"
+      },
+      "refNameSha256": "7c78e12e10be1397fb65ce4756fa8f2b2eef2fbd270c1d5cf1d6d12fa845ad63",
+      "targetIdentifierSha256": "1275ea95c7cb44e6e7974f5ab10acdd6caec94ad82b0e6589978cf0504890769"
+    },
+    {
+      "alias": "HEAD_05",
+      "kind": "HEAD",
+      "comparison": {
+        "read": "ERROR",
+        "responseCategory": "NO_COMMON_ANCESTOR",
+        "historicalIsAncestor": "UNKNOWN"
+      },
+      "refNameSha256": "598bb39b279bc0ef1f062c6080fd4e736d7b105a7c5a71e60fb452bb42a54735",
+      "targetIdentifierSha256": "7ff7a57fe5129b8f789784473447e869b7168e2903e61b679778e282fb03948d"
+    },
+    {
+      "alias": "HEAD_06",
+      "kind": "HEAD",
+      "comparison": {
+        "read": "ERROR",
+        "responseCategory": "NO_COMMON_ANCESTOR",
+        "historicalIsAncestor": "UNKNOWN"
+      },
+      "refNameSha256": "f2b852ce25b5c1a95007ff1cec70e73fff3356e64e6199ffa0c57faf34f3140d",
+      "targetIdentifierSha256": "e1527a971b63ce053be94b1f8c2d0e5756ee19fc3bf9faaf06284662db9ce2f2"
+    },
+    {
+      "alias": "HEAD_07",
+      "kind": "HEAD",
+      "comparison": {
+        "read": "ERROR",
+        "responseCategory": "NO_COMMON_ANCESTOR",
+        "historicalIsAncestor": "UNKNOWN"
+      },
+      "refNameSha256": "6137c2c82df6630130b877ea0501cdbeb2f387d612a27a35d488bbc7dd30ad07",
+      "targetIdentifierSha256": "adba46e450eda8ed2e92de078f325edcfba720cbba3e823039bd4dd23b224fbb"
+    },
+    {
+      "alias": "HEAD_08",
+      "kind": "HEAD",
+      "comparison": {
+        "read": "ERROR",
+        "responseCategory": "NO_COMMON_ANCESTOR",
+        "historicalIsAncestor": "UNKNOWN"
+      },
+      "refNameSha256": "200e23175a623b77c32a2e6ee865bc80e421b7ec80ef55ef3d6264bebf2e6b55",
+      "targetIdentifierSha256": "5a03239f4e925735dcc15db6300aa59cada5336e9b5884ccdb65091d16f95f3b"
+    },
+    {
+      "alias": "HEAD_09",
+      "kind": "HEAD",
+      "comparison": {
+        "read": "ERROR",
+        "responseCategory": "NO_COMMON_ANCESTOR",
+        "historicalIsAncestor": "UNKNOWN"
+      },
+      "refNameSha256": "52a37772f6fafa39f90311f0c9047327f4508fd1b2d009cb325e83ef28f893bc",
+      "targetIdentifierSha256": "1786359ca9680d13ff87afe061856042a6a7c061cf26ac9e20951963afe16ba6"
+    },
+    {
+      "alias": "HEAD_10",
+      "kind": "HEAD",
+      "comparison": {
+        "read": "ERROR",
+        "responseCategory": "NO_COMMON_ANCESTOR",
+        "historicalIsAncestor": "UNKNOWN"
+      },
+      "refNameSha256": "e52e8008728c96888bac1ecac2a45cecf19f09d3da4435323a3f1c23bf10f49f",
+      "targetIdentifierSha256": "54a87682f0ef9da78edcf91701031e69d5aad7d131cfaae158333683f89eb71a"
+    },
+    {
+      "alias": "HEAD_11",
+      "kind": "HEAD",
+      "comparison": {
+        "read": "ERROR",
+        "responseCategory": "NO_COMMON_ANCESTOR",
+        "historicalIsAncestor": "UNKNOWN"
+      },
+      "refNameSha256": "f921bd05e68b03740c450e565e0e6173e546193170b2dd404ddb6f153e9b5bf3",
+      "targetIdentifierSha256": "5712f29da95309b2eb4be8d3b9231122fcde8e10c7b6c906f282a92c1ef3fc3b"
+    },
+    {
+      "alias": "HEAD_12",
+      "kind": "HEAD",
+      "comparison": {
+        "read": "ERROR",
+        "responseCategory": "NO_COMMON_ANCESTOR",
+        "historicalIsAncestor": "UNKNOWN"
+      },
+      "refNameSha256": "2b91c2c36a50cfdf3f1cf365e6ce07dab39dcf11f6ff8c66bcad84229d57b4bb",
+      "targetIdentifierSha256": "f6c75b91100ad8420b4eef24037793954d2557ac67f3885751414eb95417efd5"
+    },
+    {
+      "alias": "TAG_01",
+      "kind": "TAG",
+      "comparison": {
+        "read": "ERROR",
+        "responseCategory": "NO_COMMON_ANCESTOR",
+        "historicalIsAncestor": "UNKNOWN"
+      },
+      "refNameSha256": "3f012d04445aeb47499d770a5bdcc4e8f9becd6938275c6d3c39310a2885ed19",
+      "targetIdentifierSha256": "22407d2b131afbe8449d2fc1f700a56dfdc9f6f2b0863a91e2ea5cc7a28f978f"
+    },
+    {
+      "alias": "TAG_02",
+      "kind": "TAG",
+      "comparison": {
+        "read": "ERROR",
+        "responseCategory": "NO_COMMON_ANCESTOR",
+        "historicalIsAncestor": "UNKNOWN"
+      },
+      "refNameSha256": "597696a422832da070030dc6e7058968dd8b8193ce95c7d2185939baf6d3623f",
+      "targetIdentifierSha256": "934ecdafa508fbc57523a55b0cd7783c481af711781a0ec60c12d3d443f6d0da"
+    },
+    {
+      "alias": "TAG_03",
+      "kind": "TAG",
+      "comparison": {
+        "read": "ERROR",
+        "responseCategory": "NO_COMMON_ANCESTOR",
+        "historicalIsAncestor": "UNKNOWN"
+      },
+      "refNameSha256": "171a55a69ac9d96d055024e9f9fdb3a97152fb8c6ccd3420addecf17aa816b14",
+      "targetIdentifierSha256": "8fc9f6bad403ae8a070e4a4af73c7de4c3d8c22cf559c842948c6b3b7b763c5e"
+    },
+    {
+      "alias": "TAG_04",
+      "kind": "TAG",
+      "comparison": {
+        "read": "ERROR",
+        "responseCategory": "NO_COMMON_ANCESTOR",
+        "historicalIsAncestor": "UNKNOWN"
+      },
+      "refNameSha256": "788d995276f01e367deec38877046be5ceaaa33df8d204fef1e540c98c037a7c",
+      "targetIdentifierSha256": "06d538f9ba3347432d798bd055d489743bc3de3fd777c4111e56beef3431a75c"
+    },
+    {
+      "alias": "TAG_05",
+      "kind": "TAG",
+      "comparison": {
+        "read": "ERROR",
+        "responseCategory": "NO_COMMON_ANCESTOR",
+        "historicalIsAncestor": "UNKNOWN"
+      },
+      "refNameSha256": "0b9ce65e577ae048e05017d8e32c41192cdd24f45bb5c124e2721c8f7f613360",
+      "targetIdentifierSha256": "437246f17f2529894e25a89edd97d82b6d7539afe732ccc5109e753e85c6b0d3"
+    },
+    {
+      "alias": "TAG_06",
+      "kind": "TAG",
+      "comparison": {
+        "read": "ERROR",
+        "responseCategory": "NO_COMMON_ANCESTOR",
+        "historicalIsAncestor": "UNKNOWN"
+      },
+      "refNameSha256": "81b80d23e956c313d848e93de95947e8c13717ae6021c6553114fc9fedf9893b",
+      "targetIdentifierSha256": "c0410177e009ad633bf62898fcabcca445d0a1e208aa740301e3b9091dc848ff"
+    },
+    {
+      "alias": "PR_REF_01",
+      "kind": "PR_REF",
+      "comparison": {
+        "read": "SUCCESS",
+        "relationship": "ahead",
+        "aheadBy": 3,
+        "behindBy": 0,
+        "mergeBaseExactlyHistorical": true,
+        "historicalIsAncestor": true
+      },
+      "refNameSha256": "f7f3ea43026f449866e996f8521f54f14ff85276c9083d9cfc30aa5a86655a26",
+      "targetIdentifierSha256": "9c5abad65cc020d32475a07480418268ebf0be03da6db4710903f6884ddc3b4a"
+    },
+    {
+      "alias": "PR_REF_02",
+      "kind": "PR_REF",
+      "comparison": {
+        "read": "ERROR",
+        "responseCategory": "NO_COMMON_ANCESTOR",
+        "historicalIsAncestor": "UNKNOWN"
+      },
+      "refNameSha256": "dde3b053fbc775a1bc80114afd79a66a65471eb766d8364a1b47fef996661754",
+      "targetIdentifierSha256": "adba46e450eda8ed2e92de078f325edcfba720cbba3e823039bd4dd23b224fbb"
+    },
+    {
+      "alias": "PR_REF_03",
+      "kind": "PR_REF",
+      "comparison": {
+        "read": "ERROR",
+        "responseCategory": "NO_COMMON_ANCESTOR",
+        "historicalIsAncestor": "UNKNOWN"
+      },
+      "refNameSha256": "c72ba2d2f558757c4003280c155740f14b6a52ab44c215f1b4a64f699426bbec",
+      "targetIdentifierSha256": "1786359ca9680d13ff87afe061856042a6a7c061cf26ac9e20951963afe16ba6"
+    },
+    {
+      "alias": "PR_REF_04",
+      "kind": "PR_REF",
+      "comparison": {
+        "read": "ERROR",
+        "responseCategory": "NO_COMMON_ANCESTOR",
+        "historicalIsAncestor": "UNKNOWN"
+      },
+      "refNameSha256": "46457dc08db2b771712a20e6707cca8f059baf6c547070b06bb7adeac9429ce0",
+      "targetIdentifierSha256": "2c6bb6affe5e10c359e088d37a063900e169f014eb32a723a67e982bb5652fee"
+    },
+    {
+      "alias": "PR_REF_05",
+      "kind": "PR_REF",
+      "comparison": {
+        "read": "ERROR",
+        "responseCategory": "NO_COMMON_ANCESTOR",
+        "historicalIsAncestor": "UNKNOWN"
+      },
+      "refNameSha256": "f92715d26635b76698fa00ad22dc45ab8fc262074e18adc2d800e7ad4e3f4add",
+      "targetIdentifierSha256": "54a87682f0ef9da78edcf91701031e69d5aad7d131cfaae158333683f89eb71a"
+    },
+    {
+      "alias": "PR_REF_06",
+      "kind": "PR_REF",
+      "comparison": {
+        "read": "ERROR",
+        "responseCategory": "NO_COMMON_ANCESTOR",
+        "historicalIsAncestor": "UNKNOWN"
+      },
+      "refNameSha256": "c4c00e64076f7b1c9ea154b228c4c56613963af45c58f64671b11c5304de986a",
+      "targetIdentifierSha256": "f6c75b91100ad8420b4eef24037793954d2557ac67f3885751414eb95417efd5"
+    },
+    {
+      "alias": "PR_REF_07",
+      "kind": "PR_REF",
+      "comparison": {
+        "read": "ERROR",
+        "responseCategory": "NO_COMMON_ANCESTOR",
+        "historicalIsAncestor": "UNKNOWN"
+      },
+      "refNameSha256": "9fb3ad764be4703fbbd0640f8ea455a9765f1ce1a4b4fbb6481f4d75ababa059",
+      "targetIdentifierSha256": "54db625c7338f1d6fbbfb84825930bb7abf059e45341791d7eec6f03adff52aa"
+    },
+    {
+      "alias": "PR_REF_08",
+      "kind": "PR_REF",
+      "comparison": {
+        "read": "ERROR",
+        "responseCategory": "NO_COMMON_ANCESTOR",
+        "historicalIsAncestor": "UNKNOWN"
+      },
+      "refNameSha256": "379bc9848e5df89e58d0c6a56b31f44748ba377eca92870b76b957701bc892f7",
+      "targetIdentifierSha256": "e76549c1b851095016473a0528e04a1d883fc2c14174c1229890bbda62adc755"
+    },
+    {
+      "alias": "PR_REF_09",
+      "kind": "PR_REF",
+      "comparison": {
+        "read": "ERROR",
+        "responseCategory": "NO_COMMON_ANCESTOR",
+        "historicalIsAncestor": "UNKNOWN"
+      },
+      "refNameSha256": "4ec23f4492b522f24c4b86ffa24c08246aa01273d21d520475845d49e584efed",
+      "targetIdentifierSha256": "442c2db7226a1ed3f6915b3c2d4e2d16a895e66e09e241c27161f5ea9b02c467"
+    },
+    {
+      "alias": "PR_REF_10",
+      "kind": "PR_REF",
+      "comparison": {
+        "read": "ERROR",
+        "responseCategory": "NO_COMMON_ANCESTOR",
+        "historicalIsAncestor": "UNKNOWN"
+      },
+      "refNameSha256": "7b35605898ef68db27b95665d4b1484eaf848ad45c0565ae99741c929232b8df",
+      "targetIdentifierSha256": "e1527a971b63ce053be94b1f8c2d0e5756ee19fc3bf9faaf06284662db9ce2f2"
+    },
+    {
+      "alias": "PR_REF_11",
+      "kind": "PR_REF",
+      "comparison": {
+        "read": "ERROR",
+        "responseCategory": "NO_COMMON_ANCESTOR",
+        "historicalIsAncestor": "UNKNOWN"
+      },
+      "refNameSha256": "3f31b38ff41b74f32a16e4ed813709096949a07ff7ceac5b95ee451b11ebf1ff",
+      "targetIdentifierSha256": "0c17bcc3452c6bc94751a05e1f253fb710cd13f855d6e50b750da131b5dca949"
+    }
+  ],
+  "compareSemantics": {
+    "successProof": "PR_REF_01: old seed is exact merge-base, aheadBy=3, behindBy=0",
+    "otherAPIResult": "28 alias pairs reported NO_COMMON_ANCESTOR. This error does not establish deletion, non-retrievability, or complete graph isolation; historicalIsAncestor remains UNKNOWN.",
+    "noNewFetchOrMutation": true
+  },
+  "privateIdentifiersEmitted": false
+}

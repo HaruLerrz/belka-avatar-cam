@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "kind": "FRESH_CONNECTOR_OLD_BODY_READBACK",
+  "rows": [
+    {
+      "releaseId": 477626135,
+      "bodyBytes": 3299,
+      "bodySha256": "65c7ae5222cb0e9db7523cd014236ba9a627d2eaeb1e276db0257ec77e663f39",
+      "assets": 14
+    },
+    {
+      "releaseId": 474699740,
+      "bodyBytes": 3432,
+      "bodySha256": "eedbccca17c32cfde0f48148d9549601a5bb1bc596090f848a31f587d42ab81c",
+      "assets": 14
+    }
+  ],
+  "noPatch": true,
+  "serverCompareAndSwap": "NOT_TESTED",
+  "executionMustFreshReadAgain": true
+}

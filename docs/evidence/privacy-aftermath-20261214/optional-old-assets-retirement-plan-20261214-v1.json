@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 1,
+  "kind": "OPTIONAL_EXACT_OLD_ASSET_B1_RETIREMENT_PROPOSAL",
+  "status": "OPTIONAL_NOT_IN_MINIMUM_AB0C_REQUEST_NOT_AUTHORIZED_NOT_EXECUTED",
+  "scope": "At most these exact6 old main packages plus2 historical-reference Mac receipts. No other asset, Release, tag, branch, body or Git object deletion authorized.",
+  "candidateManifestSha256": "16b8551d58f59c00885e9fbddee9d63b45da34d59676a77c551a02f860662486",
+  "newSixteenManifestSha256": "2ee7cc0570923f39492be77d1abff8ab036585918ff7794e6cdd42bbdeb6e7ee",
+  "selectedAssets": [
+    {
+      "assetId": 853780841,
+      "releaseId": 474699740,
+      "family": "75eb",
+      "target": "darwin-arm64",
+      "role": "MAC_RECEIPT",
+      "publicNameAlias": "OLD_75EB_DARWIN_ARM64_RECEIPT",
+      "originalNameSha256": "96a861b568c70daff1da972c514c47aaec3b0fcbd97326aaab11585934a81075",
+      "bytes": 261348,
+      "sha256": "c38427688b12f4e9922d0a493c71f6779837cb34bfdee821f7913658dbc33659",
+      "basis": "Two actual small JSON reads confirm exact historical fingerprint/package recovery reference, with fullseed/7blob/home exact zero. Optional removal reduces an extra historical route; it does not identify this JSON as a private-data payload.",
+      "evidenceFile": "old-two-receipt-route-supplement-20261214-v1.json",
+      "replacement": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Apple-arm64-candidate.receipt.json",
+        "bytes": 131344,
+        "sha256": "342df9783bc34e3162980e5cc69f5e903af13c5b634c48277c81490c5ca40d67",
+        "role": "SAME_FAMILY_TARGET_NEW_CLEANUP_RECEIPT",
+        "publicationStatus": "NOT_PUBLISHED_AT_THIS_DRAFT"
+      }
+    },
+    {
+      "assetId": 853780912,
+      "releaseId": 474699740,
+      "family": "75eb",
+      "target": "darwin-x64",
+      "role": "MAC_RECEIPT",
+      "publicNameAlias": "OLD_75EB_DARWIN_X64_RECEIPT",
+      "originalNameSha256": "48436b4a82da2fe9dafa506e334f49a0a238516efa6ffe3bbe8960f1c2fb38c8",
+      "bytes": 260530,
+      "sha256": "8d5d15766cb677167834f3aa9488f73a64505696e9c61ed7cdf78b0e617cadc6",
+      "basis": "Two actual small JSON reads confirm exact historical fingerprint/package recovery reference, with fullseed/7blob/home exact zero. Optional removal reduces an extra historical route; it does not identify this JSON as a private-data payload.",
+      "evidenceFile": "old-two-receipt-route-supplement-20261214-v1.json",
+      "replacement": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Intel-x64-candidate.receipt.json",
+        "bytes": 130534,
+        "sha256": "e6fdcd474e190788ac7916e9b5daeb8ba0083c7a828764eae68f335bc2c69f34",
+        "role": "SAME_FAMILY_TARGET_NEW_CLEANUP_RECEIPT",
+        "publicationStatus": "NOT_PUBLISHED_AT_THIS_DRAFT"
+      }
+    },
+    {
+      "assetId": 853783234,
+      "releaseId": 474699740,
+      "family": "75eb",
+      "target": "darwin-arm64",
+      "role": "MAIN_PACKAGE",
+      "publicNameAlias": "OLD_75EB_DARWIN_ARM64_MAIN",
+      "originalNameSha256": "cb1521a4155d5aab24679694b12aa67d9003da4c1e1507a15072df259f64ea53",
+      "bytes": 158235346,
+      "sha256": "55cbfe5c03caa02aff4acc56faa484204f82d21ca5d1b93a01ea5eba6770f170",
+      "basis": "Existing actual six-main source-member evidence: embedded project source retains old Git/product-history locators. This is an indirect identifying-history retrieval route, not a claim of embedded private photos or usable credentials.",
+      "evidenceFile": "original-six-targeted-content-20261214-v1.json",
+      "replacement": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Apple-arm64-candidate.zip",
+        "bytes": 157531369,
+        "sha256": "043e52aae1190183602e36ea9ef7c0f55f6aeeac213e561d01621674ae93c471",
+        "role": "SAME_FAMILY_TARGET_NEW_CLEANUP_MAIN",
+        "publicationStatus": "NOT_PUBLISHED_AT_THIS_DRAFT"
+      }
+    },
+    {
+      "assetId": 853785546,
+      "releaseId": 474699740,
+      "family": "75eb",
+      "target": "darwin-x64",
+      "role": "MAIN_PACKAGE",
+      "publicNameAlias": "OLD_75EB_DARWIN_X64_MAIN",
+      "originalNameSha256": "eaf30c6db31006d506e7e47fab348b9f868994d9013da30d6581771d39f7807f",
+      "bytes": 162690993,
+      "sha256": "ea66014ec6958b2e6751e9b821b157f745063bc81b9000723228841b9c9898b6",
+      "basis": "Existing actual six-main source-member evidence: embedded project source retains old Git/product-history locators. This is an indirect identifying-history retrieval route, not a claim of embedded private photos or usable credentials.",
+      "evidenceFile": "original-six-targeted-content-20261214-v1.json",
+      "replacement": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Intel-x64-candidate.zip",
+        "bytes": 161832925,
+        "sha256": "fdc395aee1660a1e50caaca43094214ef22fe18de3c3b7aa451b332a84b9d6dd",
+        "role": "SAME_FAMILY_TARGET_NEW_CLEANUP_MAIN",
+        "publicationStatus": "NOT_PUBLISHED_AT_THIS_DRAFT"
+      }
+    },
+    {
+      "assetId": 853781124,
+      "releaseId": 474699740,
+      "family": "75eb",
+      "target": "win32-x64",
+      "role": "MAIN_PACKAGE",
+      "publicNameAlias": "OLD_75EB_WIN32_X64_MAIN",
+      "originalNameSha256": "20a64ca8d8fd1be3c3b9e84c2f7bd1aba30d17d1b903db75fa921f74fb310ffe",
+      "bytes": 198701029,
+      "sha256": "696450649dbcb18412931e0608506494096ed683f6980de0284cadc3b0f31083",
+      "basis": "Existing actual six-main source-member evidence: embedded project source retains old Git/product-history locators. This is an indirect identifying-history retrieval route, not a claim of embedded private photos or usable credentials.",
+      "evidenceFile": "original-six-targeted-content-20261214-v1.json",
+      "replacement": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-win32-x64-Setup.exe",
+        "bytes": 197494113,
+        "sha256": "60336e6375fc02eae0ac5a01b0aad8b939f9f96abf7967fd25e176cbf65aa22e",
+        "role": "SAME_FAMILY_TARGET_NEW_CLEANUP_MAIN",
+        "publicationStatus": "NOT_PUBLISHED_AT_THIS_DRAFT"
+      }
+    },
+    {
+      "assetId": 863502059,
+      "releaseId": 477626135,
+      "family": "b6",
+      "target": "darwin-arm64",
+      "role": "MAIN_PACKAGE",
+      "publicNameAlias": "OLD_B6_DARWIN_ARM64_MAIN",
+      "originalNameSha256": "121deda0665f64c3c0760b4699f11011822bb470c3feb581653f71806895a3a4",
+      "bytes": 158388930,
+      "sha256": "88b5935c387189fcdc3b81f8524d72f1f6504dea187950587c26ada7578e5c71",
+      "basis": "Existing actual six-main source-member evidence: embedded project source retains old Git/product-history locators. This is an indirect identifying-history retrieval route, not a claim of embedded private photos or usable credentials.",
+      "evidenceFile": "original-six-targeted-content-20261214-v1.json",
+      "replacement": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Apple-arm64-candidate.zip",
+        "bytes": 157607555,
+        "sha256": "ac93e5144359dc4790d1e97d355dcb583b5fa62d98b9d64665683cbeddcfdfaf",
+        "role": "SAME_FAMILY_TARGET_NEW_CLEANUP_MAIN",
+        "publicationStatus": "NOT_PUBLISHED_AT_THIS_DRAFT"
+      }
+    },
+    {
+      "assetId": 863503652,
+      "releaseId": 477626135,
+      "family": "b6",
+      "target": "darwin-x64",
+      "role": "MAIN_PACKAGE",
+      "publicNameAlias": "OLD_B6_DARWIN_X64_MAIN",
+      "originalNameSha256": "15dc3f216b7716a4d3daa13e1e4028325d0d78a1a639ef3acb2e3894fc3b3c27",
+      "bytes": 162844580,
+      "sha256": "aadeb6e35441d1c3f1267e05efe84b372458239e2f26dd31b04647a14c270b15",
+      "basis": "Existing actual six-main source-member evidence: embedded project source retains old Git/product-history locators. This is an indirect identifying-history retrieval route, not a claim of embedded private photos or usable credentials.",
+      "evidenceFile": "original-six-targeted-content-20261214-v1.json",
+      "replacement": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Intel-x64-candidate.zip",
+        "bytes": 161909109,
+        "sha256": "fb4cc7387cf7f509ea8eae9105c75871526dc488cf07d107359a565c41853f4e",
+        "role": "SAME_FAMILY_TARGET_NEW_CLEANUP_MAIN",
+        "publicationStatus": "NOT_PUBLISHED_AT_THIS_DRAFT"
+      }
+    },
+    {
+      "assetId": 863500520,
+      "releaseId": 477626135,
+      "family": "b6",
+      "target": "win32-x64",
+      "role": "MAIN_PACKAGE",
+      "publicNameAlias": "OLD_B6_WIN32_X64_MAIN",
+      "originalNameSha256": "3fe6fb857157fe47c115cd6f3684ac534c0cc1d0d8e1d0713630131abe752090",
+      "bytes": 198855274,
+      "sha256": "346298a6fc32313edf89a219c85019440d8ff37b7b25cafe6b2064094d9e1ea1",
+      "basis": "Existing actual six-main source-member evidence: embedded project source retains old Git/product-history locators. This is an indirect identifying-history retrieval route, not a claim of embedded private photos or usable credentials.",
+      "evidenceFile": "original-six-targeted-content-20261214-v1.json",
+      "replacement": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-win32-x64-Setup.exe",
+        "bytes": 197570755,
+        "sha256": "30b85b3f4263d0f464e0018630b547bd77f5678405a5665d436856011c67dd2f",
+        "role": "SAME_FAMILY_TARGET_NEW_CLEANUP_MAIN",
+        "publicationStatus": "NOT_PUBLISHED_AT_THIS_DRAFT"
+      }
+    }
+  ],
+  "selectedCount": 8,
+  "selectedPhysicalBytes": 1040238030,
+  "retainedOldAssets": [
+    {
+      "assetId": 863509614,
+      "family": "b6",
+      "role": "SMALL_METADATA",
+      "bytes": 116548,
+      "sha256": "185d8415b0d311f430c8a6db7def7822f3d20685de58eb3e441eb69e23cbbf85",
+      "originalNameSha256": "81ad1fe78248d0a49ef50462be94b4651d08d5fee31e0819b3e63b83f23ecc59"
+    },
+    {
+      "assetId": 863509755,
+      "family": "b6",
+      "role": "SMALL_METADATA",
+      "bytes": 115701,
+      "sha256": "e30c0d6e0a392a73ef67c715bb2c0639c65b77c48b69c9abfc4a6cea92d8e781",
+      "originalNameSha256": "2adca661d692a404a976b3f1e1b6f3ad182f71f108fd8db18a3845c869900ee6"
+    },
+    {
+      "assetId": 863509891,
+      "family": "b6",
+      "role": "SMALL_METADATA",
+      "bytes": 128,
+      "sha256": "0b020ba325ba09423a5ec458be0e4950f4ddadfc74983f91678dd30fa3acffac",
+      "originalNameSha256": "017afdf2b172d5adf6e79485162803f5fdcf6c72e8eda3dd2743ae40ab6e98ed"
+    },
+    {
+      "assetId": 863509982,
+      "family": "b6",
+      "role": "SMALL_METADATA",
+      "bytes": 2408,
+      "sha256": "4d4c57c5dcc094c2f937dda28a6c601e148a3fb897d58d5f4e5b1e7bbc9d05bc",
+      "originalNameSha256": "1c086df8c5195a6053bd22880814b0d80db407da96dd9cd632eee7739067f159"
+    },
+    {
+      "assetId": 863504971,
+      "family": "b6",
+      "role": "SHARED_LIGHT",
+      "bytes": 381796438,
+      "sha256": "2e381d5d48ad5b130e67241495254779e8bffc8e9674cb09e327f619825aa2db",
+      "originalNameSha256": "dfd5ae31dd2b6eda3053931b9ab1e5740c5e03304f5e562d6a55d45921a5d219"
+    },
+    {
+      "assetId": 863510060,
+      "family": "b6",
+      "role": "SMALL_METADATA",
+      "bytes": 1756,
+      "sha256": "ba01e191ff1a4a66c7647c4160b86142a57228ebad6fa6e3c24d06a22923f0c3",
+      "originalNameSha256": "dce20279a3fe0296be82e43fc1f197f4a0edcf5ca6c8df40dec65f883db0696e"
+    },
+    {
+      "assetId": 863510182,
+      "family": "b6",
+      "role": "SMALL_METADATA",
+      "bytes": 113,
+      "sha256": "e9bde9cf3809052fe40e93bfe6ae3fe359732218278065d37299b975af7b034b",
+      "originalNameSha256": "881ed52c5b94a7921f2b1d9255c201ca656499d6bba49f02ed3374a07eb9288e"
+    },
+    {
+      "assetId": 863510295,
+      "family": "b6",
+      "role": "SMALL_METADATA",
+      "bytes": 715,
+      "sha256": "84c5ac34f454f15e9adf4c933d701d2fcfe87d42fe328c4a5e833ae623c3184e",
+      "originalNameSha256": "af4605414edd345020c34548f386c7d8874d45d480080fc766e5b482fdbb31c8"
+    },
+    {
+      "assetId": 863510423,
+      "family": "b6",
+      "role": "SMALL_METADATA",
+      "bytes": 7381,
+      "sha256": "900a54c825a052de171e7b4dcfd952bcbdfea847d8de72d48215d716ad4e566b",
+      "originalNameSha256": "05a99281500b26b9f168445ee3f337df7fb0f4367487df7b719991b3ddb3f69b"
+    },
+    {
+      "assetId": 863510511,
+      "family": "b6",
+      "role": "SMALL_METADATA",
+      "bytes": 519,
+      "sha256": "fca584127efa96198137ddc16b4581b9afa31601c961ceb5749341865fcf40b5",
+      "originalNameSha256": "d19ad569309f5a932d58492b1faf24e6ba17a70e54cc0b2267e1be64b45e9e38"
+    },
+    {
+      "assetId": 863510651,
+      "family": "b6",
+      "role": "SMALL_METADATA",
+      "bytes": 3252,
+      "sha256": "ad79f339e0e2070b14f48d0a7f4185ef2f2276d516cc9346dbb2274ac91851fa",
+      "originalNameSha256": "93d0ceaba37ffa8d0898a4a4b89f6ea44cb9ceb5004a9daf3311f00ae288852d"
+    },
+    {
+      "assetId": 853780960,
+      "family": "75eb",
+      "role": "SMALL_METADATA",
+      "bytes": 128,
+      "sha256": "1c57540a409042da8241b96cacde1814348094ba86754abe6fdc61480cfdff1a",
+      "originalNameSha256": "d7c9cf1ace92c8de6a96aa13a662c359d3ddde796cedad3b3b3abe15cd97e24d"
+    },
+    {
+      "assetId": 853781040,
+      "family": "75eb",
+      "role": "SMALL_METADATA",
+      "bytes": 2997,
+      "sha256": "553ed7d61964621356ad9249d5892234830bde4527a2a6ad8e9654fd14930cce",
+      "originalNameSha256": "52a12a0d28a73bff800cd262d3156120aa3a1219a18ff1fb31823239758bd473"
+    },
+    {
+      "assetId": 853787575,
+      "family": "75eb",
+      "role": "SHARED_LIGHT",
+      "bytes": 381796438,
+      "sha256": "2e381d5d48ad5b130e67241495254779e8bffc8e9674cb09e327f619825aa2db",
+      "originalNameSha256": "dfd5ae31dd2b6eda3053931b9ab1e5740c5e03304f5e562d6a55d45921a5d219"
+    },
+    {
+      "assetId": 853780642,
+      "family": "75eb",
+      "role": "SMALL_METADATA",
+      "bytes": 1756,
+      "sha256": "ba01e191ff1a4a66c7647c4160b86142a57228ebad6fa6e3c24d06a22923f0c3",
+      "originalNameSha256": "dce20279a3fe0296be82e43fc1f197f4a0edcf5ca6c8df40dec65f883db0696e"
+    },
+    {
+      "assetId": 853780700,
+      "family": "75eb",
+      "role": "SMALL_METADATA",
+      "bytes": 113,
+      "sha256": "e9bde9cf3809052fe40e93bfe6ae3fe359732218278065d37299b975af7b034b",
+      "originalNameSha256": "881ed52c5b94a7921f2b1d9255c201ca656499d6bba49f02ed3374a07eb9288e"
+    },
+    {
+      "assetId": 853780591,
+      "family": "75eb",
+      "role": "SMALL_METADATA",
+      "bytes": 793,
+      "sha256": "eed2caf665d0fea467003ab8945eb3db50c4803bcb2111eaef971f0d3abd18d9",
+      "originalNameSha256": "af4605414edd345020c34548f386c7d8874d45d480080fc766e5b482fdbb31c8"
+    },
+    {
+      "assetId": 853781090,
+      "family": "75eb",
+      "role": "SMALL_METADATA",
+      "bytes": 3522,
+      "sha256": "4bf8f510c71700e2709e84b200dbcc4cfeacb855597294621785699ebebdbcd2",
+      "originalNameSha256": "05a99281500b26b9f168445ee3f337df7fb0f4367487df7b719991b3ddb3f69b"
+    },
+    {
+      "assetId": 853780753,
+      "family": "75eb",
+      "role": "SMALL_METADATA",
+      "bytes": 519,
+      "sha256": "83ca9d25d18835b885852bbdeaa9df7594a3684fb92c435a6363bca82de71aee",
+      "originalNameSha256": "d19ad569309f5a932d58492b1faf24e6ba17a70e54cc0b2267e1be64b45e9e38"
+    },
+    {
+      "assetId": 853780531,
+      "family": "75eb",
+      "role": "SMALL_METADATA",
+      "bytes": 2703,
+      "sha256": "68a0e23946e700e5a33af189e3b45b56346c69cf4e304f012da6ee15ee937eb4",
+      "originalNameSha256": "93d0ceaba37ffa8d0898a4a4b89f6ea44cb9ceb5004a9daf3311f00ae288852d"
+    }
+  ],
+  "retainedOldCount": 20,
+  "retainedOldLight": 2,
+  "retainedOldSmallMetadata": 18,
+  "existingHistoricalCleanSixteenPreserved": true,
+  "allReleasesAndTagsPreserved": true,
+  "assetCountsIfExactlyExecutedAfterNewCleanup16Publish": {
+    "oldB6": 11,
+    "old75eb": 9,
+    "otherExistingHistoricalCleanAssets": 16,
+    "existing44Minus8": 36,
+    "newCleanupAssets": 16,
+    "finalTotal": 52
+  },
+  "preconditions": [
+    "Actual independent6 reader results and scoped disposition accepted; opaque/device limits retained",
+    "A publishes the exact matching new16 and verifies canonical URLs/server digests plus limited anonymous reads",
+    "B0 or another exact approved retirement notice points users to verified new downloads before removal",
+    "Separate explicit director approval bound to this plan finalSHA and these8 asset IDs/bytes/SHA256; minimum A/B0/C approval does not grant B1",
+    "Fresh server GET each asset confirms exact ID/release membership/original name/bytes/digest/state and retained sibling asset set; mismatch STOP_DRIFT",
+    "Fresh page/tag/source guards protect all Releases/tags and unrelated existing/new attachments"
+  ],
+  "allowedOperationIfSeparatelyApproved": {
+    "method": "DELETE",
+    "endpointTemplate": "/repos/HaruLerrz/belka-avatar-cam/releases/assets/{approvedAssetId}",
+    "assetIds": [
+      853780841,
+      853780912,
+      853783234,
+      853785546,
+      853781124,
+      863502059,
+      863503652,
+      863500520
+    ],
+    "noNameBasedSubstitution": true,
+    "noReleaseTagBodyOrRefMutation": true
+  },
+  "impact": [
+    "The old6 installer download URLs and2 selected receipt URLs cease to work; no main installer remains on those two old pages. New exact replacement links must be visible first.",
+    "Retained checksums/receipts may describe removed files; page retirement text must state that they are historical records and retain original bytes.",
+    "Removing assets does not remove old Git objects, author contact metadata, caches, forks or already downloaded copies. C remains separate.",
+    "Asset deletion cannot restore the same server asset ID. Reupload would have a new identity and reintroduce the reviewed historical references; no automatic rollback or reupload is authorized."
+  ],
+  "retentionMeaning": "Remaining2 Light+18 small metadata are preserved by explicit scope, not declared universally privacy-safe. No repeated Light/full main scan performed.",
+  "failurePolicy": {
+    "nonAtomic": true,
+    "partialDeleted": "Record exact confirmed204 outcomes; stop/reconcile, do not hide partial success or delete extra items.",
+    "timeout": "GET asset ID first; unknown/third-party drift is not permission for blind retries.",
+    "beforeAssetAlreadyMissing": "STOP_DRIFT unless reconciled to this exact owned journal; do not substitute another asset ID.",
+    "compensation": "No automatic reupload/overwrite; local protected original copies remain unchanged."
+  },
+  "privateOriginalNameMappingPublic": false,
+  "newNetworkOrCloudWritePerformed": false
+}

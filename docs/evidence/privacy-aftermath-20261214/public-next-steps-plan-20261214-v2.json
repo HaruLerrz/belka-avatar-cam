@@ -1,0 +1,694 @@
+{
+  "schemaVersion": 2,
+  "kind": "CONCRETE_NEXT_CLOUD_DISPOSITION_PROPOSAL",
+  "status": "CONCRETE_LOCAL_ARTIFACTS_BOUND_READER_PENDING_NOT_AUTHORIZED",
+  "date": "2026-12-14",
+  "timezone": "Asia/Taipei",
+  "evidenceBindings": {
+    "existingGitPacketIndex": {
+      "file": "public-git-history/index.json",
+      "sha256": "872c070c8c691a80f9263a836cb021fe1f06e0ef0d757f094323534ca52b0f2f",
+      "notModified": true
+    },
+    "gitImpactMatrix": {
+      "file": "public-git-history/history-impact-matrix-20261214.json",
+      "sha256": "b4adcfae19eaeaec2ae04a73429a28245bd8531aebc5a26a641ee014c5d6b03f"
+    },
+    "officialGuidance": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository"
+  },
+  "facts": {
+    "historicalDistinctTextBlobs": 7,
+    "homePathTextOccurrences": 10,
+    "currentConfirmedRetainedPullCasesLowerBound": 1,
+    "currentConfirmedRetainedPullRefs": 1,
+    "additionalSameCaseMergeMetadataEntrypoints": 1,
+    "otherCurrentComparedRefAliases": 28,
+    "otherCompareOutcome": "NO_COMMON_ANCESTOR_API_ERROR_ANCESTRY_UNKNOWN_NOT_ERASURE_PROOF",
+    "historicalPersonalCommits": 157,
+    "historicalAuthorAndCommitterContactRecords": 314,
+    "currentFixedPathPersonalCommitLowerBound": 13,
+    "currentFixedPathContactFieldLowerBound": 26,
+    "seedContactFieldsReadSeparatelyNotAdded": 2,
+    "noSpecificUsableCredentialOrImagePayloadConfirmedOnlyWithinFixedSevenTextBlobs": true,
+    "supportEligibility": "UNKNOWN_GITHUB_DECIDES",
+    "privateForksExternalClonesAndAllCaches": "UNKNOWN"
+  },
+  "preservation": {
+    "existingReleases": 6,
+    "existingAssets": 44,
+    "historicalSanitizedRebuildAssetsIncludedInExisting44": 16,
+    "protectedOldPublishedFamilyAssets": {
+      "b6": 14,
+      "75eb": 14
+    },
+    "deleteOverwriteForceOrVisibilityChangesAuthorized": false,
+    "mainAndExistingCleanHeadsPreserved": true
+  },
+  "candidateBatch": {
+    "families": [
+      {
+        "family": "b6",
+        "label": "cleanup-b6-20261214-r2",
+        "sourceRevision": "f54437f566aef8eda675cba6cb49705367627573",
+        "sourceFingerprint": "152c72e1db01e1676ccfe2f580d306778331f7fde369cbdbd45b99002499322d",
+        "buildHash": "152c72e1db01",
+        "productionFiles": 135,
+        "sourcePolicySha256": "16a15158898c1ba9a3ab15c9ad937f3500aeb731380c6aa20c6f64e82d53c375",
+        "sourceFileCount": 414,
+        "rootParentCount": 0,
+        "localBranchRef": "refs/heads/codex/bac02-privacy-b6-20261214-r2",
+        "ordinaryPushRefspec": "f54437f566aef8eda675cba6cb49705367627573:refs/heads/codex/bac02-privacy-b6-20261214-r2",
+        "forcePush": false,
+        "newTag": "v0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01",
+        "plannedPublicURL": "https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01",
+        "publicURLCurrentlyPublished": "NOT_ASSERTED_NOT_EXECUTED",
+        "tagCreatePayload": {
+          "ref": "refs/tags/v0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01",
+          "sha": "f54437f566aef8eda675cba6cb49705367627573"
+        },
+        "requireNewTagAbsent": true,
+        "requireServerCommitExactZeroParentBeforeTag": true,
+        "createPayload": {
+          "tag_name": "v0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01",
+          "target_commitish": "f54437f566aef8eda675cba6cb49705367627573",
+          "name": "Belka Avatar Cam 0.1.0-dev.6 | cleanup-b6-20261214-r2 | 152c72e1db01",
+          "body": "# Belka Avatar Cam — cleanup-b6-20261214-r2\n\n此為 SANITIZED_CLEANUP 隱私參照清理候選，採全新來源、檔名與完整性雜湊，不冒用原始安裝包。\n\n## 1. 下載與完整性\n\n- [belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-win32-x64-Setup.exe](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-win32-x64-Setup.exe)\n- [belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Apple-arm64-candidate.zip](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Apple-arm64-candidate.zip)\n- [belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Intel-x64-candidate.zip](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Intel-x64-candidate.zip)\n- 來源、逐檔收據與 SHA256SUMS 一併附於本頁，共 8 個附件。\n\n## 2. 來源與範圍\n\n- 新來源 commit：`f54437f566aef8eda675cba6cb49705367627573`，零 parent。\n- Production fingerprint：`152c72e1db01e1676ccfe2f580d306778331f7fde369cbdbd45b99002499322d`。\n- Source policy SHA256：`16a15158898c1ba9a3ab15c9ad937f3500aeb731380c6aa20c6f64e82d53c375`。\n- SOURCE.zip SHA256：`47d873849acfb9eb2b1fdac2bcf0b4069a5d3e44f2f711e2376088263d888708`。\n- 原 compiled／runtime／模型／授權與 links 的保留範圍，以實際逐項收據及獨立差異驗證報告為準。\n- 這次處理交付來源與 metadata 中的歷史導路，不表示舊 Git 物件、外部副本或所有個資已消除。\n- Mac 仍為未簽章的 OBS 候選；Windows 安裝／升級、Mac 真機、Gatekeeper、Webex 與人物自然度驗收分開。\n\n## 3. 限制\n\n限定本機驗證不構成完整安全、所有 opaque 二進位語意或產品驗收。原始歷史 Release、tag 與附件保留。\n",
+          "draft": true,
+          "prerelease": true,
+          "make_latest": "false"
+        },
+        "createPayloadFile": "publication-plan-v2/new-release-b6.create.json",
+        "createPayloadSha256": "fdba971df99d80de229ac8a9dbd881e5f3695f6fc4f948b05c0c2480571824f0",
+        "publishPayload": {
+          "draft": false,
+          "prerelease": true,
+          "make_latest": "false"
+        },
+        "bodyFile": "publication-plan-v2/new-release-b6.body.md",
+        "bodyUtf8Bytes": 2107,
+        "bodySha256": "a2d43dc403e89f19fbabb9f65a08b7cd3e30cea2d021a812d42655ea630511d2",
+        "assets": [
+          {
+            "family": "b6",
+            "file": "candidates/b6/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-win32-x64-Setup.exe",
+            "bytes": 197570755,
+            "sha256": "30b85b3f4263d0f464e0018630b547bd77f5678405a5665d436856011c67dd2f",
+            "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-win32-x64-Setup.exe",
+            "role": "main",
+            "target": "win32-x64"
+          },
+          {
+            "family": "b6",
+            "file": "candidates/b6/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-win32-x64-Setup.receipt.json",
+            "bytes": 97827,
+            "sha256": "de727bf6a2eb0a3c6066dd31e5118404859e508cef003dbc8cf0b4023e1d5d19",
+            "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-win32-x64-Setup.receipt.json",
+            "role": "receipt"
+          },
+          {
+            "family": "b6",
+            "file": "candidates/b6/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Apple-arm64-candidate.zip",
+            "bytes": 157607555,
+            "sha256": "ac93e5144359dc4790d1e97d355dcb583b5fa62d98b9d64665683cbeddcfdfaf",
+            "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Apple-arm64-candidate.zip",
+            "role": "main",
+            "target": "darwin-arm64"
+          },
+          {
+            "family": "b6",
+            "file": "candidates/b6/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Apple-arm64-candidate.receipt.json",
+            "bytes": 130920,
+            "sha256": "8288924e77cfaeb32d88d07d83e63d38307198c4039bb32fa170c62f4bbe493f",
+            "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Apple-arm64-candidate.receipt.json",
+            "role": "receipt"
+          },
+          {
+            "family": "b6",
+            "file": "candidates/b6/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Intel-x64-candidate.zip",
+            "bytes": 161909109,
+            "sha256": "fb4cc7387cf7f509ea8eae9105c75871526dc488cf07d107359a565c41853f4e",
+            "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Intel-x64-candidate.zip",
+            "role": "main",
+            "target": "darwin-x64"
+          },
+          {
+            "family": "b6",
+            "file": "candidates/b6/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Intel-x64-candidate.receipt.json",
+            "bytes": 130114,
+            "sha256": "b61039fbb616c5092a85f7061cf3fe2aef5f22c14799f332510c3794afe8932d",
+            "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Intel-x64-candidate.receipt.json",
+            "role": "receipt"
+          },
+          {
+            "family": "b6",
+            "file": "candidates/b6/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-SOURCE.zip",
+            "bytes": 3106222,
+            "sha256": "47d873849acfb9eb2b1fdac2bcf0b4069a5d3e44f2f711e2376088263d888708",
+            "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-SOURCE.zip",
+            "role": "source"
+          },
+          {
+            "family": "b6",
+            "file": "candidates/b6/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-SHA256SUMS.txt",
+            "bytes": 1119,
+            "sha256": "ee1973d0ad97635504d0822e786ffc38e61779f9c45aac499719bf5e1e44679c",
+            "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-SHA256SUMS.txt",
+            "role": "checksums"
+          }
+        ],
+        "newBranchGuard": "Before push require branch absent, or exact same root only when reconciled to this owned operation. Stop on all other existing refs; no force."
+      },
+      {
+        "family": "75eb",
+        "label": "cleanup-75eb-20261214-r1",
+        "sourceRevision": "89375a25a2b9f35ddda6477058df3ac6cfcb354d",
+        "sourceFingerprint": "269fe7d25bd5bcdf86b4b3f2c34c6b0a0175125c57226eab6ea2ef62965b3720",
+        "buildHash": "269fe7d25bd5",
+        "productionFiles": 132,
+        "sourcePolicySha256": "2764fa41377394f6d9f9ff6eb5e8fe2fe0fb9ea3a5cee291dad13c736f0917cc",
+        "sourceFileCount": 392,
+        "rootParentCount": 0,
+        "localBranchRef": "refs/heads/codex/bac02-privacy-75eb-20261214-r1",
+        "ordinaryPushRefspec": "89375a25a2b9f35ddda6477058df3ac6cfcb354d:refs/heads/codex/bac02-privacy-75eb-20261214-r1",
+        "forcePush": false,
+        "newTag": "v0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5",
+        "plannedPublicURL": "https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5",
+        "publicURLCurrentlyPublished": "NOT_ASSERTED_NOT_EXECUTED",
+        "tagCreatePayload": {
+          "ref": "refs/tags/v0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5",
+          "sha": "89375a25a2b9f35ddda6477058df3ac6cfcb354d"
+        },
+        "requireNewTagAbsent": true,
+        "requireServerCommitExactZeroParentBeforeTag": true,
+        "createPayload": {
+          "tag_name": "v0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5",
+          "target_commitish": "89375a25a2b9f35ddda6477058df3ac6cfcb354d",
+          "name": "Belka Avatar Cam 0.1.0-dev.6 | cleanup-75eb-20261214-r1 | 269fe7d25bd5",
+          "body": "# Belka Avatar Cam — cleanup-75eb-20261214-r1\n\n此為 SANITIZED_CLEANUP 隱私參照清理候選，採全新來源、檔名與完整性雜湊，不冒用原始安裝包。\n\n## 1. 下載與完整性\n\n- [belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-win32-x64-Setup.exe](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5/belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-win32-x64-Setup.exe)\n- [belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Apple-arm64-candidate.zip](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5/belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Apple-arm64-candidate.zip)\n- [belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Intel-x64-candidate.zip](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5/belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Intel-x64-candidate.zip)\n- 來源、逐檔收據與 SHA256SUMS 一併附於本頁，共 8 個附件。\n\n## 2. 來源與範圍\n\n- 新來源 commit：`89375a25a2b9f35ddda6477058df3ac6cfcb354d`，零 parent。\n- Production fingerprint：`269fe7d25bd5bcdf86b4b3f2c34c6b0a0175125c57226eab6ea2ef62965b3720`。\n- Source policy SHA256：`2764fa41377394f6d9f9ff6eb5e8fe2fe0fb9ea3a5cee291dad13c736f0917cc`。\n- SOURCE.zip SHA256：`db21309a347e2a288821bea5903a85d9ad8ce385a0146b5140833f15c37045f2`。\n- 原 compiled／runtime／模型／授權與 links 的保留範圍，以實際逐項收據及獨立差異驗證報告為準。\n- 這次處理交付來源與 metadata 中的歷史導路，不表示舊 Git 物件、外部副本或所有個資已消除。\n- Mac 仍為未簽章的 OBS 候選；Windows 安裝／升級、Mac 真機、Gatekeeper、Webex 與人物自然度驗收分開。\n\n## 3. 限制\n\n限定本機驗證不構成完整安全、所有 opaque 二進位語意或產品驗收。原始歷史 Release、tag 與附件保留。\n",
+          "draft": true,
+          "prerelease": true,
+          "make_latest": "false"
+        },
+        "createPayloadFile": "publication-plan-v2/new-release-75eb.create.json",
+        "createPayloadSha256": "b8773826bab290b2c7711274c037b404e689eb3a1c33851172d43c144457c221",
+        "publishPayload": {
+          "draft": false,
+          "prerelease": true,
+          "make_latest": "false"
+        },
+        "bodyFile": "publication-plan-v2/new-release-75eb.body.md",
+        "bodyUtf8Bytes": 2127,
+        "bodySha256": "f48d0d6219917c8cf2c6a4d24789c456ec470c3aec5470bd606ba660e4c72e5e",
+        "assets": [
+          {
+            "family": "75eb",
+            "file": "candidates/75eb/belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-win32-x64-Setup.exe",
+            "bytes": 197494113,
+            "sha256": "60336e6375fc02eae0ac5a01b0aad8b939f9f96abf7967fd25e176cbf65aa22e",
+            "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-win32-x64-Setup.exe",
+            "role": "main",
+            "target": "win32-x64"
+          },
+          {
+            "family": "75eb",
+            "file": "candidates/75eb/belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-win32-x64-Setup.receipt.json",
+            "bytes": 97840,
+            "sha256": "60d2104e1320d6208071ead34100cf68204cf6ece922232ace95416d5ad778cb",
+            "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-win32-x64-Setup.receipt.json",
+            "role": "receipt"
+          },
+          {
+            "family": "75eb",
+            "file": "candidates/75eb/belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Apple-arm64-candidate.zip",
+            "bytes": 157531369,
+            "sha256": "043e52aae1190183602e36ea9ef7c0f55f6aeeac213e561d01621674ae93c471",
+            "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Apple-arm64-candidate.zip",
+            "role": "main",
+            "target": "darwin-arm64"
+          },
+          {
+            "family": "75eb",
+            "file": "candidates/75eb/belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Apple-arm64-candidate.receipt.json",
+            "bytes": 131344,
+            "sha256": "342df9783bc34e3162980e5cc69f5e903af13c5b634c48277c81490c5ca40d67",
+            "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Apple-arm64-candidate.receipt.json",
+            "role": "receipt"
+          },
+          {
+            "family": "75eb",
+            "file": "candidates/75eb/belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Intel-x64-candidate.zip",
+            "bytes": 161832925,
+            "sha256": "fdc395aee1660a1e50caaca43094214ef22fe18de3c3b7aa451b332a84b9d6dd",
+            "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Intel-x64-candidate.zip",
+            "role": "main",
+            "target": "darwin-x64"
+          },
+          {
+            "family": "75eb",
+            "file": "candidates/75eb/belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Intel-x64-candidate.receipt.json",
+            "bytes": 130534,
+            "sha256": "e6fdcd474e190788ac7916e9b5daeb8ba0083c7a828764eae68f335bc2c69f34",
+            "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Intel-x64-candidate.receipt.json",
+            "role": "receipt"
+          },
+          {
+            "family": "75eb",
+            "file": "candidates/75eb/belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-SOURCE.zip",
+            "bytes": 3044856,
+            "sha256": "db21309a347e2a288821bea5903a85d9ad8ce385a0146b5140833f15c37045f2",
+            "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-SOURCE.zip",
+            "role": "source"
+          },
+          {
+            "family": "75eb",
+            "file": "candidates/75eb/belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-SHA256SUMS.txt",
+            "bytes": 1133,
+            "sha256": "4c4829e07d2ad9edda87eaae68a6f02255f68fc285598eaaf9ac36e660e457c0",
+            "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-SHA256SUMS.txt",
+            "role": "checksums"
+          }
+        ],
+        "newBranchGuard": "Before push require branch absent, or exact same root only when reconciled to this owned operation. Stop on all other existing refs; no force."
+      }
+    ],
+    "mainPackages": 6,
+    "sourceArchives": 2,
+    "receipts": 6,
+    "checksumsFiles": 2,
+    "uploadAssets": 16,
+    "perFamilyAssets": 8,
+    "actualManifestTotalBytes": 1040817735,
+    "mainBytes": 1033945826,
+    "all16StatSizesMatch": true,
+    "tenSmallFullSHARecheckedByProposalAssembler": true,
+    "sixMainSHAValuesTakenFromPinnedManifestNotRehashedHere": true,
+    "candidateManifestSha256": "16b8551d58f59c00885e9fbddee9d63b45da34d59676a77c551a02f860662486",
+    "deliveryManifestSha256": "2ee7cc0570923f39492be77d1abff8ab036585918ff7794e6cdd42bbdeb6e7ee",
+    "sourceReadinessSha256": "d713ce5abfeaeee83565fb68b6cd2a6f79d2ac984b142502231644c276bdf543",
+    "artifactsExistLocalNotPublished": true,
+    "checksumsEachListExactOtherSevenManifestEntries": true
+  },
+  "actions": [
+    {
+      "id": "A",
+      "recommendation": "REQUEST_AFTER_FINAL_MANIFEST_READY",
+      "description": "Two new zero-parent source roots/new branches/new tags and two new prereleases, 16 exact new attachments; no replacement or retagging of originals.",
+      "authorizedNow": false,
+      "sourcePush": "New branches with ordinary push only; never force existing clean heads.",
+      "payloads": "Exact create/publish payloads in candidateBatch.families",
+      "gates": [
+        "This v2 operative proposal SHA plus the pinned real16 manifest and all6 main SHA256 values",
+        "Zero-parent roots, clean committed source policy and canonical archives bound to package build identities",
+        "Actual independent unchanged-byte/mode/link delta and configured known-pointer/home scans",
+        "Scoped safety disposition with opaque/device/runtime/product limitations explicitly retained",
+        "Fresh refs/tag/release/asset/workflow checks; stop on collisions, drift, unexpected CI or cost",
+        "Explicit director approval for this exact new publication batch"
+      ],
+      "assetCountIfFullyAddedAndAllExistingPreserved": 60
+    },
+    {
+      "id": "B0",
+      "recommendation": "MINIMUM_EXISTING_RELEASE_DISPOSITION",
+      "description": "Append exact clean-candidate links and a scoped historical-reference notice to two existing Release bodies only after A is public and verified.",
+      "authorizedNow": false,
+      "releases": [
+        {
+          "family": "b6",
+          "releaseId": 477626135,
+          "expectedAssets": 14,
+          "referenceSnapshotFileSha256": "810802688ca4c59f73880c7214279f98911ac572b948c367b5cf1ba9c0e14a4d",
+          "referenceSnapshotIsNotFreshCurrentServerRead": true,
+          "beforeBodyUtf8Bytes": 3299,
+          "beforeBodySha256": "65c7ae5222cb0e9db7523cd014236ba9a627d2eaeb1e276db0257ec77e663f39",
+          "appendFile": "publication-plan-v2/existing-release-477626135.append.md",
+          "appendUtf8Bytes": 568,
+          "appendSha256": "e04c04cf7652121d201e7b0084706b7ce4bf499b7d65aca6410b84aa33c2f2fe",
+          "exactAppendText": "\n\n---\n\n## 隱私參照清理候選入口\n\n本頁保留的原始附件包含通往既往專案歷史的參照。這些原檔未被覆寫；需要本輪交付來源清理候選時，請使用下列全新版本：\n\n- [cleanup-b6-20261214-r2 / 152c72e1db01](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01)\n\n此入口僅於新頁面與 8 個附件公開、完整性核對後追加。清理候選的限定證據與裝置／產品驗收缺口請見新頁說明；舊 Git 物件及外部副本並未因此消失。\n",
+          "afterBodyUtf8Bytes": 3867,
+          "afterBodySha256": "7b4796e1111d32304ace3a9d96c11a89170e60d2c49eb02250cdd08526938443",
+          "originalBodyExactPrefix": true,
+          "assetIdentitySetSha256": "5b8c07e92ebd6d8a24efe312b7cf5e954cf0d84e89b64f3b2da6371762e7a66d",
+          "tagNameSha256": "85dd469a3efa32b06f500bf23de9cbb51e1ec035a9dc53165a3e7e57f6b1dd6d",
+          "targetCommitishSha256": "06d538f9ba3347432d798bd055d489743bc3de3fd777c4111e56beef3431a75c",
+          "flags": {
+            "draft": false,
+            "prerelease": true,
+            "immutable": false
+          },
+          "patchScope": "body only",
+          "patchPayloadSha256": "6df208003b92c44612e18e45cd3fe17e590ad7009cfa9be27c8b6973fcc1523b",
+          "freshGETBeforeWriteRequired": true,
+          "freshDriftAction": "STOP_DRIFT_REPLAN_NO_WRITE",
+          "appendOnlyAfterNewReleaseAndAllEightAssetsVerified": true,
+          "assetIdentityCanonicalSort": "ascending numeric asset id"
+        },
+        {
+          "family": "75eb",
+          "releaseId": 474699740,
+          "expectedAssets": 14,
+          "referenceSnapshotFileSha256": "1efffe8398b4fb1aa101d509b0cfa70d28f8b9daeb12bddd44cc329bb47385d2",
+          "referenceSnapshotIsNotFreshCurrentServerRead": true,
+          "beforeBodyUtf8Bytes": 3432,
+          "beforeBodySha256": "eedbccca17c32cfde0f48148d9549601a5bb1bc596090f848a31f587d42ab81c",
+          "appendFile": "publication-plan-v2/existing-release-474699740.append.md",
+          "appendUtf8Bytes": 572,
+          "appendSha256": "faa70e83da5fae3187583ab71fb7dd7554f2cfe4af875ef83326edd74bd36a1f",
+          "exactAppendText": "\n\n---\n\n## 隱私參照清理候選入口\n\n本頁保留的原始附件包含通往既往專案歷史的參照。這些原檔未被覆寫；需要本輪交付來源清理候選時，請使用下列全新版本：\n\n- [cleanup-75eb-20261214-r1 / 269fe7d25bd5](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5)\n\n此入口僅於新頁面與 8 個附件公開、完整性核對後追加。清理候選的限定證據與裝置／產品驗收缺口請見新頁說明；舊 Git 物件及外部副本並未因此消失。\n",
+          "afterBodyUtf8Bytes": 4004,
+          "afterBodySha256": "8431963508ef9291fa24fa598ea9d3de63811d04cf4b7709f28b8ae21d3ab9a7",
+          "originalBodyExactPrefix": true,
+          "assetIdentitySetSha256": "8d20c03e5da6dc663510fa239ac13214586967b4054ead21f060a1fe3268302c",
+          "tagNameSha256": "0ee823891fd05e3ecf922cd6a0b07a61d2a6272f1de886c1ed5e3dd95699ac15",
+          "targetCommitishSha256": "934ecdafa508fbc57523a55b0cd7783c481af711781a0ec60c12d3d443f6d0da",
+          "flags": {
+            "draft": false,
+            "prerelease": true,
+            "immutable": false
+          },
+          "patchScope": "body only",
+          "patchPayloadSha256": "bd3d2d10da793d2768d6a83ac0ea345129f6a97c7ca775a7b6ee93e71714c8f1",
+          "freshGETBeforeWriteRequired": true,
+          "freshDriftAction": "STOP_DRIFT_REPLAN_NO_WRITE",
+          "appendOnlyAfterNewReleaseAndAllEightAssetsVerified": true,
+          "assetIdentityCanonicalSort": "ascending numeric asset id"
+        }
+      ],
+      "preserveOriginalBody": true,
+      "preserveAllExistingAssetsAndTags": true,
+      "newURLs": "Exact planned URLs in candidateBatch.families; not currently asserted public",
+      "doesNotMakeOriginalPackageBytesClean": true
+    },
+    {
+      "id": "B1",
+      "recommendation": "NOT_INCLUDED_IN_MINIMUM_APPROVAL_REQUEST",
+      "description": "Any finite retirement of the six old main packages or actually affected source/sidecar assets requires a separate exact asset list and reasons.",
+      "authorizedNow": false,
+      "assetList": [],
+      "requires": [
+        "Exact releaseId/assetId/name/bytes/SHA256 and affected content reason",
+        "Replacement verified and historical/provenance/retention treatment specified",
+        "Explicit deletion or withdrawal authorization; never infer from budget/new upload/source cleanup"
+      ],
+      "notPermittedByAOrB0": true
+    },
+    {
+      "id": "C",
+      "recommendation": "BOUNDED_PRIVATE_SUPPORT_REQUEST_ONLY_WHEN_EXPLICITLY_APPROVED",
+      "description": "Ask GitHub to assess retained readonly PR ref, same-case merge metadata, known old objects/applicable cache and historical author-contact metadata after the prior rewrite.",
+      "authorizedNow": false,
+      "initialRequestOnly": true,
+      "privateSupplement": "Actual First Changed Commit(s), affected legacy PR metadata and exact known object mapping stay in the controlled ignored companion; provide only via the authorized private official channel.",
+      "rawPersonalValuesOrCommitContentsToSend": false,
+      "privateMappingInPublicPlan": false,
+      "historicallyAffectedPRsFromActualPriorRewriteMetadata": 4,
+      "currentConfirmedRetainedPRCasesLowerBound": 1,
+      "countsAreDifferentScopes": true,
+      "acceptedScope": "Send assessed request and obtain an explicit official operation/impact proposal; no automatic consent to remove all four historical PR diffs.",
+      "purgeOrHistoryWriteAuthorizedNow": false,
+      "additionalApprovalRequiredFor": [
+        "Concrete irreversible purge or PR-diff removal scope proposed by Support",
+        "Any new history rewrite or force-push",
+        "Any operation beyond the listed known ref/object/cache scope"
+      ],
+      "noForceCurrentCleanHeads": true,
+      "noSupportMessageSent": true
+    }
+  ],
+  "minimumSingleRequest": {
+    "ready": false,
+    "recommendedSelections": [
+      "A",
+      "B0",
+      "C_initial_private_request"
+    ],
+    "notRequested": [
+      "B1_asset_retirement",
+      "force_push_or_history_rewrite",
+      "repo_visibility_change",
+      "delete_existing_release_tag_asset",
+      "unspecified_Support_irreversible_operations"
+    ],
+    "asksOneConcreteBatchAfterPendingFieldsFilled": false,
+    "mayApproveSelectedItemsOnly": true,
+    "noApprovalInferredFromSilenceOrPriorBatch": true,
+    "authorizedLocalWorkMayContinue": true,
+    "missingBeforeReady": [
+      "Actual independent6 reader technical results and scoped disposition",
+      "Explicit director selection and exact-batch approval"
+    ],
+    "asksOneConcreteBatchWithExact16ArtifactsAfterReaderPass": true
+  },
+  "failureAndConcurrencyPolicy": {
+    "nonAtomic": true,
+    "sequence": [
+      "reader PASS and explicit scoped exact-batch approval",
+      "fresh44asset/body/tag/ref/workflow guards",
+      "ordinary push exact newroot to newbranch; serverGET commit+zero parents+source policy before newtag",
+      "create exact newtags and two owned drafts",
+      "upload16 and freshmemberGET name/bytes/SHA256 digest/state/release membership",
+      "publish prereleases and strict canonical tagURLs",
+      "anonymous10small fullSHA and6main HEAD+4KiBRange",
+      "B0 exact body-only append with freshguards if included",
+      "verify all44 oldassets and tags/main/PRstate preserve; expected total60"
+    ],
+    "partialFailure": "Keep owned drafts/tags/assets and exact journal; do not automatically delete or overwrite to hide partial success.",
+    "timeoutOrUnknown": "GET current state first; no blind retry/reupload.",
+    "bodyCAS": "NOT_VERIFIED; client GET/PATCH guards have residual race.",
+    "knownConcurrentWriter": "STOP_CONCURRENCY_BLOCKED",
+    "bodyRollback": "Only consider a separately scoped compensating write when current body is still exactly the owned after payload; rollback also has residual client race.",
+    "supportOutcome": "A ticket/acknowledgement is not proof of purge. Stop if official requested actions exceed approval.",
+    "ownedDraftAssetURL": "An untagged draft URL may be accepted only with exact owned assetId/release membership/name/size/server digest. After publication require the exact planned canonical tag URL."
+  },
+  "postflight": {
+    "localMainFullSha256": 6,
+    "serverAssetDigests": 16,
+    "anonymousSmallFullSha256": 10,
+    "anonymousMainHeadAnd4KiBRange": 6,
+    "notAnonymousWholeLargePackageVerification": true,
+    "verify": [
+      "New roots/tags/releases and exact asset sets",
+      "Exact B0 before/after/original-body retention",
+      "All existing44 asset identities/original tags, main and PR states preserved",
+      "After any separately authorized Support remediation: the fixed7 objects and2 known historical entrypoints"
+    ],
+    "cannotProve": "No private fork, external clone or all-cache copies exist.",
+    "anonymousSmallNames": [
+      "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-win32-x64-Setup.receipt.json",
+      "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Apple-arm64-candidate.receipt.json",
+      "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Intel-x64-candidate.receipt.json",
+      "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-SOURCE.zip",
+      "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-SHA256SUMS.txt",
+      "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-win32-x64-Setup.receipt.json",
+      "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Apple-arm64-candidate.receipt.json",
+      "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Intel-x64-candidate.receipt.json",
+      "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-SOURCE.zip",
+      "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-SHA256SUMS.txt"
+    ],
+    "anonymousMainNames": [
+      "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-win32-x64-Setup.exe",
+      "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Apple-arm64-candidate.zip",
+      "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Intel-x64-candidate.zip",
+      "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-win32-x64-Setup.exe",
+      "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Apple-arm64-candidate.zip",
+      "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Intel-x64-candidate.zip"
+    ]
+  },
+  "scopeLimits": [
+    "This v2 binds existing local artifacts and exact proposed payloads. No source/tag/Release/body/upload/Support operation was executed.",
+    "No network, large-main rehash, package production, credential probe, foreground or product/device execution was performed to assemble this proposal. Ten small files were SHA256-checked and all16 sizes checked.",
+    "New cleanup delivery is separate from the already completed historical sanitized rebuild16.",
+    "Opaque semantics, hardware/Gatekeeper/Webex and product quality acceptance remain separate."
+  ],
+  "supersedesPendingDraftForCandidateIdentitiesOnly": {
+    "mdSha256": "601180dfdd1347528fa43f94f2027e0f0d568f37f1127957d5c8a5547523a3b7",
+    "jsonSha256": "363275306cbab672044a32fe065bbaa9488242ebf9cbcf3437b97c80be54b799",
+    "oldFilesPreserved": true
+  },
+  "sourceBindings": [
+    {
+      "file": "cleanup-candidates-six-20261214-v1.json",
+      "bytes": 13095,
+      "sha256": "16b8551d58f59c00885e9fbddee9d63b45da34d59676a77c551a02f860662486"
+    },
+    {
+      "file": "cleanup-delivery-sixteen-20261214-v1.json",
+      "bytes": 6608,
+      "sha256": "2ee7cc0570923f39492be77d1abff8ab036585918ff7794e6cdd42bbdeb6e7ee"
+    },
+    {
+      "file": "cleanup-final-source-readiness-20261214.json",
+      "bytes": 7016,
+      "sha256": "d713ce5abfeaeee83565fb68b6cd2a6f79d2ac984b142502231644c276bdf543"
+    }
+  ],
+  "technicalExecutionGate": {
+    "independentSixPackageReader": "PENDING_AT_PLAN_FREEZE",
+    "requiredBeforeAnyCloudPublicationOrSourcePush": true,
+    "requireAllSixActualTechnicalPassAndScopedDisposition": true,
+    "notSatisfiedByProducerReceiptOrThisProposal": true,
+    "onAnyFailure": "STOP_KEEP_LOCAL_AND_CLOUD_UNCHANGED",
+    "finalReaderReceiptFile": null,
+    "finalReaderReceiptSha256": null,
+    "noResultInvented": true
+  },
+  "authorizationGate": {
+    "directorExactNewBatchApproval": "NOT_GRANTED",
+    "bindThisV2FinalShaAndAllSixMainSHA256AndExactAB0Scope": true,
+    "A": false,
+    "B0": false,
+    "C_initial_private_request": false,
+    "B1": false
+  },
+  "publicPayloads": {
+    "newReleaseBodiesExactInCreatePayloadAndUTF8Files": true,
+    "oldPageAppends": [
+      {
+        "family": "b6",
+        "releaseId": 477626135,
+        "expectedAssets": 14,
+        "referenceSnapshotFileSha256": "810802688ca4c59f73880c7214279f98911ac572b948c367b5cf1ba9c0e14a4d",
+        "referenceSnapshotIsNotFreshCurrentServerRead": true,
+        "beforeBodyUtf8Bytes": 3299,
+        "beforeBodySha256": "65c7ae5222cb0e9db7523cd014236ba9a627d2eaeb1e276db0257ec77e663f39",
+        "appendFile": "publication-plan-v2/existing-release-477626135.append.md",
+        "appendUtf8Bytes": 568,
+        "appendSha256": "e04c04cf7652121d201e7b0084706b7ce4bf499b7d65aca6410b84aa33c2f2fe",
+        "exactAppendText": "\n\n---\n\n## 隱私參照清理候選入口\n\n本頁保留的原始附件包含通往既往專案歷史的參照。這些原檔未被覆寫；需要本輪交付來源清理候選時，請使用下列全新版本：\n\n- [cleanup-b6-20261214-r2 / 152c72e1db01](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01)\n\n此入口僅於新頁面與 8 個附件公開、完整性核對後追加。清理候選的限定證據與裝置／產品驗收缺口請見新頁說明；舊 Git 物件及外部副本並未因此消失。\n",
+        "afterBodyUtf8Bytes": 3867,
+        "afterBodySha256": "7b4796e1111d32304ace3a9d96c11a89170e60d2c49eb02250cdd08526938443",
+        "originalBodyExactPrefix": true,
+        "assetIdentitySetSha256": "5b8c07e92ebd6d8a24efe312b7cf5e954cf0d84e89b64f3b2da6371762e7a66d",
+        "tagNameSha256": "85dd469a3efa32b06f500bf23de9cbb51e1ec035a9dc53165a3e7e57f6b1dd6d",
+        "targetCommitishSha256": "06d538f9ba3347432d798bd055d489743bc3de3fd777c4111e56beef3431a75c",
+        "flags": {
+          "draft": false,
+          "prerelease": true,
+          "immutable": false
+        },
+        "patchScope": "body only",
+        "patchPayloadSha256": "6df208003b92c44612e18e45cd3fe17e590ad7009cfa9be27c8b6973fcc1523b",
+        "freshGETBeforeWriteRequired": true,
+        "freshDriftAction": "STOP_DRIFT_REPLAN_NO_WRITE",
+        "appendOnlyAfterNewReleaseAndAllEightAssetsVerified": true,
+        "assetIdentityCanonicalSort": "ascending numeric asset id"
+      },
+      {
+        "family": "75eb",
+        "releaseId": 474699740,
+        "expectedAssets": 14,
+        "referenceSnapshotFileSha256": "1efffe8398b4fb1aa101d509b0cfa70d28f8b9daeb12bddd44cc329bb47385d2",
+        "referenceSnapshotIsNotFreshCurrentServerRead": true,
+        "beforeBodyUtf8Bytes": 3432,
+        "beforeBodySha256": "eedbccca17c32cfde0f48148d9549601a5bb1bc596090f848a31f587d42ab81c",
+        "appendFile": "publication-plan-v2/existing-release-474699740.append.md",
+        "appendUtf8Bytes": 572,
+        "appendSha256": "faa70e83da5fae3187583ab71fb7dd7554f2cfe4af875ef83326edd74bd36a1f",
+        "exactAppendText": "\n\n---\n\n## 隱私參照清理候選入口\n\n本頁保留的原始附件包含通往既往專案歷史的參照。這些原檔未被覆寫；需要本輪交付來源清理候選時，請使用下列全新版本：\n\n- [cleanup-75eb-20261214-r1 / 269fe7d25bd5](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5)\n\n此入口僅於新頁面與 8 個附件公開、完整性核對後追加。清理候選的限定證據與裝置／產品驗收缺口請見新頁說明；舊 Git 物件及外部副本並未因此消失。\n",
+        "afterBodyUtf8Bytes": 4004,
+        "afterBodySha256": "8431963508ef9291fa24fa598ea9d3de63811d04cf4b7709f28b8ae21d3ab9a7",
+        "originalBodyExactPrefix": true,
+        "assetIdentitySetSha256": "8d20c03e5da6dc663510fa239ac13214586967b4054ead21f060a1fe3268302c",
+        "tagNameSha256": "0ee823891fd05e3ecf922cd6a0b07a61d2a6272f1de886c1ed5e3dd95699ac15",
+        "targetCommitishSha256": "934ecdafa508fbc57523a55b0cd7783c481af711781a0ec60c12d3d443f6d0da",
+        "flags": {
+          "draft": false,
+          "prerelease": true,
+          "immutable": false
+        },
+        "patchScope": "body only",
+        "patchPayloadSha256": "bd3d2d10da793d2768d6a83ac0ea345129f6a97c7ca775a7b6ee93e71714c8f1",
+        "freshGETBeforeWriteRequired": true,
+        "freshDriftAction": "STOP_DRIFT_REPLAN_NO_WRITE",
+        "appendOnlyAfterNewReleaseAndAllEightAssetsVerified": true,
+        "assetIdentityCanonicalSort": "ascending numeric asset id"
+      }
+    ],
+    "privateOriginalAndAfterBodiesIncludedInPublic": false
+  },
+  "proposedActions": {
+    "A": {
+      "newSourceOrdinaryPushes": 2,
+      "newZeroParentTags": 2,
+      "newDraftsThenPublishedPrereleases": 2,
+      "newAttachments": 16,
+      "createPayloadsAreExact": true,
+      "sourceState": "LOCAL_ONLY_NOT_PUSHED_BY_THIS_TASK"
+    },
+    "B0": {
+      "releases": [
+        {
+          "family": "b6",
+          "releaseId": 477626135,
+          "expectedAssets": 14,
+          "referenceSnapshotFileSha256": "810802688ca4c59f73880c7214279f98911ac572b948c367b5cf1ba9c0e14a4d",
+          "referenceSnapshotIsNotFreshCurrentServerRead": true,
+          "beforeBodyUtf8Bytes": 3299,
+          "beforeBodySha256": "65c7ae5222cb0e9db7523cd014236ba9a627d2eaeb1e276db0257ec77e663f39",
+          "appendFile": "publication-plan-v2/existing-release-477626135.append.md",
+          "appendUtf8Bytes": 568,
+          "appendSha256": "e04c04cf7652121d201e7b0084706b7ce4bf499b7d65aca6410b84aa33c2f2fe",
+          "exactAppendText": "\n\n---\n\n## 隱私參照清理候選入口\n\n本頁保留的原始附件包含通往既往專案歷史的參照。這些原檔未被覆寫；需要本輪交付來源清理候選時，請使用下列全新版本：\n\n- [cleanup-b6-20261214-r2 / 152c72e1db01](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01)\n\n此入口僅於新頁面與 8 個附件公開、完整性核對後追加。清理候選的限定證據與裝置／產品驗收缺口請見新頁說明；舊 Git 物件及外部副本並未因此消失。\n",
+          "afterBodyUtf8Bytes": 3867,
+          "afterBodySha256": "7b4796e1111d32304ace3a9d96c11a89170e60d2c49eb02250cdd08526938443",
+          "originalBodyExactPrefix": true,
+          "assetIdentitySetSha256": "5b8c07e92ebd6d8a24efe312b7cf5e954cf0d84e89b64f3b2da6371762e7a66d",
+          "tagNameSha256": "85dd469a3efa32b06f500bf23de9cbb51e1ec035a9dc53165a3e7e57f6b1dd6d",
+          "targetCommitishSha256": "06d538f9ba3347432d798bd055d489743bc3de3fd777c4111e56beef3431a75c",
+          "flags": {
+            "draft": false,
+            "prerelease": true,
+            "immutable": false
+          },
+          "patchScope": "body only",
+          "patchPayloadSha256": "6df208003b92c44612e18e45cd3fe17e590ad7009cfa9be27c8b6973fcc1523b",
+          "freshGETBeforeWriteRequired": true,
+          "freshDriftAction": "STOP_DRIFT_REPLAN_NO_WRITE",
+          "appendOnlyAfterNewReleaseAndAllEightAssetsVerified": true,
+          "assetIdentityCanonicalSort": "ascending numeric asset id"
+        },
+        {
+          "family": "75eb",
+          "releaseId": 474699740,
+          "expectedAssets": 14,
+          "referenceSnapshotFileSha256": "1efffe8398b4fb1aa101d509b0cfa70d28f8b9daeb12bddd44cc329bb47385d2",
+          "referenceSnapshotIsNotFreshCurrentServerRead": true,
+          "beforeBodyUtf8Bytes": 3432,
+          "beforeBodySha256": "eedbccca17c32cfde0f48148d9549601a5bb1bc596090f848a31f587d42ab81c",
+          "appendFile": "publication-plan-v2/existing-release-474699740.append.md",
+          "appendUtf8Bytes": 572,
+          "appendSha256": "faa70e83da5fae3187583ab71fb7dd7554f2cfe4af875ef83326edd74bd36a1f",
+          "exactAppendText": "\n\n---\n\n## 隱私參照清理候選入口\n\n本頁保留的原始附件包含通往既往專案歷史的參照。這些原檔未被覆寫；需要本輪交付來源清理候選時，請使用下列全新版本：\n\n- [cleanup-75eb-20261214-r1 / 269fe7d25bd5](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5)\n\n此入口僅於新頁面與 8 個附件公開、完整性核對後追加。清理候選的限定證據與裝置／產品驗收缺口請見新頁說明；舊 Git 物件及外部副本並未因此消失。\n",
+          "afterBodyUtf8Bytes": 4004,
+          "afterBodySha256": "8431963508ef9291fa24fa598ea9d3de63811d04cf4b7709f28b8ae21d3ab9a7",
+          "originalBodyExactPrefix": true,
+          "assetIdentitySetSha256": "8d20c03e5da6dc663510fa239ac13214586967b4054ead21f060a1fe3268302c",
+          "tagNameSha256": "0ee823891fd05e3ecf922cd6a0b07a61d2a6272f1de886c1ed5e3dd95699ac15",
+          "targetCommitishSha256": "934ecdafa508fbc57523a55b0cd7783c481af711781a0ec60c12d3d443f6d0da",
+          "flags": {
+            "draft": false,
+            "prerelease": true,
+            "immutable": false
+          },
+          "patchScope": "body only",
+          "patchPayloadSha256": "bd3d2d10da793d2768d6a83ac0ea345129f6a97c7ca775a7b6ee93e71714c8f1",
+          "freshGETBeforeWriteRequired": true,
+          "freshDriftAction": "STOP_DRIFT_REPLAN_NO_WRITE",
+          "appendOnlyAfterNewReleaseAndAllEightAssetsVerified": true,
+          "assetIdentityCanonicalSort": "ascending numeric asset id"
+        }
+      ],
+      "noAssetOrTagMutation": true
+    },
+    "B1": {
+      "included": false,
+      "noAssetRetirementApproved": true
+    },
+    "C": {
+      "initialPrivateSupportRequestOnly": true,
+      "draftSource": "public-git-history/github-support-request-masked-draft.md",
+      "exactLocatorSupplementPublic": false,
+      "eligibility": "UNKNOWN",
+      "purgeHistoryWriteOrDiffRemovalPermission": "NOT_GRANTED; official concrete scope must be reviewed"
+    }
+  }
+}

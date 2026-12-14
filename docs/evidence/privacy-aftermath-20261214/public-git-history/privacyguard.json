@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_FIXED_KNOWN_VALUE_AND_FORM_GUARD",
+  "filesScanned": 11,
+  "privateNeedles": 242,
+  "issues": [],
+  "rawNeedlesOrShortHomeMatchHashesEmitted": false,
+  "classes": [
+    "known historical source/blob/commit locators and selected short identifiers",
+    "raw fixed QA paths and historical profile-prefix representations",
+    "known personal contact and original prefix-match hashes",
+    "current returned ref names and target identifiers to avoid new retrieval breadcrumbs",
+    "generic home-path/email and selected credential forms"
+  ],
+  "limits": [
+    "A targeted publication guard, not proof of absence of all PII, all secrets, or all reconstructable external links.",
+    "Private source/value mappings remain ignored outside this public whitelist."
+  ]
+}

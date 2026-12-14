@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "kind": "ACTUAL_LOCAL_CLEANUP_READER_EXECUTION_RECEIPT",
+  "startedUtc": "2026-12-14T02:15:03.119691+00:00",
+  "finishedUtc": "2026-12-14T02:16:15.358150+00:00",
+  "seconds": 72.25,
+  "family": "b6",
+  "target": "win32-x64",
+  "verifier": {
+    "file": "verify_cleanup_candidate_readonly_v2.py",
+    "bytes": 28779,
+    "sha256": "0b73ad02131b1712b262b5c5897690cab755ebe76e24493bcff33ee1d4d6527d"
+  },
+  "launcher": {
+    "fileAlias": "LOCAL_PRIVATE_EXECUTION_LAUNCHER",
+    "sha256": "6043c5430200ceb286489ecf0bc6bd4934289ec0714cd18df733ab570b911d3c"
+  },
+  "runtime": {
+    "pythonVersion": "3.10.11",
+    "implementation": "cpython",
+    "stdlibOnlyCollector": true
+  },
+  "expectedManifest": {
+    "file": "cleanup-candidates-six-20261214-v1.json",
+    "bytes": 13095,
+    "sha256": "16b8551d58f59c00885e9fbddee9d63b45da34d59676a77c551a02f860662486"
+  },
+  "privateInputSha256": "bc78650813ce63d90a24dc19be30bf2d98a797d4d202a07687c9642a1e55931a",
+  "reproducibleCommandWithPrivateLocationsAliased": [
+    "python",
+    "-B",
+    "<VERIFIER>",
+    "--manifest",
+    "cleanup-candidates-six-20261214-v1.json",
+    "--manifest-sha256",
+    "16b8551d58f59c00885e9fbddee9d63b45da34d59676a77c551a02f860662486",
+    "--family",
+    "b6",
+    "--target",
+    "win32-x64",
+    "--artifact-root",
+    "<ARTIFACT_ROOT>",
+    "--git-root",
+    "<NEW_SOURCE_ROOT_B6>",
+    "--dependency-root",
+    "<PROJECT_NODE_MODULES>",
+    "--baseline",
+    "original-six-outer-baseline-20261214.json",
+    "--old-source-evidence",
+    "<PINNED_OLD_SOURCE_MEMBER_EVIDENCE>",
+    "--original-candidate",
+    "<ORIGINAL_B6_WIN32-X64>",
+    "--reader-source",
+    "<SHA_PINNED_READER_103>",
+    "--delta-reader-source",
+    "<SHA_PINNED_DELTA_READER>",
+    "--private-input",
+    "<PRIVATE_22_GROUPS>",
+    "--private-input-sha256",
+    "bc78650813ce63d90a24dc19be30bf2d98a797d4d202a07687c9642a1e55931a",
+    "--output",
+    "cleanup-b6-win32-x64-final-v2.json",
+    "--compiler-file",
+    "<ORIGINAL_COMPILER_BINARY>",
+    "--prefilter-source",
+    "<SHA_PINNED_NOHIT_PREFILTER>"
+  ],
+  "actualVerifierExitCode": 3,
+  "stdout": {
+    "bytes": 238,
+    "sha256": "f415518b6b1f8d0defd759a3050508cc0eba76d41490f0fbfa3ebc87ee44f54e",
+    "publication": "LOCAL_ONLY_RAW_LOG_NOT_PUBLISHED"
+  },
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "publication": "LOCAL_ONLY_RAW_LOG_NOT_PUBLISHED"
+  },
+  "report": {
+    "file": "cleanup-b6-win32-x64-final-v2.json",
+    "bytes": 606348,
+    "sha256": "c555052cb4118ccd35ec07f891bc6ddb2ff6ed9935661c5470985b4879d8b46e"
+  },
+  "boundaries": {
+    "targetProductExecuted": false,
+    "network": false,
+    "packageModified": false,
+    "foreground": false
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "kind": "READ_ONLY_CLEANUP_PRODUCER_PEER_REVIEW",
+  "status": "PASS_WITH_SCOPE_LOCAL_CANDIDATE_PRODUCTION_NOT_PUBLICATION_GO",
+  "producer": {
+    "file": "produce_cleanup_candidate.py",
+    "bytes": 16813,
+    "sha256": "c8208b6fd9effa52723249b332a18044042a3fdc5b11ca6b9592744cf4bb53f1"
+  },
+  "priorConditionalReview": {
+    "file": "cleanup-producer-peer-review-20261214-v1.json",
+    "bytes": 4153,
+    "sha256": "b26fc266c5f5812a7ac07fa98cc188386cb43d3a3ab9166891667781ca37e434",
+    "preservedUnchanged": true
+  },
+  "reviewMethod": "Complete latest source read and static comparison with prior reviewed producer; no producer/compiler/fixture execution or new network.",
+  "closure": [
+    {
+      "id": "COMPILED_STUB_SOURCE_NOT_REBOUND_AT_COMPILATION",
+      "status": "CLOSED_STATIC",
+      "evidence": "Before and after compilation, source_guard requires pinned helper canonical Git source ZIP equality, exact committed/disk C# set, builder plus all C# byte equality to the archived files, containment and file symlink/reparse checks. Stub output size/SHA256 is checked; builder SHA and before/after binding are recorded."
+    }
+  ],
+  "additionalReviewedChanges": [
+    {
+      "item": "SOURCE-CLEANUP-PROVENANCE.json is adjacent to SOURCE-CODE.zip on both platform layouts",
+      "result": "PASS_STATIC"
+    },
+    {
+      "item": "BOOTSTRAP-PACKAGE-INPUTS replaces prior wrappers with new buildIdentity and sourceCleanup=validated new-root context",
+      "result": "PASS_STATIC; actual prior-token absence remains a candidate scan gate"
+    },
+    {
+      "item": "Original app/package.json is baseline-SHA checked and function fields compared, then kept as unchanged original raw bytes",
+      "result": "PASS_STATIC"
+    },
+    {
+      "item": "Source revision notice remains the exact defined three lines",
+      "result": "PASS_STATIC"
+    },
+    {
+      "item": "Prior full entry SHA, mode/link checks, exclusive output creation, 200000000-byte guards and no source/input deletion remain",
+      "result": "PASS_STATIC"
+    }
+  ],
+  "blocking": [],
+  "remainingScopeGates": [
+    {
+      "item": "Actual produced artifacts and independent byte/mode/link delta",
+      "state": "PENDING; not established by static review"
+    },
+    {
+      "item": "All known prior-source/blob/home pointers in complete source/new metadata/sidecars",
+      "state": "PENDING_ACTUAL_CANDIDATE_SCAN"
+    },
+    {
+      "item": "Independent verifier contract and source-helper fixtures",
+      "state": "Separate root/reader evidence; not rerun or independently claimed here"
+    },
+    {
+      "item": "Opaque binary semantics, product acceptance and publication authorization",
+      "state": "UNKNOWN_OR_SEPARATE; this receipt grants none"
+    }
+  ],
+  "operations": {
+    "producerExecuted": false,
+    "compilerExecuted": false,
+    "fixturesExecuted": false,
+    "newNetwork": false,
+    "cloudMutation": false,
+    "gitMutation": false,
+    "publicGitPacketModified": false
+  },
+  "residualLimit": "Before/after checks are client-side stability guards under the reviewed local workflow; not a claim of adversarial atomic filesystem execution or universal security/privacy clearance."
+}

@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "kind": "LOCAL_ONLY_SANITIZED_CLEANUP_DELIVERY_VERIFIED_WITH_LIMITS",
+  "publicationStatus": "NOT_PUBLISHED_AUTHORIZATION_REQUIRED",
+  "candidateManifest": {
+    "file": "cleanup-candidates-six-20261214-v1.json",
+    "bytes": 13095,
+    "sha256": "16b8551d58f59c00885e9fbddee9d63b45da34d59676a77c551a02f860662486"
+  },
+  "assets": [
+    {
+      "family": "b6",
+      "file": "candidates/b6/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-win32-x64-Setup.exe",
+      "bytes": 197570755,
+      "sha256": "30b85b3f4263d0f464e0018630b547bd77f5678405a5665d436856011c67dd2f",
+      "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-win32-x64-Setup.exe"
+    },
+    {
+      "family": "b6",
+      "file": "candidates/b6/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-win32-x64-Setup.receipt.json",
+      "bytes": 97827,
+      "sha256": "de727bf6a2eb0a3c6066dd31e5118404859e508cef003dbc8cf0b4023e1d5d19",
+      "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-win32-x64-Setup.receipt.json"
+    },
+    {
+      "family": "b6",
+      "file": "candidates/b6/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Apple-arm64-candidate.zip",
+      "bytes": 157607555,
+      "sha256": "ac93e5144359dc4790d1e97d355dcb583b5fa62d98b9d64665683cbeddcfdfaf",
+      "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Apple-arm64-candidate.zip"
+    },
+    {
+      "family": "b6",
+      "file": "candidates/b6/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Apple-arm64-candidate.receipt.json",
+      "bytes": 130920,
+      "sha256": "8288924e77cfaeb32d88d07d83e63d38307198c4039bb32fa170c62f4bbe493f",
+      "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Apple-arm64-candidate.receipt.json"
+    },
+    {
+      "family": "b6",
+      "file": "candidates/b6/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Intel-x64-candidate.zip",
+      "bytes": 161909109,
+      "sha256": "fb4cc7387cf7f509ea8eae9105c75871526dc488cf07d107359a565c41853f4e",
+      "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Intel-x64-candidate.zip"
+    },
+    {
+      "family": "b6",
+      "file": "candidates/b6/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Intel-x64-candidate.receipt.json",
+      "bytes": 130114,
+      "sha256": "b61039fbb616c5092a85f7061cf3fe2aef5f22c14799f332510c3794afe8932d",
+      "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Intel-x64-candidate.receipt.json"
+    },
+    {
+      "family": "b6",
+      "file": "candidates/b6/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-SOURCE.zip",
+      "bytes": 3106222,
+      "sha256": "47d873849acfb9eb2b1fdac2bcf0b4069a5d3e44f2f711e2376088263d888708",
+      "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-SOURCE.zip"
+    },
+    {
+      "family": "b6",
+      "file": "candidates/b6/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-SHA256SUMS.txt",
+      "bytes": 1119,
+      "sha256": "ee1973d0ad97635504d0822e786ffc38e61779f9c45aac499719bf5e1e44679c",
+      "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-SHA256SUMS.txt"
+    },
+    {
+      "family": "75eb",
+      "file": "candidates/75eb/belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-win32-x64-Setup.exe",
+      "bytes": 197494113,
+      "sha256": "60336e6375fc02eae0ac5a01b0aad8b939f9f96abf7967fd25e176cbf65aa22e",
+      "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-win32-x64-Setup.exe"
+    },
+    {
+      "family": "75eb",
+      "file": "candidates/75eb/belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-win32-x64-Setup.receipt.json",
+      "bytes": 97840,
+      "sha256": "60d2104e1320d6208071ead34100cf68204cf6ece922232ace95416d5ad778cb",
+      "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-win32-x64-Setup.receipt.json"
+    },
+    {
+      "family": "75eb",
+      "file": "candidates/75eb/belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Apple-arm64-candidate.zip",
+      "bytes": 157531369,
+      "sha256": "043e52aae1190183602e36ea9ef7c0f55f6aeeac213e561d01621674ae93c471",
+      "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Apple-arm64-candidate.zip"
+    },
+    {
+      "family": "75eb",
+      "file": "candidates/75eb/belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Apple-arm64-candidate.receipt.json",
+      "bytes": 131344,
+      "sha256": "342df9783bc34e3162980e5cc69f5e903af13c5b634c48277c81490c5ca40d67",
+      "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Apple-arm64-candidate.receipt.json"
+    },
+    {
+      "family": "75eb",
+      "file": "candidates/75eb/belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Intel-x64-candidate.zip",
+      "bytes": 161832925,
+      "sha256": "fdc395aee1660a1e50caaca43094214ef22fe18de3c3b7aa451b332a84b9d6dd",
+      "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Intel-x64-candidate.zip"
+    },
+    {
+      "family": "75eb",
+      "file": "candidates/75eb/belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Intel-x64-candidate.receipt.json",
+      "bytes": 130534,
+      "sha256": "e6fdcd474e190788ac7916e9b5daeb8ba0083c7a828764eae68f335bc2c69f34",
+      "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-macOS-Intel-x64-candidate.receipt.json"
+    },
+    {
+      "family": "75eb",
+      "file": "candidates/75eb/belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-SOURCE.zip",
+      "bytes": 3044856,
+      "sha256": "db21309a347e2a288821bea5903a85d9ad8ce385a0146b5140833f15c37045f2",
+      "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-SOURCE.zip"
+    },
+    {
+      "family": "75eb",
+      "file": "candidates/75eb/belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-SHA256SUMS.txt",
+      "bytes": 1133,
+      "sha256": "4c4829e07d2ad9edda87eaae68a6f02255f68fc285598eaaf9ac36e660e457c0",
+      "name": "belka-avatar-cam-0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5-SHA256SUMS.txt"
+    }
+  ],
+  "totalBytes": 1040817735,
+  "mainBytes": 1033945826,
+  "mainHashVerification": "SIX_ACTUAL_INDEPENDENT_READER_FULL_BYTES_SHA_PASS",
+  "preservedExistingPublicAssets": 44,
+  "privateLogsOrOriginalPackagesIncluded": false,
+  "localIntermediatesExcluded": true,
+  "priorManifest": {
+    "file": "cleanup-delivery-sixteen-20261214-v1.json",
+    "bytes": 6608,
+    "sha256": "2ee7cc0570923f39492be77d1abff8ab036585918ff7794e6cdd42bbdeb6e7ee"
+  },
+  "independentVerification": {
+    "file": "cleanup-six-independent-safe-aggregate-20261214-v1.json",
+    "bytes": 22075,
+    "sha256": "2d79c634e79a6bf6fa99b6ab5143ab456a7f2818702ea51543b4aabef1373e6e"
+  },
+  "opaqueSemantics": "UNKNOWN"
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_CLEANUP_READER_SOURCE_PEER_REVIEW",
+  "reviewedSource": {
+    "file": "verify_cleanup_candidate_readonly.py",
+    "bytes": 28574,
+    "sha256": "31fe09695e11b9a99da9832b52d2b1c2ba3e0971593698396e09e1ec841bf58c"
+  },
+  "verdict": "PASS_WITH_SCOPE_NO_NEW_BLOCKING",
+  "actualScope": "Source and contract review only; frozen dependency definitions were read where needed. Reviewer did not import or execute this reader, its fixtures, producer, compiler, application or candidates.",
+  "closuresRead": [
+    "Generic review covers all raw-changed source content, without exemption for familiar paths.",
+    "Baseline-bounded original small metadata binding and exact allowed semantic delta.",
+    "Fresh candidate full SHA, exact SFX regions, outer raw CRC/SHA/mode/createSystem and sidecar declaration set.",
+    "Canonical source archive/raw Git/policy/mode and three original packaging raw byte pins.",
+    "Standalone SOURCE equals embedded SOURCE, with source-only new root and exact marker/provenance/context fields.",
+    "Original five-field app package raw bytes preserved; retained source full-builder entry point differs and does not promise whole artifact bit reproducibility.",
+    "Stub source/compiler/identity binding retains opaque semantics UNKNOWN.",
+    "Known locator output redaction, basename-only diagnostics and scoped failure codes."
+  ],
+  "newCandidateResultsClaimed": false,
+  "fixtureExecutionClaimed": false,
+  "formalPrivacyOrLegalAcceptance": false,
+  "deviceAcceptanceClaimed": false,
+  "wordingNote": "compiledCodeRebuilt:false refers to retained application compiled members; Windows stub recompilation is declared separately."
+}

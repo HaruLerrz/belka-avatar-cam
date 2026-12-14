@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "kind": "OLD_ASSET_LAYOUT_CORRECTION_AND_TWO_RECEIPT_ROUTE_SUPPLEMENT",
+  "recordedUtc": "2026-12-14T02:20:31.208723+00:00",
+  "scopeCorrection": {
+    "old20SmallMeaning": "20 actual non-EXE/non-ZIP metadata assets, not compressed standalone SOURCE payloads.",
+    "layout": [
+      {
+        "family": "b6",
+        "totalAssets": 14,
+        "mainPackages": 3,
+        "sharedLightAssets": 1,
+        "smallMetadataAssets": 10,
+        "standaloneSourceZipAssets": 0
+      },
+      {
+        "family": "75eb",
+        "totalAssets": 14,
+        "mainPackages": 3,
+        "sharedLightAssets": 1,
+        "smallMetadataAssets": 10,
+        "standaloneSourceZipAssets": 0
+      }
+    ],
+    "privatePathMapContainsNoZipPath": true,
+    "noStandaloneSourceZipToOpenOrRebuild": true,
+    "embeddedSourceAlreadyCoveredInSixMains": "Reused existing actual complete source-member inventories, byte-bound Git comparisons and targeted source reads; no new main or embedded source reads here.",
+    "noNewClaimFromCompressedPhysicalZero": "A compressed-container raw zero is not a logical-content zero. No such inference is made."
+  },
+  "receiptRows": [
+    {
+      "alias": "SMALL_ASSET_11",
+      "assetId": 853780841,
+      "family": "75eb",
+      "target": "darwin-arm64",
+      "role": "MAC_RECEIPT",
+      "bytes": 261348,
+      "sha256": "c38427688b12f4e9922d0a493c71f6779837cb34bfdee821f7913658dbc33659",
+      "nameSha256": "96a861b568c70daff1da972c514c47aaec3b0fcbd97326aaab11585934a81075",
+      "freshLocalActualRead": true,
+      "matchesPinnedCloudInventoryBytesAndDigest": true,
+      "metadataRoutes": [
+        {
+          "jsonValuePath": "$.builtDesktopRepack.original.file",
+          "valueBytes": 82,
+          "valueSha256": "3abacedcfb17d48f4c45b462ebc9c636bc7647b73b7dabb8dc600bf8a86016d4",
+          "containsExactHistoricalFingerprint12": true,
+          "containsWholeFingerprint64": false,
+          "looksLikePackageFilename": true,
+          "hasExplicitReleaseOrSourceURL": false
+        },
+        {
+          "jsonValuePath": "$.builtDesktopRepack.original.receiptFile",
+          "valueBytes": 91,
+          "valueSha256": "fc57a2e3eb2a1c3c5395d314c902d72f933e92f38c6a3b03a0d39983c369950d",
+          "containsExactHistoricalFingerprint12": true,
+          "containsWholeFingerprint64": false,
+          "looksLikePackageFilename": false,
+          "hasExplicitReleaseOrSourceURL": false
+        }
+      ],
+      "physicalFullSeedOccurrences": 0,
+      "physicalFullSevenBlobOccurrences": 0,
+      "physicalKnownOriginalHomeOccurrences": 0,
+      "decodedFullSeedOccurrences": 0,
+      "decodedFullSevenBlobOccurrences": 0,
+      "decodedKnownOriginalHomeOccurrences": 0,
+      "classification": "INDIRECT_HISTORICAL_PACKAGE_BUILD_REFERENCE_ONLY_NOT_PRIVATE_VALUE",
+      "riskLimit": "Exact old fingerprint/package recovery metadata helps identify historical deliveries; this receipt alone is not proof it directly retrieves personal paths, contains a usable secret, or embeds an image.",
+      "physicalKnownHistoricalContactOccurrences": 0,
+      "decodedKnownHistoricalContactOccurrences": 0
+    },
+    {
+      "alias": "SMALL_ASSET_12",
+      "assetId": 853780912,
+      "family": "75eb",
+      "target": "darwin-x64",
+      "role": "MAC_RECEIPT",
+      "bytes": 260530,
+      "sha256": "8d5d15766cb677167834f3aa9488f73a64505696e9c61ed7cdf78b0e617cadc6",
+      "nameSha256": "48436b4a82da2fe9dafa506e334f49a0a238516efa6ffe3bbe8960f1c2fb38c8",
+      "freshLocalActualRead": true,
+      "matchesPinnedCloudInventoryBytesAndDigest": true,
+      "metadataRoutes": [
+        {
+          "jsonValuePath": "$.builtDesktopRepack.original.file",
+          "valueBytes": 80,
+          "valueSha256": "f7a25d3f4bfebcafe64b5e3f1d804337e04c4f02cf8869c890c681563623661d",
+          "containsExactHistoricalFingerprint12": true,
+          "containsWholeFingerprint64": false,
+          "looksLikePackageFilename": true,
+          "hasExplicitReleaseOrSourceURL": false
+        },
+        {
+          "jsonValuePath": "$.builtDesktopRepack.original.receiptFile",
+          "valueBytes": 89,
+          "valueSha256": "53a7b779b9257c509e3aab4e40aedaea76edfdb0ee581f3991d88cd07e50df48",
+          "containsExactHistoricalFingerprint12": true,
+          "containsWholeFingerprint64": false,
+          "looksLikePackageFilename": false,
+          "hasExplicitReleaseOrSourceURL": false
+        }
+      ],
+      "physicalFullSeedOccurrences": 0,
+      "physicalFullSevenBlobOccurrences": 0,
+      "physicalKnownOriginalHomeOccurrences": 0,
+      "decodedFullSeedOccurrences": 0,
+      "decodedFullSevenBlobOccurrences": 0,
+      "decodedKnownOriginalHomeOccurrences": 0,
+      "classification": "INDIRECT_HISTORICAL_PACKAGE_BUILD_REFERENCE_ONLY_NOT_PRIVATE_VALUE",
+      "riskLimit": "Exact old fingerprint/package recovery metadata helps identify historical deliveries; this receipt alone is not proof it directly retrieves personal paths, contains a usable secret, or embeds an image.",
+      "physicalKnownHistoricalContactOccurrences": 0,
+      "decodedKnownHistoricalContactOccurrences": 0
+    }
+  ],
+  "sourceEvidenceBindings": [
+    {
+      "file": "old-small-assets-paths.private.json",
+      "sha256": "b8e864be1faa595cb9ea6f48fee6fa9ee2300adf437f782ea104e6569fa81b6c"
+    },
+    {
+      "file": "old-28-small-assets-and-light-20261214-v1.json",
+      "sha256": "fd7bed549fe9c699f5a34cc5bc564847747228e31654da08241c8922c10f3a7e"
+    },
+    {
+      "file": "original-six-targeted-content-20261214-v1.json",
+      "sha256": "072ac46de6d8c0ebbc207e6da02daeb9a71c34298ac12cd7d1579db9295d534f"
+    },
+    {
+      "file": "current-cloud-assets-20261214.json",
+      "sha256": "1ca90c08cb60f80e1b13989501804af1c5a48fcce8eaa2c08530908d0fad30ef"
+    }
+  ],
+  "operations": {
+    "smallActualFilesRead": 2,
+    "smallActualBytesRead": 521878,
+    "mainPackagesRead": 0,
+    "lightRead": false,
+    "standaloneSourceZipRead": 0,
+    "network": false,
+    "cloudMutation": false
+  },
+  "limits": [
+    "Pinned inventory readback is not a fresh current server GET. Future retirement needs fresh exact guards.",
+    "The specified fullseed/7blob/original-home/known-contact exact values were not found in either raw or decoded JSON. This is not proof of absence of every possible identifying value. The observed finding is an indirect historical build/package reference.",
+    "Existing six mains remain the separately evidenced embedded-source route; no new six-main scan or product verdict."
+  ]
+}

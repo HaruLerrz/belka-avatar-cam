@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "SMALL_CLEANUP_READER_CONTRACT_FIXTURES",
+  "recordedUtc": "2026-12-14T01:56:16.413957+00:00",
+  "testCount": 13,
+  "actualExitCode": 0,
+  "verifier": {
+    "file": "verify_cleanup_candidate_readonly.py",
+    "bytes": 28574,
+    "sha256": "31fe09695e11b9a99da9832b52d2b1c2ba3e0971593698396e09e1ec841bf58c"
+  },
+  "fixtureSource": {
+    "file": "test_cleanup_candidate_reader.py",
+    "bytes": 3708,
+    "sha256": "61c4578457d07961704da11cbc2789a987d9ab8e5cad6b00f70524f736a05d9c"
+  },
+  "rawLocalLog": {
+    "fileAlias": "LOCAL_ONLY_CONTRACT_FIXTURE_LOG",
+    "bytes": 909,
+    "sha256": "170b2212029b075240f0c222ee478050e122ff9714100cbb5121f5f1019935d3",
+    "published": false
+  },
+  "scope": "Synthetic inventory/identity/allowlist/notice contracts only; no products, originals, candidate packages, source helper, network or foreground executed"
+}

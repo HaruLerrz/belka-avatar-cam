@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "kind": "FINAL_LOCAL_CLEANUP_SOURCE_READINESS_WITH_LIMITS",
+  "readyPrivateInputSha256": "bf758055e792ec8d55ba7ee7e780afcf77e26d114cdd64d7eae29af15d744ef8",
+  "knownLocatorPrivateInputSha256": "bc78650813ce63d90a24dc19be30bf2d98a797d4d202a07687c9642a1e55931a",
+  "rows": [
+    {
+      "family": "b6",
+      "label": "cleanup-b6-20261214-r2",
+      "sourceRevision": "f54437f566aef8eda675cba6cb49705367627573",
+      "buildIdentity": {
+        "schemaVersion": 1,
+        "version": "0.1.0-dev.6",
+        "buildHash": "152c72e1db01",
+        "sourceFingerprint": "152c72e1db01e1676ccfe2f580d306778331f7fde369cbdbd45b99002499322d",
+        "sourceRevision": "f54437f566aef8eda675cba6cb49705367627573",
+        "productionFiles": 135
+      },
+      "sourcePolicySha256": "16a15158898c1ba9a3ab15c9ad937f3500aeb731380c6aa20c6f64e82d53c375",
+      "sourceZip": {
+        "bytes": 3106222,
+        "sha256": "47d873849acfb9eb2b1fdac2bcf0b4069a5d3e44f2f711e2376088263d888708"
+      },
+      "rootParentCount": 0,
+      "cleanCommittedSourceRoot": true,
+      "publicAuthorMetadataConfirmed": true,
+      "sourceFileCount": 414,
+      "sourceBytesActuallyRead": 10763813,
+      "functionalSourceFilesWithExactOriginalGitRawBytesAndModes": 225,
+      "functionalSourceFilesChanged": 0,
+      "originalPackageLockPreserved": true,
+      "rawPins": [
+        {
+          "relativePath": "tools/motion-runtime-artifacts.json",
+          "bytes": 11550,
+          "sha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "originalPackagingEqualsWorkingGitAndSourceZip": true,
+          "gitLfToOriginalPackagingCrlfRepresentationCorrection": true
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/installer.py",
+          "bytes": 20825,
+          "sha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "originalPackagingEqualsWorkingGitAndSourceZip": true,
+          "gitLfToOriginalPackagingCrlfRepresentationCorrection": true
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+          "bytes": 2553227,
+          "sha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "originalPackagingEqualsWorkingGitAndSourceZip": true,
+          "gitLfToOriginalPackagingCrlfRepresentationCorrection": true
+        }
+      ],
+      "knownLocatorGuard": {
+        "configuredGroups": 22,
+        "matches": 0,
+        "currentPathInputs": 4,
+        "encodings": [
+          "UTF8",
+          "UTF16LE",
+          "UTF16BE"
+        ],
+        "slashAndJsonBackslashForms": true
+      },
+      "privacySourceFix": {
+        "confirmedHistoricalRoutesRemoved": 2,
+        "paths": [
+          "tools/licenses/Undici-MIT.provenance.json",
+          "tools/startup-benchmark/README.md"
+        ],
+        "mitNoticeTextChanged": false
+      }
+    },
+    {
+      "family": "75eb",
+      "label": "cleanup-75eb-20261214-r1",
+      "sourceRevision": "89375a25a2b9f35ddda6477058df3ac6cfcb354d",
+      "buildIdentity": {
+        "schemaVersion": 1,
+        "version": "0.1.0-dev.6",
+        "buildHash": "269fe7d25bd5",
+        "sourceFingerprint": "269fe7d25bd5bcdf86b4b3f2c34c6b0a0175125c57226eab6ea2ef62965b3720",
+        "sourceRevision": "89375a25a2b9f35ddda6477058df3ac6cfcb354d",
+        "productionFiles": 132
+      },
+      "sourcePolicySha256": "2764fa41377394f6d9f9ff6eb5e8fe2fe0fb9ea3a5cee291dad13c736f0917cc",
+      "sourceZip": {
+        "bytes": 3044856,
+        "sha256": "db21309a347e2a288821bea5903a85d9ad8ce385a0146b5140833f15c37045f2"
+      },
+      "rootParentCount": 0,
+      "cleanCommittedSourceRoot": true,
+      "publicAuthorMetadataConfirmed": true,
+      "sourceFileCount": 392,
+      "sourceBytesActuallyRead": 10604843,
+      "functionalSourceFilesWithExactOriginalGitRawBytesAndModes": 218,
+      "functionalSourceFilesChanged": 0,
+      "originalPackageLockPreserved": true,
+      "rawPins": [
+        {
+          "relativePath": "tools/motion-runtime-artifacts.json",
+          "bytes": 11550,
+          "sha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec",
+          "originalPackagingEqualsWorkingGitAndSourceZip": true,
+          "gitLfToOriginalPackagingCrlfRepresentationCorrection": true
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/installer.py",
+          "bytes": 20825,
+          "sha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40",
+          "originalPackagingEqualsWorkingGitAndSourceZip": true,
+          "gitLfToOriginalPackagingCrlfRepresentationCorrection": true
+        },
+        {
+          "relativePath": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+          "bytes": 2553227,
+          "sha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a",
+          "originalPackagingEqualsWorkingGitAndSourceZip": true,
+          "gitLfToOriginalPackagingCrlfRepresentationCorrection": true
+        }
+      ],
+      "knownLocatorGuard": {
+        "configuredGroups": 22,
+        "matches": 0,
+        "currentPathInputs": 4,
+        "encodings": [
+          "UTF8",
+          "UTF16LE",
+          "UTF16BE"
+        ],
+        "slashAndJsonBackslashForms": true
+      },
+      "privacySourceFix": {
+        "sourceRootChangedAfterR1": false
+      }
+    }
+  ],
+  "b6R2TargetedHelperReadback": {
+    "helperSha256": "860807bffde9aa57c886ec72b4b1c03c6fa7add1b533c7ae9b90730fe59d91e2",
+    "canonicalSourceArchiveExact": true,
+    "provenanceReadback": {
+      "file": "cleanup-b6-r2-source-provenance-readback-20261214.json",
+      "bytes": 2127,
+      "sha256": "6bb62228acdc3f957bfbbe36106ac85f4b8dde1a57ef84bae2061ada2d3be322"
+    },
+    "oldSixFixtureCasesRerun": false
+  },
+  "packagingEntryPointDifference": {
+    "sourceFullBuilder": "The retained full builder with cleanup hooks includes the six-field source marker in the packaged app package metadata.",
+    "metadataOnlyCleanupRepack": "Preserves original five-field app/package.json raw bytes. New source context and identity are carried separately in SOURCE-CLEANUP-PROVENANCE.json, build-info, bootstrap input and candidate receipt.",
+    "wholeArtifactBitReproducibilityClaimed": false
+  },
+  "sourceIntegrityBoundary": "Functional source bytes and modes are exact against the recorded original Git trees. Original embedded SOURCE files had LF/CRLF representation differences; the three required packaging pins preserve actual original packaging CRLF bytes. Source evidence is distinct from compiled/runtime candidate-byte verification.",
+  "limitations": [
+    "Known locator zero matches are scoped; no universal privacy or legal clearance.",
+    "No product build, product execution, foreground, camera, installer execution, device or Webex test.",
+    "Old Git objects and published packages are preserved; this source preparation performs no cloud write."
+  ],
+  "oldSixFixtureCasesRerun": false,
+  "durationSeconds": 13.96
+}

@@ -1,0 +1,69 @@
+{
+  "kind": "CURRENT_PULL_HEAD_MERGE_METADATA_COVERAGE",
+  "pulls": [
+    {
+      "alias": "PULL_META_01",
+      "state": "open",
+      "draft": true,
+      "headMatchesReturnedRef": true,
+      "mergeCommitPresent": true,
+      "mergeCommitMatchesReturnedRef": true,
+      "mergeIdentifierSha256": "0c17bcc3452c6bc94751a05e1f253fb710cd13f855d6e50b750da131b5dca949"
+    },
+    {
+      "alias": "PULL_META_02",
+      "state": "open",
+      "draft": true,
+      "headMatchesReturnedRef": true,
+      "mergeCommitPresent": true,
+      "mergeCommitMatchesReturnedRef": true,
+      "mergeIdentifierSha256": "442c2db7226a1ed3f6915b3c2d4e2d16a895e66e09e241c27161f5ea9b02c467"
+    },
+    {
+      "alias": "PULL_META_03",
+      "state": "open",
+      "draft": true,
+      "headMatchesReturnedRef": true,
+      "mergeCommitPresent": true,
+      "mergeCommitMatchesReturnedRef": true,
+      "mergeIdentifierSha256": "54db625c7338f1d6fbbfb84825930bb7abf059e45341791d7eec6f03adff52aa"
+    },
+    {
+      "alias": "PULL_META_04",
+      "state": "closed",
+      "draft": true,
+      "headMatchesReturnedRef": true,
+      "mergeCommitPresent": false,
+      "mergeCommitMatchesReturnedRef": false,
+      "mergeIdentifierSha256": null
+    },
+    {
+      "alias": "PULL_META_05",
+      "state": "open",
+      "draft": true,
+      "headMatchesReturnedRef": true,
+      "mergeCommitPresent": false,
+      "mergeCommitMatchesReturnedRef": false,
+      "mergeIdentifierSha256": null
+    },
+    {
+      "alias": "PULL_META_06",
+      "state": "closed",
+      "draft": true,
+      "headMatchesReturnedRef": true,
+      "mergeCommitPresent": false,
+      "mergeCommitMatchesReturnedRef": false,
+      "mergeIdentifierSha256": null
+    },
+    {
+      "alias": "PULL_META_07",
+      "state": "closed",
+      "draft": false,
+      "headMatchesReturnedRef": true,
+      "mergeCommitPresent": true,
+      "mergeCommitMatchesReturnedRef": false,
+      "mergeIdentifierSha256": "879a11f414645438e46872ee5d416103fbc050367832efe0fd721ecd34421809"
+    }
+  ],
+  "extraMergeTargets": 1
+}

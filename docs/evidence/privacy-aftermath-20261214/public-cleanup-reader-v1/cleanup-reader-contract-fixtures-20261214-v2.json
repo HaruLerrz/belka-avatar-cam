@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "SMALL_CLEANUP_READER_CONTRACT_FIXTURES",
+  "recordedUtc": "2026-12-14T02:13:45.018471+00:00",
+  "testCount": 13,
+  "actualExitCode": 0,
+  "verifier": {
+    "file": "verify_cleanup_candidate_readonly_v2.py",
+    "bytes": 28779,
+    "sha256": "0b73ad02131b1712b262b5c5897690cab755ebe76e24493bcff33ee1d4d6527d"
+  },
+  "fixtureSource": {
+    "file": "test_cleanup_candidate_reader.py",
+    "bytes": 3708,
+    "sha256": "61c4578457d07961704da11cbc2789a987d9ab8e5cad6b00f70524f736a05d9c"
+  },
+  "rawLocalLog": {
+    "fileAlias": "LOCAL_ONLY_CONTRACT_FIXTURE_V2_LOG",
+    "bytes": 909,
+    "sha256": "170b2212029b075240f0c222ee478050e122ff9714100cbb5121f5f1019935d3",
+    "published": false
+  },
+  "scope": "Same 13 synthetic contracts only; prefilter equivalence separately bound to frozen diagnostic, no package/product/helper executed"
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "kind": "NARROW_FROZEN_CLEANUP_READER_V2_SOURCE_PEER",
+  "status": "PASS_WITH_SCOPE_NO_NEW_SOURCE_BLOCKER",
+  "original": {
+    "file": "verify_cleanup_candidate_readonly.py",
+    "bytes": 28574,
+    "sha256": "31fe09695e11b9a99da9832b52d2b1c2ba3e0971593698396e09e1ec841bf58c"
+  },
+  "v2": {
+    "file": "verify_cleanup_candidate_readonly_v2.py",
+    "bytes": 28779,
+    "sha256": "0b73ad02131b1712b262b5c5897690cab755ebe76e24493bcff33ee1d4d6527d"
+  },
+  "prefilter": {
+    "file": "known_nohit_prefilter.py",
+    "bytes": 1263,
+    "sha256": "23c8222e6361d59052dff704f2b7a7059244cba85ef810a597a63a9a25edd8de"
+  },
+  "exactFourChangesOnly": true,
+  "changes": [
+    "VERSION0.1.1",
+    "PREFILTER_SHA constant",
+    "required --prefilter-source CLI argument",
+    "SHA-pinned prefilter factory replaces only KnownOnly construction"
+  ],
+  "allOtherOriginalSourceBytesPreserved": true,
+  "semantics": "All literal variants/three encodings originate in unchanged scanner. No-hit chunks skip regex; any possibility falls back to unchanged original entire _piece. Original leftmost/longest/non-overlap/alias/seen/context rules retained.",
+  "syntheticDiagnostic": {
+    "file": "known-prefilter-synthetic-diagnostic-20261214.json",
+    "sha256": "9b5db4696e8d52c1d7d875601917193e5098f981fb7f06cedfdf4158fe84ef51",
+    "result": "Three synthetic-only 2MiB cases exact ordered hits/context/seen/stream facts, including case/prefix/overlap/UTF16/cross-chunk/replay."
+  },
+  "executionCondition": "B1 may execute the remaining five after its existing13 contract fixtures pass. This source peer requests no additional root engineering permission. Do not repeat the first frozen reader run.",
+  "contractFixtureRunByThisPeer": false,
+  "realPackageScannedByThisPeer": false,
+  "frozenReaderOrGatesModifiedByThisPeer": false,
+  "blocking": [],
+  "limits": [
+    "No actual package result, privacy disposition, universal secret clearance or publication permission is implied.",
+    "Synthetic no-hit speedup7.06x/18.56x; hit-rich fallback0.87x. Actual runtime gain remains workload-dependent."
+  ]
+}

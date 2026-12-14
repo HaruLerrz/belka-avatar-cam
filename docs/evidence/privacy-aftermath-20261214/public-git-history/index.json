@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "kind": "REDACTED_GIT_HISTORY_AFTERMATH_EVIDENCE_PACKET",
+  "createdAtUTC": "2026-12-14T01:40:57.309379+00:00",
+  "status": "READ_ONLY_COMPLETE_EXPOSURE_CONFIRMED_NO_CLOUD_REMEDIATION_EXECUTED",
+  "files": [
+    {
+      "file": "github-support-request-masked-draft.md",
+      "bytes": 2245,
+      "sha256": "2f00107cba01aa2fc1c05babbb111f75fb380fb8a3610bb48832bb4c574f543d"
+    },
+    {
+      "file": "history-audit-lineage-20261214.json",
+      "bytes": 2892,
+      "sha256": "7fe030f9b13d06c712df54312bc66a5c3c8129ca728e2b087502c2b90fa7efe4"
+    },
+    {
+      "file": "history-current-connector-crosscheck-20261214.json",
+      "bytes": 13961,
+      "sha256": "ab723647ca087c7a5e89c2d59f3884838af405e00e276b5f11a54b85af3a967a"
+    },
+    {
+      "file": "history-extra-merge-connector-20261214.json",
+      "bytes": 353,
+      "sha256": "9e803cba37595d9e8b830daee09a270ee4868965f84c34c37de3bce5480fd640"
+    },
+    {
+      "file": "history-extra-merge-metadata-20261214.json",
+      "bytes": 1868,
+      "sha256": "b3a68c7f77eb211b281ed6bfcf2810d5507bfc1911a561f8877c5b6b71f9907b"
+    },
+    {
+      "file": "history-fixed-anonymous-20261214.json",
+      "bytes": 33179,
+      "sha256": "4b6e65395bb14c57e1876cfb2f672ea3e89b22ca514efc8940bfbaeb654742a4"
+    },
+    {
+      "file": "history-four-path-chain-supplement-20261214.json",
+      "bytes": 18780,
+      "sha256": "11bc4f80442b54ba8bbdba7c82ab5124b3b1d8f084af0325cbd2d228a82668e5"
+    },
+    {
+      "file": "history-impact-matrix-20261214.json",
+      "bytes": 10045,
+      "sha256": "b4adcfae19eaeaec2ae04a73429a28245bd8531aebc5a26a641ee014c5d6b03f"
+    },
+    {
+      "file": "history-risk-options-20261214.md",
+      "bytes": 3097,
+      "sha256": "658297a984856bae208a96a470a81f77494e639db81f2166bbe7648b3faec6a3"
+    },
+    {
+      "file": "privacyguard.json",
+      "bytes": 806,
+      "sha256": "0f8363cbfd8f31880183cd23613557474a3ea965a03f746521f97a797a57cb0c"
+    },
+    {
+      "file": "pull-metadata-coverage-20261214.json",
+      "bytes": 2119,
+      "sha256": "00846e05a0ef87bf5d99f00c335a34a4e703c57ff005710abf66d4d3c85d87a9"
+    },
+    {
+      "file": "README.md",
+      "bytes": 3109,
+      "sha256": "cde7ded475bd5dfabeac3b22ae58cd0e5683c0e1d28f4eaf9c8ecc3a91b2a990"
+    }
+  ],
+  "privateSnapshotsIncluded": false,
+  "noCloudMutationOrSupportMessage": true,
+  "readme": "README.md",
+  "operativeSummary": "history-impact-matrix-20261214.json"
+}

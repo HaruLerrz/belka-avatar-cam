@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "kind": "SAFE_LOCAL_CLEANUP_READER_PUBLIC_WHITELIST",
+  "status": "LOCAL_VERIFIED_WITH_LIMITS_NOT_PUBLISHED",
+  "files": [
+    {
+      "file": "cleanup-six-independent-safe-aggregate-20261214-v1.json",
+      "bytes": 22075,
+      "sha256": "2d79c634e79a6bf6fa99b6ab5143ab456a7f2818702ea51543b4aabef1373e6e"
+    },
+    {
+      "file": "cleanup-75win-generic-context-disposition-20261214-v1.json",
+      "bytes": 10033,
+      "sha256": "9eeae557557afd1fb1cef20e8d6f27c4d0d59b71556650210cd9e401545326a1"
+    },
+    {
+      "file": "cleanup-reader-contract-fixtures-20261214-v1.json",
+      "bytes": 909,
+      "sha256": "3e9579cb6b6a6f544fab2a1cb2adae88504f91f370a0cbd815146715d8f9f0a3"
+    },
+    {
+      "file": "cleanup-reader-contract-fixtures-20261214-v2.json",
+      "bytes": 869,
+      "sha256": "acc3b886ec6cf8ff979fd533ef5e4760470f162542c6f864e68063d3569c6339"
+    },
+    {
+      "file": "cleanup-reader-v2-prefilter-source-peer-20261214.json",
+      "bytes": 2114,
+      "sha256": "230e7a92b3d84722cc6fe5155828f6bf1ef8850795c009515824cca40b5dd51b"
+    },
+    {
+      "file": "known-prefilter-synthetic-diagnostic-20261214.json",
+      "bytes": 2588,
+      "sha256": "9b5db4696e8d52c1d7d875601917193e5098f981fb7f06cedfdf4158fe84ef51"
+    },
+    {
+      "file": "cleanup-source-helper-peer-review-20261214-v1.json",
+      "bytes": 1636,
+      "sha256": "82df872d3a645c79e93f081b7399f0a213b95ab5721ba2892806789adabde763"
+    },
+    {
+      "file": "independent-source-vs-outer-pin-eol-20261214.json",
+      "bytes": 1730,
+      "sha256": "4c5ab9506092625334aa8641e9826e0f3c2e454a673164dd3969f18e0b090f45"
+    },
+    {
+      "file": "shared-light-upstream-reference-classification-20261214.json",
+      "bytes": 2134,
+      "sha256": "93093b8549b9f91f379d3838c584ea06b7342a20aa66dd42431dd4e838ec169e"
+    },
+    {
+      "file": "CLEANUP-READER-README-20261214.md",
+      "bytes": 4660,
+      "sha256": "519ae14204d2c4e895e5d5be5a54e562b741c00ed560f6f8ce2c792c7b647e1a"
+    },
+    {
+      "file": "verify_cleanup_candidate_readonly.py",
+      "bytes": 28574,
+      "sha256": "31fe09695e11b9a99da9832b52d2b1c2ba3e0971593698396e09e1ec841bf58c"
+    },
+    {
+      "file": "verify_cleanup_candidate_readonly_v2.py",
+      "bytes": 28779,
+      "sha256": "0b73ad02131b1712b262b5c5897690cab755ebe76e24493bcff33ee1d4d6527d"
+    },
+    {
+      "file": "known_nohit_prefilter.py",
+      "bytes": 1263,
+      "sha256": "23c8222e6361d59052dff704f2b7a7059244cba85ef810a597a63a9a25edd8de"
+    },
+    {
+      "file": "test_cleanup_candidate_reader.py",
+      "bytes": 3708,
+      "sha256": "61c4578457d07961704da11cbc2789a987d9ab8e5cad6b00f70524f736a05d9c"
+    },
+    {
+      "file": "cleanup-b6-win32-x64-final-v2.execution.json",
+      "bytes": 2770,
+      "sha256": "8f30ecd9aedb50edc06e459f0b61c28355beecdc46885e49971cb23de196e5b2"
+    },
+    {
+      "file": "cleanup-b6-darwin-arm64-final-v2.execution.json",
+      "bytes": 2729,
+      "sha256": "edeff2095f5d265cbbee56ea20b374fb1ffbf790344486a8ae9addd963846a11"
+    },
+    {
+      "file": "cleanup-b6-darwin-x64-final-v2.execution.json",
+      "bytes": 2719,
+      "sha256": "6e1086010dffeddeff1392599f410265c4a55fcffd78450d5f3a1fe0d796ed39"
+    },
+    {
+      "file": "cleanup-75eb-win32-x64-final-v1.execution.json",
+      "bytes": 2718,
+      "sha256": "d42274e94bb4dbc8c811f186e88140aa3a45f6d00921f09f8bd0db2c793a2c9b"
+    },
+    {
+      "file": "cleanup-75eb-darwin-arm64-final-v2.execution.json",
+      "bytes": 2741,
+      "sha256": "885a14095a050cafe67a305be2658acb8a86040f04ed280be81741533c1c7131"
+    },
+    {
+      "file": "cleanup-75eb-darwin-x64-final-v2.execution.json",
+      "bytes": 2729,
+      "sha256": "364eebf350d2b2b46076c0590c950714edc21c26e71aa28ac481f821a97eb19c"
+    }
+  ],
+  "rawReportsPubliclyIncluded": false,
+  "rawLogsOrPrivateInputsIncluded": false,
+  "reportBindingsIncludedInAggregate": true,
+  "payloadInstallersIncluded": false,
+  "runtimeOrProductOrForegroundExecuted": false,
+  "sourceIndependentOfProducer": true
+}

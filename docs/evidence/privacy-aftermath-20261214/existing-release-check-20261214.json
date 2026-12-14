@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "kind": "READ_ONLY_EXISTING_LOCAL_DELIVERY_CHECK",
+  "command": "python -B tools/check-release.py --json",
+  "actualExitCode": 0,
+  "status": "PASS",
+  "issues": [],
+  "checkedArtifacts": 4,
+  "checkedArtifactBytes": 901144703,
+  "releaseBytes": 901425297,
+  "stalePackageBytes": 0,
+  "readOnly": true,
+  "scanScope": "release flat entries and only .cache/retained-{main,foreground,scene-flow,layer-prompts}* flat entries; no runtime/model/userdata scan",
+  "newCleanupSixteenCheckedByThisTool": false,
+  "newCleanupGate": "Separate fixed manifest and independent actual-candidate reader."
+}

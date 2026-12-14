@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "kind": "CLEANUP_SOURCE_HELPER_SCOPED_FIXTURES",
+  "helperSha256": "860807bffde9aa57c886ec72b4b1c03c6fa7add1b533c7ae9b90730fe59d91e2",
+  "fixtureSourceSha256": "da3cc611b69551bf9d9db204ab5856debf2c346baf41fc85f7b2bb3a65fdd052",
+  "actualTestCount": 6,
+  "passed": 6,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "actual-b6-source-and-provenance-contract",
+      "status": "PASS"
+    },
+    {
+      "name": "actual-75eb-source-and-provenance-contract",
+      "status": "PASS"
+    },
+    {
+      "name": "extra-build-metadata-refused",
+      "status": "PASS"
+    },
+    {
+      "name": "noncanonical-source-bytes-refused",
+      "status": "PASS"
+    },
+    {
+      "name": "historical-rebuild-kind-refused",
+      "status": "PASS"
+    },
+    {
+      "name": "historical-rebuild-family-refused",
+      "status": "PASS"
+    }
+  ],
+  "durationSeconds": 17.138,
+  "scope": "Actual two source archive/provenance contracts and four targeted rejections; no product build, device, privacy completeness, legal acceptance or candidate execution.",
+  "networkUsed": false
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "kind": "CONCRETE_CLOUD_PLAN_TECHNICAL_GATE_CLOSURE_ONLY",
+  "planFile": "public-next-steps-plan-20261214-v2.json",
+  "planSha256": "5a5611e58e258ddd603e1e8427d5068e7a6b5ff368c2f30c76677bab7876ace8",
+  "payloadsOrCandidateBytesModified": false,
+  "candidateManifestSha256": "16b8551d58f59c00885e9fbddee9d63b45da34d59676a77c551a02f860662486",
+  "verifiedDeliveryManifestSha256": "b004249c1f7fb385e328918710e9cc93ab4183456357b75bfcf8417602b0f2ba",
+  "actualIndependentAggregateSha256": "2d79c634e79a6bf6fa99b6ab5143ab456a7f2818702ea51543b4aabef1373e6e",
+  "technicalGate": "CLOSED_WITH_SCOPED_SIX_ACTUAL_READER_PASS",
+  "genericObservations": 84,
+  "distinctClassifiedContexts": 14,
+  "knownSensitiveMatches": 0,
+  "authorizationGate": "NOT_GRANTED_FOR_THIS_BATCH",
+  "cloudWritesExecuted": false,
+  "sourcePushOrNewBinaryPublished": false,
+  "supportSubmissionExecuted": false,
+  "supportEligibilityOrAccountAccess": "UNKNOWN_NOT_ATTEMPTED",
+  "mustFreshReadBeforeExecution": true,
+  "optionalB1AssetRetirementIncludedInMinimumRequest": false,
+  "universalPrivacyOrDeviceAcceptance": false
+}

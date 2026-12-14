@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "kind": "FINAL_PUBLIC_REPORT_TEXT_SOURCE_PRIVACY_AND_SCOPE_REVIEW",
+  "verdict": "PASS_WITH_SCOPE_NO_BLOCKING",
+  "packetAlias": "PR3_PUBLIC_RESULT_FINAL",
+  "indexedFilesExcludingIndexAndReceipt": 73,
+  "indexedBytesExcludingIndexAndReceipt": 426835,
+  "indexedCountsReconcileWithExcludedIndexBytes": true,
+  "fileTypeCounts": {
+    "MARKDOWN": 11,
+    "JSON": 58,
+    "PYTHON_SOURCE": 4,
+    "ATTRIBUTES": 1
+  },
+  "knownLocatorAndHomeGroups": 22,
+  "currentPathInputs": 4,
+  "knownLocatorOrCurrentPathMatches": 0,
+  "genericHomeContactCredentialPrivateIpMatches": 0,
+  "relativeMarkdownFileTargetsChecked": 34,
+  "brokenRelativeMarkdownFileTargets": 0,
+  "whitelistBindings": [
+    {
+      "alias": "OPTIONAL_B1",
+      "listedFiles": 4,
+      "listedBytes": 30006,
+      "indexSha256": "d85905577ed60a1ab22088df95679ecfe4b44a1f8ba5b78b5aba459ae81899bc",
+      "allListedRawBytesAndSha256Match": true
+    },
+    {
+      "alias": "CLEANUP_READER",
+      "listedFiles": 20,
+      "listedBytes": 127478,
+      "indexSha256": "b9cc9a346b7ffc06c009a24f03051654034f95810196414eaba18923e4654461",
+      "allListedRawBytesAndSha256Match": true
+    },
+    {
+      "alias": "FULL_PUBLIC_EXPORT",
+      "listedFiles": 73,
+      "listedBytes": 426835,
+      "indexSha256": "d463bf03814b6011d14bb0203dd10eb6c3587b147330a6ed560ff053281c18cf",
+      "allListedRawBytesAndSha256Match": true
+    },
+    {
+      "alias": "GIT_EXPOSURE",
+      "listedFiles": 12,
+      "listedBytes": 92454,
+      "indexSha256": "872c070c8c691a80f9263a836cb021fe1f06e0ef0d757f094323534ca52b0f2f",
+      "allListedRawBytesAndSha256Match": true
+    },
+    {
+      "alias": "A_B0_C_PROPOSAL",
+      "listedFiles": 11,
+      "listedBytes": 62869,
+      "indexSha256": "ac42f497c4cacebe3b98ab43bfc7ddffe37a06a20388ab156a92217a8e9572a2",
+      "allListedRawBytesAndSha256Match": true
+    }
+  ],
+  "methodEvidenceSha256": "802137c8ae8df9d9fb35de8342133a0f2b5b12fb2040491dc7b616ed40ecf908",
+  "sourceAndFixtureContextReview": {
+    "auditPatternDefinitionsAndSyntheticRepeatedHashFixturesAreRolesNotPrivateValues": true,
+    "genericZeroMeansNoActualLiteralMatchingDefinedRulesNotAbsenceOfPatternSyntax": true,
+    "rawContextOrPrivateMatchValuesCopiedToPublicDisposition": false,
+    "documentedGenericObservations": 84,
+    "documentedUniqueClassifiedContexts": 14,
+    "documentedClassifications": {
+      "MAC_TEAM_ID_TEMPLATE_IDENTIFIER_SYNTAX": 5,
+      "SYNTHETIC_PROFILE_OR_REDACTION_TEST_FIXTURE": 9
+    }
+  },
+  "scopeStatementsChecked": {
+    "sameLocalMachineIndependentReaderDistinctFromExternalSupervisorBinaryRead": true,
+    "knownZeroAndExactDeltaNotUniversalPrivacyOrLegalAcceptance": true,
+    "opaqueSemanticsRemainUnknown": true,
+    "oldPublicGitExposureRemainsOpen": true,
+    "newCandidatesAndSourceRootsNotPublishedOrPushed": true,
+    "oldEach14AssetLayoutThreeMainOneLightTenSmallNoStandaloneSource": true,
+    "A_B0_CRequireNewExplicitAuthorization": true,
+    "optionalB1EightExactAssetsSeparateAndNotAuthorized": true,
+    "ordinaryUpstreamAttributionNotMisclassifiedAsUserPrivateData": true,
+    "batchNonatomicAndBodyGuardsNotServerCas": true,
+    "serverDigestSmallFullReadAndLargeHeadRangeLimitsPreserved": true,
+    "localObjectDatabaseUnreadabilityDoesNotClaimAllLocalBackupsDeleted": true,
+    "connectedGithubConnectorReadIsNotMisrepresentedAsNewAuthorization": true
+  },
+  "reviewBoundaries": {
+    "candidateBinaryBytesRead": 0,
+    "rawCandidateReportsRead": 0,
+    "targetProductOrVerifiersImportedOrExecuted": false,
+    "packetFilesModified": false,
+    "cloudWrites": false,
+    "universalPrivacyOrLegalOrDeviceAcceptance": false
+  },
+  "selfReferencePolicy": "Export index explicitly excludes itself and this final review receipt; this receipt was created outside the reviewed packet and does not claim to hash itself.",
+  "initialWholePacketRead": {
+    "files": 74,
+    "bytes": 443798
+  },
+  "finalTwoFileClosure": {
+    "files": 2,
+    "bytes": 28310,
+    "knownAndGenericMatches": 0,
+    "brokenRelativeFileLinks": 0,
+    "methodEvidenceSha256": "c2fc014e3e3b176f1eadb4874f100c1cf5668f8dc8afa16d9123238d1b1eddc6",
+    "changedAliases": [
+      "MAIN_REPORT",
+      "FULL_PUBLIC_EXPORT_INDEX"
+    ],
+    "remainingFilesReusePriorFixedBytesAsConfirmedByPacketOwner": true
+  },
+  "finalPacketFilesBeforeThisReceipt": 74,
+  "finalPacketBytesFromFixedIndexAndExcludedIndex": 443903,
+  "finalMainReportSha256": "bc7ff7cd9314aa0e9ddfcfee460394527c4c4df74703f46b0c0d9856658a3838",
+  "revision": 2,
+  "supersedesReceiptSha256": "294a40a840c9caae56aa30b02c21baf9626d1dae6f145534dcdac85921f55ef3",
+  "priorReceiptPreservedUnchanged": true,
+  "formatOnlyClosure": {
+    "filesRead": 4,
+    "bytesRead": 20249,
+    "changedAliases": [
+      "ATTRIBUTES",
+      "RELEASE_CHECK",
+      "CLOUD_BOUNDARY",
+      "FULL_PUBLIC_EXPORT_INDEX"
+    ],
+    "knownAndGenericMatches": 0,
+    "methodEvidenceSha256": "8dd8363a6ba1f4b633222920298598d8171df5e087e25e512fcc1d10452a10e9",
+    "twoJsonSemanticsEqualToPreservedOriginals": true,
+    "twoJsonChangeExactlyOneExtraTrailingLfRemoved": true,
+    "attributesChangeOnlySelfTextEolLfRule": true,
+    "indexedChangedFileRawShaAndBytesMatch": true,
+    "remainingPacketProofReusedWithoutBinaryOrWholePacketRescan": true,
+    "mainReportIndexedIdentityUnchanged": true
+  }
+}
