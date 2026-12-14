@@ -1,0 +1,13 @@
+/** Fixed-field diagnostics: never accepts paths, filenames, source IDs or exception text. */
+export const STARTUP_EVENTS=['process-start','main-module-start','storage-check-start','storage-check-end','electron-ready','window-created','first-window-visible','ui-interactive','restore-avatar-start','restore-avatar-end','expression-family-start','expression-family-end','acceleration-start','acceleration-end','avatar-preview','output-eligible','renderer-restore-start','renderer-restore-end','renderer-png-decode-start','renderer-png-decode-end','renderer-webgl-start','renderer-webgl-end'] as const;
+export type StartupEvent=typeof STARTUP_EVENTS[number];
+export type StartupOutcome='ready'|'empty'|'error'|'cancelled'|'not-run'|'unavailable';
+export interface StartupTimelineEntry {schemaVersion:1;sequence:number;event:StartupEvent;elapsedMs:number;run?:number;outcome?:StartupOutcome;durationMs?:number}
+export function createStartupTimeline(config:{nowMs():number;emit?(entry:StartupTimelineEntry):void}){
+ const entries:StartupTimelineEntry[]=[];const first=new Set<StartupEvent>();let sequence=0;
+ return {mark(event:StartupEvent,details:{run?:number;outcome?:StartupOutcome;durationMs?:number}={},once=true){if(!STARTUP_EVENTS.includes(event)||once&&first.has(event)||entries.length>=128)return;if(details.run!==undefined&&(!Number.isSafeInteger(details.run)||details.run<1))throw new Error('Invalid startup run');if(details.outcome!==undefined&&!['ready','empty','error','cancelled','not-run','unavailable'].includes(details.outcome))throw new Error('Invalid startup outcome');if(details.durationMs!==undefined&&(!Number.isFinite(details.durationMs)||details.durationMs<0||details.durationMs>600000))throw new Error('Invalid startup duration');first.add(event);const elapsedMs=event==='process-start'?0:Math.max(entries.at(-1)?.elapsedMs??0,config.nowMs());const row:StartupTimelineEntry={schemaVersion:1,sequence:++sequence,event,elapsedMs:Math.round(elapsedMs*1000)/1000,...(details.run!==undefined?{run:details.run}:{}),...(details.outcome?{outcome:details.outcome}:{}),...(details.durationMs!==undefined?{durationMs:Math.round(details.durationMs*1000)/1000}:{})};entries.push(row);try{config.emit?.({...row});}catch{/* Diagnostics must not abort startup. */}},snapshot:()=>entries.map(row=>({...row}))};
+}
+// Imported first by main.ts so this precedes the app's other bundled modules.
+// Uptime origin is an internal Node clock, not a claim about Windows loader/AV time.
+export const startupTimeline=createStartupTimeline({nowMs:()=>process.uptime()*1000,emit:entry=>{if(process.env.BELKA_STARTUP_TRACE==='1')console.log('BELKA_STARTUP '+JSON.stringify(entry));}});
+startupTimeline.mark('process-start');startupTimeline.mark('main-module-start');

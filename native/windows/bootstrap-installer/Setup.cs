@@ -39,6 +39,7 @@ namespace BelkaAvatarCam.BootstrapSetup {
         public int schemaVersion;
         public string kind, manifestSha256;
         public PackageManifest package;
+        public DiskOptimizationReceipt diskOptimization;
     }
     internal sealed class ProgressInfo {
         internal readonly string Phase, Message; internal readonly long Done, Total;
@@ -172,6 +173,54 @@ namespace BelkaAvatarCam.BootstrapSetup {
     }
     internal static class Native {
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)] internal static extern uint GetFileAttributes(string path);
+        [StructLayout(LayoutKind.Sequential)] internal struct FileInformation {
+            internal uint attributes; internal System.Runtime.InteropServices.ComTypes.FILETIME created, accessed, written;
+            internal uint volume, sizeHigh, sizeLow, links, indexHigh, indexLow;
+        }
+        [DllImport("kernel32.dll", SetLastError = true)] internal static extern bool GetFileInformationByHandle(Microsoft.Win32.SafeHandles.SafeFileHandle handle, out FileInformation info);
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)] internal static extern uint GetCompressedFileSize(string path, out uint high);
+        [DllImport("kernel32.dll")] internal static extern void SetLastError(uint error);
+        [StructLayout(LayoutKind.Sequential)] private struct JobLimits {
+            internal long processTime, jobTime; internal uint flags; internal UIntPtr minWorking, maxWorking;
+            internal uint activeLimit; internal UIntPtr affinity; internal uint priority, scheduling;
+        }
+        [StructLayout(LayoutKind.Sequential)] private struct JobIo { internal ulong readOps, writeOps, otherOps, readBytes, writeBytes, otherBytes; }
+        [StructLayout(LayoutKind.Sequential)] private struct ExtendedJobLimits {
+            internal JobLimits basic; internal JobIo io; internal UIntPtr processMemory, jobMemory, peakProcessMemory, peakJobMemory;
+        }
+        [StructLayout(LayoutKind.Sequential)] private struct JobAccounting {
+            internal long user, kernel, periodUser, periodKernel; internal uint pageFaults, totalProcesses, activeProcesses, terminated;
+        }
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)] private static extern IntPtr CreateJobObject(IntPtr security, string name);
+        [DllImport("kernel32.dll", SetLastError = true)] private static extern bool SetInformationJobObject(IntPtr job, int kind, ref ExtendedJobLimits info, uint length);
+        [DllImport("kernel32.dll", SetLastError = true)] private static extern bool QueryInformationJobObject(IntPtr job, int kind, out JobAccounting info, uint length, IntPtr returned);
+        [DllImport("kernel32.dll", SetLastError = true)] private static extern bool AssignProcessToJobObject(IntPtr job, IntPtr process);
+        [DllImport("kernel32.dll", SetLastError = true)] private static extern bool TerminateJobObject(IntPtr job, uint exitCode);
+        [DllImport("kernel32.dll", SetLastError = true)] private static extern bool CloseHandle(IntPtr handle);
+        internal sealed class OwnedJob : IDisposable {
+            private IntPtr handle;
+            internal OwnedJob() {
+                handle = CreateJobObject(IntPtr.Zero, null);
+                if (handle == IntPtr.Zero) throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
+                var limits = new ExtendedJobLimits(); limits.basic.flags = 0x2000; // JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+                if (!SetInformationJobObject(handle, 9, ref limits, (uint)Marshal.SizeOf(typeof(ExtendedJobLimits)))) {
+                    int error = Marshal.GetLastWin32Error(); Dispose(); throw new System.ComponentModel.Win32Exception(error);
+                }
+            }
+            internal void Assign(Process process) { if (!AssignProcessToJobObject(handle, process.Handle)) throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error()); }
+            internal void Stop() { if (!TerminateJobObject(handle, 1)) throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error()); }
+            internal bool WaitEmpty(int timeoutMs) {
+                var elapsed = Stopwatch.StartNew();
+                while (true) {
+                    JobAccounting info;
+                    if (!QueryInformationJobObject(handle, 1, out info, (uint)Marshal.SizeOf(typeof(JobAccounting)), IntPtr.Zero)) throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
+                    if (info.activeProcesses == 0) return true;
+                    if (elapsed.ElapsedMilliseconds >= timeoutMs) return false;
+                    Thread.Sleep(Math.Min(50, Math.Max(1, timeoutMs - (int)elapsed.ElapsedMilliseconds)));
+                }
+            }
+            public void Dispose() { if (handle != IntPtr.Zero) { CloseHandle(handle); handle = IntPtr.Zero; } }
+        }
         [DllImport("shell32.dll", CharSet = CharSet.Unicode)] private static extern int SHGetKnownFolderPath(ref Guid id, uint flags, IntPtr token, out IntPtr path);
         internal static string Downloads() {
             Guid id = new Guid("374DE290-123F-4565-9164-39C4925E467B"); IntPtr pointer = IntPtr.Zero;
@@ -180,6 +229,102 @@ namespace BelkaAvatarCam.BootstrapSetup {
             string profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
             if (String.IsNullOrWhiteSpace(profile)) throw new SetupFailure("downloads", "無法取得下載資料夾，請選擇目的資料夾。");
             return Path.Combine(profile, "Downloads");
+        }
+    }
+    internal sealed class DiskOptimizationReceipt {
+        public string status, algorithm;
+        public long logicalBytes, allocatedBytesBefore, allocatedBytesAfter;
+        public int attemptedFiles, failedFiles;
+        internal string Message() {
+            if (status == "not-requested") return "";
+            if (status == "unsupported") return " 此環境無法使用壓縮最佳化，已照常完成一般安裝。";
+            long saved = Math.Max(0, allocatedBytesBefore - allocatedBytesAfter);
+            string result = saved > 0 ? " 主程式檔案的磁碟用量約減少 " + Ui.Bytes(saved) + "（" + Ui.Bytes(allocatedBytesBefore) + " → " + Ui.Bytes(allocatedBytesAfter) + "）。" : " 本次磁碟最佳化未量到額外節省。";
+            return result + (failedFiles > 0 ? " 部分檔案未能壓縮，完整檔案已保留。" : "");
+        }
+    }
+    // Only newly extracted transaction-owned payload files are eligible. There is
+    // no directory recursion, /S, shell, private data or whole-volume operation.
+    internal static class DiskOptimization {
+        internal const long MinimumBytes = 65536;
+        internal static void IndependentFile(string file) {
+            Policy.NoReparse(file);
+            using (var stream = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read)) {
+                Native.FileInformation info;
+                if (!Native.GetFileInformationByHandle(stream.SafeFileHandle, out info) || info.links != 1 || (info.attributes & (0x10 | 0x400)) != 0)
+                    throw new SetupFailure("optimization_file", "安裝暫存檔案含共用連結或無法安全檢查，原有程式與資料已保留。請重試安裝。");
+            }
+        }
+        internal static long AllocatedBytes(string file) {
+            Policy.NoReparse(file); uint high; Native.SetLastError(0); uint low = Native.GetCompressedFileSize(file, out high);
+            if (low == UInt32.MaxValue && Marshal.GetLastWin32Error() != 0) throw new IOException("Cannot read payload file allocation");
+            return checked(((long)high << 32) + low);
+        }
+        internal static void StopAndConfirm(Func<int, bool> wait, Action stop) {
+            try { stop(); } catch (System.ComponentModel.Win32Exception) { } catch (InvalidOperationException) { }
+            bool exited; try { exited = wait(5000); } catch { exited = false; }
+            if (!exited) throw new SetupFailure("optimization_process_preserved", "磁碟最佳化程序尚未確認結束，已保留本次暫存與原有程式。請關閉安裝程式後重試，並將錯誤代碼提供維護者；請勿自行刪除暫存資料。");
+        }
+        internal static bool WaitForCompletion(Func<int, bool> wait, Action stop, CancellationToken token, Func<bool> expired) {
+            while (!wait(100)) {
+                if (!token.IsCancellationRequested && !expired()) continue;
+                StopAndConfirm(wait, stop); token.ThrowIfCancellationRequested(); return false;
+            }
+            return true;
+        }
+        private static bool Compress(string command, string file, CancellationToken token) {
+            IndependentFile(file);
+            var start = new ProcessStartInfo(command, "/C /EXE:XPRESS8K /A /Q \"" + file + "\"") {
+                UseShellExecute = false, CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden,
+                RedirectStandardOutput = true, RedirectStandardError = true, WorkingDirectory = Path.GetDirectoryName(file)
+            };
+            using (var job = new Native.OwnedJob()) using (var process = new Process { StartInfo = start }) {
+                process.OutputDataReceived += (sender, args) => { }; process.ErrorDataReceived += (sender, args) => { };
+                if (!process.Start()) return false;
+                bool assigned = false;
+                Func<int, bool> wait = milliseconds => process.WaitForExit(milliseconds) && (!assigned || job.WaitEmpty(milliseconds));
+                Action stop = () => { if (assigned) job.Stop(); else if (!process.HasExited) process.Kill(); };
+                try {
+                    job.Assign(process); assigned = true;
+                    process.BeginOutputReadLine(); process.BeginErrorReadLine(); var deadline = Stopwatch.StartNew();
+                    if (!WaitForCompletion(wait, stop, token, () => deadline.Elapsed.TotalSeconds >= 120)) return false;
+                    process.WaitForExit(); IndependentFile(file); return process.ExitCode == 0;
+                } finally {
+                    bool exited; try { exited = wait(0); } catch { exited = false; }
+                    if (!exited) StopAndConfirm(wait, stop);
+                }
+            }
+        }
+        internal static DiskOptimizationReceipt Apply(string stage, PackageManifest manifest, CancellationToken token, Action<ProgressInfo> progress) {
+            stage = Policy.Full(stage); Policy.NoReparse(stage); Policy.ValidateManifest(manifest); token.ThrowIfCancellationRequested();
+            if (!Regex.IsMatch(Path.GetFileName(stage), "^\\.b-[a-f0-9]{16}$", RegexOptions.CultureInvariant))
+                throw new SetupFailure("optimization_scope", "磁碟最佳化只處理本次新安裝的暫存檔案，原有資料未變更。");
+            var result = new DiskOptimizationReceipt { status = "unsupported", algorithm = "XPRESS8K", logicalBytes = manifest.expandedBytes };
+            string command = Path.Combine(Environment.SystemDirectory, "compact.exe");
+            try { if (!String.Equals(new DriveInfo(Path.GetPathRoot(stage)).DriveFormat, "NTFS", StringComparison.OrdinalIgnoreCase) || !File.Exists(command)) return result; }
+            catch (IOException) { return result; } catch (UnauthorizedAccessException) { return result; }
+            Policy.NoReparse(command);
+            var paths = new List<KeyValuePair<FileRow, string>>();
+            foreach (FileRow row in manifest.files) {
+                token.ThrowIfCancellationRequested(); string file = Policy.Under(stage, row.path); IndependentFile(file);
+                result.allocatedBytesBefore = checked(result.allocatedBytesBefore + AllocatedBytes(file)); paths.Add(new KeyValuePair<FileRow, string>(row, file));
+            }
+            long total = manifest.files.Where(row => row.bytes >= MinimumBytes).Sum(row => row.bytes), done = 0;
+            result.status = "completed";
+            foreach (var item in paths) {
+                token.ThrowIfCancellationRequested(); if (item.Key.bytes < MinimumBytes) continue;
+                Policy.Emit(progress, "optimize-disk", "正在減少主程式的磁碟占用；照片與個人資料保持原樣", done, total);
+                result.attemptedFiles++;
+                try { if (!Compress(command, item.Value, token)) result.failedFiles++; }
+                catch (System.ComponentModel.Win32Exception) { result.failedFiles++; }
+                catch (IOException) { result.failedFiles++; }
+                catch (UnauthorizedAccessException) { result.failedFiles++; }
+                done = checked(done + item.Key.bytes); Policy.Emit(progress, "optimize-disk", "正在減少主程式的磁碟占用；照片與個人資料保持原樣", done, total);
+                if (result.failedFiles > 0) break; // Optional capability failure must not delay every remaining file.
+            }
+            foreach (var item in paths) { token.ThrowIfCancellationRequested(); IndependentFile(item.Value); result.allocatedBytesAfter = checked(result.allocatedBytesAfter + AllocatedBytes(item.Value)); }
+            if (result.failedFiles > 0) result.status = result.failedFiles == result.attemptedFiles ? "unsupported" : "partial";
+            return result;
         }
     }
     // Keeps ZipArchive inside the appended ZIP. It cannot seek into the PE or footer.
@@ -400,16 +545,19 @@ namespace BelkaAvatarCam.BootstrapSetup {
             }
         }
         internal static string Install(Bundle bundle, string target, CancellationToken token, Action<ProgressInfo> progress, bool shortcuts, Action<string> testHook) {
+            return Install(bundle, target, token, progress, shortcuts, false, testHook);
+        }
+        internal static string Install(Bundle bundle, string target, CancellationToken token, Action<ProgressInfo> progress, bool shortcuts, bool optimizeDisk, Action<string> testHook) {
             string mutexName = "Local\\BelkaAvatarCam-Setup-" + Policy.Hash(Encoding.UTF8.GetBytes(Policy.Full(target).ToLowerInvariant())).Substring(0, 24);
             using (var mutex = new Mutex(false, mutexName)) {
                 bool owned = false;
                 try { try { owned = mutex.WaitOne(0); } catch (AbandonedMutexException) { owned = true; }
                     if (!owned) throw new SetupFailure("setup_busy", "另一個安裝程式正在處理，請等它完成後再重試。");
-                    return InstallLocked(bundle, target, token, progress, shortcuts, testHook);
+                    return InstallLocked(bundle, target, token, progress, shortcuts, optimizeDisk, testHook);
                 } finally { if (owned) mutex.ReleaseMutex(); }
             }
         }
-        private static string InstallLocked(Bundle bundle, string target, CancellationToken token, Action<ProgressInfo> progress, bool shortcuts, Action<string> testHook) {
+        private static string InstallLocked(Bundle bundle, string target, CancellationToken token, Action<ProgressInfo> progress, bool shortcuts, bool optimizeDisk, Action<string> testHook) {
             target = Policy.Full(target); string parent = Path.GetDirectoryName(target); Policy.NoReparse(target);
             string id = Guid.NewGuid().ToString("N").Substring(0, Policy.TransactionTokenCharacters);
             string stage = Policy.TransactionPath(parent, Policy.StagePrefix, id), backup = Policy.TransactionPath(parent, Policy.BackupPrefix, id);
@@ -425,7 +573,7 @@ namespace BelkaAvatarCam.BootstrapSetup {
             Policy.NoReparse(parent); Directory.CreateDirectory(parent); Policy.NoReparse(parent);
             DriveInfo drive = new DriveInfo(Path.GetPathRoot(parent));
             if (drive.AvailableFreeSpace < bundle.Manifest.expandedBytes + 4194304) throw new SetupFailure("disk_space", "磁碟空間不足，請先清出至少 " + Ui.Bytes(bundle.Manifest.expandedBytes + 4194304) + " 再安裝。");
-            bool oldMoved = false, newMoved = false, dataMoved = false, emptyRemoved = false; ShortcutTransaction links = null;
+            bool oldMoved = false, newMoved = false, dataMoved = false, emptyRemoved = false, preserveStage = false; ShortcutTransaction links = null;
             try {
                 Policy.NoReparse(stage); Directory.CreateDirectory(stage);
                 using (ZipArchive zip = bundle.OpenZip()) {
@@ -443,7 +591,12 @@ namespace BelkaAvatarCam.BootstrapSetup {
                 }
                 Policy.Emit(progress, "verify-installed", "正在核對已安裝的主程式檔案", 0, 0);
                 Inventory(stage, bundle.Manifest, true, true, token);
-                var installed = new InstallReceipt { schemaVersion = 1, kind = "belka-app-install-v1", manifestSha256 = Policy.ManifestIdentity(bundle.Manifest), package = bundle.Manifest };
+                if (testHook != null) testHook("before-optimize");
+                DiskOptimizationReceipt optimized = optimizeDisk ? DiskOptimization.Apply(stage, bundle.Manifest, token, progress) : new DiskOptimizationReceipt { status = "not-requested" };
+                // Compression is optional; byte-for-byte payload integrity is mandatory.
+                if (optimizeDisk) { Policy.Emit(progress, "verify-installed", "正在確認最佳化後的完整檔案", 0, 0); Inventory(stage, bundle.Manifest, true, true, token); }
+                string optimizationNote = optimized.Message();
+                var installed = new InstallReceipt { schemaVersion = 1, kind = "belka-app-install-v1", manifestSha256 = Policy.ManifestIdentity(bundle.Manifest), package = bundle.Manifest, diskOptimization = optimized };
                 byte[] receipt = Encoding.UTF8.GetBytes(Policy.Json.Serialize(installed));
                 if (receipt.Length > Policy.MaxManifestBytes) throw new SetupFailure("receipt_size", "安裝收據過大，已停止安裝。");
                 using (FileStream output = new FileStream(Policy.Under(stage, Policy.Receipt), FileMode.CreateNew, FileAccess.Write, FileShare.None)) { output.Write(receipt, 0, receipt.Length); output.Flush(true); }
@@ -470,9 +623,10 @@ namespace BelkaAvatarCam.BootstrapSetup {
                 if (testHook != null) testHook("after-new-moved");
                 if (links != null) links.Commit();
                 // Past this point cancellation no longer rolls back a complete installation.
-                if (oldMoved) { Policy.Emit(progress, "cleanup", "主程式已啟用，正在清理已核對的舊版備份", 0, 0); try { Inventory(backup, previous, true, true, CancellationToken.None, false, true); RemoveKnown(backup, previous, true); if (Directory.Exists(backup)) return "安裝完成。原有運作紀錄已保留在 " + backup + "；舊版程式檔案已清理，人物與 data 已沿用。"; } catch { return "程式已安裝；舊版備份含變更或無法移除，已保留在 " + backup; } }
-                return "安裝完成。開啟目的資料夾中的 Belka Avatar Cam.exe，即可選擇照片。";
-            } catch {
+                if (oldMoved) { Policy.Emit(progress, "cleanup", "主程式已啟用，正在清理已核對的舊版備份", 0, 0); try { Inventory(backup, previous, true, true, CancellationToken.None, false, true); RemoveKnown(backup, previous, true); if (Directory.Exists(backup)) return "安裝完成。原有運作紀錄已保留在 " + backup + "；舊版程式檔案已清理，人物與 data 已沿用。" + optimizationNote; } catch { return "程式已安裝；舊版備份含變更或無法移除，已保留在 " + backup + optimizationNote; } }
+                return "安裝完成。開啟目的資料夾中的 Belka Avatar Cam.exe，即可選擇照片。" + optimizationNote;
+            } catch (Exception failure) {
+                preserveStage = failure is SetupFailure && ((SetupFailure)failure).Code == "optimization_process_preserved";
                 if (links != null) { try { links.Rollback(); } catch { /* Preserve both shortcut copies if Windows blocks rollback. */ } }
                 if (dataMoved) {
                     string holder = newMoved ? target : stage;
@@ -490,7 +644,7 @@ namespace BelkaAvatarCam.BootstrapSetup {
                 throw;
             } finally {
                 if (links != null) links.Dispose();
-                if (Directory.Exists(stage)) { try { RemoveKnown(stage, bundle.Manifest); } catch { /* Unknown files are deliberately preserved. */ } }
+                if (!preserveStage && Directory.Exists(stage)) { try { RemoveKnown(stage, bundle.Manifest); } catch { /* Unknown files are deliberately preserved. */ } }
             }
         }
     }
@@ -608,7 +762,7 @@ namespace BelkaAvatarCam.BootstrapSetup {
     internal sealed class Ui : Form {
         private readonly Bundle bundle; private string target;
         private readonly Button install = new DarkButton(), cancel = new DarkButton(), browse = new DarkButton(); private readonly Label status = new Label();
-        private readonly ProgressBar meter = new ProgressBar(); private readonly CheckBox launch = new DarkCheckBox(), createShortcuts = new DarkCheckBox(); private readonly TextBox details = new TextBox(), destination = new TextBox();
+        private readonly ProgressBar meter = new ProgressBar(); private readonly CheckBox launch = new DarkCheckBox(), createShortcuts = new DarkCheckBox(), optimizeDisk = new DarkCheckBox(); private readonly TextBox details = new TextBox(), destination = new TextBox();
         private readonly System.Windows.Forms.Timer watchdog = new System.Windows.Forms.Timer();
         private CancellationTokenSource cancellation; private bool busy, installed, committing; private DateTime lastProgress, lastUiProgress; private string currentPhaseMessage;
         internal static string Bytes(long value) { return value < 1000000 ? value.ToString(CultureInfo.InvariantCulture) + " B" : value < 1000000000 ? (value / 1000000.0).ToString("0.0", CultureInfo.InvariantCulture) + " MB" : (value / 1000000000.0).ToString("0.00", CultureInfo.InvariantCulture) + " GB"; }
@@ -616,22 +770,24 @@ namespace BelkaAvatarCam.BootstrapSetup {
             this.bundle = bundle;
             string downloads; try { downloads = Native.Downloads(); } catch { downloads = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory); }
             destination.Text = String.IsNullOrWhiteSpace(downloads) ? "" : Path.Combine(downloads, "BelkaAvatarCam");
-            Text = "安裝 Belka Avatar Cam · 安裝介面 2"; ClientSize = new Size(680, 720); MinimumSize = new Size(640, 600); StartPosition = FormStartPosition.CenterScreen;
+            Text = "安裝 Belka Avatar Cam · 安裝介面 3"; ClientSize = new Size(680, 720); MinimumSize = new Size(640, 600); StartPosition = FormStartPosition.CenterScreen;
             Font = new Font("Microsoft JhengHei UI", 10); BackColor = Color.FromArgb(13, 13, 13); ForeColor = Color.FromArgb(244, 244, 246); AutoScaleDimensions = new SizeF(96, 96); AutoScaleMode = AutoScaleMode.Dpi;
             var outer = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(24), ColumnCount = 1, RowCount = 5 };
             outer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100)); outer.RowStyles.Add(new RowStyle(SizeType.Percent, 100)); outer.RowStyles.Add(new RowStyle(SizeType.AutoSize)); outer.RowStyles.Add(new RowStyle(SizeType.AutoSize)); outer.RowStyles.Add(new RowStyle(SizeType.AutoSize)); outer.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             var body = new Panel { Dock = DockStyle.Fill, AutoScroll = true, Margin = new Padding(0) };
-            var layout = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, ColumnCount = 1, RowCount = 6, Margin = new Padding(0) };
+            var layout = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, ColumnCount = 1, RowCount = 8, Margin = new Padding(0) };
             layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-            for (int row = 0; row < 6; row++) layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            for (int row = 0; row < 8; row++) layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             var title = new Label { Text = "安裝到你選的資料夾", AutoSize = true, Font = new Font(Font.FontFamily, 17, FontStyle.Bold), Margin = new Padding(0, 0, 0, 16) };
-            var summary = new Label { AutoSize = true, MaximumSize = new Size(610, 0), Text = "主程式安裝後使用 " + Bytes(bundle.Manifest.expandedBytes) + "。照片、設定、人物素材與元件保存在程式旁的 data；關閉後可以整個資料夾搬移。", Margin = new Padding(0, 0, 0, 16) };
+            var summary = new Label { AutoSize = true, MaximumSize = new Size(610, 0), Text = "主程式檔案合計 " + Bytes(bundle.Manifest.expandedBytes) + "；磁碟實際占用依最佳化結果而定。照片、設定、人物素材與元件保存在程式旁的 data；關閉後可以整個資料夾搬移。", Margin = new Padding(0, 0, 0, 16) };
             var storage = new Label { AutoSize = true, MaximumSize = new Size(610, 0), ForeColor = Color.FromArgb(205, 205, 205), Text = "第一次製作人物動態還需要運算元件。主程式會先檢查 GPU／CPU，列出所選方案的下載量、空間與等待時間，確認後才安裝。\r\n這裡只安裝主程式，不會開始製作動態。", Margin = new Padding(0, 0, 0, 16) };
             var location = new Label { AutoSize = true, MaximumSize = new Size(610, 0), Text = "安裝到：", Margin = new Padding(0, 0, 0, 8) };
             var destinationRow = new TableLayoutPanel { AutoSize = true, Dock = DockStyle.Top, ColumnCount = 2, Margin = new Padding(0, 0, 0, 16) };
             destinationRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100)); destinationRow.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
             destination.Name = "destination"; destination.AccessibleName = "安裝資料夾"; destination.Dock = DockStyle.Fill; destination.Margin = new Padding(0, 7, 12, 0); destination.BackColor = Color.FromArgb(16, 17, 17); destination.ForeColor = ForeColor;
             browse.Name = "browse-destination"; browse.Text = "瀏覽(&B)…"; browse.Size = new Size(110, 38); destinationRow.Controls.Add(destination); destinationRow.Controls.Add(browse);
+            optimizeDisk.Name = "optimize-disk"; optimizeDisk.Text = "減少主程式的磁碟占用(&O)"; optimizeDisk.AccessibleName = "減少主程式的磁碟占用"; optimizeDisk.AutoSize = true; optimizeDisk.Checked = true; optimizeDisk.Margin = new Padding(0, 0, 0, 8);
+            var optimizeNote = new Label { AutoSize = true, MaximumSize = new Size(610, 0), ForeColor = Color.FromArgb(205, 205, 205), Text = "使用 Windows 透明壓縮，安裝會多花一些時間。只處理新主程式，照片與 data 保持原樣；不支援時照常完成安裝。", Margin = new Padding(0, 0, 0, 16) };
             var cameraNote = new Label { AutoSize = true, MaximumSize = new Size(610, 0), Text = "虛擬鏡頭仍需由主程式另外引導登錄到 Windows；刪除主程式資料夾不會自動移除已登錄的鏡頭。此候選版尚未數位簽章。", ForeColor = Color.FromArgb(156, 156, 157), Margin = new Padding(0, 0, 0, 16) };
             status.Name = "install-stage"; status.Text = "按「安裝」將程式安裝到你選的資料夾。升級時會保留原有 data。"; status.AutoSize = true; status.MaximumSize = new Size(610, 0); status.Margin = new Padding(0, 0, 0, 12);
             meter.Name = "install-meter"; meter.Dock = DockStyle.Top; meter.Height = 20; meter.Margin = new Padding(0, 0, 0, 12); meter.Visible = false;
@@ -641,7 +797,7 @@ namespace BelkaAvatarCam.BootstrapSetup {
             var buttons = new FlowLayoutPanel { AutoSize = true, FlowDirection = FlowDirection.LeftToRight, Dock = DockStyle.Top };
             install.Name = "install-action"; install.Text = "安裝(&I)"; install.Size = new Size(180, 42); install.BackColor = Color.White; install.ForeColor = Color.Black; install.UseVisualStyleBackColor = false;
             cancel.Name = "cancel-action"; cancel.Text = "取消(&C)"; cancel.Size = new Size(120, 42); buttons.Controls.Add(install); buttons.Controls.Add(cancel);
-            foreach (Control control in new Control[] { title, summary, storage, location, destinationRow, cameraNote }) layout.Controls.Add(control);
+            foreach (Control control in new Control[] { title, summary, storage, location, destinationRow, optimizeDisk, optimizeNote, cameraNote }) layout.Controls.Add(control);
             var progressPanel = new TableLayoutPanel { Name = "install-progress", AutoSize = true, Dock = DockStyle.Top, ColumnCount = 1, RowCount = 3, Margin = new Padding(0, 12, 0, 12) };
             progressPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
             for (int row = 0; row < 3; row++) progressPanel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
@@ -649,7 +805,7 @@ namespace BelkaAvatarCam.BootstrapSetup {
             body.Controls.Add(layout); outer.Controls.Add(body); outer.Controls.Add(createShortcuts); outer.Controls.Add(launch); outer.Controls.Add(progressPanel); outer.Controls.Add(buttons); Controls.Add(outer); AcceptButton = install; CancelButton = cancel;
             Action fitText = () => {
                 int width = Math.Max(240, body.ClientSize.Width - 20);
-                foreach (Label label in new[] { title, summary, storage, cameraNote }) label.MaximumSize = new Size(width, 0);
+                foreach (Label label in new[] { title, summary, storage, optimizeNote, cameraNote }) label.MaximumSize = new Size(width, 0);
                 status.MaximumSize = new Size(Math.Max(240, progressPanel.ClientSize.Width), 0);
             };
             Resize += (sender, args) => fitText(); fitText();
@@ -680,17 +836,17 @@ namespace BelkaAvatarCam.BootstrapSetup {
         }
         private async Task BeginInstallation() {
             try { target = Policy.Destination(destination.Text); destination.Text = target; } catch (Exception error) { status.Text = error.Message; destination.Focus(); return; }
-            bool shortcuts = createShortcuts.Checked; destination.ReadOnly = true; browse.Enabled = false; createShortcuts.Enabled = false;
+            bool shortcuts = createShortcuts.Checked, optimize = optimizeDisk.Checked; destination.ReadOnly = true; browse.Enabled = false; createShortcuts.Enabled = false; optimizeDisk.Enabled = false;
             busy = true; committing = false; install.Enabled = false; cancel.Text = "取消(&C)"; cancellation = new CancellationTokenSource(); details.Visible = true; details.Clear(); lastProgress = DateTime.MinValue; lastUiProgress = DateTime.UtcNow;
             currentPhaseMessage = "正在檢查目的位置與既有程式"; status.Text = currentPhaseMessage; meter.Visible = true; meter.Style = ProgressBarStyle.Marquee;
             try {
                 var progress = new Progress<ProgressInfo>(ShowProgress);
                 Action<ProgressInfo> report = value => { if ((DateTime.UtcNow - lastProgress).TotalMilliseconds >= 100 || value.Done == value.Total || value.Total == 0) { lastProgress = DateTime.UtcNow; ((IProgress<ProgressInfo>)progress).Report(value); } };
-                string outcome = await Task.Run(() => Installation.Install(bundle, target, cancellation.Token, report, shortcuts, null));
+                string outcome = await Task.Run(() => Installation.Install(bundle, target, cancellation.Token, report, shortcuts, optimize, null));
                 installed = true; status.Text = outcome; details.Text = "目的資料夾：" + target; meter.Style = ProgressBarStyle.Continuous; meter.Value = 100; launch.Enabled = true; install.Text = launch.Checked ? "完成並開啟(&F)" : "完成(&F)";
             } catch (OperationCanceledException) { status.Text = "安裝已取消，原有程式與個人 data 保持原樣。可以再次按「安裝」。"; meter.Style = ProgressBarStyle.Continuous; meter.Value = 0; }
             catch (Exception error) { var failure = error as SetupFailure; status.Text = failure == null ? "安裝未完成，原有檔案已保留。請關閉程式並重試。" : failure.Message; details.Text = failure == null ? error.GetType().Name + ": " + error.Message : "錯誤代碼：" + failure.Code; meter.Style = ProgressBarStyle.Continuous; meter.Value = 0; }
-            finally { busy = false; cancellation.Dispose(); cancellation = null; install.Enabled = true; cancel.Enabled = true; destination.ReadOnly = installed; browse.Enabled = !installed; createShortcuts.Enabled = !installed; cancel.Text = installed ? "關閉(&C)" : "取消(&C)"; install.Focus(); }
+            finally { busy = false; cancellation.Dispose(); cancellation = null; install.Enabled = true; cancel.Enabled = true; destination.ReadOnly = installed; browse.Enabled = !installed; createShortcuts.Enabled = !installed; optimizeDisk.Enabled = !installed; cancel.Text = installed ? "關閉(&C)" : "取消(&C)"; install.Focus(); }
         }
         private void Finish() { if (launch.Checked) { try { Policy.NoReparse(target); Process.Start(new ProcessStartInfo(Policy.Under(target, bundle.Manifest.executable)) { WorkingDirectory = target, UseShellExecute = true }); } catch { status.Text = "程式已安裝，請從目的資料夾開啟 Belka Avatar Cam.exe。"; return; } } Close(); }
     }

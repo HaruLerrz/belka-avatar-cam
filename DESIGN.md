@@ -241,3 +241,13 @@ README 與 Release 以一般使用者「選自己的平台並取得主程式」�
 - **open-design**：`references/craft/typography-hierarchy.md` 的單一主要入口與可追蹤閱讀順序，以及 `references/craft/laws-of-ux.md` 的鄰近分組與選擇負擔原則。三平台列成同一張精簡表格，Windows 額外元件與 Mac 限制緊鄰下載，繁中說明維持短段落。
 
 本節僅規範文件導覽，未改動 App 的主視覺、製作流程或功能驗收標準。
+
+## 2026-12-14：啟動與安裝器的整合候選
+
+本輪沿用本文件已確認的 Raycast 視覺、系統繁中字體及既有原生控制項。awesome-design-md 的層級與主要操作、awesome-design-systems 的鍵盤／狀態辨識，以及 open-design 的狀態覆蓋、可取消與錯誤保留原則，分別用於下面的啟動回饋與既有安裝選項；沒有加入新的框架、字型或樣式系統。
+
+以黑格爾式設計思辨檢查時間順序：一般使用者先需要可操作的主畫面，已保存人物和製作元件再於背景核對；未通過人物完整性與預覽門檻前仍不開放輸出。載入狀態集中於既有 panel，提供重新載入與改選照片；取消或失敗保留原素材，新的操作不能被較晚完成的舊工作覆蓋。
+
+Windows 安裝器沿用先選目的地、再安裝的流程。「減少主程式的磁碟占用」預設勾選但可取消；附上時間成本與只處理本次新程式 stage 的說明，保持取消、錯誤後輸入與鍵盤焦點。這次整合的背景 fixture 與合成資料測試，不代替前景操作、DPI、壓縮後 GUI 啟動或會議驗收。詳見本輪整合驗證報告。
+
+實讀補查：Raycast `Typography/Hierarchy` 與 `Layout`；Fluent [Checkbox](https://fluent2.microsoft.design/components/web/react/core/checkbox/usage) 與 [Progress bar](https://fluent2.microsoft.design/components/web/react/core/progressbar/usage) 的正向標籤、提交後生效、實際階段及錯誤下一步；open-design `references/craft/state-coverage.md` 的載入／空白／失敗與保留輸入，以及 `accessibility-baseline.md` 的焦點、文字辨識原則。這些參照用於沿用並核對既定互動，不構成完整無障礙或法規驗收。

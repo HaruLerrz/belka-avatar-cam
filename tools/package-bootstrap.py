@@ -22,6 +22,9 @@ from dataclasses import dataclass
 sys.dont_write_bytecode = True
 from package import ROOT, RELEASE, CACHE, MANIFEST, MODELS, native_architecture, safe_name, sha256, source_snapshot, zip_info
 
+from publication_inputs import publication_notice_inputs,project_source_inputs,source_revision_notice,json_bytes,add_publication_source_arguments,publication_source_options
+from package_dist_policy import include_runtime_dist
+
 TARGET = 'win32-x64'
 VERSION = '0.1.0-dev.6'
 BOOTSTRAP_MANIFEST = ROOT / 'tools/runtime-bootstrap/runtime-manifest-win32-x64.json'
@@ -248,7 +251,7 @@ def cuda_bootstrap_inputs(cpu, cpu_files):
         raise ValueError('Combined bootstrap assets exceed 32 MiB')
     return manifest, files
 
-def build_plan(timestamp):
+def build_plan(timestamp,**source_options):
     app = json.loads(repo_file('package.json').read_text(encoding='utf-8'))
     if app.get('name') != 'belka-avatar-cam' or app.get('version') != VERSION or app.get('main') != 'dist/main.cjs' or app.get('private') is not True:
         raise ValueError('Only the explicitly labelled Windows dev.6 bootstrap app may be packaged')
@@ -264,7 +267,7 @@ def build_plan(timestamp):
     cuda_bootstrap, cuda_files = cuda_bootstrap_inputs(bootstrap, bootstrap_files)
     bootstrap_files += cuda_files
     electron = cached(MANIFEST['targets'][TARGET]['electron'])
-    source, revision, status = source_snapshot(timestamp)
+    source, revision, status, publication_source = project_source_inputs(ROOT,timestamp,source_snapshot,build_identity,**source_options)
     base = 'Belka Avatar Cam-' + TARGET + '/'
     resources = base + 'resources/'
     entries, names = [], set()
@@ -309,7 +312,8 @@ def build_plan(timestamp):
             elif file.is_file():
                 relative = file.relative_to(dist).as_posix()
                 actual_dist.add(relative)
-                add(resources + 'app/dist/' + relative, file=file)
+                if include_runtime_dist(relative):
+                    add(resources + 'app/dist/' + relative, file=file)
             else:
                 raise ValueError('Unknown desktop build entry')
     if not required <= actual_dist:
@@ -323,7 +327,10 @@ def build_plan(timestamp):
         add(resources + 'runtime-bootstrap/' + member, file=file, expected_sha=digest)
     bootstrap_manifest_sha = bootstrap_files[0][2]
     add(base + 'SOURCE-CODE.zip', data=source)
-    add(resources + 'licenses/BUILD-SOURCE-REVISION.txt', data=('Base revision: ' + revision + '\nWorking changes included in SOURCE-CODE.zip:\n' + status).encode())
+    add(resources + 'licenses/BUILD-SOURCE-REVISION.txt', data=source_revision_notice(revision,status,publication_source))
+    add(base + 'SOURCE-CODE-PROVENANCE.json', data=json_bytes(publication_source))
+    for relative, notice, digest in publication_notice_inputs(ROOT):
+        add(resources + relative, file=notice, expected_sha=digest)
     add(resources + 'licenses/Microsoft-Windows-Camera-MIT.txt', file=repo_file('native/windows/LICENSE.microsoft.txt'))
     for artifact in MANIFEST['sources']:
         if artifact['name'].startswith(('mediapipe-', 'model-card-')):
@@ -367,7 +374,7 @@ def build_plan(timestamp):
         'embeddedPythonRuntime': False, 'embeddedNeuralModels': False, 'playbackRequiresPython': False}
     add(resources + 'BOOTSTRAP-PACKAGE-INPUTS.json', data=(json.dumps(inputs, ensure_ascii=False, indent=2) + '\n').encode())
     return {'entries': entries, 'electron': electron, 'electronSha256': MANIFEST['targets'][TARGET]['electron']['sha256'], 'base': base, 'resources': resources,
-        'buildIdentity': build_identity, 'source': {'baseRevision': revision, 'workingChanges': status, 'sourceSnapshotSha256': hashlib.sha256(source).hexdigest()},
+        'buildIdentity': build_identity, 'source': {'baseRevision': revision, 'workingChanges': status, 'sourceSnapshotSha256': hashlib.sha256(source).hexdigest(), 'publicationSource': publication_source},
         'bootstrap': {'manifestSha256': bootstrap_manifest_sha, 'sizes': sizes, 'cuda': {'manifestSha256': cuda_files[0][2], 'sizes': cuda_bootstrap['sizes']}}, 'native': native, 'policy': policy}
 
 def stream_plan(plan, sink, timestamp):
@@ -426,11 +433,11 @@ def verify_archive(file, expected, base):
         raise ValueError('Required native architecture checks are incomplete')
     return {'zipCrc': 'pass', 'everyArchivedFileSha256': 'pass', 'electronAndNativeArchitecture': 'x64', 'nativeInstallerBinding': 'manifest-and-existing-static-resource-audit', 'embeddedCpuRuntime': False, 'embeddedNeuralModels': False}
 
-def package(check_only=False):
+def package(check_only=False,**source_options):
     now = dt.datetime.now(dt.timezone.utc)
     stamp = now.strftime('%Y%m%dT%H%M%SZ')
     timestamp = (now.year, now.month, now.day, now.hour, now.minute, now.second)
-    plan = build_plan(timestamp)
+    plan = build_plan(timestamp,**source_options)
     existing = release_bytes()
     limit = min(plan['policy']['maxDeliveryBytes'], plan['policy']['maxReleaseBytes'] - existing - RECEIPT_RESERVE)
     if limit <= 0:
@@ -494,8 +501,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--target', choices=[TARGET], default=TARGET)
     parser.add_argument('--check-inputs', action='store_true', help='Verify all inputs and count exact ZIP bytes, without writing a ZIP')
+    add_publication_source_arguments(parser)
     args = parser.parse_args()
-    package(check_only=args.check_inputs)
+    package(check_only=args.check_inputs,**publication_source_options(args))
 
 if __name__ == '__main__':
     main()

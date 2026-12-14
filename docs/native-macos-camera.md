@@ -128,3 +128,9 @@ python3 -B tools/stage-native-macos.py --arch arm64 \
 也可以分開操作：完成簽名公證後，使用 `--release-app '<repo>/build/.../Belka Avatar Cam.app' --native-build '<repo>/build/native-macos-v1' --arch arm64 --release`。ZIP 產生前會再次檢查 code signatures、原生 signing IDs／Team、sandbox／app-group／安裝 entitlement、stapled ticket、Gatekeeper、runtime／模型／來源快照；ZIP 後再查 CRC、原生位元組及 symlink。新檔位於 `release/`，帶版本、native、UTC、架構及獨立 SHA／receipt；不覆蓋原型套件。
 
 這個入口也未在 Mac 執行。即使日後簽名公證全部通過，交付收據仍會把原生 consumer／系統啟用／Webex 記為未驗證，直到有對應實機證據。
+
+## 2026-12-14：main 整合候選的接線界線
+
+此整合分支已接上 App 封裝內明列的 `belkaMacCameraBackend`：`native-cmio` 或 `obs-cmioextension`。封裝設定損壞、缺少或未知時回報錯誤；選原生後缺少元件不暗轉 OBS。一般使用者不需編輯 JSON。既有公開 Mac 候選仍使用官方 OBS 元件。
+
+原生 staging 已接齊目前 GUI、worker、WASM、build-info 與固定 first-use 資產，並保留 manifest、來源、簽章、公證及收據門檻。Windows 上的 fixture 只驗證接線與拒絕行為；目前沒有 Mac／Xcode／Apple 簽章資源，原生編譯、extension 啟用、Gatekeeper、arm64／Intel 真機與 Webex 仍未完成。自有鏡頭免 OBS 尚不能當作已交付產品。
