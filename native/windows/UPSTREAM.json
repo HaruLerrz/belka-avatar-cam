@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/microsoft/Windows-Camera",
+  "revision": "626f8b19c5f367602f2e89c6b314573d3776c9df",
+  "license": "MIT",
+  "licenseFile": "LICENSE.microsoft.txt",
+  "scope": "Software SimpleMediaSource/SimpleMediaStream state machine only; hardware and augmented camera paths excluded; frame generator rewritten for actual Belka BGRA pipe.",
+  "files": [
+    {
+      "path": "native/windows/media-source/SimpleMediaSource.cpp",
+      "upstreamPath": "Samples/VirtualCamera/VirtualCameraMediaSource/SimpleMediaSource.cpp",
+      "upstreamGitBlob": "3b65b2b1365854837cf63bdd069c3814f4b4d2bd",
+      "adapted": true
+    },
+    {
+      "path": "native/windows/media-source/SimpleMediaSource.h",
+      "upstreamPath": "Samples/VirtualCamera/VirtualCameraMediaSource/SimpleMediaSource.h",
+      "upstreamGitBlob": "a5562896b9320c0033d0d7003ae35ad1a1cff366",
+      "adapted": true
+    },
+    {
+      "path": "native/windows/media-source/SimpleMediaStream.cpp",
+      "upstreamPath": "Samples/VirtualCamera/VirtualCameraMediaSource/SimpleMediaStream.cpp",
+      "upstreamGitBlob": "081168cdd7b774eb95118002cd2c750653389645",
+      "adapted": true
+    },
+    {
+      "path": "native/windows/media-source/SimpleMediaStream.h",
+      "upstreamPath": "Samples/VirtualCamera/VirtualCameraMediaSource/SimpleMediaStream.h",
+      "upstreamGitBlob": "6d6d6656179fe467b86c8bd6b95e523b30dafa5e",
+      "adapted": true
+    },
+    {
+      "path": "native/windows/media-source/SimpleFrameGenerator.h",
+      "upstreamPath": "Samples/VirtualCamera/VirtualCameraMediaSource/SimpleFrameGenerator.h",
+      "upstreamGitBlob": "4a845ec6c398f06fcb7516faf1c2d47cda1876cb",
+      "adapted": true
+    },
+    {
+      "path": "native/windows/media-source/VirtualCameraMediaSourceActivate.cpp",
+      "upstreamPath": "Samples/VirtualCamera/VirtualCameraMediaSource/VirtualCameraMediaSourceActivate.cpp",
+      "upstreamGitBlob": "fd491af12227e69161ff2f29695ad3c607094fcd",
+      "adapted": true
+    },
+    {
+      "path": "native/windows/media-source/VirtualCameraMediaSourceActivate.h",
+      "upstreamPath": "Samples/VirtualCamera/VirtualCameraMediaSource/VirtualCameraMediaSourceActivate.h",
+      "upstreamGitBlob": "08c714fb49a685e616bf60ecda53891528632709",
+      "adapted": true
+    },
+    {
+      "path": "native/windows/media-source/VirtualCameraMediaSource.h",
+      "upstreamPath": "Samples/VirtualCamera/VirtualCameraMediaSource/VirtualCameraMediaSource.h",
+      "upstreamGitBlob": "01daeaaea236a2f50426debc16894190f347bd8b",
+      "adapted": true
+    },
+    {
+      "path": "native/windows/media-source/pch.h",
+      "upstreamPath": "Samples/VirtualCamera/VirtualCameraMediaSource/pch.h",
+      "upstreamGitBlob": "d92ab689e33daf4ed4db3a682fc838ecd665cf8f",
+      "adapted": true
+    },
+    {
+      "path": "native/windows/media-source/winrtCommon.cpp",
+      "upstreamPath": "Samples/VirtualCamera/VirtualCameraMediaSource/winrtCommon.cpp",
+      "upstreamGitBlob": "9e1425afc60429b6f72f360bc30be09d9a290974",
+      "adapted": true
+    },
+    {
+      "path": "native/windows/media-source/dllmain.cpp",
+      "upstreamPath": "Samples/VirtualCamera/VirtualCameraMediaSource/dllmain.cpp",
+      "upstreamGitBlob": "82f1ac25e2def16cbcd134541f9c41cbf4b834e5",
+      "adapted": true
+    },
+    {
+      "path": "native/windows/media-source/VirtualCameraMediaSource.def",
+      "upstreamPath": "Samples/VirtualCamera/VirtualCameraMediaSource/VirtualCameraMediaSource.def",
+      "upstreamGitBlob": "44d0dd5b765b07c64ae1e9a76063f63358c19f3a",
+      "adapted": true
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Microsoft.Windows.CppWinRT",
+      "version": "3.0.260520.1",
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.windows.cppwinrt/3.0.260520.1/microsoft.windows.cppwinrt.3.0.260520.1.nupkg",
+      "sha256": "d22e2e26133d63217ae26e91b1685fb024b03a508a78af645f8347a3126c8435",
+      "license": "licenses/CppWinRT-MIT.txt"
+    },
+    {
+      "name": "Microsoft.Windows.ImplementationLibrary",
+      "version": "1.0.260126.7",
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.windows.implementationlibrary/1.0.260126.7/microsoft.windows.implementationlibrary.1.0.260126.7.nupkg",
+      "sha256": "7d67bc71dd0edc342db44ea0334ac9b6a1776514f81694b0b5b3c7ac9d608e42",
+      "license": "licenses/WIL-MIT.txt",
+      "notices": "licenses/WIL-ThirdPartyNotices.txt"
+    }
+  ]
+}

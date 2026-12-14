@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "electron_version": "45.6.1",
+  "python_version": "3.11.18+20261201",
+  "pyvirtualcam_version": "0.15.0",
+  "numpy_version": "2.2.6",
+  "sources": [
+    {
+      "name": "pyvirtualcam-dbac4732.tar.gz",
+      "url": "https://codeload.github.com/letmaik/pyvirtualcam/tar.gz/dbac4732168c21f1337e30182957130f678aa058",
+      "sha256": "c4a706bc192a5914b0aa02761daa755ba5d72c2724b77b207c6b17a4c6609782",
+      "size": 2667363
+    },
+    {
+      "name": "libyuv-19bbedfd.tar.gz",
+      "url": "https://chromium.googlesource.com/libyuv/libyuv/+archive/19bbedfd3e37329900d34e104021f04d7205ad78.tar.gz",
+      "sha256": "f47c7c8757ba56fcf5b20572c034f54be33e3a49c1666265e81fbba74cb704f0",
+      "size": 521491
+    },
+    {
+      "name": "mediapipe-apache-2.0.txt",
+      "url": "https://raw.githubusercontent.com/google-ai-edge/mediapipe/v0.10.21/LICENSE",
+      "sha256": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8",
+      "size": 12331
+    },
+    {
+      "name": "model-card-multiclass-segmentation.pdf",
+      "url": "https://storage.googleapis.com/mediapipe-assets/Model%20Card%20Multiclass%20Segmentation.pdf",
+      "sha256": "59372fce0666d4c75b3877540fa77f80ac4b2a0f75e914711417f85fc490a9e6",
+      "size": 1378158
+    },
+    {
+      "name": "model-card-face-mesh-v2.pdf",
+      "url": "https://storage.googleapis.com/mediapipe-assets/Model%20Card%20MediaPipe%20Face%20Mesh%20V2.pdf",
+      "sha256": "c6add060f4ebfb37b2690136b6c711c7e5fcb7038baa2649ae3338b83979565a",
+      "size": 3476420
+    },
+    {
+      "name": "model-card-blendshape-v2.pdf",
+      "url": "https://storage.googleapis.com/mediapipe-assets/Model%20Card%20Blendshape%20V2.pdf",
+      "sha256": "c8e9cf60a39998f4b341740623917590e050d1c97004e2de4568d84e026445ae",
+      "size": 2324099
+    },
+    {
+      "name": "model-card-blazeface-short-range.pdf",
+      "url": "https://storage.googleapis.com/mediapipe-assets/MediaPipe%20BlazeFace%20Model%20Card%20(Short%20Range).pdf",
+      "sha256": "cd335c06fc0de7807cd815a0777a697932598bcdb28fa98adaaabf847485f758",
+      "size": 434425
+    }
+  ],
+  "targets": {
+    "win32-x64": {
+      "electron": {
+        "name": "electron-v45.6.1-win32-x64.zip",
+        "url": "https://github.com/electron/electron/releases/download/v45.6.1/electron-v45.6.1-win32-x64.zip",
+        "sha256": "e7677a96d51a3c6f4eb6b3d9fc68600f50720e31b9d9ce2f5afab1bbe091348d",
+        "size": 158652403
+      },
+      "python": {
+        "name": "cpython-3.11.18+20261201-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.11.18%2B20261201-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+        "sha256": "2d16757ea05436136798e235dd87ba3f92fc8691d77c9898e6746f26379430c3",
+        "size": 25494767
+      },
+      "wheels": [
+        {
+          "name": "pyvirtualcam-0.15.0-cp311-cp311-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/4d/31/2358488ebc4b75ae3e72d9e545808d18eb072a1afd3d439912f3cfe9f9a3/pyvirtualcam-0.15.0-cp311-cp311-win_amd64.whl",
+          "sha256": "e79c51d59e76ec568320a98b776501ebf4cab482cd2cde6286889e173c23c265",
+          "size": 187936
+        },
+        {
+          "name": "numpy-2.2.6-cp311-cp311-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/31/0a/f354fb7176b81747d870f7991dc763e157a934c717b67b58456bc63da3df/numpy-2.2.6-cp311-cp311-win_amd64.whl",
+          "sha256": "e8213002e427c69c45a52bbd94163084025f533a55a59d6f9c5b820774ef3303",
+          "size": 12907455
+        }
+      ]
+    },
+    "darwin-arm64": {
+      "electron": {
+        "name": "electron-v45.6.1-darwin-arm64.zip",
+        "url": "https://github.com/electron/electron/releases/download/v45.6.1/electron-v45.6.1-darwin-arm64.zip",
+        "sha256": "dc75a922132e76691ab5fbbbd35c57faf0f584752ceb047cdb1cd207b3711eec",
+        "size": 120954392
+      },
+      "python": {
+        "name": "cpython-3.11.18+20261201-aarch64-apple-darwin-install_only_stripped.tar.gz",
+        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.11.18%2B20261201-aarch64-apple-darwin-install_only_stripped.tar.gz",
+        "sha256": "8397e5fe7591681a0634ecaf77667dd0ed318929ffbe7c913551f4983d16c9e2",
+        "size": 27017791
+      },
+      "wheels": [
+        {
+          "name": "pyvirtualcam-0.15.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/3a/b9/4857bf44246428490a2322bee2529e2ae954190b9975bfd03d366419a4ae/pyvirtualcam-0.15.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "034518d0e2936ff03cca36c36725a7c0d824a41f802f39bade1378b6d8c0cf3e",
+          "size": 629443
+        },
+        {
+          "name": "numpy-2.2.6-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/b3/2b/64e1affc7972decb74c9e29e5649fac940514910960ba25cd9af4488b66c/numpy-2.2.6-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "c820a93b0255bc360f53eca31a0e676fd1101f673dda8da93454a12e23fc5f7a",
+          "size": 14406743
+        }
+      ]
+    },
+    "darwin-x64": {
+      "electron": {
+        "name": "electron-v45.6.1-darwin-x64.zip",
+        "url": "https://github.com/electron/electron/releases/download/v45.6.1/electron-v45.6.1-darwin-x64.zip",
+        "sha256": "038b5d278513e9044f99d6848cb6fbe1fdf86665fc6ac620e4f08e8956130352",
+        "size": 125355310
+      },
+      "python": {
+        "name": "cpython-3.11.18+20261201-x86_64-apple-darwin-install_only_stripped.tar.gz",
+        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.11.18%2B20261201-x86_64-apple-darwin-install_only_stripped.tar.gz",
+        "sha256": "bfd91068a368367026203f9a78b7992328bc573cc71f9177c551bcc7c7803939",
+        "size": 26931142
+      },
+      "wheels": [
+        {
+          "name": "pyvirtualcam-0.15.0-cp311-cp311-macosx_10_9_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/25/91/b9b48c08953d6f910efcd2beac76218aa037c95a849b8826171224bcd235/pyvirtualcam-0.15.0-cp311-cp311-macosx_10_9_x86_64.whl",
+          "sha256": "15398592c2cd1fd5907580b97e4c9784f21d5d0eae294513b7ac6adb50809b4b",
+          "size": 622552
+        },
+        {
+          "name": "numpy-2.2.6-cp311-cp311-macosx_10_9_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/da/a8/4f83e2aa666a9fbf56d6118faaaf5f1974d456b1823fda0a176eff722839/numpy-2.2.6-cp311-cp311-macosx_10_9_x86_64.whl",
+          "sha256": "f9f1adb22318e121c5c69a09142811a201ef17ab257a1e66ca3025065b7f53ae",
+          "size": 21176963
+        }
+      ]
+    }
+  }
+}

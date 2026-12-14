@@ -1,0 +1,2347 @@
+{
+  "schemaVersion": 1,
+  "kind": "CLEAN_SOURCE_FILE_POLICY",
+  "rootPackageWithoutRebuildMarkerSha256": "4a0ea36ed335ff4edc88f3237460af70cab7c421a9db5e6ad92e2879248075c0",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "mode": "100644",
+      "bytes": 1711,
+      "sha256": "8d23ec44db4ab55d7e4fa5d2e72b03b1b4fd282bcda370975dcdcf8605914d2e"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "bytes": 200,
+      "sha256": "06780cb71a74f717a8e578f74d37a582db55453cc45abb96d14c50108dde587d"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "bytes": 1066,
+      "sha256": "6d68fcb159c647e32920d1aea7a261f05d93a60a33ce1e98abda56b8666dcace"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "bytes": 1413,
+      "sha256": "d0417682158b46843632eb297a27c31928b26894591f5672106317fdc9cf23d6"
+    },
+    {
+      "path": "SOURCE-CLEANUP.md",
+      "mode": "100644",
+      "bytes": 851,
+      "sha256": "828d9579cb56807052856a224b2207f7a49f6623623a601d7b2e4b0cb5f793e0"
+    },
+    {
+      "path": "SOURCE-CONTENTS.md",
+      "mode": "100644",
+      "bytes": 792,
+      "sha256": "6c0af7c155415fb12a6237c01ed572cbdad12d078714d1da4d286bdeab3e8478"
+    },
+    {
+      "path": "apps/desktop/acceleration.ts",
+      "mode": "100644",
+      "bytes": 18296,
+      "sha256": "1b90408c9509d3fb539cd894334a4eedf0a74d4884ba5df7a7cee48e44c39a4e"
+    },
+    {
+      "path": "apps/desktop/asset-workflow.ts",
+      "mode": "100644",
+      "bytes": 12178,
+      "sha256": "ef4634a4298c390d0b6a86e0ead1302e7434d664de4a509e8e8bd8b8e67291e1"
+    },
+    {
+      "path": "apps/desktop/avatar-change-protocol.ts",
+      "mode": "100644",
+      "bytes": 3174,
+      "sha256": "5bbcdd48825b93228192ece8be9131ef6135d14ea44cf6dc5c3669642173c391"
+    },
+    {
+      "path": "apps/desktop/body-layer-source.ts",
+      "mode": "100644",
+      "bytes": 7544,
+      "sha256": "350618020892e40719da74c8873fec3a9611dd870f792b31710769e45351bd2e"
+    },
+    {
+      "path": "apps/desktop/build-identity.ts",
+      "mode": "100644",
+      "bytes": 1720,
+      "sha256": "53ac319483dd4fc1feeb79215bd0e6a5cf315b2fbfbe41743e86af14d89d3ec3"
+    },
+    {
+      "path": "apps/desktop/camera-backend.ts",
+      "mode": "100644",
+      "bytes": 5390,
+      "sha256": "08857bc02501025987290a0d20891ebf3dcb62052e8fc160d2d1d9ffbacdb962"
+    },
+    {
+      "path": "apps/desktop/camera-guidance.ts",
+      "mode": "100644",
+      "bytes": 814,
+      "sha256": "5afae161eba540b4b148c7fa2896db4911954f26e835c5a9f6df9497258c4a41"
+    },
+    {
+      "path": "apps/desktop/camera-installer.ts",
+      "mode": "100644",
+      "bytes": 1827,
+      "sha256": "fdc238ca2085a4f497796b0fc9703df18fb4f1bb3db7bfe5189680fe108030eb"
+    },
+    {
+      "path": "apps/desktop/component-installation.ts",
+      "mode": "100644",
+      "bytes": 55851,
+      "sha256": "72037749e074d11288b10a9970f6172c4f83bfbe5009b2d1e34b1395c18b1ed9"
+    },
+    {
+      "path": "apps/desktop/component-storage.ts",
+      "mode": "100644",
+      "bytes": 26222,
+      "sha256": "276cf2538ea54b4fc46f07382b021276f5d98124426d2eb4d1455697ed2ade2f"
+    },
+    {
+      "path": "apps/desktop/controller-preload.ts",
+      "mode": "100644",
+      "bytes": 2218,
+      "sha256": "19178ef19382a439ad5117089046573729bb70673728b68883ab4957ba247968"
+    },
+    {
+      "path": "apps/desktop/controller.css",
+      "mode": "100644",
+      "bytes": 3320,
+      "sha256": "2caf07139abfe5fcec4e70e317b31cd71f3ee1809490b11e4af651a056aaebba"
+    },
+    {
+      "path": "apps/desktop/controller.html",
+      "mode": "100644",
+      "bytes": 4143,
+      "sha256": "8fa45ad92de41aff5f381dc665652d2d6cc274da620069db586d2bf515256ce0"
+    },
+    {
+      "path": "apps/desktop/controller.ts",
+      "mode": "100644",
+      "bytes": 12487,
+      "sha256": "ec8093158b42bba601da4d4a45de4a72f0663feb411a790c4e761fe6c09dee42"
+    },
+    {
+      "path": "apps/desktop/expression-family-backup.ts",
+      "mode": "100644",
+      "bytes": 7419,
+      "sha256": "e5f7ee130ed611dcef7b7f8436191cff9bb31baefeca04a693ec55ffbd814d4c"
+    },
+    {
+      "path": "apps/desktop/expression-family-storage.ts",
+      "mode": "100644",
+      "bytes": 7495,
+      "sha256": "a641fe081507e0668afb89e019fe7f49d8686ee48a7b6638ab5dc826e89ec438"
+    },
+    {
+      "path": "apps/desktop/expression-ui.ts",
+      "mode": "100644",
+      "bytes": 1337,
+      "sha256": "33bc0669947f45f18d5b7d5fbe8f5896a13f5e3ceae1050fa2545ba30b4b5b10"
+    },
+    {
+      "path": "apps/desktop/frame-editor.ts",
+      "mode": "100644",
+      "bytes": 5908,
+      "sha256": "765d3c4a129bdfe9d1bb70ea7c40666e1114b9c44ef2a9d90d9fd9c20fcc24c8"
+    },
+    {
+      "path": "apps/desktop/index.html",
+      "mode": "100644",
+      "bytes": 21994,
+      "sha256": "7d99fc06ea5c17fbf28c7d172d438e74c9e117ed7ecbd1841d074ae44ba7cb92"
+    },
+    {
+      "path": "apps/desktop/light-component-installation.ts",
+      "mode": "100644",
+      "bytes": 31235,
+      "sha256": "297d278abd6f84658842882314fe91fcffbc129853fd110c14c5c7a350d251ae"
+    },
+    {
+      "path": "apps/desktop/mac-component-installation.ts",
+      "mode": "100644",
+      "bytes": 40605,
+      "sha256": "d51b3755215d72606ee2727b07bad70a66cdc77a3333e090a28d75a3f3608f20"
+    },
+    {
+      "path": "apps/desktop/mac-obs-guide.ts",
+      "mode": "100644",
+      "bytes": 3624,
+      "sha256": "ada3143e6c23c602aa450411a79018f9f2064ddeaab23ee47ac0d5acc3d5104f"
+    },
+    {
+      "path": "apps/desktop/mac-obs-host.ts",
+      "mode": "100644",
+      "bytes": 2893,
+      "sha256": "e5df474cf6b570ab2dabaddba4355ccb3c7c8a54ff24436422527199e4221522"
+    },
+    {
+      "path": "apps/desktop/mac-obs-setup.ts",
+      "mode": "100644",
+      "bytes": 10427,
+      "sha256": "abbd6be18121aa147f31c5789eecd5d4a3f2b21cb7affdc8118339eb9acb3e7b"
+    },
+    {
+      "path": "apps/desktop/mac-portable-storage.ts",
+      "mode": "100644",
+      "bytes": 5272,
+      "sha256": "8f4eafa3ac8bce42016da0211d225d318449a3cbf56d97f0be394b6042927ceb"
+    },
+    {
+      "path": "apps/desktop/main.ts",
+      "mode": "100644",
+      "bytes": 114127,
+      "sha256": "03d83a4a803b9eccb175be1934ee6e78dd2f0b53761ef8fde13c79b41eb935e6"
+    },
+    {
+      "path": "apps/desktop/motion-diagnostics.ts",
+      "mode": "100644",
+      "bytes": 5859,
+      "sha256": "ac321145ed2e559544fbc4224e0c095b029a1d530c506dadf8af7be8072738a2"
+    },
+    {
+      "path": "apps/desktop/motion-preparation.ts",
+      "mode": "100644",
+      "bytes": 34156,
+      "sha256": "f8f6c6fb9178d8b9fd2f3d89071048b19b13db5cb7f957c509d6885725e69eef"
+    },
+    {
+      "path": "apps/desktop/native-setup.ts",
+      "mode": "100644",
+      "bytes": 12636,
+      "sha256": "70f26a97d02112989cc38f1ed0eebcff7d7312b85dc5fbfb3431f913ca0b3a52"
+    },
+    {
+      "path": "apps/desktop/obs-setup.ts",
+      "mode": "100644",
+      "bytes": 18168,
+      "sha256": "d9e6601d93f458adcb34e5cfa58a4b1cb809176e77c7999d53d91b345f70e2a5"
+    },
+    {
+      "path": "apps/desktop/photo-input.ts",
+      "mode": "100644",
+      "bytes": 1579,
+      "sha256": "26ad93d072aec776b5a0eeb2042de8cd1457a6695309eee4931c07ab43aa41cc"
+    },
+    {
+      "path": "apps/desktop/portable-storage.ts",
+      "mode": "100644",
+      "bytes": 8394,
+      "sha256": "0457120ef9652faf7e173868214d57ac3fc070db8d6657bef1abdc259478fcc9"
+    },
+    {
+      "path": "apps/desktop/preferences.ts",
+      "mode": "100644",
+      "bytes": 8678,
+      "sha256": "97da1b6cd330c5730550914d437c14eab6eecfbee8323c417541687b626b8d61"
+    },
+    {
+      "path": "apps/desktop/preload.ts",
+      "mode": "100644",
+      "bytes": 5806,
+      "sha256": "16bf0da1c6213e2264060bf5f87edd7d665b25558c017fb3022a23181947a9d4"
+    },
+    {
+      "path": "apps/desktop/progress-eta.ts",
+      "mode": "100644",
+      "bytes": 2530,
+      "sha256": "49ce1ded4a136c6e43437e95fa789efe997cc12faf27ab40ce4ebe6bda50447b"
+    },
+    {
+      "path": "apps/desktop/renderer.ts",
+      "mode": "100644",
+      "bytes": 135207,
+      "sha256": "2bd7a01cd4368179b6665ae3247309b9d48901df90e9483d33fd950c5439ae82"
+    },
+    {
+      "path": "apps/desktop/shared.ts",
+      "mode": "100644",
+      "bytes": 16357,
+      "sha256": "1d65b2852ffb1c5eb7deb69ebd1fee95e5cf2241c185935945d9c769a07d757b"
+    },
+    {
+      "path": "apps/desktop/shortcut-labels.ts",
+      "mode": "100644",
+      "bytes": 6068,
+      "sha256": "69cdb0ae36afe2080c330ae391f8d7fdf19e376f2037ced20174372b2c036cbc"
+    },
+    {
+      "path": "apps/desktop/source-scene-storage.ts",
+      "mode": "100644",
+      "bytes": 23692,
+      "sha256": "f4fd18e538ab1eaf9e664cd2f4411bd1b200a0c5c85cd2430ff27bdeca7ac766"
+    },
+    {
+      "path": "apps/desktop/speaking-base.ts",
+      "mode": "100644",
+      "bytes": 1324,
+      "sha256": "f0010b7d617e91cc4db52a26d5e1846e504b2521bc2b32030998885225e117c5"
+    },
+    {
+      "path": "apps/desktop/speaking-preparation.ts",
+      "mode": "100644",
+      "bytes": 33932,
+      "sha256": "948e031ce79715ec90c2e8cef95222b96ca35188ed409489a65da16cc8dd1455"
+    },
+    {
+      "path": "apps/desktop/style.css",
+      "mode": "100644",
+      "bytes": 13201,
+      "sha256": "336d18ce674ec48345479b4dea45f3f2536c536d0fb8f49f67df6aa0f3e66c5f"
+    },
+    {
+      "path": "apps/desktop/virtualcam-supervisor.ts",
+      "mode": "100644",
+      "bytes": 21609,
+      "sha256": "3a8f71d246f704b2ed1409b950b014cffa940bd25ed0c8557dfef1e9d9e88bed"
+    },
+    {
+      "path": "docs/acceptance.md",
+      "mode": "100644",
+      "bytes": 11475,
+      "sha256": "26cc591f1ed5100f30f6cdf92f95debcc3ef4a84ee3f0e7b56bfc9dcb623279d"
+    },
+    {
+      "path": "docs/architecture.md",
+      "mode": "100644",
+      "bytes": 13907,
+      "sha256": "f7dfc5d38fefae251190332ddf8d8fa52f362d1f599856c2838b5dc735b12a43"
+    },
+    {
+      "path": "docs/asset-workflow.md",
+      "mode": "100644",
+      "bytes": 5156,
+      "sha256": "92afce55325306b0bdfa9a36fae52cb1ea6254c40ff7dd1a24f99d875cd1372f"
+    },
+    {
+      "path": "docs/native-camera-workflow.md",
+      "mode": "100644",
+      "bytes": 4057,
+      "sha256": "7872d78f27d523c4f4bc2f8f68a2ab57ea9b69acbd329495f9f7d06c93da914b"
+    },
+    {
+      "path": "docs/native-macos-camera.md",
+      "mode": "100644",
+      "bytes": 13596,
+      "sha256": "39ddae655962076142040457b147a60a8f673176fe5c28a1bf07f8fe5ff0a594"
+    },
+    {
+      "path": "docs/native-windows-camera.md",
+      "mode": "100644",
+      "bytes": 10722,
+      "sha256": "0bdeddec034def263bc633333c1424b30d90e1c015c9537beba4c6c721a4fd47"
+    },
+    {
+      "path": "docs/platform-setup.md",
+      "mode": "100644",
+      "bytes": 3037,
+      "sha256": "2bdc3498de13cf066ca6e5e69861e43a25a4f7c4b4110c1341489d3235c36409"
+    },
+    {
+      "path": "docs/product-spec.md",
+      "mode": "100644",
+      "bytes": 9285,
+      "sha256": "29ffc82e5efdb60cf17389597ffe545e54269d2d805008ad7d0b07b6db8a5f48"
+    },
+    {
+      "path": "examples/asset-plan.example.json",
+      "mode": "100644",
+      "bytes": 697,
+      "sha256": "7fdc6b1f771cc688aa5bac7f96003ba138cd55b3e29f97966bfee496c4ae7caf"
+    },
+    {
+      "path": "helpers/virtualcam/README.md",
+      "mode": "100644",
+      "bytes": 4508,
+      "sha256": "e64524feba535675e6be39e1ae3deb3dac89ead5b4f050b2be3c3bd5032710b1"
+    },
+    {
+      "path": "helpers/virtualcam/frame_protocol.py",
+      "mode": "100644",
+      "bytes": 9428,
+      "sha256": "2867915193dc881a4c13719bb2e0ed3b772977883c1bf0501c411fde3e4557a6"
+    },
+    {
+      "path": "helpers/virtualcam/requirements.txt",
+      "mode": "100644",
+      "bytes": 119,
+      "sha256": "c413baeea2e1ddb4652e07656032f683e2c5990855f5acd892217d50f9266aea"
+    },
+    {
+      "path": "helpers/virtualcam/test_isolated_bootstrap.py",
+      "mode": "100644",
+      "bytes": 2280,
+      "sha256": "b539d575b828c4b1fabfddd04b9159c64d77cbd170d85c8321f0c4ffe7886b53"
+    },
+    {
+      "path": "helpers/virtualcam/test_transport.py",
+      "mode": "100644",
+      "bytes": 9833,
+      "sha256": "462d618d904a533906024dac0fd1c70c8c394309687f07cc4154b71e17b565ca"
+    },
+    {
+      "path": "helpers/virtualcam/virtualcam_helper.py",
+      "mode": "100644",
+      "bytes": 11559,
+      "sha256": "c726ff07fdbc4476b75527d064ad38d1e01b860c4a99eb6dd8b24da268c92ab0"
+    },
+    {
+      "path": "native/macos/README.md",
+      "mode": "100644",
+      "bytes": 1027,
+      "sha256": "375850b7b85f0e3c2123e788ed8fbfbab045fd481e7a2c79ad9ff52315fc04f3"
+    },
+    {
+      "path": "native/macos/STATUS.json",
+      "mode": "100644",
+      "bytes": 648,
+      "sha256": "f9b00cafd98a1b805e2f22aee8a7bab43a4aba748bec36a99b73ee1d6c999f99"
+    },
+    {
+      "path": "native/macos/camera-config.json",
+      "mode": "100644",
+      "bytes": 551,
+      "sha256": "90f3498285bd8f61d76ef5c9e5866d728f8c915466fc0098a79b4ce59b598a11"
+    },
+    {
+      "path": "native/macos/common/BVCProtocol.swift",
+      "mode": "100644",
+      "bytes": 6462,
+      "sha256": "350ec09e8c7d48b4e716a72332f160871dbda8b5ef1870c1f426123e20e9b41c"
+    },
+    {
+      "path": "native/macos/extension/CameraExtension.swift",
+      "mode": "100644",
+      "bytes": 14212,
+      "sha256": "684b55da5cf6d12534fb7bad6d9aa124fa9abe9d3e847226b2ff02534fc676a0"
+    },
+    {
+      "path": "native/macos/extension/main.swift",
+      "mode": "100644",
+      "bytes": 160,
+      "sha256": "e27c8faefe3364617eb7f216d12e5154cd53055f722b0d8f95849b6e73cf8dab"
+    },
+    {
+      "path": "native/macos/fixtures/manifest.json",
+      "mode": "100644",
+      "bytes": 1127,
+      "sha256": "b715e196bbc4cd4ec25c6b4df3d1530e18c7724c69159cd4f3a55186624b3bba"
+    },
+    {
+      "path": "native/macos/fixtures/nonzero-stop-metadata.bvc1",
+      "mode": "100644",
+      "bytes": 48,
+      "sha256": "3214a75ccdf452e6dfd461dd9b3b719c90b5c665de329053684d78e8f0de1cf9"
+    },
+    {
+      "path": "native/macos/fixtures/oversized-length.bvc1",
+      "mode": "100644",
+      "bytes": 48,
+      "sha256": "e4bf17e250d3b0df62a1bf23b073f3ee891f6cddd4cf9885129a1a378a53f013"
+    },
+    {
+      "path": "native/macos/fixtures/truncated-frame.bvc1",
+      "mode": "100644",
+      "bytes": 63,
+      "sha256": "bb6a0affb1c9800dc9bcacbb63df7b8f32b415eb3b60de04c180d12d265edca1"
+    },
+    {
+      "path": "native/macos/fixtures/valid-2x2.bvc1",
+      "mode": "100644",
+      "bytes": 64,
+      "sha256": "def9ef55c175d91b6dca4d77b5a94707623841690cc751787a217068d5fcc0a3"
+    },
+    {
+      "path": "native/macos/fixtures/valid-stop.bvc1",
+      "mode": "100644",
+      "bytes": 48,
+      "sha256": "8afa8f6c58c8479fcdf4a766f734ca328bdb12a7846613956f8ae342006102f4"
+    },
+    {
+      "path": "native/macos/fixtures/wrong-session.bvc1",
+      "mode": "100644",
+      "bytes": 64,
+      "sha256": "89cfc356da829364a031232b8f71fe2de2ce5b07350db7a06400c3c3c458a452"
+    },
+    {
+      "path": "native/macos/host-bridge/host-bridge.mm",
+      "mode": "100644",
+      "bytes": 9649,
+      "sha256": "a48b0899821680a322b6c04efe02c247ec6ddb82f4ec93f18d89b116fe4c089d"
+    },
+    {
+      "path": "native/macos/host-bridge/index.d.ts",
+      "mode": "100644",
+      "bytes": 1370,
+      "sha256": "1d55849f553c57f8d12d23c4b7262f14a752decd1108e9797990393ad1646202"
+    },
+    {
+      "path": "native/macos/plists/ElectronHelper.entitlements.plist.in",
+      "mode": "100644",
+      "bytes": 238,
+      "sha256": "b43515a84c79bc0b584d0553809d6bd140304261953610711a59c86b57f9e9a6"
+    },
+    {
+      "path": "native/macos/plists/Extension-Info.plist.in",
+      "mode": "100644",
+      "bytes": 1012,
+      "sha256": "1e0188fed8e56eb19cb00fb70a037dd99b399fd1b94da301b2e7ff048076fb09"
+    },
+    {
+      "path": "native/macos/plists/Extension.entitlements.plist.in",
+      "mode": "100644",
+      "bytes": 349,
+      "sha256": "c376d4da798b83b3932e3d606904b9c7d7aa7c9631388339eb95e5ce12ccd045"
+    },
+    {
+      "path": "native/macos/plists/Host.entitlements.plist.in",
+      "mode": "100644",
+      "bytes": 582,
+      "sha256": "2eb328c613455e0a6e7e910a16465143f184be97017a5b241e2a17209cc1cfb2"
+    },
+    {
+      "path": "native/macos/plists/Producer-Info.plist.in",
+      "mode": "100644",
+      "bytes": 445,
+      "sha256": "5b61dbc515457701278478318fd2741d7e02ea339a98d243df71b22d7466f401"
+    },
+    {
+      "path": "native/macos/plists/Producer.entitlements.plist.in",
+      "mode": "100644",
+      "bytes": 298,
+      "sha256": "c3f2b9987a651ccd5c05981f93c318d7bdc9f2110ecdaf17c9464b7297d1fc58"
+    },
+    {
+      "path": "native/macos/producer/CMIOSink.h",
+      "mode": "100644",
+      "bytes": 512,
+      "sha256": "643dbcd174f88373ecf3783577d4e8815cc335f3e9ddbce5588c47f8fe13468f"
+    },
+    {
+      "path": "native/macos/producer/CMIOSink.mm",
+      "mode": "100644",
+      "bytes": 10656,
+      "sha256": "5c0b53fdbf9bb1d1dfcd11227137f9bb3e0f64c98d6bca16827548c611a77cf3"
+    },
+    {
+      "path": "native/macos/producer/main.swift",
+      "mode": "100644",
+      "bytes": 11396,
+      "sha256": "ba7ffb1a9b8e0b4de1f7ee8fa8139711d38b036b650238fe797ca1ed66c0e395"
+    },
+    {
+      "path": "native/macos/tests/main.swift",
+      "mode": "100644",
+      "bytes": 2999,
+      "sha256": "39ef0fbc971e0fea7d04c7a2c86e02ae95b348af7e86b61cfd3b9f2e37560b6b"
+    },
+    {
+      "path": "native/macos/tests/test_motion_runtime.py",
+      "mode": "100644",
+      "bytes": 6048,
+      "sha256": "5887b2cf45c652d48a1263cd78ea3e369a09acedf87841f280b0e142fdf29654"
+    },
+    {
+      "path": "native/macos/tests/test_static.py",
+      "mode": "100644",
+      "bytes": 6047,
+      "sha256": "aaa2eaab431e9197c42c7a8a48c5cd592266cd5ac9f2fc55a739f34d2482f37a"
+    },
+    {
+      "path": "native/macos/tests/test_validation_mode.py",
+      "mode": "100644",
+      "bytes": 4878,
+      "sha256": "472079c5e47bde2d2d9f899a1a156bd185271b9f954b1270fe21fcf56b3f18b5"
+    },
+    {
+      "path": "native/windows/LICENSE.microsoft.txt",
+      "mode": "100644",
+      "bytes": 1162,
+      "sha256": "27ebda9d51f0a56b7e281ccd8230a27236dcb51c05f64b07869ecf6e965d68b0"
+    },
+    {
+      "path": "native/windows/UPSTREAM.json",
+      "mode": "100644",
+      "bytes": 4427,
+      "sha256": "bd33e987a65d0685de13e147f605f86db040bebb538fc71ee1b71ef14efb9484"
+    },
+    {
+      "path": "native/windows/belka_ipc.hpp",
+      "mode": "100644",
+      "bytes": 3294,
+      "sha256": "663d49aead88b2ca026e51182a72037ac7412453b6d3f561aed77c955608e652"
+    },
+    {
+      "path": "native/windows/bootstrap-installer/FullPackageProof.cs",
+      "mode": "100644",
+      "bytes": 7630,
+      "sha256": "4476c3eb41fb7980757c44f1ff3f999e8a9f0cbeafc781c50bbfc7ef33eb2303"
+    },
+    {
+      "path": "native/windows/bootstrap-installer/SelfTest.cs",
+      "mode": "100644",
+      "bytes": 34335,
+      "sha256": "0bcd2a1c3c71b4ccea1dee15e0285050ba35e0d8bc1c9f81d0b515ec84daae85"
+    },
+    {
+      "path": "native/windows/bootstrap-installer/Setup.cs",
+      "mode": "100644",
+      "bytes": 75218,
+      "sha256": "0a7bf69c645e7b710630606adb351e5b7c4fe1e9bae9ddee521162c8dd649c4b"
+    },
+    {
+      "path": "native/windows/bootstrap-installer/UiContrastProof.cs",
+      "mode": "100644",
+      "bytes": 9586,
+      "sha256": "09c3b533b522091cfc7cb18bd06d7e12061339c4e09fa363fa711acc41b6a480"
+    },
+    {
+      "path": "native/windows/broker.cpp",
+      "mode": "100644",
+      "bytes": 39225,
+      "sha256": "f35b6d941e227a8ca2b0fdb2ac4815bd4156c5ee8383b6bc8be9f13df4c1bc14"
+    },
+    {
+      "path": "native/windows/installer/CameraSetup.cs",
+      "mode": "100644",
+      "bytes": 34124,
+      "sha256": "5cff0aaf54923583c59e2a87b9f8a5f41d890aceaf0e54625714b5d5abe48536"
+    },
+    {
+      "path": "native/windows/installer/InspectInstaller.ps1",
+      "mode": "100644",
+      "bytes": 5025,
+      "sha256": "da2270d09ac5065defdb97971a427262afb11f957602d4aa0fb89c7c7f1fc4b1"
+    },
+    {
+      "path": "native/windows/installer/Lifecycle.cs",
+      "mode": "100644",
+      "bytes": 26915,
+      "sha256": "684e4e5ffaefbd7096da2f5cf81305c5a2eba917af7a181d2d9ac35008ced053"
+    },
+    {
+      "path": "native/windows/installer/LifecycleSelfTest.cs",
+      "mode": "100644",
+      "bytes": 9443,
+      "sha256": "f193fab510edcbfd7c901c71bf68eb8ce020b26b3bf96697e8b6869f6af667d6"
+    },
+    {
+      "path": "native/windows/installer/README.md",
+      "mode": "100644",
+      "bytes": 8283,
+      "sha256": "ad8206e6e80b14fe00fdc70ef6154ff4d91a27fa784d69130043a269b2e96849"
+    },
+    {
+      "path": "native/windows/installer/require-admin.manifest",
+      "mode": "100644",
+      "bytes": 890,
+      "sha256": "4fdd0b086663eacbe4969863f50b8c9e017b615dd7649936adfac02fea4c2feb"
+    },
+    {
+      "path": "native/windows/installer/verify-as-invoker.manifest",
+      "mode": "100644",
+      "bytes": 443,
+      "sha256": "54901dcbc41a6c00e3a3aa525013fc1b16977d440cc463b38fe4e02efbf18552"
+    },
+    {
+      "path": "native/windows/licenses/CppWinRT-MIT.txt",
+      "mode": "100644",
+      "bytes": 1141,
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "native/windows/licenses/WIL-MIT.txt",
+      "mode": "100644",
+      "bytes": 1162,
+      "sha256": "27ebda9d51f0a56b7e281ccd8230a27236dcb51c05f64b07869ecf6e965d68b0"
+    },
+    {
+      "path": "native/windows/licenses/WIL-ThirdPartyNotices.txt",
+      "mode": "100644",
+      "bytes": 4164,
+      "sha256": "b1d0aa5e4e0016af85d45817b58e0b72d008e5baa71a1016c75445d00b102864"
+    },
+    {
+      "path": "native/windows/media-source/PipeSecurity.h",
+      "mode": "100644",
+      "bytes": 4601,
+      "sha256": "6b12a4983461107724eb4f288f5960f6a748f8a0fa6d15fa15cee48673a59175"
+    },
+    {
+      "path": "native/windows/media-source/SimpleFrameGenerator.cpp",
+      "mode": "100644",
+      "bytes": 8708,
+      "sha256": "649a03312985cfd7c86e15d8278305f5434f4cf740f32ac5b610ac798fe96c62"
+    },
+    {
+      "path": "native/windows/media-source/SimpleFrameGenerator.h",
+      "mode": "100644",
+      "bytes": 958,
+      "sha256": "05ab17dfd07f7a77968a4042fdbded1ee8ba75bb90fabb87e17580fc1b68ccd9"
+    },
+    {
+      "path": "native/windows/media-source/SimpleMediaSource.cpp",
+      "mode": "100644",
+      "bytes": 22353,
+      "sha256": "e0cdee54f16ef65bf31828b06545a9f79bdf4c2d2e5f88c0c31bbfb0f3d04db8"
+    },
+    {
+      "path": "native/windows/media-source/SimpleMediaSource.h",
+      "mode": "100644",
+      "bytes": 4673,
+      "sha256": "5d2f818f2da866a30e308903c2ff21c0330c35bf7ecf720a57c028fde69b34c2"
+    },
+    {
+      "path": "native/windows/media-source/SimpleMediaStream.cpp",
+      "mode": "100644",
+      "bytes": 16013,
+      "sha256": "752c5eb547bb830f482d9c1f02c2dc054841ef52f69b72864f5f1b4285013033"
+    },
+    {
+      "path": "native/windows/media-source/SimpleMediaStream.h",
+      "mode": "100644",
+      "bytes": 3304,
+      "sha256": "dd59b242b1e61d1ec3b263c1c9c4735ee61bdd7b3815d24a521f2b17baad91d9"
+    },
+    {
+      "path": "native/windows/media-source/VirtualCameraMediaSource.def",
+      "mode": "100644",
+      "bytes": 100,
+      "sha256": "67bff3e14dc3b395a9020241c5c2091fa7bf2b16fb2b20cc793553f90c904391"
+    },
+    {
+      "path": "native/windows/media-source/VirtualCameraMediaSource.h",
+      "mode": "100644",
+      "bytes": 1414,
+      "sha256": "b325d694c9aeeb601810f3e85525eb0a0a76cd36175cd25eeef98ec36e4c656e"
+    },
+    {
+      "path": "native/windows/media-source/VirtualCameraMediaSourceActivate.cpp",
+      "mode": "100644",
+      "bytes": 10692,
+      "sha256": "a097009af49279a3e9cad0a75cd9951630c7412f6beff2e1bad6207a7a36dda3"
+    },
+    {
+      "path": "native/windows/media-source/VirtualCameraMediaSourceActivate.h",
+      "mode": "100644",
+      "bytes": 4813,
+      "sha256": "9c1bf497760cdeee299de8b85f35edfb78e6f6b9feb862c976f8180a079a0518"
+    },
+    {
+      "path": "native/windows/media-source/dllmain.cpp",
+      "mode": "100644",
+      "bytes": 1735,
+      "sha256": "117297a0ddcfdd68a8328aa7fe16c66162c4ad7bd7268a7ab8f6912ffe858f4c"
+    },
+    {
+      "path": "native/windows/media-source/pch.h",
+      "mode": "100644",
+      "bytes": 2833,
+      "sha256": "035bcb67694b010dfb035dff7ae5750b585b41c29c79c289395eab8d892d0743"
+    },
+    {
+      "path": "native/windows/media-source/winrtCommon.cpp",
+      "mode": "100644",
+      "bytes": 609,
+      "sha256": "3b9f4e15c1b879f78387f86bf7119f7d88db44dc923633ed5e556286af155354"
+    },
+    {
+      "path": "native/windows/tests/run-tests.mjs",
+      "mode": "100644",
+      "bytes": 12711,
+      "sha256": "67b01e28c296bb5bdd0cb488333bf232240ff7d6f398aa77473b0b719e989206"
+    },
+    {
+      "path": "native/windows/tests/source-smoke.cpp",
+      "mode": "100644",
+      "bytes": 7999,
+      "sha256": "26922f221f07bede21f3f854451712834e150a431e1ed31654dce3f5d3a71089"
+    },
+    {
+      "path": "package-lock.json",
+      "mode": "100644",
+      "bytes": 36339,
+      "sha256": "89f517cd07419051ee3e9761d63c73fc14a35f5c5302cf28fb22eea931a48ab0"
+    },
+    {
+      "path": "packages/avatar-core/src/aim-control.ts",
+      "mode": "100644",
+      "bytes": 3909,
+      "sha256": "5f5da1d160de039608b1e9f000488939c99cd1892f9c1c7b04685a128670438f"
+    },
+    {
+      "path": "packages/avatar-core/src/asset-plan.ts",
+      "mode": "100644",
+      "bytes": 9013,
+      "sha256": "323c60abaffbcf5073a361f3679ccfc88317cb9d1e805e0e753162bb49feb682"
+    },
+    {
+      "path": "packages/avatar-core/src/body-layer-instructions.ts",
+      "mode": "100644",
+      "bytes": 7824,
+      "sha256": "0bbec01b6f8132e143a8f4bca17f679ae603e6480bba60c772f19ef624788e47"
+    },
+    {
+      "path": "packages/avatar-core/src/body-layer-webgl.ts",
+      "mode": "100644",
+      "bytes": 13517,
+      "sha256": "88226a2d9d61ad5777b766efeebd78299cb311b877662d4dce5078b19717d575"
+    },
+    {
+      "path": "packages/avatar-core/src/body-layer.ts",
+      "mode": "100644",
+      "bytes": 4948,
+      "sha256": "7bcd0aef0df4eda636880d010d4d8bbb78b6d54092dd78e05720805e3f09533d"
+    },
+    {
+      "path": "packages/avatar-core/src/body-lean-webgl.ts",
+      "mode": "100644",
+      "bytes": 14432,
+      "sha256": "39f2e1d2518fc58a653898728cb71059f6230d78e01b2eeefe9a9ae515e85992"
+    },
+    {
+      "path": "packages/avatar-core/src/body-lean.ts",
+      "mode": "100644",
+      "bytes": 13852,
+      "sha256": "de957e22485e9b0d7d603ee7ddf11eb40b79f06a2180ce5e9fa2565f6402865d"
+    },
+    {
+      "path": "packages/avatar-core/src/camera-scene-instructions.ts",
+      "mode": "100644",
+      "bytes": 5008,
+      "sha256": "21f185fdd07eb8354e0143c963c19e6d1c7b356cbd914b5bf3cb0d979776b121"
+    },
+    {
+      "path": "packages/avatar-core/src/ccd-sensor.ts",
+      "mode": "100644",
+      "bytes": 17252,
+      "sha256": "ee75aa05c5f686da82d2bf649b4afe4df44a59d987f9fd2c356395a5966f1436"
+    },
+    {
+      "path": "packages/avatar-core/src/clip-player.ts",
+      "mode": "100644",
+      "bytes": 19230,
+      "sha256": "673f3ddbdf9f1e19b9bd8eeca2e593d8b9d9768e3025472a80115b149d8b7197"
+    },
+    {
+      "path": "packages/avatar-core/src/frame-protocol.ts",
+      "mode": "100644",
+      "bytes": 11858,
+      "sha256": "837730bff83f94fdd4e6bc8be7d9bfac4b8e210ee6639a0c6e78f99ca84c6476"
+    },
+    {
+      "path": "packages/avatar-core/src/frame-view.ts",
+      "mode": "100644",
+      "bytes": 1123,
+      "sha256": "a89c64c96b936e984bb296f7f55318601df704380ed93621309b555e84478e79"
+    },
+    {
+      "path": "packages/avatar-core/src/generated-alignment.ts",
+      "mode": "100644",
+      "bytes": 14193,
+      "sha256": "325ecba50a1b3f24db222fb3eb1c4bfb0e5d07c34d95be3c7b3dd2e34f093c1f"
+    },
+    {
+      "path": "packages/avatar-core/src/layered-motion.ts",
+      "mode": "100644",
+      "bytes": 14009,
+      "sha256": "25be27cfa6f29ff7e67341292087fd802028d1517fc98064574121e290ec70c0"
+    },
+    {
+      "path": "packages/avatar-core/src/motion-bundle.ts",
+      "mode": "100644",
+      "bytes": 48977,
+      "sha256": "842c81cc4f007ebd493e07fb765ef71096f751e31cf148ce8489daeff9f22768"
+    },
+    {
+      "path": "packages/avatar-core/src/motion-clips.ts",
+      "mode": "100644",
+      "bytes": 16426,
+      "sha256": "542cc5af8527b5b19fccd82ce9f24ef1116f815ffb8c8ed221010fda69903103"
+    },
+    {
+      "path": "packages/avatar-core/src/motion-controller.ts",
+      "mode": "100644",
+      "bytes": 3391,
+      "sha256": "a22232d0c18235f95af5b0899bbe5fe2ef52a546e37a82f873e14cd5eb6e62cc"
+    },
+    {
+      "path": "packages/avatar-core/src/natural-idle.ts",
+      "mode": "100644",
+      "bytes": 4757,
+      "sha256": "e04e86ad03662fe961c05de6b402132e737383433bbcc554beda5651be8ca09a"
+    },
+    {
+      "path": "packages/avatar-core/src/natural-speech.ts",
+      "mode": "100644",
+      "bytes": 3551,
+      "sha256": "969f8ddce864781b1a02571a7e025523e5fa4f1fe0fedfe6f138fdbfe382f75b"
+    },
+    {
+      "path": "packages/avatar-core/src/photo-preparation.ts",
+      "mode": "100644",
+      "bytes": 33579,
+      "sha256": "0bbd5380f3872a2bcfa7653adc4f4961f47c9f3eefe3650968bb552ea4e09a78"
+    },
+    {
+      "path": "packages/avatar-core/src/prepared-bundle.ts",
+      "mode": "100644",
+      "bytes": 38052,
+      "sha256": "69623b0be693f8ab81c776b078f8454b26560fc71043416a9dc6a4ec9a0b75a6"
+    },
+    {
+      "path": "packages/avatar-core/src/rgba-png.ts",
+      "mode": "100644",
+      "bytes": 12231,
+      "sha256": "e5f550824a778f399473bb2bedf568013d1efa9a59302273f7e310b478b93416"
+    },
+    {
+      "path": "packages/avatar-core/src/scene-view.ts",
+      "mode": "100644",
+      "bytes": 2036,
+      "sha256": "64f275a91615537af1612008f7d20121f908346b4784d2b765eccc1f1477eecc"
+    },
+    {
+      "path": "packages/avatar-core/src/signal-artifacts.ts",
+      "mode": "100644",
+      "bytes": 6140,
+      "sha256": "10aef43f09a50e13ad08f3af32455eb651989757ccba9a8e1132c324f2b4e158"
+    },
+    {
+      "path": "packages/avatar-core/src/source-expression.ts",
+      "mode": "100644",
+      "bytes": 3196,
+      "sha256": "541d343da52d08a629c0ed808deb1372cfd8cf318cd5d45b4e7c112a8c367f51"
+    },
+    {
+      "path": "packages/avatar-core/src/source-framing.ts",
+      "mode": "100644",
+      "bytes": 4281,
+      "sha256": "e75e960adaa547b088e8e32640e8e0aa6f4cabb12cdbfb914669289903d6ddca"
+    },
+    {
+      "path": "packages/avatar-core/src/source-photo-error.ts",
+      "mode": "100644",
+      "bytes": 658,
+      "sha256": "274d8f4909fc1accdfa05acc3807e7191bf6cdad4a4f32b149462001398be5f1"
+    },
+    {
+      "path": "packages/avatar-core/src/webcam-sensor.ts",
+      "mode": "100644",
+      "bytes": 10869,
+      "sha256": "88739a10432937befaedb0e7da736fa92f25f5c8a97cdd4a9eef57d97a23b117"
+    },
+    {
+      "path": "packages/avatar-core/test/acceleration.test.ts",
+      "mode": "100644",
+      "bytes": 14942,
+      "sha256": "f2f0d3467504515fddebab75aaf471bbe85c62adc79fd12b5031eb8ac2f23091"
+    },
+    {
+      "path": "packages/avatar-core/test/actions-shortcuts.test.ts",
+      "mode": "100644",
+      "bytes": 3075,
+      "sha256": "30b9b50482939b6fd6205e1e76b759ac17a384da344d2397a972c68597fe6559"
+    },
+    {
+      "path": "packages/avatar-core/test/aim-control.test.ts",
+      "mode": "100644",
+      "bytes": 3867,
+      "sha256": "914dace4cc10d7fdbe7d9fbbcca8754773bf72e44885d22188ee3a68d99dcdd7"
+    },
+    {
+      "path": "packages/avatar-core/test/asset-plan.test.ts",
+      "mode": "100644",
+      "bytes": 6746,
+      "sha256": "4e6ce93925fbf9f6315b61b801754046a613ae380724365762a0818ea6ee87c8"
+    },
+    {
+      "path": "packages/avatar-core/test/avatar-persistence.test.ts",
+      "mode": "100644",
+      "bytes": 8558,
+      "sha256": "0a329c8b34743323ec7a7d96f57edac0f1cc22c7406c6a28e266fabd86050466"
+    },
+    {
+      "path": "packages/avatar-core/test/body-layer-instructions.test.ts",
+      "mode": "100644",
+      "bytes": 7614,
+      "sha256": "2e540a121e748c659bf16e8578beb0c4defb9e2860fdf4cce63f5365fb1a3ea2"
+    },
+    {
+      "path": "packages/avatar-core/test/body-layer.test.ts",
+      "mode": "100644",
+      "bytes": 2979,
+      "sha256": "9eadbc918f68069811f2aa85b3102e626e32cd91088051b6631c6de929774b95"
+    },
+    {
+      "path": "packages/avatar-core/test/body-lean.test.ts",
+      "mode": "100644",
+      "bytes": 9882,
+      "sha256": "eb5b48734c3c4ecf5009acae241ab7d0d23be7f3decf18b4d6b5f43c4edd56be"
+    },
+    {
+      "path": "packages/avatar-core/test/build-identity.test.ts",
+      "mode": "100644",
+      "bytes": 1406,
+      "sha256": "0f77fbcaf7f58161f9c589dbea3c40111887899e656c94e304a33460d8cf36bb"
+    },
+    {
+      "path": "packages/avatar-core/test/camera-backend.test.ts",
+      "mode": "100644",
+      "bytes": 4284,
+      "sha256": "fd4b3c278b44ef892c9d9da172c94ca7799f92d9b4ce05ce296fd2b304ba31c6"
+    },
+    {
+      "path": "packages/avatar-core/test/camera-installer.test.ts",
+      "mode": "100644",
+      "bytes": 1769,
+      "sha256": "d99f3e898e19bec94eb5070d2fa1b908de1816e50ed1f68d75e44af4ef8d5b5d"
+    },
+    {
+      "path": "packages/avatar-core/test/camera-motion-recipe.test.ts",
+      "mode": "100644",
+      "bytes": 1907,
+      "sha256": "78e0409d6ff99223977c57155e4ca8e3ba78db99d262a00eff9947bbdc2857c4"
+    },
+    {
+      "path": "packages/avatar-core/test/camera-scene-instructions.test.ts",
+      "mode": "100644",
+      "bytes": 4642,
+      "sha256": "4fb1a28385d9a9551e106c211a9e2139a14c549938fbe1b433116bdba41f36cd"
+    },
+    {
+      "path": "packages/avatar-core/test/ccd-sensor.test.ts",
+      "mode": "100644",
+      "bytes": 11928,
+      "sha256": "36a2c65413fb3c21eda185a22ff0b26ad46c622502bbf4eccbba316700e951c7"
+    },
+    {
+      "path": "packages/avatar-core/test/clip-player-look-camera.test.ts",
+      "mode": "100644",
+      "bytes": 4790,
+      "sha256": "cf4e464f2ec973141e9ec157d6af13e9828a748613552e08c4e32084cd93dc54"
+    },
+    {
+      "path": "packages/avatar-core/test/clip-player.test.ts",
+      "mode": "100644",
+      "bytes": 23541,
+      "sha256": "6265c2e2d8ee7474868329c7cf5bcafc5152ed67aceea7353f8f8852f014afb8"
+    },
+    {
+      "path": "packages/avatar-core/test/component-installation.test.ts",
+      "mode": "100644",
+      "bytes": 34595,
+      "sha256": "f2e8553843b1046a5a6dcbd3e2bc4b5e0872dfdf00af9a04176a8067ca91fb81"
+    },
+    {
+      "path": "packages/avatar-core/test/component-storage.test.ts",
+      "mode": "100644",
+      "bytes": 17458,
+      "sha256": "1958fa5580fb06891348f91523b0366a85700c894b342318bab4f155dc0805d3"
+    },
+    {
+      "path": "packages/avatar-core/test/expression-family-main.test.ts",
+      "mode": "100644",
+      "bytes": 6754,
+      "sha256": "8e26ee1837b0b6d363dab4f58b3a6dcefa39fed8ded814b864613a248a62c327"
+    },
+    {
+      "path": "packages/avatar-core/test/expression-family.test.ts",
+      "mode": "100644",
+      "bytes": 10434,
+      "sha256": "8c22540ebcc250fb9ac2846f6ab99ee61345a9615fa09e438e766e74f9b93480"
+    },
+    {
+      "path": "packages/avatar-core/test/expression-main.test.ts",
+      "mode": "100644",
+      "bytes": 7681,
+      "sha256": "1d6ddbda57cd8fa119f3e44d3975170000a15991d273f283168078692010a9bd"
+    },
+    {
+      "path": "packages/avatar-core/test/expression-ui.test.ts",
+      "mode": "100644",
+      "bytes": 1704,
+      "sha256": "7498f004b59ce91967f523dea512023d216c8337997285a9de3c394b0c969bb9"
+    },
+    {
+      "path": "packages/avatar-core/test/foreground-texture-version.test.ts",
+      "mode": "100644",
+      "bytes": 5181,
+      "sha256": "62d106cd43668e715fb749a981b716dabd25b11c43e6830ef7472175101b5a5f"
+    },
+    {
+      "path": "packages/avatar-core/test/frame-protocol.test.ts",
+      "mode": "100644",
+      "bytes": 6149,
+      "sha256": "30f16bec7fb5af75b3f2aabe66de1962e7a7c1e34569df638d53d1eca652c6c4"
+    },
+    {
+      "path": "packages/avatar-core/test/frame-view.test.ts",
+      "mode": "100644",
+      "bytes": 1580,
+      "sha256": "d01eefc177d24fd2d09c1abba0e0b7e9894eb5b847bab328b0076846d98331d7"
+    },
+    {
+      "path": "packages/avatar-core/test/generated-alignment.test.ts",
+      "mode": "100644",
+      "bytes": 2483,
+      "sha256": "a2f7efb641c30f0f49b5994c69ed685b0f8aba6dd40be25ce43e7a5e67917f0f"
+    },
+    {
+      "path": "packages/avatar-core/test/layered-motion.test.ts",
+      "mode": "100644",
+      "bytes": 23415,
+      "sha256": "2ccc7bb06273eedf2aa048c40c722414ee9811960cbf80b1b2bfebbdf6858d88"
+    },
+    {
+      "path": "packages/avatar-core/test/light-component-installation.test.ts",
+      "mode": "100644",
+      "bytes": 23649,
+      "sha256": "f6d73598f2f36a3e838fccb28773fea4b67e70daf36ecdc72189d1f2020df154"
+    },
+    {
+      "path": "packages/avatar-core/test/mac-component-installation.test.ts",
+      "mode": "100644",
+      "bytes": 19627,
+      "sha256": "7a09113ec40e76825536ec2393334f9386e9d492d1654e57f22a9d4a871e81c5"
+    },
+    {
+      "path": "packages/avatar-core/test/mac-obs-setup.test.ts",
+      "mode": "100644",
+      "bytes": 15884,
+      "sha256": "e4b384fe7a47c36d185c637c5c74cf91a01076edb05d26db4a1231c485822a81"
+    },
+    {
+      "path": "packages/avatar-core/test/mac-portable-storage.test.ts",
+      "mode": "100644",
+      "bytes": 7381,
+      "sha256": "2a23126501a51d191b660ba62c687ba601bb62bcecfb4def7a6be5c218021c65"
+    },
+    {
+      "path": "packages/avatar-core/test/motion-body-lean.test.ts",
+      "mode": "100644",
+      "bytes": 7820,
+      "sha256": "e073c2191872ba365ad58011e76c4bf1e6a37e00508ecc4492ef262133dfbc9f"
+    },
+    {
+      "path": "packages/avatar-core/test/motion-bundle-fixtures.ts",
+      "mode": "100644",
+      "bytes": 3856,
+      "sha256": "f58433329c1909b010ab973dd0db4dfd1f2cffb09786ccb585e1582f92a91695"
+    },
+    {
+      "path": "packages/avatar-core/test/motion-bundle.test.ts",
+      "mode": "100644",
+      "bytes": 8698,
+      "sha256": "c0025aa9a990c601655e92b8ead00bae3f428ba2daca6644299f7d9cae7aee98"
+    },
+    {
+      "path": "packages/avatar-core/test/motion-controller.test.ts",
+      "mode": "100644",
+      "bytes": 2614,
+      "sha256": "4205fe141af73c66f5216910887f6b6f62f2dbc8336bdb7964aaaa84bd9ac45c"
+    },
+    {
+      "path": "packages/avatar-core/test/motion-diagnostics.test.ts",
+      "mode": "100644",
+      "bytes": 5249,
+      "sha256": "0d99cd7cb1932f8ce4e1410773ac0cfa1f22aa8c936a682f32b2a1202c5895c8"
+    },
+    {
+      "path": "packages/avatar-core/test/motion-expression-fixtures.ts",
+      "mode": "100644",
+      "bytes": 3446,
+      "sha256": "2fc7105111207ad124d3207fdf2addea58d400d93802943f559e394cc3b8922a"
+    },
+    {
+      "path": "packages/avatar-core/test/motion-expression-profile-fixtures.ts",
+      "mode": "100644",
+      "bytes": 2382,
+      "sha256": "2ff31b57fdfe2596253ee9d261ce1e30845a6c4f3b3dc6d0c1f4a8568c91d02c"
+    },
+    {
+      "path": "packages/avatar-core/test/motion-expression-profile.test.ts",
+      "mode": "100644",
+      "bytes": 6701,
+      "sha256": "95fbdd78aec023af5ee7292dd4e810c21aaaeda5c1b1e281b13b704ebb599c2d"
+    },
+    {
+      "path": "packages/avatar-core/test/motion-expression.test.ts",
+      "mode": "100644",
+      "bytes": 9109,
+      "sha256": "a2676c2059c3acb9c7eb8a39d8750704f3785fbbd44df5f5c9f7d5969deb78f1"
+    },
+    {
+      "path": "packages/avatar-core/test/motion-foreground-fixtures.ts",
+      "mode": "100644",
+      "bytes": 4602,
+      "sha256": "7733b2baacd36c922f1742184c4258c0da98a2fac063d67c6a81ceec34a67d55"
+    },
+    {
+      "path": "packages/avatar-core/test/motion-foreground.test.ts",
+      "mode": "100644",
+      "bytes": 5875,
+      "sha256": "9e4753110a2898a4e744606a63a41e7f1d8eab325d63cc91d19479be6be9d356"
+    },
+    {
+      "path": "packages/avatar-core/test/motion-look-camera-fixtures.ts",
+      "mode": "100644",
+      "bytes": 2780,
+      "sha256": "0762165715c79e37b029865be0831763b3918033921efcce237bad8b01b5690b"
+    },
+    {
+      "path": "packages/avatar-core/test/motion-look-camera.test.ts",
+      "mode": "100644",
+      "bytes": 9355,
+      "sha256": "4cafc66985948fa83fe2323b3ef0ca52e3a2c5a65e2378b1d1e7dead5895cd2d"
+    },
+    {
+      "path": "packages/avatar-core/test/motion-look-control-fixtures.ts",
+      "mode": "100644",
+      "bytes": 3668,
+      "sha256": "a5ea14a4fa57cd639dd0209fbd9bf55fc01ce53a2c013ad646dc619bcfd5db38"
+    },
+    {
+      "path": "packages/avatar-core/test/motion-look-control.test.ts",
+      "mode": "100644",
+      "bytes": 8944,
+      "sha256": "f5114e8837cc809029813f62977e400a0e07912990d5bc1d4c6d19b60f219e33"
+    },
+    {
+      "path": "packages/avatar-core/test/motion-native-bundle.test.ts",
+      "mode": "100644",
+      "bytes": 9012,
+      "sha256": "7e30f357e90cd145ee0f7794132cbef5f8d7aa2d561d16493749cd4689a75fc1"
+    },
+    {
+      "path": "packages/avatar-core/test/motion-native-fixtures.ts",
+      "mode": "100644",
+      "bytes": 4999,
+      "sha256": "4df6c96b7e359256f30bd486cf7ffac4c64f9783bc2c4c70a1a3d75f78dfe1ea"
+    },
+    {
+      "path": "packages/avatar-core/test/motion-preparation.test.ts",
+      "mode": "100644",
+      "bytes": 30316,
+      "sha256": "1c9d83526837caf62daf042214de69edb7c003a50bb174b862d3cef6e781dbcd"
+    },
+    {
+      "path": "packages/avatar-core/test/motion-speaking-fixtures.ts",
+      "mode": "100644",
+      "bytes": 2391,
+      "sha256": "9dbd3f2c37d5931170d33df85a589099a13f2082fe096e33e40e557edadebf58"
+    },
+    {
+      "path": "packages/avatar-core/test/motion-speaking.test.ts",
+      "mode": "100644",
+      "bytes": 13133,
+      "sha256": "8f4d622122214bba4d7d2f7e92f191b9e6d670b7ae8d7ee2a17523e502219f9c"
+    },
+    {
+      "path": "packages/avatar-core/test/natural-idle.test.ts",
+      "mode": "100644",
+      "bytes": 3940,
+      "sha256": "21a3585646562b7c92c1988af253956f84a332a943c57ebba7c4e52b95225c4e"
+    },
+    {
+      "path": "packages/avatar-core/test/natural-speech.test.ts",
+      "mode": "100644",
+      "bytes": 4539,
+      "sha256": "1af882ed488f262288a2b43304f4921b929e8ad0ebef6fcbb840b0bade3dcff4"
+    },
+    {
+      "path": "packages/avatar-core/test/output-settings.test.ts",
+      "mode": "100644",
+      "bytes": 3423,
+      "sha256": "66b015ab80ec2e7caf2944f02eabc520898d5e0407a0c9c07b3cac2a85b081a1"
+    },
+    {
+      "path": "packages/avatar-core/test/photo-input.test.ts",
+      "mode": "100644",
+      "bytes": 1850,
+      "sha256": "07e8a95dcab56b27109993e4347e0dedb1cebfd312195388d8e932402d951636"
+    },
+    {
+      "path": "packages/avatar-core/test/photo-preparation-content-rect.test.ts",
+      "mode": "100644",
+      "bytes": 3642,
+      "sha256": "6b19c43ca44ecb3fcb8788edb34edc8b193823355fa99e57be9dd6473734635b"
+    },
+    {
+      "path": "packages/avatar-core/test/photo-preparation.test.ts",
+      "mode": "100644",
+      "bytes": 1071,
+      "sha256": "8da6e3360e7ad6377f9c615748125c4a240967cd95f5d2bacf31655fc48356f4"
+    },
+    {
+      "path": "packages/avatar-core/test/portable-storage.test.ts",
+      "mode": "100644",
+      "bytes": 11211,
+      "sha256": "a1d79fb48cf2ae14524fb2a332d03e96041fde5523b829c93068c41628a0258b"
+    },
+    {
+      "path": "packages/avatar-core/test/preferences-main.test.ts",
+      "mode": "100644",
+      "bytes": 7839,
+      "sha256": "16814440d4a3c129e3a2235daedfed7ca06c7c4a46f4b97f4237d01a65f5a9f4"
+    },
+    {
+      "path": "packages/avatar-core/test/preferences.test.ts",
+      "mode": "100644",
+      "bytes": 7897,
+      "sha256": "16f7721ba8be3d0f202ef160e3eb46e8dfbbc321976cd2b65f3566ad35b8992c"
+    },
+    {
+      "path": "packages/avatar-core/test/prepared-bundle.test.ts",
+      "mode": "100644",
+      "bytes": 41677,
+      "sha256": "e54d991bdff7e8a8fe7c63dbfa5428ec241e8adc36435df59176e5c621ea8926"
+    },
+    {
+      "path": "packages/avatar-core/test/progress-eta.test.ts",
+      "mode": "100644",
+      "bytes": 2962,
+      "sha256": "0b1105f8221fcebad33692cb291bfb744861b46d0ca7a4ebf20a99d423f432de"
+    },
+    {
+      "path": "packages/avatar-core/test/rgba-png.test.ts",
+      "mode": "100644",
+      "bytes": 3744,
+      "sha256": "dfb0e6792de1bc8bc312fa600c2bad9783901968cde63f84212a9e71eb7bdd1c"
+    },
+    {
+      "path": "packages/avatar-core/test/scene-view.test.ts",
+      "mode": "100644",
+      "bytes": 3429,
+      "sha256": "ec09e5ad962a99568023c68d18ee641183200406eb10d115b476a3a8242c8ffe"
+    },
+    {
+      "path": "packages/avatar-core/test/shortcut-labels.test.ts",
+      "mode": "100644",
+      "bytes": 8802,
+      "sha256": "a30269be713fd1fa6d5e149f340612c3380078c95ff6b3c95875f0eb0bb68ee2"
+    },
+    {
+      "path": "packages/avatar-core/test/signal-artifacts.test.ts",
+      "mode": "100644",
+      "bytes": 8847,
+      "sha256": "90d2ce4ef18b750f0a37aefdf17232bec92f8fcbde5b0366c3b77abe1c41e66f"
+    },
+    {
+      "path": "packages/avatar-core/test/source-expression.test.ts",
+      "mode": "100644",
+      "bytes": 5195,
+      "sha256": "d394949ae4fc0ec7e5c7477340f4a8190a47839aa4a75372b34a1c566c85c40c"
+    },
+    {
+      "path": "packages/avatar-core/test/source-framing.test.ts",
+      "mode": "100644",
+      "bytes": 4110,
+      "sha256": "9e53d13d75f2281e7c9a5c97bd3a7e75832f77a3eb05121008f968d9125e6c29"
+    },
+    {
+      "path": "packages/avatar-core/test/source-photo-error.test.ts",
+      "mode": "100644",
+      "bytes": 7547,
+      "sha256": "773089b95055cba80bf61ae309690b52db0120f7013943bb4790ad7246ffc7b4"
+    },
+    {
+      "path": "packages/avatar-core/test/source-scene-main.test.ts",
+      "mode": "100644",
+      "bytes": 24021,
+      "sha256": "c29b2f8f03a428147cec4080ea730bd93541782bac6ec0bc25cc18a96b2546d6"
+    },
+    {
+      "path": "packages/avatar-core/test/source-scene-storage.test.ts",
+      "mode": "100644",
+      "bytes": 14798,
+      "sha256": "de4180efea946435fec22f7a9a4ec95de59cf5366008c95809133fde87cf0ec7"
+    },
+    {
+      "path": "packages/avatar-core/test/source-scene-workflow.test.ts",
+      "mode": "100644",
+      "bytes": 7752,
+      "sha256": "6d209470004e88da06bc81285292dfdd0fc7a1a4c77f8c4700c7ba6dc1c3d721"
+    },
+    {
+      "path": "packages/avatar-core/test/speaking-base.test.ts",
+      "mode": "100644",
+      "bytes": 2754,
+      "sha256": "bb97c43f7bd449bef2b406c5fd0e7360d9c715b8b939ea423f08725bf9b3b55f"
+    },
+    {
+      "path": "packages/avatar-core/test/speaking-preparation.test.ts",
+      "mode": "100644",
+      "bytes": 23229,
+      "sha256": "2069ef52a0973bbba7cb19b861311767bbb6a930af7326de6db4aab034c64919"
+    },
+    {
+      "path": "packages/avatar-core/test/virtualcam-supervisor.test.ts",
+      "mode": "100644",
+      "bytes": 9603,
+      "sha256": "8bf0c71f0e0737f3dda8363c67c2f84ec80648e62686b11effce7c334d0de576"
+    },
+    {
+      "path": "packages/avatar-core/test/webcam-sensor.test.ts",
+      "mode": "100644",
+      "bytes": 9073,
+      "sha256": "0ba358417763df2b0874d9a785bbfb1f0d8170703bfb8cdb00c7c76bad03009e"
+    },
+    {
+      "path": "prompts/asset-plan.zh-TW.md",
+      "mode": "100644",
+      "bytes": 7976,
+      "sha256": "cdee2ad4ad6e9faf85c83f2114e35a0f14989db33fb6763bf511c98bb0a4702b"
+    },
+    {
+      "path": "schemas/asset-plan.schema.json",
+      "mode": "100644",
+      "bytes": 5414,
+      "sha256": "13b49461efc5a62cfb2ed2d63ec38bb7314515a20f497997ff966daa02cff91f"
+    },
+    {
+      "path": "schemas/motion-bundle.schema.json",
+      "mode": "100644",
+      "bytes": 31050,
+      "sha256": "006d9a57ca2ddaa2e6024623e8a4b43e165cd21bfb4a7386ff7795c5e2130ce9"
+    },
+    {
+      "path": "schemas/prepared-bundle.schema.json",
+      "mode": "100644",
+      "bytes": 1613,
+      "sha256": "b3513013bb9e52939a2f81777c227a5608371f3857b60b05c633504ec09a6989"
+    },
+    {
+      "path": "tools/appearance-prototype/README.md",
+      "mode": "100644",
+      "bytes": 3291,
+      "sha256": "86e38083fa1281887e1c335e0388038c2b9cfe6e059cc1270cd1f9d7461d6dac"
+    },
+    {
+      "path": "tools/appearance-prototype/baseline.mjs",
+      "mode": "100644",
+      "bytes": 2426,
+      "sha256": "4ea998a18f15b00ff2721dd264d85282620fcaa7c2c9194bf3ee5d2249648428"
+    },
+    {
+      "path": "tools/appearance-prototype/run-public.py",
+      "mode": "100644",
+      "bytes": 10304,
+      "sha256": "7ff8a8af98f7d2dce9f4e0638068ccfab8778da69622139c4ce601d49b31a0df"
+    },
+    {
+      "path": "tools/audit-macos-electron-signatures.py",
+      "mode": "100644",
+      "bytes": 5799,
+      "sha256": "2e05159d87b611c659da499c080e2d8f16e65dfd0b10fcc3ee4ccfd36b971157"
+    },
+    {
+      "path": "tools/body-layer-ui-proof/README.md",
+      "mode": "100644",
+      "bytes": 1763,
+      "sha256": "88ae354d64a767f792aa067c7943f2bdd3932c4d2200ac791844b6f7efa201ed"
+    },
+    {
+      "path": "tools/body-layer-ui-proof/bootstrap.js",
+      "mode": "100644",
+      "bytes": 1548,
+      "sha256": "cda6660f1693dfde1895d71a1e1e4c7fc0fb3661b8b773f09d8ce4c09bf00356"
+    },
+    {
+      "path": "tools/body-layer-ui-proof/main.cjs",
+      "mode": "100644",
+      "bytes": 25919,
+      "sha256": "196e293f8037f8288bd6aeb29b888c39ccdf23ec6a7088f80a3b09afb517e346"
+    },
+    {
+      "path": "tools/body-layer-ui-proof/preload.cjs",
+      "mode": "100644",
+      "bytes": 5511,
+      "sha256": "ae663233c560642ef68a05f87778a15deb17ed95c94baf272ecc123b99d2d877"
+    },
+    {
+      "path": "tools/body-layer-ui-proof/run.mjs",
+      "mode": "100644",
+      "bytes": 3669,
+      "sha256": "383905c49edfedd1e595cce4d82d8890d43abb071d95afd7b0f936602899dbd1"
+    },
+    {
+      "path": "tools/build-bootstrap-installer.py",
+      "mode": "100644",
+      "bytes": 26316,
+      "sha256": "3a7c868d81892fc802e2e445f5662f6cf6e46ec8b375a119d27d818c0a9d0d94"
+    },
+    {
+      "path": "tools/build-camera-installer-windows.ps1",
+      "mode": "100644",
+      "bytes": 10185,
+      "sha256": "b59dc48885bbb5da9bdad65d71c60fd68348e11a37c6dede20d2a78eac1c638a"
+    },
+    {
+      "path": "tools/build-fingerprint.mjs",
+      "mode": "100644",
+      "bytes": 5332,
+      "sha256": "c32fd29bab4b096b81e2fc29c1673943269bd195f433e4ff85fe981272b52a8e"
+    },
+    {
+      "path": "tools/build-fingerprint.test.mjs",
+      "mode": "100644",
+      "bytes": 3664,
+      "sha256": "4906ed99ec4addf876e767c1b796ee606ccd48b930f142f40d0736eaffc83b92"
+    },
+    {
+      "path": "tools/build-native-macos.mjs",
+      "mode": "100644",
+      "bytes": 26334,
+      "sha256": "08a41556eedf90c55b3e172d0239170d541ab7f0a4680c59316b77562132dad7"
+    },
+    {
+      "path": "tools/build-native-windows.ps1",
+      "mode": "100644",
+      "bytes": 5599,
+      "sha256": "05d7920161fc6d6f7a1856a4ec87cb40f8458bcc29dc2c4ea68912f1001f0a79"
+    },
+    {
+      "path": "tools/build.mjs",
+      "mode": "100644",
+      "bytes": 2744,
+      "sha256": "3676e207eb71e494f757692b67cf72bd1bed195cc983e84466071e1078b5b2f8"
+    },
+    {
+      "path": "tools/compact-motion/dependency-pins-win32-cp311.json",
+      "mode": "100644",
+      "bytes": 2853,
+      "sha256": "8f7b26670a8d075f6c61f9e1b79f17e0031b154d03a60ada284953fcb5d321a7"
+    },
+    {
+      "path": "tools/compact-motion/dml-probe.py",
+      "mode": "100644",
+      "bytes": 7568,
+      "sha256": "9173d346f9b450672a42b3b3ec8e47a3fd9b79a0387a6aa140a7e4d921a31515"
+    },
+    {
+      "path": "tools/compact-motion/export-probe.py",
+      "mode": "100644",
+      "bytes": 13923,
+      "sha256": "bf7cc8410b4bf55430c0289936d9c245008f277afc8a6a1a64f882c182af0c56"
+    },
+    {
+      "path": "tools/compact-motion/full-chain-README.md",
+      "mode": "100644",
+      "bytes": 5143,
+      "sha256": "9550020f92d8da1b3277cc435163397ea640ab231a5ce64926a9c24e52344272"
+    },
+    {
+      "path": "tools/compact-motion/full-chain-common.py",
+      "mode": "100644",
+      "bytes": 7635,
+      "sha256": "ff6baaf82ea2fcb7466a3936859a49d7ca011a58400b251330608d8afbb4e334"
+    },
+    {
+      "path": "tools/compact-motion/full-chain-dml-half.py",
+      "mode": "100644",
+      "bytes": 10786,
+      "sha256": "04e29a6891a4ac8474613546c5c9904371730cec462460c7d2d412167751ca3e"
+    },
+    {
+      "path": "tools/compact-motion/full-chain-dml.py",
+      "mode": "100644",
+      "bytes": 10708,
+      "sha256": "edb4c5e109a33735881f2530ce944579abbaa869bc75e70dc4d2639166575b7d"
+    },
+    {
+      "path": "tools/compact-motion/full-chain-fp16-storage.py",
+      "mode": "100644",
+      "bytes": 8033,
+      "sha256": "710634430864a884db4b0a639cce17f405a9feab546cf5ce83b4cdeb62863524"
+    },
+    {
+      "path": "tools/compact-motion/full-chain-manifest.py",
+      "mode": "100644",
+      "bytes": 1982,
+      "sha256": "ddafa35dc7008d1fd4bbd9d8739f088916ddabf5439c8fe84ddcf7f12342d884"
+    },
+    {
+      "path": "tools/compact-motion/full-chain-ort.py",
+      "mode": "100644",
+      "bytes": 9368,
+      "sha256": "54aa66ff72fe4164de84f7d297b314f65e0acea87bf8acae75c81507a19d4cea"
+    },
+    {
+      "path": "tools/compact-motion/full-chain-proof.py",
+      "mode": "100644",
+      "bytes": 10108,
+      "sha256": "e7a6050c63daadc8c875801a4315e4d640b315df3acc581e943ea8f22e340e7f"
+    },
+    {
+      "path": "tools/compact-motion/full-chain-test.py",
+      "mode": "100644",
+      "bytes": 4780,
+      "sha256": "b87915edba68c9c907c7cf36b546aed82b5725f45704f1df1a312e4ab8e5bb51"
+    },
+    {
+      "path": "tools/compact-motion/prepare-deps.py",
+      "mode": "100644",
+      "bytes": 10100,
+      "sha256": "930430ddbb62e3526ed0d6db78ffa0327e173e3100f2a340953b5684d1a31efe"
+    },
+    {
+      "path": "tools/compact-motion/wasm-proof-README.md",
+      "mode": "100644",
+      "bytes": 1513,
+      "sha256": "8c1fbad2769ae57f80f5ccfc84574ab4ad96a4c196e375004debe1387f53f1a5"
+    },
+    {
+      "path": "tools/compact-motion/wasm-proof-artifacts.json",
+      "mode": "100644",
+      "bytes": 1765,
+      "sha256": "45a9d66b6698d1605b29b47814f7a0eaa24c2889f7bca47471ab274aa4c0efcd"
+    },
+    {
+      "path": "tools/compact-motion/wasm-proof-download.py",
+      "mode": "100644",
+      "bytes": 3598,
+      "sha256": "b383a700bfb4b5f34bcac94a7988f1c2318bb1234ecb433b3816a75baf773fd6"
+    },
+    {
+      "path": "tools/compact-motion/wasm-proof-run.mjs",
+      "mode": "100644",
+      "bytes": 10135,
+      "sha256": "fd51bdab5ac7c06d6f9c6fb44f031f16f716c94705c2880b3c4ad84caf14327d"
+    },
+    {
+      "path": "tools/expression-profile-renderer-proof/main.cjs",
+      "mode": "100644",
+      "bytes": 19205,
+      "sha256": "776c3b8688672647fc4404cb8e194c546142ba40ebd538507e9ea9aafcbc56f8"
+    },
+    {
+      "path": "tools/expression-profile-renderer-proof/preload.cjs",
+      "mode": "100644",
+      "bytes": 599,
+      "sha256": "f10761e75c9be225474378b4a9234a433a73d7c2fbc6fd020c575ce6f13a65e5"
+    },
+    {
+      "path": "tools/expression-profile-renderer-proof/run.mjs",
+      "mode": "100644",
+      "bytes": 3299,
+      "sha256": "b6a342b786b912ddd451cdbb85dd5b84f915c1faea0c545a0db7169def51c5c7"
+    },
+    {
+      "path": "tools/historical_rebuild.py",
+      "mode": "100644",
+      "bytes": 13843,
+      "sha256": "860807bffde9aa57c886ec72b4b1c03c6fa7add1b533c7ae9b90730fe59d91e2"
+    },
+    {
+      "path": "tools/licenses/Microsoft-DirectML-1.15.4.provenance.json",
+      "mode": "100644",
+      "bytes": 1836,
+      "sha256": "18e92a4f2bf7c0a7df3184fb2122ea552bbbf204a6a7cc9d190dd31a74cf4d6b"
+    },
+    {
+      "path": "tools/licenses/Microsoft-DirectML-1.15.4.txt",
+      "mode": "100644",
+      "bytes": 10390,
+      "sha256": "d1c4da7fca4b95ac69736e59e7c61363371ba27c12b6696a9e78e6a514138b20"
+    },
+    {
+      "path": "tools/light-motion/build-component-package.py",
+      "mode": "100644",
+      "bytes": 17830,
+      "sha256": "db45656119da378cfe481c7b3038e259ad59d797cc4bc4e03809c670b74d32a7"
+    },
+    {
+      "path": "tools/light-motion/component-manifest-win32-x64.json",
+      "mode": "100644",
+      "bytes": 515952,
+      "sha256": "8cd896ae9a47c5b492c5e58ffdbf5a826833ca51165e310e4dd0397044f3b6ba"
+    },
+    {
+      "path": "tools/light-motion/light_renderer.py",
+      "mode": "100644",
+      "bytes": 33766,
+      "sha256": "5420b8f718494f71a0020dce11afb545ec6353bb1b5c14d1b37c5b3c41f314db"
+    },
+    {
+      "path": "tools/light-motion/real-package-proof.mjs",
+      "mode": "100644",
+      "bytes": 23217,
+      "sha256": "a6436289d4856bfde7d2b5f1b8a99e9e0d8441ab41f2cf0788d5832d772143ac"
+    },
+    {
+      "path": "tools/light-motion/real-package-proof.test.mjs",
+      "mode": "100644",
+      "bytes": 5527,
+      "sha256": "ba61a3ef705be18b5041093c7b7a87cc6c7be4d8841685618a29c8929512b6ec"
+    },
+    {
+      "path": "tools/light-motion/test_component_package.py",
+      "mode": "100644",
+      "bytes": 3739,
+      "sha256": "56ca978bbca23aafbaee1ab3f2809c5df2a7cc6b73bff74dd0289ab3ae4c6df4"
+    },
+    {
+      "path": "tools/light-motion/test_light_renderer.py",
+      "mode": "100644",
+      "bytes": 14847,
+      "sha256": "7f940fac6814d14ebeaa4273cf62fb94e2b456c14e26bc4742312b44ed8cf534"
+    },
+    {
+      "path": "tools/motion-runtime-artifacts.json",
+      "mode": "100644",
+      "bytes": 11550,
+      "sha256": "b390532054c35988800548f5e5c12b5ea5a9e5323c2c89316462c2da4ffda3ec"
+    },
+    {
+      "path": "tools/motion-runtime-macos-artifacts.json",
+      "mode": "100644",
+      "bytes": 35296,
+      "sha256": "b2b6212624a439b957dbaa7c8f0bd4204e4e1e16cedd73a43e508cc6bbab1a16"
+    },
+    {
+      "path": "tools/native-motion/.gitattributes",
+      "mode": "100644",
+      "bytes": 14,
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    {
+      "path": "tools/native-motion/README.md",
+      "mode": "100644",
+      "bytes": 9877,
+      "sha256": "f104002a10ab81d682487248d2d506e11399837f21688f1b6bffe19db6017de3"
+    },
+    {
+      "path": "tools/native-motion/export-landmarks.mjs",
+      "mode": "100644",
+      "bytes": 6137,
+      "sha256": "76c797a33a3b6e1df3d142a26abc9e42663a7eac156d9184ddfd4e5596c6badf"
+    },
+    {
+      "path": "tools/native-motion/inspect-mouth.py",
+      "mode": "100644",
+      "bytes": 7395,
+      "sha256": "cc7a9da1be472ab5c3f2b6d3afb3a1c2af006f85a38b448280de944f7e0634a1"
+    },
+    {
+      "path": "tools/native-motion/measure-mouth.mjs",
+      "mode": "100644",
+      "bytes": 6795,
+      "sha256": "a623f7d5e3f53ff79394d2aa834c47c769f6da68d2001ea41bdf70dea4dbe487"
+    },
+    {
+      "path": "tools/native-motion/native_math.py",
+      "mode": "100644",
+      "bytes": 6703,
+      "sha256": "390341dc7b1b66e8241302d1d68a29f796357da82a9a0f6dfdfe623d8858705d"
+    },
+    {
+      "path": "tools/native-motion/native_worker.py",
+      "mode": "100644",
+      "bytes": 63795,
+      "sha256": "3270be35943b67d6c0467c03d839e42e81a3042e93eb9ea00a6e3a0abdbacd56"
+    },
+    {
+      "path": "tools/native-motion/speech-motion-v3.json",
+      "mode": "100644",
+      "bytes": 6543,
+      "sha256": "c85fae03ae1fb6c0e3adaf48061c422317c942b89218c24305b3b98fd34bd51d"
+    },
+    {
+      "path": "tools/native-motion/speech-motion-v4-provenance.json",
+      "mode": "100644",
+      "bytes": 2337,
+      "sha256": "61728252f5425158613d7056a4a466617d447337dd379223db470883b29744d7"
+    },
+    {
+      "path": "tools/native-motion/speech-motion-v4.json",
+      "mode": "100644",
+      "bytes": 11056,
+      "sha256": "8dc64513e7879a71609c57568929f3311e8af100cb26aa25212ff46953903478"
+    },
+    {
+      "path": "tools/native-motion/test_native.py",
+      "mode": "100644",
+      "bytes": 28405,
+      "sha256": "e6b79cb67a0b4c9cc99aa63492ba2a95128dcbd61cd27d29bae712477782ca0b"
+    },
+    {
+      "path": "tools/offline-neutral-motion/NOTICE.md",
+      "mode": "100644",
+      "bytes": 1876,
+      "sha256": "1012d582dc2403691047c890cd79d8adeddbf33f9f43e9570909ae3e28695d0a"
+    },
+    {
+      "path": "tools/offline-neutral-motion/README.md",
+      "mode": "100644",
+      "bytes": 11126,
+      "sha256": "27dd64eed5517ae35a2532729e15d1217ea2ed1a4aae0f938aea6f100db4310f"
+    },
+    {
+      "path": "tools/offline-neutral-motion/bank.py",
+      "mode": "100644",
+      "bytes": 10621,
+      "sha256": "9e45cabd0597f1f0eaf183b5a8bfcf13ce1fde0d44c95da79815d77ed56cc098"
+    },
+    {
+      "path": "tools/offline-neutral-motion/bank_math.py",
+      "mode": "100644",
+      "bytes": 1673,
+      "sha256": "b54192edc1a00f9c0e0870804df7436e7ad99bcf6de5e210f131cafc7ba94d27"
+    },
+    {
+      "path": "tools/offline-neutral-motion/blink_variants.py",
+      "mode": "100644",
+      "bytes": 6331,
+      "sha256": "34ab9e3dcb02ebd0e3f6b9b22a1f7ae3c0cb83e1719512bc587c5e0e24bb9efe"
+    },
+    {
+      "path": "tools/offline-neutral-motion/export-landmarks.mjs",
+      "mode": "100644",
+      "bytes": 5537,
+      "sha256": "038ca7673f193ee52ca0a94d2896d88f1b3e872e4c8f4af401faac6cb0006090"
+    },
+    {
+      "path": "tools/offline-neutral-motion/gpu-renderer-proof.py",
+      "mode": "100644",
+      "bytes": 19419,
+      "sha256": "d80b599dd71b07ff16002e6dace13027b2e43ae1fc81fce3e3b56653e3199c0a"
+    },
+    {
+      "path": "tools/offline-neutral-motion/neutral_math.py",
+      "mode": "100644",
+      "bytes": 6351,
+      "sha256": "5c1c140fbcd4e0e56cf7eafe584abfc10dc54377eeaafd37d08f75a435ad8adc"
+    },
+    {
+      "path": "tools/offline-neutral-motion/prepare-assets.py",
+      "mode": "100644",
+      "bytes": 17597,
+      "sha256": "d4e4abf0f2f82689af0640fda3489d486405baa5226633cc2b3188077a699d27"
+    },
+    {
+      "path": "tools/offline-neutral-motion/proof.py",
+      "mode": "100644",
+      "bytes": 19529,
+      "sha256": "a92bb09fed64eda98c2d7c47ffa516c506c4fdca9254483263110c1e70eba781"
+    },
+    {
+      "path": "tools/offline-neutral-motion/render_core.py",
+      "mode": "100644",
+      "bytes": 8796,
+      "sha256": "6bc77b62a33642fbf9a7ce4b3764b9e102570977e99ac6aab62588a818384001"
+    },
+    {
+      "path": "tools/offline-neutral-motion/renderer-fixture-bootstrap.js",
+      "mode": "100644",
+      "bytes": 5168,
+      "sha256": "6c8f2907217c971a35a904d5f206b01de054459f5e01b59d38f5b45e89efd92e"
+    },
+    {
+      "path": "tools/offline-neutral-motion/renderer-fixture-camera-look.cjs",
+      "mode": "100644",
+      "bytes": 15472,
+      "sha256": "0194dcc205cebfbb9e28663bfb338516ae2a6fa20c0fe9b9bb0c604f4fd64abe"
+    },
+    {
+      "path": "tools/offline-neutral-motion/renderer-fixture-encode.py",
+      "mode": "100644",
+      "bytes": 5888,
+      "sha256": "bb2dd32480a024d46930c70bda1579f6ae6fe69a1f6ffc91f94886724d10358a"
+    },
+    {
+      "path": "tools/offline-neutral-motion/renderer-fixture-main.cjs",
+      "mode": "100644",
+      "bytes": 26938,
+      "sha256": "50d41b5278680ec5479c4f0ddbd3970a2f566902bdddec05e1207e7218309d06"
+    },
+    {
+      "path": "tools/offline-neutral-motion/renderer-fixture-preload.cjs",
+      "mode": "100644",
+      "bytes": 5082,
+      "sha256": "b294e19f39c063b21a51e46d01e2672b9ea8d62a60a63de439fccddc357cfafa"
+    },
+    {
+      "path": "tools/offline-neutral-motion/renderer-fixture-speaking.cjs",
+      "mode": "100644",
+      "bytes": 7477,
+      "sha256": "edddfce66fc276fb279a8f933aefec835d0e0f3b76a5b00a08ebfaab18527af1"
+    },
+    {
+      "path": "tools/offline-neutral-motion/test_bank.py",
+      "mode": "100644",
+      "bytes": 2165,
+      "sha256": "586ce5ef7ca67fc398aea0a20e908874662b498db62b1d1323e3b5cdbed25ef0"
+    },
+    {
+      "path": "tools/offline-neutral-motion/test_neutral_math.py",
+      "mode": "100644",
+      "bytes": 2665,
+      "sha256": "1849af3ce3e4feefd49b6e882c0bebf003f7224b2819ca7d2b8c503214b1616d"
+    },
+    {
+      "path": "tools/offline-neutral-motion/update_blink_bank.py",
+      "mode": "100644",
+      "bytes": 6139,
+      "sha256": "159e8295178e49c377ba4b0d7da42de69f7212fdd12f86035fdcbb21643fcdb4"
+    },
+    {
+      "path": "tools/package-artifacts.json",
+      "mode": "100644",
+      "bytes": 6694,
+      "sha256": "5081464e0a311921282805aa20e126bfc12225372918762aa9ab534432ba9cf2"
+    },
+    {
+      "path": "tools/package-bootstrap.mjs",
+      "mode": "100644",
+      "bytes": 731,
+      "sha256": "c98be0154dd595b78f4d86cb7eda6462d73da9a7fed4d110a36865ffd354c4d6"
+    },
+    {
+      "path": "tools/package-bootstrap.py",
+      "mode": "100644",
+      "bytes": 33405,
+      "sha256": "92221f8dc410820399a87686f3daa24a83412cbb452de6c784320314510271b7"
+    },
+    {
+      "path": "tools/package-macos-bootstrap.mjs",
+      "mode": "100644",
+      "bytes": 644,
+      "sha256": "c95f193a85291ac331b3e63c157f94ef3ed093e7ea860ffe1b07a6ec38667ded"
+    },
+    {
+      "path": "tools/package-macos-bootstrap.py",
+      "mode": "100644",
+      "bytes": 23164,
+      "sha256": "6e4bdc9cad1f4404b1fe86dc4db704d344bae768fe7adb0ded4bc9e5ea1d27c4"
+    },
+    {
+      "path": "tools/package-native.mjs",
+      "mode": "100644",
+      "bytes": 1147,
+      "sha256": "9d73a4f13898771b75f5c08d1a74ceaa55629db1e83ba9556045de1055a44ab0"
+    },
+    {
+      "path": "tools/package-native.py",
+      "mode": "100644",
+      "bytes": 13809,
+      "sha256": "34de5c08229ab6c0278b28c0d11f1caecc7ba9c118d4a1d2b62ddb72ca1d4cd0"
+    },
+    {
+      "path": "tools/package.mjs",
+      "mode": "100644",
+      "bytes": 1001,
+      "sha256": "41b54c7df2a54f2f2b1e34acc8546747a04137fe5d988018ac446693b8d37fc9"
+    },
+    {
+      "path": "tools/package.py",
+      "mode": "100644",
+      "bytes": 20566,
+      "sha256": "3c73f03f83597796fb58521a5773882e241d255f3c52155e7216caebe3726dc4"
+    },
+    {
+      "path": "tools/photo-proof-main.cjs",
+      "mode": "100644",
+      "bytes": 6814,
+      "sha256": "0fdf42643f267e3fdf06ec1923e15724032dfd6777f2c25d9bc4c49f04cb1537"
+    },
+    {
+      "path": "tools/photo-proof-renderer.ts",
+      "mode": "100644",
+      "bytes": 7942,
+      "sha256": "ffc62824d727da8eda53d19c789414b3c38db55c51efc157d28ebd40b3771180"
+    },
+    {
+      "path": "tools/photo-proof.mjs",
+      "mode": "100644",
+      "bytes": 1740,
+      "sha256": "ef3e93f3059280a09c0119533aeca8ea35fa7007ddb268e3cc3c51c103dd0493"
+    },
+    {
+      "path": "tools/preferences-ui-proof/README.md",
+      "mode": "100644",
+      "bytes": 1477,
+      "sha256": "e008d0121cba77b9e2574d579ba5bdcfe94f65ea4a95c063301b04e552e4cd1f"
+    },
+    {
+      "path": "tools/preferences-ui-proof/avatar-change.test.mjs",
+      "mode": "100644",
+      "bytes": 11790,
+      "sha256": "87259853197d897f77261ece041aff2a3481a2cadaae43fc76b2c1e34157b66d"
+    },
+    {
+      "path": "tools/preferences-ui-proof/edge-cases.cjs",
+      "mode": "100644",
+      "bytes": 3840,
+      "sha256": "d8212e303bcfee53fb16962320f7c3e478ac180621bc18235aa093adee3033b2"
+    },
+    {
+      "path": "tools/preferences-ui-proof/main.cjs",
+      "mode": "100644",
+      "bytes": 19823,
+      "sha256": "295cf9bde290693579fceb50e4d2dd981fde383d4f4a6c1488c64f506d5f5849"
+    },
+    {
+      "path": "tools/preferences-ui-proof/preload.cjs",
+      "mode": "100644",
+      "bytes": 4023,
+      "sha256": "292b9dd520986c6ca65ac48f260205a582228765f8d7c593afa4a2be1d622edc"
+    },
+    {
+      "path": "tools/preferences-ui-proof/race-cases.cjs",
+      "mode": "100644",
+      "bytes": 2194,
+      "sha256": "ad26cd2134ff0e517baec7677ba69aed49b7ef8de0b36f87e13b6d6f747eb399"
+    },
+    {
+      "path": "tools/preferences-ui-proof/run.mjs",
+      "mode": "100644",
+      "bytes": 3585,
+      "sha256": "8e9facae442168c45df3299d012c74e09f7d4b9b936738cf5ff41bbc43ba731f"
+    },
+    {
+      "path": "tools/prepare-models.mjs",
+      "mode": "100644",
+      "bytes": 1687,
+      "sha256": "41f88aab617487bbfa75a3858e735e4bdd6ae4f535bdd79cf44c3d2d2aa12164"
+    },
+    {
+      "path": "tools/prepare-motion-runtime-macos.py",
+      "mode": "100644",
+      "bytes": 21861,
+      "sha256": "2264fdd4a2791dab1a570d4effd1b18faedc8e9f0db2efb1202fc25a651a8510"
+    },
+    {
+      "path": "tools/prepare-motion-runtime.py",
+      "mode": "100644",
+      "bytes": 12709,
+      "sha256": "f3c2226c37a9a9937c94318f76b59809f1316e44ce7540d345c0b1a061cdaddd"
+    },
+    {
+      "path": "tools/release-budget.mjs",
+      "mode": "100644",
+      "bytes": 1796,
+      "sha256": "22d5391d0f16e74564373144cd45c529eebe7abd1e31c47584238bf8e0c3d804"
+    },
+    {
+      "path": "tools/renderer-import-ui-proof/bootstrap.js",
+      "mode": "100644",
+      "bytes": 7001,
+      "sha256": "b30e18c986a1564fd154a33559bc88ffa6cbee85f676edaef407a79b903e68fd"
+    },
+    {
+      "path": "tools/renderer-import-ui-proof/main.cjs",
+      "mode": "100644",
+      "bytes": 78445,
+      "sha256": "1e536b3229bfd4b669d09ae65c24151930e4ed2ef06c2bfd5a30e3785f658f96"
+    },
+    {
+      "path": "tools/renderer-import-ui-proof/preload.cjs",
+      "mode": "100644",
+      "bytes": 11914,
+      "sha256": "f79313a272b34f84aceeae19508257c4edfa00ad1801284c3da0736181310088"
+    },
+    {
+      "path": "tools/renderer-import-ui-proof/run.mjs",
+      "mode": "100644",
+      "bytes": 6771,
+      "sha256": "13fa6e82d6f439b296ffdc32b9781dc677fa94c53a0cadfdf69cedc124cada34"
+    },
+    {
+      "path": "tools/runtime-bootstrap/build-macos-manifest.py",
+      "mode": "100644",
+      "bytes": 7583,
+      "sha256": "28db584a967a1385eeacbb1c580ab05b457577ec2058374dc621dea133b87280"
+    },
+    {
+      "path": "tools/runtime-bootstrap/build-manifest-cuda.py",
+      "mode": "100644",
+      "bytes": 10557,
+      "sha256": "9a0158133a5f988f0f661a9695926096464919748c466b413d981a081043ac0a"
+    },
+    {
+      "path": "tools/runtime-bootstrap/build-manifest.py",
+      "mode": "100644",
+      "bytes": 6374,
+      "sha256": "e14f632ef688043d5e0231104c4812733272889e0890c1df945b7ba0d301c58e"
+    },
+    {
+      "path": "tools/runtime-bootstrap/cpu-motion-proof.mjs",
+      "mode": "100644",
+      "bytes": 7626,
+      "sha256": "9708bb76b7295699f4fbd72919a4ea6ade29c615f13a50aa339595a222a6bede"
+    },
+    {
+      "path": "tools/runtime-bootstrap/cuda-helper-proof.mjs",
+      "mode": "100644",
+      "bytes": 5390,
+      "sha256": "450794c586c8f3905c694d830d21875fc2785ec0f963a44b8ff9dc8ceafdb7d5"
+    },
+    {
+      "path": "tools/runtime-bootstrap/download-cuda-artifact.py",
+      "mode": "100644",
+      "bytes": 9325,
+      "sha256": "860e2eacbf8b917a640f72ec19f64530e7f8b46ffe2802125386afd4d810b6a4"
+    },
+    {
+      "path": "tools/runtime-bootstrap/import-diagnostic.mjs",
+      "mode": "100644",
+      "bytes": 3613,
+      "sha256": "e56f69544021d3de27971292503533144cf51359c8a1fb98be8b5586be50e094"
+    },
+    {
+      "path": "tools/runtime-bootstrap/installer-cuda.py",
+      "mode": "100644",
+      "bytes": 13692,
+      "sha256": "f7bb3dd2397e21cbea69e707c1b9445d331d60901e61858ae3b9505b9eac2f91"
+    },
+    {
+      "path": "tools/runtime-bootstrap/installer-macos.py",
+      "mode": "100644",
+      "bytes": 21800,
+      "sha256": "b05a3098bd77111032c8c9d45ccd2ad4a72965066980170b9f8e98eaa1cbbfed"
+    },
+    {
+      "path": "tools/runtime-bootstrap/installer.py",
+      "mode": "100644",
+      "bytes": 20825,
+      "sha256": "4b2f192f5faa8955a148340d6193316ca2c9d6e53f019d5be17686a1cba0ab40"
+    },
+    {
+      "path": "tools/runtime-bootstrap/mac-assets/MAC-ARTIFACT-PINS.json",
+      "mode": "100644",
+      "bytes": 35296,
+      "sha256": "b2b6212624a439b957dbaa7c8f0bd4204e4e1e16cedd73a43e508cc6bbab1a16"
+    },
+    {
+      "path": "tools/runtime-bootstrap/mac-assets/models-receipt.json",
+      "mode": "100644",
+      "bytes": 2214,
+      "sha256": "5188352d3b91ecb7d269579fbf80c0922d94e92290e193b48fc7423b02d7f828"
+    },
+    {
+      "path": "tools/runtime-bootstrap/mac-assets/source-receipt.json",
+      "mode": "100644",
+      "bytes": 12483,
+      "sha256": "02d90ffea660248089a6a87d24456b0ec52f024d9886162d147ede68c491a968"
+    },
+    {
+      "path": "tools/runtime-bootstrap/mac_archive.py",
+      "mode": "100644",
+      "bytes": 6935,
+      "sha256": "40c190e7656a2e80b01a6cbfcede293ae9daf38004d8e53290ad213dfa1d70d6"
+    },
+    {
+      "path": "tools/runtime-bootstrap/real-cache-proof.mjs",
+      "mode": "100644",
+      "bytes": 24106,
+      "sha256": "4c27c83174d59b19a317838ba71c789143afa41133d2dd00ec71ba15bca85c36"
+    },
+    {
+      "path": "tools/runtime-bootstrap/runtime-manifest-darwin-arm64.json",
+      "mode": "100644",
+      "bytes": 29546,
+      "sha256": "5637bd3dcf92af572953fc590473d83ac9fdd3f3725825b304609be295769226"
+    },
+    {
+      "path": "tools/runtime-bootstrap/runtime-manifest-darwin-x64.json",
+      "mode": "100644",
+      "bytes": 29560,
+      "sha256": "bca5f1d299c9aa6e083d551210fb45cfcbd6ff7941f0292ecb5044f477ddf6e1"
+    },
+    {
+      "path": "tools/runtime-bootstrap/runtime-manifest-win32-x64-cuda.json",
+      "mode": "100644",
+      "bytes": 3469588,
+      "sha256": "b26bb930b705eea9d8bac2a864b89f9b6feee85176dced5dbd7c642b72afcb00"
+    },
+    {
+      "path": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+      "mode": "100644",
+      "bytes": 2553227,
+      "sha256": "a6b847ee3c58dcbf41327a838fcf2391a0f156f592823df4dc1d87a20463487a"
+    },
+    {
+      "path": "tools/runtime-bootstrap/test_installer.py",
+      "mode": "100644",
+      "bytes": 11539,
+      "sha256": "9f00ea4970f2969c76f013789191e6dc65f311e880c720db1c8491ceab06aa8f"
+    },
+    {
+      "path": "tools/runtime-bootstrap/test_installer_cuda.py",
+      "mode": "100644",
+      "bytes": 8282,
+      "sha256": "ff09201daff960c67ba39eb4b84b26906918a750a5e56fc92122e182a3e48678"
+    },
+    {
+      "path": "tools/runtime-bootstrap/test_installer_macos.py",
+      "mode": "100644",
+      "bytes": 8484,
+      "sha256": "eb20e3cf062d1897b624ed1bce49a8d001f3e57e6fa6237f40a157186d584224"
+    },
+    {
+      "path": "tools/scene-framing-ui-proof/README.md",
+      "mode": "100644",
+      "bytes": 2975,
+      "sha256": "e3c79bfadce493e9e350d963cb0bbfd96f304c5f66311d300f55ef6b4b676d2e"
+    },
+    {
+      "path": "tools/scene-framing-ui-proof/bootstrap.js",
+      "mode": "100644",
+      "bytes": 1671,
+      "sha256": "8ab7484c1b6c83427e27af81ef421edbec5e67c50ae0e781b709394d9f3c058c"
+    },
+    {
+      "path": "tools/scene-framing-ui-proof/main.cjs",
+      "mode": "100644",
+      "bytes": 23522,
+      "sha256": "2b5cd8d8bcf2a2f687989b9b0de4b6de73b51159af1c74304a389fe171dba2b9"
+    },
+    {
+      "path": "tools/scene-framing-ui-proof/preload.cjs",
+      "mode": "100644",
+      "bytes": 6081,
+      "sha256": "351c727b47bbb128da2da03b72dbb5a77ecdb0ef32872e2b837baed82233c087"
+    },
+    {
+      "path": "tools/scene-framing-ui-proof/run.mjs",
+      "mode": "100644",
+      "bytes": 3687,
+      "sha256": "c3f2e63092bd70088d3fd1146aab9d33393f9a6d35a2822917f9709430641992"
+    },
+    {
+      "path": "tools/scene-view-proof/README.md",
+      "mode": "100644",
+      "bytes": 2055,
+      "sha256": "6fcb2753367281eae1ef4d87975c29ad0fdbc8a75f0b7dc3a4a5754584f9add3"
+    },
+    {
+      "path": "tools/scene-view-proof/browser.js",
+      "mode": "100644",
+      "bytes": 6329,
+      "sha256": "d3746195e84cda93dd4ad7ebb4f9c92bba9cb8f8553b183a817842aebee9648a"
+    },
+    {
+      "path": "tools/scene-view-proof/main.cjs",
+      "mode": "100644",
+      "bytes": 5586,
+      "sha256": "396c03044ec160b009d53f747670e9149c8bf65f96b61f908730979bc18992a8"
+    },
+    {
+      "path": "tools/scene-view-proof/run.mjs",
+      "mode": "100644",
+      "bytes": 3645,
+      "sha256": "f96831e198f2afc1861ca350d9e31dd31abbd15acedbe20141330592a47b85bc"
+    },
+    {
+      "path": "tools/speaking-motion/README.md",
+      "mode": "100644",
+      "bytes": 3872,
+      "sha256": "f6d595cb4af6c81583c1c7e39c42fa415b8b20fd76d81c3885d77eafa58e06ca"
+    },
+    {
+      "path": "tools/speaking-motion/speaking_math.py",
+      "mode": "100644",
+      "bytes": 3240,
+      "sha256": "41d7449041a17c61f756e09ddaf6856da970d6ffb32a6debf6679befab92f6ff"
+    },
+    {
+      "path": "tools/speaking-motion/speaking_worker.py",
+      "mode": "100644",
+      "bytes": 18496,
+      "sha256": "ce4580ecc294f860e3051327a4a9cba8de089d9de6a421ecab3e46e539a6b032"
+    },
+    {
+      "path": "tools/speaking-motion/test_speaking_math.py",
+      "mode": "100644",
+      "bytes": 3025,
+      "sha256": "c21ac2244868e15050a5bf29075ac7cafe24465cacbd03150c5c73fa009a9cd6"
+    },
+    {
+      "path": "tools/speaking-motion/test_worker_contract.py",
+      "mode": "100644",
+      "bytes": 4316,
+      "sha256": "c3deb40fe973335ffeab9b1cbc7658715cd6f9463ebb932300839c997823cacb"
+    },
+    {
+      "path": "tools/stage-native-macos.py",
+      "mode": "100644",
+      "bytes": 22411,
+      "sha256": "9f92effc22283dc2e7981a145fd1f21bbef2716d2878a11a6b0064e633e361a3"
+    },
+    {
+      "path": "tools/test.mjs",
+      "mode": "100644",
+      "bytes": 748,
+      "sha256": "2e8c02ce8b1583e607d5ac44136da12bec58879333baf34256934e99dd797a44"
+    },
+    {
+      "path": "tools/three-asset-ui-proof/README.md",
+      "mode": "100644",
+      "bytes": 11721,
+      "sha256": "e960c908d73229a223da6d35b0a83d7c2b70b8794d726281479c7078874d32a1"
+    },
+    {
+      "path": "tools/three-asset-ui-proof/bootstrap.js",
+      "mode": "100644",
+      "bytes": 2075,
+      "sha256": "3340989a018591e9257387ae7e7e36011e949d8413fe5b398fa3953b7b12ce6b"
+    },
+    {
+      "path": "tools/three-asset-ui-proof/dist-cases.cjs",
+      "mode": "100644",
+      "bytes": 5637,
+      "sha256": "f095366dd116b227b8592b9bc932ec9a527715428ca382d178e7bce368199d22"
+    },
+    {
+      "path": "tools/three-asset-ui-proof/foreground-upgrade-cases.cjs",
+      "mode": "100644",
+      "bytes": 5542,
+      "sha256": "5d02b757878dd3bb73e336644e5d663cf0d30577f4e8679db659bc474d9db852"
+    },
+    {
+      "path": "tools/three-asset-ui-proof/full-scene-cases.cjs",
+      "mode": "100644",
+      "bytes": 8120,
+      "sha256": "3b264679eabda6ee1f48618066b824527c10a1cc21f56d2883f924a5c2c51785"
+    },
+    {
+      "path": "tools/three-asset-ui-proof/layer-prompts-cases.cjs",
+      "mode": "100644",
+      "bytes": 4733,
+      "sha256": "eb3958331af4f35560dee262ac0f871725522b1b6fa695e2c93069fc4ae5b0bd"
+    },
+    {
+      "path": "tools/three-asset-ui-proof/layer-transitions-cases.cjs",
+      "mode": "100644",
+      "bytes": 8655,
+      "sha256": "d14ffea229659d8f5f341018180725ef9420926cbf2da196b1771a20e0ee1cbc"
+    },
+    {
+      "path": "tools/three-asset-ui-proof/main.cjs",
+      "mode": "100644",
+      "bytes": 35550,
+      "sha256": "de186d4bd9f70c5b7aab4030e8123dac91ea6916fa5c30187b0b863bc94ba800"
+    },
+    {
+      "path": "tools/three-asset-ui-proof/preload.cjs",
+      "mode": "100644",
+      "bytes": 8029,
+      "sha256": "656f050df3b82f52ff654c8359a6c396a0f7ee99e85c236c0e7dc7622f0c3000"
+    },
+    {
+      "path": "tools/three-asset-ui-proof/run.mjs",
+      "mode": "100644",
+      "bytes": 4535,
+      "sha256": "741a72bf33298b344cea47b13b18459ea946167a8045c0bb8a36f0ee7b141559"
+    },
+    {
+      "path": "tsconfig.json",
+      "mode": "100644",
+      "bytes": 485,
+      "sha256": "6016bbf8407b6d48e1b0cfc371170f6436feae51ac55e2363e6d2705dd03a6a0"
+    }
+  ]
+}
