@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "kind": "AUTHORIZED_PRIVACY_AFTERMATH_AB0_COMPLETE_C_AUTHENTICATION_BLOCKED",
+  "date": "2026-12-14",
+  "timezone": "Asia/Taipei",
+  "A": "COMPLETE_VERIFIED_PUBLIC",
+  "B0": "COMPLETE_EXACT_APPEND_VERIFIED",
+  "C": "BLOCKED_AT_SIGN_IN_IN_CONNECTED_BROWSER",
+  "C_submitted": false,
+  "supportTicketId": null,
+  "priorLocalRepairDocumentationCommit": "f84c43cb30caec4484311d172c36aa8298fbe6e6",
+  "newReleases": [
+    {
+      "family": "b6",
+      "id": 481063214,
+      "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01"
+    },
+    {
+      "family": "75eb",
+      "id": 481063344,
+      "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5"
+    }
+  ],
+  "publicAssetCount": 60,
+  "originalAssetCountPreserved": 44,
+  "newAssets": 16,
+  "originalReleasesPreserved": 6,
+  "newReleasesCount": 2,
+  "uploadStreamWholeSha256Matched": 16,
+  "serverDigestsMatched": 16,
+  "anonymousSmallWholeSha256Matched": 10,
+  "anonymousMainHeadAnd4KiBRangeMatched": 6,
+  "anonymousMainWholeRedownloadClaimed": false,
+  "oldPageIdsExactAppended": [
+    477626135,
+    474699740
+  ],
+  "newSourceParentCounts": [
+    0,
+    0
+  ],
+  "B1Executed": false,
+  "remoteHistoryRewrite": false,
+  "forcePush": false,
+  "purgeConsentOrExecution": false,
+  "mainChanged": false,
+  "foregroundProductOrDeviceTestsRun": false,
+  "overallPrivacyAftermathClosed": false,
+  "nextMinimumStep": "Account holder signs in to official GitHub Support browser page; then resume the already-authorized eligibility/impact inquiry. No credentials in chat.",
+  "publicEvidenceFiles": [
+    {
+      "file": "cleanup-ab0-public-receipt-20261214.json",
+      "bytes": 19911,
+      "sha256": "b6e704f1ef5a91d327549ccbb22b0430275bec5876a33ac2ddb083a90ca16e07",
+      "sourceSha256": "b6e704f1ef5a91d327549ccbb22b0430275bec5876a33ac2ddb083a90ca16e07"
+    },
+    {
+      "file": "cleanup-ab0-public-receipt-20261214.md",
+      "bytes": 2768,
+      "sha256": "12caa7c1b9abcd23194b5109cbff13db1f7d17027865b69096c938f7d5d619fa",
+      "sourceSha256": "12caa7c1b9abcd23194b5109cbff13db1f7d17027865b69096c938f7d5d619fa"
+    },
+    {
+      "file": "cleanup-ab0-anonymous-download-verification.json",
+      "bytes": 11978,
+      "sha256": "72ab2c16c427325f62338f67a7fdd390731b81a526cd495fef59b1b54ea76edf",
+      "sourceSha256": "72ab2c16c427325f62338f67a7fdd390731b81a526cd495fef59b1b54ea76edf"
+    },
+    {
+      "file": "cleanup-ab0-fresh-connector-postflight-20261214.json",
+      "bytes": 1015,
+      "sha256": "30e8fbfe3f7389b740b1a8e3271c50a7b2b7c291277446aec6af47685f66809d",
+      "sourceSha256": "30e8fbfe3f7389b740b1a8e3271c50a7b2b7c291277446aec6af47685f66809d"
+    },
+    {
+      "file": "c-support-actual-attempt-20261214-v1.json",
+      "bytes": 1473,
+      "sha256": "33a8f67e06d6387ab4713a994d964999171f5e8495f94a036fadd13303ff226c",
+      "sourceSha256": "33a8f67e06d6387ab4713a994d964999171f5e8495f94a036fadd13303ff226c"
+    },
+    {
+      "file": "cleanup-publication-pin-stat-preflight-20261214-v1.json",
+      "bytes": 16673,
+      "sha256": "1922596817f5c7b51291c6ea1fc0ed74530b6af7ac3bfe1b4291ed72acad800e",
+      "sourceSha256": "1922596817f5c7b51291c6ea1fc0ed74530b6af7ac3bfe1b4291ed72acad800e"
+    },
+    {
+      "file": "cleanup-ab0-publisher-source-peer-review-20261214-v1.json",
+      "bytes": 3056,
+      "sha256": "24a1e8a4e78defa3edcba26b9a05deead280c8274093b14836297320af2786ec",
+      "sourceSha256": "24a1e8a4e78defa3edcba26b9a05deead280c8274093b14836297320af2786ec"
+    }
+  ],
+  "authorizationRecordUrl": "https://github.com/HaruLerrz/belka-avatar-cam/pull/3#issuecomment-7686458345",
+  "technicalReviewUrl": "https://github.com/HaruLerrz/belka-avatar-cam/pull/3#issuecomment-7685846536",
+  "localExecutorSha256": "0e26074cb27b0abe79876a2a933647992458ba12efb06f43b60cdf0f562ced1d",
+  "localExecutorAndPrivateConfigurationExported": false
+}

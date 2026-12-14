@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "kind": "TEXT_ONLY_ACTUAL_AB0_C_LOGIN_BLOCKED_PUBLIC_EXPORT",
+  "files": [
+    {
+      "file": ".gitattributes",
+      "bytes": 1980,
+      "sha256": "636c93ce9ba48456c008c48ea06a35e3a56d4df170d16a62e02ecfb7e2c0a3d7"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-publication-20261214/c-support-actual-attempt-20261214-v1.json",
+      "bytes": 1473,
+      "sha256": "33a8f67e06d6387ab4713a994d964999171f5e8495f94a036fadd13303ff226c"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-publication-20261214/cleanup-ab0-anonymous-download-verification.json",
+      "bytes": 11978,
+      "sha256": "72ab2c16c427325f62338f67a7fdd390731b81a526cd495fef59b1b54ea76edf"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-publication-20261214/cleanup-ab0-fresh-connector-postflight-20261214.json",
+      "bytes": 1015,
+      "sha256": "30e8fbfe3f7389b740b1a8e3271c50a7b2b7c291277446aec6af47685f66809d"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-publication-20261214/cleanup-ab0-public-receipt-20261214.json",
+      "bytes": 19911,
+      "sha256": "b6e704f1ef5a91d327549ccbb22b0430275bec5876a33ac2ddb083a90ca16e07"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-publication-20261214/cleanup-ab0-public-receipt-20261214.md",
+      "bytes": 2768,
+      "sha256": "12caa7c1b9abcd23194b5109cbff13db1f7d17027865b69096c938f7d5d619fa"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-publication-20261214/cleanup-ab0-publisher-source-peer-review-20261214-v1.json",
+      "bytes": 3056,
+      "sha256": "24a1e8a4e78defa3edcba26b9a05deead280c8274093b14836297320af2786ec"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-publication-20261214/cleanup-publication-pin-stat-preflight-20261214-v1.json",
+      "bytes": 16673,
+      "sha256": "1922596817f5c7b51291c6ea1fc0ed74530b6af7ac3bfe1b4291ed72acad800e"
+    },
+    {
+      "file": "docs/evidence/privacy-aftermath-publication-20261214.json",
+      "bytes": 3972,
+      "sha256": "2ec326f52571e283cda45ddc8bdcdcd273c38405c1353e1daf136327e23a77fc"
+    },
+    {
+      "file": "docs/privacy-aftermath-publication-20261214.md",
+      "bytes": 4773,
+      "sha256": "3e53430b35480a4892de0ea02571ca6dbcb0472c9ae83f8e05908f8dce85275a"
+    }
+  ],
+  "privateSupportTextOrRawStateIncluded": false,
+  "binaryArtifactsIncluded": false,
+  "excludedSelfAndFinalGuard": true
+}

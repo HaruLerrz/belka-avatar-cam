@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "kind": "ACTUAL_OFFICIAL_GITHUB_SUPPORT_SUBMISSION_ATTEMPT",
+  "date": "2026-12-14",
+  "timezone": "Asia/Taipei",
+  "authorizedAction": "C_PRIVATE_ELIGIBILITY_AND_IMPACT_INQUIRY_ONLY",
+  "officialStartUrl": "https://support.github.com/contact",
+  "observedLandingUrl": "https://help.github.com/request/landing",
+  "actionPerformed": "Clicked official Sign in with GitHub",
+  "observedDestination": {
+    "host": "github.com",
+    "path": "/login",
+    "title": "Sign in to GitHub",
+    "visiblePurpose": "to continue to GitHub Support",
+    "usernameOrEmailFieldPresent": true,
+    "passwordFieldPresent": true
+  },
+  "status": "BLOCKED_AT_SIGN_IN_IN_CONNECTED_BROWSER",
+  "privateBodyEntered": false,
+  "attachmentsUploaded": false,
+  "requestSubmitted": false,
+  "ticketId": null,
+  "receiptAvailable": false,
+  "accountPlanOrEligibility": "UNKNOWN_NOT_VERIFIED",
+  "captchaOrTwoFactorRequirement": "UNKNOWN_NOT_REACHED",
+  "minimumNextStep": "Account holder signs in through the official browser page. Do not send credentials in chat. Then resume the already-authorized C inquiry.",
+  "scopeLimits": {
+    "noPurgeConsent": true,
+    "noHistoryRewrite": true,
+    "noPublicFallbackPost": true,
+    "originalPrivateValuesNotTransmitted": true
+  },
+  "browserTabId": "1",
+  "browserVisibility": "BACKGROUND_DURING_ATTEMPT",
+  "handoff": "PAGE_MARKED_FOR_LATER_USER_AUTHENTICATION; TAKEOVER_NOT_YET_REQUESTED",
+  "ab0CompletedAndRetained": true
+}

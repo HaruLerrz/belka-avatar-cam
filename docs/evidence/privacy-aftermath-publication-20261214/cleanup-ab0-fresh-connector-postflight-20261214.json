@@ -1,0 +1,36 @@
+{
+  "kind": "FRESH_GITHUB_CONNECTOR_AB0_POSTFLIGHT",
+  "releaseCount": 8,
+  "totalAssets": 60,
+  "original44AssetIdentitiesUnchanged": true,
+  "originalTagsTargetsFlagsUnchanged": true,
+  "oldBodiesExactlyAppendedAndOtherBodiesUnchanged": true,
+  "newReleases": [
+    {
+      "family": "b6",
+      "id": 481063214,
+      "public": true,
+      "prerelease": true,
+      "sourceMatches": true,
+      "eightExact": true,
+      "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01"
+    },
+    {
+      "family": "75eb",
+      "id": 481063344,
+      "public": true,
+      "prerelease": true,
+      "sourceMatches": true,
+      "eightExact": true,
+      "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5"
+    }
+  ],
+  "newSourceParentCounts": [
+    0,
+    0
+  ],
+  "pr3Head": "f84c43cb30caec4484311d172c36aa8298fbe6e6",
+  "pr3Draft": true,
+  "pr3Merged": false,
+  "C": "NOT_ATTEMPTED_YET"
+}

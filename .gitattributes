@@ -36,3 +36,8 @@ docs/evidence/privacy-aftermath-20261214/** -text
 docs/privacy-aftermath-20261214.md text eol=lf
 docs/evidence/privacy-aftermath-20261214.json text eol=lf
 .gitattributes text eol=lf
+
+# Preserve exact post-publication evidence receipts.
+docs/evidence/privacy-aftermath-publication-20261214/** -text
+docs/privacy-aftermath-publication-20261214.md text eol=lf
+docs/evidence/privacy-aftermath-publication-20261214.json text eol=lf
