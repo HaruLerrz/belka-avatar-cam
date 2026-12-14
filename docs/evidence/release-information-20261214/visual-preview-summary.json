@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "kind": "ACTUAL_GITHUB_RENDERED_MARKDOWN_PREVIEW_SUMMARY",
+  "executionDateTaiwan": "2026-12-14",
+  "source": "Structured transcription of actual CUA DOM measurements and screenshot observations in this task; no synthetic renderer.",
+  "browser": "Hidden signed-out GitHub IAB",
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 375,
+      "height": 812
+    }
+  ],
+  "viewportOverrideReset": true,
+  "releaseViewChecks": 16,
+  "readmeViewChecks": 2,
+  "checks": [
+    {
+      "releaseId": 473385866,
+      "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-94b07fb411ad",
+      "actualTitle": "Belka Avatar Cam dev.6｜94b 歷史版本",
+      "desktop": {
+        "viewportWidth": 1280,
+        "pageWidth": 1265,
+        "markdownClientWidth": 1167,
+        "markdownScrollWidth": 1167
+      },
+      "mobile": {
+        "viewportWidth": 375,
+        "pageWidth": 360,
+        "markdownClientWidth": 294,
+        "markdownScrollWidth": 294
+      },
+      "platformTable": null,
+      "headingOrderMatchesApprovedCopy": true
+    },
+    {
+      "releaseId": 474580723,
+      "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-28a4942d4d10",
+      "actualTitle": "Belka Avatar Cam dev.6｜28a 歷史版本",
+      "desktop": {
+        "viewportWidth": 1280,
+        "pageWidth": 1265,
+        "markdownClientWidth": 1167,
+        "markdownScrollWidth": 1167
+      },
+      "mobile": {
+        "viewportWidth": 375,
+        "pageWidth": 360,
+        "markdownClientWidth": 294,
+        "markdownScrollWidth": 294
+      },
+      "platformTable": null,
+      "headingOrderMatchesApprovedCopy": true
+    },
+    {
+      "releaseId": 474699740,
+      "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-75eb2d3e1ba6",
+      "actualTitle": "Belka Avatar Cam dev.6｜75eb 開發預覽版",
+      "desktop": {
+        "viewportWidth": 1280,
+        "pageWidth": 1265,
+        "markdownClientWidth": 1167,
+        "markdownScrollWidth": 1167
+      },
+      "mobile": {
+        "viewportWidth": 375,
+        "pageWidth": 360,
+        "markdownClientWidth": 294,
+        "markdownScrollWidth": 294
+      },
+      "platformTable": null,
+      "headingOrderMatchesApprovedCopy": true
+    },
+    {
+      "releaseId": 477626135,
+      "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-b6e7b2a5ead7",
+      "actualTitle": "Belka Avatar Cam dev.6｜b6 開發預覽版",
+      "desktop": {
+        "viewportWidth": 1280,
+        "pageWidth": 1265,
+        "markdownClientWidth": 1167,
+        "markdownScrollWidth": 1167
+      },
+      "mobile": {
+        "viewportWidth": 375,
+        "pageWidth": 360,
+        "markdownClientWidth": 294,
+        "markdownScrollWidth": 294
+      },
+      "platformTable": null,
+      "headingOrderMatchesApprovedCopy": true
+    },
+    {
+      "releaseId": 480751112,
+      "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-sanitized-rebuild-94b-20261214-r4-89bf63e37230",
+      "actualTitle": "Belka Avatar Cam dev.6｜94b 歷史功能重建版",
+      "desktop": {
+        "viewportWidth": 1280,
+        "pageWidth": 1265,
+        "markdownClientWidth": 1167,
+        "markdownScrollWidth": 1167
+      },
+      "mobile": {
+        "viewportWidth": 375,
+        "pageWidth": 360,
+        "markdownClientWidth": 294,
+        "markdownScrollWidth": 294
+      },
+      "platformTable": {
+        "rows": 4,
+        "desktopWidth": 407,
+        "mobileWidth": 294,
+        "threePlatformHrefsMatch": true
+      },
+      "headingOrderMatchesApprovedCopy": true
+    },
+    {
+      "releaseId": 480751069,
+      "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-sanitized-rebuild-28a-20261214-r5-547ac3e63e51",
+      "actualTitle": "Belka Avatar Cam dev.6｜28a 歷史功能重建版",
+      "desktop": {
+        "viewportWidth": 1280,
+        "pageWidth": 1265,
+        "markdownClientWidth": 1167,
+        "markdownScrollWidth": 1167
+      },
+      "mobile": {
+        "viewportWidth": 375,
+        "pageWidth": 360,
+        "markdownClientWidth": 294,
+        "markdownScrollWidth": 294
+      },
+      "platformTable": {
+        "rows": 4,
+        "desktopWidth": 407,
+        "mobileWidth": 294,
+        "threePlatformHrefsMatch": true
+      },
+      "headingOrderMatchesApprovedCopy": true
+    },
+    {
+      "releaseId": 481063344,
+      "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-cleanup-75eb-20261214-r1-269fe7d25bd5",
+      "actualTitle": "Belka Avatar Cam dev.6｜75eb 隱私參照清理版",
+      "desktop": {
+        "viewportWidth": 1280,
+        "pageWidth": 1265,
+        "markdownClientWidth": 1167,
+        "markdownScrollWidth": 1167
+      },
+      "mobile": {
+        "viewportWidth": 375,
+        "pageWidth": 360,
+        "markdownClientWidth": 294,
+        "markdownScrollWidth": 294
+      },
+      "platformTable": {
+        "rows": 4,
+        "desktopWidth": 407,
+        "mobileWidth": 294,
+        "threePlatformHrefsMatch": true
+      },
+      "headingOrderMatchesApprovedCopy": true
+    },
+    {
+      "releaseId": 481063214,
+      "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01",
+      "actualTitle": "Belka Avatar Cam dev.6｜b6 隱私參照清理版",
+      "desktop": {
+        "viewportWidth": 1280,
+        "pageWidth": 1265,
+        "markdownClientWidth": 1167,
+        "markdownScrollWidth": 1167
+      },
+      "mobile": {
+        "viewportWidth": 375,
+        "pageWidth": 360,
+        "markdownClientWidth": 294,
+        "markdownScrollWidth": 294
+      },
+      "platformTable": {
+        "rows": 4,
+        "desktopWidth": 407,
+        "mobileWidth": 294,
+        "threePlatformHrefsMatch": true
+      },
+      "headingOrderMatchesApprovedCopy": true
+    }
+  ],
+  "readme": {
+    "commit": "2fb362ce093e7c8341d1e15e39f9c62905b61e6f",
+    "url": "https://github.com/HaruLerrz/belka-avatar-cam/blob/2fb362ce093e7c8341d1e15e39f9c62905b61e6f/README.md",
+    "desktop": {
+      "viewportWidth": 1280,
+      "pageWidth": 1265,
+      "markdownClientWidth": 846,
+      "markdownScrollWidth": 846
+    },
+    "mobile": {
+      "viewportWidth": 375,
+      "pageWidth": 360,
+      "markdownClientWidth": 294,
+      "markdownScrollWidth": 294,
+      "tableWidth": 294
+    },
+    "firstRecommendation": "b6 隱私參照清理版",
+    "platformLinkLabels": [
+      "Windows 安裝程式",
+      "Mac Apple Silicon 候選包",
+      "Mac Intel 候選包"
+    ],
+    "headingSequence": [
+      "H1 Belka Avatar Cam",
+      "H2 可以做什麼？",
+      "H2 目前能下載嗎？",
+      "H3 使用前須知",
+      "H3 其他版本與檢查紀錄",
+      "H2 第一次使用怎麼做？",
+      "H2 照片與隱私",
+      "H2 開發與變更紀錄"
+    ]
+  },
+  "observations": [
+    "No blocking layout defect observed at the two tested widths.",
+    "CJK release titles, table cells and MB units wrap on mobile without body/table horizontal overflow.",
+    "The two identical Mac link labels in the approved Release drafts remain associated with separate architecture rows and correct hrefs; README uses distinct architecture labels.",
+    "GitHub native Markdown presentation retained; no CSS, font, framework or product UI change."
+  ],
+  "limitations": [
+    "Desktop/mobile viewport rendering checks are not physical phone, Mac, installer, camera or Webex tests.",
+    "GitHub UI lists its two automatic source archives in addition to uploaded Release assets: UI Assets count is API uploaded asset count plus two.",
+    "Screenshots and full DOM measurements were observed through CUA tools; this file is a concise summary, not a new raw browser export."
+  ]
+}
