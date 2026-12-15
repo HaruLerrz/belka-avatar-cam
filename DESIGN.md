@@ -248,6 +248,6 @@ README 與 Release 以一般使用者「選自己的平台並取得主程式」�
 
 以黑格爾式設計思辨檢查時間順序：一般使用者先需要可操作的主畫面，已保存人物和製作元件再於背景核對；未通過人物完整性與預覽門檻前仍不開放輸出。載入狀態集中於既有 panel，提供重新載入與改選照片；取消或失敗保留原素材，新的操作不能被較晚完成的舊工作覆蓋。
 
-Windows 安裝器沿用先選目的地、再安裝的流程。「減少主程式的磁碟占用」預設勾選但可取消；附上時間成本與只處理本次新程式 stage 的說明，保持取消、錯誤後輸入與鍵盤焦點。這次整合的背景 fixture 與合成資料測試，不代替前景操作、DPI、壓縮後 GUI 啟動或會議驗收。詳見本輪整合驗證報告。
+Windows 安裝器沿用先選目的地、再安裝的流程。「減少主程式的磁碟占用」預設勾選但可取消；附上時間成本與只處理本次新程式 stage 的說明，保持取消、錯誤後輸入與鍵盤焦點。這次整合的背景 fixture 與合成資料測試，不代替前景操作、DPI、壓縮後 GUI 啟動或會議驗收。詳見[本輪整合驗證報告](docs/verification-main-integration-20261215.md)。
 
 實讀補查：Raycast `Typography/Hierarchy` 與 `Layout`；Fluent [Checkbox](https://fluent2.microsoft.design/components/web/react/core/checkbox/usage) 與 [Progress bar](https://fluent2.microsoft.design/components/web/react/core/progressbar/usage) 的正向標籤、提交後生效、實際階段及錯誤下一步；open-design `references/craft/state-coverage.md` 的載入／空白／失敗與保留輸入，以及 `accessibility-baseline.md` 的焦點、文字辨識原則。這些參照用於沿用並核對既定互動，不構成完整無障礙或法規驗收。
