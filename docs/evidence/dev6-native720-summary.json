@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "status": "native720-software-verified-candidates-not-full-platform-acceptance",
+  "build": {
+    "schemaVersion": 1,
+    "version": "0.1.0-dev.6",
+    "buildHash": "8ebee20a7172",
+    "sourceFingerprint": "8ebee20a7172f5731d8c8a31bc41e546bfe9a1f5e67e7392672777b507c289ef",
+    "sourceRevision": "4ccc16a8255c682ec9098e47607d1b1b2f5f1339",
+    "productionFiles": 98
+  },
+  "packages": [
+    {
+      "platform": "Windows 11 x64",
+      "file": "Belka-Avatar-Cam-0.1.0-dev.6-8ebee20a7172-win32-x64-Setup.exe",
+      "bytes": 197293064,
+      "sha256": "a373d8b79cf106fc3f41821cc425545e00fc746027be609fde3b55166fcab539",
+      "structuralVerification": "PASS",
+      "realOSAndWebexThisBuild": "NOT_RUN",
+      "macCandidateOnly": false
+    },
+    {
+      "platform": "macOS Apple Silicon",
+      "file": "macOS/belka-avatar-cam-0.1.0-dev.6-8ebee20a7172-macOS-Apple-arm64-candidate.zip",
+      "bytes": 159428510,
+      "sha256": "cf7b3b7ca0816d27363e6bbc4dcacdccc8c4b3cd4cf38ef79e832dfa2377b07d",
+      "structuralVerification": "PASS",
+      "realOSAndWebexThisBuild": "NOT_RUN",
+      "macCandidateOnly": true
+    },
+    {
+      "platform": "macOS Intel",
+      "file": "macOS/belka-avatar-cam-0.1.0-dev.6-8ebee20a7172-macOS-Intel-x64-candidate.zip",
+      "bytes": 163884211,
+      "sha256": "20e34abee230274ed2833d9128c5ab9602136f929b5ef6d0e1310d4182beadbb",
+      "structuralVerification": "PASS",
+      "realOSAndWebexThisBuild": "NOT_RUN",
+      "macCandidateOnly": true
+    }
+  ],
+  "checks": {
+    "node": {
+      "passed": 310,
+      "failed": 0
+    },
+    "typecheck": "PASS",
+    "nativeWorkerTiny": 13,
+    "macPackageTiny": 12,
+    "rendererWithMockBridge": {
+      "fullPassed": 454,
+      "fullSamples": 432,
+      "rawFocusedPassed": 88,
+      "rawFocusedSamples": 66
+    },
+    "windowsSfxReadOnly": {
+      "passed": true,
+      "files": 325,
+      "applicationFilesExtracted": 0,
+      "PEArchitectureFiles": 19
+    },
+    "macOffline": {
+      "entriesEach": 381,
+      "symlinksEach": 14,
+      "crcShaArchitecture": "PASS",
+      "execution": "NOT_RUN"
+    }
+  },
+  "privateBank": {
+    "recipe": "lp-native-camera-v4",
+    "sourceCanonicalSha256": "b74b634590d0ea000d80d2df36e0389c2eb4eaa5077cdec29f121137945cf1a5",
+    "zipBytes": 18851883,
+    "zipSha256": "e49d96b97f6d1799f4e7181e21177a2c766ee0fbba50d8e1a92aeca1998a3dbd",
+    "decodedBytes": 77902592,
+    "resourceFrames": 106,
+    "neuralRenderCalls": 97,
+    "cudaSeconds": 106.997,
+    "actualWorkerSha256": "73f0f631f32d2bd0e73b51c24b957ece9b0a27f47613d7b704d83101fb994abe",
+    "packagedWorkerSha256": "d72e123d3c6b003d3977162079ddaaf545197e7cd11dda97cf221f934f889dfa",
+    "postGenerationGuardDelta": "source-id validation only; math and image path unchanged; no rerun claimed"
+  },
+  "scopes": {
+    "GUIForegroundUsed": false,
+    "physicalCameraUsed": false,
+    "microphoneUsed": false,
+    "nativeVirtualCameraStarted": false,
+    "WebexStarted": false,
+    "CIWorkflowDispatched": false,
+    "newLargeDownloads": false,
+    "GitHubReleaseUploaded": false,
+    "naturalnessAccepted": false,
+    "MacActualExecution": false,
+    "privateImagesCommitted": false
+  },
+  "userScreenshot": {
+    "reportedBuild": "46f88",
+    "observed": "User-supplied Webex self preview contains person; self-preview mirror checked",
+    "supportsCurrentBuildAcceptance": false
+  },
+  "storage": {
+    "retiredExactVerifiedBytes": 717379193,
+    "oldBinaryCopiesRetained": 0,
+    "userDataOrRuntimeModified": false
+  },
+  "evidence": {
+    "model": "artifacts/local/native-motion-proof/b74-native-full-20261205T115536Z/verification-summary.json",
+    "renderer": "artifacts/local/native-renderer-proof/2026-12-05T12-03-01-873Z/combined-proof.json",
+    "windows": "artifacts/local/bootstrap-full-package-proof/20261205T120638Z-e780f3c8/evidence.json",
+    "mac": "artifacts/local/macos-offline-repack-proof/20261205T120651Z/evidence.json",
+    "roundtrip": "artifacts/local/native-motion-roundtrip-proof/20261205T120219Z/evidence.json",
+    "cleanup": "artifacts/local/native-motion-integration-proof/release-retired-20261205T1210Z/completed.json"
+  }
+}

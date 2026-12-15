@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "source_id": "fixture-canonical-001",
+  "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "canonical": {
+    "width": 512,
+    "height": 512
+  },
+  "status": "needs_assets",
+  "motion_profile": "subtle",
+  "asset_requests": [
+    {
+      "asset_id": "asset_eye_image_left_closed",
+      "kind": "closed_eye",
+      "region_id": "eye_image_left"
+    },
+    {
+      "asset_id": "asset_eye_image_right_closed",
+      "kind": "closed_eye",
+      "region_id": "eye_image_right"
+    },
+    {
+      "asset_id": "asset_mouth_open_small",
+      "kind": "mouth_open_small",
+      "region_id": "mouth"
+    }
+  ],
+  "review_reasons": []
+}

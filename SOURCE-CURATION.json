@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "kind": "LOCAL_INTEGRATION_CLEAN_SOURCE",
+  "omittedHistoricalRecordCount": 8,
+  "omittedOneOffToolCount": 2,
+  "restatedNonRuntimeFileCount": 2,
+  "sourceOnlyRawPinTestContractAdaptations": 1,
+  "productionSourceChanges": 0,
+  "rawRuntimePinOverrides": 3,
+  "projectAndThirdPartyNoticesPreserved": true,
+  "knownReferenceScopeGroups": 22,
+  "publicationPermission": false,
+  "deviceAndWebexAcceptance": "NOT_RUN",
+  "integrationEvidenceDigestSha256": "ba46abeba5ff6698c1c6c8f13eb661e94a094b2f98037c646cb1678a4921fab4",
+  "integrationEvidenceDigestMeaning": "SHA256 of the integration identity; exact mapping is retained only in controlled local evidence."
+}
