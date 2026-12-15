@@ -77,3 +77,30 @@ Windows 前景安裝／真人資料舊版升級、最小化、全域快捷鍵、
 本輪授權為本機可逆施工、背景隔離證據、正常來源分支推送、Draft PR及文字回報。雲端實查只有1個 workflow，ID `445172602`，registration 為 active，但觸發僅 manual dispatch、job `if: false`；active不等於會自動執行CI，未啟動遠端CI。原main下載導覽、primary交付與60件既有雲端附件未變；舊PR5／6保持開啟。Support已取消。不合併、不部署、不公開新二進位、不改寫歷史或刪除附件，不開前景、相機、Webex或付費CI。
 
 本輪授權範圍的本機施工與限定背景交付已完成。功能來源、這份報告與公開JSON由上述工作分支提供審查；Draft PR及PR6正式回報由對應GitHub留言連結實際提交與證據，不把尚未發出的雲端請求寫成已完成。
+
+## 6. 實際封裝來源 B 的遠端可驗證交付（2026-12-15）
+
+依 [PR #9 正式工單與總監明確授權](https://github.com/HaruLerrz/belka-avatar-cam/pull/9#issuecomment-7722712006)，既有 exact B 已以一般非強制推送公開至獨立來源分支。來源未改動、未重包；這次補齊的是可供監工直接取得並比對的遠端來源。公開證據見 [source-publication-20261215.json](evidence/source-publication-20261215.json)。
+
+| 入口 | 固定來源／狀態 |
+|---|---|
+| [永久 commit](https://github.com/HaruLerrz/belka-avatar-cam/commit/e6b326586c4f5ca6291c6e4c6e227dbbbd24c143) | `e6b326586c4f5ca6291c6e4c6e227dbbbd24c143`，零父提交 |
+| [永久來源 tree](https://github.com/HaruLerrz/belka-avatar-cam/tree/e6b326586c4f5ca6291c6e4c6e227dbbbd24c143) | 501個 regular file paths、52個目錄；不含symlink／gitlink |
+| [來源分支](https://github.com/HaruLerrz/belka-avatar-cam/tree/sources/integration-clean-20261215-r1) | `sources/integration-clean-20261215-r1` 指向同一 B；核對身分以永久 commit 為準 |
+| [固定 SOURCE-POLICY.json](https://github.com/HaruLerrz/belka-avatar-cam/blob/e6b326586c4f5ca6291c6e4c6e227dbbbd24c143/SOURCE-POLICY.json) | SHA-256 `dd4d5d933be7a9e275f79016226322454f42119b0d0deb67523cb942e5eb14bc` |
+
+推送前另查提交的 author／committer／message：兩個聯絡身分均屬GitHub noreply，原值只留受控私有證據，沒有公開私人原值。B 的完整可達物件集合為553個：1 commit、53 trees、499個unique blobs，對應501個regular file paths；沒有其他可達歷史。這個數量與API遞迴tree的553個entries（501 files＋52 directories）屬不同計數。
+
+推送後，從全新隔離 bare repo 實際匿名 HTTPS fetch，並由GitHub connector讀回 ref、commit、完整遞迴tree及policy。逐一核對501檔的Git blob OID、mode、size、raw SHA與內容：遠端API清單、fresh fetch、既有本機Git與磁碟全等；499筆policy檔案列、package canonical binding及policy固定raw SHA均通過。fresh repo 沒有alternates、shared、shallow或promisor來源，核對的是該 exact B 的完整可達集合。
+
+| 保持不變的身分 | 結果 |
+|---|---|
+| canonical SOURCE ZIP | 3,526,199 bytes；SHA-256 `50718373139d1f5e60f798cd0e503391ccaddbb9d30cf0b2ff009f6f2656582a`；local／fresh-fetch git archive與原安裝包內SOURCE ZIP一致 |
+| Windows Setup | 197,988,546 bytes；SHA-256 `ee23298cbeb4bf23c77d6219773271cf1b6cfee469e8d3acf3f8fc5e7a734500`，沒有重新編譯、改名或重包 |
+| production fingerprint | `2c3a777098d57eff121c6403e98736ee1a47dfdc44c223103089b98fc0d4dff6`，136份產品來源與既有受測身分綁定不變 |
+
+遠端讀回收據中的API檔案摘要，表示工具回傳內容的**儲存表示**，不冒稱原始HTTP response body；policy及Git blob的raw bytes／OID／SHA則另有實際內容比對。完整683項回歸、已知22組來源／實包查核、授權與背景安裝／壓縮／Node-only驗證均沿用既有 exact B 綁定成果，沒有重新執行或藉此增加通過項數。
+
+B 自身唯一workflow與遠端現行workflow內容相同，觸發僅 `workflow_dispatch`、唯一job明確 `if: false`；registration的 `active` 狀態沒有啟用push觸發或該job。推送前 B head Actions run 基線為0。推送後於 `2026-12-15T05:41:20.828414Z`，以官方匿名API對該 exact B 再讀回 workflowRuns=0；沒有發出workflow dispatch。這是該時點的實際讀回，與推送前基線分開記錄。
+
+`SOURCE-CURATION.json` 的 `publicationPermission: false` 是建立當時的歷史狀態；本輪後續正式工單已授權公開既有 exact B，故保留原 bytes，沒有為改旗標而替換來源。這次是來源ref交付，沒有merge、部署、新binary／Release發布、刪除附件、遠端歷史改寫、Support送件、遠端CI或前景／真機測試；既有產品驗收與歷史Git風險界線仍適用。
