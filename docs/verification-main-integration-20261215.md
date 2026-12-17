@@ -104,3 +104,7 @@ Windows 前景安裝／真人資料舊版升級、最小化、全域快捷鍵、
 B 自身唯一workflow與遠端現行workflow內容相同，觸發僅 `workflow_dispatch`、唯一job明確 `if: false`；registration的 `active` 狀態沒有啟用push觸發或該job。推送前 B head Actions run 基線為0。推送後於 `2026-12-15T05:41:20.828414Z`，以官方匿名API對該 exact B 再讀回 workflowRuns=0；沒有發出workflow dispatch。這是該時點的實際讀回，與推送前基線分開記錄。
 
 `SOURCE-CURATION.json` 的 `publicationPermission: false` 是建立當時的歷史狀態；本輪後續正式工單已授權公開既有 exact B，故保留原 bytes，沒有為改旗標而替換來源。這次是來源ref交付，沒有merge、部署、新binary／Release發布、刪除附件、遠端歷史改寫、Support送件、遠端CI或前景／真機測試；既有產品驗收與歷史Git風險界線仍適用。
+
+## 7. 上課期間的背景補驗（2026-12-17）
+
+依 PR #9 最新上課限制，[新增背景補驗報告](verification-windows-uat-safe-background-20261217.md) 與[遮罩 JSON](evidence/windows-uat-safe-background-20261217.json) 記錄本輪候選雜湊、靜態副作用與當前 renderer 的25/25限定模擬結果。產品、來源 B 與 Setup 未變，既有683/683及實裝證據沿用；真App／Setup GUI、冷暖啟動、全域鍵、原生鏡頭與Webex維持 BLOCKED_BY_ACTIVE_WEBEX，整體Windows UAT尚未完成。
