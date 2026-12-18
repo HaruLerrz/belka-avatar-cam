@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "kind": "PRIOR_CANDIDATE_REAL_WINDOWS_QA_SCOPED_BASELINE",
+  "recordedUtc": "2026-12-18T08:52:15.178616+00:00",
+  "status": "BASELINE_ONLY_NOT_NEW_CANDIDATE_ACCEPTANCE",
+  "identity": {
+    "sourceRevision": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+    "setupSha256": "ee23298cbeb4bf23c77d6219773271cf1b6cfee469e8d3acf3f8fc5e7a734500",
+    "productionFingerprint": "2c3a777098d57eff121c6403e98736ee1a47dfdc44c223103089b98fc0d4dff6"
+  },
+  "inputReceipts": {
+    "receiver": {
+      "bytes": 8100,
+      "sha256": "433756feb790caf67b3fbe3493019285434a86187726588e702dbe2f5e9a3e72"
+    },
+    "counter": {
+      "bytes": 13702,
+      "sha256": "daed2e91cb5b9041bd3b4a2094ee90cd2e4c432d93170c497d28a6202fbb1995"
+    },
+    "backup": {
+      "bytes": 2308,
+      "sha256": "93e2c557d9979435662bfab6966b0763cad9f5ce3f3a24f05bcdc31202551999"
+    },
+    "knownQaData": {
+      "bytes": 13733,
+      "sha256": "c1c2cb431287510c55bdd0b3971e6655353d62f89ae3759109129435fc2a2411"
+    },
+    "guiIndex": {
+      "bytes": 2737,
+      "sha256": "655d52866067d02a8e73b8ff7f2738551afe529bde5833f1c2034e5b49266740"
+    }
+  },
+  "gui": {
+    "setupInvalidDestinationCancelRetryAndInstall": "OBSERVED",
+    "normalBlankStartup": "OBSERVED",
+    "publicEngineeringBackupImportExportReimport": "OBSERVED",
+    "wizardStage1Stage2MissingRoomRetryThreeAssetConfirmationAndCancelRestore": "OBSERVED_SCOPED",
+    "globalKeysOutsideOwnedSetup": "KEY5_SPEAKING_AND_KEY4_STOP_OBSERVED",
+    "sameAppDuplicateErrorDisableReenable": "OBSERVED",
+    "normalExitNoWindowReopen": "OBSERVED_NOT_OS_OWNERSHIP_PROOF",
+    "fixed4Minimize": "EXPLICIT_TOOL_MINIMIZED_PLUS_RECEIVER_CAPTURE",
+    "fixed8Speaking": "VISIBLE_SPEAKING_STATE",
+    "shortTransientActions": "Keys 1 to 3 observed as input only. Quality of short motions unverified.",
+    "coldAndWarmStartup": "NOT_MEASURED",
+    "systemHotkeyCompetition": "NOT_RUN",
+    "globalControllerToggle": "OPERATOR_OBSERVATION_ONLY",
+    "newMotionGeneration": "NOT_RUN",
+    "differentVersionUpgradeOrUninstallAndRecovery": "NOT_RUN",
+    "singleOwnerAndStaleFrames": "NOT_RUN",
+    "meetingSoftware": "NOT_RUN",
+    "humanNaturalness": "NOT_RUN",
+    "macDevices": "NOT_RUN"
+  },
+  "samePackageGuiReinstall": {
+    "result": "PASS_WITH_LIMITS",
+    "knownFilesCompared": 22,
+    "knownBytes": 13086486,
+    "issuesCount": 0,
+    "checksOnlyExactSnapshot": true,
+    "trueOldVersionUserUpgrade": false,
+    "optimization": {
+      "status": "completed",
+      "algorithm": "XPRESS8K",
+      "logicalBytes": 438526261,
+      "allocatedBytesBefore": 438526261,
+      "allocatedBytesAfter": 248032345,
+      "attemptedFiles": 95,
+      "failedFiles": 0
+    },
+    "optimizationMeasurement": "Per-payload-file GetCompressedFileSizeW; data/models/filesystem overhead excluded; not net free-space recovery."
+  },
+  "backupExport": {
+    "exportBytes": 9814927,
+    "exportSha256": "86ce188f22a8b37b6739f953ce03e909e904b5e52e0a3492b58ea147343e2776",
+    "exportOuterMembers": 2,
+    "nestedProjectMembers": 5,
+    "motionMembers": 11,
+    "exportRecursiveCrcMembers": 18,
+    "exportRecursiveCrc": "PASS",
+    "threeOriginalImages": "BYTE_PRESERVED_3_OF_3",
+    "motionInnerFiles": "BYTE_PRESERVED_11_OF_11",
+    "motionContainer": "REPACKED_TIMESTAMP_ONLY",
+    "projectJson": "ONLY_MOTION_ZIP_SHA_BINDING_UPDATED",
+    "result": "PASS_WITH_LIMITS"
+  },
+  "retainedReceiverFailure": {
+    "result": "FAIL_OR_BLOCKED_RECEIVER",
+    "operatorLabel": 6,
+    "earlierGuiObservedFps": 8,
+    "fixedSixProvenForThatAttempt": false,
+    "convertedToPass": false,
+    "reason": "The first zero-blocked-request assertion failed. Later observations separate blocked requests from ones allowed through. The original FPS label was also incorrect."
+  },
+  "counterWindows": [
+    {
+      "case": "FIXED_4",
+      "targetFps": 4,
+      "intervalMs": 54386.519,
+      "brokerPublicationFps": 3.989959,
+      "freshSelectionRatePerSecond": 3.989959,
+      "repeatPublicationRatePerSecond": 0.0,
+      "counterDelta": {
+        "sentFrames": 217,
+        "newFrames": 217,
+        "repeatedFrames": 0,
+        "lastSequence": 217,
+        "consumerDelivered": 175,
+        "deliveredToMediaSource": 175,
+        "droppedBySender": 0
+      },
+      "queueCounterDelta": {
+        "dropped": 0,
+        "rejected": 0
+      },
+      "queueWithinBoundsAtEndpoints": true,
+      "receiver": {
+        "callbackCount": 172,
+        "elapsedMs": 8005.300000000745,
+        "observedBrowserCallbackRate": 21.485765680234845,
+        "negotiatedTrackFrameRate": 30,
+        "uniqueSampleHashes": 32,
+        "width": 1280,
+        "height": 720,
+        "audioTracks": 0,
+        "videoTracks": 1,
+        "trackBindingExact": true,
+        "tracksStopped": true,
+        "ownedContextClosed": true,
+        "ownJobExitConfirmed": true
+      },
+      "network": {
+        "externalBlocked": 1,
+        "externalContinued": 0,
+        "abortFailures": 0
+      }
+    },
+    {
+      "case": "FIXED_6",
+      "targetFps": 6,
+      "intervalMs": 43257.44,
+      "brokerPublicationFps": 5.987409,
+      "freshSelectionRatePerSecond": 5.733118,
+      "repeatPublicationRatePerSecond": 0.254292,
+      "counterDelta": {
+        "sentFrames": 259,
+        "newFrames": 248,
+        "repeatedFrames": 11,
+        "lastSequence": 256,
+        "consumerDelivered": 175,
+        "deliveredToMediaSource": 175,
+        "droppedBySender": 0
+      },
+      "queueCounterDelta": {
+        "dropped": 8,
+        "rejected": 0
+      },
+      "queueWithinBoundsAtEndpoints": true,
+      "receiver": {
+        "callbackCount": 172,
+        "elapsedMs": 8014.900000002235,
+        "observedBrowserCallbackRate": 21.46003069282861,
+        "negotiatedTrackFrameRate": 30,
+        "uniqueSampleHashes": 44,
+        "width": 1280,
+        "height": 720,
+        "audioTracks": 0,
+        "videoTracks": 1,
+        "trackBindingExact": true,
+        "tracksStopped": true,
+        "ownedContextClosed": true,
+        "ownJobExitConfirmed": true
+      },
+      "network": {
+        "externalBlocked": 1,
+        "externalContinued": 0,
+        "abortFailures": 0
+      }
+    },
+    {
+      "case": "FIXED_8_BUFFER_SETTING_200MS",
+      "targetFps": 8,
+      "intervalMs": 83455.169,
+      "brokerPublicationFps": 7.992315,
+      "freshSelectionRatePerSecond": 6.973804,
+      "repeatPublicationRatePerSecond": 1.018511,
+      "counterDelta": {
+        "sentFrames": 667,
+        "newFrames": 582,
+        "repeatedFrames": 85,
+        "lastSequence": 643,
+        "consumerDelivered": 175,
+        "deliveredToMediaSource": 175,
+        "droppedBySender": 0
+      },
+      "queueCounterDelta": {
+        "dropped": 61,
+        "rejected": 0
+      },
+      "queueWithinBoundsAtEndpoints": true,
+      "receiver": {
+        "callbackCount": 172,
+        "elapsedMs": 8006.60000000149,
+        "observedBrowserCallbackRate": 21.482277121370867,
+        "negotiatedTrackFrameRate": 30,
+        "uniqueSampleHashes": 47,
+        "width": 1280,
+        "height": 720,
+        "audioTracks": 0,
+        "videoTracks": 1,
+        "trackBindingExact": true,
+        "tracksStopped": true,
+        "ownedContextClosed": true,
+        "ownJobExitConfirmed": true
+      },
+      "network": {
+        "externalBlocked": 1,
+        "externalContinued": 0,
+        "abortFailures": 0
+      }
+    }
+  ],
+  "limits": [
+    "This baseline belongs to the prior fixed candidate only; none of it is relabeled as a run of the new source/package.",
+    "No one-to-one broker sequence to browser frame alignment. Queue bounds are endpoint observations, not a continuous high-water measurement.",
+    "No exclusive owner, stale-frame absence, OS-competing hotkey conflict, true old-version upgrade, precise cold/warm startup, new motion generation, human naturalness or Mac acceptance.",
+    "No legacy screenshots are published; UI captures are retained locally."
+  ],
+  "bufferSetting": {
+    "milliseconds": 200,
+    "guiObserved": true,
+    "endToEndLatencyMeasured": false
+  },
+  "environment": {
+    "dotNetOsVersion": "10.0.26300.0",
+    "osArchitecture": "X64",
+    "displayVersion": "26H2",
+    "build": "26300",
+    "ubr": 10253,
+    "cpu": "Intel(R) Core(TM) i7-10875H CPU @ 2.30GHz"
+  },
+  "executor": "BAC-02",
+  "priorGuiReceiptIndex": {
+    "schemaVersion": 1,
+    "kind": "SAFE_PUBLIC_GUI_RECEIPT_HASH_INDEX",
+    "sourceRevision": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+    "evidence": {
+      "GUI_01": {
+        "bytes": 3282,
+        "sha256": "060ff50a59da92db2fe56834e3cd821996775cbb415154ae20059451a9c6ae69"
+      },
+      "GUI_02": {
+        "bytes": 3307,
+        "sha256": "c5058b8761e62e748a8a679bbc61bb6ba13c674cce5e0179dbe59778bca32a65"
+      },
+      "GUI_03": {
+        "bytes": 3501,
+        "sha256": "fba4bc3690709f96595100d9b4ea99736efadb567e32c777723e812be4e990bb"
+      },
+      "GUI_04": {
+        "bytes": 9508,
+        "sha256": "54a4aec942d8351ad5a34ff916a16c7802d602c283733c6768bb7f4b3014023e"
+      },
+      "GUI_05": {
+        "bytes": 11758,
+        "sha256": "8bf97277fe279935fb23a80b5d0f0a0673042e50e4133f1e0b381c6e927557a7"
+      },
+      "GUI_06": {
+        "bytes": 12665,
+        "sha256": "263e395a627b9c4ffeb310ca5184dc766c15d0d31ec7040cf665d33cbce578ad"
+      },
+      "GUI_07": {
+        "bytes": 21500,
+        "sha256": "6723d9c49e441feb0dc7b9619c5e556aef7051ca65b8eede385bbbe1e2de1d00"
+      },
+      "GUI_08": {
+        "bytes": 22000,
+        "sha256": "d5d4792266c6b8b38585ed49e9048324448ded00dd13e7567b39f2bc2f9916d5"
+      },
+      "GUI_09": {
+        "bytes": 3278,
+        "sha256": "7b38e6aa1ddda98c1f4c2827ebef8af15f53234863f5a5196f5323167aab99a2"
+      },
+      "GUI_10": {
+        "bytes": 17875,
+        "sha256": "c262d051cda899468c64aeeeffab34942c97ce2c2e0595a975be745b3ebc6bab"
+      },
+      "GUI_11": {
+        "bytes": 14825,
+        "sha256": "0b5f86da318ab3436f51b98939ae88924b72e0b8455f14755406dfe9cc446a65"
+      },
+      "GUI_12": {
+        "bytes": 47669,
+        "sha256": "500cfb07aa499eb937a85f098df558d4964b3843aab4f896d60df3f5f8bc9e70"
+      },
+      "GUI_13": {
+        "bytes": 23685,
+        "sha256": "bd66e195d615991e4c0d33ccbdad55a66afb8f82547ee9282e2534c0fe5cddde"
+      },
+      "GUI_14": {
+        "bytes": 11874,
+        "sha256": "af62805984b2c51206a797166d08a73c321c77dee794a76c7c53ea0099a2f281"
+      },
+      "GUI_15": {
+        "bytes": 23563,
+        "sha256": "945d14e6afd86125babfcfcc1f9950cc209c309ab6399a7bc63aaf54ec078df4"
+      },
+      "GUI_16": {
+        "bytes": 470,
+        "sha256": "87a87d45473a9019e5645176e416fdb6d35b5ee21a003f356db211d633af3318"
+      }
+    },
+    "mapping": "GUI_01 invalid destination;02 cancelled Setup;03 installed without autolaunch;04 blank App;05 GUI backup reimport;06 wizard stage1;07 stage2;08 missing-room input;09 retry three-asset confirmation;10 cancelled workflow restored ready;11 external Setup focus key5;12 external key1-4 events;13 same-App duplicate error;14 disabled external key5;15 re-enabled;16 normal exit then external key0 no reopen",
+    "scope": "Hashes of controlled private AX/operator receipts; original UI trees/paths/identifiers are not republished."
+  },
+  "localVideoReceipt": {
+    "bytes": 111118,
+    "sha256": "b233cfb89cb7f4532d69ecf1b1426a82a8fc5b7f531f36fa15c7659be71d64a8",
+    "targetFps": 6,
+    "audioTracks": 0,
+    "publicMediaAttached": false,
+    "scope": "Prior build only. Public engineering fixture. Video and GUI captures remain local. No likeness or motion quality claim."
+  }
+}
