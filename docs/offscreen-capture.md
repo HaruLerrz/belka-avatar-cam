@@ -47,4 +47,4 @@ node -e "const {spawnSync}=require('node:child_process');const env={...process.e
 
 所有 probe 都保留 `sandbox:true`、`contextIsolation:true`、`nodeIntegration:false`，未使用 `--no-sandbox`、關閉 web security 或關閉 GPU 的參數。最後一輪 stderr 為空，GPU 初始化完成後 `gpu_compositing`、WebGL 均為 enabled，硬體加速設定為 true。ready 當下的早期 GPU 狀態可能尚未初始化，不把該快照單獨當成硬體加速失敗。
 
-這些證據只支持本機 Electron 隱藏離屏影格與尺寸處理，不代表原生虛擬鏡頭、macOS／Retina 或 Webex 接收已通過。正式 app 的全流程另由 desktop smoke 與對應 OS／Webex 實測記錄支持。
+這些證據只支持本機 Electron 隱藏離屏影格與尺寸處理，不代表原生虛擬鏡頭、macOS／Retina 或會議軟體接收已通過。正式 app 的全流程另由 desktop smoke 與對應 OS／會議軟體實測記錄支持。

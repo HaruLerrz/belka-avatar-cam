@@ -54,7 +54,7 @@ static_assert(sizeof(Response) == 64);
 static_assert(offsetof(Response, session) == 48);
 // One persistent connection owns one outstanding FRAME response. ACK only after
 // the previous response has been accepted by the media-source stream event queue.
-// Acknowledgements prove delivery to the media source, never Webex reception.
+// Acknowledgements prove delivery to the media source, never meeting receiver reception.
 // NO_FRAME and geometry errors carry no payload; retry NO_FRAME on a paced timer.
 // Invalid requests disconnect. Reconnect after a timeout or broker restart.
 // Broker accepts local clients only and grants pipe access to its user, LS, SY.

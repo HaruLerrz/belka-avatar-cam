@@ -15,7 +15,7 @@
 - `tools/build-native-macos.mjs --verify-headers`：可在 Windows 唯讀驗證固定 headers。
 - `native/macos/tests/test_validation_mode.py`：檢查不能混入簽名操作、損壞 headers 拒絕、stager 拒收 validation receipt 與 workflow 邊界。
 
-Camera Extension、producer、Electron `.node` 只編譯，不啟動或載入。工作不安裝 app、不啟用鏡頭、不操作系統允許、Desktop 或 Webex，不改 SIP／Gatekeeper。`signing:'NOT_RUN'` 表示沒有使用發行身分或呼叫 `codesign` 簽名；Apple Silicon 工具鏈可能為執行純協定測試產生平台預設的本機 code seal，這無法代表 Developer ID、可安裝 extension 或產品發佈。
+Camera Extension、producer、Electron `.node` 只編譯，不啟動或載入。工作不安裝 app、不啟用鏡頭、不操作系統允許、Desktop 或會議軟體，不改 SIP／Gatekeeper。`signing:'NOT_RUN'` 表示沒有使用發行身分或呼叫 `codesign` 簽名；Apple Silicon 工具鏈可能為執行純協定測試產生平台預設的本機 code seal，這無法代表 Developer ID、可安裝 extension 或產品發佈。
 
 # 2. 固定的工作範圍與輸入
 
@@ -72,9 +72,9 @@ Headers 下載自 [Electron 官方 artifacts](https://artifacts.electronjs.org/h
 | Unsigned compile／API | 模式、雙架構 workflow、固定 headers、收據／失敗 log、修復編譯錯誤 | 可用且已核可的標準 runner 額度，或既有 Mac；workflow-only bootstrap 的寫入權限 | 兩種 CPU 的原生編譯／連結與純協定測試 |
 | 正式 Camera Extension app | 既有 build／stage／sign 工具、payload／來源／symlink 綁定 | 既有 Apple Developer Team、合法 Developer ID Application 身分及私鑰使用權限、對應 capabilities／profiles | 正確簽名的完整 app |
 | Notarization／下載包 | 檢查、staple、ZIP／SHA／receipt 入口 | 該 Team 已授權的 Apple notarization 認證／現有 keychain profile | Apple 接受、公證 ticket 與 Gatekeeper 檢查 |
-| Mac 實機與 Webex | 測試計畫、自動收幀與清理的證據工具 | 可互動、可由 owner 完成系統允許的 arm64 與 Intel Mac，及 Webex 測試環境 | 真正安裝／啟用、影格發布、下游收幀、停止／重啟與視訊畫面 |
+| Mac 實機與會議軟體 | 測試計畫、自動收幀與清理的證據工具 | 可互動、可由 owner 完成系統允許的 arm64 與 Intel Mac，及會議軟體測試環境 | 真正安裝／啟用、影格發布、下游收幀、停止／重啟與視訊畫面 |
 
-GitHub macOS hosted runner 是短生命週期 VM；兩個 job 可分別執行對應 CPU 的程式測試，無法代替使用者對系統 Camera Extension 的允許及 Webex 視覺驗收。以 SDK deployment target 13.0 建置也不能當成 macOS 13 真機測試；仍需最低版本與較新版本的實機證據。[GitHub runner 架構及限制](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
+GitHub macOS hosted runner 是短生命週期 VM；兩個 job 可分別執行對應 CPU 的程式測試，無法代替使用者對系統 Camera Extension 的允許及會議軟體視覺驗收。以 SDK deployment target 13.0 建置也不能當成 macOS 13 真機測試；仍需最低版本與較新版本的實機證據。[GitHub runner 架構及限制](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
 
 這些 owner 身分／權限是**尚未提供或驗證**，不能推斷使用者沒有帳號。Apple 正式外部分發要求 host／extension 同 Team（除特殊 redistributable entitlement）及 App Store 或 notarization。現有正式工具核對 host／extension 的對應 provisioning 授權；部分 macOS entitlement 可免 profile，應依該 Team 的實際 capabilities 與 Apple 規則確認，不把 profiles 當 unsigned compile 的前提。[Apple System Extensions](https://developer.apple.com/documentation/systemextensions)、[Provisioning Profiles](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
 
@@ -87,7 +87,7 @@ Apple Developer Program 若尚未加入，官方目前一般年費為 US$99／�
 
 `tools/prepare-motion-runtime-macos.py` 與固定 manifest 已提供兩架構的後續建置入口。Apple Silicon 使用 Python 3.11.18／Torch 2.7.1，Intel 使用 Python 3.11.18／Torch 2.2.2；官方最新版沒有對應 Intel wheel，較新 ARM wheel 的最低 macOS 14 也不適用本案 13+ 目標。18 個 wheel／架構的官方 SHA、大小及最低 OS 已固定，這次沒有下載或執行 Mac 大型 wheel。
 
-Windows 上只執行 `--check` 與 8 項 archive／host／Mach-O metadata fixture。這不能證明 Mac CPU 推論、Camera Extension、簽章或 Webex 已通過。工具只在相符原生 Mac、拒絕錯架構／Rosetta 後允許 stage／prove；CPU 真正產生影格才寫 RUNTIME.json。預設只讀既有 cache，缺資產需由建置者明確指定 `--download` 才取固定公開來源。
+Windows 上只執行 `--check` 與 8 項 archive／host／Mach-O metadata fixture。這不能證明 Mac CPU 推論、Camera Extension、簽章或會議軟體已通過。工具只在相符原生 Mac、拒絕錯架構／Rosetta 後允許 stage／prove；CPU 真正產生影格才寫 RUNTIME.json。預設只讀既有 cache，缺資產需由建置者明確指定 `--download` 才取固定公開來源。
 
 下一個真正需要外部資源的步驟：借到可用 Mac／Xcode，先完成 unsigned API 編譯及 CPU 實際影格；正式對外分發還需要既有且合法授權的 Developer ID 團隊在自己的環境簽章、公證，以及系統啟用／會議接收實測。不要傳私鑰或密碼。若能免費借用既有資源，可不新增會員付款；目前沒有確認這些資源存在，也不自動申請付費會員。
 

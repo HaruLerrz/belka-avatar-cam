@@ -38,7 +38,7 @@
 
 ## 範圍
 
-不操作已安裝程式、照片與模型資料，不測攝影機、麥克風或 Webex，不加入會議。Mac 封裝與實機／簽章驗收分列；Windows 的控制與模型測試不代替 Mac 實機驗收。所有真人 QA 圖片與大型輸出留在忽略的本機證據，不提交。
+不操作已安裝程式、照片與模型資料，不測攝影機、麥克風或會議軟體，不加入會議。Mac 封裝與實機／簽章驗收分列；Windows 的控制與模型測試不代替 Mac 實機驗收。所有真人 QA 圖片與大型輸出留在忽略的本機證據，不提交。
 
 ## 本機封裝與整理
 
@@ -48,7 +48,7 @@ App：0.1.0-dev.6 · b6491ac9367a；sourceRevision bc6187834c112d5be30f4ecc20f1c
 - Apple Mac候選：belka-avatar-cam-0.1.0-dev.6-b6491ac9367a-macOS-Apple-arm64-candidate.zip，160,656,312 bytes；SHA256 174377bc55ddf06caca272a69d4801afaa34265ae746a4bf6c6cd939bb06bf23。
 - Intel Mac候選：belka-avatar-cam-0.1.0-dev.6-b6491ac9367a-macOS-Intel-x64-candidate.zip，165,111,969 bytes；SHA256 dad683121086b9f1d90df4087691b6d434d4ef8b8f45882672e43f277cc94224。
 
-兩Mac包各392entries的CRC／逐檔SHA／MachO架構／14個相對符號連結驗證通過，App來源同Windows。無Mac執行、簽章、公證、Gatekeeper、模型或Webex真機驗收；仍是候選，沒有宣稱跨平台正式版完成。
+兩Mac包各392entries的CRC／逐檔SHA／MachO架構／14個相對符號連結驗證通過，App來源同Windows。無Mac執行、簽章、公證、Gatekeeper、模型或會議軟體真機驗收；仍是候選，沒有宣稱跨平台正式版完成。
 
 各替換包驗證後刪除對應舊主包，並刪除已驗證嵌入Setup的中間ZIP，保存小收據與原入口。Light沿用，模型、照片、人物、設定與已安裝資料均未修改。退役3個舊主包＋1個本輪中間ZIP；最終release 906,340,564 bytes，與更新前同為約906MB；未以搬移舊二進位檔隱藏用量。
 

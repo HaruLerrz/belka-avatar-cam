@@ -72,9 +72,9 @@ publication 原19項只有實際終端輸出，未保存 raw log，不能聲稱�
 
 ## 5. 尚未驗收與權限
 
-Windows 前景安裝／真人資料舊版升級、最小化、全域快捷鍵、產品 GUI、Webex與真人連續片段自然度仍未驗。Mac arm64／Intel 自有鏡頭仍缺可交付編譯、簽章、公證、extension啟用與真機驗證；現有公開Mac候選依賴 OBS。這是功能與裝置缺口，不能只稱缺測試。
+Windows 前景安裝／真人資料舊版升級、最小化、全域快捷鍵、產品 GUI、會議軟體與真人連續片段自然度仍未驗。Mac arm64／Intel 自有鏡頭仍缺可交付編譯、簽章、公證、extension啟用與真機驗證；現有公開Mac候選依賴 OBS。這是功能與裝置缺口，不能只稱缺測試。
 
-本輪授權為本機可逆施工、背景隔離證據、正常來源分支推送、Draft PR及文字回報。雲端實查只有1個 workflow，ID `445172602`，registration 為 active，但觸發僅 manual dispatch、job `if: false`；active不等於會自動執行CI，未啟動遠端CI。原main下載導覽、primary交付與60件既有雲端附件未變；舊PR5／6保持開啟。Support已取消。不合併、不部署、不公開新二進位、不改寫歷史或刪除附件，不開前景、相機、Webex或付費CI。
+本輪授權為本機可逆施工、背景隔離證據、正常來源分支推送、Draft PR及文字回報。雲端實查只有1個 workflow，ID `445172602`，registration 為 active，但觸發僅 manual dispatch、job `if: false`；active不等於會自動執行CI，未啟動遠端CI。原main下載導覽、primary交付與60件既有雲端附件未變；舊PR5／6保持開啟。Support已取消。不合併、不部署、不公開新二進位、不改寫歷史或刪除附件，不開前景、相機、會議軟體或付費CI。
 
 本輪授權範圍的本機施工與限定背景交付已完成。功能來源、這份報告與公開JSON由上述工作分支提供審查；Draft PR及PR6正式回報由對應GitHub留言連結實際提交與證據，不把尚未發出的雲端請求寫成已完成。
 
@@ -107,4 +107,4 @@ B 自身唯一workflow與遠端現行workflow內容相同，觸發僅 `workflow_
 
 ## 7. 上課期間的背景補驗（2026-12-17）
 
-依 PR #9 最新上課限制，[新增背景補驗報告](verification-windows-uat-safe-background-20261217.md) 與[遮罩 JSON](evidence/windows-uat-safe-background-20261217.json) 記錄本輪候選雜湊、靜態副作用與當前 renderer 的25/25限定模擬結果。產品、來源 B 與 Setup 未變，既有683/683及實裝證據沿用；真App／Setup GUI、冷暖啟動、全域鍵、原生鏡頭與Webex維持 BLOCKED_BY_ACTIVE_WEBEX，整體Windows UAT尚未完成。
+依 PR #9 最新上課限制，[新增背景補驗報告](verification-windows-uat-safe-background-20261217.md) 與[遮罩 JSON](evidence/windows-uat-safe-background-20261217.json) 記錄本輪候選雜湊、靜態副作用與當前 renderer 的25/25限定模擬結果。產品、來源 B 與 Setup 未變，既有683/683及實裝證據沿用；真App／Setup GUI、冷暖啟動、全域鍵、原生鏡頭與會議軟體維持 當時課程使用中而受阻，整體Windows UAT尚未完成。

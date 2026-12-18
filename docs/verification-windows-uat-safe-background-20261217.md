@@ -1,12 +1,12 @@
 # BAC-SB01｜上課期間的 Windows 背景補驗（2026-12-17）
 
-**新增限定模擬補驗已通過，整體 Windows 產品驗收仍未完成。** 依 [PR #9 工單](https://github.com/HaruLerrz/belka-avatar-cam/pull/9#issuecomment-7726322535) 的 `2026-12-17T02:16:51Z` 修訂，不干擾總監正在進行的 Webex 課程。[遮罩證據 JSON](evidence/windows-uat-safe-background-20261217.json) 區分新查核、沿用與阻擋項。
+**新增限定模擬補驗已通過，整體 Windows 產品驗收仍未完成。** 依 [PR #9 工單](https://github.com/HaruLerrz/belka-avatar-cam/pull/9#issuecomment-7726322535) 的 `2026-12-17T02:16:51Z` 修訂，不干擾總監正在進行的會議軟體課程。[遮罩證據 JSON](evidence/windows-uat-safe-background-20261217.json) 區分新查核、沿用與阻擋項。
 
 ## 1. 固定候選與新靜態查核
 
 main `75b7410892d2be80646b589a6de62d2a97c62a7d`，本輪起點 PR head `ca275b2ba52bd57bee57cbbc22bc94a320ee7ca2`，功能 A `bfe845ba00b38eb6b551d634c270c8cc105a06c9`，實包來源 [B e6b326586c4f5ca6291c6e4c6e227dbbbd24c143](https://github.com/HaruLerrz/belka-avatar-cam/commit/e6b326586c4f5ca6291c6e4c6e227dbbbd24c143)。FP `2c3a777098d57eff121c6403e98736ee1a47dfdc44c223103089b98fc0d4dff6`。本輪完整讀取 Setup 雜湊一次：197,988,546 bytes，SHA-256 `ee23298cbeb4bf23c77d6219773271cf1b6cfee469e8d3acf3f8fc5e7a734500`，未改包。
 
-主機唯讀 metadata：Windows NT 10.0.26300.0、X64、i7-10875H、16 logical CPU、非管理員 token。GPU 未驗證；沒有檢查 Webex 視窗、程序、版本或裝置。Sandbox/Get-VM 命令存在仍不足以證明可操作的獨立 Windows 環境，未啟動或設定 VM。
+主機唯讀 metadata：Windows NT 10.0.26300.0、X64、i7-10875H、16 logical CPU、非管理員 token。GPU 未驗證；沒有檢查會議軟體視窗、程序、版本或裝置。Sandbox/Get-VM 命令存在仍不足以證明可操作的獨立 Windows 環境，未啟動或設定 VM。
 
 實讀 B 的 `preferences.ts:14`、`renderer.ts:800` 與 `main.ts:708`，預設啟動會註冊全域快捷鍵；`renderer.ts:774` 會要求 native setup status，並可能走 broker 唯讀 probe。`BELKA_SMOKE` 與獨立 userData 沒有隔離這些主機行為。broker probe 的已讀分支沒有安裝／Start／Stop／開實體相機呼叫，但本輪沒有執行它。`native/windows/bootstrap-installer/Setup.cs:795` 預設勾選安裝後開 App，Finish 分支可啟動 App，普通 GUI 也可能取得焦點。因此本輪不啟動正式 App 或 Setup GUI，保留上課限制。
 
@@ -34,9 +34,9 @@ main `75b7410892d2be80646b589a6de62d2a97c62a7d`，本輪起點 PR head `ca275b2b
 | 當前 renderer 三圖流程 | PASS_SCOPED，25/25 | simulated；獨立 bridge，未啟動產品 main |
 | 683/683、tsc/build、501來源、限定隱私 | REUSED | 沿用原報告，不聲稱重跑或全面無個資 |
 | 333檔安裝／同包最佳化重裝、81-byte合成data、95檔壓縮、Node-only | REUSED | realOS檔案／程序證據；不是真資料舊版升級或App GUI |
-| Setup/App GUI、空白／已備人物冷暖啟動、最小化 | BLOCKED_BY_ACTIVE_WEBEX | 待無會議干擾的真GUI環境 |
-| 全域鍵、原生鏡頭、realOS consumer | BLOCKED_BY_ACTIVE_WEBEX | 未註冊／啟停／枚舉裝置或操作快捷鍵 |
-| Webex | BLOCKED_BY_ACTIVE_WEBEX | 沒有操作課程、預覽或測試會議 |
+| Setup/App GUI、空白／已備人物冷暖啟動、最小化 | 當時課程使用中，操作受阻 | 待無會議干擾的真GUI環境 |
+| 全域鍵、原生鏡頭、realOS consumer | 當時課程使用中，操作受阻 | 未註冊／啟停／枚舉裝置或操作快捷鍵 |
+| 會議軟體 | 當時課程使用中，操作受阻 | 沒有操作課程、預覽或測試會議 |
 | 真人連續自然度 | NOT_RUN | 合成圖不作自然度驗收 |
 | Mac原生編譯／簽章／公證／真機 | OUT_OF_SCOPE | 原有缺口保留 |
 

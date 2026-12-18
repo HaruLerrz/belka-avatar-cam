@@ -76,7 +76,7 @@ def main():
    "blinkPolicy":"New short-B candidate after user said much better:250ms close70/plateau20/open160,max1fullyclosed12FPSframe/event. No stretched lowFPS hold. Earlier long-v2 remains rejected.",
    "qualityAcceptance":"PENDING visual review; complete means verified data generation, never naturalness acceptance",
    "playback":{"format":"opaque PNG atlas","requiresPython":False,"requiresCUDA":False,"requiresRuntimeNeuralInference":False},
-   "actions":{"UIOpened":False,"cameraOpened":False,"WebexOpened":False,"networkUsed":False,"encoderSubprocessSpawned":False},
+   "actions":{"UIOpened":False,"cameraOpened":False,"meetingAppOpened":False,"networkUsed":False,"encoderSubprocessSpawned":False},
    "frames":[]}
   write_json(out/"evidence.json",evidence)
   snapshot=out/"runner-snapshot";snapshot.mkdir()

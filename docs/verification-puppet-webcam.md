@@ -40,7 +40,7 @@ aim時不使用正面的嘴／眼局部patch；點頭或說話先回正。15個�
 - 真production look addon coordinator：14次姿勢推論、22.873秒，strict attach 9檔92,261,568bytes、18條player斷言通過；隔離元件618,067,928bytes確實清除。證據 `artifacts/local/look-control-application-proof/2026-12-05T14-45-30-598Z-57d5d718/evidence.json`。
 - 真renderer aim＋webcam hidden fixture 79／79、30樣本通過；signal finalrenderer 104／104、30樣本通過，含4／6／8FPS、quiet／off／局部破圖、freeze保前格／clock前進／nod恢復／late consumer／epoch reset。各scope清楚分開，fixture不啟動product main。最後去pout只改Python，final renderer SHA與104項相同，未以重跑無關fixture增加數字。
 - 安裝包驗證及精確舊包清理見下列最終封包收據。
-- 未操作前景、會議、實體鏡頭／麥克風或全域OS按鍵；Mac真機／Gatekeeper／生成／Webex仍待驗，AMD／Intel GPU亦未有全流程實機證據。自然度仍待本人預覽，不宣稱不可辨識。
+- 未操作前景、會議、實體鏡頭／麥克風或全域OS按鍵；Mac真機／Gatekeeper／生成／會議軟體仍待驗，AMD／Intel GPU亦未有全流程實機證據。自然度仍待本人預覽，不宣稱不可辨識。
 
 設計沿用DESIGN.md列明的三技能：Raycast層級、Apple／Fluent狀態與鍵盤規則、open-design繁中／focus／state coverage，沒有增添依賴或外部字型。技術API查閱Electron官方[BrowserWindow](https://www.electronjs.org/docs/latest/api/browser-window)與[globalShortcut](https://www.electronjs.org/docs/latest/api/global-shortcut)；全域accelerator失敗需回報，與局部keyup控制分開。
 
@@ -88,7 +88,7 @@ final6b06使用這份現成圖集的strict attach／完整9檔／記憶體ZIP ro
 | darwin-x64 / desktop-candidate | 164,533,432 | `eb78af7b91b78ee78fa5055187f0157765a5a397efd6f182c8c28ecd3539f80b` |
 | win32-x64 / optional-light-components | 381,790,103 | `2fb27d701b634da979dc174d97f6a1b5f7ab5a9718770e581f0f7812028fb338` |
 
-三平台都釘選build6b06與同一109檔production fingerprint，Win333entry／PE／逐SHA／readonlySetup驗證通過，兩Mac全部CRC／SHA／14內部symlink／Mach-O架構通過。未執行任何安裝／App／相機／Webex；Mac候選不是Mac真機通過。Win新安裝包完整展開440,032,822bytes，主程式＋Light首次下載 579,740,654bytes；模型ZIP沿用原SHA。
+三平台都釘選build6b06與同一109檔production fingerprint，Win333entry／PE／逐SHA／readonlySetup驗證通過，兩Mac全部CRC／SHA／14內部symlink／Mach-O架構通過。未執行任何安裝／App／相機／會議軟體；Mac候選不是Mac真機通過。Win新安裝包完整展開440,032,822bytes，主程式＋Light首次下載 579,740,654bytes；模型ZIP沿用原SHA。
 
 本輪舊2810三包及中間WindowsZIP exact SHA確認後實際移除 **720,272,561bytes**，小metadata保留。release封包驗證時 **904,592,259bytes**、4個binary，峰上界 **1,104,402,223bytes** <1.2GB。說明文字最後更新只增加少量文字，不將移到同磁碟當作釋放空間。大檔未上傳GitHub Release，來源／說明依工作分支推送，PR保持Draft不合併。
 

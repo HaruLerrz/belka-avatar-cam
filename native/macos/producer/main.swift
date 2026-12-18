@@ -80,7 +80,7 @@ final class ProducerRun {
         return ["stage": published > 0 ? "published-by-extension" : (sent > 0 ? "queued-to-extension" : "not-enqueued"),
             "extensionPublishedFrames": published, "firstFramePublished": published > 0,
             "sourceStreamActive": stats["sourceStreamActive"] ?? false, "extensionStatsAvailable": !stats.isEmpty, "consumerVerified": false,
-            "meaning": "queue acceptance and source.send are separate; Webex rendering is unverified"]
+            "meaning": "queue acceptance and source.send are separate; meeting receiver rendering is unverified"]
     }
     func requestStop(_ text: String, error: String? = nil) {
         lock.lock(); defer { lock.unlock() }

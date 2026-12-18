@@ -19,4 +19,4 @@
 
 合計本輪 64 項檢查。修前受控 baseline 保留於 `artifacts/local/three-asset-ui-proof/2026-12-06T04-11-24-193Z-qRl2kJ/evidence.json`：前 8 項通過，第 9 項注入 typed 預檢錯誤後，確實觀察到流程回到 scene、approved 為空。這是公開素材的受控重現，不是使用者私圖失敗重現。首輪 `04-10-04-644Z-Z6YAQq` 因 fixture 回交原參考圖被 parser 拒絕，另保留，不算產品失敗。
 
-UI 使用實際 renderer、parser、Canvas 與 Temp scene storage，但照片分析刻意注入錯誤／mock landmarks，動態製作也明示 mock：實際 NN 呼叫為 0，沒有載入或下載模型，未讀取使用者私人影像，不開實體相機、麥克風或 Webex。純幾何測試只用合成 landmarks。沒有新的外部 GPT 生成、真 alpha 成品品質、真人自然度或 Webex 驗收，亦不能據此斷言使用者當次錯誤必由 padding 引起。
+UI 使用實際 renderer、parser、Canvas 與 Temp scene storage，但照片分析刻意注入錯誤／mock landmarks，動態製作也明示 mock：實際 NN 呼叫為 0，沒有載入或下載模型，未讀取使用者私人影像，不開實體相機、麥克風或會議軟體。純幾何測試只用合成 landmarks。沒有新的外部 GPT 生成、真 alpha 成品品質、真人自然度或會議軟體驗收，亦不能據此斷言使用者當次錯誤必由 padding 引起。

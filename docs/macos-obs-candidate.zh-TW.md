@@ -4,7 +4,7 @@
 
 ## 1. 這份候選版的範圍
 
-使用同一套單照片、AI 三步整理、安靜待機、手動動作與說話介面。Mac 以 CPU 製作人物動態；Apple GPU／MPS、Mac 啟動與真實鏡頭接收尚未驗證。這份資料不能當成已完成 Mac／Webex 驗收。
+使用同一套單照片、AI 三步整理、安靜待機、手動動作與說話介面。Mac 以 CPU 製作人物動態；Apple GPU／MPS、Mac 啟動與真實鏡頭接收尚未驗證。這份資料不能當成已完成 Mac／會議軟體驗收。
 
 Mac 鏡頭使用官方 OBS Camera Extension，以及已預先編譯的 pyvirtualcam 0.15.0。首次需要安裝並開啟一次 OBS，日常完成設定後不需要 OBS 場景操作。Windows 安裝版仍使用自己的原生鏡頭元件，不需要 OBS。
 
@@ -29,7 +29,7 @@ Mac 鏡頭使用官方 OBS Camera Extension，以及已預先編譯的 pyvirtual
 4. 依官方 pyvirtualcam 指引，在 OBS 按一次 **Start Virtual Camera**，再按 **Stop Virtual Camera**，然後關閉 OBS。不需要新增 scene、來源或匯入照片。
 5. 回 Belka 按「重新檢查」。若 macOS 要求重開 OBS／重新啟動電腦，先完成該步。
 
-系統登記通過只表示可以嘗試輸出；「本機送幀」也不等於 Webex 已收到。首次安裝保留必要 OS 授權，沒有假裝自動允許的按鈕。[OBS 官方啟用說明](https://obsproject.com/kb/virtual-camera-troubleshooting)、[pyvirtualcam 官方一次性步驟](https://github.com/letmaik/pyvirtualcam/blob/v0.15.0/README.md#macos-obs)
+系統登記通過只表示可以嘗試輸出；「本機送幀」也不等於會議軟體已收到。首次安裝保留必要 OS 授權，沒有假裝自動允許的按鈕。[OBS 官方啟用說明](https://obsproject.com/kb/virtual-camera-troubleshooting)、[pyvirtualcam 官方一次性步驟](https://github.com/letmaik/pyvirtualcam/blob/v0.15.0/README.md#macos-obs)
 
 ## 4. 照片與首次下載
 
@@ -44,10 +44,10 @@ Mac 鏡頭使用官方 OBS Camera Extension，以及已預先編譯的 pyvirtual
 
 ## 5. 日常使用
 
-先看預覽，測試點頭、左右注視、回到待機及手動說話。待機不自動晃頭；說話不開麥克風、不同步聲音。按「開始輸出」後，到 Webex 視訊設定選 **OBS Virtual Camera**。Webex 聲音仍使用原本的麥克風。
+先看預覽，測試點頭、左右注視、回到待機及手動說話。待機不自動晃頭；說話不開麥克風、不同步聲音。按「開始輸出」後，到會議軟體視訊設定選 **OBS Virtual Camera**。會議軟體聲音仍使用原本的麥克風。
 
-Mac 的第三方虛擬鏡頭可能被學校／組織管理員關閉。若系統已啟用但 Webex 清單沒有，需確認組織／網站允許虛擬鏡頭，不能由 Belka 假裝解除政策。[Cisco 官方條件](https://help.webex.com/en-us/article/njflt38/Configure-virtual-cameras-for-calls-and-meetings-in-Control-Hub)
+Mac 的第三方虛擬鏡頭可能被學校／組織管理員關閉。若系統已啟用但會議軟體清單沒有，需確認組織／網站允許虛擬鏡頭，不能由 Belka 假裝解除政策。
 
 ## 6. 尚待實機確認
 
-Mac Finder／Gatekeeper 開啟、資料位置檢查、兩架構實際 CPU 生成、Camera Extension sink 輸出、Webex 個人預覽，以及背景／最小化／快捷鍵都待真機。Windows 上的結構檢查、模擬程序與隱藏 UI 測試會分開記錄，不能取代上述結果。
+Mac Finder／Gatekeeper 開啟、資料位置檢查、兩架構實際 CPU 生成、Camera Extension sink 輸出、會議軟體個人預覽，以及背景／最小化／快捷鍵都待真機。Windows 上的結構檢查、模擬程序與隱藏 UI 測試會分開記錄，不能取代上述結果。

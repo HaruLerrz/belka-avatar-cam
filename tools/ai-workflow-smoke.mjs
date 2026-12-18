@@ -21,7 +21,7 @@ const tracked = ['dist/main.cjs', 'dist/preload.cjs', 'dist/renderer/renderer.js
 const buildHashes = async () => Object.fromEntries(await Promise.all(tracked.map(async file => [file, hash(await readFile(file))])));
 const result = {
   startedAt: new Date().toISOString(), evidence: 'real application UI with actual built-in AI image; camera not used',
-  physicalCamera: 'not tested', virtualCamera: 'not tested', Webex: 'not tested',
+  physicalCamera: 'not tested', virtualCamera: 'not tested', meetingApp: 'not tested',
   raw: { file: rawPath, sha256: hash(raw), dimensions: pngSize(raw), externalResizing: 'none' },
   sourceProof: { file: proofPath, sha256: hash(proof), dimensions: pngSize(proof) },
   generationProvenance: path.join(fixtures, 'PROVENANCE-RAW.json'),

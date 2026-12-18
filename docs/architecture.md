@@ -27,7 +27,7 @@
 2. 偵測器 → 人臉與眼口區域 → 確定性的座標換算 → 分層／遮罩與 rig。
 3. 需要補素材時 → 生成 asset plan／遮罩工作包 → 驗證回覆 → 產生實際圖片 → 尺寸與幾何檢查 → 預覽確認。
 4. avatar 素材 → 動作控制器 → WebGL 離屏渲染 → 完整影格 → 有界 BVC1 IPC → 原生 broker／producer → 自有虛擬鏡頭。
-5. helper 回報本機裝置、影格尺寸、實際送幀與錯誤 → UI。Webex 是否收到畫面由目標應用實測確認。
+5. helper 回報本機裝置、影格尺寸、實際送幀與錯誤 → UI。會議軟體是否收到畫面由目標應用實測確認。
 
 avatar 素材快取鍵包含 canonical source hash、模型版本、rig 版本與準備參數；版本不同時明確失效並重新準備。
 
@@ -58,7 +58,7 @@ Windows 11 x64 使用自有 CLSID 的 MF software source，不依賴 OBS；Windo
 
 主程式只解析固定位置的自有元件，唯讀檢查不建立鏡頭或觸發權限。介面的明確安裝／啟用操作才開啟 OS 流程。Windows 正式包不接受環境變數切回 OBS；Mac 候選使用主程序固定的 obs-cmioextension 路線，與本機 CPU 元件共享一份隔離 Python。鏡頭登記、helper／裝置啟動、第一幀及會議接收分開記錄。
 
-本機發布、source 接收、Webex 顯示分開記錄。Webex 組織政策仍可能限制虛擬鏡頭；Mac 未取得真機時維持待驗證。
+本機發布、source 接收、會議軟體顯示分開記錄。會議軟體與組織政策仍可能限制虛擬鏡頭；Mac 未取得真機時維持待驗證。
 
 ## 6. 生成式素材與授權
 
@@ -77,7 +77,7 @@ Windows 11 x64 使用自有 CLSID 的 MF software source，不依賴 OBS；Windo
 - [Mesh rig 欄位](https://github.com/shinshin86/mesh-avatar-studio/blob/main/docs/rig-fields.md)／[素材格式](https://github.com/shinshin86/mesh-avatar-studio/blob/main/docs/format.md)
 - [Electron 全域快捷鍵](https://www.electronjs.org/docs/latest/api/global-shortcut)／[離屏渲染](https://www.electronjs.org/docs/latest/tutorial/offscreen-rendering)／[背景節流](https://www.electronjs.org/docs/latest/api/browser-window)
 - [pyvirtualcam](https://github.com/letmaik/pyvirtualcam)／[OBS 虛擬鏡頭設定](https://obsproject.com/kb/virtual-camera-troubleshooting)
-- [Webex Mac 虛擬鏡頭政策](https://help.webex.com/en-us/article/njflt38/Configure-virtual-cameras-for-calls-and-meetings-in-Control-Hub)
+- 會議軟體的鏡頭選擇與虛擬鏡頭政策，請依實際接收端說明及組織管理設定確認。
 - [LivePortrait](https://github.com/KlingAIResearch/LivePortrait)／[授權](https://github.com/KlingAIResearch/LivePortrait/blob/main/LICENSE)／[MediaPipe 替代分支](https://github.com/kijai/ComfyUI-LivePortraitKJ)
 
 以上來源用於確認候選元件能力；版本變更與本專案整合結果需於施工紀錄更新。

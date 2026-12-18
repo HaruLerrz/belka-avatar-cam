@@ -198,7 +198,7 @@ class NativeStagingTests(unittest.TestCase):
         self.assertEqual(receipt['buildIdentity'], identity)
         self.assertEqual(receipt['cameraBackend'], 'native-cmio')
         self.assertEqual(receipt['signing'], 'NOT_RUN')
-        self.assertEqual(receipt['Webex'], 'NOT_RUN')
+        self.assertEqual(receipt['meetingApp'], 'NOT_RUN')
         self.assertEqual((app.parent / 'BelkaAvatarCam/belka-portable.json').read_bytes(), m.PORTABLE_MARKER)
         self.assertEqual(len(receipt['bootstrapFiles']), 2)
         self.assertTrue((app / 'Contents/Resources/app/dist/renderer/controller.html').is_file())

@@ -3,8 +3,8 @@
   "nativeMacBuild": "not-run-no-macos-host-or-sdk",
   "signing": "not-run-no-authorized-identity",
   "systemExtensionActivation": "not-run",
-  "webexCapture": "not-run",
-  "note": "Static checks and protocol fixtures do not establish compilation, installation, publishing, capture, or Webex compatibility.",
+  "meetingCapture": "not-run",
+  "note": "Static checks and protocol fixtures do not establish compilation, installation, publishing, capture, or meeting receiver compatibility.",
   "portableChecks": {
     "result": "PASS",
     "staticTestCount": 6,

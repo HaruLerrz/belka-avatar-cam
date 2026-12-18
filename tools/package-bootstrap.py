@@ -355,7 +355,7 @@ def build_plan(timestamp,**source_options):
         '1. 雙擊安裝檔，選擇目的資料夾並按「安裝」，完成後開啟 Belka Avatar Cam。\n'
         '2. 程式會檢查顯示卡，建議相容 NVIDIA 使用 GPU；也可選較慢的 CPU。確認該方式的下載與磁碟需求，再按安裝運算元件。\n'
         '3. 按介面指引準備照片；需要 AI 時，複製指令、儲存附件，再匯入 AI 結果。\n'
-        '4. 首次安裝 Belka 鏡頭元件後，開始輸出，在 Webex 選擇名稱以 Belka Avatar Cam 開頭的鏡頭。\n\n'
+        '4. 首次安裝 Belka 鏡頭元件後，開始輸出，在會議軟體中選擇名稱以 Belka Avatar Cam 開頭的鏡頭。\n\n'
         f'CPU 全新安裝另下載：{sizes["totalDownloadBytes"]:,} bytes（{sizes["totalDownloadBytes"]/1_000_000:.1f} MB）。\n'
         f'NVIDIA GPU 全新安裝另下載：{cuda_bootstrap["sizes"]["totalDownloadBytes"]:,} bytes；安裝後 {cuda_bootstrap["sizes"]["expandedBytes"]:,} bytes，安裝時預留 {cuda_bootstrap["sizes"]["peakDiskBytes"]:,} bytes。\n'
         f'CPU 元件展開資料：{sizes["expandedBytes"]:,} bytes；首次準備所需尖峰磁碟空間：{sizes["peakDiskBytes"]:,} bytes。\n'
@@ -365,7 +365,7 @@ def build_plan(timestamp,**source_options):
         '日常操作不必另外安裝 OBS、Python 或 Node.js；不啟動實體鏡頭或麥克風。\n'
         '模型、照片與設定放在程式旁 data/，關閉程式後可整包搬移或刪除，沒有主程式反安裝器。\n'
         '系統鏡頭元件需另外管理；在程式內按「管理／移除系統鏡頭」，或從 Windows 已安裝的應用程式移除 Belka 虛擬鏡頭元件。\n'
-        '這是 Windows 11 x64 候選版，尚未由專案數位簽章；實際 Windows/Webex 驗收狀態見交付收據。Mac 可安裝版仍待完成。\n')
+        '這是 Windows 11 x64 候選版，尚未由專案數位簽章；實際 Windows/會議軟體 驗收狀態見交付收據。Mac 可安裝版仍待完成。\n')
     add(base + 'START-HERE.txt', data=readme.encode('utf-8'))
     inputs = {'schemaVersion': 1, 'kind': 'windows-bootstrap-app', 'version': VERSION, 'target': TARGET,
         'electron': MANIFEST['targets'][TARGET]['electron'], 'native': native, 'models': MODELS,
@@ -476,7 +476,7 @@ def package(check_only=False,**source_options):
             'target': TARGET, 'createdUtc': stamp, 'bytes': pending.stat().st_size, 'sha256': sha256(pending),
             'budget': budget, 'buildIdentity': plan['buildIdentity'], **plan['source'], 'bootstrap': plan['bootstrap'], 'nativeInputs': plan['native'],
             'structuralChecks': checks, 'files': rows, 'signedByProject': False,
-            'firstUseInstall': 'not-tested', 'realOSConsumer': 'not-tested', 'Webex': 'not-tested',
+            'firstUseInstall': 'not-tested', 'realOSConsumer': 'not-tested', 'meetingApp': 'not-tested',
             'deliveryState': 'review-candidate', 'productExecuted': False, 'applicationStaged': False}
         receipt_bytes = (json.dumps(receipt, ensure_ascii=False, indent=2) + '\n').encode()
         checksum_bytes = (receipt['sha256'] + '  ' + final.name + '\n').encode()

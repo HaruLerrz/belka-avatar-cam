@@ -98,10 +98,10 @@ class StaticMacSource(unittest.TestCase):
     def test_status_never_asserts_native_readiness(self):
         status = json.loads((BASE / 'STATUS.json').read_text(encoding='utf-8-sig'))
         self.assertEqual(status['status'], 'SOURCE_ONLY_UNCOMPILED_UNVERIFIED')
-        self.assertEqual(status['webexCapture'], 'not-run')
+        self.assertEqual(status['meetingCapture'], 'not-run')
 
 if __name__ == '__main__':
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(StaticMacSource)
     result = unittest.TextTestRunner(verbosity=2).run(suite)
-    print(json.dumps({'staticTests': result.testsRun, 'pass': result.wasSuccessful(), 'nativeCompilation': 'NOT_RUN', 'macOSActivation': 'NOT_RUN', 'webex': 'NOT_RUN'}))
+    print(json.dumps({'staticTests': result.testsRun, 'pass': result.wasSuccessful(), 'nativeCompilation': 'NOT_RUN', 'macOSActivation': 'NOT_RUN', 'meetingApp': 'NOT_RUN'}))
     raise SystemExit(0 if result.wasSuccessful() else 1)

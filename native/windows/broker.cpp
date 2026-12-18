@@ -434,7 +434,7 @@ int session(const Options& o) {
         std::uint64_t delivered = shared.delivered.load();
         return std::string(",\"sentFrames\":") + std::to_string(sent) + ",\"newFrames\":" + std::to_string(unique) + ",\"repeatedFrames\":" + std::to_string(repeated)
             + ",\"lastSequence\":" + (queue.last ? std::to_string(queue.last->sequence) : "null") + ",\"consumerDelivered\":" + std::to_string(delivered)
-            + ",\"deliveredToMediaSource\":" + std::to_string(delivered) + ",\"deliveryStage\":\"broker_published\",\"webexVerified\":false";
+            + ",\"deliveredToMediaSource\":" + std::to_string(delivered) + ",\"deliveryStage\":\"broker_published\",\"receiverVerified\":false";
     };
     try {
         std::string config = ",\"width\":" + std::to_string(o.width) + ",\"height\":" + std::to_string(o.height) + ",\"fps\":" + std::to_string(o.fps) + ",\"bufferMs\":" + std::to_string(o.bufferMs);

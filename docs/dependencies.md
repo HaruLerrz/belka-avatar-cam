@@ -52,7 +52,7 @@
 - 建置時需要開發者 Python；產出的使用者套件內含 Python，不依賴接收者安裝 Python／pip。
 - 下載先核對固定 SHA-256 與長度；打包不執行其他平台的二進位檔。
 - Mac 候選套件由 Windows 組裝 ZIP，保留 framework 與 Python 的符號連結及執行權限；外層 app 未由本專案簽章／公證。
-- 每個套件收據分開記錄結構檢查、OS 實測與 Webex 實測。跨平台檔案存在、CRC 通過與 CPU 架構匹配，皆不能代替實機啟動與鏡頭接收證據。
+- 每個套件收據分開記錄結構檢查、OS 實測與會議軟體實測。跨平台檔案存在、CRC 通過與 CPU 架構匹配，皆不能代替實機啟動與鏡頭接收證據。
 - 本輪不新增付費遠端建置、不上傳私人照片、不自動安裝 OBS／修改系統權限，也不建立自訂攝影機驅動。
 ## 5. 舊 OBS 原型首次設定下載核對
 
@@ -98,7 +98,7 @@ Mac 新路線使用官方 OBS33.0.3 Camera Extension，保留其官方身份及�
 
 兩個架構各自固定 CPython3.11.18 與19個 wheels，其中包含 NumPy1.26.4、pyvirtualcam0.15.0；Apple Silicon 的 CPU Torch2.7.1、Intel 的 CPU Torch2.2.2。完整官方 URL、大小、SHA、原生平台及來源證據見 `tools/runtime-bootstrap/runtime-manifest-darwin-{arm64,x64}.json` 與 `mac-assets/MAC-ARTIFACT-PINS.json`，保留各 wheel 的 LICENSE／dist-info 與模型條件，不概括成單一授權。
 
-實際安裝會保留相對路徑收據，先匯入固定函式庫及檢查 CPU 張量；這個快速 ready 不表示196格＋v3推論、鏡頭裝置或 Webex 已成功。兩個真 CPython tar 已唯讀驗完整性及解析；沒有在 Windows 執行 Mac binary，也未為此重新下載完整 runtime。
+實際安裝會保留相對路徑收據，先匯入固定函式庫及檢查 CPU 張量；這個快速 ready 不表示196格＋v3推論、鏡頭裝置或會議軟體已成功。兩個真 CPython tar 已唯讀驗完整性及解析；沒有在 Windows 執行 Mac binary，也未為此重新下載完整 runtime。
 
 
 ## 通用說話動作 v3

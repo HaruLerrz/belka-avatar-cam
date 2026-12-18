@@ -8,4 +8,4 @@
 
 驗證：C# 微型實際交易 33/33 通過，涵蓋日誌保留、未知檔仍拒、新 stage 嚴格性、私人資料不動與啟用失敗 rollback。首次測試因 fixture 留下刻意保留的日誌而有 2 個清理斷言失敗，已保留該結果；修正 fixture 精確清除自己的小檔後通過，沒有放寬產品規則。另 10/10 安裝器身分與語法檢查通過，TypeScript noEmit 通過。
 
-證據：artifacts/local/bootstrap-installer-proof/20261206T051035Z/evidence.json 與 identity-metadata-checks.json。本輪沒有對使用者安裝目錄執行安裝、搬移日誌或修改 data；完整新 SFX 的核對結果另由交付收據記錄。未開啟攝影機、麥克風或 Webex，無模型下載或付費 CI。
+證據：artifacts/local/bootstrap-installer-proof/20261206T051035Z/evidence.json 與 identity-metadata-checks.json。本輪沒有對使用者安裝目錄執行安裝、搬移日誌或修改 data；完整新 SFX 的核對結果另由交付收據記錄。未開啟攝影機、麥克風或會議軟體，無模型下載或付費 CI。

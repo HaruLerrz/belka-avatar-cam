@@ -12,7 +12,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { VirtualcamSupervisor } from './apps/desktop/virtualcam-supervisor.ts';
 const folder = ${JSON.stringify(folder)};
 const executablePath = ${JSON.stringify(path.join(root, 'artifacts/local/native-windows/bin/BelkaAvatarCamBroker.exe'))};
-const result = { evidence: 'simulated-native-broker-with-production-supervisor', cameraCreated: false, deviceRegistered: false, physicalCameraOpened: false, Webex: 'not-run', startedAt: new Date().toISOString(), checks: [], statuses: [], pids: [] };
+const result = { evidence: 'simulated-native-broker-with-production-supervisor', cameraCreated: false, deviceRegistered: false, physicalCameraOpened: false, meetingApp: 'not-run', startedAt: new Date().toISOString(), checks: [], statuses: [], pids: [] };
 const camera = new VirtualcamSupervisor({ executablePath, backend: 'native-mf', simulate: true, onStatus: value => result.statuses.push(value) });
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 const wait = async predicate => { const deadline = performance.now()+4000; while (!predicate()) { assert.ok(performance.now()<deadline, 'timeout waiting for native broker'); await pause(10); } };
@@ -27,7 +27,7 @@ try {
   try { await wait(() => camera.status.state === 'sending' || camera.status.state === 'error'); assert.equal(camera.status.state,'sending',JSON.stringify(camera.status)); await pause(1400); }
   finally { clearInterval(timer); }
   const sending = camera.status;
-  assert.equal(sending.evidence, 'simulated'); assert.equal(sending.details.webexVerified, false);
+  assert.equal(sending.evidence, 'simulated'); assert.equal(sending.details.receiverVerified, false);
   assert.ok(sending.details.sentFrames > 1); assert.ok(sending.details.newFrames > 1); assert.ok(sending.details.queue.pending <= 8);
   await camera.stop(); assert.equal(camera.stats.childPid, undefined);
   assert.throws(() => process.kill(pid, 0));

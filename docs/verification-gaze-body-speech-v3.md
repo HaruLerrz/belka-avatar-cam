@@ -47,7 +47,7 @@ TypeScript 在最終來源通過。共用核心的 `8051` 版本 Node **434／43
 
 沿用 [DESIGN.md](../DESIGN.md) 記錄的三份技能：awesome-design-md 的 Raycast 層級與緊湊工具窗；awesome-design-systems 的 Apple HIG／Fluent 狀態、焦點和鍵盤慣例；open-design 的 state coverage、繁中排版與可理解的下一步。兩個 checkbox 清楚分離視線與保持姿勢，沒有改框架或加入外部字型。另讀 shader 技能，用於 highp、座標一致與 GPU 編譯／回讀檢查，沒有加入 Three.js。Blender 動畫指南只用於適用性評估，本專案沒有採 Blender 管線。
 
-此輪限定 hidden、隔離的 fixture；未操作前景程式、Webex、實體攝影機、麥克風或 OS 全域按鍵。Windows 鏡頭移除／重新啟動仍待真實系統驗收；Mac 套件仍未簽章／公證，Finder／Gatekeeper、CPU 生成、鏡頭及 Webex 均待 Mac 真機。不以列出缺口冒充完成驗收，也不聲稱動畫無法辨認為生成結果。
+此輪限定 hidden、隔離的 fixture；未操作前景程式、會議軟體、實體攝影機、麥克風或 OS 全域按鍵。Windows 鏡頭移除／重新啟動仍待真實系統驗收；Mac 套件仍未簽章／公證，Finder／Gatekeeper、CPU 生成、鏡頭及會議軟體均待 Mac 真機。不以列出缺口冒充完成驗收，也不聲稱動畫無法辨認為生成結果。
 
 
 ## 6. 最終控制窗與 renderer 整合

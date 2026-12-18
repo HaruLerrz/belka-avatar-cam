@@ -49,8 +49,8 @@ UI 沿用 DESIGN.md 已查閱的三個技能：awesome-design-md 的 Raycast 資
 - 私人證據 `artifacts/local/light-real-package-proof/2026-12-05T13-52-02-952Z-aeb68f8d/evidence.json`；全 99 次模型呼叫、actualDevice DirectML，Torch／InsightFace／203 imported false。精準核對 OWNER、兩次 SHA inventory 與 Windows metadata 後清除 622,897,097 bytes／2793 檔／308 目錄；guard 不再存在，沒有留下另一份 581MB runtime。
 - 最終未改 dist renderer 的隱藏 mock-bridge 驗證 **77／77 PASS、33 個真實720p樣本**：質感 off／standard／strong、4／6／8 FPS、預覽／輸出hash、眨眼關閉、原版釋放按鈕、實際light-device訊息跨影格持續、ZIP檢查／展開／完成階段 bytes進度與取消通過。其橋接與進度為明確替身，不冒充產品 main／系統鏡頭。
 - 最終兩張既有設定卡截圖已親自檢視，共104,353bytes；為避免截圖捲動座標歧義，只在測試中暫時把原卡定位視窗頂部再還原，並非整頁版面驗收。過程中錯誤截圖保留原因收據，909,708bytes失效PNG已逐SHA刪除。所有自有Electron Temp已清。小型來源守衛9／9、4個工具語法檢查通過。
-- 未操作前景、實體攝影機、麥克風或 Webex；未觸發 CI／付費服務。
-- Mac 實機、Gatekeeper、模型推論與 Webex 待驗證；不列為完整跨平台交付驗收通過。
+- 未操作前景、實體攝影機、麥克風或會議軟體；未觸發 CI／付費服務。
+- Mac 實機、Gatekeeper、模型推論與會議軟體待驗證；不列為完整跨平台交付驗收通過。
 
 
 ## 6. 本機交付檔

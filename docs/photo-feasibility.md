@@ -35,7 +35,7 @@ node tools/photo-proof.mjs
 node tools/photo-proof.mjs --review-video
 ```
 
-工具將 NASA 官方公開照片下載至 ignored `artifacts/local/photo-proof/`，保存官方來源及使用依據，並使用本機 Electron 實際執行定位、分離和 WebGL runtime。輸出原圖、neutral／blink／nod／gaze、固定遮罩、診斷，以及 60 秒待機與動作 WebM。錄製 FPS 每個 session 在 7–24 之間獨立抽選，動作採單調實際時間。這是 software 照片渲染證據，無法代替 OBS 裝置或 Webex 接收結果。
+工具將 NASA 官方公開照片下載至 ignored `artifacts/local/photo-proof/`，保存官方來源及使用依據，並使用本機 Electron 實際執行定位、分離和 WebGL runtime。輸出原圖、neutral／blink／nod／gaze、固定遮罩、診斷，以及 60 秒待機與動作 WebM。錄製 FPS 每個 session 在 7–24 之間獨立抽選，動作採單調實際時間。這是 software 照片渲染證據，無法代替 OBS 裝置或會議軟體接收結果。
 
 2026-12-04 Windows x64 初次幀驗證：實際單人照片 canonical 763×960，人物覆蓋率約 0.407。點頭有 15,796 個有差異的遮罩內像素；遮罩外有差異像素為 0。檢視原圖、neutral 與 blink 後，人物五官對齊、原背景固定，眨眼可見；閉眼皮膚補片較柔，保留品質限制，不標記為自然程度驗收通過。
 

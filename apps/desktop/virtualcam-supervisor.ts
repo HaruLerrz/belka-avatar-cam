@@ -346,7 +346,7 @@ export class VirtualcamSupervisor {
     }
     run.lastDetails = { ...value, droppedBySender: run.senderDropped };
     if (run.firstFrame && !run.stopping && !run.failed) {
-      this.publish(run, 'sending', this.options.simulate ? '正在模擬送幀；尚未連接虛擬鏡頭。' : '正在向本機虛擬鏡頭送幀；請在 Webex 選擇鏡頭確認接收。', run.lastDetails);
+      this.publish(run, 'sending', this.options.simulate ? '正在模擬送幀；尚未連接虛擬鏡頭。' : '正在向本機虛擬鏡頭送幀；請在會議軟體選擇鏡頭確認接收。', run.lastDetails);
     }
   }
   private clearActivityTimers(run: Run): void {

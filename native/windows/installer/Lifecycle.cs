@@ -300,7 +300,7 @@ namespace BelkaAvatarCam.CameraSetup {
                     Verify(root, entry, !registered);
                     if (entry.name == Manager || !Native.Attributes(Path.Combine(root, entry.name)).HasValue) continue;
                     try { using (FileStream exclusive = new FileStream(Path.Combine(root, entry.name), FileMode.Open, FileAccess.ReadWrite, FileShare.None)) { } }
-                    catch (IOException) { throw new SetupFailure("component_in_use", "鏡頭元件仍被使用。請停止 Belka 輸出、關閉 Webex 等會議程式後重試；程式不會結束其他應用程式。"); }
+                    catch (IOException) { throw new SetupFailure("component_in_use", "鏡頭元件仍被使用。請停止 Belka 輸出、關閉會議軟體後重試；程式不會結束其他應用程式。"); }
                     catch (UnauthorizedAccessException) { throw new SetupFailure("component_in_use", "無法獨占鏡頭元件。請關閉會議程式後重試，現有檔案保留。"); }
                 }
                 if (registered && (!Native.Attributes(Path.Combine(root, Constants.Broker)).HasValue || !Native.Attributes(Path.Combine(root, Constants.Source)).HasValue))

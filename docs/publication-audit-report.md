@@ -149,7 +149,7 @@ README 沿用三個設計技能的既有方向：awesome-design-md 的 Raycast �
 
 公開原始碼前：處置 PRIV-01 的聯絡資料意願及 PRIV-02 的歷史路徑，整合既有 MIT 決策，確認所有仍可達 refs／討論及第三方來源條件。公開安裝包前：另處理 BIN-01，補 DirectML 條款對應、GPL／artwork 與可選依賴完整散布證據，並補本輪失敗的遠端實體取回。若任一項未完成，維持 BLOCKED／INCOMPLETE。
 
-第一階段依起始工單只做稽核與文件；歷史改寫、附件處置及授權整合需另行批准。使用者後續已明確授權修復，實際操作見第 9 節。沒有變更可見性、合併 PR 或啟動付費 CI、鏡頭、麥克風、模型、Webex 測試；新提交使用既有 GitHub noreply 身分，避免新增個人聯絡地址。
+第一階段依起始工單只做稽核與文件；歷史改寫、附件處置及授權整合需另行批准。使用者後續已明確授權修復，實際操作見第 9 節。沒有變更可見性、合併 PR 或啟動付費 CI、鏡頭、麥克風、模型、會議軟體測試；新提交使用既有 GitHub noreply 身分，避免新增個人聯絡地址。
 
 
 ## 9. 授權後修復
@@ -199,7 +199,7 @@ GitHub 已更新六個 owner refs，但唯讀 PR #1 head 與 PR #2 merge 仍指�
 
 GitHub Support 請求草稿已備妥，尚未送出。依第 10 節的最新判定，完全清除這些伺服器舊物件屬可選後續，不再是公開前必要條件；是否受理仍由 GitHub 判定。若日後申請清除，完成後仍需重新核對，不能僅以 force push 成功宣稱全站清除。[官方歷史清理說明](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
 
-新候選的 Windows 安裝／執行、Mac 啟動／Gatekeeper、實際攝影機與 Webex 驗收均為 `NOT_RUN`；Mac 仍未簽章／公證。這些靜態修復未啟動產品、鏡頭、麥克風、模型或付費 CI，也不取代實機使用驗收。
+新候選的 Windows 安裝／執行、Mac 啟動／Gatekeeper、實際攝影機與會議軟體驗收均為 `NOT_RUN`；Mac 仍未簽章／公證。這些靜態修復未啟動產品、鏡頭、麥克風、模型或付費 CI，也不取代實機使用驗收。
 
 ### 9-4. 修復回執
 
@@ -229,7 +229,7 @@ GitHub Support 請求草稿已備妥，尚未送出。依第 10 節的最新判�
 
 **最新結果：已核原始碼與指定四候選包的安全／授權範圍為 GO_WITH_NOTES。** 保留「舊 PR／SHA 物件仍可讀、未完全 server purge」的事實；不再以該既公開信箱或已核低風險路徑作為必須等待 Support、重建 Repo 或阻擋公開的理由。第 1–8 節原始 BLOCKED 為當時快照，由本節的新判定更新，不刪除原稽核證據。
 
-Repo 仍維持 Private，PR 未合併，候選包與 source revision 不變；本節只更新稽核取捨。Windows／Mac 安裝執行、Gatekeeper 及 Webex 的本輪實機驗收仍為 NOT_RUN，這不代表正式版產品驗收完成，也不是無條件安全保證。
+Repo 仍維持 Private，PR 未合併，候選包與 source revision 不變；本節只更新稽核取捨。Windows／Mac 安裝執行、Gatekeeper 及會議軟體的本輪實機驗收仍為 NOT_RUN，這不代表正式版產品驗收完成，也不是無條件安全保證。
 
 ## 11. 2026-12-09 一般使用者預覽版整合與公開收尾
 
@@ -260,6 +260,6 @@ Node 22.23.5 實際重建桌面程式，三包完整替換全部 28 個 dist 檔
 - 新整合提交的 Gitleaks 8.30.1 掃描為零發現。四包靜態掃描共 5,893 entries、1,727,508,311 展開 bytes，CRC／SHA 通過；指定 token、私鑰、私人影像檔名及已知本機帳號 ASCII／UTF-16 路徑規則零命中。四個單獨 PNG 均符合既有上游 mask，沒有新增私人圖片。這次未重新導出舊聯絡信箱 literal，歷史取捨仍依第 10 節。
 - MIT source 與四包 notices、來源及 Light 的 DirectML 指定條款核對通過；其餘保留內容沿用已核 byte 身分。指定靜態安全／授權結論為 GO_WITH_NOTES，不擴張為任意秘密偵測、惡意軟體或所有模型用途的保證。
 - 舊 `28a4942d4d10` 的 14 個附件已退役，剩餘 0；`28a` 與 `94b` 版本頁及原標籤保留，導向新版。GitHub 仍保留舊 PR／SHA 物件，不宣稱完全清除。
-- 本輪沒有執行新版 Windows 安裝、人物製作、Mac 啟動／Gatekeeper、攝影機或 Webex 端到端驗收；Mac 未由專案簽章／公證。沒有執行付費 CI。
+- 本輪沒有執行新版 Windows 安裝、人物製作、Mac 啟動／Gatekeeper、攝影機或會議軟體端到端驗收；Mac 未由專案簽章／公證。沒有執行付費 CI。
 
 去識別化本機回執 SHA-256：靜態包稽核 `38614ba48c2c5e28160cdced17760ccab62b959388835c3ac55089f49aa5bef1`。公開附件的收據與 `SHA256SUMS.txt` 可核對本次下載身分；完整原始診斷與私人歷史備份不隨套件散布。

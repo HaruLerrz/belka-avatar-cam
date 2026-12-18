@@ -45,7 +45,7 @@ export function registerMacOBSSetup(options:MacOBSSetupOptions,injected:Partial<
   if(host.supportedHost){state='not-installed';message='OBS 已安裝。請開啟一次 OBS，按 Start Virtual Camera、再按 Stop Virtual Camera，然後關閉 OBS；不需建立場景。';}
   if(host.supportedHost&&host.cameraRegistration==='approval-required'){state='waiting-user-approval';message='OBS 相機延伸功能仍待本人允許。'+macCameraApprovalLocation(osVersion)+'完成後重開 OBS，再回來重新檢查。';}
   if(host.supportedHost&&host.cameraRegistration==='unknown'){message='目前無法讀取鏡頭登記狀態。請依步驟完成 OBS 啟用與系統允許，再按重新檢查；尚未驗證裝置或送幀。';}
-  if(host.supportedHost&&host.cameraRegistration==='registered'){state=runtimeReady&&helperAvailable?'ready':'component-missing';message=runtimeReady&&helperAvailable?'鏡頭前置設定已備妥。接著按「開始輸出」，並在 Webex 個人預覽確認畫面。':'鏡頭元件已找到；請先在上方完成運算元件安裝，再回來重新檢查。';}
+  if(host.supportedHost&&host.cameraRegistration==='registered'){state=runtimeReady&&helperAvailable?'ready':'component-missing';message=runtimeReady&&helperAvailable?'鏡頭前置設定已備妥。接著按「開始輸出」，並在會議軟體的個人預覽確認畫面。':'鏡頭元件已找到；請先在上方完成運算元件安裝，再回來重新檢查。';}
   if(host.obsDetected&&!host.supportedHost)message=host.hostVersion&&Number(host.hostVersion.split('.')[0])<30?'已找到較舊的 OBS；請下載新版官方 OBS，安裝後再重新檢查。':'目前無法確認 OBS 含有可用的相機延伸功能；請下載新版官方 OBS，安裝後再重新檢查。';
   return publish({state:busy?'installing':state,backend:'obs-cmioextension',cameraName:'OBS Virtual Camera',message,canInstall:!busy,canManage:false,details:{macOBS:guide,helperReady:false,deviceOpened:false,firstFrame:false,consumerVerified:false}});
  };

@@ -25,22 +25,22 @@
 - 新native importer9＋legacy11，均以真RGBA PNG解碼驗region／hash／首尾／padding／預算；已包含在完整Node結果，不重複累加為另一批完整測試。
 - 實際本人八檔經production import→motionBundleFiles→再import通過，source／中性基底／PNG hashes／layout一致，hasCurrentCameraMotion兩輪為true。此驗證只有PIL PNG解碼，沒有重跑ML，RGBA只經記憶體。
 - 新coordinator檢查八個固定ZIP檔名、source綁定、固定core路徑、取消與逾時；private job清理仍受路徑及reparse限制。進度依真completed／total估ETA，載模型不假估百分比。
-- 隱藏Chromium軟體Canvas短測：720p輕雜訊20計測幀p50/p95約36.1/38.8ms，輸出SHA與Node參考相同。此數字未含產品合成、IPC、鏡頭或Webex；不能據此宣稱已達實送FPS。
+- 隱藏Chromium軟體Canvas短測：720p輕雜訊20計測幀p50/p95約36.1/38.8ms，輸出SHA與Node參考相同。此數字未含產品合成、IPC、鏡頭或會議軟體；不能據此宣稱已達實送FPS。
 - Mac封裝12項小測試通過，release容量遞迴包含平台子資料夾，不會因整理到macOS資料夾而漏算。
 
 私有證據位置：`artifacts/local/native-motion-integration-proof/`、`native-motion-proof/b74-native-full-20261205T115536Z/`、`native-motion-roundtrip-proof/20261205T120219Z/`、`native-motion-review/20261205T120001Z/`、`ccd-browser-proof/20261205T115757Z/`。不在Git附私人影像。
 
 ## 4. 平台與品質界線
 
-使用者提供的Webex截圖觀察到舊46f88版本人畫面，且「鏡像我的視訊預覽」已勾。這支持該舊版在其電腦曾接通個人預覽，不代表本次8ebee20的轉向、眨眼、最小化、快捷鍵或長時間輸出已驗收。本輪沒有操作使用者桌面、開會議、實體攝影機、麥克風或真虛擬鏡頭。
+使用者提供的會議軟體截圖觀察到舊46f88版本人畫面，且「鏡像我的視訊預覽」已勾。這支持該舊版在其電腦曾接通個人預覽，不代表本次8ebee20的轉向、眨眼、最小化、快捷鍵或長時間輸出已驗收。本輪沒有操作使用者桌面、開會議、實體攝影機、麥克風或真虛擬鏡頭。
 
-Mac兩架構是離線結構核對的首測候選；Finder／Gatekeeper、Mac CPU生成、鏡頭送幀與Webex仍待真機。免費路線需要一次OBS host設定，保留為原訂免手動鏡頭設定要求的缺口。Belka App未開發者簽章／公證。自然度仍需本人看完整片段，不以測試數量、幀hash或候選ZIP代替。
+Mac兩架構是離線結構核對的首測候選；Finder／Gatekeeper、Mac CPU生成、鏡頭送幀與會議軟體仍待真機。免費路線需要一次OBS host設定，保留為原訂免手動鏡頭設定要求的缺口。Belka App未開發者簽章／公證。自然度仍需本人看完整片段，不以測試數量、幀hash或候選ZIP代替。
 
 PR保持Draft，沒有合併、GitHub Release發佈、workflow dispatch、付費服務或新大型下載。完整新安裝包與隱藏實際renderer檢查的最終收據，完成後另記在本文件及delivery摘要。
 
 ## 5. 實際renderer與最後封裝
 
-未改dist renderer的隱藏fixture載入真正8ebee20 renderer、本人八檔素材及mock main bridge。完整454/454檢查、432個720p樣本通過；focused另88/88、66樣本直接核對actual intermediate raw＋CCD結果，均與獨立neutral全景＋region參考相同。預覽／輸出共seed、epoch和FPS，CSS只鏡像預覽；4／6FPS不多停一格half。手動五控制、回中性、可選AI整理與回原照通過。這是受控時鐘和mockbridge，不是原生全域快捷鍵／真鏡頭／Webex。
+未改dist renderer的隱藏fixture載入真正8ebee20 renderer、本人八檔素材及mock main bridge。完整454/454檢查、432個720p樣本通過；focused另88/88、66樣本直接核對actual intermediate raw＋CCD結果，均與獨立neutral全景＋region參考相同。預覽／輸出共seed、epoch和FPS，CSS只鏡像預覽；4／6FPS不多停一格half。手動五控制、回中性、可選AI整理與回原照通過。這是受控時鐘和mockbridge，不是原生全域快捷鍵／真鏡頭／會議軟體。
 
 實際renderer4FPS及6FPS各24秒MP4，96／144格、無audio；兩部影片與三張720PNG共9,316,216bytes，沒有PNG影格序列。root與harness作者均實際檢視neutral／closed／left影格，完整自然程度仍由本人觀看。兩個隔離Temp profile精確清理通過。
 

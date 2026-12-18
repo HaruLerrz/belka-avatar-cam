@@ -6,7 +6,7 @@ bank is preserved separately. The user then viewed short-B and said it was much
 better; recipe lp-neutral-bank-v2b adopts that timing as a new candidate. This
 relative improvement is not blanket naturalness or integrated-GUI acceptance.
 
-Development-only proof; no product integration, UI, camera, Webex, network, model
+Development-only proof; no product integration, UI, camera, meeting receiver, network, model
 download or external generation service. It imports only the pinned official
 LivePortrait core wrapper, camera math and paste-back functions. It never imports
 FaceAnalysis, InsightFace, the stock Cropper/pipeline, XPose or Gradio.
@@ -171,5 +171,5 @@ all pixel checks passed, but it incorrectly demanded zero attempted permission o
 external requests. System AdGuard injection attempted four external URLs, all denied;
 Chromium background-sync permission check was denied. The revised receipt explicitly
 records those denied attempts rather than disabling the system tool or hiding them.
-These fixture passes do not establish product-main IPC, OS camera/Webex behavior,
+These fixture passes do not establish product-main IPC, OS camera/meeting receiver behavior,
 real-time scheduling performance, or overall naturalness acceptance.

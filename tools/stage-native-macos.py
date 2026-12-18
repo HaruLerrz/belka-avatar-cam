@@ -50,7 +50,7 @@ NATIVE_INSTALL_TEXT = ('Belka Avatar Cam Mac 原生鏡頭候選\n\n'
     '照片、人物、設定與按需製作元件保存在該資料夾的 data；請保留同層資料標記。\n'
     '第一次依程式提示，由本人允許 Belka 鏡頭延伸功能；此原生鏡頭不需 OBS。\n'
     '人物仍依兩階段圖片 AI 準備，首次本機 CPU 製作另有元件下載與容量說明。\n'
-    '鏡頭啟用、本機送幀與 Webex 接收各自驗證；未有對應證據不代表可用性已通過。\n').encode('utf-8')
+    '鏡頭啟用、本機送幀與 會議軟體 接收各自驗證；未有對應證據不代表可用性已通過。\n').encode('utf-8')
 
 
 def run(command, **options):
@@ -318,7 +318,7 @@ def stage(args):
             'destinationFolder': 'Applications/BelkaAvatarCam', 'portableMarker': 'BelkaAvatarCam/belka-portable.json',
             'dataDirectory': 'Applications/BelkaAvatarCam/data', 'FinderGatekeeperAndWritableAcceptance': 'NOT_RUN'},
         'nativeCompilation': 'COMPILE_RECEIPT_AND_BYTES_VERIFIED', 'signing': 'NOT_RUN', 'notarization': 'NOT_RUN',
-        'systemExtensionActivation': 'NOT_RUN', 'nativeConsumer': 'NOT_RUN', 'Webex': 'NOT_RUN',
+        'systemExtensionActivation': 'NOT_RUN', 'nativeConsumer': 'NOT_RUN', 'meetingApp': 'NOT_RUN',
         'deliveryState': 'staged-app-not-an-end-user-release'}
     write(resources / 'NATIVE-STAGE-RECEIPT.json', (json.dumps(receipt, indent=2) + '\n').encode())
     write(stage_root / 'STAGE-RECEIPT.json', (json.dumps(receipt, indent=2) + '\n').encode())
@@ -415,11 +415,11 @@ def release(args, app, receipt, native):
                     raise ValueError('Final ZIP symbolic link was not preserved')
     final_receipt = {**receipt, 'file': final.name, 'sha256': sha256(final), 'bytes': final.stat().st_size,
         'signedByProject': True, 'notarized': True, 'gatekeeper': 'PASS', 'createdUtc': now, 'signedNativeFiles': native_hashes,
-        'systemExtensionActivation': 'NOT_RUN', 'nativeConsumer': 'NOT_RUN', 'Webex': 'NOT_RUN',
-        'deliveryState': 'signed-notarized-review-candidate-until-native-and-Webex-acceptance'}
+        'systemExtensionActivation': 'NOT_RUN', 'nativeConsumer': 'NOT_RUN', 'meetingApp': 'NOT_RUN',
+        'deliveryState': 'signed-notarized-review-candidate-until-native-and-receiver-acceptance'}
     write(final.with_suffix('.receipt.json'), (json.dumps(final_receipt, indent=2) + '\n').encode())
     write(final.with_suffix('.sha256'), (final_receipt['sha256'] + '  ' + final.name + '\n').encode())
-    print(json.dumps({'zip': str(final), 'sha256': final_receipt['sha256'], 'nativeConsumer': 'NOT_RUN', 'Webex': 'NOT_RUN'}))
+    print(json.dumps({'zip': str(final), 'sha256': final_receipt['sha256'], 'nativeConsumer': 'NOT_RUN', 'meetingApp': 'NOT_RUN'}))
 
 
 def main():
@@ -453,7 +453,7 @@ def main():
             except ValueError: pass
             else: raise AssertionError('Unsafe symlink accepted')
         print(json.dumps({'check': 'macos-stager-static-inputs', 'result': 'PASS', 'inputs': records,
-            'nativeCompilation': 'NOT_RUN', 'appStaging': 'NOT_RUN', 'signing': 'NOT_RUN', 'Webex': 'NOT_RUN'}))
+            'nativeCompilation': 'NOT_RUN', 'appStaging': 'NOT_RUN', 'signing': 'NOT_RUN', 'meetingApp': 'NOT_RUN'}))
         return
     if sys.platform != 'darwin': raise ValueError('Real macOS staging requires an actual Mac and compiled native inputs; no Mac app/ZIP was created')
     if args.release_app:
@@ -467,7 +467,7 @@ def main():
     if args.sign or args.notarize or args.verify:
         subprocess.run(signing_arguments(args, app, native), cwd=ROOT, check=True)
     if args.release: release(args, app, receipt, native)
-    else: print(json.dumps({'stagedApp': str(app), 'nativeCompilation': receipt['nativeCompilation'], 'Webex': 'NOT_RUN', 'ZIP': 'NOT_CREATED'}))
+    else: print(json.dumps({'stagedApp': str(app), 'nativeCompilation': receipt['nativeCompilation'], 'meetingApp': 'NOT_RUN', 'ZIP': 'NOT_CREATED'}))
 
 
 if __name__ == '__main__':

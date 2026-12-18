@@ -9,7 +9,7 @@ const { _electron } = await import(pathToFileURL(playwrightPath).href);
 const base = path.join(root, 'artifacts/local/desktop-smoke');
 const run = path.join(base, 'run-' + new Date().toISOString().replaceAll(':', '-').replaceAll('.', '-'));
 await mkdir(run, { recursive: true });
-const result = { startedAt: new Date().toISOString(), evidence: 'simulated', physicalCamera: 'not tested', Webex: 'not tested', checks: [], screenshots: [], rendererErrors: [], consoleErrors: [], mainLog: [], helperPids: [], statusHistory: [], buildBefore: {}, buildAfter: {} };
+const result = { startedAt: new Date().toISOString(), evidence: 'simulated', physicalCamera: 'not tested', meetingApp: 'not tested', checks: [], screenshots: [], rendererErrors: [], consoleErrors: [], mainLog: [], helperPids: [], statusHistory: [], buildBefore: {}, buildAfter: {} };
 const tracked = ['dist/main.cjs', 'dist/preload.cjs', 'dist/renderer/renderer.js'];
 const hashes = async () => Object.fromEntries(await Promise.all(tracked.map(async name => [name, createHash('sha256').update(await readFile(name)).digest('hex')])));
 result.buildBefore = await hashes();

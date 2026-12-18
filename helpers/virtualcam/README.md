@@ -9,7 +9,7 @@ python helpers/virtualcam/virtualcam_helper.py --session 12345678-1234-4234-8234
 python -m unittest discover -s helpers/virtualcam -p "test_*.py"
 ```
 
-父程序傳入非零 UUID `--session` 與可選的 `--request-id`，收到 `device_opened` 後送入完整 BGRA8 影格。只有收到 `first_frame` 才能顯示已送幀；`device_opened` 只表示裝置已開啟。`--simulate` 的每個回覆皆帶有 `evidence: simulated`，裝置名稱為 `simulation://null-sink`，無法證明作業系統鏡頭或 Webex 收到畫面。
+父程序傳入非零 UUID `--session` 與可選的 `--request-id`，收到 `device_opened` 後送入完整 BGRA8 影格。只有收到 `first_frame` 才能顯示已送幀；`device_opened` 只表示裝置已開啟。`--simulate` 的每個回覆皆帶有 `evidence: simulated`，裝置名稱為 `simulation://null-sink`，無法證明作業系統鏡頭或 會議軟體 收到畫面。
 
 原生依賴固定於 `requirements.txt`，上游為 [pyvirtualcam 0.15.0](https://pypi.org/project/pyvirtualcam/0.15.0/)（GPL-2.0）與 [NumPy 2.2.6](https://pypi.org/project/numpy/2.2.6/)（BSD-3-Clause 及其 wheel 所附第三方授權）。正式套件須打包符合 OS／CPU 架構的 Python、相依 wheel 與兩個相鄰的 `.py` 檔案，不要求使用者自己安裝 Python。
 
@@ -38,7 +38,7 @@ python -m unittest discover -s helpers/virtualcam -p "test_*.py"
 
 ## 3. 容量、回執與生命週期
 
-待送佇列最多八幀，另保留最後送出的一幀供固定 FPS 重送。0／100／200 ms 設定選擇最近一張已達延遲門檻的影格，丟棄更舊的候選；無新畫面時按節奏重送最近有效幀。`sentFrames`、`newFrames`、`repeatedFrames` 分開記錄。這些緩衝值不代表 Webex 端到端延遲。
+待送佇列最多八幀，另保留最後送出的一幀供固定 FPS 重送。0／100／200 ms 設定選擇最近一張已達延遲門檻的影格，丟棄更舊的候選；無新畫面時按節奏重送最近有效幀。`sentFrames`、`newFrames`、`repeatedFrames` 分開記錄。這些緩衝值不代表 會議接收端的端到端延遲。
 
 stdout 每行只有一筆 JSON，包含 `protocolVersion`、`sessionId`、`requestId`、`evidence`、`pid`、`monotonicMs`。事件依序為 `helper_started`、`device_opened`、`first_frame`、週期 `frames` 與 `stopped`；錯誤另發出 `error`。回覆包含實際送幀、重複幀、丟棄與拒絕數；第三方診斷與 exception 原因走 stderr。無法確定鏡頭未安裝、被占用或未授權時，回報 `camera_unavailable` 並提供各項檢查步驟。
 
@@ -46,4 +46,4 @@ STOP、乾淨 EOF 或 signal 都清理佇列並關閉裝置。尚無第一幀時
 
 ## 4. 驗證邊界
 
-單元與 subprocess 測試涵蓋 header golden vector、分段、多包、長度拒絕、舊 session、序號、佇列上限、固定短緩衝、重複幀、停止、EOF、截斷 EOF、第一幀逾時及重新啟動。`--simulate` 通過僅支持 simulated 層級。原生 OBS 鏡頭、macOS Camera Extension、Webex 接收與跨架構套件都需要另外實測與記錄。
+單元與 subprocess 測試涵蓋 header golden vector、分段、多包、長度拒絕、舊 session、序號、佇列上限、固定短緩衝、重複幀、停止、EOF、截斷 EOF、第一幀逾時及重新啟動。`--simulate` 通過僅支持 simulated 層級。原生 OBS 鏡頭、macOS Camera Extension、會議軟體 接收與跨架構套件都需要另外實測與記錄。

@@ -18,7 +18,7 @@
 - 來源 commit：`561b24fc5cf6269e30374bfcb02d1f4c15d9ad61`。
 - ZIP：**938,405,536 bytes**；完整解壓：**1,824,623,368 bytes**。
 - ZIP SHA-256：`61ae4fc3cd332d27a6cee1d35f57b8f825f7ca59805c0050b86d3664c27c1cf8`。
-- 獨立靜態封裝稽核：`artifacts/local/windows-zip-audit/audit-20261204T184845Z/evidence.json`。稽核沒有執行產品、安裝程式、鏡頭或 Webex。
+- 獨立靜態封裝稽核：`artifacts/local/windows-zip-audit/audit-20261204T184845Z/evidence.json`。稽核沒有執行產品、安裝程式、鏡頭或會議軟體。
 
 下表的 MB 均為十進位（1 MB = 1,000,000 bytes），依 ZIP 中央目錄的檔案大小／壓縮大小歸類，顯示值四捨五入至小數第三位。這是已存在封裝的量測，未產生精簡新包。
 
@@ -82,7 +82,7 @@ SciPy 現在因上游 helper 頂層匯入 `ConvexHull` 而必須存在；該符�
 | 2 | 在隔離 runtime 試做安全依賴裁剪，先處理可證明未使用的部分 | 實際 CPU 完整備料、取消／重試、逐檔驗證與授權完整；新包實測大小 |
 | 3 | 評估播放／備料分包與素材重用，接入同一 GUI | 首次缺件可續做、已有動態包可直接播放、損壞元件可辨識；逐情境列總下載與解壓需求 |
 | 4 | 解凍後才試做 FP16 儲存衍生權重，保留 FP32 推論 | 官方來源 SHA、轉換規則／程式版本、衍生 SHA、載入後 FP32 斷言、相同姿態完整輸出 A/B 與自然度覆核 |
-| 5 | 依實際取得的零新增付款資源完成跨平台交付 | Windows 與 Mac 各自編譯／安裝及原生鏡頭、完整照片流程與 Webex 實測；未測架構繼續標待驗證 |
+| 5 | 依實際取得的零新增付款資源完成跨平台交付 | Windows 與 Mac 各自編譯／安裝及原生鏡頭、完整照片流程與會議軟體實測；未測架構繼續標待驗證 |
 
 最終下載說明必須分列主程式、首次必需元件、可重用素材、下載總量、解壓與暫存需求，以及一次性照片準備的實際時間。不要把下載延後取得寫成總量減少，不要用單幀推論時間估作完整備料時間。
 
@@ -115,6 +115,6 @@ Windows x64 固定安裝清單位於 `tools/runtime-bootstrap/runtime-manifest-w
 - 實際新資料邏輯合計約 1.404 GB，含 cluster／metadata 的新增配置上界約 1.453 GB，低於該次 1.6 GB 暫存預算；hardlink 邏輯量另列，未當作新增實體。
 - 第二次 install 重用耗時 32 ms，沒有新增 spawn；成功後曾保留 runtime 供完整 CPU 動態驗證；驗證通過後，該新增測試副本已按清單移除，原 runtime 保留。
 
-上述 E2E 證明安裝與重用，沒有代替全新網路下載實測、完整 196 格 CPU 備料、人像自然度、真 App／Webex 或 Mac 驗收。新 Node 專用啟動 deadline 與取消修正另有小型測試，並以已發布 runtime 完成 0 spawn／0 download 重用核對：`artifacts/local/runtime-bootstrap-proof/node-final-reuse-20261204T233638306Z/evidence.json`。
+上述 E2E 證明安裝與重用，沒有代替全新網路下載實測、完整 196 格 CPU 備料、人像自然度、真 App／會議軟體或 Mac 驗收。新 Node 專用啟動 deadline 與取消修正另有小型測試，並以已發布 runtime 完成 0 spawn／0 download 重用核對：`artifacts/local/runtime-bootstrap-proof/node-final-reuse-20261204T233638306Z/evidence.json`。
 
 最新完整 CPU 196 格已在 1,393.80 秒完成，實際使用 CPU；新的 195.03 MB Setup 完整實裝與 packaged app 啟動通過，詳見 [dev.4 驗證紀錄](verification-dev4-bootstrap.md)。上述歷史「尚未」敘述保留其當時邊界，不取代本版紀錄。

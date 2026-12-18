@@ -390,7 +390,7 @@ def main():
     receipt = {'schemaVersion': 1, 'kind': 'windows-bootstrap-installer', 'file': destination.name, 'version': manifest['version'], 'target': 'win32-x64', 'createdUtc': dt.datetime.now(dt.timezone.utc).isoformat(),
         **measured, **installer_metadata(), **app_identity, 'inputReceiptSha256': digest(receipt_file), 'compiler': compiled, 'verification': verification, 'signedByProject': False, 'productExecuted': False, 'guiOpened': False,
         'portable': True, 'dataDirectory': 'data', 'defaultCreatesShortcuts': False, 'registersApplicationUninstaller': False,
-        'applicationStaged': False, 'firstUseInstall': 'not-tested', 'realOSConsumer': 'not-tested', 'Webex': 'not-tested',
+        'applicationStaged': False, 'firstUseInstall': 'not-tested', 'realOSConsumer': 'not-tested', 'meetingApp': 'not-tested',
         'storagePolicy': 'Candidate remains in dedicated cache. Source ZIP is preserved; root must retire the intermediate ZIP before publishing EXE plus receipt under the release budget.'}
     with destination.with_suffix('.receipt.json').open('x', encoding='utf-8') as output:
         output.write(json.dumps(receipt, ensure_ascii=False, indent=2) + '\n')

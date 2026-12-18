@@ -167,7 +167,7 @@ def project_source_inputs(root,timestamp,legacy_snapshot,build_identity,publicat
   for name,body in bodies.items():
    item=files[name];mode=item.external_attr>>16;_need(not item.flag_bits&1 and (mode==int(rows[name]['mode'],8) or rows[name]['mode']=='100644' and mode==0) and archive.read(item)==body,'Publication source archive bytes/mode differs')
  _need(_clean_source_head(source_root)==head,'Publication source changed during capture')
- context={'schemaVersion':1,'kind':'CLEAN_COMMITTED_PUBLICATION_SOURCE','sourceRevision':head,'rootParentCount':0,'sourceSnapshotSha256':_sha(archive_raw),'sourceFileCount':len(bodies),'sourcePolicy':{'path':'SOURCE-POLICY.json','bytes':len(policy_raw),'sha256':_sha(policy_raw)},'knownReferenceGuard':guard,'publicationSourceValidated':True,'grantsPublicationPermission':False,'limits':['Source integrity/known-reference scope only. Opaque/runtime/device/Webex/legal acceptance is separate.']}
+ context={'schemaVersion':1,'kind':'CLEAN_COMMITTED_PUBLICATION_SOURCE','sourceRevision':head,'rootParentCount':0,'sourceSnapshotSha256':_sha(archive_raw),'sourceFileCount':len(bodies),'sourcePolicy':{'path':'SOURCE-POLICY.json','bytes':len(policy_raw),'sha256':_sha(policy_raw)},'knownReferenceGuard':guard,'publicationSourceValidated':True,'grantsPublicationPermission':False,'limits':['Source integrity/known-reference scope only. Opaque/runtime/device/meeting receiver/legal acceptance is separate.']}
  return archive_raw,head,'',context
 
 def source_revision_notice(revision,status,context):
