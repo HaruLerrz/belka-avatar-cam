@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "kind": "GENERIC_MEETING_CLEAN_SOURCE",
+  "baseCleanSourceCommit": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+  "baseCuration": {
+    "schemaVersion": 1,
+    "kind": "LOCAL_INTEGRATION_CLEAN_SOURCE",
+    "omittedHistoricalRecordCount": 8,
+    "omittedOneOffToolCount": 2,
+    "restatedNonRuntimeFileCount": 2,
+    "sourceOnlyRawPinTestContractAdaptations": 1,
+    "productionSourceChanges": 0,
+    "rawRuntimePinOverrides": 3,
+    "projectAndThirdPartyNoticesPreserved": true,
+    "knownReferenceScopeGroups": 22,
+    "publicationPermission": false,
+    "integrationEvidenceDigestSha256": "ba46abeba5ff6698c1c6c8f13eb661e94a094b2f98037c646cb1678a4921fab4",
+    "integrationEvidenceDigestMeaning": "SHA256 of the integration identity; exact mapping is retained only in controlled local evidence.",
+    "deviceAndMeetingReceiverAcceptance": "NOT_RUN"
+  },
+  "baseCurationReexecuted": false,
+  "omittedPriorCandidateFrozenEvidence": [
+    {
+      "path": "docs/evidence/dev4-bootstrap-summary.json",
+      "bytes": 2878,
+      "sha256": "f07acc03dd78584b4de3c5e54c12108558242f8106c2573344cd9127623850f4",
+      "reason": "Prior-candidate frozen evidence retained in base source; non-build documentation; no code/test literal path references in reviewed source roots."
+    },
+    {
+      "path": "docs/evidence/dev6-body-speech-repair-summary.json",
+      "bytes": 5353,
+      "sha256": "96eb139c16824dd7a93b7622553cc9682ccc9a9aa2656a6464f8a5abbb4db24e",
+      "reason": "Prior-candidate frozen evidence retained in base source; non-build documentation; no code/test literal path references in reviewed source roots."
+    },
+    {
+      "path": "docs/evidence/dev6-foreground-layers-summary.json",
+      "bytes": 4675,
+      "sha256": "6591c30fe456348f38030ce58b533a01e3846bbaa071df92a3523883a36e94ad",
+      "reason": "Prior-candidate frozen evidence retained in base source; non-build documentation; no code/test literal path references in reviewed source roots."
+    },
+    {
+      "path": "docs/evidence/dev6-full-scene-view-summary.json",
+      "bytes": 5902,
+      "sha256": "29664c1101e55373db578f0b5e22dc9899d4ffb82303d5ff606b2036b64f3d3e",
+      "reason": "Prior-candidate frozen evidence retained in base source; non-build documentation; no code/test literal path references in reviewed source roots."
+    },
+    {
+      "path": "docs/evidence/dev6-gaze-body-speech-v3-summary.json",
+      "bytes": 5248,
+      "sha256": "d502b3cb0addc20037d51f60d7a553011eeb11491a028f7451a90c6527a37d11",
+      "reason": "Prior-candidate frozen evidence retained in base source; non-build documentation; no code/test literal path references in reviewed source roots."
+    },
+    {
+      "path": "docs/evidence/dev6-light-engine-summary.json",
+      "bytes": 5298,
+      "sha256": "bbfeaa137f6e5a5714225697bbdcd4ed69fbfef9fdb9b5e3b5c5e1e68f8bddb8",
+      "reason": "Prior-candidate frozen evidence retained in base source; non-build documentation; no code/test literal path references in reviewed source roots."
+    },
+    {
+      "path": "docs/evidence/dev6-native720-summary.json",
+      "bytes": 4149,
+      "sha256": "306c2a822c847209e4929be53252e4bc1424b045d4361a1b9ca9101a812a6850",
+      "reason": "Prior-candidate frozen evidence retained in base source; non-build documentation; no code/test literal path references in reviewed source roots."
+    },
+    {
+      "path": "docs/evidence/dev6-puppet-webcam-summary.json",
+      "bytes": 5846,
+      "sha256": "857f8827355088362e837516ff8644a620728fc64244236b23b90b2fc8f3e4b7",
+      "reason": "Prior-candidate frozen evidence retained in base source; non-build documentation; no code/test literal path references in reviewed source roots."
+    },
+    {
+      "path": "docs/evidence/dev6-summary.json",
+      "bytes": 2864,
+      "sha256": "fb8047f8e6afc05c2834a8dbfbe1550d0b979e459abf3e8dd0e54620dbf1145d",
+      "reason": "Prior-candidate frozen evidence retained in base source; non-build documentation; no code/test literal path references in reviewed source roots."
+    },
+    {
+      "path": "docs/evidence/dev6-three-assets-framing-v4-summary.json",
+      "bytes": 6216,
+      "sha256": "74792fe672977e7627b89c45795e3b984484cff087ef927f868355c3e05bc256",
+      "reason": "Prior-candidate frozen evidence retained in base source; non-build documentation; no code/test literal path references in reviewed source roots."
+    },
+    {
+      "path": "docs/evidence/expression-profile-20261206.md",
+      "bytes": 31261,
+      "sha256": "b04eb74c2768fe61b18d9c0bf5543dbf2d55dafa1c5e7d95db3d6dfe31d5ed7c",
+      "reason": "Prior-candidate frozen evidence retained in base source; non-build documentation; no code/test literal path references in reviewed source roots."
+    },
+    {
+      "path": "docs/evidence/macos-candidate-summary.json",
+      "bytes": 4159,
+      "sha256": "af38adc416d5a091b804047575585f3c019d9c3d2f89ce565f5a20de42695230",
+      "reason": "Prior-candidate frozen evidence retained in base source; non-build documentation; no code/test literal path references in reviewed source roots."
+    },
+    {
+      "path": "docs/evidence/release-information-20261214/startup-source-evidence.json",
+      "bytes": 3102,
+      "sha256": "86422c354523e596ba070f81ed1213f882fb004be8edcde0af841ac435105048",
+      "reason": "Prior-candidate frozen evidence retained in base source; non-build documentation; no code/test literal path references in reviewed source roots."
+    },
+    {
+      "path": "docs/history/dev6-2e3eb728dbb6-withdrawn-summary.json",
+      "bytes": 1816,
+      "sha256": "915358e7bf8bccc0a3633fa5f5df56eb72442bec881b924c49efe3c395b45e43",
+      "reason": "Prior-candidate frozen evidence retained in base source; non-build documentation; no code/test literal path references in reviewed source roots."
+    },
+    {
+      "path": "docs/history/dev6-ffdded0a1ca1-summary.json",
+      "bytes": 2590,
+      "sha256": "26c96a5548d4323507ed72b59c91285de0d60f190a04a9b17d90c12f2b6654aa",
+      "reason": "Prior-candidate frozen evidence retained in base source; non-build documentation; no code/test literal path references in reviewed source roots."
+    }
+  ],
+  "baseEvidenceRetainedInOriginalSource": true,
+  "overlayManifestSha256": "7d3991bdde697feb0642dbf2fd53d66264fbbf34e8ac260b24533f516a0e2ce7",
+  "sameNameOverlayCount": 115,
+  "newHistoricalRecordsImported": 0,
+  "productionSourceChanges": "Generic receiver guidance/diagnostic labels; actual production delta recorded in new build receipt",
+  "productionChangedFileCount": 17,
+  "deviceAndMeetingReceiverAcceptance": "NOT_RUN",
+  "projectAndThirdPartyNoticesPreserved": true,
+  "knownReferenceScopeGroups": 22,
+  "publicationPermission": false,
+  "changedFirstPartyLocalInputPins": [
+    {
+      "manifest": "tools/runtime-bootstrap/runtime-manifest-darwin-arm64.json",
+      "location": "/bundledFiles/34",
+      "input": "tools/offline-neutral-motion/bank.py",
+      "before": {
+        "size": 10621,
+        "sha256": "9e45cabd0597f1f0eaf183b5a8bfcf13ce1fde0d44c95da79815d77ed56cc098"
+      },
+      "after": {
+        "size": 10626,
+        "sha256": "d6137b0c799798a9cd5570a2861c6ac85e06aa8d01bd1e3c1d70f3c378d1fda6"
+      }
+    },
+    {
+      "manifest": "tools/runtime-bootstrap/runtime-manifest-darwin-arm64.json",
+      "location": "/bundledFiles/35",
+      "input": "tools/offline-neutral-motion/proof.py",
+      "before": {
+        "size": 19529,
+        "sha256": "a92bb09fed64eda98c2d7c47ffa516c506c4fdca9254483263110c1e70eba781"
+      },
+      "after": {
+        "size": 19534,
+        "sha256": "a29140334d253d398663893b80207eff7ca981caf8152f9b4b20a7f41863a20a"
+      }
+    },
+    {
+      "manifest": "tools/runtime-bootstrap/runtime-manifest-darwin-arm64.json",
+      "location": "/installer",
+      "input": "tools/runtime-bootstrap/installer-macos.py",
+      "before": {
+        "size": 21800,
+        "sha256": "b05a3098bd77111032c8c9d45ccd2ad4a72965066980170b9f8e98eaa1cbbfed"
+      },
+      "after": {
+        "size": 21811,
+        "sha256": "0a28b8b59c97a020af304e47bc2ff0c7da528fd6f6a1d6f1416fef3dc03288f9"
+      }
+    },
+    {
+      "manifest": "tools/runtime-bootstrap/runtime-manifest-darwin-x64.json",
+      "location": "/bundledFiles/34",
+      "input": "tools/offline-neutral-motion/bank.py",
+      "before": {
+        "size": 10621,
+        "sha256": "9e45cabd0597f1f0eaf183b5a8bfcf13ce1fde0d44c95da79815d77ed56cc098"
+      },
+      "after": {
+        "size": 10626,
+        "sha256": "d6137b0c799798a9cd5570a2861c6ac85e06aa8d01bd1e3c1d70f3c378d1fda6"
+      }
+    },
+    {
+      "manifest": "tools/runtime-bootstrap/runtime-manifest-darwin-x64.json",
+      "location": "/bundledFiles/35",
+      "input": "tools/offline-neutral-motion/proof.py",
+      "before": {
+        "size": 19529,
+        "sha256": "a92bb09fed64eda98c2d7c47ffa516c506c4fdca9254483263110c1e70eba781"
+      },
+      "after": {
+        "size": 19534,
+        "sha256": "a29140334d253d398663893b80207eff7ca981caf8152f9b4b20a7f41863a20a"
+      }
+    },
+    {
+      "manifest": "tools/runtime-bootstrap/runtime-manifest-darwin-x64.json",
+      "location": "/installer",
+      "input": "tools/runtime-bootstrap/installer-macos.py",
+      "before": {
+        "size": 21800,
+        "sha256": "b05a3098bd77111032c8c9d45ccd2ad4a72965066980170b9f8e98eaa1cbbfed"
+      },
+      "after": {
+        "size": 21811,
+        "sha256": "0a28b8b59c97a020af304e47bc2ff0c7da528fd6f6a1d6f1416fef3dc03288f9"
+      }
+    },
+    {
+      "manifest": "tools/runtime-bootstrap/runtime-manifest-win32-x64-cuda.json",
+      "location": "/bundledFiles/82",
+      "input": "tools/offline-neutral-motion/bank.py",
+      "before": {
+        "size": 10621,
+        "sha256": "9e45cabd0597f1f0eaf183b5a8bfcf13ce1fde0d44c95da79815d77ed56cc098"
+      },
+      "after": {
+        "size": 10626,
+        "sha256": "d6137b0c799798a9cd5570a2861c6ac85e06aa8d01bd1e3c1d70f3c378d1fda6"
+      }
+    },
+    {
+      "manifest": "tools/runtime-bootstrap/runtime-manifest-win32-x64-cuda.json",
+      "location": "/bundledFiles/83",
+      "input": "tools/offline-neutral-motion/proof.py",
+      "before": {
+        "size": 19529,
+        "sha256": "a92bb09fed64eda98c2d7c47ffa516c506c4fdca9254483263110c1e70eba781"
+      },
+      "after": {
+        "size": 19534,
+        "sha256": "a29140334d253d398663893b80207eff7ca981caf8152f9b4b20a7f41863a20a"
+      }
+    },
+    {
+      "manifest": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+      "location": "/bundledFiles/181",
+      "input": "tools/offline-neutral-motion/bank.py",
+      "before": {
+        "size": 10621,
+        "sha256": "9e45cabd0597f1f0eaf183b5a8bfcf13ce1fde0d44c95da79815d77ed56cc098"
+      },
+      "after": {
+        "size": 10626,
+        "sha256": "d6137b0c799798a9cd5570a2861c6ac85e06aa8d01bd1e3c1d70f3c378d1fda6"
+      }
+    },
+    {
+      "manifest": "tools/runtime-bootstrap/runtime-manifest-win32-x64.json",
+      "location": "/bundledFiles/182",
+      "input": "tools/offline-neutral-motion/proof.py",
+      "before": {
+        "size": 19529,
+        "sha256": "a92bb09fed64eda98c2d7c47ffa516c506c4fdca9254483263110c1e70eba781"
+      },
+      "after": {
+        "size": 19534,
+        "sha256": "a29140334d253d398663893b80207eff7ca981caf8152f9b4b20a7f41863a20a"
+      }
+    }
+  ]
+}
