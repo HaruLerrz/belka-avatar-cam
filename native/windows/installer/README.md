@@ -109,6 +109,14 @@ after a partial cleanup are tolerated only when COM registration is absent.
 The original dev.4 no-receipt baseline is accepted only through the embedded
 broker/DLL sizes and SHA-256 values; it does not require a preliminary repair.
 
+Installation additionally recognizes the exact pair shipped in the previous
+Windows QA payload when the protected registration points here and there is
+no receipt, management program, pending removal or uninstall entry. Both
+file lengths and SHA-256 values must match as a pair. This exception applies
+only to upgrade preflight. It cannot authorize removal or running a legacy
+broker. Existing ACL, path, lock, exclusive access and backup checks remain
+in force. A successful repair creates the current ownership receipt.
+
 After payload cleanup, Windows MoveFileEx with DELAY_UNTIL_REBOOT is limited to
 the fixed verified pending marker, ownership receipt, zero-length protected lock
 and manager. The manager is scheduled last. An owned ARP entry is restored if

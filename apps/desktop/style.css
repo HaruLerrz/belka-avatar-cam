@@ -10,6 +10,12 @@
 .workflow-status{padding:12px 14px;margin:0 0 16px;border-left:3px solid #6b7b85;background:#101415;font-size:14px;overflow-wrap:anywhere}
 .photo-panel .photo-row{align-items:flex-start}
 .photo-panel .photo-row>.button-row{flex-shrink:0}
+@media(min-width:761px){
+ .photo-panel .photo-row{flex-wrap:wrap}
+ .photo-panel .photo-row>div:first-child{flex:1 1 20rem}
+ .photo-panel .photo-row>.button-row{max-width:100%}
+ .preview-tools>button{flex-shrink:0}
+}
 .repair-card{padding:18px;background:#171715}
 .repair-card h2{margin-bottom:8px}
 .ai-instructions-label{margin-top:16px}

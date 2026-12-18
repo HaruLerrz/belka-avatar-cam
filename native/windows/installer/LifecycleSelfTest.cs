@@ -112,6 +112,50 @@ namespace BelkaAvatarCam.CameraSetup {
                 CameraOwnership value = CameraOwnershipPolicy.Legacy("C:\\Program Files\\BelkaAvatarCam\\native");
                 bool refused = false; try { CameraOwnershipPolicy.Observed(value.files[0], value.files[0].bytes, new string('0', 64)); } catch (SetupFailure) { refused = true; } Require(refused);
             });
+            foreach (string scenario in new[] { "prior-pair", "not-registered", "receipt", "manager", "arp",
+                "missing-broker", "missing-source", "foreign-broker", "foreign-source", "short-source",
+                "mixed-broker", "mixed-source", "insecure-file", "managed-current", "empty" }) {
+                string cause = scenario;
+                test("install-only migration: " + cause, delegate {
+                    CameraOwnership baseline = CameraOwnershipPolicy.Legacy("test-root");
+                    // Independent stand-ins ensure the two versions differ even when
+                    // a local development build happens to use the old DLL.
+                    baseline.files[0].sha256 = new string('1', 64);
+                    baseline.files[1].sha256 = new string('2', 64);
+                    Dictionary<string, CameraOwnedFile> disk = new Dictionary<string, CameraOwnedFile> {
+                        { Constants.Broker, new CameraOwnedFile { name = Constants.Broker, bytes = 339968, sha256 = "0faa451a506c90ca5c724dd24dd079bb607f3533327315b19f1ee93bcd8faf2c" } },
+                        { Constants.Source, new CameraOwnedFile { name = Constants.Source, bytes = 250368, sha256 = "722550154272e76c7646eb036754df2d050b993666abb89f6c2b8858d7f2ee36" } }
+                    };
+                    if (cause == "missing-broker") disk.Remove(Constants.Broker);
+                    if (cause == "missing-source") disk.Remove(Constants.Source);
+                    if (cause == "foreign-broker") disk[Constants.Broker].sha256 = new string('3', 64);
+                    if (cause == "foreign-source") disk[Constants.Source].sha256 = new string('4', 64);
+                    if (cause == "short-source") --disk[Constants.Source].bytes;
+                    if (cause == "mixed-broker" || cause == "managed-current") disk[Constants.Broker] = baseline.files[0];
+                    if (cause == "mixed-source" || cause == "managed-current") disk[Constants.Source] = baseline.files[1];
+                    if (cause == "empty") disk.Clear();
+                    int required = 0; bool accepted = false;
+                    try {
+                        CameraOwnershipPolicy.VerifyForInstall(baseline, cause != "not-registered" && cause != "empty",
+                            cause == "receipt" || cause == "managed-current", cause == "manager", cause == "arp",
+                            delegate(CameraOwnedFile expected, bool optional) {
+                                if (!optional) required++;
+                                if (cause == "insecure-file") throw new SetupFailure("unsafe_acl", "test");
+                                if (!disk.ContainsKey(expected.name)) {
+                                    if (optional) return;
+                                    throw new SetupFailure("owned_file_missing", "test");
+                                }
+                                CameraOwnedFile file = disk[expected.name];
+                                CameraOwnershipPolicy.Observed(expected, file.bytes, file.sha256);
+                            });
+                        accepted = true;
+                    } catch (SetupFailure) { }
+                    Require(accepted == (cause == "prior-pair" || cause == "managed-current" || cause == "empty"));
+                    if (cause == "prior-pair") Require(required == 2);
+                    if (new[] { "not-registered", "receipt", "manager", "arp", "insecure-file", "managed-current", "empty" }.Contains(cause))
+                        Require(required == 0);
+                });
+            }
             Console.WriteLine(Constants.Json.Serialize(new { status = passed ? "PASS" : "FAIL", checks = results.Count, cases = results,
                 realRegistration = false, realFileWrites = false, realProcesses = false, realRebootScheduling = false, guiShown = false }));
             return passed ? 0 : 1;

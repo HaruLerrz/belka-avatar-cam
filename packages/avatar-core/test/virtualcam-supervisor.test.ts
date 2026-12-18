@@ -97,6 +97,9 @@ common = dict(protocolVersion=1, sessionId=arg('--session'), requestId=arg('--re
 def emit(event, **fields):
     print(json.dumps(dict(common, event=event, monotonicMs=time.monotonic()*1000, **fields)), flush=True)
 MODE = '__MODE__'
+if MODE == 'extended':
+    common.update(previousClientVerified=False, receiverVerified=True, droppedBySender=123,
+                  arbitrary={'clientName': 'unexpected'}, queue=dict(pending=2, dropped=4, rejected=0, retainedBytes=48, clientName='unexpected'))
 if MODE == 'foreign':
     common['sessionId'] = 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee'
 emit('helper_started')
@@ -104,7 +107,7 @@ if MODE == 'oversize':
     print('x' * 17000, flush=True)
 else:
     emit('device_opened', width=int(arg('--width')), height=int(arg('--height')), fps=int(arg('--fps')), bufferMs=int(arg('--buffer-ms')), backend='simulated', device='simulation://fault-injection')
-if MODE == 'silent':
+if MODE in ('silent', 'extended'):
     def read_exact(size):
         result = b''
         while len(result) < size:
@@ -115,6 +118,12 @@ if MODE == 'silent':
     header = read_exact(48)
     read_exact(struct.unpack_from('<I', header, 36)[0])
     emit('first_frame', sequence=struct.unpack_from('<I', header, 24)[0], sentFrames=1, newFrames=1, repeatedFrames=0)
+    if MODE == 'extended':
+        emit('frames', sentFrames=2, newFrames=1, repeatedFrames=1, actualFps=15.0,
+             deliveredToMediaSource=7, lastSequence=1, deliveryStage='broker_published')
+        read_exact(48)
+        emit('stopped', reason='stop', sentFrames=2, newFrames=1, repeatedFrames=1)
+        sys.exit(0)
 signal.signal(signal.SIGTERM, lambda *_: None)
 while True: time.sleep(1)
 `;
@@ -191,6 +200,37 @@ test('native command mode keeps the lifecycle gate and explicit simulation evide
   assert.ok(events.every(event => event.evidence === undefined || event.evidence === 'simulated'));
   await camera.stop();
   assert.equal(camera.stats.childPid, undefined);
+});
+
+test('installed native broker extensions cannot reach diagnostics or claim end-to-end delivery', async t => {
+  const path = await helperFixture(t, 'extended');
+  const events: VirtualcamStatus[] = [];
+  const camera = new VirtualcamSupervisor({
+    executablePath: pythonPath, prefixArguments: ['-u', path], backend: 'native-mf',
+    simulate: true, onStatus: value => events.push(value), stopTimeoutMs: 1500,
+  });
+  t.after(() => camera.stop());
+  await camera.start(config);
+  assert.equal(camera.submitFrame(pixels), true);
+  await waitFor(() => camera.status.details?.event === 'frames');
+  const frames = camera.status.details!;
+  await camera.stop();
+  const receipts = events.flatMap(e => e.details?.event ? [e.details] : []);
+  assert.deepEqual(receipts.map(e => e.event), ['device_opened', 'first_frame', 'frames', 'stopped']);
+  for (const receipt of receipts) {
+    assert.equal('previousClientVerified' in receipt, false);
+    assert.equal('arbitrary' in receipt, false);
+    assert.equal(receipt.receiverVerified, false);
+    assert.equal(receipt.droppedBySender, 0);
+    assert.equal(JSON.stringify(receipt).includes('unexpected'), false);
+  }
+  assert.equal(frames.deliveredToMediaSource, 7);
+  assert.equal(frames.newFrames, 1);
+  assert.equal(frames.repeatedFrames, 1);
+  assert.equal(frames.deliveryStage, 'broker_published');
+  assert.deepEqual(frames.queue, { pending: 2, dropped: 4, rejected: 0, retainedBytes: 48 });
+  assert.equal(camera.status.details?.stoppedReceipt, true);
+  assert.equal(camera.status.details?.forcedTermination, false);
 });
 
 test('native commands reject relative executable paths and control characters before spawning', () => {

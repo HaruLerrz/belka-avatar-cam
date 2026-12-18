@@ -330,7 +330,23 @@ async function requestOptionalPhotoRepair():Promise<void>{
  catch(error){element('preparation').textContent=message(error);}finally{repairBusy=false;setButtons();}
 }
 async function continueOriginalPhoto():Promise<void>{
- const saved=bodyWorkflowSaved;if(!saved||repairBusy||preparing)return;repairBusy=true;setButtons();try{const original=avatarSourcePng(saved.document);if(!original)throw new Error('找不到原人物圖片，原資料仍保留。');const cached=await window.belka.saveCanonical(original);await window.belka.markPhotoNeedsRepair(false,cached.hash);await useMotionBundle(saved.document.motionBundle,saved.document.sourceLabel,saved.document.scene,saved.document.expressionFamilyId);if(currentDocument?.source.source_sha256!==saved.document.source.source_sha256||!sceneComplete){bodyWorkflowSaved=saved;throw new Error('原人物尚未恢復完成，資料仍保留，可再試取消。');}await window.belka.saveSceneWorkflow(null);sceneWorkflow=undefined;bodyWorkflowSaved=undefined;}catch(error){bodyWorkflowSaved=saved;element('repair-status').textContent=message(error);}finally{repairBusy=false;setButtons();}
+ const saved=bodyWorkflowSaved;
+ if(!saved||repairBusy||preparing)return;
+ repairBusy=true;setButtons();
+ try{
+  const person=saved.document,original=avatarSourcePng(person);
+  if(!original||!hasCurrentNeutralAnalysis(person))throw new Error('無法核對原人物的照片與分析資料，原檔和目前進度仍保留。');
+  const cached=await window.belka.saveCanonical(original);
+  if(cached.hash!==person.source.source_sha256)throw new Error('原人物圖片與紀錄不符，原檔和目前進度仍保留。');
+  await window.belka.markPhotoNeedsRepair(false,cached.hash);
+  // The main process still owns this person. Reopening as an import would
+  // rewrite the saved seed and warnings even when the user chose Cancel.
+  await useMotionBundle(person.motionBundle,person.sourceLabel,person.scene,person.expressionFamilyId,person);
+  if(currentDocument!==person||!sceneComplete)throw new Error('原人物尚未恢復完成，資料仍保留，可再試取消。');
+  await window.belka.saveSceneWorkflow(null);
+  sceneWorkflow=undefined;bodyWorkflowSaved=undefined;
+ }catch(error){bodyWorkflowSaved=saved;element('repair-status').textContent=message(error);}
+ finally{repairBusy=false;setButtons();}
 }
 async function prepareRepairPackage():Promise<void>{
  if(preparing||repairBusy||!hasSource)return;

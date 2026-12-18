@@ -105,6 +105,41 @@ const WINDOWS_ERRORS: Readonly<Record<string, string>> = {
 const EVENTS = new Set(['helper_started', 'device_opened', 'first_frame', 'frames', 'error', 'stopped']);
 function numeric(value: unknown): value is number { return typeof value === 'number' && Number.isFinite(value); }
 function count(value: unknown): value is number { return numeric(value) && Number.isSafeInteger(value) && value >= 0; }
+// Windows can keep an earlier broker between app upgrades. Only the stable
+// protocol fields belong in the UI. Publishing a frame cannot prove reception.
+function receiptDetails(backend: ResolvedOptions['backend'], value: Record<string, unknown>, droppedBySender: number): Record<string, unknown> {
+  if (backend !== 'native-mf') return { ...value, droppedBySender };
+  const result: Record<string, unknown> = { droppedBySender, receiverVerified: false };
+  for (const key of ['event', 'sessionId', 'requestId', 'evidence', 'backend', 'device', 'reason', 'capturedAtUs']) {
+    if (typeof value[key] === 'string') result[key] = value[key];
+  }
+  for (const key of ['protocolVersion', 'pid', 'width', 'height', 'fps', 'bufferMs', 'sequence',
+    'sentFrames', 'newFrames', 'repeatedFrames', 'lastSequence', 'consumerDelivered', 'deliveredToMediaSource']) {
+    if (count(value[key])) result[key] = value[key];
+  }
+  if (value.lastSequence === null) result.lastSequence = null;
+  for (const key of ['monotonicMs', 'elapsedMs', 'actualFps']) {
+    const number = value[key];
+    if (numeric(number) && number >= 0) result[key] = number;
+  }
+  if (value.deliveryStage === 'broker_published') result.deliveryStage = value.deliveryStage;
+  if (value.queue && typeof value.queue === 'object' && !Array.isArray(value.queue)) {
+    const queue = value.queue as Record<string, unknown>;
+    const stats: Record<string, number> = {};
+    for (const key of ['pending', 'dropped', 'rejected', 'retainedBytes']) {
+      const n = queue[key];
+      if (count(n)) stats[key] = n;
+    }
+    result.queue = stats;
+  }
+  if (value.event === 'device_opened' && value.frameServerAccess && typeof value.frameServerAccess === 'object') {
+    const access = value.frameServerAccess as Record<string, unknown>;
+    if (access.scope === 'own_runtime_objects' && typeof access.tokenQuery === 'boolean' && typeof access.processQueryLimited === 'boolean') {
+      result.frameServerAccess = { scope: access.scope, tokenQuery: access.tokenQuery, processQueryLimited: access.processQueryLimited };
+    }
+  }
+  return result;
+}
 function message(error: unknown): string { return error instanceof Error ? error.message : String(error); }
 function validateConfig(config: VirtualcamConfig): void {
   if (!Number.isInteger(config.width) || !Number.isInteger(config.height)
@@ -310,7 +345,7 @@ export class VirtualcamSupervisor {
         || typeof value.device !== 'string' || !value.device) throw new Error('device configuration mismatch');
       run.deviceReady = true;
       clearTimeout(run.startupTimer);
-      run.lastDetails = { ...value, droppedBySender: run.senderDropped };
+      run.lastDetails = receiptDetails(this.options.backend, value, run.senderDropped);
       if (!run.stopping && !run.failed) {
         this.publish(run, 'starting', this.options.simulate ? '模擬程序已就緒，正在等候第一幀。' : '虛擬鏡頭已開啟，正在等候第一幀。', run.lastDetails);
         run.firstFrameTimer = setTimeout(() => this.fail(run, 'first_frame_timeout', '鏡頭尚未送出第一幀，請重新開始。'), this.options.firstFrameTimeoutMs);
@@ -328,7 +363,7 @@ export class VirtualcamSupervisor {
     if (event === 'stopped') {
       if (run.stoppedReceipt || typeof value.reason !== 'string') throw new Error('invalid or duplicate stopped receipt');
       run.stoppedReceipt = true;
-      run.lastDetails = { ...value, droppedBySender: run.senderDropped };
+      run.lastDetails = receiptDetails(this.options.backend, value, run.senderDropped);
       return;
     }
     if (!run.deviceReady) throw new Error('frame receipt arrived before device_opened');
@@ -344,7 +379,7 @@ export class VirtualcamSupervisor {
     } else if (event === 'frames') {
       if (!numeric(value.actualFps) || value.actualFps < 0 || (value.sentFrames > 0 && !run.firstFrame)) throw new Error('invalid frame rate or missing first_frame');
     }
-    run.lastDetails = { ...value, droppedBySender: run.senderDropped };
+    run.lastDetails = receiptDetails(this.options.backend, value, run.senderDropped);
     if (run.firstFrame && !run.stopping && !run.failed) {
       this.publish(run, 'sending', this.options.simulate ? '正在模擬送幀；尚未連接虛擬鏡頭。' : '正在向本機虛擬鏡頭送幀；請在會議軟體選擇鏡頭確認接收。', run.lastDetails);
     }

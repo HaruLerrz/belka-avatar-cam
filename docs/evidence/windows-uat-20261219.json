@@ -1,0 +1,1376 @@
+{
+  "schemaVersion": 1,
+  "scope": "PR 9 Windows isolated acceptance and local repair",
+  "workOrderComment": 7840345328,
+  "basedOn": "ba7522214bd6570eace572f5d92d761ea0b906cc",
+  "mainAtCheck": "75b7410892d2be80646b589a6de62d2a97c62a7d",
+  "windows": "Windows 11 26H2 26300.10253 x64",
+  "cpu": "Intel Core i7-10875H",
+  "electron": "45.6.1",
+  "node": "24.24.0",
+  "typescript": "7.0.2",
+  "python": "3.10.11",
+  "independentConsumerRuntime": "159.0.4402.55",
+  "testMaterial": "Public neutral source geometry and synthetic motion atlases. No photographic pixels in atlases. No private people, meeting session, physical camera, or audio.",
+  "candidates": {
+    "previous": {
+      "setupSha256": "ee23298cbeb4bf23c77d6219773271cf1b6cfee469e8d3acf3f8fc5e7a734500",
+      "setupBytes": 197988546,
+      "build": {
+        "schemaVersion": 1,
+        "version": "0.1.0-dev.6",
+        "buildHash": "2c3a777098d5",
+        "sourceFingerprint": "2c3a777098d57eff121c6403e98736ee1a47dfdc44c223103089b98fc0d4dff6",
+        "sourceRevision": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+        "productionFiles": 136
+      },
+      "guiInstalledFiles": 333,
+      "compression": {
+        "status": "completed",
+        "algorithm": "XPRESS8K",
+        "logicalBytes": 438526261,
+        "allocatedBytesBefore": 438526261,
+        "allocatedBytesAfter": 248032345,
+        "attemptedFiles": 95,
+        "failedFiles": 0
+      },
+      "installationReceiptSha256": "7d3126804284a134e3f005dc93d31eb9f17bbbb35a7d273b3722579052587078"
+    },
+    "publicQA": {
+      "setupSha256": "f0e179a621eb540566a0a75a97b4a6c4a4411293a9768153d4769f5600ee77c1",
+      "setupBytes": 197962532,
+      "build": {
+        "schemaVersion": 1,
+        "version": "0.1.0-dev.6",
+        "buildHash": "ffccdea2d3a0",
+        "sourceFingerprint": "ffccdea2d3a06e40d3046a82852988304790c0b641d18ec752721ecf14302ec8",
+        "sourceRevision": "ebebbd996f4e49df584c1de8e68e9f8df090ca43",
+        "productionFiles": 136
+      },
+      "guiInstalledFiles": 333,
+      "compression": {
+        "status": "completed",
+        "algorithm": "XPRESS8K",
+        "logicalBytes": 438444701,
+        "allocatedBytesBefore": 438444701,
+        "allocatedBytesAfter": 248019331,
+        "attemptedFiles": 95,
+        "failedFiles": 0
+      },
+      "installationReceiptSha256": "fe55243898bacb6d49b7107e91351a5e206a7de569f5a2a0a1df045876610a98"
+    },
+    "repair": {
+      "status": "LOCAL_ONLY_UNSIGNED",
+      "setupSha256": "51c5a7dd84d4b5203ba9e540b13b1bba926c7e9f5e3f1c5617085eeb75cb866a",
+      "setupBytes": 197960816,
+      "file": "BelkaAvatarCam-20261219-6e8c4873846a-Setup.exe",
+      "build": {
+        "schemaVersion": 1,
+        "version": "0.1.0-dev.6",
+        "buildHash": "6e8c4873846a",
+        "sourceFingerprint": "6e8c4873846a01d6ddd04cdaedf818a1aefb545e8e64e9d3bfad438f1b3a0acd",
+        "sourceRevision": "85eae19fcd4cf05a07010394fcaef03eb66499f7",
+        "productionFiles": 136
+      },
+      "sourceTree": "2c8b14dbf3def9f0493689c5323507ad71075847",
+      "sourceParents": 0,
+      "gitFiles": 486,
+      "policyEntries": 484,
+      "policySha256": "d50a758ff64ce1675a5619487be123bd38627f6dde087ad6ba28a19d05427c00",
+      "payloadSha256": "440b85d39915226610ba860bbd0fc95630c0cf1131dc2d5dd8ab1afa1d860d78",
+      "payloadBytes": 197838326,
+      "expandedBytes": 438425085,
+      "setupReceiptSha256": "a44a570dc2a601e4b09077390666869562f1daf0cf64cf99f1942897ad184e67",
+      "payloadReceiptSha256": "89bf9c3861def79308e6d5ea6c2aaa0bb08b5d7877991e05f06e98f3b34f2182",
+      "archiveVsGit": 486,
+      "policyVerified": 484,
+      "crcAndSha": 333,
+      "unchangedFromPublic": 323,
+      "changed": [
+        {
+          "name": "SOURCE-CODE-PROVENANCE.json",
+          "newSha256": "3cdb41c2a843d4612b9aed931a1a6088532a0d5c3c1b5e0a601c1695d04c9dd1",
+          "previousSha256": "3bbfa94b826d09ffb44ccc933bb618325ceaa2d4ddb68331ecf51a84d725f7d6"
+        },
+        {
+          "name": "SOURCE-CODE.zip",
+          "newSha256": "073f6b413da63c6a3746e38ce0926342e2bb2547d910b3e61351c0e4d19c897f",
+          "previousSha256": "ff62ff6d87e87efe1ac222cfc63e3c1cc24f04f52e03bdda774ed910ce134bb6"
+        },
+        {
+          "name": "resources/BOOTSTRAP-PACKAGE-INPUTS.json",
+          "newSha256": "5b38e8b3d2d7260cf8777698fcd35d2af1c30d0519d57a7ae6cb0caf4624c4d0",
+          "previousSha256": "f3ec774d84f0e30ec60585fe277aec8df8344a941b9ae99c2312729465af2547"
+        },
+        {
+          "name": "resources/app/dist/build-info.json",
+          "newSha256": "26d4811ce6e8c899c5a687f45b87e4cd41d2bc2f314ff54694cd72c75c0e5ba5",
+          "previousSha256": "0b71f5ffe4a480b4d0ba74e00e9b9d2260115f2d8c4386f18a8cda33137cfb7b"
+        },
+        {
+          "name": "resources/app/dist/main.cjs",
+          "newSha256": "9abc82dd65b9e5d223d5c08a337ec42aa719a5a1ea48b67d74ceaa84474548df",
+          "previousSha256": "cca48c66284754e22abe209b67fee5d7c227f2823b64cd096df4d5008bbbd7af"
+        },
+        {
+          "name": "resources/app/dist/renderer/renderer.js",
+          "newSha256": "363e0e62dec2e2be18ae39b5601b1233d5ae70713a9a95b2876ce923963916d5",
+          "previousSha256": "cf38a4d467f9c3083bda6af5566ba70eec6deb0924c23010acd500625ac25eb6"
+        },
+        {
+          "name": "resources/app/dist/renderer/style.css",
+          "newSha256": "757ef3544080bb6decc8c193acbff92955c82fb72621b47c2cba7dc931187dfe",
+          "previousSha256": "336d18ce674ec48345479b4dea45f3f2536c536d0fb8f49f67df6aa0f3e66c5f"
+        },
+        {
+          "name": "resources/licenses/BUILD-SOURCE-REVISION.txt",
+          "newSha256": "3cc49bc84772cdb8b737de04fd743a3fa8a384e262ad8dda1259cfe4dfdad294",
+          "previousSha256": "c64beaacee4aacde785406ddf6eafbca8c27ae215680ac1004e2def2893fb62c"
+        },
+        {
+          "name": "resources/native-windows/BelkaAvatarCamCameraSetup.exe",
+          "newSha256": "12fcf51e346ae5e33301e2be27267f17a57d871b25f83c9ad26faf56341b76b8",
+          "previousSha256": "a35291e3351aac7342b5675c8ac5cbd6f40cdafc0de85ba75051ac0bdfba2be8"
+        },
+        {
+          "name": "resources/native-windows/camera-installer-manifest.json",
+          "newSha256": "3819961e2ed3375b343835ebdabcde7c053d9f72dc9f2b807d40dccd0ba89c3a",
+          "previousSha256": "0debe31f08f70222ad06c0d5336ab0e9579cfa3e87dc8ceb55fea64b1b972592"
+        }
+      ],
+      "sourceChangesFromPriorClean": [
+        {
+          "path": "DESIGN.md",
+          "priorSha256": "2998e0025afddb175ad2a7f92cb972cad0cc1e192203208a0a307f6859e37ed0",
+          "resultSha256": "87bab465ef5822948eb487ea35a829d7d42e2bd6298f84ef9d20dd8eb755039b"
+        },
+        {
+          "path": "apps/desktop/main.ts",
+          "priorSha256": "33306f314188a49f098638645e60db8c550d92e0d14d20d13b036a64960c3406",
+          "resultSha256": "723651dda6a20f2e3c98bb3b972457240c8ae684d3cda19bea0b55e1740c36f1"
+        },
+        {
+          "path": "apps/desktop/renderer.ts",
+          "priorSha256": "788caca1d4f63224e9c3a24daa435e942eab85938817b9d28cb11aec70723608",
+          "resultSha256": "0990a6e83f0d17732a634c0eb5c3852cb5cc44a27b17aadeadbe6a7ad60b8928"
+        },
+        {
+          "path": "apps/desktop/style.css",
+          "priorSha256": "336d18ce674ec48345479b4dea45f3f2536c536d0fb8f49f67df6aa0f3e66c5f",
+          "resultSha256": "757ef3544080bb6decc8c193acbff92955c82fb72621b47c2cba7dc931187dfe"
+        },
+        {
+          "path": "apps/desktop/virtualcam-supervisor.ts",
+          "priorSha256": "bc163a9ed725c7caa8a830f40083182d49f889388b3359fe5a587577e151553a",
+          "resultSha256": "7b16eefbfde3aa8d402f11714e526ed3e55d82bcf67872fc96764cf50bf82a55"
+        },
+        {
+          "path": "native/windows/installer/Lifecycle.cs",
+          "priorSha256": "c679698b9f4e6edd7a73468e9586ca96231e935d04c544b048f6709e8105dad7",
+          "resultSha256": "7fe37bec9b065433a90c6ef98e985fdf0a5bbaf33acae095a939a63b8d164caa"
+        },
+        {
+          "path": "native/windows/installer/LifecycleSelfTest.cs",
+          "priorSha256": "f193fab510edcbfd7c901c71bf68eb8ce020b26b3bf96697e8b6869f6af667d6",
+          "resultSha256": "08e88a07091ca2aa0383dc6794f2781bb52294287480d03b369f72f05367c9bf"
+        },
+        {
+          "path": "native/windows/installer/README.md",
+          "priorSha256": "ad8206e6e80b14fe00fdc70ef6154ff4d91a27fa784d69130043a269b2e96849",
+          "resultSha256": "a902d7185f657024b1d2121a5b5fef839925671fb405074254e7c5f11fae5cf2"
+        },
+        {
+          "path": "packages/avatar-core/test/startup-renderer.test.ts",
+          "priorSha256": "298ca1e8fee418bb28a658a157a47ce86dc901a250a98ec71fd2501a0a44f9ba",
+          "resultSha256": "cc5bb947a8deeb90c998e0bab267ddb3aa611a3bdd22a37faaf9525fa4bc7ebc"
+        },
+        {
+          "path": "packages/avatar-core/test/virtualcam-supervisor.test.ts",
+          "priorSha256": "8bf0c71f0e0737f3dda8363c67c2f84ec80648e62686b11effce7c334d0de576",
+          "resultSha256": "7c0fe3ea2c3dd6a4e6c3fff23933748484fb1fe6c98f2739f5c0c0c18b8444fd"
+        }
+      ],
+      "recoveryCompression": {
+        "status": "unsupported",
+        "algorithm": "XPRESS8K",
+        "logicalBytes": 438425085,
+        "allocatedBytesBefore": 438425085,
+        "allocatedBytesAfter": 438425085,
+        "attemptedFiles": 1,
+        "failedFiles": 1
+      },
+      "native": {
+        "BelkaAvatarCamBroker.exe": "2f7aaf0c912b966699ad07646eecabccd2f505a6a23c1191cba91d62e6a63cd1",
+        "BelkaAvatarCamSource.dll": "fcc6987420f7e14813d1aab6a7fb6a26e8058deb8e957594fc25c1d5daf60266",
+        "BelkaAvatarCamCameraSetup.exe": "12fcf51e346ae5e33301e2be27267f17a57d871b25f83c9ad26faf56341b76b8",
+        "camera-installer-manifest.json": "3819961e2ed3375b343835ebdabcde7c053d9f72dc9f2b807d40dccd0ba89c3a"
+      }
+    }
+  },
+  "systemNative": {
+    "beforeEqualsAfter": true,
+    "registeredExpectedSource": true,
+    "ownershipReceipt": false,
+    "manager": false,
+    "uninstallEntry": false,
+    "pendingRemoval": false,
+    "priorBrokerSha256": "0faa451a506c90ca5c724dd24dd079bb607f3533327315b19f1ee93bcd8faf2c",
+    "priorSourceSha256": "722550154272e76c7646eb036754df2d050b993666abb89f6c2b8858d7f2ee36",
+    "requiredNewPair": "NOT_REGISTERED",
+    "actualSystemRegistrationTest": "BLOCKED",
+    "initialEvidenceSha256": "bd20e34bcbd27793e91c27d89e952fae752ded1772426ea8a49efa7b8c71d56f",
+    "finalEvidenceSha256": "a4ae4ca3ae9b75cfb6b650bfd0adfcab9bd9b7b6ca49343659ef17e956ce3118"
+  },
+  "brokerWindows": [
+    {
+      "label": "4-fixed",
+      "fps": 4,
+      "bufferMs": 200,
+      "seconds": 20.167555,
+      "method": "accessibility",
+      "unchangedOwnerWithinWindow": true,
+      "start": {
+        "sent": 20,
+        "fresh": 20,
+        "repeated": 0,
+        "lastSeq": 20,
+        "mf": 0,
+        "dropped": 1,
+        "pending": 1,
+        "sender": 0
+      },
+      "end": {
+        "sent": 100,
+        "fresh": 100,
+        "repeated": 0,
+        "lastSeq": 100,
+        "mf": 223,
+        "dropped": 1,
+        "pending": 1,
+        "sender": 0
+      },
+      "delta": {
+        "sent": 80,
+        "fresh": 80,
+        "repeated": 0,
+        "lastSeq": 80,
+        "mf": 223,
+        "dropped": 0,
+        "sender": 0
+      },
+      "perSecond": {
+        "sent": 3.9668,
+        "fresh": 3.9668,
+        "repeated": 0.0
+      },
+      "fractionOfSelectedFps": 0.99169
+    },
+    {
+      "label": "6-fixed",
+      "fps": 6,
+      "bufferMs": 200,
+      "seconds": 26.156267,
+      "method": "transcribed",
+      "unchangedOwnerWithinWindow": true,
+      "start": {
+        "sent": 23,
+        "fresh": 22,
+        "repeated": 1,
+        "lastSeq": 23,
+        "mf": 0,
+        "dropped": 2,
+        "pending": 2,
+        "sender": 0
+      },
+      "end": {
+        "sent": 180,
+        "fresh": 179,
+        "repeated": 1,
+        "lastSeq": 180,
+        "mf": 263,
+        "dropped": 2,
+        "pending": 2,
+        "sender": 0
+      },
+      "delta": {
+        "sent": 157,
+        "fresh": 157,
+        "repeated": 0,
+        "lastSeq": 157,
+        "mf": 263,
+        "dropped": 0,
+        "sender": 0
+      },
+      "perSecond": {
+        "sent": 6.0024,
+        "fresh": 6.0024,
+        "repeated": 0.0
+      },
+      "fractionOfSelectedFps": 1.0004
+    },
+    {
+      "label": "8-unbuffered",
+      "fps": 8,
+      "bufferMs": 0,
+      "seconds": 25.159345,
+      "method": "transcribed",
+      "unchangedOwnerWithinWindow": true,
+      "start": {
+        "sent": 177,
+        "fresh": 172,
+        "repeated": 5,
+        "lastSeq": 179,
+        "mf": 0,
+        "dropped": 4,
+        "pending": 0,
+        "sender": null
+      },
+      "end": {
+        "sent": 378,
+        "fresh": 326,
+        "repeated": 52,
+        "lastSeq": 338,
+        "mf": 278,
+        "dropped": 9,
+        "pending": 1,
+        "sender": null
+      },
+      "delta": {
+        "sent": 201,
+        "fresh": 154,
+        "repeated": 47,
+        "lastSeq": 159,
+        "mf": 278,
+        "dropped": 5,
+        "sender": null
+      },
+      "perSecond": {
+        "sent": 7.9891,
+        "fresh": 6.121,
+        "repeated": 1.8681
+      },
+      "fractionOfSelectedFps": 0.76512
+    },
+    {
+      "label": "8-fixed",
+      "fps": 8,
+      "bufferMs": 200,
+      "seconds": 36.234675,
+      "method": "transcribed",
+      "unchangedOwnerWithinWindow": true,
+      "start": {
+        "sent": 55,
+        "fresh": 45,
+        "repeated": 10,
+        "lastSeq": 47,
+        "mf": 0,
+        "dropped": 1,
+        "pending": 2,
+        "sender": 2
+      },
+      "end": {
+        "sent": 345,
+        "fresh": 300,
+        "repeated": 45,
+        "lastSeq": 308,
+        "mf": 263,
+        "dropped": 7,
+        "pending": 2,
+        "sender": 2
+      },
+      "delta": {
+        "sent": 290,
+        "fresh": 255,
+        "repeated": 35,
+        "lastSeq": 261,
+        "mf": 263,
+        "dropped": 6,
+        "sender": 0
+      },
+      "perSecond": {
+        "sent": 8.0034,
+        "fresh": 7.0375,
+        "repeated": 0.9659
+      },
+      "fractionOfSelectedFps": 0.87968
+    },
+    {
+      "label": "6-spanning-minimize",
+      "fps": 6,
+      "bufferMs": 200,
+      "seconds": 468.378705,
+      "method": "transcribed",
+      "unchangedOwnerWithinWindow": true,
+      "start": {
+        "sent": 234,
+        "fresh": 233,
+        "repeated": 1,
+        "lastSeq": null,
+        "mf": null,
+        "dropped": null,
+        "pending": null,
+        "sender": null
+      },
+      "end": {
+        "sent": 3044,
+        "fresh": 3021,
+        "repeated": 23,
+        "lastSeq": 3034,
+        "mf": 527,
+        "dropped": 14,
+        "pending": 2,
+        "sender": 0
+      },
+      "delta": {
+        "sent": 2810,
+        "fresh": 2788,
+        "repeated": 22,
+        "lastSeq": null,
+        "mf": null,
+        "dropped": null,
+        "sender": null
+      },
+      "perSecond": {
+        "sent": 5.9994,
+        "fresh": 5.9524,
+        "repeated": 0.047
+      },
+      "fractionOfSelectedFps": 0.99207
+    },
+    {
+      "label": "4-defocus",
+      "fps": 4,
+      "bufferMs": 200,
+      "seconds": 17.109851,
+      "method": "accessibility",
+      "unchangedOwnerWithinWindow": true,
+      "start": {
+        "sent": 587,
+        "fresh": 587,
+        "repeated": 0,
+        "lastSeq": 588,
+        "mf": 0,
+        "dropped": 1,
+        "pending": 2,
+        "sender": 1
+      },
+      "end": {
+        "sent": 656,
+        "fresh": 656,
+        "repeated": 0,
+        "lastSeq": 657,
+        "mf": 0,
+        "dropped": 1,
+        "pending": 1,
+        "sender": 1
+      },
+      "delta": {
+        "sent": 69,
+        "fresh": 69,
+        "repeated": 0,
+        "lastSeq": 69,
+        "mf": 0,
+        "dropped": 0,
+        "sender": 0
+      },
+      "perSecond": {
+        "sent": 4.0328,
+        "fresh": 4.0328,
+        "repeated": 0.0
+      },
+      "fractionOfSelectedFps": 1.00819
+    },
+    {
+      "label": "4-covered",
+      "fps": 4,
+      "bufferMs": 200,
+      "seconds": 8.050858,
+      "method": "accessibility",
+      "unchangedOwnerWithinWindow": true,
+      "start": {
+        "sent": 941,
+        "fresh": 941,
+        "repeated": 0,
+        "lastSeq": 942,
+        "mf": 0,
+        "dropped": 1,
+        "pending": 2,
+        "sender": 1
+      },
+      "end": {
+        "sent": 974,
+        "fresh": 974,
+        "repeated": 0,
+        "lastSeq": 975,
+        "mf": 0,
+        "dropped": 1,
+        "pending": 1,
+        "sender": 1
+      },
+      "delta": {
+        "sent": 33,
+        "fresh": 33,
+        "repeated": 0,
+        "lastSeq": 33,
+        "mf": 0,
+        "dropped": 0,
+        "sender": 0
+      },
+      "perSecond": {
+        "sent": 4.0989,
+        "fresh": 4.0989,
+        "repeated": 0.0
+      },
+      "fractionOfSelectedFps": 1.02474
+    }
+  ],
+  "receiver": {
+    "level": "Windows real OS, previous protected broker and source, public QA desktop",
+    "device": "Belka Avatar Cam",
+    "geometry": [
+      1280,
+      720
+    ],
+    "audioTracks": 0,
+    "videoTracks": 1,
+    "exactDeviceOnly": true,
+    "successful": [
+      {
+        "label": "8-unbuffered",
+        "callbackCount": 260,
+        "elapsedMs": 12020.3,
+        "differentSampleHashes": 72,
+        "adjacentSignatureChanges": 71,
+        "observedChangesPerSec": 5.907,
+        "maxCallbackGapMs": 116.6,
+        "mediaDeltaAtLongestGapMs": 48.34,
+        "presentedDeltaAtLongestGap": 1,
+        "callbackGapsOver250ms": 0,
+        "maxIntervalBetweenSignatureChangesMs": 383.2,
+        "minMeanRgb": 130.57,
+        "tracksStopped": true,
+        "wrapperSha256": "bcd9a470a9b4e31f5ae2ec1ce35583b8371ee65e271da6ae260efb438e9d02b0",
+        "receiptSha256": "a8313cd632d383d250eec8db94c44d571d928523fc5d202c4d45042d92dd257a"
+      },
+      {
+        "label": "8-fixed",
+        "callbackCount": 258,
+        "elapsedMs": 12003.9,
+        "differentSampleHashes": 84,
+        "adjacentSignatureChanges": 83,
+        "observedChangesPerSec": 6.914,
+        "maxCallbackGapMs": 66.8,
+        "mediaDeltaAtLongestGapMs": 48.96,
+        "presentedDeltaAtLongestGap": 1,
+        "callbackGapsOver250ms": 0,
+        "maxIntervalBetweenSignatureChangesMs": 383.3,
+        "minMeanRgb": 130.57,
+        "tracksStopped": true,
+        "wrapperSha256": "696517be4c7cd21d78e696c641e4b417f125638ce8f05b8c153956d07d5c2da0",
+        "receiptSha256": "eeccd8b0d549a9575c4f9b9533ba85d187837303c64cff4178515577698f8289"
+      },
+      {
+        "label": "6-fixed",
+        "callbackCount": 259,
+        "elapsedMs": 12020.6,
+        "differentSampleHashes": 68,
+        "adjacentSignatureChanges": 67,
+        "observedChangesPerSec": 5.574,
+        "maxCallbackGapMs": 66.8,
+        "mediaDeltaAtLongestGapMs": 44.21,
+        "presentedDeltaAtLongestGap": 1,
+        "callbackGapsOver250ms": 0,
+        "maxIntervalBetweenSignatureChangesMs": 366.7,
+        "minMeanRgb": 130.58,
+        "tracksStopped": true,
+        "wrapperSha256": "db0dd02cc4f05e20b15afabff7bb6aae7306eba2989099d13e611eb4730096ee",
+        "receiptSha256": "7c300a55918e375102030395e02bf3dc43c566550c59fc2d8133f917e5f1406b"
+      },
+      {
+        "label": "6-minimized",
+        "callbackCount": 259,
+        "elapsedMs": 12003.9,
+        "differentSampleHashes": 69,
+        "adjacentSignatureChanges": 68,
+        "observedChangesPerSec": 5.665,
+        "maxCallbackGapMs": 66.8,
+        "mediaDeltaAtLongestGapMs": 43.06,
+        "presentedDeltaAtLongestGap": 1,
+        "callbackGapsOver250ms": 0,
+        "maxIntervalBetweenSignatureChangesMs": 399.9,
+        "minMeanRgb": 130.58,
+        "tracksStopped": true,
+        "wrapperSha256": "6093a1fe404cc27e906afe534dec43a318e321b4cce7c88af9e0a0b06e502902",
+        "receiptSha256": "f2501c41f74903c9c4b4356e108a2dc5ed180b01b6969b0d3024ffc72330bf7e"
+      },
+      {
+        "label": "4-fixed",
+        "callbackCount": 213,
+        "elapsedMs": 12000.6,
+        "differentSampleHashes": 45,
+        "adjacentSignatureChanges": 44,
+        "observedChangesPerSec": 3.666,
+        "maxCallbackGapMs": 650.0,
+        "mediaDeltaAtLongestGapMs": 604.4,
+        "presentedDeltaAtLongestGap": 1,
+        "callbackGapsOver250ms": 3,
+        "maxIntervalBetweenSignatureChangesMs": 766.7,
+        "minMeanRgb": 130.58,
+        "tracksStopped": true,
+        "wrapperSha256": "cc9c5ef46bf26b39c7a422083801a5dbcbaa693dad17d688567fffa5f3825919",
+        "receiptSha256": "083f3256fd20e505d2117ee5add18ea31fee436f949caa181413771098d0c741"
+      }
+    ],
+    "failedBeforeMedia": [
+      {
+        "wrapperSha256": "82ec1fa911a376124ec3e714808e343b525ddf00b9cdcc0e58c1456446408fd8",
+        "receiptSha256": "a37f6565c1dc20ee7414746e2f7db484a36082851c688b5e04438b44ae1feb33",
+        "exitConfirmed": true,
+        "fps": 4,
+        "failure": "Browser launch timeout before media",
+        "mediaResult": null
+      },
+      {
+        "wrapperSha256": "5140b27d5b9d37b53d38c9cfc2d208e563a814821fb9f8208fe2bdbff75a6cc6",
+        "receiptSha256": "8c8e9932ca74d8e0cb382974d85ffa1b1d6f92061a90c59760e401266706d993",
+        "exitConfirmed": true,
+        "fps": 4,
+        "failure": "Browser launch timeout before media",
+        "mediaResult": null
+      }
+    ],
+    "videoReceipt": {
+      "sha256": "61919d0b15c7675f83018534d9a7f7e3914e22044cd9e74de8c2d6cf27b00686",
+      "bytes": 105508,
+      "geometry": [
+        1280,
+        720
+      ],
+      "source": "public neutral geometry + synthetic atlas",
+      "level": "independent receiver video-only, prior installed native pair, public QA desktop",
+      "streams": 1,
+      "audioTracks": 0,
+      "codec": "vp8",
+      "frames": 75,
+      "timeSpanSeconds": 3.431,
+      "largestPresentationGapMs": 54.0,
+      "decodedLumaRange": [
+        126.38,
+        126.68
+      ],
+      "lowestFrameLumaStd": 22.39,
+      "nonUniformFrames": 75,
+      "changedPixelThreshold": 12,
+      "pairsWithAtLeast100ChangedPixels": 19,
+      "adjacentPairs": 74,
+      "limits": "VP8 and the capture cadence change pixel values. This does not count unique animation frames, verify expressions or measure end-to-end latency."
+    }
+  },
+  "counterLimits": "Intervals measured using the helper monotonic clock. Receiver callbacks and sparse hashes use their own clocks. Sequence delta describes last selected producer ID. None establishes animation update rate, expression accuracy, or end-to-end latency.",
+  "shortcuts": {
+    "mainOrControllerReads": 16,
+    "transientMismatch": 1,
+    "otherWindowAttempts": 14,
+    "otherWindowReadable": 10,
+    "otherWindowObservations": [
+      {
+        "key": 5,
+        "speaking": true,
+        "sending": true
+      },
+      {
+        "key": 1,
+        "speaking": false,
+        "sending": true
+      },
+      {
+        "key": 5,
+        "speaking": true,
+        "sending": true
+      },
+      {
+        "key": 1,
+        "speaking": false,
+        "sending": true
+      },
+      {
+        "key": 5,
+        "speaking": true,
+        "sending": true
+      },
+      {
+        "key": 2,
+        "speaking": false,
+        "sending": true
+      },
+      {
+        "key": 5,
+        "speaking": true,
+        "sending": true
+      },
+      {
+        "key": 3,
+        "speaking": false,
+        "sending": true
+      },
+      {
+        "key": 5,
+        "speaking": true,
+        "sending": true
+      },
+      {
+        "key": 4,
+        "speaking": false,
+        "sending": true
+      }
+    ],
+    "duplicateRejected": true,
+    "reenabled": true,
+    "exitRegistration": "UNKNOWN: access denied in both states"
+  },
+  "installCases": [
+    {
+      "name": "migration-cancel",
+      "result": "PASS",
+      "inputSha256": "f0e179a621eb540566a0a75a97b4a6c4a4411293a9768153d4769f5600ee77c1",
+      "filesPreserved": 18,
+      "verifiedPayloadEntries": null,
+      "elapsedSec": 16.47,
+      "sameReceipt": true,
+      "traceSha256": "cfa780c3be7acac3e4542e89b49d5cd965b4e2e1a1dfa7c6bb8fd2cf4c79148f"
+    },
+    {
+      "name": "migration-rollback",
+      "result": "PASS",
+      "inputSha256": "f0e179a621eb540566a0a75a97b4a6c4a4411293a9768153d4769f5600ee77c1",
+      "filesPreserved": 18,
+      "verifiedPayloadEntries": null,
+      "elapsedSec": 42.27,
+      "sameReceipt": true,
+      "traceSha256": "1a50ddc36a297589f642741b5c2400e9b6d1babedffaecd11fe38ebac2cc3f27"
+    },
+    {
+      "name": "migration-upgrade",
+      "result": "PASS",
+      "inputSha256": "f0e179a621eb540566a0a75a97b4a6c4a4411293a9768153d4769f5600ee77c1",
+      "filesPreserved": 18,
+      "verifiedPayloadEntries": null,
+      "elapsedSec": 42.63,
+      "sameReceipt": false,
+      "traceSha256": "c8d181cef3d3bd43fb0276f2c4a998d98b9b455eee1911496df4904321d2d9ac"
+    },
+    {
+      "name": "migration-reinstall",
+      "result": "PASS",
+      "inputSha256": "f0e179a621eb540566a0a75a97b4a6c4a4411293a9768153d4769f5600ee77c1",
+      "filesPreserved": 18,
+      "verifiedPayloadEntries": null,
+      "elapsedSec": 35.51,
+      "sameReceipt": true,
+      "traceSha256": "2f130b678452c7549ae2fa68000d99b55a5ab89abe8476ffed2f04f836622324"
+    },
+    {
+      "name": "migration-refuse-remove",
+      "result": "PASS",
+      "inputSha256": "f0e179a621eb540566a0a75a97b4a6c4a4411293a9768153d4769f5600ee77c1",
+      "filesPreserved": 18,
+      "verifiedPayloadEntries": null,
+      "elapsedSec": 8.19,
+      "sameReceipt": true,
+      "traceSha256": "c13c20a9c87378c4d84bed0b72656152ce96c81dd932f234982a7ca9b60a9de2"
+    },
+    {
+      "name": "trial-upgrade",
+      "result": "PASS",
+      "inputSha256": "51c5a7dd84d4b5203ba9e540b13b1bba926c7e9f5e3f1c5617085eeb75cb866a",
+      "filesPreserved": 18,
+      "verifiedPayloadEntries": null,
+      "elapsedSec": 25.83,
+      "sameReceipt": false,
+      "traceSha256": "fe8e8f3beec79374bdedfafe22beee81798dfeb7c5a9c2ae40bfdac1591c278d"
+    },
+    {
+      "name": "trial-reinstall",
+      "result": "PASS",
+      "inputSha256": "51c5a7dd84d4b5203ba9e540b13b1bba926c7e9f5e3f1c5617085eeb75cb866a",
+      "filesPreserved": 18,
+      "verifiedPayloadEntries": null,
+      "elapsedSec": 31.56,
+      "sameReceipt": true,
+      "traceSha256": "0f18ca8bff467b19aa6fbb2477a62b7dc5c1efe5fd2c3d9af237458d5b5c8e92"
+    },
+    {
+      "name": "trial-refuse-remove",
+      "result": "PASS",
+      "inputSha256": "51c5a7dd84d4b5203ba9e540b13b1bba926c7e9f5e3f1c5617085eeb75cb866a",
+      "filesPreserved": 18,
+      "verifiedPayloadEntries": null,
+      "elapsedSec": 8.6,
+      "sameReceipt": true,
+      "traceSha256": "68419ea2e518b5e873d1fa20c9f3ecf2f43a62b5d947533549993b93f1236b30"
+    },
+    {
+      "name": "trial-remove",
+      "result": "PASS",
+      "inputSha256": "51c5a7dd84d4b5203ba9e540b13b1bba926c7e9f5e3f1c5617085eeb75cb866a",
+      "filesPreserved": 18,
+      "verifiedPayloadEntries": null,
+      "elapsedSec": 5.09,
+      "sameReceipt": null,
+      "traceSha256": "0be0d3f0b4560d9ed04432f137c0791ce93637137baaf13df21d39c2cfeb66d1"
+    },
+    {
+      "name": "trial-recover",
+      "result": "PASS",
+      "inputSha256": "51c5a7dd84d4b5203ba9e540b13b1bba926c7e9f5e3f1c5617085eeb75cb866a",
+      "filesPreserved": null,
+      "verifiedPayloadEntries": 333,
+      "elapsedSec": 18.51,
+      "sameReceipt": null,
+      "traceSha256": "99e72742c6a4c4e8cfbfee3516bc63e50961ade418dfae816c36c3c9a1e7fd1b"
+    },
+    {
+      "name": "recovered-files",
+      "result": "PASS",
+      "inputSha256": "51c5a7dd84d4b5203ba9e540b13b1bba926c7e9f5e3f1c5617085eeb75cb866a",
+      "filesPreserved": 18,
+      "verifiedPayloadEntries": 333,
+      "elapsedSec": null,
+      "sameReceipt": null,
+      "traceSha256": "590ad4be2f04d6997e8f66a7a31cf7f345cee24aec22c0d324ef281b9ac2e6db"
+    }
+  ],
+  "priorCancel": {
+    "beforeRepairFixtureFiles": 18,
+    "matching": 17,
+    "different": [
+      "motion seed",
+      "warnings"
+    ],
+    "documentsRemainedReadable": true
+  },
+  "software": {
+    "targeted": [
+      {
+        "label": "red-win",
+        "tests": 1,
+        "passed": 0,
+        "failed": 1,
+        "logSha256": "0368c54db31c64c1717f034c0939436f4597e071d8b757cead43b1671cc5ce6d"
+      },
+      {
+        "label": "red-scene",
+        "tests": 12,
+        "passed": 10,
+        "failed": 2,
+        "logSha256": "3ab2a42fda980917329c0f12eb6d29ff7d597e986196ed5fa26da2e38d0d01b3"
+      },
+      {
+        "label": "diagnosed",
+        "tests": 29,
+        "passed": 29,
+        "failed": 0,
+        "logSha256": "2aa38060e11946f5939abbcfdc9152e7baa92233076ece9049b495c364e5867e"
+      },
+      {
+        "label": "scene-fixed",
+        "tests": 69,
+        "passed": 68,
+        "failed": 1,
+        "logSha256": "530e42ba642a2fcdd9d173363c9ebb20f2aef121b7aadeb8efcdcb62325168dc"
+      }
+    ],
+    "storageLinkCheck": {
+      "result": "BLOCKED",
+      "reason": "OS refused junction fixture creation (EPERM)",
+      "historicalPassOnly": {
+        "serialCase": 600,
+        "earlierLogSha256": "a8d1388d7da050fd514a37789f73573476f4b0e75aa633cd07b28adc9bf27923",
+        "twoFilesWithSameBytes": {
+          "apps/desktop/source-scene-storage.ts": "f4fd18e538ab1eaf9e664cd2f4411bd1b200a0c5c85cd2430ff27bdeca7ac766",
+          "packages/avatar-core/test/source-scene-storage.test.ts": "de4180efea946435fec22f7a9a4ec95de59cf5366008c95809133fde87cf0ec7"
+        }
+      }
+    },
+    "nativeLifecycle": {
+      "mockOnly": true,
+      "count": 40,
+      "addedInstallOnlyCases": 15,
+      "mockResultSha256": "9a32bc664594f598b5bea26fd490cd4f46426d121a84b1c5454330f3d27e848e"
+    },
+    "photoImport": {
+      "level": "real import parser with SHA-bound Pillow decode metadata, no UI",
+      "moduleSha256": "69623b0be693f8ab81c776b078f8454b26560fc71043416a9dc6a4ec9a0b75a6",
+      "zipSha256": "ab04b4580a57403096249e51687468bf1e59435b506672707515e090290df96f",
+      "tests": [
+        {
+          "key": "single",
+          "refused": true
+        },
+        {
+          "key": "sceneOnly",
+          "refused": true
+        },
+        {
+          "key": "twoOpaque",
+          "refused": true
+        },
+        {
+          "key": "twoLoose",
+          "byteExact": true
+        },
+        {
+          "key": "reversed",
+          "byteExact": true
+        },
+        {
+          "key": "zip",
+          "byteExact": true
+        }
+      ]
+    },
+    "bitmapParity": {
+      "before": "33306f314188a49f098638645e60db8c550d92e0d14d20d13b036a64960c3406",
+      "after": "723651dda6a20f2e3c98bb3b972457240c8ae684d3cda19bea0b55e1740c36f1",
+      "level": "production callback with synthetic NativeImage adapter",
+      "results": [
+        {
+          "name": "full720",
+          "dimensions": {
+            "width": 1280,
+            "height": 720
+          },
+          "before": {
+            "crops": 1,
+            "reads": 5,
+            "physical": 0,
+            "hashes": [
+              "bb8cd7ebb93ef1f6fb2d7ce29a775527fdc1042677338ad3da4830ab17db9d1e",
+              "763b658c2c50891a119bf7521c71a4df3f9b6dad805873ec4a2404cc796d34de"
+            ]
+          },
+          "after": {
+            "crops": 0,
+            "reads": 4,
+            "physical": 0,
+            "hashes": [
+              "bb8cd7ebb93ef1f6fb2d7ce29a775527fdc1042677338ad3da4830ab17db9d1e",
+              "763b658c2c50891a119bf7521c71a4df3f9b6dad805873ec4a2404cc796d34de"
+            ]
+          }
+        },
+        {
+          "name": "full1080",
+          "dimensions": {
+            "width": 1920,
+            "height": 1080
+          },
+          "before": {
+            "crops": 1,
+            "reads": 5,
+            "physical": 0,
+            "hashes": [
+              "62bd4f82e403a235786eec498187debbf5aed870c7926d0e51ccf8911a866c8b",
+              "823ab660ac67e5b73eeb59be13757e33bcf1132dce6a78ca77c35a01ac1e1e49"
+            ]
+          },
+          "after": {
+            "crops": 0,
+            "reads": 4,
+            "physical": 0,
+            "hashes": [
+              "62bd4f82e403a235786eec498187debbf5aed870c7926d0e51ccf8911a866c8b",
+              "823ab660ac67e5b73eeb59be13757e33bcf1132dce6a78ca77c35a01ac1e1e49"
+            ]
+          }
+        },
+        {
+          "name": "padded",
+          "dimensions": {
+            "width": 1280,
+            "height": 720
+          },
+          "before": {
+            "crops": 1,
+            "reads": 5,
+            "physical": 0,
+            "hashes": [
+              "1fc92638893270ac641f2a7c004507ee63f2edffcaf74aa1bdb4247ef3f1d1f8",
+              "9d4feb06910798849adbdced540c0a2eaf230bc2d6673590663e2a53d12ef95d"
+            ]
+          },
+          "after": {
+            "crops": 1,
+            "reads": 5,
+            "physical": 0,
+            "hashes": [
+              "1fc92638893270ac641f2a7c004507ee63f2edffcaf74aa1bdb4247ef3f1d1f8",
+              "9d4feb06910798849adbdced540c0a2eaf230bc2d6673590663e2a53d12ef95d"
+            ]
+          }
+        },
+        {
+          "name": "hiDPI",
+          "dimensions": {
+            "width": 640,
+            "height": 360
+          },
+          "before": {
+            "crops": 1,
+            "reads": 5,
+            "physical": 1,
+            "hashes": [
+              "77a5afde6140942d77fe9612f599a13df299882e4bbd6a30758b723cb19c7445",
+              "aa9c5584806ad112ff63b5ff5e5d3da36556943bbc3a9558840b64de58f27e8c"
+            ]
+          },
+          "after": {
+            "crops": 1,
+            "reads": 5,
+            "physical": 1,
+            "hashes": [
+              "77a5afde6140942d77fe9612f599a13df299882e4bbd6a30758b723cb19c7445",
+              "aa9c5584806ad112ff63b5ff5e5d3da36556943bbc3a9558840b64de58f27e8c"
+            ]
+          }
+        },
+        {
+          "name": "logicalHiDPI",
+          "dimensions": {
+            "width": 640,
+            "height": 360
+          },
+          "before": {
+            "crops": 1,
+            "reads": 5,
+            "physical": 0,
+            "hashes": [
+              "2d4fd0361411e31b7470b5a0ff5ad209f74a2fb38db3502de6cd9d4da0efd117",
+              "1f16f3e94aae4708ddf6af92386b5356d062a5f78bbd10b858bbc824cf3e86c8"
+            ]
+          },
+          "after": {
+            "crops": 0,
+            "reads": 4,
+            "physical": 0,
+            "hashes": [
+              "2d4fd0361411e31b7470b5a0ff5ad209f74a2fb38db3502de6cd9d4da0efd117",
+              "1f16f3e94aae4708ddf6af92386b5356d062a5f78bbd10b858bbc824cf3e86c8"
+            ]
+          }
+        }
+      ]
+    },
+    "queueUnit": {
+      "status": "PASS",
+      "level": "deterministic queue unit only, no OS device, no helper session or camera registration",
+      "nominalSeconds": 40,
+      "cases": [
+        "stable 12ms offset",
+        "deterministic jitter 0..67ms plus 12ms offset",
+        "omit one input every 8 periods"
+      ],
+      "rows": [
+        {
+          "fps": 4,
+          "bufferMs": 0,
+          "inputCase": 0,
+          "submitted": 160,
+          "fresh": 160,
+          "repeated": 0,
+          "dropped": 0
+        },
+        {
+          "fps": 4,
+          "bufferMs": 0,
+          "inputCase": 1,
+          "submitted": 160,
+          "fresh": 160,
+          "repeated": 0,
+          "dropped": 0
+        },
+        {
+          "fps": 4,
+          "bufferMs": 0,
+          "inputCase": 2,
+          "submitted": 140,
+          "fresh": 140,
+          "repeated": 20,
+          "dropped": 0
+        },
+        {
+          "fps": 4,
+          "bufferMs": 200,
+          "inputCase": 0,
+          "submitted": 160,
+          "fresh": 160,
+          "repeated": 0,
+          "dropped": 0
+        },
+        {
+          "fps": 4,
+          "bufferMs": 200,
+          "inputCase": 1,
+          "submitted": 160,
+          "fresh": 120,
+          "repeated": 40,
+          "dropped": 40
+        },
+        {
+          "fps": 4,
+          "bufferMs": 200,
+          "inputCase": 2,
+          "submitted": 140,
+          "fresh": 140,
+          "repeated": 20,
+          "dropped": 0
+        },
+        {
+          "fps": 6,
+          "bufferMs": 0,
+          "inputCase": 0,
+          "submitted": 240,
+          "fresh": 240,
+          "repeated": 0,
+          "dropped": 0
+        },
+        {
+          "fps": 6,
+          "bufferMs": 0,
+          "inputCase": 1,
+          "submitted": 240,
+          "fresh": 240,
+          "repeated": 0,
+          "dropped": 0
+        },
+        {
+          "fps": 6,
+          "bufferMs": 0,
+          "inputCase": 2,
+          "submitted": 210,
+          "fresh": 210,
+          "repeated": 30,
+          "dropped": 0
+        },
+        {
+          "fps": 6,
+          "bufferMs": 200,
+          "inputCase": 0,
+          "submitted": 240,
+          "fresh": 240,
+          "repeated": 0,
+          "dropped": 0
+        },
+        {
+          "fps": 6,
+          "bufferMs": 200,
+          "inputCase": 1,
+          "submitted": 240,
+          "fresh": 240,
+          "repeated": 0,
+          "dropped": 0
+        },
+        {
+          "fps": 6,
+          "bufferMs": 200,
+          "inputCase": 2,
+          "submitted": 210,
+          "fresh": 210,
+          "repeated": 30,
+          "dropped": 0
+        },
+        {
+          "fps": 8,
+          "bufferMs": 0,
+          "inputCase": 0,
+          "submitted": 320,
+          "fresh": 320,
+          "repeated": 0,
+          "dropped": 0
+        },
+        {
+          "fps": 8,
+          "bufferMs": 0,
+          "inputCase": 1,
+          "submitted": 320,
+          "fresh": 320,
+          "repeated": 0,
+          "dropped": 0
+        },
+        {
+          "fps": 8,
+          "bufferMs": 0,
+          "inputCase": 2,
+          "submitted": 280,
+          "fresh": 280,
+          "repeated": 40,
+          "dropped": 0
+        },
+        {
+          "fps": 8,
+          "bufferMs": 200,
+          "inputCase": 0,
+          "submitted": 320,
+          "fresh": 320,
+          "repeated": 0,
+          "dropped": 0
+        },
+        {
+          "fps": 8,
+          "bufferMs": 200,
+          "inputCase": 1,
+          "submitted": 320,
+          "fresh": 240,
+          "repeated": 80,
+          "dropped": 80
+        },
+        {
+          "fps": 8,
+          "bufferMs": 200,
+          "inputCase": 2,
+          "submitted": 280,
+          "fresh": 280,
+          "repeated": 40,
+          "dropped": 0
+        }
+      ],
+      "additional": [
+        "overflow capped at eight",
+        "duplicate sequence rejected"
+      ],
+      "originalBrokerSourceSha256": "66563240bf41e4b2a92422d6c296d7ef3093aecebb7f25bc1b575e4e99a4c9b1",
+      "fragmentUtf8LfSha256": "c3557b31500a6d71446709d07646a7f71e1ff243cffd8a9d9147783d797840f5",
+      "testSourceSha256": "06107faeac9944ded9278ccc389d4df5022161e322f090f2b861ead310555687",
+      "compilerSha256": "fe251ef50a1545b1b0835ee17b1e785459712b38d79e45b5c1d3d28970a36619",
+      "testBinarySha256": "d59b6d67860448358739a1e2e66841048a3bc032f9b677141d2f959ffdca4209"
+    },
+    "staticLayout": {
+      "utc": "2026-12-18T22:54:29.488965+00:00",
+      "status": "PASS",
+      "scope": "Parsed real installed stylesheet and HTML only; no measured pixels or keyboard accessibility claim",
+      "old": "336d18ce674ec48345479b4dea45f3f2536c536d0fb8f49f67df6aa0f3e66c5f",
+      "new": "757ef3544080bb6decc8c193acbff92955c82fb72621b47c2cba7dc931187dfe",
+      "html": "264099a3783ecf17903c15bb5c64987a259f2ccb90c0d4a071d97f0f8181d957",
+      "added": [
+        [
+          "(min-width:761px)",
+          ".photo-panel .photo-row",
+          "flex-wrap",
+          "wrap"
+        ],
+        [
+          "(min-width:761px)",
+          ".photo-panel .photo-row>div:first-child",
+          "flex",
+          "1 1 20rem"
+        ],
+        [
+          "(min-width:761px)",
+          ".photo-panel .photo-row>.button-row",
+          "max-width",
+          "100%"
+        ],
+        [
+          "(min-width:761px)",
+          ".preview-tools>button",
+          "flex-shrink",
+          "0"
+        ]
+      ],
+      "removed": 0,
+      "smallScreenRulesUnchanged": true,
+      "domOrderUnchanged": true
+    },
+    "offscreen": {
+      "result": "BLOCKED",
+      "layoutEngine": "Exited before rendering",
+      "desktopRuntime": "Exited before fixture result",
+      "ownedJobExitConfirmed": true
+    },
+    "brokerSimulation": {
+      "result": "BLOCKED",
+      "reason": "identity_access_failed before first frame",
+      "registration": false
+    },
+    "commands": {
+      "new-tsc": {
+        "exit": 0,
+        "sha256": "83791167cd9dc90e8aa50347173863e125795fbe5b628103a66ac1aabeb77825"
+      },
+      "new-build": {
+        "exit": 0,
+        "sha256": "a102e27cb4607a475781a5fad08acdbd7439ba743af6909e125c84e5ed2f750a"
+      },
+      "new-sfx": {
+        "exit": 0,
+        "sha256": "7a7f0ad2813755ae4b084bf4431da51b61690656fb09ded078aaf5e0e1014121"
+      }
+    },
+    "packageRun": {
+      "exit": 0,
+      "firstAttempt": "Missing 181 pinned runtime files, supplied from previous verified cache",
+      "copiedPins": 181
+    }
+  },
+  "privacy": {
+    "knownGroups": 22,
+    "matches": 0,
+    "nestedSourceFiles": 486,
+    "changedArchiveEntries": 10,
+    "sourceMapComments": 2,
+    "includedMapFiles": 0,
+    "newMediaEntries": 0,
+    "preservedHistoricalRecordsOutsidePackage": 20,
+    "brandedReceiverReferencesInCuratedSource": 0,
+    "scope": "Known variants, delta review and unchanged byte identities. No universal privacy or historical erasure claim."
+  },
+  "clearance": {
+    "temporaryLogicalBytes": 1771552360,
+    "allocatedBeforeTemporaryCleanup": 1581126990,
+    "intermediateZipBytes": 197838326,
+    "verifiedAbsent": true,
+    "method": "Preflight owner manifests and identity checks; volumes not independently metered",
+    "finalChecks": {
+      "qa": {
+        "status": "PASS",
+        "issues": [],
+        "checkedArtifacts": 4,
+        "checkedArtifactBytes": 899275634,
+        "releaseBytes": 899307012,
+        "stalePackageBytes": 0,
+        "readOnly": true,
+        "scanScope": "release flat entries and only .cache/retained-{main,foreground,scene-flow,layer-prompts}* flat entries; no runtime/model/userdata scan"
+      },
+      "repair": {
+        "status": "PASS",
+        "issues": [],
+        "checkedArtifacts": 4,
+        "checkedArtifactBytes": 899273918,
+        "releaseBytes": 899295386,
+        "stalePackageBytes": 0,
+        "readOnly": true,
+        "scanScope": "release flat entries and only .cache/retained-{main,foreground,scene-flow,layer-prompts}* flat entries; no runtime/model/userdata scan"
+      }
+    }
+  },
+  "pending": {
+    "repairDesktop": "NOT_RUN",
+    "newSystemPair": "BLOCKED",
+    "continuousNewPair": "NOT_RUN",
+    "otherMeetingReceiver": "NOT_RUN",
+    "humanNaturalness": "NOT_RUN",
+    "mac": "NOT_RUN",
+    "stableDelivery": "NOT_AUTHORIZED"
+  },
+  "privateReceiptSha256": {
+    "initial-counters.json": "3f38115a8541e8791c84f5d69b36a138e21971ae3c8a1716e3d4ef7bea015a18",
+    "four-counters.private.json": "903c0f172f02d73f6805e2c7536eb653043e0dfaf3a3267b48dbbb6bc48c4de1",
+    "focus-counters.private.json": "14b82f048ed0319909d0fd4313b2062553fff0e1de4a19e8db9e45ec677a2f75",
+    "cross-keys.private.json": "ff64ba9eb20a8e57572b77cc431c8f0192e259b4fb7ce23886c60e4795ae4883",
+    "key-cases.private.json": "2115b9383f5739e31af6ea5a902f44aeda7e9cebb01d392958a7a80f6c256c33",
+    "restored-workflow.json": "959cbb380102d39e11b152267338ca2c9fc5c35230a781a2382416bbe91831f8",
+    "trial-files.json": "37d49de3722bc1fef4158ef6329cdfcba980d2f36260e7a81caea4011667a3e5",
+    "video-receipt.json": "ef41bda7e26142585776db32b48690fa012128ede36abd873cdc0b077b0201ff",
+    "cleanup-receipt.json": "a132d563c672ea6a9d4b2df1136cd80677a379a90750567c48cafd0dcaf6dc06"
+  }
+}

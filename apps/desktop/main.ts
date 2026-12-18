@@ -474,7 +474,15 @@ async function startOutput(requested:OutputSettings):Promise<void>{
    if(!rendererReady||!supervisor||current!==generation)return;
    const size=image.getSize(1),bitmap=image.toBitmap({scaleFactor:1});
    if(size.width===viewport.width&&size.height===viewport.height&&bitmap.length===size.width*size.height*4){
-     const cropped=image.crop({x:0,y:0,width:preset.width,height:preset.height}).toBitmap({scaleFactor:1});if(cropped.length!==complete.length)return;cropped.copy(complete);
+     // The normal offscreen paint already contains the target BGRA pixels.
+     // Keep the complete frame for later dirty rectangles without a second
+     // native readback. A padded viewport still needs the original crop.
+     if(size.width===preset.width&&size.height===preset.height)bitmap.copy(complete);
+     else{
+       const cropped=image.crop({x:0,y:0,width:preset.width,height:preset.height}).toBitmap({scaleFactor:1});
+       if(cropped.length!==complete.length)return;
+       cropped.copy(complete);
+     }
    }else if(viewport.dpr!==1&&Math.abs(size.width-Math.round(viewport.width*viewport.dpr))<=1&&Math.abs(size.height-Math.round(viewport.height*viewport.dpr))<=1&&bitmap.length===size.width*size.height*4){
      const normalized=nativeImage.createFromBitmap(bitmap,{width:size.width,height:size.height,scaleFactor:1}).resize({width:viewport.width,height:viewport.height});
      const cropped=normalized.crop({x:0,y:0,width:preset.width,height:preset.height}).toBitmap({scaleFactor:1});if(cropped.length!==complete.length)return;cropped.copy(complete);
