@@ -178,6 +178,18 @@ namespace BelkaAvatarCam.BootstrapSetup {
             internal uint volume, sizeHigh, sizeLow, links, indexHigh, indexLow;
         }
         [DllImport("kernel32.dll", SetLastError = true)] internal static extern bool GetFileInformationByHandle(Microsoft.Win32.SafeHandles.SafeFileHandle handle, out FileInformation info);
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        private static extern Microsoft.Win32.SafeHandles.SafeFileHandle CreateFile(string path, uint access, FileShare share, IntPtr security, FileMode mode, uint flags, IntPtr template);
+        internal static bool DirectoryKey(string path, out FileInformation info) {
+            // Metadata only. Open the directory itself without following a reparse point.
+            const uint backupSemantics = 0x02000000, openReparsePoint = 0x00200000;
+            info = new FileInformation();
+            using (var handle = CreateFile(path, 0, FileShare.ReadWrite | FileShare.Delete, IntPtr.Zero,
+                                            FileMode.Open, backupSemantics | openReparsePoint, IntPtr.Zero)) {
+                return !handle.IsInvalid && GetFileInformationByHandle(handle, out info) &&
+                    (info.attributes & 0x410) == 0x10 && (info.indexHigh != 0 || info.indexLow != 0);
+            }
+        }
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)] internal static extern uint GetCompressedFileSize(string path, out uint high);
         [DllImport("kernel32.dll")] internal static extern void SetLastError(uint error);
         [StructLayout(LayoutKind.Sequential)] private struct JobLimits {
@@ -448,6 +460,33 @@ namespace BelkaAvatarCam.BootstrapSetup {
         public void Dispose() { file.Dispose(); }
     }
     internal static class Installation {
+        private static bool SameDirectory(string path, Native.FileInformation prior) {
+            Native.FileInformation current;
+            return Native.DirectoryKey(path, out current) && current.volume == prior.volume &&
+                current.indexHigh == prior.indexHigh && current.indexLow == prior.indexLow;
+        }
+        // A short-lived open file under data can block both activation and its
+        // rollback. Only retry the same rename. Never merge, replace or walk data.
+        private static void MoveDirectory(string source, string destination, CancellationToken token) {
+            Policy.NoReparse(source); Policy.NoReparse(destination);
+            string parent = Path.GetDirectoryName(destination);
+            Native.FileInformation from, into;
+            bool known = Native.DirectoryKey(source, out from);
+            known &= Native.DirectoryKey(parent, out into);
+            for (int attempt = 0; ; ++attempt) {
+                try { Directory.Move(source, destination); return; }
+                catch (Exception error) {
+                    if (!(error is IOException || error is UnauthorizedAccessException)) throw;
+                    int code = error.HResult & 0xffff;
+                    if (!known || attempt >= 10 || (code != 5 && code != 32 && code != 33)) throw;
+                    // At most 1,575 ms of backoff. Rollback always uses a non-cancellable token.
+                    if (token.WaitHandle.WaitOne(25 << Math.Min(attempt, 3))) token.ThrowIfCancellationRequested();
+                    Policy.NoReparse(source); Policy.NoReparse(destination);
+                    if (!SameDirectory(source, from) || !SameDirectory(parent, into) ||
+                        Native.GetFileAttributes(destination) != 0xffffffff || Marshal.GetLastWin32Error() != 2) throw;
+                }
+            }
+        }
         internal static bool PortableMarkerValid(string root, PackageManifest manifest) {
             FileRow marker = manifest.files.FirstOrDefault(row => row.path == Policy.PortableMarker); if (marker == null) return false;
             string file = Policy.Under(root, Policy.PortableMarker); byte[] bytes = Policy.SmallFile(file);
@@ -603,7 +642,7 @@ namespace BelkaAvatarCam.BootstrapSetup {
                 token.ThrowIfCancellationRequested(); CheckRunning(target); if (shortcuts) links = ShortcutTransaction.Prepare(target, bundle.Manifest.executable);
                 Policy.Emit(progress, "activate", "正在完成程式檔案切換，原有個人資料會保留", 0, 0); token.ThrowIfCancellationRequested();
                 Policy.NoReparse(target); Policy.NoReparse(stage);
-                if (previous != null) { Existing(target, token); if (HasPrivateData(target) != oldData) throw new SetupFailure("private_data", "個人資料夾狀態已變更，原資料保持原樣。請關閉程式後重試。"); Directory.Move(target, backup); oldMoved = true; }
+                if (previous != null) { Existing(target, token); if (HasPrivateData(target) != oldData) throw new SetupFailure("private_data", "個人資料夾狀態已變更，原資料保持原樣。請關閉程式後重試。"); MoveDirectory(target, backup, token); oldMoved = true; }
                 else if (emptyDestination) {
                     Policy.NoReparse(target);
                     if (!Directory.Exists(target) || Directory.GetFileSystemEntries(target).Length != 0) throw new SetupFailure("unknown_file", "目的資料夾已新增檔案，程式已完整保留。請選擇專用的空資料夾後重試。");
@@ -615,11 +654,11 @@ namespace BelkaAvatarCam.BootstrapSetup {
                     string oldPath = Policy.Under(backup, Policy.DataDirectory), newPath = Policy.Under(stage, Policy.DataDirectory);
                     Policy.NoReparse(oldPath); Policy.NoReparse(newPath);
                     if (!Directory.Exists(oldPath) || Directory.Exists(newPath) || File.Exists(newPath)) throw new SetupFailure("private_data", "私人資料移交條件已變更，原資料已保留。");
-                    Directory.Move(oldPath, newPath); dataMoved = true;
+                    MoveDirectory(oldPath, newPath, token); dataMoved = true;
                     if (testHook != null) testHook("after-data-moved");
                     token.ThrowIfCancellationRequested();
                 }
-                Directory.Move(stage, target); newMoved = true;
+                MoveDirectory(stage, target, token); newMoved = true;
                 if (testHook != null) testHook("after-new-moved");
                 if (links != null) links.Commit();
                 // Past this point cancellation no longer rolls back a complete installation.
@@ -634,11 +673,15 @@ namespace BelkaAvatarCam.BootstrapSetup {
                         string data = Policy.Under(holder, Policy.DataDirectory), original = Policy.Under(backup, Policy.DataDirectory);
                         Policy.NoReparse(data); Policy.NoReparse(original);
                         if (!Directory.Exists(data) || Directory.Exists(original) || File.Exists(original)) throw new IOException("Private data rollback is blocked");
-                        Directory.Move(data, original); dataMoved = false;
-                    } catch { throw new SetupFailure("private_data_preserved", "私人資料已保留，未刪除。請勿移除這兩個資料夾，並將位置提供給維護者：" + holder + "；" + backup); }
+                        MoveDirectory(data, original, CancellationToken.None); dataMoved = false;
+                    } catch { preserveStage = true; throw new SetupFailure("private_data_preserved", "私人資料已保留，未刪除。請勿移除這兩個資料夾，並將位置提供給維護者：" + holder + "；" + backup); }
                 }
                 if (newMoved) { try { RemoveKnown(target, bundle.Manifest); newMoved = false; } catch { /* Preserve changed/unknown files; do not overwrite them with a rollback. */ } }
-                if (oldMoved && !Directory.Exists(target) && !File.Exists(target) && Directory.Exists(backup)) { Policy.NoReparse(backup); Directory.Move(backup, target); oldMoved = false; }
+                if (oldMoved && !Directory.Exists(target) && !File.Exists(target) && Directory.Exists(backup)) {
+                    try { MoveDirectory(backup, target, CancellationToken.None); oldMoved = false; }
+                    catch (IOException) { /* Report the retained backup below. */ }
+                    catch (UnauthorizedAccessException) { /* Preserve the exact backup. */ }
+                }
                 if (oldMoved) throw new SetupFailure("rollback_preserved", "原有程式與個人資料已保留在備份資料夾，請勿刪除，並將位置提供給維護者：" + backup);
                 if (emptyRemoved && !Directory.Exists(target) && !File.Exists(target)) { Policy.NoReparse(target); Directory.CreateDirectory(target); }
                 throw;

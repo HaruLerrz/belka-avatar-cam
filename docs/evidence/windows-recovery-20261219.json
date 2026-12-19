@@ -1,0 +1,1704 @@
+{
+  "schema": 2,
+  "workOrder": 7855913213,
+  "pr": 9,
+  "basePrHead": "ef15cd361edb3af2943cb6df1e82a44b9d4e6601",
+  "windowsSetup": {
+    "name": "BelkaAvatarCam-20261219-eff717042310-Setup.exe",
+    "sha256": "89225047c252b47db010c5868af26e13c7c1c0a325ae1fb28ffb6d3e4ff378fc",
+    "bytes": 197967982,
+    "source": "6c42354c089789f1a23123c9cddd0b1417707e22",
+    "fp": "eff717042310b88f1c9ff55d421b56e473991e635bbe40bb4074794033e4281d"
+  },
+  "candidateStatus": "LOCAL_UNSIGNED_UNPUBLISHED",
+  "realDeviceWithCandidate": "BLOCKED",
+  "overall": "INCOMPLETE",
+  "remoteBuildsRequested": 0,
+  "environment": {
+    "windows": "Windows 11 26H2 26300.10253 x64",
+    "cpu": "Intel Core i7-10875H",
+    "electron": "45.6.1",
+    "node": "24.24.0",
+    "typescript": "7.0.2",
+    "python": "3.10.11"
+  },
+  "earlierInstallerStage": {
+    "scope": "Setup transaction tests, initial IPC tests and prior native preflight refer to this intermediate identity only. Older setup receipts identify their own bytes.",
+    "windowsSetup": {
+      "name": "BelkaAvatarCam-20261219-8ecbb052be77-Setup.exe",
+      "sha256": "9afe42250edb1491eab14e7b4ed4b5697939aed636cb4849fc3ec5cc98c3a88f",
+      "bytes": 197966720,
+      "source": "f6831eaebb3592faa438942d9dfd59c9bd5d2c24",
+      "fp": "8ecbb052be776790862536fac97cb8e70a83b22d3c46c35aeec56898f54b4057"
+    },
+    "package": {
+      "identity": {
+        "schemaVersion": 1,
+        "version": "0.1.0-dev.6",
+        "buildHash": "8ecbb052be77",
+        "sourceFingerprint": "8ecbb052be776790862536fac97cb8e70a83b22d3c46c35aeec56898f54b4057",
+        "sourceRevision": "f6831eaebb3592faa438942d9dfd59c9bd5d2c24",
+        "productionFiles": 137
+      },
+      "source": {
+        "base": "85eae19fcd4cf05a07010394fcaef03eb66499f7",
+        "commit": "f6831eaebb3592faa438942d9dfd59c9bd5d2c24",
+        "tree": "62babc553de7b91e4a5d948fd1b62aefc138f968",
+        "parents": [],
+        "fileCount": 488,
+        "policySha256": "be26292e072b1b83e641d1cce6befeac976bc98f3f6c0781991a51e8ca3668fc",
+        "policyCount": 486,
+        "delta": [
+          {
+            "path": "native/windows/broker.cpp",
+            "priorSha256": "66563240bf41e4b2a92422d6c296d7ef3093aecebb7f25bc1b575e4e99a4c9b1",
+            "resultSha256": "1475b27c7f930332097081bc0d090a083e18ae3a0be0b2083233aace76e7b6d2"
+          },
+          {
+            "path": "native/windows/frame-deadline.hpp",
+            "priorSha256": null,
+            "resultSha256": "a80ac5fd2cccbeaa59e5fe31678b5bdc25f6c3f89fc6e19068f09fbce1ab6f43"
+          },
+          {
+            "path": "native/windows/tests/frame-deadline.cpp",
+            "priorSha256": null,
+            "resultSha256": "4c106f9088963c5188ef40eac936093fea7956efea0b653d9296449b239d95ec"
+          },
+          {
+            "path": "native/windows/bootstrap-installer/Setup.cs",
+            "priorSha256": "c2ebeb0a99d1bb4fee81fa3b81f09051c5c97102ce77de16b273ab67f56c20a1",
+            "resultSha256": "9310c8fef613d3300abca5dd259d052053b87f15f1c8f8aa93bd01c1c6feab21"
+          },
+          {
+            "path": "native/windows/bootstrap-installer/SelfTest.cs",
+            "priorSha256": "d9bfb1b4ae571de9bbc29d520cd9d09132d9bf590217a249ca7827ea3d48b6fe",
+            "resultSha256": "a3fd815e277836b77961f6f80d906d457b693f0caf3d69294629749e01cb09db"
+          }
+        ]
+      },
+      "payloadSha256": "0d6808f54a04dca78ed766b72a3d16b62124686314d92ac7a6e8130d4cd5bd42",
+      "privateLabBuilds": {
+        "bufferOnly": {
+          "source": "5c2baa6fa12d112abcffb3d542331d0565d46d31",
+          "fp": "742e6b593613ad1018965594c51966ecdc026656b9bf7e4c6e95fb44ed157356",
+          "sha256": "acca6696d9a5dfc2c1e796efadf3be1e0dc7c5b0f3dc91586e14192c830b6703",
+          "bytes": 197963310
+        },
+        "bothBeforeSetupFix": {
+          "source": "248f120865f164cb24219d3e9d36eed34387c920",
+          "fp": "64058d9958ed00029220c3ed35b9b6b0bcd94d4814547b67214ecc0f765c2673",
+          "sha256": "b37e49f1fd996876a8984cb500acf654b24f821a8ddfb8392c8b179bd36b330d",
+          "bytes": 197964049
+        }
+      },
+      "verification": {
+        "previousSetup": "51c5a7dd84d4b5203ba9e540b13b1bba926c7e9f5e3f1c5617085eeb75cb866a",
+        "outerPayloadBytes": 197843206,
+        "expanded": 438430103,
+        "outerCrcAndSha": 333,
+        "unchanged": 325,
+        "changed": [
+          {
+            "name": "SOURCE-CODE-PROVENANCE.json",
+            "newSha256": "5abc0483e7c83ddbc0fcaf807afd340d6d55b68fb2e5c940021554de92b8b301",
+            "previousSha256": "3cdb41c2a843d4612b9aed931a1a6088532a0d5c3c1b5e0a601c1695d04c9dd1"
+          },
+          {
+            "name": "SOURCE-CODE.zip",
+            "newSha256": "4f4770f5fe26bc68f63dcb8646bb7013424bea251fb3550e1756f393ec33aab5",
+            "previousSha256": "073f6b413da63c6a3746e38ce0926342e2bb2547d910b3e61351c0e4d19c897f"
+          },
+          {
+            "name": "resources/BOOTSTRAP-PACKAGE-INPUTS.json",
+            "newSha256": "2644c3aa446ccb9d9c33efad6763a685f9db8249cb7dba7fdb5eb17ac71fca15",
+            "previousSha256": "5b38e8b3d2d7260cf8777698fcd35d2af1c30d0519d57a7ae6cb0caf4624c4d0"
+          },
+          {
+            "name": "resources/app/dist/build-info.json",
+            "newSha256": "d26766ba9d4570ec94f6113c96d85d2d4c5a64057d9ad9e3ad487e3ce35b7887",
+            "previousSha256": "26d4811ce6e8c899c5a687f45b87e4cd41d2bc2f314ff54694cd72c75c0e5ba5"
+          },
+          {
+            "name": "resources/licenses/BUILD-SOURCE-REVISION.txt",
+            "newSha256": "05ed7e833765db606f79e5eca3975ee1b3d992ba9f955057cf01adcdcb8a3696",
+            "previousSha256": "3cc49bc84772cdb8b737de04fd743a3fa8a384e262ad8dda1259cfe4dfdad294"
+          },
+          {
+            "name": "resources/native-windows/BelkaAvatarCamBroker.exe",
+            "newSha256": "efd7cda1c15851ea53ca9c3a5c8237963ceeacd386abdede4f935fef6c1e7c2a",
+            "previousSha256": "2f7aaf0c912b966699ad07646eecabccd2f505a6a23c1191cba91d62e6a63cd1"
+          },
+          {
+            "name": "resources/native-windows/BelkaAvatarCamCameraSetup.exe",
+            "newSha256": "81f87a6ee81b5cdc7789a1c4f31b0754b5d5a3c27700f715f70e24914e000ff5",
+            "previousSha256": "12fcf51e346ae5e33301e2be27267f17a57d871b25f83c9ad26faf56341b76b8"
+          },
+          {
+            "name": "resources/native-windows/camera-installer-manifest.json",
+            "newSha256": "c47fc66c42aa55ae8c54aa93416601019f32ca3e0227375f66d5be32c1b9b387",
+            "previousSha256": "3819961e2ed3375b343835ebdabcde7c053d9f72dc9f2b807d40dccd0ba89c3a"
+          }
+        ],
+        "stubSha256": "6918dad568f1495cd3f8464f44c65edbddd9eba634fc7f45e240686459967393",
+        "manifestSha256": "e66546d4c868ecb241fc4ed0b941fb6293715604e0976d39524f444ac659dc0f",
+        "sourceArchiveSha256": "4f4770f5fe26bc68f63dcb8646bb7013424bea251fb3550e1756f393ec33aab5",
+        "sourceVerifiedAgainstGit": 488,
+        "sourcePolicyVerified": 486,
+        "additionalSearch": 16,
+        "mediaExisting": 1,
+        "addedMedia": 0,
+        "addedSourceFiles": 2,
+        "flags": [],
+        "newDeviceRegistered": false,
+        "knownReferences": {
+          "groups": 22,
+          "matches": 0,
+          "scope": "Known-reference variants only; not whole-product privacy acceptance."
+        }
+      },
+      "buildCommands": {
+        "typecheck": {
+          "exit": 0,
+          "seconds": 1.72
+        },
+        "build": {
+          "exit": 0,
+          "seconds": 1.98
+        },
+        "payload": {
+          "exit": 0,
+          "seconds": 96.8
+        },
+        "sfx": {
+          "exit": 0,
+          "seconds": 18.62
+        }
+      },
+      "brokerBuild": {
+        "broker": "1475b27c7f930332097081bc0d090a083e18ae3a0be0b2083233aace76e7b6d2",
+        "headers": {
+          "belka_ipc.hpp": "452eadcd97fed1bbc1b20b724ab0837fe061e42dd3215e074fa4f53f0d873548",
+          "frame-deadline.hpp": "a80ac5fd2cccbeaa59e5fe31678b5bdc25f6c3f89fc6e19068f09fbce1ab6f43"
+        },
+        "compiler": "fe251ef50a1545b1b0835ee17b1e785459712b38d79e45b5c1d3d28970a36619",
+        "platform": "x64",
+        "sdk": "10.0.26100.0",
+        "sharedDll": "fcc6987420f7e14813d1aab6a7fb6a26e8058deb8e957594fc25c1d5daf60266",
+        "sharedDllSource": "85eae19fcd4cf05a07010394fcaef03eb66499f7",
+        "retainedSourceChecked": true
+      },
+      "nativeBundle": {
+        "commit": "248f120865f164cb24219d3e9d36eed34387c920",
+        "inputs": {
+          "BelkaAvatarCamBroker.exe": "efd7cda1c15851ea53ca9c3a5c8237963ceeacd386abdede4f935fef6c1e7c2a",
+          "BelkaAvatarCamCameraSetup.exe": "81f87a6ee81b5cdc7789a1c4f31b0754b5d5a3c27700f715f70e24914e000ff5",
+          "BelkaAvatarCamSource.dll": "fcc6987420f7e14813d1aab6a7fb6a26e8058deb8e957594fc25c1d5daf60266",
+          "camera-installer-manifest.json": "c47fc66c42aa55ae8c54aa93416601019f32ca3e0227375f66d5be32c1b9b387"
+        },
+        "audit": "600e53c12138b6c9ef2867356cccf568f05b8d2d6e3b11c989cb2e08c99764fc",
+        "lifecycle": "9a32bc664594f598b5bea26fd490cd4f46426d121a84b1c5454330f3d27e848e",
+        "verifier": "064c7b085f8c528697d33af41b7fd1ff905d4da7040a57d09ed7e2c9197c419a",
+        "reusedIdentical": true,
+        "installedIntoLocalPackageSource": "f6831eaebb3592faa438942d9dfd59c9bd5d2c24"
+      },
+      "lifecycleSimulations": 40,
+      "deadlineUnit": {
+        "time": "2026-12-18T23:41:19.618576+00:00",
+        "passed": true,
+        "test": "4c106f9088963c5188ef40eac936093fea7956efea0b653d9296449b239d95ec",
+        "source": "a80ac5fd2cccbeaa59e5fe31678b5bdc25f6c3f89fc6e19068f09fbce1ab6f43",
+        "binary": "5b64ed24b3f4e432c911cb316abd0cd338db25e8d6e58b7f198759849f329ee0"
+      },
+      "junctionRetest": {
+        "utc": "2026-12-18T23:14:52.745081+00:00",
+        "node": "v24.24.0",
+        "test": "de4180efea946435fec22f7a9a4ec95de59cf5366008c95809133fde87cf0ec7",
+        "source": "f4fd18e538ab1eaf9e664cd2f4411bd1b200a0c5c85cd2430ff27bdeca7ac766",
+        "report": "e27e488dac7167ff6be690d8929ad976401ca5669b3381be3cd535d85b42cf2b",
+        "enter": "ef15cd361edb3af2943cb6df1e82a44b9d4e6601",
+        "passCount": 1
+      }
+    },
+    "recovery": {
+      "priorSetupIdentities": {
+        "older": {
+          "components": {
+            "BelkaAvatarCamBroker.exe": {
+              "bytes": 339968,
+              "sha256": "0faa451a506c90ca5c724dd24dd079bb607f3533327315b19f1ee93bcd8faf2c"
+            },
+            "BelkaAvatarCamSource.dll": {
+              "bytes": 250368,
+              "sha256": "722550154272e76c7646eb036754df2d050b993666abb89f6c2b8858d7f2ee36"
+            },
+            "BelkaAvatarCamCameraSetup.exe": {
+              "bytes": 634880,
+              "sha256": "ca39c139baf9e219bf05dacbe4bb8e1c3f6ebb76975284a9a38ecb51350dfcc3"
+            }
+          },
+          "sha256": "ee23298cbeb4bf23c77d6219773271cf1b6cfee469e8d3acf3f8fc5e7a734500",
+          "bytes": 197988546,
+          "commit": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143"
+        },
+        "qa": {
+          "components": {
+            "BelkaAvatarCamBroker.exe": {
+              "bytes": 339968,
+              "sha256": "2f7aaf0c912b966699ad07646eecabccd2f505a6a23c1191cba91d62e6a63cd1"
+            },
+            "BelkaAvatarCamSource.dll": {
+              "bytes": 250368,
+              "sha256": "fcc6987420f7e14813d1aab6a7fb6a26e8058deb8e957594fc25c1d5daf60266"
+            },
+            "BelkaAvatarCamCameraSetup.exe": {
+              "bytes": 634368,
+              "sha256": "a35291e3351aac7342b5675c8ac5cbd6f40cdafc0de85ba75051ac0bdfba2be8"
+            }
+          },
+          "sha256": "f0e179a621eb540566a0a75a97b4a6c4a4411293a9768153d4769f5600ee77c1",
+          "bytes": 197962532,
+          "commit": "ebebbd996f4e49df584c1de8e68e9f8df090ca43"
+        },
+        "repair": {
+          "components": {
+            "BelkaAvatarCamBroker.exe": {
+              "bytes": 339968,
+              "sha256": "2f7aaf0c912b966699ad07646eecabccd2f505a6a23c1191cba91d62e6a63cd1"
+            },
+            "BelkaAvatarCamSource.dll": {
+              "bytes": 250368,
+              "sha256": "fcc6987420f7e14813d1aab6a7fb6a26e8058deb8e957594fc25c1d5daf60266"
+            },
+            "BelkaAvatarCamCameraSetup.exe": {
+              "bytes": 635392,
+              "sha256": "12fcf51e346ae5e33301e2be27267f17a57d871b25f83c9ad26faf56341b76b8"
+            }
+          },
+          "sha256": "51c5a7dd84d4b5203ba9e540b13b1bba926c7e9f5e3f1c5617085eeb75cb866a",
+          "bytes": 197960816,
+          "commit": "85eae19fcd4cf05a07010394fcaef03eb66499f7"
+        }
+      },
+      "pairStatus": "Exact match to older Setup, no custody transfer. Archived managers are not the host installation.",
+      "priorInertCopies": {
+        "files": {
+          "OldBroker.dat": {
+            "name": "BelkaAvatarCamBroker.exe",
+            "bytes": 339968,
+            "sha256": "0faa451a506c90ca5c724dd24dd079bb607f3533327315b19f1ee93bcd8faf2c"
+          },
+          "OldDll.dat": {
+            "name": "BelkaAvatarCamSource.dll",
+            "bytes": 250368,
+            "sha256": "722550154272e76c7646eb036754df2d050b993666abb89f6c2b8858d7f2ee36"
+          }
+        },
+        "origin": "ee23298cbeb4bf23c77d6219773271cf1b6cfee469e8d3acf3f8fc5e7a734500",
+        "scriptSha256": "dcc601b65e21841bef3dff62858e1ece923e5a1359b4714f5b94e2b8b836cd1b",
+        "corruptionChecks": 2,
+        "baselineMatch": true,
+        "hostRollbackProven": false
+      },
+      "currentState": {
+        "registration": "machine 64-bit only, exact path and Both, both REG_SZ",
+        "viewsChecked": 4,
+        "arp": false,
+        "manager": false,
+        "ownershipReceipt": false,
+        "pendingReceipt": false,
+        "lock": "zero length, metadata only, ACL read denied",
+        "extraStage": "one empty protected staging directory, untouched",
+        "preflightOnly": true,
+        "hostMutation": false,
+        "hostProbeSha256": "9d5f1d6ad4d003c8804e797415f7a33bdb848468309099d7782cd690dbf7f12a",
+        "candidatePreflight": {
+          "source": "9d5f1d6ad4d003c8804e797415f7a33bdb848468309099d7782cd690dbf7f12a",
+          "binary": "3959ed6f88c969e8122c77f667bdabfe05f53a7ea7e6874f6b15314f0ae276b3",
+          "manifest": "94bb9b48a9f91eceb05fdd2fc478d596fb5d27b37db4ab83d8abfab7ef201b53",
+          "preflight": true,
+          "stateSame": true
+        }
+      },
+      "isolation": {
+        "offlineGuests": true,
+        "session": "non-interactive System",
+        "existingLogin": "0x80070520",
+        "guestIsolationMarker": "absent in a fresh guest",
+        "persistentCheckpointTest": "NOT_RUN",
+        "reusableVmInventory": "UNKNOWN",
+        "version": "0.8.114.0",
+        "fileTests": [
+          {
+            "exerciseCount": 7,
+            "guestCode": 107,
+            "receipt": "415bed48e83fe62f2e37eecca15521add392b4f4cae6f274c39bee0f351d4833",
+            "cleanup": "b59e1bb30d70e3ffaca79bd57265f3be7f140b75cee908176b7bc22290e7763b",
+            "driver": "8764bc4e8844ee3a23029a983879ff8b060d6a40965f6bcb841dd33773175a4e",
+            "materials": {
+              "NewBroker.dat": "2f7aaf0c912b966699ad07646eecabccd2f505a6a23c1191cba91d62e6a63cd1",
+              "NewDll.dat": "fcc6987420f7e14813d1aab6a7fb6a26e8058deb8e957594fc25c1d5daf60266",
+              "NewManager.dat": "12fcf51e346ae5e33301e2be27267f17a57d871b25f83c9ad26faf56341b76b8",
+              "OldBroker.dat": "0faa451a506c90ca5c724dd24dd079bb607f3533327315b19f1ee93bcd8faf2c",
+              "OldDll.dat": "722550154272e76c7646eb036754df2d050b993666abb89f6c2b8858d7f2ee36"
+            },
+            "placement": "6d51509041f93fae8c9cff99ae941e50b2b794347725bbf135d22f415588d199",
+            "guestStopped": true
+          },
+          {
+            "exerciseCount": 12,
+            "guestCode": 112,
+            "receipt": "0f9cd7d13a6a73d83a20ddd14aa7ba2a98d1e5fae01ac5759b54dd34f95432e9",
+            "cleanup": "8c5dcedc351b8b6d76aa18f7da41667ebe2acbb0689e87bcb6cfc15ce43b435e",
+            "driver": "0a5087cc7b05c4a4b5721787f99eac9c81e5de28ec21310e33fb6afc509d00fc",
+            "materials": {
+              "NewBroker.dat": "efd7cda1c15851ea53ca9c3a5c8237963ceeacd386abdede4f935fef6c1e7c2a",
+              "NewDll.dat": "fcc6987420f7e14813d1aab6a7fb6a26e8058deb8e957594fc25c1d5daf60266",
+              "NewManager.dat": "81f87a6ee81b5cdc7789a1c4f31b0754b5d5a3c27700f715f70e24914e000ff5",
+              "OldBroker.dat": "0faa451a506c90ca5c724dd24dd079bb607f3533327315b19f1ee93bcd8faf2c",
+              "OldDll.dat": "722550154272e76c7646eb036754df2d050b993666abb89f6c2b8858d7f2ee36"
+            },
+            "placement": "6d51509041f93fae8c9cff99ae941e50b2b794347725bbf135d22f415588d199",
+            "guestStopped": true
+          }
+        ],
+        "scope": "Original placement logic plus test-only reversal. Registration and ARP are not executed. Later failures are outside the automatic placement rollback. No host rollback approval."
+      }
+    },
+    "installer": {
+      "initialLabFailure": {
+        "stageSetup": "b37e49f1fd996876a8984cb500acf654b24f821a8ddfb8392c8b179bd36b330d",
+        "fault": "private_data_preserved",
+        "initialCause": "UNKNOWN",
+        "originalRetained": true,
+        "receipt": "73f3d46d92849d2157337113a570cc7cdf32e0a55fcf8286fa60847c57968cf4",
+        "recoveryReceipt": "1f86f72dcea0622216bf9a4ff36b7900e0659049e20fbf92545c994bbc4f74c8",
+        "recoveredProgram": 333,
+        "recoveredFixture": 18
+      },
+      "selftests": [
+        {
+          "sha256": "3f67ce6c3f529841bd6b8e12e64ef71074794ec9d1e2420ddc30aa39b4aee609",
+          "passed": 43,
+          "failed": 3,
+          "failures": [
+            "long OpenCV license installs at the former deep-stage boundary and 32-character profiles pass preflight",
+            "transient data lock during activation",
+            "transient data lock during rollback"
+          ]
+        },
+        {
+          "sha256": "8af9ffc83a1544d90ed90fedfe5d45a9742c18751973a4b8b2c912c62d500984",
+          "passed": 46,
+          "failed": 0,
+          "failures": []
+        },
+        {
+          "sha256": "809cb286eea4652dad8e199197c572bc48cfa43371ab9bae32c7619d51d24748",
+          "passed": 47,
+          "failed": 0,
+          "failures": []
+        }
+      ],
+      "selftestHistory": "First run uses previous installer code and a longer fixture path. Second and final use new code and short temporary root. Final adds a persistent-lock case.",
+      "backend": [
+        {
+          "case": "start",
+          "result": "PASS",
+          "timeSeconds": null,
+          "receiptSha256": "c0bcb6ae4aac0cf309c968399ee03b0020d43af7101258c1f4a59b7a278a5a4b",
+          "shortLivedLock": null,
+          "injected": null,
+          "programMatched": 333,
+          "dataMatched": 18,
+          "source": "85eae19fcd4cf05a07010394fcaef03eb66499f7",
+          "programBytes": 438425085,
+          "payload": "440b85d39915226610ba860bbd0fc95630c0cf1131dc2d5dd8ab1afa1d860d78",
+          "receipt": "4dbf15a83641159ec74d946ca7a80dba51393b5b53e33a6bf69a6bb52c9c239e"
+        },
+        {
+          "case": "cancel",
+          "result": "PASS",
+          "timeSeconds": 13.921,
+          "receiptSha256": "c43c7965014bcecf7afe89faabecf193eb4fc4086c2c5d0b2ab450425d553058",
+          "shortLivedLock": false,
+          "injected": true,
+          "programMatched": 333,
+          "dataMatched": 18,
+          "source": "85eae19fcd4cf05a07010394fcaef03eb66499f7",
+          "programBytes": 438425085,
+          "payload": "440b85d39915226610ba860bbd0fc95630c0cf1131dc2d5dd8ab1afa1d860d78",
+          "receipt": "4dbf15a83641159ec74d946ca7a80dba51393b5b53e33a6bf69a6bb52c9c239e"
+        },
+        {
+          "case": "rollback",
+          "result": "PASS",
+          "timeSeconds": 51.993,
+          "receiptSha256": "574cdbc4c611fd99ecbf05bbcd9db004f3f6e385abf0c20b86d7380d565a587d",
+          "shortLivedLock": true,
+          "injected": true,
+          "programMatched": 333,
+          "dataMatched": 18,
+          "source": "85eae19fcd4cf05a07010394fcaef03eb66499f7",
+          "programBytes": 438425085,
+          "payload": "440b85d39915226610ba860bbd0fc95630c0cf1131dc2d5dd8ab1afa1d860d78",
+          "receipt": "4dbf15a83641159ec74d946ca7a80dba51393b5b53e33a6bf69a6bb52c9c239e"
+        },
+        {
+          "case": "upgrade",
+          "result": "PASS",
+          "timeSeconds": 53.268,
+          "receiptSha256": "bafe9d0d6cf6ea93d6771d43db244c15e8004039eb516311aaa9cfc4de9f8eb4",
+          "shortLivedLock": true,
+          "injected": false,
+          "programMatched": 333,
+          "dataMatched": 18,
+          "source": "f6831eaebb3592faa438942d9dfd59c9bd5d2c24",
+          "programBytes": 438430103,
+          "payload": "0d6808f54a04dca78ed766b72a3d16b62124686314d92ac7a6e8130d4cd5bd42",
+          "receipt": "5d09e394f96c65b21ec611c92ff4ed4ab27e42e36bd766b3718dbe8c02645675",
+          "compression": {
+            "status": "completed",
+            "algorithm": "XPRESS8K",
+            "logicalBytes": 438430103,
+            "allocatedBytesBefore": 438430103,
+            "allocatedBytesAfter": 247997829,
+            "attemptedFiles": 95,
+            "failedFiles": 0
+          }
+        },
+        {
+          "case": "reinstall",
+          "result": "PASS",
+          "timeSeconds": 55.131,
+          "receiptSha256": "69d63c76785d63f4937baeb64be4ab569d5deeb49d91d83c0b7b6891b116f8de",
+          "shortLivedLock": false,
+          "injected": false,
+          "programMatched": 333,
+          "dataMatched": 18,
+          "source": "f6831eaebb3592faa438942d9dfd59c9bd5d2c24",
+          "programBytes": 438430103,
+          "payload": "0d6808f54a04dca78ed766b72a3d16b62124686314d92ac7a6e8130d4cd5bd42",
+          "receipt": "5d09e394f96c65b21ec611c92ff4ed4ab27e42e36bd766b3718dbe8c02645675",
+          "compression": {
+            "status": "completed",
+            "algorithm": "XPRESS8K",
+            "logicalBytes": 438430103,
+            "allocatedBytesBefore": 438430103,
+            "allocatedBytesAfter": 247997829,
+            "attemptedFiles": 95,
+            "failedFiles": 0
+          }
+        },
+        {
+          "case": "refuse-remove",
+          "result": "PASS",
+          "timeSeconds": 8.139,
+          "receiptSha256": "1a4cdf25bdd6f55814ab35a9b038bc7db5190a0de31210cc2903d43d2dad785a",
+          "shortLivedLock": false,
+          "injected": true,
+          "programMatched": 333,
+          "dataMatched": 18,
+          "source": "f6831eaebb3592faa438942d9dfd59c9bd5d2c24",
+          "programBytes": 438430103,
+          "payload": "0d6808f54a04dca78ed766b72a3d16b62124686314d92ac7a6e8130d4cd5bd42",
+          "receipt": "5d09e394f96c65b21ec611c92ff4ed4ab27e42e36bd766b3718dbe8c02645675"
+        },
+        {
+          "case": "remove",
+          "result": "PASS",
+          "timeSeconds": 7.822,
+          "receiptSha256": "4dad29e546ad2d8720dfd35c13f501c59bdcdf7f94035a2fb647540e2cbcc7ad",
+          "shortLivedLock": false,
+          "injected": false
+        }
+      ],
+      "backendScope": "Verified setup assembly in isolated test destination, via asInvoker driver. Previous verified installation already present, no desktop launch or shortcuts.",
+      "removal": "Only after parking all 18 known fixture files. Original fixture preserved. Test target absent.",
+      "form": [
+        {
+          "at": "2026-12-18T23:50:21.288693+00:00",
+          "candidate": "b37e49f1fd996876a8984cb500acf654b24f821a8ddfb8392c8b179bd36b330d",
+          "harness": "6f4f41d720c9cd49bb7d6d54ec5828a230f4f446ca3c1dd3e444e0961427f419",
+          "exit": 614,
+          "receipt": "29bf8dd12742b9f6980a0bb0a9d19dec3de6c81dc78d5e1c95aa974dd3e47b74",
+          "passed": false,
+          "guestStopped": true
+        },
+        {
+          "at": "2026-12-18T23:51:32.075619+00:00",
+          "candidate": "b37e49f1fd996876a8984cb500acf654b24f821a8ddfb8392c8b179bd36b330d",
+          "harness": "347e2403d1a142a6378f51e9f24e03b5f9d7e89e09479e8a0a5431e9b5119ac3",
+          "exit": 714,
+          "receipt": "3da383036134f246ef9eee7710dff1d8c3aaf603362029e515c5dd425ac279ac",
+          "passed": false,
+          "guestStopped": true
+        },
+        {
+          "at": "2026-12-18T23:53:05.442421+00:00",
+          "candidate": "b37e49f1fd996876a8984cb500acf654b24f821a8ddfb8392c8b179bd36b330d",
+          "harness": "a59075d4a31d804f310804fb80d6895fa7892be3fff940a173520d3798464454",
+          "exit": 1333,
+          "receipt": "cf1b5d52982a703c4e756a872745017a64031b907dafbe2d89da6051c70a59cf",
+          "passed": true,
+          "guestStopped": true
+        },
+        {
+          "at": "2026-12-18T23:59:58.085442+00:00",
+          "candidate": "9afe42250edb1491eab14e7b4ed4b5697939aed636cb4849fc3ec5cc98c3a88f",
+          "harness": "bb83268ec71085c70468156d2732d2985007784ea5aea6c0be25ebd3fb47f0a9",
+          "exit": 1333,
+          "receipt": "cf1b5d52982a703c4e756a872745017a64031b907dafbe2d89da6051c70a59cf",
+          "passed": true,
+          "guestStopped": true
+        }
+      ],
+      "formScope": "The first two drivers did not run a normal message loop. The latter two use a hidden WinForms application context and exercise cancellation, installation and same-version reinstall in a guest with compression, shortcuts and launch deselected. 1333 means all checks in that driver passed."
+    },
+    "desktop": {
+      "exactHAndPreviousApp": {
+        "main.cjs": "9abc82dd65b9e5d223d5c08a337ec42aa719a5a1ea48b67d74ceaa84474548df",
+        "preload.cjs": "6dfd2f967b76a5f7493262866891333c937619fcddf1c0265544bf8deb77ef36",
+        "renderer/renderer.js": "363e0e62dec2e2be18ae39b5601b1233d5ae70713a9a95b2876ce923963916d5",
+        "renderer/style.css": "757ef3544080bb6decc8c193acbff92955c82fb72621b47c2cba7dc931187dfe",
+        "renderer/index.html": "264099a3783ecf17903c15bb5c64987a259f2ccb90c0d4a071d97f0f8181d957"
+      },
+      "isolatedRenderer": {
+        "originSetup": "51c5a7dd84d4b5203ba9e540b13b1bba926c7e9f5e3f1c5617085eeb75cb866a",
+        "checks": [
+          {
+            "passed": 25,
+            "evidenceSha256": "1bcb892be917512da0ac27a9ec866c6d3d1c2d54058efb0afc8acf8cfa5ce2a5",
+            "wrapper": "313852aa60f4fbcaa771ab1571a0d0f70b2e3830abba61324378103d29845755",
+            "rendererUnchanged": true
+          },
+          {
+            "passed": 24,
+            "evidenceSha256": "23a940593fbca22aa20657efeba6186c8f4dc0153ac07607fbd113b37b2d74b4",
+            "wrapper": "dd3a345f3a75e01cc5a2704ea3cb4c3e3865e12cf784c47751fe43c466b2d624",
+            "rendererUnchanged": true,
+            "widths": [
+              {
+                "width": 720,
+                "height": 816,
+                "nameWidth": 639,
+                "nameLines": 1,
+                "nameOverflow": 0,
+                "pauseLines": 1,
+                "pauseWidth": 639,
+                "buttonCount": 4,
+                "collision": false,
+                "pageOverflow": -15
+              },
+              {
+                "width": 760,
+                "height": 816,
+                "nameWidth": 679,
+                "nameLines": 1,
+                "nameOverflow": 0,
+                "pauseLines": 1,
+                "pauseWidth": 679,
+                "buttonCount": 4,
+                "collision": false,
+                "pageOverflow": -15
+              },
+              {
+                "width": 761,
+                "height": 816,
+                "nameWidth": 640,
+                "nameLines": 1,
+                "nameOverflow": 0,
+                "pauseLines": 1,
+                "pauseWidth": 98,
+                "buttonCount": 4,
+                "collision": false,
+                "pageOverflow": -15
+              },
+              {
+                "width": 768,
+                "height": 816,
+                "nameWidth": 647,
+                "nameLines": 1,
+                "nameOverflow": 0,
+                "pauseLines": 1,
+                "pauseWidth": 98,
+                "buttonCount": 4,
+                "collision": false,
+                "pageOverflow": -15
+              },
+              {
+                "width": 800,
+                "height": 816,
+                "nameWidth": 679,
+                "nameLines": 1,
+                "nameOverflow": 0,
+                "pauseLines": 1,
+                "pauseWidth": 98,
+                "buttonCount": 4,
+                "collision": false,
+                "pageOverflow": -15
+              },
+              {
+                "width": 960,
+                "height": 816,
+                "nameWidth": 393.359375,
+                "nameLines": 1,
+                "nameOverflow": 0,
+                "pauseLines": 1,
+                "pauseWidth": 98,
+                "buttonCount": 4,
+                "collision": false,
+                "pageOverflow": -15
+              },
+              {
+                "width": 1280,
+                "height": 816,
+                "nameWidth": 548.359375,
+                "nameLines": 1,
+                "nameOverflow": 0,
+                "pauseLines": 1,
+                "pauseWidth": 98,
+                "buttonCount": 4,
+                "collision": false,
+                "pageOverflow": -15
+              }
+            ]
+          },
+          {
+            "passed": 17,
+            "evidenceSha256": "b43c15ca0d694f68c2be0c0cf47aa83f6fcf8598b88173d0dcdf6a25bf6419a5",
+            "wrapper": "d3f74167c6fb542abb9a974f648aaa8ab026a2f0bb7e1da55a695f4566e0e45d",
+            "rendererUnchanged": true
+          }
+        ],
+        "scope": "Instrumented renderer with test bridge and controlled sources. Counts include guard checks."
+      },
+      "isolatedMainPreload": {
+        "originSetup": "9afe42250edb1491eab14e7b4ed4b5697939aed636cb4849fc3ec5cc98c3a88f",
+        "probes": [
+          {
+            "inputs": "empty",
+            "phase": "new",
+            "checks": 11,
+            "moduleRelativeMs": {
+              "window-created": 1021.61,
+              "loaded": 1395.9,
+              "painted-hidden": 1398.61,
+              "interactive": 1458.64,
+              "controls-ready": 1476.27
+            },
+            "mockShortcutActions": [
+              "nod",
+              "look-left",
+              "look-right",
+              "neutral"
+            ],
+            "foregroundShows": 0,
+            "fixturesUnchanged": 0,
+            "evidence": "89c00c40d4b3cefadd69a56d7430eb00b4f1f85cfe0dc5cc5017ea13eb8bc9c6",
+            "wrapper": "df505bbea736d76dc2c64ee33dae685bb938d6f883df0f7fee2b4937560ce7a5",
+            "data": "985c5b62200d5046e549f5ca8513695ad891cd9e20374fa9119f99eedc0e3de3"
+          },
+          {
+            "inputs": "empty",
+            "phase": "again",
+            "checks": 11,
+            "moduleRelativeMs": {
+              "window-created": 770.56,
+              "loaded": 1112.0,
+              "painted-hidden": 1114.0,
+              "interactive": 1155.7,
+              "controls-ready": 1194.03
+            },
+            "mockShortcutActions": [
+              "nod",
+              "look-left",
+              "look-right",
+              "neutral"
+            ],
+            "foregroundShows": 0,
+            "fixturesUnchanged": 0,
+            "evidence": "e5fcae083c6b406754045245350f892053c8aadb6248a03286e945d1b9f6b215",
+            "wrapper": "94ff6a4e198d3726366fd14afb7381e9a23dcbe352646a3899e6d03238b0241d",
+            "data": "6e821433dc7a91ed71c0f461f0a297dbe7eddaa46d8db5b8dfc0cc4f20890db1"
+          },
+          {
+            "inputs": "ready",
+            "phase": "new",
+            "checks": 12,
+            "moduleRelativeMs": {
+              "window-created": 1056.96,
+              "loaded": 1475.95,
+              "painted-hidden": 1444.74,
+              "interactive": 1527.53,
+              "preview-ready": 10666.62,
+              "controls-ready": 10666.73
+            },
+            "mockShortcutActions": [
+              "nod",
+              "look-left",
+              "look-right",
+              "neutral",
+              "talk"
+            ],
+            "foregroundShows": 0,
+            "fixturesUnchanged": 18,
+            "evidence": "9fe5ed29a1a058a3d6ae7a2ad1d6ff8d7fd9ea229a9764d4ffda7bc02f1d0415",
+            "wrapper": "482d12d7d6eb5d588d34cbe34e6db113c624c8680750d2441a9327dacbca8ded",
+            "data": "663e07a0f9a4797225584bfce7bd73c1ff148e919d22e13caf999cdb9d204e38"
+          },
+          {
+            "inputs": "ready",
+            "phase": "again",
+            "checks": 12,
+            "moduleRelativeMs": {
+              "window-created": 1266.44,
+              "loaded": 1707.51,
+              "painted-hidden": 1711.43,
+              "interactive": 1756.17,
+              "preview-ready": 10820.12,
+              "controls-ready": 10820.39
+            },
+            "mockShortcutActions": [
+              "nod",
+              "look-left",
+              "look-right",
+              "neutral",
+              "talk"
+            ],
+            "foregroundShows": 0,
+            "fixturesUnchanged": 18,
+            "evidence": "90bb5048d510440b5539912498a54e9fefde35911e9f94578de7e9653ff19ba2",
+            "wrapper": "bfd926838ce6444d80ba1a7ed65ef661a98f8c88ad747d730969203b8163c482",
+            "data": "22a5353249558a3cbb6baf27f78483280bdea1179b539768c2e710e3e1c085ef"
+          }
+        ],
+        "scope": "Hidden instrumented executable code with real IPC and substituted platform interfaces. No OS shortcuts, device or meeting application. These are not cold boot times."
+      },
+      "userDesktop": "NOT_RUN",
+      "userRegisteredCamera": "BLOCKED"
+    }
+  },
+  "startupIssue": {
+    "setup": "9afe42250edb1491eab14e7b4ed4b5697939aed636cb4849fc3ec5cc98c3a88f",
+    "tests": [
+      {
+        "utc": "2026-12-19T00:35:23.046832+00:00",
+        "before": true,
+        "node": "v24.24.0",
+        "source": "0457120ef9652faf7e173868214d57ac3fc070db8d6657bef1abdc259478fcc9",
+        "test": "71930db8de75fd77532d01a2a457f8b7e46c96b84a1753f79d13954d4f2fb3b8",
+        "tap": "286d8ba89a415b7258bb16f7957c08f93b3cf62db5c31be449f4a1d4570ec0ad",
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0
+      },
+      {
+        "utc": "2026-12-19T00:35:33.487609+00:00",
+        "before": false,
+        "node": "v24.24.0",
+        "source": "5f42ed8aff341087092ec3bce657d0db4a850aaa294cb8335b295d5fd0e2bc58",
+        "test": "71930db8de75fd77532d01a2a457f8b7e46c96b84a1753f79d13954d4f2fb3b8",
+        "tap": "9b8456b7599f529872d790f073b2c8c7e94fd551387dbdaac45d0eef14b026f0",
+        "pass": 14,
+        "fail": 0,
+        "skipped": 0
+      }
+    ],
+    "priorDiagnosticAttempts": [
+      {
+        "driver": "018ea0f061ffd03fa6271ca84ef637ea43e6ec649784c246e9e1c8aad8281e8d",
+        "exit": 6025,
+        "receipt": "26a7f97da4332eb6051989cafee298a6e59c6d42a5bf6c9bed13abdd839d716b",
+        "post": "cface20df783b8e57178f55cbc287e89495471be52932f0c8525209c600cd5e5"
+      },
+      {
+        "driver": "5f44ad927d70f5f5550a42c73a13fccff54638832860dd1f294ecfda220643ed",
+        "exit": 500009,
+        "receipt": "3b6246fe05e580f7df7666496dba3d194b9d3eac57f95e24aa09ff99f78f9945",
+        "post": "c7fda33b01cc2c26565781d3af246f6456407971bdf3611481bfb46f9834520a"
+      },
+      {
+        "driver": "d386b4d67f682f4ee7639b7a917ba955df11eae6bf59f439a7050f546d0ee986",
+        "exit": 1073742848,
+        "receipt": "b6792f35d6b7c9269f10746c6fababba6e112ceae3475fde5a4cada755c8e86c",
+        "post": "ebb8115f86de8f0deca2462d1c8f6cea89f05b657c336e36288ff5c069e5e504"
+      },
+      {
+        "driver": "baf2a6b6846a095eea39c383168ebb0cc0a6beb6c42df998cfea17bb4334197c",
+        "exit": 1073742848,
+        "receipt": "b6792f35d6b7c9269f10746c6fababba6e112ceae3475fde5a4cada755c8e86c",
+        "post": "91996bc9bc6f3e0211e54a2e1692910d8a8843633712125beb30cf18a2b871fe"
+      },
+      {
+        "driver": "6910927974e9f566b93a2e149423f69f7558284d524636741536013184892c26",
+        "exit": 1073742848,
+        "receipt": "b6792f35d6b7c9269f10746c6fababba6e112ceae3475fde5a4cada755c8e86c",
+        "post": "7466be7feb368129f39c92f1364a3dda0832238cc46d42060f3cbe6634a00ab5"
+      },
+      {
+        "driver": "ae8dc59a79697e67e6d5c78ef0f071a75e72ff30b4be8dd383f7d0217c1e315a",
+        "exit": 1073742848,
+        "receipt": "b6792f35d6b7c9269f10746c6fababba6e112ceae3475fde5a4cada755c8e86c",
+        "post": "00d48f8178f00a5a66f5cfc38356003f268bea3ee25cff39af8c164d6c3141fd"
+      },
+      {
+        "driver": "2a09d7f559d531da5a9dba2695b98e48908ce882020436810e631c2c7d6449b9",
+        "exit": 9051,
+        "receipt": "e070a1ca8b40382fb596d78d1deaaf86b61171132efeaf8f1894c13c497d8f65",
+        "post": "4b3566f298627234f5a3fcc0afa026079e0dd4540fa4e423e3b288314dc15c5b"
+      }
+    ],
+    "diagnostics": {
+      "readOnlyControlMs": 5027,
+      "controlReceipt": "9e50885595e048ab7db20ee5189b1c019dcc724f851513505a4af61c91e71f6f",
+      "instrumentedElapsedMs": 5028,
+      "error": "ETIMEDOUT",
+      "calls": 1,
+      "independentExtendedReadMs": 5947,
+      "diagnosisReceipt": "3ae24a3765b40f78cac134805c1753bd491b095b441337dc4191fd87d42ddca6",
+      "scope": "Instrumented driver in a disposable guest loaded the unchanged prior main bundle. Timings are per query, not total startup. It rethrew the original failure."
+    },
+    "change": {
+      "oldQueryLimitMs": 5000,
+      "newQueryLimitMs": 15000,
+      "attempts": 1,
+      "unsafeOnUnknown": true,
+      "failedProbeCreatesNoData": true
+    }
+  },
+  "storageCorrectionStage": {
+    "identity": {
+      "name": "BelkaAvatarCam-20261219-906e8283253f-Setup.exe",
+      "sha256": "20fbd73cf94e3fd93b7e95056fc40866d5a97a72704e2784f54f7ee0c5878c28",
+      "bytes": 197967604,
+      "source": "16e7d4091fb548a5c178ff810a7356560c02d3c0",
+      "fp": "906e8283253f28c74ce759156479908d1745281fde1c232ea00ea9d75361f64b"
+    },
+    "source": {
+      "base": "85eae19fcd4cf05a07010394fcaef03eb66499f7",
+      "commit": "16e7d4091fb548a5c178ff810a7356560c02d3c0",
+      "tree": "e0adc9357703df333bc7c599b849b60cdda56b6d",
+      "parents": [],
+      "fileCount": 488,
+      "policySha256": "ed90135e932c38201d960d261746cf1cc029c30d611a3af3a2325c915d4c580d",
+      "policyCount": 486,
+      "delta": [
+        {
+          "path": "native/windows/broker.cpp",
+          "priorSha256": "66563240bf41e4b2a92422d6c296d7ef3093aecebb7f25bc1b575e4e99a4c9b1",
+          "resultSha256": "1475b27c7f930332097081bc0d090a083e18ae3a0be0b2083233aace76e7b6d2"
+        },
+        {
+          "path": "native/windows/frame-deadline.hpp",
+          "priorSha256": null,
+          "resultSha256": "a80ac5fd2cccbeaa59e5fe31678b5bdc25f6c3f89fc6e19068f09fbce1ab6f43"
+        },
+        {
+          "path": "native/windows/tests/frame-deadline.cpp",
+          "priorSha256": null,
+          "resultSha256": "4c106f9088963c5188ef40eac936093fea7956efea0b653d9296449b239d95ec"
+        },
+        {
+          "path": "native/windows/bootstrap-installer/Setup.cs",
+          "priorSha256": "c2ebeb0a99d1bb4fee81fa3b81f09051c5c97102ce77de16b273ab67f56c20a1",
+          "resultSha256": "9310c8fef613d3300abca5dd259d052053b87f15f1c8f8aa93bd01c1c6feab21"
+        },
+        {
+          "path": "native/windows/bootstrap-installer/SelfTest.cs",
+          "priorSha256": "d9bfb1b4ae571de9bbc29d520cd9d09132d9bf590217a249ca7827ea3d48b6fe",
+          "resultSha256": "a3fd815e277836b77961f6f80d906d457b693f0caf3d69294629749e01cb09db"
+        },
+        {
+          "path": "apps/desktop/portable-storage.ts",
+          "priorSha256": "0457120ef9652faf7e173868214d57ac3fc070db8d6657bef1abdc259478fcc9",
+          "resultSha256": "5f42ed8aff341087092ec3bce657d0db4a850aaa294cb8335b295d5fd0e2bc58"
+        },
+        {
+          "path": "packages/avatar-core/test/portable-storage.test.ts",
+          "priorSha256": "a1d79fb48cf2ae14524fb2a332d03e96041fde5523b829c93068c41628a0258b",
+          "resultSha256": "71930db8de75fd77532d01a2a457f8b7e46c96b84a1753f79d13954d4f2fb3b8"
+        }
+      ]
+    },
+    "previousDifference": {
+      "previous": "f6831eaebb3592faa438942d9dfd59c9bd5d2c24",
+      "current": "16e7d4091fb548a5c178ff810a7356560c02d3c0",
+      "sourceDelta": [
+        "SOURCE-CURATION.json",
+        "SOURCE-POLICY.json",
+        "apps/desktop/portable-storage.ts",
+        "packages/avatar-core/test/portable-storage.test.ts"
+      ],
+      "matchingFiles": 484
+    },
+    "native": {
+      "commit": "248f120865f164cb24219d3e9d36eed34387c920",
+      "inputs": {
+        "BelkaAvatarCamBroker.exe": "efd7cda1c15851ea53ca9c3a5c8237963ceeacd386abdede4f935fef6c1e7c2a",
+        "BelkaAvatarCamCameraSetup.exe": "81f87a6ee81b5cdc7789a1c4f31b0754b5d5a3c27700f715f70e24914e000ff5",
+        "BelkaAvatarCamSource.dll": "fcc6987420f7e14813d1aab6a7fb6a26e8058deb8e957594fc25c1d5daf60266",
+        "camera-installer-manifest.json": "c47fc66c42aa55ae8c54aa93416601019f32ca3e0227375f66d5be32c1b9b387"
+      },
+      "audit": "600e53c12138b6c9ef2867356cccf568f05b8d2d6e3b11c989cb2e08c99764fc",
+      "lifecycle": "9a32bc664594f598b5bea26fd490cd4f46426d121a84b1c5454330f3d27e848e",
+      "verifier": "064c7b085f8c528697d33af41b7fd1ff905d4da7040a57d09ed7e2c9197c419a",
+      "noDevice": true
+    },
+    "package": {
+      "outerPayloadBytes": 197844090,
+      "expanded": 438430880,
+      "outerCrcAndSha": 333,
+      "previousSetup": "51c5a7dd84d4b5203ba9e540b13b1bba926c7e9f5e3f1c5617085eeb75cb866a",
+      "unchanged": 324,
+      "changed": [
+        {
+          "name": "SOURCE-CODE-PROVENANCE.json",
+          "newSha256": "b3a4ec2c9226cbf1a60f1963ef2c5939ef55c17bf8d62dc3b349a23542be7d4d",
+          "previousSha256": "3cdb41c2a843d4612b9aed931a1a6088532a0d5c3c1b5e0a601c1695d04c9dd1"
+        },
+        {
+          "name": "SOURCE-CODE.zip",
+          "newSha256": "423568f7d0854bc26a2ff3dd4cb5c2966e17d81107f7a89886a5b2c48392252f",
+          "previousSha256": "073f6b413da63c6a3746e38ce0926342e2bb2547d910b3e61351c0e4d19c897f"
+        },
+        {
+          "name": "resources/BOOTSTRAP-PACKAGE-INPUTS.json",
+          "newSha256": "a686db1152550514208edf59fb50cc4025354762ce97191abf52e2dff8ed0205",
+          "previousSha256": "5b38e8b3d2d7260cf8777698fcd35d2af1c30d0519d57a7ae6cb0caf4624c4d0"
+        },
+        {
+          "name": "resources/app/dist/build-info.json",
+          "newSha256": "dbe507d6c748c10161ebf3a59b769fa4ab3e2a1c7e2b50722a7d5aa740413e0f",
+          "previousSha256": "26d4811ce6e8c899c5a687f45b87e4cd41d2bc2f314ff54694cd72c75c0e5ba5"
+        },
+        {
+          "name": "resources/app/dist/main.cjs",
+          "newSha256": "5a6fb616de0aa4ccc17b7d505c5ae9eb040255acd6580997574c39a5c0833904",
+          "previousSha256": "9abc82dd65b9e5d223d5c08a337ec42aa719a5a1ea48b67d74ceaa84474548df"
+        },
+        {
+          "name": "resources/licenses/BUILD-SOURCE-REVISION.txt",
+          "newSha256": "daee06fe83f3d15aa6702f5f72c943cdd489101ae44b5d0be83465f0890fc87c",
+          "previousSha256": "3cc49bc84772cdb8b737de04fd743a3fa8a384e262ad8dda1259cfe4dfdad294"
+        },
+        {
+          "name": "resources/native-windows/BelkaAvatarCamBroker.exe",
+          "newSha256": "efd7cda1c15851ea53ca9c3a5c8237963ceeacd386abdede4f935fef6c1e7c2a",
+          "previousSha256": "2f7aaf0c912b966699ad07646eecabccd2f505a6a23c1191cba91d62e6a63cd1"
+        },
+        {
+          "name": "resources/native-windows/BelkaAvatarCamCameraSetup.exe",
+          "newSha256": "81f87a6ee81b5cdc7789a1c4f31b0754b5d5a3c27700f715f70e24914e000ff5",
+          "previousSha256": "12fcf51e346ae5e33301e2be27267f17a57d871b25f83c9ad26faf56341b76b8"
+        },
+        {
+          "name": "resources/native-windows/camera-installer-manifest.json",
+          "newSha256": "c47fc66c42aa55ae8c54aa93416601019f32ca3e0227375f66d5be32c1b9b387",
+          "previousSha256": "3819961e2ed3375b343835ebdabcde7c053d9f72dc9f2b807d40dccd0ba89c3a"
+        }
+      ],
+      "stubSha256": "fa7be4272773bd975e8f9b278075641d92882caad6f9190865a03f4f1df4a4f7",
+      "manifestSha256": "073d514a85b7662f1f99077c8858b73d70df25fc9ec795c6aa5c928f8d5ea1aa",
+      "sourceArchiveSha256": "423568f7d0854bc26a2ff3dd4cb5c2966e17d81107f7a89886a5b2c48392252f",
+      "sourceVerifiedAgainstGit": 488,
+      "sourcePolicyVerified": 486,
+      "additionalSearch": 19,
+      "mediaExisting": 1,
+      "addedMedia": 0,
+      "addedSourceFiles": 2,
+      "flags": [],
+      "inheritedMarkers": [
+        {
+          "kind": "sourceMaps",
+          "sha": "ac6ead3875f10a1f6f2dfbb2053dae7671c1bc350978529ad28c666ffb674c17"
+        }
+      ],
+      "oneInsertedByteInMain": true,
+      "shippedSourceMaps": 0
+    },
+    "privacy": {
+      "groups": 22,
+      "matches": 0,
+      "scope": "Known-reference variants only; not whole-product privacy acceptance."
+    },
+    "payloadSha256": "71039ccf20f3e8cba1a4127bddc47c4d5bbdd45253a70a256b478ef2401509da",
+    "build": {
+      "typecheck": {
+        "exit": 0,
+        "seconds": 1.75,
+        "receipt": "b28ac895272a86b3030e154a64fb7143a4898f6bd2fca996b75c0c283fc73a1c"
+      },
+      "build": {
+        "exit": 0,
+        "seconds": 1.8,
+        "receipt": "1bc9b5f6df4f6f93bb06608a45a3d945ea8b23d440848cfa1a5441fd66586921"
+      },
+      "payload": {
+        "exit": 0,
+        "seconds": 89.61,
+        "receipt": "2a9830f897a71c9a55acf64ab299a614e7a6aed161c215ea3fc93730e55fb536"
+      },
+      "sfx": {
+        "exit": 0,
+        "seconds": 17.27,
+        "receipt": "e3d9fd4a1ab39d84ddb0a9bcd57d5b1bf65f70e967d98c2d938279e0523b95a3"
+      }
+    },
+    "localInventory": {
+      "status": "PASS",
+      "checkedArtifacts": 4,
+      "checkedArtifactBytes": 899280706,
+      "releaseBytes": 899303221,
+      "issues": [],
+      "stalePackageBytes": 0
+    },
+    "inventoryReceipt": "9fccb580351194e0453ff1456ec53cf4bda48028320b9de5691ad5d1eabbca7f",
+    "verificationReceipt": "c366e3d2093cda7f4fe2161257a576a1b22c4c30044bcd2051e03a15544ab66c",
+    "tests": {
+      "setup": "20fbd73cf94e3fd93b7e95056fc40866d5a97a72704e2784f54f7ee0c5878c28",
+      "installedGuest": {
+        "time": "2026-12-19T00:44:04.357542+00:00",
+        "passed": true,
+        "guestGone": true,
+        "registeredStateEqual": true,
+        "arches": "Windows x64 guest",
+        "hidden": true,
+        "driver": "411087c8574fa3dcddcbe5706f2e295e7e59d2859996b0b2c9429d3166d5cb43",
+        "exe": "491de0ab9ed06b594baa82e6ee596a00d337f6dd476f420558c76c0a64631e9d",
+        "setup": "20fbd73cf94e3fd93b7e95056fc40866d5a97a72704e2784f54f7ee0c5878c28",
+        "code": 4466,
+        "receipt": "4ee3ce6391c770b8e5f9b88271a12c10c01e4f5be664b3e0b6e47db931951316",
+        "trials": [
+          {
+            "index": 0,
+            "materials": "empty",
+            "hiddenTitleAtMs": 14450,
+            "mainLoadStdoutAtMs": 15053,
+            "quitMs": 1971
+          },
+          {
+            "index": 1,
+            "materials": "empty",
+            "hiddenTitleAtMs": 4661,
+            "mainLoadStdoutAtMs": 4995,
+            "quitMs": 957
+          },
+          {
+            "index": 2,
+            "materials": "fixture",
+            "hiddenTitleAtMs": 4734,
+            "mainLoadStdoutAtMs": 5094,
+            "quitMs": 173
+          },
+          {
+            "index": 3,
+            "materials": "fixture",
+            "hiddenTitleAtMs": 4763,
+            "mainLoadStdoutAtMs": 5062,
+            "quitMs": 200
+          }
+        ],
+        "packageFiles": 333,
+        "fixtureFiles": 18,
+        "checks": [
+          "Assembly.Install in disposable guest",
+          "verify 333 after each launch",
+          "same-version reinstall and recheck",
+          "fixture hash check after both seeded runs and reinstall",
+          "expected build title",
+          "main load signal",
+          "no visible top-level product window",
+          "WM_CLOSE to owned window",
+          "exit zero, no remaining app or broker"
+        ],
+        "scope": "Non-interactive guest, smoke mode, GPU off, no visible desktop sign-off, no profile generation or output device."
+      },
+      "ipc": {
+        "hashes": {
+          "main.cjs": "5a6fb616de0aa4ccc17b7d505c5ae9eb040255acd6580997574c39a5c0833904",
+          "preload.cjs": "6dfd2f967b76a5f7493262866891333c937619fcddf1c0265544bf8deb77ef36",
+          "renderer/renderer.js": "363e0e62dec2e2be18ae39b5601b1233d5ae70713a9a95b2876ce923963916d5",
+          "renderer/style.css": "757ef3544080bb6decc8c193acbff92955c82fb72621b47c2cba7dc931187dfe",
+          "renderer/index.html": "264099a3783ecf17903c15bb5c64987a259f2ccb90c0d4a071d97f0f8181d957"
+        },
+        "probes": [
+          {
+            "inputs": "empty",
+            "phase": "new",
+            "checks": 11,
+            "moduleRelativeMs": {
+              "window-created": 938.8,
+              "loaded": 1331.22,
+              "painted-hidden": 1334.2,
+              "interactive": 1386.61,
+              "controls-ready": 1405.31
+            },
+            "mockShortcutActions": [
+              "nod",
+              "look-left",
+              "look-right",
+              "neutral"
+            ],
+            "foregroundShows": 0,
+            "fixturesUnchanged": 0,
+            "evidence": "d1d6579ae19a36c7c724ac6fbc5988b900d49e8ac73687461e90ed1e056eeb8d",
+            "wrapper": "1e2e8cd9728a1f3fa52adb5eebd60a49a715c60e6f863d96b310bf63ef3dd669",
+            "data": "bce69b795537040ac02a7d011d14043262de7095709738fdf0813de4fa6351cc"
+          },
+          {
+            "inputs": "empty",
+            "phase": "again",
+            "checks": 11,
+            "moduleRelativeMs": {
+              "window-created": 785.24,
+              "loaded": 1130.18,
+              "painted-hidden": 1133.08,
+              "interactive": 1172.75,
+              "controls-ready": 1216.29
+            },
+            "mockShortcutActions": [
+              "nod",
+              "look-left",
+              "look-right",
+              "neutral"
+            ],
+            "foregroundShows": 0,
+            "fixturesUnchanged": 0,
+            "evidence": "dfde27de5b5e51e41bc56614b9e1c7554d850fe4847e787645ac5509986378f1",
+            "wrapper": "fe444e3b8d166a1ef2131d712f5a49c060aa925c17832eeab253e40301a0fb20",
+            "data": "916adfde8292b9b20ad2a637f2ba11a63bd2f2a7169fddb6d91d3aedfa377a21"
+          },
+          {
+            "inputs": "ready",
+            "phase": "new",
+            "checks": 12,
+            "moduleRelativeMs": {
+              "window-created": 659.99,
+              "loaded": 999.95,
+              "painted-hidden": 1002.13,
+              "interactive": 1046.76,
+              "preview-ready": 7823.99,
+              "controls-ready": 7684.82
+            },
+            "mockShortcutActions": [
+              "nod",
+              "look-left",
+              "look-right",
+              "neutral",
+              "talk"
+            ],
+            "foregroundShows": 0,
+            "fixturesUnchanged": 18,
+            "evidence": "e7f58d582eb6204d8c62bbbb676e0dfa5532e2888ce55bbdd568261ec7ab04b3",
+            "wrapper": "e67269c749f19d897efe15eae404247e886098b3b0092b86f4fb9851f35ece7b",
+            "data": "1d92654f35a821752c751e7489d58aeabaed67cf52b0a0cc40a02905d45a6bf7"
+          },
+          {
+            "inputs": "ready",
+            "phase": "again",
+            "checks": 12,
+            "moduleRelativeMs": {
+              "window-created": 740.53,
+              "loaded": 1081.2,
+              "painted-hidden": 1083.66,
+              "interactive": 1116.61,
+              "preview-ready": 7993.25,
+              "controls-ready": 7856.31
+            },
+            "mockShortcutActions": [
+              "nod",
+              "look-left",
+              "look-right",
+              "neutral",
+              "talk"
+            ],
+            "foregroundShows": 0,
+            "fixturesUnchanged": 18,
+            "evidence": "948fdd6eba8f51868f971fcf358843a21347716d4a865262d93b2d29a05ed292",
+            "wrapper": "4286dc88350fc284804b445d03345575620ce1aeb241649289e8908455a474d0",
+            "data": "6f26da7b5dc5caec32d36443603f541a971f638833257d051ae3720962a23cc1"
+          }
+        ],
+        "scope": "Unmodified bundles with instrumented environment and substituted native boundaries. Window display, system commands, actual shortcuts and camera interfaces stayed off."
+      }
+    }
+  },
+  "finalCandidate": {
+    "identity": {
+      "name": "BelkaAvatarCam-20261219-eff717042310-Setup.exe",
+      "sha256": "89225047c252b47db010c5868af26e13c7c1c0a325ae1fb28ffb6d3e4ff378fc",
+      "bytes": 197967982,
+      "source": "6c42354c089789f1a23123c9cddd0b1417707e22",
+      "fp": "eff717042310b88f1c9ff55d421b56e473991e635bbe40bb4074794033e4281d"
+    },
+    "source": {
+      "base": "85eae19fcd4cf05a07010394fcaef03eb66499f7",
+      "commit": "6c42354c089789f1a23123c9cddd0b1417707e22",
+      "tree": "cf6fbf49a25e4b77f581bb47bf1e8312fc7a68f5",
+      "parents": [],
+      "fileCount": 488,
+      "policySha256": "eae530d0e48ac5a7cffaaeaaaedc47bc3ddc9d702a4dc4c514457ef07a11175e",
+      "policyCount": 486,
+      "delta": [
+        {
+          "path": "native/windows/broker.cpp",
+          "priorSha256": "66563240bf41e4b2a92422d6c296d7ef3093aecebb7f25bc1b575e4e99a4c9b1",
+          "resultSha256": "1475b27c7f930332097081bc0d090a083e18ae3a0be0b2083233aace76e7b6d2"
+        },
+        {
+          "path": "native/windows/frame-deadline.hpp",
+          "priorSha256": null,
+          "resultSha256": "73b8f798563dd5e4fec2119efb93385f2fc13638cd78cd9279b1e7efcd87938f"
+        },
+        {
+          "path": "native/windows/tests/frame-deadline.cpp",
+          "priorSha256": null,
+          "resultSha256": "4eb70c460dd5cf383229a33767e177ffa0fddc311783aa0b88477fe304864b8f"
+        },
+        {
+          "path": "native/windows/bootstrap-installer/Setup.cs",
+          "priorSha256": "c2ebeb0a99d1bb4fee81fa3b81f09051c5c97102ce77de16b273ab67f56c20a1",
+          "resultSha256": "9310c8fef613d3300abca5dd259d052053b87f15f1c8f8aa93bd01c1c6feab21"
+        },
+        {
+          "path": "native/windows/bootstrap-installer/SelfTest.cs",
+          "priorSha256": "d9bfb1b4ae571de9bbc29d520cd9d09132d9bf590217a249ca7827ea3d48b6fe",
+          "resultSha256": "a3fd815e277836b77961f6f80d906d457b693f0caf3d69294629749e01cb09db"
+        },
+        {
+          "path": "apps/desktop/portable-storage.ts",
+          "priorSha256": "0457120ef9652faf7e173868214d57ac3fc070db8d6657bef1abdc259478fcc9",
+          "resultSha256": "5f42ed8aff341087092ec3bce657d0db4a850aaa294cb8335b295d5fd0e2bc58"
+        },
+        {
+          "path": "packages/avatar-core/test/portable-storage.test.ts",
+          "priorSha256": "a1d79fb48cf2ae14524fb2a332d03e96041fde5523b829c93068c41628a0258b",
+          "resultSha256": "71930db8de75fd77532d01a2a457f8b7e46c96b84a1753f79d13954d4f2fb3b8"
+        }
+      ]
+    },
+    "previousDifference": {
+      "previous": "16e7d4091fb548a5c178ff810a7356560c02d3c0",
+      "current": "6c42354c089789f1a23123c9cddd0b1417707e22",
+      "sourceDelta": [
+        "SOURCE-CURATION.json",
+        "SOURCE-POLICY.json",
+        "native/windows/frame-deadline.hpp",
+        "native/windows/tests/frame-deadline.cpp"
+      ],
+      "matchingFiles": 484
+    },
+    "native": {
+      "commit": "6c42354c089789f1a23123c9cddd0b1417707e22",
+      "inputs": {
+        "BelkaAvatarCamBroker.exe": "82f4802319f8ecefd133d091378cbdcff829093f2124822ae7c9c64edc36279f",
+        "BelkaAvatarCamCameraSetup.exe": "256e2b5eb5c2e30f18c290b537ff0b1ce631ceca9fad7203fa3349afac75ad26",
+        "BelkaAvatarCamSource.dll": "fcc6987420f7e14813d1aab6a7fb6a26e8058deb8e957594fc25c1d5daf60266",
+        "camera-installer-manifest.json": "89845092d3d1e4cd36dd69fbe47a5f6f0b6c0acec688bcfd8ba1ee4b4654307a"
+      },
+      "audit": "0ce28c2dffcda82b7e227c80337cee3f5285e6b96ce597827c79db94a70e652f",
+      "lifecycle": "c4060ac0ed24dbc8caef7ba203af42b105a914dfb444624d21e68f705fc7c565",
+      "verifier": "0971e97de75b3502743f268b054c43c0d16621eb8d485a0434ef6febe1fa06cd",
+      "noDevice": true
+    },
+    "package": {
+      "outerPayloadBytes": 197844468,
+      "expanded": 438431242,
+      "outerCrcAndSha": 333,
+      "previousSetup": "51c5a7dd84d4b5203ba9e540b13b1bba926c7e9f5e3f1c5617085eeb75cb866a",
+      "unchanged": 324,
+      "changed": [
+        {
+          "name": "SOURCE-CODE-PROVENANCE.json",
+          "newSha256": "05613d4ff52c4ef97970bcd905829d8e06e12dedd8a7e807a40a2b8902c044c0",
+          "previousSha256": "3cdb41c2a843d4612b9aed931a1a6088532a0d5c3c1b5e0a601c1695d04c9dd1"
+        },
+        {
+          "name": "SOURCE-CODE.zip",
+          "newSha256": "7df2f35daeac19893ee583f2be85549ce54051c4fba26406ddf7e02924fbd4f6",
+          "previousSha256": "073f6b413da63c6a3746e38ce0926342e2bb2547d910b3e61351c0e4d19c897f"
+        },
+        {
+          "name": "resources/BOOTSTRAP-PACKAGE-INPUTS.json",
+          "newSha256": "2f4231a110a16c74399e33424e1630bf7b2499d16573839ede7213ade6ad9989",
+          "previousSha256": "5b38e8b3d2d7260cf8777698fcd35d2af1c30d0519d57a7ae6cb0caf4624c4d0"
+        },
+        {
+          "name": "resources/app/dist/build-info.json",
+          "newSha256": "800608e900522444cba39fcf2cdbaf91224c824eb6d2da59f1d1ac6c3b4206b9",
+          "previousSha256": "26d4811ce6e8c899c5a687f45b87e4cd41d2bc2f314ff54694cd72c75c0e5ba5"
+        },
+        {
+          "name": "resources/app/dist/main.cjs",
+          "newSha256": "5a6fb616de0aa4ccc17b7d505c5ae9eb040255acd6580997574c39a5c0833904",
+          "previousSha256": "9abc82dd65b9e5d223d5c08a337ec42aa719a5a1ea48b67d74ceaa84474548df"
+        },
+        {
+          "name": "resources/licenses/BUILD-SOURCE-REVISION.txt",
+          "newSha256": "9ca8a806078e1a85ad61aaf5eebc3d51fb8147c438ada615919e38a745651915",
+          "previousSha256": "3cc49bc84772cdb8b737de04fd743a3fa8a384e262ad8dda1259cfe4dfdad294"
+        },
+        {
+          "name": "resources/native-windows/BelkaAvatarCamBroker.exe",
+          "newSha256": "82f4802319f8ecefd133d091378cbdcff829093f2124822ae7c9c64edc36279f",
+          "previousSha256": "2f7aaf0c912b966699ad07646eecabccd2f505a6a23c1191cba91d62e6a63cd1"
+        },
+        {
+          "name": "resources/native-windows/BelkaAvatarCamCameraSetup.exe",
+          "newSha256": "256e2b5eb5c2e30f18c290b537ff0b1ce631ceca9fad7203fa3349afac75ad26",
+          "previousSha256": "12fcf51e346ae5e33301e2be27267f17a57d871b25f83c9ad26faf56341b76b8"
+        },
+        {
+          "name": "resources/native-windows/camera-installer-manifest.json",
+          "newSha256": "89845092d3d1e4cd36dd69fbe47a5f6f0b6c0acec688bcfd8ba1ee4b4654307a",
+          "previousSha256": "3819961e2ed3375b343835ebdabcde7c053d9f72dc9f2b807d40dccd0ba89c3a"
+        }
+      ],
+      "stubSha256": "85885b37170550a74c8d58bd9073949062eeefc4ae6bb243d77dd556616e4781",
+      "manifestSha256": "4bf180b84e36ba86cd0abd28eb9d0f563a8cb321607bc5d58f9e7f27db952ab7",
+      "sourceArchiveSha256": "7df2f35daeac19893ee583f2be85549ce54051c4fba26406ddf7e02924fbd4f6",
+      "sourceVerifiedAgainstGit": 488,
+      "sourcePolicyVerified": 486,
+      "additionalSearch": 19,
+      "mediaExisting": 1,
+      "addedMedia": 0,
+      "addedSourceFiles": 2,
+      "flags": [],
+      "inheritedMarkers": [
+        {
+          "kind": "sourceMaps",
+          "sha": "ac6ead3875f10a1f6f2dfbb2053dae7671c1bc350978529ad28c666ffb674c17"
+        }
+      ],
+      "oneInsertedByteInMain": true,
+      "shippedSourceMaps": 0
+    },
+    "privacy": {
+      "groups": 22,
+      "matches": 0,
+      "scope": "Known-reference variants only; not whole-product privacy acceptance."
+    },
+    "payloadSha256": "0e488f08641000810fde3e070a14fa8056da11574441c1a6013aa001ea06096c",
+    "build": {
+      "typecheck": {
+        "exit": 0,
+        "seconds": 1.09,
+        "receipt": "40b8c1a182f811496487ac9b29f9471c7191be4f33cb05ae5106bc0a4288760b"
+      },
+      "build": {
+        "exit": 0,
+        "seconds": 0.98,
+        "receipt": "f7f0b17f7d73b1f43630545f81d69e466cdc23f0d6d4a26b95c95e6e5c44df28"
+      },
+      "payload": {
+        "exit": 0,
+        "seconds": 52.95,
+        "receipt": "28ec84cf020bdf3de65a431f70d972fff806d8448d2afcc119a0994f0b19c8ca"
+      },
+      "sfx": {
+        "exit": 0,
+        "seconds": 10.78,
+        "receipt": "5a0a87be0267de06f9d86c965a59b8cd8727d430207c2792da4317af3a046d72"
+      }
+    },
+    "localInventory": {
+      "status": "PASS",
+      "checkedArtifacts": 4,
+      "checkedArtifactBytes": 899281084,
+      "releaseBytes": 899303484,
+      "issues": [],
+      "stalePackageBytes": 0
+    },
+    "inventoryReceipt": "2e140c557f3844d8115d91542da91f20da1b1c62078a128b83819dd5643ff79c",
+    "verificationReceipt": "3512e78367bde9a14bccbbb8f749415f1ddcb468130b7ddc9b82e2a87b676a31",
+    "tests": {
+      "setup": "89225047c252b47db010c5868af26e13c7c1c0a325ae1fb28ffb6d3e4ff378fc",
+      "installedGuest": {
+        "time": "2026-12-19T01:16:03.521202+00:00",
+        "passed": true,
+        "guestGone": true,
+        "registeredStateEqual": true,
+        "arches": "Windows x64 guest",
+        "hidden": true,
+        "driver": "be455f854a8cb46df9ca6dad786ce77027118da1e50185bdda3fe028160e61ae",
+        "exe": "a72d2c0c92eda7413896ac7f81d2a10bebcbf22f390280712b76626cb7387894",
+        "setup": "89225047c252b47db010c5868af26e13c7c1c0a325ae1fb28ffb6d3e4ff378fc",
+        "code": 4466,
+        "receipt": "5a2851f83a0ca252a414cf7381b9728be0bede2ff09461cba1205b53b711d17a",
+        "trials": [
+          {
+            "index": 0,
+            "materials": "empty",
+            "hiddenTitleAtMs": 9105,
+            "mainLoadStdoutAtMs": 9604,
+            "quitMs": 1328
+          },
+          {
+            "index": 1,
+            "materials": "empty",
+            "hiddenTitleAtMs": 4262,
+            "mainLoadStdoutAtMs": 4536,
+            "quitMs": 265
+          },
+          {
+            "index": 2,
+            "materials": "fixture",
+            "hiddenTitleAtMs": 3895,
+            "mainLoadStdoutAtMs": 4133,
+            "quitMs": 76
+          },
+          {
+            "index": 3,
+            "materials": "fixture",
+            "hiddenTitleAtMs": 3289,
+            "mainLoadStdoutAtMs": 3517,
+            "quitMs": 104
+          }
+        ],
+        "packageFiles": 333,
+        "fixtureFiles": 18,
+        "checks": [
+          "Assembly.Install in disposable guest",
+          "verify 333 after each launch",
+          "same-version reinstall and recheck",
+          "fixture hash check after both seeded runs and reinstall",
+          "expected build title",
+          "main load signal",
+          "no visible top-level product window",
+          "WM_CLOSE to owned window",
+          "exit zero, no remaining app or broker"
+        ],
+        "scope": "Non-interactive guest, smoke mode, GPU off, no visible desktop sign-off, no profile generation or output device."
+      },
+      "ipc": {
+        "hashes": {
+          "main.cjs": "5a6fb616de0aa4ccc17b7d505c5ae9eb040255acd6580997574c39a5c0833904",
+          "preload.cjs": "6dfd2f967b76a5f7493262866891333c937619fcddf1c0265544bf8deb77ef36",
+          "renderer/renderer.js": "363e0e62dec2e2be18ae39b5601b1233d5ae70713a9a95b2876ce923963916d5",
+          "renderer/style.css": "757ef3544080bb6decc8c193acbff92955c82fb72621b47c2cba7dc931187dfe",
+          "renderer/index.html": "264099a3783ecf17903c15bb5c64987a259f2ccb90c0d4a071d97f0f8181d957"
+        },
+        "probes": [
+          {
+            "inputs": "empty",
+            "phase": "new",
+            "checks": 11,
+            "moduleRelativeMs": {
+              "window-created": 398.55,
+              "loaded": 602.44,
+              "painted-hidden": 603.86,
+              "interactive": 637.42,
+              "controls-ready": 659.87
+            },
+            "mockShortcutActions": [
+              "nod",
+              "look-left",
+              "look-right",
+              "neutral"
+            ],
+            "foregroundShows": 0,
+            "fixturesUnchanged": 0,
+            "evidence": "b0134fbe9a540c00a9afb7a6e7dbd4fed64932e930aaa7a13c7fa82617bc8c73",
+            "wrapper": "c06e657b1c4ca5ba4bffdc253f2cdfeb0e9c2b85ca39a4529e62ed083a585efb",
+            "data": "d0b386b61ab588a2fc139557658745d7bacb884075ae07dfaa0e84d8400ac8e1"
+          },
+          {
+            "inputs": "empty",
+            "phase": "again",
+            "checks": 11,
+            "moduleRelativeMs": {
+              "window-created": 463.04,
+              "loaded": 704.05,
+              "painted-hidden": 705.58,
+              "interactive": 727.27,
+              "controls-ready": 735.27
+            },
+            "mockShortcutActions": [
+              "nod",
+              "look-left",
+              "look-right",
+              "neutral"
+            ],
+            "foregroundShows": 0,
+            "fixturesUnchanged": 0,
+            "evidence": "a6132ae0efbfe1c4862b3f24dfafcaa2064cf3f3e7476acbadf07b5256daeded",
+            "wrapper": "5029824d368ddcfd12242d745f965403a976b27eb0017a26240c343805f6be9c",
+            "data": "e5cb31e4c38e13875cc77b6e8f23fe182859096aff006feb82f0db0e77c9cb1c"
+          },
+          {
+            "inputs": "ready",
+            "phase": "new",
+            "checks": 12,
+            "moduleRelativeMs": {
+              "window-created": 549.98,
+              "loaded": 838.23,
+              "painted-hidden": 839.81,
+              "interactive": 870.28,
+              "preview-ready": 5747.32,
+              "controls-ready": 5773.15
+            },
+            "mockShortcutActions": [
+              "nod",
+              "look-left",
+              "look-right",
+              "neutral",
+              "talk"
+            ],
+            "foregroundShows": 0,
+            "fixturesUnchanged": 18,
+            "evidence": "9a4b0b3f06494365939707b09e2de1b15676f1a6210071de88292663c048f6a4",
+            "wrapper": "b55917a964cbeca387e76761712e27b0a0948884b4bf41d1cbf49f5b184777ca",
+            "data": "2cf67d602cd1ca316f11f2446655e4c75955387b0f6dbe82afbd4adb6aa68836"
+          },
+          {
+            "inputs": "ready",
+            "phase": "again",
+            "checks": 12,
+            "moduleRelativeMs": {
+              "window-created": 488.68,
+              "loaded": 701.93,
+              "painted-hidden": 703.3,
+              "interactive": 729.64,
+              "preview-ready": 5287.38,
+              "controls-ready": 5287.6
+            },
+            "mockShortcutActions": [
+              "nod",
+              "look-left",
+              "look-right",
+              "neutral",
+              "talk"
+            ],
+            "foregroundShows": 0,
+            "fixturesUnchanged": 18,
+            "evidence": "7b90ba45b7640de9b5ed606b348fd3fc7f2bcd81f12da7fbcd8f6bfde750fac8",
+            "wrapper": "e42bfb8d98a0a5f4263809a8acfe686b126876f7fa2ba586c859a7c2120b3926",
+            "data": "3379eb2f61e7eafdc73a9e61265308c8a8cf9cfe8a55551abb92051b0eb41e09"
+          }
+        ],
+        "scope": "Unmodified bundles with instrumented environment and substituted native boundaries. Window display, system commands, actual shortcuts and camera interfaces stayed off."
+      }
+    }
+  },
+  "comparison": {
+    "comparisonBase": "51c5a7dd84d4b5203ba9e540b13b1bba926c7e9f5e3f1c5617085eeb75cb866a",
+    "firstToStorageFix": {
+      "identical": 327,
+      "changed": [
+        "resources/app/dist/build-info.json",
+        "resources/app/dist/main.cjs",
+        "SOURCE-CODE.zip",
+        "resources/licenses/BUILD-SOURCE-REVISION.txt",
+        "SOURCE-CODE-PROVENANCE.json",
+        "resources/BOOTSTRAP-PACKAGE-INPUTS.json"
+      ],
+      "nativeArtifactsUnchanged": true
+    },
+    "storageToFinal": {
+      "identical": 325,
+      "changed": [
+        "resources/app/dist/build-info.json",
+        "resources/native-windows/BelkaAvatarCamBroker.exe",
+        "resources/native-windows/BelkaAvatarCamCameraSetup.exe",
+        "resources/native-windows/camera-installer-manifest.json",
+        "SOURCE-CODE.zip",
+        "resources/licenses/BUILD-SOURCE-REVISION.txt",
+        "SOURCE-CODE-PROVENANCE.json",
+        "resources/BOOTSTRAP-PACKAGE-INPUTS.json"
+      ],
+      "mainPreloadRendererSame": true,
+      "dllSame": true
+    },
+    "setupBackendSourceUnchangedAcrossThree": true
+  },
+  "finalNativeRegistrationPrecheck": {
+    "readOnlyPreflight": {
+      "source": "9d5f1d6ad4d003c8804e797415f7a33bdb848468309099d7782cd690dbf7f12a",
+      "binary": "f2d33afc590003a61ba7589394af687adfc4311dbe3fe61d071328989dd952eb",
+      "manifest": "0239f4e642a560defa599c25c216d50afb8d34f404f676a8a63bd986b634f469",
+      "preflight": true,
+      "stateSame": true
+    },
+    "fixture": {
+      "exerciseCount": 12,
+      "guestCode": 112,
+      "receipt": "0f9cd7d13a6a73d83a20ddd14aa7ba2a98d1e5fae01ac5759b54dd34f95432e9",
+      "cleanup": "0ae8611bff8fc7e0312d0456e087ef2a47dd3a08b65dbc9f338c357a764e665a",
+      "driver": "8895c4ccbc9d7cf856c471653cc8bb60ba895cbfdd4a286b196d73a6605f1199",
+      "testSource": "e71f2cb8be1e3feee2f64e98dd0e0233c92fc0bd7e6c2d7187d602b7c66a3094",
+      "materials": {
+        "NewBroker.dat": "82f4802319f8ecefd133d091378cbdcff829093f2124822ae7c9c64edc36279f",
+        "NewDll.dat": "fcc6987420f7e14813d1aab6a7fb6a26e8058deb8e957594fc25c1d5daf60266",
+        "NewManager.dat": "256e2b5eb5c2e30f18c290b537ff0b1ce631ceca9fad7203fa3349afac75ad26",
+        "OldBroker.dat": "0faa451a506c90ca5c724dd24dd079bb607f3533327315b19f1ee93bcd8faf2c",
+        "OldDll.dat": "722550154272e76c7646eb036754df2d050b993666abb89f6c2b8858d7f2ee36"
+      },
+      "placement": "6d51509041f93fae8c9cff99ae941e50b2b794347725bbf135d22f415588d199",
+      "guestStopped": true,
+      "hostStateEqual": true
+    },
+    "scope": "File operations only in the offline guest. Simulated ownership and registration, test-only reversal. No system install, device activation or real rollback."
+  },
+  "finalBuild": {
+    "utc": "2026-12-19T01:04:47.717228+00:00",
+    "exe": "82f4802319f8ecefd133d091378cbdcff829093f2124822ae7c9c64edc36279f",
+    "broker": "1475b27c7f930332097081bc0d090a083e18ae3a0be0b2083233aace76e7b6d2",
+    "headers": {
+      "belka_ipc.hpp": "452eadcd97fed1bbc1b20b724ab0837fe061e42dd3215e074fa4f53f0d873548",
+      "frame-deadline.hpp": "73b8f798563dd5e4fec2119efb93385f2fc13638cd78cd9279b1e7efcd87938f"
+    },
+    "compiler": "fe251ef50a1545b1b0835ee17b1e785459712b38d79e45b5c1d3d28970a36619",
+    "platform": "x64",
+    "sdk": "10.0.26100.0",
+    "executedProduct": false,
+    "sharedDll": "fcc6987420f7e14813d1aab6a7fb6a26e8058deb8e957594fc25c1d5daf60266",
+    "sharedDllSource": "85eae19fcd4cf05a07010394fcaef03eb66499f7",
+    "retainedSourceChecked": true,
+    "lifecycleMockPassed": 40,
+    "managerExecuted": false,
+    "systemRegistration": false
+  },
+  "localDelivery": {
+    "fileCount": 14,
+    "packageFiles": 4,
+    "totalBytes": 899303484,
+    "receiptDigests": {
+      "CHECKSUMS.txt": "258e8a059534f405c378c3df3bab2df7a2f766e281cdcd3ff6781ad24a3664d1",
+      "delivery.json": "9340baa996f39c1424919db60bd6bbb106411a82b3664711279f2a84b773757a",
+      "INSTALL-VERIFICATION.json": "c46d44ee8f3e0196360c14daff067675205039197ec82ca16e80a8895a5d1999",
+      "PRIVACY-VERIFICATION.json": "256f83567db923a07cf96d7da5745c91f9911937b5ea4370218b75b908594dd6",
+      "SOURCE-BUILD-VERIFICATION.json": "113f24de5abf6586ab27a99828b19ae7f5e4e5d427cf3d62f3cac08a7d37e8ea"
+    },
+    "published": false
+  },
+  "finalHostCheck": {
+    "utc": "2026-12-19T01:18:57.517799+00:00",
+    "manifestSha256": "b1eab2377dc858d360fdd183707cf127912324f3883bae8657f4ac0ff5ac9532",
+    "scriptSha256": "dcc601b65e21841bef3dff62858e1ece923e5a1359b4714f5b94e2b8b836cd1b",
+    "stdoutSha256": "58171d0ca5e9abc9b0d78a7f99f3a988bb0c264ccd5e00a535d9739875867c5b",
+    "baselineMatch": true,
+    "hostRollbackProven": false
+  },
+  "status": {
+    "scopedStatic": "PASS_WITH_LIMITS",
+    "storageProbe": "PASS",
+    "isolatedPackageLaunch": "PASS",
+    "deadlineBoundary": "PASS",
+    "oldJunctionRetest": "PASS",
+    "cameraRecoveryFixture": "PASS",
+    "hostCameraRollback": "BLOCKED",
+    "candidateWindowsVirtualCamera": "BLOCKED",
+    "deviceFps": "BLOCKED",
+    "visibleGui": "NOT_RUN",
+    "actualOsKeys": "NOT_RUN",
+    "meetingReceiver": "NOT_RUN",
+    "humanAppearance": "NOT_RUN",
+    "macPhysical": "NOT_RUN",
+    "independentCandidateReview": "NOT_RUN",
+    "stableRelease": "NOT_APPROVED"
+  },
+  "timingEvidence": {
+    "path": "docs/evidence/windows-cadence-20261219.json",
+    "sha256": "f7dd7a791a830906e565475c9753583a00b8d75e6e930f6ef8489bf27bf7df5c"
+  }
+}

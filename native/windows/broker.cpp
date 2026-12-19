@@ -29,6 +29,7 @@
 #include <thread>
 #include <vector>
 #include "belka_ipc.hpp"
+#include "frame-deadline.hpp"
 using Microsoft::WRL::ComPtr;
 using Clock = std::chrono::steady_clock;
 namespace ipc = belka::ipc;
@@ -351,6 +352,7 @@ class Decoder {
     const Options& o_; const std::array<std::uint8_t, 16> session_;
 public:
     explicit Decoder(const Options& o) : o_(o), session_(uuidBytes(o.session)) {}
+    bool receivingFrame() const { return frame_ != nullptr; }
     bool feed(const std::uint8_t* data, std::size_t size, Queue& queue) {
         while (size) {
             if (!frame_) {
@@ -468,7 +470,16 @@ int session(const Options& o) {
             if (finished) break;
             double now = nowMs();
             if (!sent && now - ready > o.timeoutMs) throw Failure("first_frame_timeout", "No complete frame arrived before timeout; stop and restart output");
-            if (now >= next) {
+            // Do not repeat a frame just before its successor becomes eligible.
+            // Keep servicing stdin and STOP while waiting. Never shift the base clock.
+            double wake = next;
+            if (queue.last && !queue.pending.empty())
+                wake = belka::bufferedDeadline(next, queue.pending.front()->arrived, o.bufferMs, o.fps);
+            // A single BGRA frame spans many reads. At zero buffer, finish an
+            // in-flight frame before repeating, but never wait for more bytes.
+            const bool draining = available && decoder.receivingFrame() && queue.last &&
+                queue.pending.empty() && belka::canFinishFrame(next, now, o.bufferMs, o.fps);
+            if (now >= wake && !draining) {
                 bool fresh = queue.select(now - o.bufferMs);
                 if (queue.last) {
                     { std::lock_guard<std::mutex> lock(shared.mutex); shared.published = queue.last; shared.count = ++sent; }
@@ -476,6 +487,7 @@ int session(const Options& o) {
                     if (sent == 1) receipts.emit("first_frame", ",\"sequence\":" + std::to_string(queue.last->sequence) + ",\"capturedAtUs\":" + json(std::to_string(queue.last->captured)) + counters());
                 }
                 next = (std::max)(next + 1000.0 / o.fps, nowMs());
+                wake = next;
             }
             now = nowMs();
             if (now >= report) {
@@ -483,7 +495,7 @@ int session(const Options& o) {
                     << ",\"queue\":{\"pending\":" << queue.pending.size() << ",\"dropped\":" << queue.dropped << ",\"rejected\":" << queue.rejected << ",\"retainedBytes\":" << queue.retained() << '}';
                 receipts.emit("frames", fields.str()); report = now + o.reportMs;
             }
-            if (!available) WaitForSingleObject(stop.get(), static_cast<DWORD>((std::max)(1.0, (std::min)(5.0, next - now))));
+            if (!available) WaitForSingleObject(stop.get(), static_cast<DWORD>((std::max)(1.0, (std::min)(5.0, wake - now))));
         }
         if (shared.pipeFailure) throw Failure("pipe_failed", "Native pipe worker failed or did not cancel within its bounded deadline");
         if (!finished) reason = "signal";

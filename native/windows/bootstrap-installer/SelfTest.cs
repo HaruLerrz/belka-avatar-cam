@@ -402,6 +402,66 @@ namespace BelkaAvatarCam.BootstrapSetup {
                     Assert(File.ReadAllText(Path.Combine(staged, "data", "original.txt")) == "keep original private data", "Original private data deleted"); Assert(File.ReadAllText(Path.Combine(backup, "data", "new.txt")) == "preserve new unknown data too", "New private data deleted");
                 }
             });
+            foreach (bool fail in new[] { false, true }) {
+                Case(fail ? "transient data lock during rollback" : "transient data lock during activation", () => {
+                    string parent = Path.Combine(Root, fail ? "locked-rollback" : "locked-activate");
+                    string target = Path.Combine(parent, "app");
+                    using (Bundle bundle = Bundle.Open(Path.Combine(Root, "good.exe"))) {
+                        Installation.Install(bundle, target, CancellationToken.None, null, false, null);
+                        Directory.CreateDirectory(Path.Combine(target, "data"));
+                        File.WriteAllText(Path.Combine(target, "data", "one.txt"), "original");
+                        Thread release = null;
+                        bool caught = false;
+                        try {
+                            Installation.Install(bundle, target, CancellationToken.None, null, false, point => {
+                                if (point != "after-data-moved") return;
+                                string stage = Directory.GetDirectories(parent, Policy.StagePrefix + "*").Single();
+                                var busy = new FileStream(Path.Combine(stage, "data", "one.txt"), FileMode.Open, FileAccess.Read, FileShare.Read);
+                                release = new Thread(() => { Thread.Sleep(220); busy.Dispose(); });
+                                release.Start();
+                                if (fail) throw new IOException("test rollback");
+                            });
+                        } catch (IOException err) {
+                            if (err.Message != "test rollback") throw;
+                            caught = true;
+                        } finally {
+                            if (release != null) release.Join();
+                        }
+                        Assert(release != null && caught == fail, "Wrong transaction result");
+                        Assert(Directory.GetDirectories(parent).Single() == target, "Unfinished transaction");
+                        Assert(File.ReadAllText(Path.Combine(target, "data", "one.txt")) == "original", "Lost original data");
+                        Installation.Existing(target, CancellationToken.None);
+                    }
+                });
+            }
+            Case("persistent lock retains both the original data and the program backup", () => {
+                string parent = Path.Combine(Root, "persistently-locked");
+                string target = Path.Combine(parent, "app");
+                using (Bundle bundle = Bundle.Open(Path.Combine(Root, "good.exe"))) {
+                    Installation.Install(bundle, target, CancellationToken.None, null, false, null);
+                    Directory.CreateDirectory(Path.Combine(target, "data"));
+                    File.WriteAllText(Path.Combine(target, "data", "keep.txt"), "retained");
+                    FileStream busy = null;
+                    string stage = null, backup = null;
+                    try {
+                        Installation.Install(bundle, target, CancellationToken.None, null, false, point => {
+                            if (point != "after-data-moved") return;
+                            stage = Directory.GetDirectories(parent, Policy.StagePrefix + "*").Single();
+                            backup = Directory.GetDirectories(parent, Policy.BackupPrefix + "*").Single();
+                            busy = new FileStream(Path.Combine(stage, "data", "keep.txt"), FileMode.Open, FileAccess.Read, FileShare.Read);
+                            throw new IOException("force rollback while locked");
+                        });
+                        throw new Exception("Expected a bounded rollback failure");
+                    } catch (SetupFailure err) {
+                        Assert(err.Code == "private_data_preserved" && err.Message.Contains(stage) && err.Message.Contains(backup), "Missing recovery locations");
+                    } finally {
+                        if (busy != null) busy.Dispose();
+                    }
+                    Assert(File.ReadAllText(Path.Combine(stage, "data", "keep.txt")) == "retained", "Private data changed");
+                    Installation.Existing(backup, CancellationToken.None);
+                    Installation.Existing(stage, CancellationToken.None);
+                }
+            });
             int failed = 0; foreach (object row in Results) { var text = Policy.Json.Serialize(row); if (text.Contains("\"status\":\"failed\"")) failed++; }
             Console.WriteLine(Policy.Json.Serialize(new { status = failed == 0 ? "pass" : "failed", tests = Results, passed = Results.Count - failed, failed = failed, applicationExecuted = false, guiOpened = false, networkUsed = false, realLocalAppDataUsed = false }));
             return failed == 0 ? 0 : 1;
