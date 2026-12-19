@@ -341,8 +341,16 @@ class PipeServer {
         } catch (...) { shared_.pipeFailure = true; SetEvent(shared_.stop); }
     }
 public:
-    explicit PipeServer(Shared& shared) : shared_(shared), pipe_(createPipe()), thread_([this] { work(); }) {}
-    ~PipeServer() { SetEvent(shared_.stop); CancelIoEx(pipe_.get(), nullptr); if (thread_.joinable()) thread_.join(); }
+    // Reserve the only instance without serving clients until the installation is verified.
+    explicit PipeServer(Shared& shared) : shared_(shared), pipe_(createPipe()) {}
+    void start() { thread_ = std::thread([this] { work(); }); }
+    void stopServing() {
+        if (!thread_.joinable()) return;
+        SetEvent(shared_.stop);
+        CancelIoEx(pipe_.get(), nullptr);
+        thread_.join();
+    }
+    ~PipeServer() { stopServing(); }
 };
 std::uint16_t u16(const std::uint8_t* p) { return static_cast<std::uint16_t>(p[0] | (p[1] << 8)); }
 std::uint32_t u32(const std::uint8_t* p) { return std::uint32_t(p[0]) | (std::uint32_t(p[1]) << 8) | (std::uint32_t(p[2]) << 16) | (std::uint32_t(p[3]) << 24); }
@@ -441,12 +449,15 @@ int session(const Options& o) {
     try {
         std::string config = ",\"width\":" + std::to_string(o.width) + ",\"height\":" + std::to_string(o.height) + ",\"fps\":" + std::to_string(o.fps) + ",\"bufferMs\":" + std::to_string(o.bufferMs);
         receipts.emit("helper_started", ",\"platform\":\"win32\",\"architecture\":\"x64\",\"maxPendingFrames\":8" + config);
+        // MFCreateVirtualCamera can reopen the current user's existing device.
+        // A second producer must lose the pipe race before it can acquire or stop that device.
+        server = std::make_unique<PipeServer>(shared);
         allowFrameServerIdentityQueries();
         if (!o.simulate) {
             if (!protectedInstall() || !equalPath(registeredPath(), sourcePath())) throw Failure("registration_required", "Use the protected Belka installer to register the native component first");
             runtime = std::make_unique<MediaRuntime>(); api = std::make_unique<CameraApi>(); camera = api->make();
         }
-        server = std::make_unique<PipeServer>(shared);
+        server->start();
         if (camera) require(camera->Start(nullptr), "camera_unavailable", "Cannot start native camera; check camera privacy and installed component");
         receipts.emit("device_opened", ",\"device\":" + json(o.simulate ? "simulation://native-broker" : "Belka Avatar Cam Windows Virtual Camera") + ",\"versions\":{},\"frameServerAccess\":{\"processQueryLimited\":true,\"tokenQuery\":true,\"scope\":\"own_runtime_objects\"}" + config);
         HANDLE input = GetStdHandle(STD_INPUT_HANDLE); DWORD type = GetFileType(input);
@@ -505,9 +516,12 @@ int session(const Options& o) {
     } catch (const std::exception& e) {
         reason = "output_failed"; code = 2; receipts.emit("error", ",\"code\":\"output_failed\",\"message\":\"Native camera output failed.\",\"detail\":" + json(e.what()));
     }
-    SetEvent(stop.get()); server.reset();
+    SetEvent(stop.get());
+    if (server) server->stopServing();
     if (camera) { HRESULT hr = camera->Stop(); HRESULT shutdown = camera->Shutdown(); camera.Reset(); if (FAILED(hr) || FAILED(shutdown)) { reason = "close_failed"; code = 2; } }
     api.reset(); runtime.reset(); consoleStop = nullptr; SetConsoleCtrlHandler(control, FALSE);
+    // Keep the exclusive handle until Stop/Shutdown and Media Foundation teardown have returned.
+    server.reset();
     receipts.emit("stopped", ",\"reason\":" + json(reason) + counters() + ",\"elapsedMs\":" + std::to_string(nowMs() - started)); return code;
 }
 } // namespace
