@@ -80,7 +80,7 @@ final class ProducerRun {
         return ["stage": published > 0 ? "published-by-extension" : (sent > 0 ? "queued-to-extension" : "not-enqueued"),
             "extensionPublishedFrames": published, "firstFramePublished": published > 0,
             "sourceStreamActive": stats["sourceStreamActive"] ?? false, "extensionStatsAvailable": !stats.isEmpty, "consumerVerified": false,
-            "meaning": "queue acceptance and source.send are separate; Webex rendering is unverified"]
+            "meaning": "queue acceptance and source.send are separate; meeting receiver rendering is unverified"]
     }
     func requestStop(_ text: String, error: String? = nil) {
         lock.lock(); defer { lock.unlock() }
@@ -100,7 +100,7 @@ final class ProducerRun {
     }
     func fail(_ code: String, _ detail: String) -> Never {
         requestStop(code, error: detail)
-        emit("error", ["code": code, "message": "Belka 鏡頭元件尚未就緒或影格傳送失敗，請停止後重試並查看診斷。", "detail": detail])
+        emit("error", ["code": code, "message": "Belka 鏡頭無法送出畫面。請停止後重試，並查看診斷資訊。", "detail": detail])
         finish(2)
     }
     func start() {

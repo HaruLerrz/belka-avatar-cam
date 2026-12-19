@@ -65,7 +65,7 @@ export function shortcutLabel(value: string, platform: string): string {
   const canonical = normalizeShortcutAccelerator(value, platform);
   if (!canonical) {
     return platform !== 'darwin' && /(^|\+)\s*(Command|Cmd)\s*(\+|$)/i.test(value)
-      ? '不適用此電腦，請重新設定' : '尚未設定';
+      ? '不適用此電腦，請重新設定' : '未設定';
   }
   const labels: Record<Modifier, string> = platform === 'darwin'
     ? { Control: '⌃', Command: '⌘', Super: '⌘', Alt: '⌥', Shift: '⇧' }

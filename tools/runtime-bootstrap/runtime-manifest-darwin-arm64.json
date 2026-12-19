@@ -515,8 +515,8 @@
       "input": "tools/offline-neutral-motion/bank.py",
       "bundlePath": "assets/tools/bank.py",
       "targetPath": "tools/bank.py",
-      "size": 10621,
-      "sha256": "9e45cabd0597f1f0eaf183b5a8bfcf13ce1fde0d44c95da79815d77ed56cc098",
+      "size": 10626,
+      "sha256": "d6137b0c799798a9cd5570a2861c6ac85e06aa8d01bd1e3c1d70f3c378d1fda6",
       "phase": "install",
       "mode": 420
     },
@@ -524,8 +524,8 @@
       "input": "tools/offline-neutral-motion/proof.py",
       "bundlePath": "assets/tools/proof.py",
       "targetPath": "tools/proof.py",
-      "size": 19529,
-      "sha256": "a92bb09fed64eda98c2d7c47ffa516c506c4fdca9254483263110c1e70eba781",
+      "size": 19534,
+      "sha256": "a29140334d253d398663893b80207eff7ca981caf8152f9b4b20a7f41863a20a",
       "phase": "install",
       "mode": 420
     },
@@ -623,8 +623,8 @@
   "installer": {
     "input": "tools/runtime-bootstrap/installer-macos.py",
     "bundlePath": "installer-macos.py",
-    "size": 21800,
-    "sha256": "b05a3098bd77111032c8c9d45ccd2ad4a72965066980170b9f8e98eaa1cbbfed"
+    "size": 21811,
+    "sha256": "0a28b8b59c97a020af304e47bc2ff0c7da528fd6f6a1d6f1416fef3dc03288f9"
   },
   "installerDependencies": [
     {
@@ -707,7 +707,7 @@
     "full196Frames": "NOT_RUN",
     "speakingV3": "NOT_RUN",
     "cameraDevice": "NOT_RUN",
-    "Webex": "NOT_RUN",
+    "meetingApp": "NOT_RUN",
     "MPS": "NOT_RUN"
   }
 }

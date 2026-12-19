@@ -1,0 +1,593 @@
+{
+  "schemaVersion": 1,
+  "kind": "WINDOWS_PREVIEW_20261219",
+  "integrationBase": "47c6dfadd9498acfabdbbf87d48561274537e7dc",
+  "defaultBranchAtCheck": "75b7410892d2be80646b589a6de62d2a97c62a7d",
+  "build": {
+    "schemaVersion": 1,
+    "version": "0.1.0-dev.6",
+    "buildHash": "10afbfaf10e4",
+    "sourceFingerprint": "10afbfaf10e496f4efd9f21c27aacbbfc18822f30219044931bec82f60aba674",
+    "sourceRevision": "4c37df45cfb917ea25b4c4ad42cba2c7d361f3e4",
+    "productionFiles": 138
+  },
+  "download": {
+    "utc": "2026-12-19T02:54:19.013094+00:00",
+    "id": 488718730,
+    "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-preview-win11-x64-20261219",
+    "tag": "v0.1.0-dev.6-preview-win11-x64-20261219",
+    "revision": "4c37df45cfb917ea25b4c4ad42cba2c7d361f3e4",
+    "publishedUtc": "2026-12-19T02:52:26Z",
+    "prerelease": true,
+    "draft": false,
+    "method": "HTTPS full GET, no credentials or cookies, streamed to SHA-256",
+    "assets": [
+      {
+        "id": 904130490,
+        "name": "BelkaAvatarCam-20261219-10afbfaf10e4-zh-TW.txt",
+        "serverDigest": "sha256:8c2a13e541ae9d62e4920f4ab29ec2a482b229af113644eadc6dc7ddc405c9f3",
+        "utc": "2026-12-19T02:52:29.762052+00:00",
+        "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-preview-win11-x64-20261219/BelkaAvatarCam-20261219-10afbfaf10e4-zh-TW.txt",
+        "finalHost": "release-assets.githubusercontent.com",
+        "bytes": 2503,
+        "sha256": "8c2a13e541ae9d62e4920f4ab29ec2a482b229af113644eadc6dc7ddc405c9f3",
+        "http": 200,
+        "fullBody": true,
+        "seconds": 1.172
+      },
+      {
+        "id": 904130585,
+        "name": "SHA256SUMS-20261219-10afbfaf10e4.txt",
+        "serverDigest": "sha256:6776bc1ef9ba85707ba2bd2ee557301677f4323944ee84fb61f9a48d6c16e49c",
+        "utc": "2026-12-19T02:52:30.875035+00:00",
+        "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-preview-win11-x64-20261219/SHA256SUMS-20261219-10afbfaf10e4.txt",
+        "finalHost": "release-assets.githubusercontent.com",
+        "bytes": 226,
+        "sha256": "6776bc1ef9ba85707ba2bd2ee557301677f4323944ee84fb61f9a48d6c16e49c",
+        "http": 200,
+        "fullBody": true,
+        "seconds": 1.109
+      },
+      {
+        "id": 904123415,
+        "name": "BelkaAvatarCam-20261219-10afbfaf10e4-Setup.exe",
+        "serverDigest": "sha256:dca6cd7e8758c66d8fa50e5ae1fce0c966fe9519a01706532ab5306f2fd60ca0",
+        "utc": "2026-12-19T02:54:16.480496+00:00",
+        "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-preview-win11-x64-20261219/BelkaAvatarCam-20261219-10afbfaf10e4-Setup.exe",
+        "finalHost": "release-assets.githubusercontent.com",
+        "bytes": 197976789,
+        "sha256": "dca6cd7e8758c66d8fa50e5ae1fce0c966fe9519a01706532ab5306f2fd60ca0",
+        "http": 200,
+        "fullBody": true,
+        "seconds": 105.61
+      }
+    ],
+    "priorReleasesPreserved": 10,
+    "priorAttachmentsPreserved": 66,
+    "unchangedPriorTags": 10,
+    "bodySha256": "d6c03f7f87677fbefca4d01f3385c8556afded81409792c2f9a37c7ba2cfd668"
+  },
+  "source": {
+    "readback": {
+      "utc": "2026-12-19T02:48:33.971391+00:00",
+      "anonymous": true,
+      "ref": "refs/heads/codex/windows-preview-20261219",
+      "commit": "4c37df45cfb917ea25b4c4ad42cba2c7d361f3e4",
+      "tree": "3bb9ea3f8120e86cca78ceca9085a66900b58f15",
+      "files": 490,
+      "bytes": 11672721,
+      "verifiedContents": 490,
+      "modeAndObjectChecks": 490,
+      "manifestSha256": "a1bb7737e4d2293bd0b9203f917c962182f7f944581bbbf83786415c0b8651f3"
+    },
+    "policySHA256": "1b7277c59e507f99a773998cde576967d1193cb48fb1bdc6d58bf09fff449c1d",
+    "policyFiles": 488,
+    "parents": [],
+    "sourceZipSHA256": "868fd5f5e77cf06d6939984da928f12dfd5710b493041cdd6f5fdef574b0d620",
+    "embeddedFilesVerifiedAgainstCommit": 490,
+    "workflowCountObserved": 0
+  },
+  "package": {
+    "verifyPayload": {
+      "status": "pass",
+      "kind": "belka-bootstrap-setup-v1",
+      "bytes": 197976789,
+      "payloadBytes": 197853275,
+      "payloadSha256": "d0d18a17fc2bb0cf418042954dac6973c52c55c614c8295d1a61004af1d631a4",
+      "expandedBytes": 438442001,
+      "entryCount": 333,
+      "networkUsed": false,
+      "applicationExecuted": false,
+      "filesWritten": false
+    },
+    "sfxStubSHA256": "1b68c56437e9fecec79a655c802956f9b5af64bcd3f360480103b3f69e9a052d",
+    "manifestSHA256": "447ed851c5ace166d9d87287ef3fcd7fea677c47129f3904e7ee003c58729672",
+    "comparedWithLocalSetupSha256": "67b21495398a48c4c7dfd4fdc44a41503aae40d1c29f62b4db93dd924ddf23b1",
+    "changed": [
+      {
+        "name": "SOURCE-CODE-PROVENANCE.json",
+        "newSha256": "0bb4620c31d83b80e19581074d2df2a3405aab2377f973aacdd2cbdf83a4ff8d",
+        "previousSha256": "542652b9671e4a1a94741e7666bf008fb4e7d50e497f3f2c4514ddb85e32f55f"
+      },
+      {
+        "name": "SOURCE-CODE.zip",
+        "newSha256": "868fd5f5e77cf06d6939984da928f12dfd5710b493041cdd6f5fdef574b0d620",
+        "previousSha256": "86251d7319bd100e13688e9f51eeda86cc7b01c8efd9a44053f64bdbed996c38"
+      },
+      {
+        "name": "START-HERE.txt",
+        "newSha256": "88a5029b22a199e6fe4d831b8ceb4c5f71f962185ca8dfab38c33c6f1ef90ad7",
+        "previousSha256": "fb65fdf29a89c485b667e667c664864a80d58f3c538f6daa69b8ed071435adc7"
+      },
+      {
+        "name": "resources/BOOTSTRAP-PACKAGE-INPUTS.json",
+        "newSha256": "d3f0b3be7985a402cab31df68ab55cbf8ac041b71a3f4939c2a6053e5178c89f",
+        "previousSha256": "3445dfeb0fa39e3116d64d10279294ff43278eaeafaf9b98d44a5eb93a02b0c4"
+      },
+      {
+        "name": "resources/app/dist/build-info.json",
+        "newSha256": "4722186dbaa539580488cb7f7039303f1b9fda55f6e9fe1fc317fedd0f93ff14",
+        "previousSha256": "5fe85f6b943dfe5b5e1976965c9ff654af1631ad64e63c145790064b019109e4"
+      },
+      {
+        "name": "resources/app/dist/main.cjs",
+        "newSha256": "dd7e89b4b3d5307db611a6def33b2875ec6fbd973c343c47efa426d1eaffe06c",
+        "previousSha256": "5a6fb616de0aa4ccc17b7d505c5ae9eb040255acd6580997574c39a5c0833904"
+      },
+      {
+        "name": "resources/app/dist/renderer/controller.js",
+        "newSha256": "2de14b682ef9b77d99a01d546f0e71ee41e97affbfb289b02066a2c0ece74521",
+        "previousSha256": "2370ab4fbda407ca94873030fd2ac1212542a664f46fcda2a8faa97e4393ee1f"
+      },
+      {
+        "name": "resources/app/dist/renderer/index.html",
+        "newSha256": "66c7d2cc568b6ae1887b87fa195515c629bedcdf1961093da5ad6fe05aae43c4",
+        "previousSha256": "264099a3783ecf17903c15bb5c64987a259f2ccb90c0d4a071d97f0f8181d957"
+      },
+      {
+        "name": "resources/app/dist/renderer/renderer.js",
+        "newSha256": "8a8d3ba0962c30bda134ecc47a642a0ec966335abd9cee9a033d1a19d8477d12",
+        "previousSha256": "363e0e62dec2e2be18ae39b5601b1233d5ae70713a9a95b2876ce923963916d5"
+      },
+      {
+        "name": "resources/licenses/BUILD-SOURCE-REVISION.txt",
+        "newSha256": "08fa89a4d829282f0bbfe442992b146e4adcdcf506cf97624f7387501a0cc230",
+        "previousSha256": "c524fa80e10b825d5d0a0ba62e44ff5f3016a5ae35ca88162ec24be556d10229"
+      }
+    ],
+    "same": 323,
+    "expandedBytes": 438442001,
+    "verifiedMemberCRCsAndHashes": 333,
+    "authenticode": "unsigned"
+  },
+  "privacy": {
+    "knownReferenceGroups": 22,
+    "knownMatches": 0,
+    "changedContentPatternsFlagged": 0,
+    "addedMedia": 0,
+    "mapsIncluded": 0,
+    "inheritedRelativeMapBasenamesInChangedJS": 3,
+    "scope": "Known references in the source archive and changed payload. Checked changed members and source delta for home paths, credential patterns, contact data, source maps and meeting app labels. Unchanged content compared by hash.",
+    "privateVerificationReceiptSHA256": "97218586e5db38075194e9605b7dca08e32215fedc915094ef38077d986559dc"
+  },
+  "camera": {
+    "hostOS": "Windows 11 x64",
+    "installationUTC": "2026-12-19T02:21:11.939023+00:00",
+    "exit": 0,
+    "managerReceiptSha256": "f56824b82a7af046991a3d64ee3aeb09954b519359f9f7fa50bd34ec20606e51",
+    "installedAndPackagedIdentical": true,
+    "cameraPackageFiles": {
+      "BelkaAvatarCamBroker.exe": "9bb039b9dae4c1748d6e73a047a9075b132c559b8f2ab5d29b93147f18715954",
+      "BelkaAvatarCamCameraSetup.exe": "001db8b14093a6da8882f674c6aec23395cbfdc76c20b6611dd3d4434aab02d6",
+      "BelkaAvatarCamSource.dll": "fcc6987420f7e14813d1aab6a7fb6a26e8058deb8e957594fc25c1d5daf60266",
+      "camera-installer-manifest.json": "170200bcc78b43dc8f13a0fb458a935c11642b47a4f1dcce5f5166a85e665294"
+    },
+    "managementStatePreserved": true,
+    "test": {
+      "utc": "2026-12-19T02:23:08.122553+00:00",
+      "native": true,
+      "preAndPostAbsent": true,
+      "receiver": "159.0.4402.55",
+      "processesClosed": true
+    },
+    "source": "Synthetic BVC1, 1280x720, 8 fps, local receiver",
+    "trials": [
+      {
+        "competition": {
+          "component": "9bb039b9dae4c1748d6e73a047a9075b132c559b8f2ab5d29b93147f18715954",
+          "width": 1280,
+          "height": 720,
+          "track": 1,
+          "audio": 0,
+          "exact": true,
+          "evidence": "realOS",
+          "buffer": 0,
+          "first": 634.7,
+          "second": "pipe_unavailable",
+          "totalCallbacks": 131,
+          "callbacksAfter": 110,
+          "afterForMs": 5037.0,
+          "differentSignatures": 41,
+          "lastState": "live",
+          "reconnectedMs": 348.1,
+          "reconnectedFrames": 42
+        },
+        "receiptSha256": "158d336a175cd06a8a610f5f510c025a13e144adb2ed2f8a0dd143ee3933673a",
+        "timing": {
+          "bufferMs": 0,
+          "submitted": 118,
+          "accepted": 45,
+          "unknownSamples": 0,
+          "p50Ms": 220.65,
+          "p95Ms": 242.48,
+          "maxMs": 246.22,
+          "minMs": 191.68,
+          "expectedDisplayP50Ms": 239.71,
+          "source": "BVC1 before write → first video callback (same PC wall clock)",
+          "nativeExit": 0,
+          "stopped": true
+        },
+        "timingSha256": "17f3221cdd8632a0317e681db46df5a4132cbdf345423c36f14392d16ec0ef9f"
+      },
+      {
+        "competition": {
+          "component": "9bb039b9dae4c1748d6e73a047a9075b132c559b8f2ab5d29b93147f18715954",
+          "width": 1280,
+          "height": 720,
+          "track": 1,
+          "audio": 0,
+          "exact": true,
+          "evidence": "realOS",
+          "buffer": 200,
+          "first": 367.3,
+          "second": "pipe_unavailable",
+          "totalCallbacks": 130,
+          "callbacksAfter": 112,
+          "afterForMs": 5123.99,
+          "differentSignatures": 42,
+          "lastState": "live",
+          "reconnectedMs": 378.9,
+          "reconnectedFrames": 42
+        },
+        "receiptSha256": "8d1d178143dd656e2b7a1e8dc7452ed1ad599cf405dacec76d58cc057e3a23c4",
+        "timing": {
+          "bufferMs": 200,
+          "submitted": 114,
+          "accepted": 45,
+          "unknownSamples": 0,
+          "p50Ms": 350.25,
+          "p95Ms": 375.43,
+          "maxMs": 385.34,
+          "minMs": 317.2,
+          "expectedDisplayP50Ms": 366.55,
+          "source": "BVC1 before write → first video callback (same PC wall clock)",
+          "nativeExit": 0,
+          "stopped": true
+        },
+        "timingSha256": "20d384872e0f4bfb7ca48f9cc1b284995b9c8c16b3572e37c30b595663338194"
+      }
+    ]
+  },
+  "tests": {
+    "typecheck": 0,
+    "build": 0,
+    "targeted": {
+      "utc": "2026-12-19T02:39:50.377053+00:00",
+      "exit": 0,
+      "counts": {
+        "tests": "372",
+        "pass": "372",
+        "fail": "0",
+        "cancelled": "0",
+        "skipped": "0",
+        "todo": "0"
+      },
+      "tests": [
+        "acceleration.test.ts",
+        "actions-shortcuts.test.ts",
+        "asset-plan.test.ts",
+        "avatar-persistence.test.ts",
+        "body-layer-instructions.test.ts",
+        "body-layer.test.ts",
+        "camera-backend.test.ts",
+        "camera-installer.test.ts",
+        "camera-scene-instructions.test.ts",
+        "component-installation.test.ts",
+        "component-storage.test.ts",
+        "expression-main.test.ts",
+        "expression-ui.test.ts",
+        "generated-alignment.test.ts",
+        "light-component-installation.test.ts",
+        "mac-camera-backend.test.ts",
+        "mac-component-installation.test.ts",
+        "mac-obs-setup.test.ts",
+        "mac-portable-storage.test.ts",
+        "motion-bundle.test.ts",
+        "motion-preparation.test.ts",
+        "photo-preparation-content-rect.test.ts",
+        "photo-preparation.test.ts",
+        "prepared-bundle.test.ts",
+        "shortcut-labels.test.ts",
+        "source-expression.test.ts",
+        "source-framing.test.ts",
+        "source-photo-error.test.ts",
+        "source-scene-main.test.ts",
+        "source-scene-storage.test.ts",
+        "source-scene-workflow.test.ts",
+        "speaking-preparation.test.ts",
+        "startup-main.test.ts",
+        "startup-renderer.test.ts",
+        "virtualcam-supervisor.test.ts"
+      ],
+      "digest": "bed2e3eb2506e18d8cd42cab3f98a77ed6ae495a9c719794c8d0dd2d523df62a"
+    },
+    "guest": {
+      "scope": "Windows Sandbox, isolated installer backend, hidden app smoke, synthetic data",
+      "seeds": 18,
+      "install": true,
+      "reinstall": true,
+      "launches": [
+        {
+          "index": 0,
+          "materials": "empty",
+          "hiddenTitleAtMs": 11600,
+          "mainLoadStdoutAtMs": 12099,
+          "quitMs": 536
+        },
+        {
+          "index": 1,
+          "materials": "empty",
+          "hiddenTitleAtMs": 3998,
+          "mainLoadStdoutAtMs": 4246,
+          "quitMs": 83
+        },
+        {
+          "index": 2,
+          "materials": "fixture",
+          "hiddenTitleAtMs": 4108,
+          "mainLoadStdoutAtMs": 4334,
+          "quitMs": 161
+        },
+        {
+          "index": 3,
+          "materials": "fixture",
+          "hiddenTitleAtMs": 3714,
+          "mainLoadStdoutAtMs": 3988,
+          "quitMs": 88
+        }
+      ],
+      "closed": true
+    },
+    "guestReceiptSHA256": "f7d3008e0e4c23ab19c12640421f5b11c9ebb65c9e516193cdb0246002b4558f",
+    "layout": {
+      "cases": [
+        {
+          "width": 720,
+          "height": 620,
+          "labels": [
+            "資料位置與移除",
+            "第一次設定與鏡頭問題"
+          ],
+          "viewport": 720,
+          "scroll": 720,
+          "overflow": [],
+          "button": "管理／移除系統鏡頭"
+        },
+        {
+          "width": 1024,
+          "height": 720,
+          "labels": [
+            "資料位置與移除",
+            "第一次設定與鏡頭問題"
+          ],
+          "viewport": 1024,
+          "scroll": 1024,
+          "overflow": [],
+          "button": "管理／移除系統鏡頭"
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "labels": [
+            "資料位置與移除",
+            "第一次設定與鏡頭問題"
+          ],
+          "viewport": 1280,
+          "scroll": 1280,
+          "overflow": [],
+          "button": "管理／移除系統鏡頭"
+        }
+      ],
+      "utc": "2026-12-19T02:53:48.671750+00:00",
+      "setup": "dca6cd7e8758c66d8fa50e5ae1fce0c966fe9519a01706532ab5306f2fd60ca0",
+      "source": "697c6697ec5c9e0e17ffdd41a363b67cb351e5c6623f6c7fa67f31349080f0fb",
+      "scope": "Packaged HTML/CSS only; headless, local resources, no app JavaScript or device"
+    },
+    "compatibility": {
+      "utc": "2026-12-19T02:56:03.193491+00:00",
+      "status": "PASS",
+      "setup": "dca6cd7e8758c66d8fa50e5ae1fce0c966fe9519a01706532ab5306f2fd60ca0",
+      "compiledScriptAndMarkupScanned": 6,
+      "unicodeEscapeDecoding": true,
+      "matches": 0,
+      "workerNotices": 10,
+      "backupNotices": 6,
+      "duplicatePreviewPromptsCoalesced": true,
+      "unrelatedTextRetained": true,
+      "resultsSha256": "25c204aebc5cad5c02cd0b9527dd63d33f4486aa2d9a5e002bdc2d7cfaeb6c8f"
+    }
+  },
+  "wording": {
+    "unit": "Pattern matches, including operational states and historical material. Before and after counts use the same dictionary. Report files introduce no matches.",
+    "before": {
+      "count": 455,
+      "files": 117,
+      "primaryPhrases": [
+        11,
+        225
+      ],
+      "groups": {
+        "other": 18,
+        "guide": 140,
+        "code": 134,
+        "history": 116,
+        "test": 10,
+        "tools": 37
+      },
+      "application": {
+        "files": 75,
+        "phraseHits": 123
+      },
+      "userGuide": {
+        "files": 7,
+        "phraseHits": 46
+      },
+      "packageAndInstaller": {
+        "files": 4,
+        "phraseHits": 9
+      }
+    },
+    "after": {
+      "count": 139,
+      "files": 42,
+      "primaryPhrases": [
+        2,
+        45
+      ],
+      "groups": {
+        "other": 3,
+        "guide": 3,
+        "history": 116,
+        "code": 6,
+        "test": 1,
+        "tools": 10
+      },
+      "application": {
+        "files": 76,
+        "phraseHits": 0
+      },
+      "userGuide": {
+        "files": 7,
+        "phraseHits": 0
+      },
+      "packageAndInstaller": {
+        "files": 4,
+        "phraseHits": 0
+      }
+    },
+    "retained": {
+      "historical": 116,
+      "cameraAndRebootErrors": 6,
+      "pinnedRuntimeMessages": 10,
+      "collaborationRules": 3,
+      "acceptanceLabels": 2,
+      "thirdPartyUsage": 1,
+      "test": 1
+    }
+  },
+  "deliveryCheck": {
+    "files": 14,
+    "status": "PASS",
+    "issues": [],
+    "readOnly": true,
+    "stalePackageBytes": 0,
+    "releaseBytes": 899332910,
+    "checkedArtifactBytes": 899289891
+  },
+  "olderReleaseTextOnly": {
+    "pages": 8,
+    "retainedAttachments": 60,
+    "snapshots": [
+      {
+        "id": 481063214,
+        "bodySha256": "bffedc10f28433fb5b94b5cb9053ba94d6db64b3cf40baf6964e17d757e9fe51",
+        "unchangedAssetCount": 8,
+        "preservedMetadataAndAssetSha256": "9f830002be1c5a2ab11a879e044ef81a8df0f49da82b03c9316906f21040ca40"
+      },
+      {
+        "id": 481063344,
+        "bodySha256": "3f8eb972cce060237d95feb16d29afdf6cef5b55a357ca31bcf10e0d40366e90",
+        "unchangedAssetCount": 8,
+        "preservedMetadataAndAssetSha256": "9b8e76e847ee5ce774497ca40fe1854238897d0c7d7558008c2fc93c3e913cef"
+      },
+      {
+        "id": 480751112,
+        "bodySha256": "b79ab93360f30a0381d92eaecf40d453d22f680222c4e116118e0cd4042fd466",
+        "unchangedAssetCount": 8,
+        "preservedMetadataAndAssetSha256": "e53cb11f25c67c2c1a3e2fcd73933f8afae67d61f68716cebd996babd9a7287f"
+      },
+      {
+        "id": 480751069,
+        "bodySha256": "370eb5df1a7dd33af6f2109fcbb393a6afed67a9fb087959cfe3ea939b824f8e",
+        "unchangedAssetCount": 8,
+        "preservedMetadataAndAssetSha256": "5d2e5c897ff6cafc0655c1ca080105091ece3156acfb989aa21771d9af9e663d"
+      },
+      {
+        "id": 477626135,
+        "bodySha256": "d0ba1b9547a26eb513ec65ac1b39c3dc9eb50e35b348aa83412313beec4da9be",
+        "unchangedAssetCount": 14,
+        "preservedMetadataAndAssetSha256": "fe76f6799faa1030f170b751677a067f28fbd5db4a156064d2a5f8715a22ecc1"
+      },
+      {
+        "id": 474699740,
+        "bodySha256": "bfd97c8c7172c91947f81ca8be60cacbc72ed177dda693fa9abc8d9b5b26a39d",
+        "unchangedAssetCount": 14,
+        "preservedMetadataAndAssetSha256": "047c44987566ace2eef36a2bfcfec8d30cca363855132ac9275a17bce64cfa2f"
+      },
+      {
+        "id": 474580723,
+        "bodySha256": "74dbc7fd8486a439ce95fa81ba25e7f125d9af8f332581e0c4f81aff61e09a69",
+        "unchangedAssetCount": 0,
+        "preservedMetadataAndAssetSha256": "3892303e43551f26edb717a3b33a7d9b258ce453daad02cfe2ffe32f42d9e591"
+      },
+      {
+        "id": 473385866,
+        "bodySha256": "818920aff16204c3771a84f6aa87cd153274f1b70b4d6e112d8b262a4cd0548d",
+        "unchangedAssetCount": 0,
+        "preservedMetadataAndAssetSha256": "497b7583d58f0d8d7acec4865a561671d555f9c09c247280636f2a1789123f07"
+      }
+    ]
+  },
+  "localTemporaryFiles": {
+    "utc": "2026-12-19T02:55:13.329357+00:00",
+    "removed": true,
+    "groups": {
+      "guest-setup-copy": [
+        1,
+        197976789,
+        197976789
+      ],
+      "staged-setup-copy": [
+        1,
+        197976789,
+        197976789
+      ],
+      "disposable-build-input-copies": [
+        1581,
+        270673261,
+        270673261
+      ],
+      "unit-library-copies": [
+        578,
+        34482170,
+        34482170
+      ],
+      "generated-test-bundles": [
+        79,
+        3519664,
+        3519664
+      ]
+    },
+    "files": 2240,
+    "logical": 704628673,
+    "onDiskBefore": 704628673
+  },
+  "scope": {
+    "realMeeting": false,
+    "personalPhotos": false,
+    "physicalCamera": false,
+    "microphone": false,
+    "macDeviceTest": false,
+    "stableRelease": false
+  }
+}

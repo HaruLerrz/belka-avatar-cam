@@ -69,7 +69,7 @@ test('invalid or ambiguous accelerator text is rejected without leaking its inte
   for (const value of ['', 'Control', 'Control+', 'Shift+A', 'Control+Alt', 'Control+A+B', 'Ctrl+Control+A',
     'Control+Control+A', 'Control++A', 'Control+中', 'AltGraph+A', 'Command+Super+A']) {
     assert.equal(normalizeShortcutAccelerator(value, 'darwin'), null, value);
-    assert.equal(shortcutLabel(value, 'darwin'), '尚未設定', value);
+    assert.equal(shortcutLabel(value, 'darwin'), '未設定', value);
   }
   assert.equal(normalizeShortcutAccelerator(' Shift + cmdorctrl + q ', 'darwin'), 'Command+Shift+Q');
 });
@@ -82,7 +82,7 @@ test('existing function and navigation bindings preserve their Electron meaning 
     ['PageDown', 'PageDown'], ['Up', 'Up'], ['Down', 'Down'], ['Left', 'Left'], ['Right', 'Right'],
   ]) {
     assert.equal(normalizeShortcutAccelerator('Control+' + input, 'win32'), 'Control+' + canonical, input);
-    assert.notEqual(shortcutLabel('Control+' + input, 'win32'), '尚未設定', input);
+    assert.notEqual(shortcutLabel('Control+' + input, 'win32'), '未設定', input);
   }
   assert.equal(shortcutLabel('Control+Enter', 'win32'), 'Ctrl + Enter');
   assert.equal(shortcutLabel('CommandOrControl+Esc', 'darwin'), '⌘ + Esc');

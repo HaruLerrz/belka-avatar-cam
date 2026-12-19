@@ -1,6 +1,6 @@
 # 完整人物先製作、取景後調整與備料失敗修復
 
-本輪 App **64237c9daa5a**，production source `e333dd7bb3d193d66a3799563cee323c5fee3928`，127 份 production 來源。這是本機 Windows 安裝候選與 Mac 雙架構候選，不代表所有人物自然度或 Mac／Webex 真機已驗收。
+本輪 App **64237c9daa5a**，production source `e333dd7bb3d193d66a3799563cee323c5fee3928`，127 份 production 來源。這是本機 Windows 安裝候選與 Mac 雙架構候選，不代表所有人物自然度或 Mac／會議軟體真機已驗收。
 
 ## 1. 失敗原因與修正
 
@@ -48,7 +48,7 @@ renderer SHA `1d5f41718739db854a0e449f687297f63d5424ac345e6330d610d671431630f2`�
 
 沿用實讀三技能：awesome-design-md 的深色中性層級；awesome-design-systems 的明確動詞、鍵盤／取消與單一可信狀態；open-design 的繁中排版、非同步狀態覆蓋與原資料保留。完整素材確認和製作後動態取景採同一對話框的明確兩種狀態，不新增框架、字體、模型或帳號費用。
 
-三平台完整主包逐一驗包、每包 <200 MB，再核 exact SHA 退休舊 2198 及 Windows 中間檔。Light 原 381,790,103 B ZIP 與已安裝模型沿用。未操作使用者正在執行的 App、前景、攝影機、麥克風或 Webex，沒有付費 CI／代付 API。Mac 仍未簽章／公證，真機啟動、生成、Gatekeeper／OBS 與 Webex 為 NOT_RUN；私人素材的通用自然度與其他硬體組合不因技術 PASS 被宣稱通過。
+三平台完整主包逐一驗包、每包 <200 MB，再核 exact SHA 退休舊 2198 及 Windows 中間檔。Light 原 381,790,103 B ZIP 與已安裝模型沿用。未操作使用者正在執行的 App、前景、攝影機、麥克風或會議軟體，沒有付費 CI／代付 API。Mac 仍未簽章／公證，真機啟動、生成、Gatekeeper／OBS 與會議軟體為 NOT_RUN；私人素材的通用自然度與其他硬體組合不因技術 PASS 被宣稱通過。
 
 最終檔名、SHA、容量與清理收據見[機器摘要](evidence/dev6-full-scene-view-summary.json)。
 

@@ -216,8 +216,8 @@ namespace BelkaAvatarCam.CameraSetup {
                     if (!Native.Attributes(file).HasValue) continue;
                     using (ProtectedHandle handle = ProtectedHandle.Open(file, false)) { }
                     try { using (FileStream exclusive = new FileStream(file, FileMode.Open, FileAccess.ReadWrite, FileShare.None)) { } }
-                    catch (IOException) { throw new SetupFailure("component_in_use", "鏡頭元件仍在使用中。請停止 Belka 輸出，關閉 Webex 等會議程式後，再按一次鏡頭設定；現有檔案尚未更動。"); }
-                    catch (UnauthorizedAccessException) { throw new SetupFailure("component_in_use", "鏡頭元件仍在使用中。請停止 Belka 輸出，關閉 Webex 等會議程式後，再按一次鏡頭設定；現有檔案尚未更動。"); }
+                    catch (IOException) { throw new SetupFailure("component_in_use", "鏡頭元件仍在使用中。請停止 Belka 輸出，關閉會議軟體後，再按一次鏡頭設定；現有檔案尚未更動。"); }
+                    catch (UnauthorizedAccessException) { throw new SetupFailure("component_in_use", "鏡頭元件仍在使用中。請停止 Belka 輸出，關閉會議軟體後，再按一次鏡頭設定；現有檔案尚未更動。"); }
                 }
                 string id = DateTime.UtcNow.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture) + "-" + Guid.NewGuid().ToString("N");
                 string stage = Path.Combine(plan.NativeRoot, "stage-" + id); plan.Ensure(stage);
@@ -244,7 +244,7 @@ namespace BelkaAvatarCam.CameraSetup {
                     Payloads.VerifyFile(brokerPath, PayloadManifest.BrokerBytes, PayloadManifest.BrokerSha256); Payloads.VerifyFile(sourcePath, PayloadManifest.SourceBytes, PayloadManifest.SourceSha256);
                     Register(brokerPath, sourcePath);
                 }
-                return "元件設定完成。請回到 Belka Avatar Cam 開始輸出，再於 Webex 選擇名稱以「Belka Avatar Cam」開頭的鏡頭；Windows 後綴會依系統語言顯示。" + (backup == null ? "" : "\r\n上一版元件已保留：" + backup);
+                return "元件設定完成。請回到 Belka Avatar Cam 開始輸出，再於會議軟體中選擇名稱以「Belka Avatar Cam」開頭的鏡頭；Windows 後綴會依系統語言顯示。" + (backup == null ? "" : "\r\n上一版元件已保留：" + backup);
                 }
             }
         }

@@ -12,7 +12,7 @@ interface MacRequestReceipt { state: string; operation: string; requestId: strin
 interface MacHostBridge { status(): MacHostStatus; request(operation: 'activate' | 'deactivate', callback: (value: MacRequestReceipt) => void): {requestId: string; operation: string; accepted: boolean} }
 const run = promisify(execFile);
 const errorMessage = (error: unknown): string => (error instanceof Error ? error.message : String(error)).slice(0, 1500);
-export interface NativeSetupOptions { getWindow: () => BrowserWindow | null; canChange: () => boolean; locations: CameraLocations }
+export interface NativeSetupOptions { getWindow: () => BrowserWindow | null; canChange: () => boolean; locations: CameraLocations; cameraConfigurationError?:string }
 
 export function registerNativeSetup(options: NativeSetupOptions): { inspect: () => Promise<CameraSetupSnapshot>; command: () => NativeCameraCommand | null } {
   let snapshot: CameraSetupSnapshot = { state: 'checking', backend: null, cameraName: 'Belka Avatar Cam', message: '正在檢查 Belka 鏡頭元件…', canInstall: false };
@@ -21,7 +21,7 @@ export function registerNativeSetup(options: NativeSetupOptions): { inspect: () 
   let windowsInstallerLaunchedAt: number | undefined;
   let activationLaunch: Promise<CameraSetupSnapshot> | undefined;
   let macBridge: MacHostBridge | undefined;
-  const command = (): NativeCameraCommand | null => resolveNativeCamera(options.locations);
+  const command = (): NativeCameraCommand | null => options.cameraConfigurationError?null:resolveNativeCamera(options.locations);
   const emit = (value: CameraSetupSnapshot): CameraSetupSnapshot => { snapshot = value; options.getWindow()?.webContents.send('setup:progress', value); return value; };
   const trusted = (event: IpcMainInvokeEvent): void => {
     if (event.sender !== options.getWindow()?.webContents || !event.senderFrame?.url.startsWith('belka://app/')) throw new Error('無效的操作來源。');
@@ -36,8 +36,9 @@ export function registerNativeSetup(options: NativeSetupOptions): { inspect: () 
     return macBridge;
   };
   const inspectNow = async (): Promise<CameraSetupSnapshot> => {
+    if(options.cameraConfigurationError)return emit({state:'error',backend:null,cameraName:'Belka Avatar Cam',canInstall:false,message:options.cameraConfigurationError});
     const camera = command();
-    if (!camera) return emit({ state: 'unsupported', backend: null, cameraName: 'Belka Avatar Cam', message: '這一版尚未支援這個作業系統或 CPU，請使用對應的 Windows／Mac 安裝包。', canInstall: false });
+    if (!camera) return emit({ state: 'unsupported', backend: null, cameraName: 'Belka Avatar Cam', message: '作業系統或處理器與此版本不相容。請下載適合這台電腦的 Windows 或 Mac 安裝包。', canInstall: false });
     if (!nativeFilesPresent(camera)) return emit({ state: 'component-missing', backend: camera.backend, cameraName: camera.cameraName, message: '這個版本缺少 Belka 鏡頭元件，請使用包含原生鏡頭元件的完整安裝包。', canInstall: false });
     if (camera.backend === 'native-mf') {
       const result = await inspectWindowsCamera(camera);
@@ -60,7 +61,7 @@ export function registerNativeSetup(options: NativeSetupOptions): { inspect: () 
         try {
           const bundledFolder = options.locations.packaged ? path.join(options.locations.resourcesPath, 'native-windows') : path.join(options.locations.root, 'artifacts', 'local', 'native-windows', 'bin');
           await verifiedCameraInstaller(bundledFolder);
-          return emit({ ...result, canInstall: true, message: '第一次使用需安裝 Belka 鏡頭元件。按「安裝鏡頭元件」後，依 Windows 提示允許這次安裝。' });
+          return emit({ ...result, canInstall: true, message: '首次使用請按「安裝鏡頭元件」。核准 Windows 提示後，按「安裝／修復」。' });
         } catch { return emit(result); }
       }
       return emit(result);
@@ -92,7 +93,7 @@ export function registerNativeSetup(options: NativeSetupOptions): { inspect: () 
       const result = await shell.openPath(installer);
       if (result) throw new Error('Windows 無法開啟鏡頭安裝程式：'+result);
       windowsInstallerLaunchedAt = performance.now();
-      return emit({ ...current, state: 'installing', canInstall: false, message: 'Belka 鏡頭管理程式已開啟。選擇安裝／修復並完成 Windows 授權後，請按「重新檢查」。' });
+      return emit({ ...current, state: 'installing', canInstall: false, message: '請在鏡頭管理視窗按「安裝／修復」。完成後按「關閉」，回到這裡按「重新檢查」。' });
     }
     activationPending = true;
     emit({ ...current, state: 'installing', canInstall: false, message: '正在向 macOS 申請啟用 Belka 鏡頭元件…' });
@@ -124,7 +125,7 @@ export function registerNativeSetup(options: NativeSetupOptions): { inspect: () 
     if(!options.canChange())throw new Error('請先停止鏡頭輸出，再管理或移除鏡頭元件。');
     const error=await shell.openPath(manager);if(error)throw new Error('Windows 無法開啟鏡頭管理程式：'+error);
     windowsInstallerLaunchedAt=performance.now();
-    return emit({...current,state:'installing',canInstall:false,canManage:false,message:'鏡頭管理視窗已開啟。選擇安裝／修復或移除，完成後按「重新檢查」。'});
+    return emit({...current,state:'installing',canInstall:false,canManage:false,message:'請在鏡頭管理視窗選擇「安裝／修復」或移除。完成後按「關閉」，再回來按「重新檢查」。'});
   };
   ipcMain.handle('setup:manage',event=>{trusted(event);if(!activationLaunch)activationLaunch=manageWindows().finally(()=>{activationLaunch=undefined;});return activationLaunch;});
   ipcMain.handle('setup:activate', event => {

@@ -16,7 +16,7 @@ if(installed.status!=='PASS'||!installed.runtimePaths)throw new Error('Actual co
 const stamp=new Date().toISOString().replace(/[:.]/g,'-'),id=crypto.randomBytes(5).toString('hex');
 const out=path.join(root,'artifacts/local/neutral-motion-proof','cpu-first-run-'+stamp),work=path.join(root,'.cache','cpu-motion-proof-'+id);
 await fs.mkdir(out);await fs.mkdir(work);
-const report={schemaVersion:1,status:'running',started:new Date().toISOString(),scope:'Production createMotionPreparation with public source, real newly installed Python/CPU Torch/models. No app UI/camera/Webex.',runtimeEvidence,runtimeEvidenceSha256:sha(await fs.readFile(runtimeEvidence)),sourceFiles:[],progressEvents:0,requestedDevice:'cpu',work,bankDirectory:path.join(out,'bank')};
+const report={schemaVersion:1,status:'running',started:new Date().toISOString(),scope:'Production createMotionPreparation with public source, real newly installed Python/CPU Torch/models. No app UI/camera/meeting receiver.',runtimeEvidence,runtimeEvidenceSha256:sha(await fs.readFile(runtimeEvidence)),sourceFiles:[],progressEvents:0,requestedDevice:'cpu',work,bankDirectory:path.join(out,'bank')};
 async function checkpoint(){await fs.writeFile(path.join(out,'evidence.json'),JSON.stringify(report,null,2)+'\n');}
 const runtime=installed.runtimePaths;
 for(const target of [runtime.pythonPath,runtime.scriptPath,runtime.sourceRoot,runtime.modelsRoot])if(!inside(path.join(root,'.cache','ri-proof-4b8f21c6','components'),target))throw new Error('Runtime escaped the dedicated installed proof root');

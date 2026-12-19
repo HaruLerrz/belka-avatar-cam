@@ -2,7 +2,7 @@
 
 本文件為舊 2198 範圍。完整製作的 96 MiB 故障、製作後取景及生圖指令精簡，改見[最新修復紀錄](verification-full-scene-view.md)。原 528 項／addon／UI PASS 不代表完整生成已涵蓋此次案例。
 
-本輪建置 **2198d7a41d4d**，production source `249db37a006316455ab4c27a8675fbff3246b958`，125 份來源。這是本機 Windows 安裝候選與 Mac 雙架構候選；不把技術檢查視為全班自然度、Mac 真機或 Webex 驗收。
+本輪建置 **2198d7a41d4d**，production source `249db37a006316455ab4c27a8675fbff3246b958`，125 份來源。這是本機 Windows 安裝候選與 Mac 雙架構候選；不把技術檢查視為全班自然度、Mac 真機或會議軟體驗收。
 
 ## 1. 現行流程
 
@@ -32,7 +32,7 @@ renderer SHA `a7d17f814705eefb50e77c18bba9b6f32d37d7e0b6180369ab31ec940270a309`�
 
 沿用實讀 awesome-design-md 的 Raycast 中性層級、awesome-design-systems 的 Apple／Fluent 操作命名與鍵盤／取消、open-design 的繁中排版及 state coverage。三張具名縮圖、明確必經階段、獨立取消／重試、原生 modal 及原圖／輸出範圍對照落在同一介面，詳見 [DESIGN.md](../DESIGN.md)。沒有換字型、框架或新增 UI 依賴。
 
-三平台完整主包逐一驗包後才精確退休舊 0f8 主包及 Windows 中間檔，Light 原包與已安裝模型沿用；主包硬上限 200 MB，release 保守峰值上限 1.2 GB。完整大小、SHA 與清理收據由隨附 delivery.json 和下方機器摘要記錄。Mac 仍未簽章／公證、未經真機啟動／生成／Gatekeeper／Webex；本輪不操作使用者前景 App、實體媒體或會議軟體，不執行付費 CI 或代付 API，不合併、不發佈 GitHub Release。
+三平台完整主包逐一驗包後才精確退休舊 0f8 主包及 Windows 中間檔，Light 原包與已安裝模型沿用；主包硬上限 200 MB，release 保守峰值上限 1.2 GB。完整大小、SHA 與清理收據由隨附 delivery.json 和下方機器摘要記錄。Mac 仍未簽章／公證、未經真機啟動／生成／Gatekeeper／會議軟體；本輪不操作使用者前景 App、實體媒體或會議軟體，不執行付費 CI 或代付 API，不合併、不發佈 GitHub Release。
 
 ## 5. 最終完整包與容量
 

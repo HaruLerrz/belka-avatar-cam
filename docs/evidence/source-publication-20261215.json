@@ -1,0 +1,520 @@
+{
+  "schemaVersion": 1,
+  "kind": "EXACT_PACKAGED_SOURCE_PUBLICATION_AND_COMPLETE_REMOTE_READBACK",
+  "status": "PASS_WITH_LIMITS",
+  "dateTaipei": "2026-12-15",
+  "authorization": {
+    "workOrder": "https://github.com/HaruLerrz/belka-avatar-cam/pull/9#issuecomment-7722712006",
+    "id": 7722712006,
+    "updatedUtc": "2026-12-15T03:49:19Z",
+    "exactExistingSourcePublicationExplicitlyApproved": true,
+    "historicalSourceCurationPublicationPermissionFalsePreserved": true,
+    "noSourceMutationToRewriteHistoricalPermission": true
+  },
+  "source": {
+    "branch": "sources/integration-clean-20261215-r1",
+    "createdAsPreviouslyAbsentIndependentRef": true,
+    "sameShaRemoteRefExistedBeforePush": false,
+    "commit": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+    "tree": "cae251cddb2bd67d4208bf884a7e20a9eafa6188",
+    "zeroParents": true,
+    "regularFiles": 501,
+    "directories": 52,
+    "uniqueBlobObjects": 499,
+    "reachableObjects": 553,
+    "locators": {
+      "branch": "https://github.com/HaruLerrz/belka-avatar-cam/tree/sources/integration-clean-20261215-r1",
+      "commit": "https://github.com/HaruLerrz/belka-avatar-cam/commit/e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+      "policy": "https://github.com/HaruLerrz/belka-avatar-cam/blob/e6b326586c4f5ca6291c6e4c6e227dbbbd24c143/SOURCE-POLICY.json"
+    }
+  },
+  "push": {
+    "method": "Normal git push --no-follow-tags, exact existing SHA to one new ref",
+    "actualExitCode": 0,
+    "forcePush": false,
+    "otherRefsPushed": false,
+    "tagsPushed": false,
+    "existingRefOverwritten": false,
+    "sourceCommitAmended": false,
+    "remoteHistoryRewritten": false,
+    "binaryOrReleasePublished": false
+  },
+  "localMetadataPreflight": {
+    "receiptAlias": "local-source-publication-preflight-20261215-v2.json",
+    "bytes": 3317,
+    "sha256": "45d6d428d9c7d7cc2ed78bb631f633ca504cd147f04acda3813d488996db9762",
+    "result": {
+      "schemaVersion": 1,
+      "kind": "NARROW_LOCAL_B_SOURCE_PUBLICATION_PREFLIGHT",
+      "sourceRevision": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+      "zeroParent": true,
+      "gitClean": true,
+      "commitMetadata": {
+        "rawCommitSha256": "fcf2e3710e4e9f5a6b73ca848ebf4f1584b3eafc4dfa8abeb1ddd382e8c5b93f",
+        "rawValuesPublished": false,
+        "authorAndCommitter": [
+          {
+            "role": "author",
+            "contactCategory": "GITHUB_NOREPLY",
+            "known22Matches": 0
+          },
+          {
+            "role": "committer",
+            "contactCategory": "GITHUB_NOREPLY",
+            "known22Matches": 0
+          }
+        ],
+        "messageBytes": 53,
+        "messageKnown22Matches": 0,
+        "genericHomeOrCredentialPatternMatches": 0,
+        "messageAndRawIdentitiesStoredPrivateOnly": true
+      },
+      "reachableObjects": {
+        "count": 553,
+        "byType": {
+          "commit": 1,
+          "tree": 53,
+          "blob": 499
+        },
+        "allReachableObjectsAccountedByOneCommitItsTreesAnd501RegularSourceEntries": true,
+        "otherReachableCommits": 0,
+        "sourceRegularEntries": 501,
+        "uniqueBlobObjects": 499,
+        "noSymlinksOrGitlinks": true,
+        "scope": "Exact HEAD reachability only, not every object/ref in the shared local object store and not removal of old GitHub history.",
+        "sameReviewed501RegularSourceInventoryNoNewPaths": true,
+        "legitimateSourceAssetsMayBeBinary": true
+      },
+      "sourceWorkflow": {
+        "path": ".github/workflows/macos-native-compile-check.yml",
+        "bytes": 6341,
+        "sha256": "fa4ce9be78e2e614a1380f6c05da3cffcad7b84c371b774c608d561004571700",
+        "events": [
+          "workflow_dispatch"
+        ],
+        "jobConditional": "false",
+        "newSourceRefPushTriggersThisWorkflow": false
+      },
+      "priorVerifiedSourceReuse": {
+        "policySha256": "dd4d5d933be7a9e275f79016226322454f42119b0d0deb67523cb942e5eb14bc",
+        "sourceArchiveSha256": "50718373139d1f5e60f798cd0e503391ccaddbb9d30cf0b2ff009f6f2656582a",
+        "productionFiles": 136,
+        "known22Matches": 0,
+        "projectAndThirdPartyLicenseNoticeBytes": "PASS_PREVIOUS_EXACT_HEAD_RECEIPT",
+        "receipts": [
+          {
+            "file": "independent-clean-source-verification-20261215.json",
+            "sha256": "70287b50e6598ad8ca9430e2c40dadde44ae867599da138b6d61cfa6c5f75f43"
+          },
+          {
+            "file": "independent-clean-source-direct-locator-supplement-20261215.json",
+            "sha256": "e653e929e2a0bf8674f052d5259262bdfe3c1df5f4b6250b5155d9eda408a33b"
+          }
+        ],
+        "sourceBodiesRescanned": false,
+        "testsOrPackagesRerun": false
+      },
+      "privateDetailFile": "local-source-metadata-and-reachable-objects.private.json",
+      "disposition": "LOCAL_METADATA_AND_REACHABILITY_PASS_AWAIT_FRESH_REMOTE_WORKFLOW_READ",
+      "authorization": {
+        "laterExactSourcePublicationWorkOrder": "https://github.com/HaruLerrz/belka-avatar-cam/pull/9#issuecomment-7722712006",
+        "sourceCurationPublicationPermissionFalseIsHistoricalNotCurrentAuthorization": true
+      },
+      "gitMutation": false,
+      "cloudMutation": false,
+      "binaryPublication": false,
+      "Support": "CANCELLED",
+      "supersedes": {
+        "file": "local-source-publication-preflight-20261215.json",
+        "sha256": "3dcd882e68ddfa36a8673bab4e11ab99c6efc7583670f4e41a954ec4bb470d16",
+        "reason": "Clarify that reachability verifies the same reviewed source inventory; it does not claim legitimate binary source assets are absent."
+      }
+    }
+  },
+  "freshWorkflowPreflight": {
+    "receiptAlias": "fresh-remote-workflow-preflight-20261215.json",
+    "bytes": 3464,
+    "sha256": "9e712e435ac6bbb8bfc7454609c221fdd8cc2f3019f063f79196a8735fa409c2",
+    "result": {
+      "schemaVersion": 1,
+      "kind": "FRESH_ANONYMOUS_OFFICIAL_GITHUB_WORKFLOW_PUBLICATION_PREFLIGHT",
+      "checkedUtc": "2026-12-15T05:36:39.721405+00:00",
+      "sourceRevision": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+      "mainAtRead": "75b7410892d2be80646b589a6de62d2a97c62a7d",
+      "workOrder": {
+        "url": "https://github.com/HaruLerrz/belka-avatar-cam/pull/9#issuecomment-7722712006",
+        "id": 7722712006,
+        "updatedUtc": "2026-12-15T03:49:19Z",
+        "bodySha256": "c71cd0973ad9f2c837a244e7471556d643cb0f2814248651179fec14a17bd5aa",
+        "laterExplicitExactBPublicationAuthorizationActuallyRead": true
+      },
+      "requests": [
+        {
+          "endpointKind": "FORMAL_EXACT_SOURCE_PUBLICATION_WORK_ORDER",
+          "httpStatus": 200,
+          "responseBytes": 6954,
+          "responseSha256": "9087a87497862a04ae06f8a66da2f14f713c1737f3aecf0d5d4701a016dd732b",
+          "authentication": "ANONYMOUS_NO_AUTHORIZATION_HEADER"
+        },
+        {
+          "endpointKind": "CURRENT_MAIN_BRANCH",
+          "httpStatus": 200,
+          "responseBytes": 5379,
+          "responseSha256": "5d71b344da00371978d34500f2c8492426fb19f0ec4765c9b106e6c4a9e30a6c",
+          "authentication": "ANONYMOUS_NO_AUTHORIZATION_HEADER"
+        },
+        {
+          "endpointKind": "CURRENT_REGISTERED_ACTIONS_WORKFLOWS",
+          "httpStatus": 200,
+          "responseBytes": 609,
+          "responseSha256": "1e8049414e5e4bf5f1643b2a6b179c0a1704892e86294699e32b227230b767b1",
+          "authentication": "ANONYMOUS_NO_AUTHORIZATION_HEADER"
+        },
+        {
+          "endpointKind": "INDIVIDUAL_WORKFLOW_REGISTRATION",
+          "httpStatus": 200,
+          "responseBytes": 577,
+          "responseSha256": "38118b54cf03770ae88f43add479a87c5b3ac0025dec5ba557309ed25ee7ee93",
+          "authentication": "ANONYMOUS_NO_AUTHORIZATION_HEADER"
+        },
+        {
+          "endpointKind": "EXACT_CURRENT_MAIN_WORKFLOW_CONTENT",
+          "httpStatus": 200,
+          "responseBytes": 9997,
+          "responseSha256": "11daafec6c4d703cbb57941c9c77339846676c72e93c4fa56d0e9019d3b20622",
+          "authentication": "ANONYMOUS_NO_AUTHORIZATION_HEADER"
+        },
+        {
+          "endpointKind": "B_HEAD_ACTION_RUNS_BASELINE",
+          "httpStatus": 200,
+          "responseBytes": 36,
+          "responseSha256": "a2790a384d7d281e7395679000c35d27768d89dbd7052f725b8f4688beb59915",
+          "authentication": "ANONYMOUS_NO_AUTHORIZATION_HEADER"
+        }
+      ],
+      "workflow": {
+        "registeredCount": 1,
+        "id": 445172602,
+        "state": "active",
+        "path": ".github/workflows/macos-native-compile-check.yml",
+        "localBAndExactMainBytesEqual": true,
+        "bytes": 6341,
+        "sha256": "fa4ce9be78e2e614a1380f6c05da3cffcad7b84c371b774c608d561004571700",
+        "events": [
+          "workflow_dispatch"
+        ],
+        "jobs": [
+          "compile"
+        ],
+        "allJobsExplicitIfFalse": true,
+        "sourceRefPushMatchesAnyRegisteredWorkflowEvent": false,
+        "registrationActiveDoesNotOverrideManualEventOrFalseJob": true
+      },
+      "BHeadActionsRunsBeforePublication": 0,
+      "disposition": "GO_SOURCE_REF_PUSH_SCOPED_NO_AUTOMATIC_GITHUB_ACTIONS_FROM_REVIEWED_WORKFLOW",
+      "limits": [
+        "Snapshot before root publication; root must observe no workflow/ref drift and verify no new Actions run after push.",
+        "No workflow run, dispatch, credential, billing, Support or repository setting mutation was performed.",
+        "No claim of removal of historical Git objects or of universal private-data clearance."
+      ],
+      "gitMutation": false,
+      "cloudMutation": false,
+      "paidCIExecuted": false,
+      "sourceBodiesRescanned": false,
+      "largeTestsOrPackagesRerun": false
+    }
+  },
+  "remoteAcquisition": {
+    "receiptAlias": "anonymous-git-fetch-readback-20261215.json",
+    "bytes": 1036,
+    "sha256": "ed092a1f75fa26754de75044b0946e6c85489330c6c2c9c89cd204ca1d11a8ed",
+    "result": {
+      "schemaVersion": 1,
+      "kind": "FRESH_ANONYMOUS_PUBLIC_HTTPS_GIT_SOURCE_READBACK",
+      "startedUtc": "2026-12-15T05:38:09.864398+00:00",
+      "seconds": 1.937,
+      "sourceRevision": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+      "remoteRef": "refs/heads/sources/integration-clean-20261215-r1",
+      "remoteRepository": "https://github.com/HaruLerrz/belka-avatar-cam.git",
+      "fetchActualExitCode": 0,
+      "freshEmptyBareRepositoryBeforeFetch": true,
+      "localObjectAlternates": false,
+      "shallowOrPromisor": false,
+      "localCopyOrSharedObjectReuse": false,
+      "globalAndSystemGitConfigurationDisabled": true,
+      "GitHubCredentialHelperAndExtraHeaderDisabled": true,
+      "interactivePromptsDisabled": true,
+      "transferAndFetchFsckEnabled": true,
+      "zeroParentExactHeadConfirmed": true,
+      "rawTransportLogSha256": "c5d2a798e1256da4122eef7e540be4c259b04f9a453d7e5b5c39947a5afb1507",
+      "rawLogPublic": false,
+      "checkoutOrSourceExecution": false,
+      "testsRepeated": false,
+      "packageModified": false,
+      "worktreeModified": false,
+      "cloudMutation": false
+    }
+  },
+  "remoteVerification": {
+    "originalExecutionReceipt": {
+      "receiptAlias": "source-remote-readback-verification-20261215-v1.json",
+      "bytes": 3338,
+      "sha256": "75c0f770f3b5bb64784bc241d1974db20f35e7c2571e4cfa6a94b534eb59c5c7"
+    },
+    "publicProjectionChanges": "Three saved API JSON digest labels clarified only; verification was not rerun.",
+    "result": {
+      "schemaVersion": 1,
+      "kind": "EXACT_CLEAN_SOURCE_REMOTE_READBACK_COMPARISON",
+      "status": "PASS_WITH_LIMITS",
+      "sourceRevision": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+      "startedUtc": "2026-12-15T05:39:50.547820+00:00",
+      "toolSha256": "2b65fb8ad30a82f549c8cb5ddda7b21596811b27bf137db922bfabdc4033344a",
+      "boundaries": {
+        "networkByThisHelper": false,
+        "fetchOrPushByThisHelper": false,
+        "gitOrSourceModified": false,
+        "packagingOrRebuild": false,
+        "appOrForegroundExecuted": false,
+        "known22Rescan": false,
+        "regression683Rerun": false,
+        "privateValuesEmitted": false
+      },
+      "tree": "cae251cddb2bd67d4208bf884a7e20a9eafa6188",
+      "sourceFileCount": 501,
+      "directoryCount": 52,
+      "zeroParents": true,
+      "commitsInReadback": 1,
+      "all501GitBlobOidModeSizeRawShaAndBytes": "PASS",
+      "all501LocalDiskRawBytes": "PASS",
+      "apiRecursiveTreeFull553EntryEquality": "PASS",
+      "policy": {
+        "sha256": "dd4d5d933be7a9e275f79016226322454f42119b0d0deb67523cb942e5eb14bc",
+        "rawRemoteApiLocalGitBareGitDiskEquality": true,
+        "exactPolicyFileRows": 499,
+        "specialPackageCanonicalBinding": "PASS",
+        "policySelfFixedRawSha": "PASS"
+      },
+      "canonicalArchive": {
+        "bytes": 3526199,
+        "sha256": "50718373139d1f5e60f798cd0e503391ccaddbb9d30cf0b2ff009f6f2656582a",
+        "localAndFetchedGitArchiveBytesEqual": true,
+        "all501ArchiveFileBytesAndModesEqual": true,
+        "binding": "Exact original installer-embedded SOURCE ZIP identity; no package was changed."
+      },
+      "objectClosure": {
+        "counts": {
+          "commit": 1,
+          "tree": 53,
+          "blob": 499
+        },
+        "objectsTotal": 553,
+        "onlyExactBReachableObjects": true,
+        "alternatesSharedShallowPromisor": "REFUSED_AND_ABSENT"
+      },
+      "digests": {
+        "blobComparisonListSha256": "10f0d1d4e7757da0874461991a85f11dcaabe957a8e1fe0c5da40c85b19f7c9a",
+        "directoryComparisonListSha256": "a8a5e09dc21a650fb54d65b26bb65750f69f4112204fb1b05b200f86c18b2213",
+        "fullPrivateComparisonReceiptSha256": "a44a110f7b2597978cd7f6879f5a5ccfedb7fe33b6767f8fd192aba5bf2eb5b7",
+        "remoteApiPolicyRawSha256": "dd4d5d933be7a9e275f79016226322454f42119b0d0deb67523cb942e5eb14bc",
+        "storedConnectorApiJsonRepresentationSha256": {
+          "ref": "8d1c0f1794f18b50573851de417e489a205eb015374b2b939914af0052916a62",
+          "commit": "8cb15e7f610d8646b32760c75912614f652551f0bae9390a9a053fc4527c1dcc",
+          "recursiveTree": "0d0d2da88eedc8e6afcf107e3387aed3639225dc1e70bee6f417fce1445d1927"
+        }
+      },
+      "locators": {
+        "branch": "https://github.com/HaruLerrz/belka-avatar-cam/tree/sources/integration-clean-20261215-r1",
+        "commit": "https://github.com/HaruLerrz/belka-avatar-cam/commit/e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+        "policy": "https://github.com/HaruLerrz/belka-avatar-cam/blob/e6b326586c4f5ca6291c6e4c6e227dbbbd24c143/SOURCE-POLICY.json"
+      },
+      "limits": [
+        "Anonymous HTTPS fetch and API provenance must be established by the caller actual execution receipts; this helper never performs or invents a network read.",
+        "No known22 or 683-test rerun; exact fixed source identity reuses existing separately bound checks.",
+        "This is source delivery integrity only; opaque binary, history cleanup, real device, Webex, GUI and publication permissions remain separate."
+      ],
+      "finishedUtc": "2026-12-15T05:39:56.327195+00:00",
+      "seconds": 5.782,
+      "apiRecordRepresentation": "Ref/commit/tree JSON was actually read via the GitHub connector, parsed and stored as indented UTF-8 JSON. These three digests bind saved representations, not HTTP transport response bodies. Policy digest binds the exact raw file content."
+    }
+  },
+  "policyDirectGitHubRead": {
+    "locator": "https://github.com/HaruLerrz/belka-avatar-cam/blob/e6b326586c4f5ca6291c6e4c6e227dbbbd24c143/SOURCE-POLICY.json",
+    "gitBlob": "8d111c15085bf9207c1c5907ee5bc3abc637e5ec",
+    "bytes": 99447,
+    "sha256": "dd4d5d933be7a9e275f79016226322454f42119b0d0deb67523cb942e5eb14bc",
+    "matchesFetchedGitLocalGitDiskAndOriginalEmbeddedPolicy": true
+  },
+  "existingCandidateAndEvidence": {
+    "receiptAlias": "existing-candidate-evidence-binding-20261215-v2.json",
+    "bytes": 6020,
+    "sha256": "fe9034ea834fe59f15273930c415bd3028e71184164e61030490e1a19e8da1de",
+    "result": {
+      "schemaVersion": 1,
+      "kind": "EXISTING_LOCAL_CANDIDATE_AND_RECEIPTS_BINDING_BEFORE_SOURCE_PUBLICATION",
+      "startedUtc": "2026-12-15T05:34:20.864363+00:00",
+      "status": "PASS_EXISTING_CANDIDATE_AND_EVIDENCE_UNCHANGED_WITH_LIMITS",
+      "operation": "READ_ONLY_EXISTING_BYTES_AND_METADATA",
+      "worktreeAliases": {
+        "cleanSource": "CLEAN_INTEGRATION_B",
+        "publicFunctionalCode": "PUBLIC_INTEGRATION_A"
+      },
+      "boundaries": {
+        "newPackageBuilt": false,
+        "packageModified": false,
+        "sourceModified": false,
+        "installerExecuted": false,
+        "nodeProbeRepeated": false,
+        "testsRepeated": false,
+        "productAppExecuted": false,
+        "foreground": false,
+        "network": false,
+        "gitMutation": false,
+        "remoteCommentSent": false,
+        "wholeSetupHashReadsThisRound": 1
+      },
+      "sourceBefore": {
+        "sourceRevision": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+        "rootParentCount": 0,
+        "clean": true
+      },
+      "sourceAfter": {
+        "sourceRevision": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+        "rootParentCount": 0,
+        "clean": true
+      },
+      "sourcePolicy": {
+        "file": "SOURCE-POLICY.json",
+        "bytes": 99447,
+        "sha256": "dd4d5d933be7a9e275f79016226322454f42119b0d0deb67523cb942e5eb14bc",
+        "unchanged": true
+      },
+      "setup": {
+        "cacheFileAlias": "belka-avatar-cam-0.1.0-dev.6-integration-clean-20261215-r1-e6b326586c4f-win32-x64-Setup.exe",
+        "deliveryFileAlias": "belka-avatar-cam-0.1.0-dev.6-integration-clean-20261215-r1-2c3a777098d5-e6b326586c4f-win32-x64-Setup.exe",
+        "bytes": 197988546,
+        "actualWholeSha256": "ee23298cbeb4bf23c77d6219773271cf1b6cfee469e8d3acf3f8fc5e7a734500",
+        "fullHashReadCount": 1,
+        "statIdentityUnchangedDuringHash": true,
+        "cacheAndDeliverySameInode": true,
+        "matchesExistingProofAndReader": true,
+        "sidecarRawSha256": "ddfcdad45fab3ea3ecc8fee106f038711cafb1a0499de52a9c0b63d775eeafeb",
+        "hashAndFollowingBindingReadSeconds": 1.406
+      },
+      "payload": {
+        "locationAlias": "B_LOCAL_INTEGRATION_BUILD_INPUTS_CACHE",
+        "file": "belka-avatar-cam-0.1.0-dev.6-bootstrap-20261215T012554Z-win32-x64.zip",
+        "bytes": 197866057,
+        "wholeSha256FromExistingPinnedReceipt": "8e3c62efe5d4fdcdd2e6478cd52a7002578fe8e8e2aa16301e9824d800f93394",
+        "wholePayloadRehashedThisRound": false,
+        "statIdentityUnchangedDuringSelectedMemberReads": true,
+        "selectedMembersRead": 3,
+        "canonicalSourceZipMember": {
+          "relativePath": "Belka Avatar Cam-win32-x64/SOURCE-CODE.zip",
+          "bytes": 3526199,
+          "actualSha256": "50718373139d1f5e60f798cd0e503391ccaddbb9d30cf0b2ff009f6f2656582a",
+          "zipMemberCrcValidatedByRead": true
+        },
+        "buildInfoRawSha256": "ac59b8447de7c1218f1f14be33b6955c7c8923133c2079b066721b2c6e235547",
+        "provenanceRawSha256": "fabc94d137bfe0a00208f50be957bbb102cae7bd2d18a7e7ca5205b1cd77d409"
+      },
+      "buildIdentity": {
+        "schemaVersion": 1,
+        "version": "0.1.0-dev.6",
+        "buildHash": "2c3a777098d5",
+        "sourceFingerprint": "2c3a777098d57eff121c6403e98736ee1a47dfdc44c223103089b98fc0d4dff6",
+        "sourceRevision": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+        "productionFiles": 136
+      },
+      "productionEquivalenceReused": {
+        "receiptAlias": "privacy/final-public-production-equivalence-20261215.json",
+        "bytes": 307,
+        "rawSha256": "292f582df25fdf46e71ce76219c2558f4650e943729d11cee0838fd58238c733",
+        "result": {
+          "schemaVersion": 1,
+          "publicCodeCommit": "bfe845ba00b38eb6b551d634c270c8cc105a06c9",
+          "cleanSourceCommit": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+          "allNormalizedProductionRowsEqual": true,
+          "files": 136,
+          "sourceFingerprint": "2c3a777098d57eff121c6403e98736ee1a47dfdc44c223103089b98fc0d4dff6",
+          "testsRepeated": false
+        },
+        "identityUnchanged": true,
+        "productionRowsRereadThisRound": false
+      },
+      "existingReceipts": [
+        {
+          "relativeAlias": "core-regression-serial-result.json",
+          "bytes": 702,
+          "sha256": "6e5c3bae14abebf37634ae91da3253bc7b31daf50d0102f5cb0f88e194b1e994",
+          "readable": true,
+          "unchangedFromPriorPinnedReceipt": true
+        },
+        {
+          "relativeAlias": "windows/new-integration-setup-hidden-proof-20261215-v3.json",
+          "bytes": 9747,
+          "sha256": "8fb3c6353045ef72d7d0a7c692da89753a4c20892b0ffe622a874f090cbd6774",
+          "readable": true,
+          "unchangedFromPriorPinnedReceipt": true
+        },
+        {
+          "relativeAlias": "new-windows-candidate-independent-byte-public-20261215-v1.json",
+          "bytes": 13776,
+          "sha256": "6a70b5fa2315bfbfbcd64ba729c0b47d002c2e18dd45723dface7d83b7ae6199",
+          "readable": true,
+          "unchangedFromPriorPinnedReceipt": true
+        }
+      ],
+      "existingEvidenceFinalV2": {
+        "bytes": 51637,
+        "sha256": "fbababaa218d2964ed7af350a058bf27e5f65b028e9654786fc16d62deae085d",
+        "unchanged": true
+      },
+      "limits": [
+        "No new installation, Node probe, regression tests or general privacy scan was performed; previous scoped results retain their original limitations.",
+        "One complete Setup SHA256 was freshly read. The payload full hash was not repeated; its canonical SOURCE ZIP and two identity metadata members were freshly read and SHA-bound.",
+        "Known-reference and opaque-content limits from the existing reader remain. This does not establish global history removal, universal privacy clearance, GUI/device/Webex or Mac acceptance.",
+        "A0 original tests are reused through the already recorded non-runtime-only public-A repair and unchanged 136-production equivalence; no claim that public A was fully retested."
+      ],
+      "finishedUtc": "2026-12-15T05:34:22.957120+00:00",
+      "durationSeconds": 2.094,
+      "metadataClarification": {
+        "priorFile": "existing-candidate-evidence-binding-20261215-v1.json",
+        "priorBytes": 5575,
+        "priorSha256": "3fa58119cf3321036ec5eabf118db4680d44106b80decedf0f5dcf88b497566c",
+        "change": "Rename elapsed-time field to state that it includes the hash and subsequent selected-member/Git binding reads. No Setup hash or other verification was repeated.",
+        "priorRetained": true
+      }
+    }
+  },
+  "actionsAfterSourcePush": {
+    "receiptAlias": "source-actions-postpush-20261215.json",
+    "bytes": 456,
+    "sha256": "63670460ae87c714b37b9786532a0a34994d64e400ead6e04e0b37f350d9dd93",
+    "result": {
+      "schemaVersion": 1,
+      "kind": "SOURCE_REF_POSTPUSH_ACTIONS_READBACK",
+      "checkedUtc": "2026-12-15T05:41:20.828414+00:00",
+      "sourceRevision": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+      "workflowRuns": 0,
+      "workflowDispatchRequested": false,
+      "authentication": "ANONYMOUS_NO_AUTHORIZATION_HEADER",
+      "endpoint": "https://api.github.com/repos/HaruLerrz/belka-avatar-cam/actions/runs?head_sha=e6b326586c4f5ca6291c6e4c6e227dbbbd24c143&per_page=100"
+    }
+  },
+  "integrationPR": {
+    "url": "https://github.com/HaruLerrz/belka-avatar-cam/pull/9",
+    "draftStaysOpen": true,
+    "headBeforeDocumentationSupplement": "434b609c6616ed7d58e1b851f0de929312a57687",
+    "publicFunctionalCode": "bfe845ba00b38eb6b551d634c270c8cc105a06c9",
+    "documentationSupplementHead": "Git commit containing this evidence; exact delivered head is also reported in the PR conversation.",
+    "existing683RegressionResultReused": true,
+    "testsOrPhysicalPackageProofRerun": false
+  },
+  "limits": [
+    "This completes the newly authorized exact-source remote access and integrity gap; it does not change prior scoped product acceptance.",
+    "Known22/privacy/notice and normalized 136-production equivalence results are reused only through unchanged exact B and existing receipts.",
+    "No source or installer was changed, repacked, renamed or recompiled. The installer remains a local candidate.",
+    "GUI/foreground/real-user upgrade/camera/Webex/Mac signing-notarization-hardware/naturalness and opaque semantics retain prior limitations.",
+    "Old Git history cleanup, Support, merge, deployment, new binary or Release publication, paid CI and irreversible cloud changes remain unauthorized."
+  ]
+}

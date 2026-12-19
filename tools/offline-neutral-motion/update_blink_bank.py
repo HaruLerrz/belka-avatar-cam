@@ -67,7 +67,7 @@ def main():
     idleUpdatedIndices=updated_indices,idleUnchangedCellCount=len(unchanged),fullyClosedFrames=[i for i in range(idle["frame_count"]) if clip_controls("idle",i)["eyeClosure"]>.999],
     blinkTiming={"closeSeconds":.07,"plateauSeconds":.02,"openSeconds":.16,"totalSeconds":.25,"sourceFPS":12,"fullClosedFramesPerEvent":1,"noLowFPSHoldStretch":True},
     package={"path":str(pack),"sha256":sha(pack),"bytes":pack.stat().st_size,"decodedRGBABytes":decoded,"members":files,"neutralRGBA8SHA256":manifest["neutral_frame_sha256"]},
-    actions={"UIOpened":False,"cameraOpened":False,"WebexOpened":False,"networkUsed":False})
+    actions={"UIOpened":False,"cameraOpened":False,"meetingAppOpened":False,"networkUsed":False})
   write_json(out/"evidence.json",e);print(json.dumps({"status":e["status"],"packPath":str(pack),"sha256":e["package"]["sha256"],"bytes":pack.stat().st_size,"updatedFrames":updated_indices,"fullyClosed":e["fullyClosedFrames"],"evidencePath":str(out/"evidence.json")}),flush=True);return 0
  except BaseException as error:
   e.update(status="failed",error={"message":str(error),"traceback":traceback.format_exc()});write_json(out/"evidence.json",e);print(traceback.format_exc(),file=sys.stderr);return 1

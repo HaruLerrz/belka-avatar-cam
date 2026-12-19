@@ -154,7 +154,7 @@ export function createMotionPreparation(config: MotionPreparationConfig): Motion
       const entries = await Promise.all(required.map(file => stat(file)));
       if (entries.some(entry => !entry.isFile() || entry.size === 0)) throw new Error('missing');
       return { available: true };
-    } catch { return { available: false, reason: '本機神經動作備料元件尚未完整提供，請在程式中下載並安裝本機 AI 元件，再繼續製作人物動態。' }; }
+    } catch { return { available: false, reason: '本機 AI 元件不完整。請重新安裝元件，再繼續製作人物動態。' }; }
   };
   const stop = (job: Job, error: MotionPreparationError): void => {
     job.failure ??= error;

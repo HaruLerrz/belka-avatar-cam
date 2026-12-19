@@ -4,9 +4,9 @@
 
 來源照片完整保存至內容定址的 source-scenes，再以完整場景參考執行兩階段 AI 工作流。階段 1 只取得完整不透明場景、由使用者確認；階段 2 只從已確認場景拆出 F/B。SceneReference 同時指向 layers scene ID、approved photo ID 與共用 FrameView。模型 canonical C/F/B 是共同取景的 1280×720 衍生品，不覆蓋原圖；AI PNG 參考只在必要時縮小整張，不 crop。
 
-主程序在 motion:prepare、avatar:set、output:start 都查三張原圖，不以介面按鈕停用作唯一門檻。固定位置的 WORKFLOW.json 保存 scene/layers 階段，重啟可續作。人物備份包含 motion.zip、完整場景、透明人物、無人房間與取景參照，來源 SHA 逐張驗證。舊 zip 可讀，缺 approved scene 不能冒充新流程完成。下方早期單照片／遮罩架構保留為歷史背景。
+主程序在 motion:prepare、avatar:set、output:start 都查三張原圖，不以介面按鈕停用作唯一門檻。固定位置的 WORKFLOW.json 保存 scene/layers 階段，重啟可續作。人物備份包含 motion.zip、完整場景、透明人物、無人房間與取景參照，來源 SHA 逐張驗證。舊 zip 可讀，缺少 approved scene 時請補上已確認的完整場景。下方早期單照片／遮罩架構保留為歷史背景。
 
-狀態：工程設計；候選元件的單獨能力已查官方文件，完整組合尚待實作與目標平台驗證。
+本文說明各元件在照片準備、播放和鏡頭輸出中的分工。作業系統與接收端的測試結果分開記錄。
 
 ## 1. 共用核心
 
@@ -27,7 +27,7 @@
 2. 偵測器 → 人臉與眼口區域 → 確定性的座標換算 → 分層／遮罩與 rig。
 3. 需要補素材時 → 生成 asset plan／遮罩工作包 → 驗證回覆 → 產生實際圖片 → 尺寸與幾何檢查 → 預覽確認。
 4. avatar 素材 → 動作控制器 → WebGL 離屏渲染 → 完整影格 → 有界 BVC1 IPC → 原生 broker／producer → 自有虛擬鏡頭。
-5. helper 回報本機裝置、影格尺寸、實際送幀與錯誤 → UI。Webex 是否收到畫面由目標應用實測確認。
+5. helper 回報本機裝置、影格尺寸、實際送幀與錯誤 → UI。會議軟體是否收到畫面由目標應用實測確認。
 
 avatar 素材快取鍵包含 canonical source hash、模型版本、rig 版本與準備參數；版本不同時明確失效並重新準備。
 
@@ -54,11 +54,11 @@ avatar 素材快取鍵包含 canonical source hash、模型版本、rig 版本�
 
 ## 5. 平台與首次設定
 
-Windows 11 x64 使用自有 CLSID 的 MF software source，不依賴 OBS；Windows 10 fallback 尚待實作。Mac13+ 候選使用免費官方 OBS Camera Extension＋pyvirtualcam0.15.0 預編譯 adapter，首次引導啟用，日常由 Belka 直接送幀。自有 Mac source／sink extension 與 Node-API bridge 保留為歷史 source-only 實作。詳見[平台鏡頭流程](native-camera-workflow.md)。
+Windows 11 x64 使用自有 CLSID 的 MF software source，不依賴 OBS。Windows 10 缺少 DirectShow 後端。macOS 13+ 候選使用免費官方 OBS Camera Extension＋pyvirtualcam0.15.0 預編譯 adapter，首次引導啟用，日常由 Belka 直接送幀。自有 Mac source／sink extension 與 Node-API bridge 保留為開發用原始碼。詳見[平台鏡頭流程](native-camera-workflow.md)。
 
 主程式只解析固定位置的自有元件，唯讀檢查不建立鏡頭或觸發權限。介面的明確安裝／啟用操作才開啟 OS 流程。Windows 正式包不接受環境變數切回 OBS；Mac 候選使用主程序固定的 obs-cmioextension 路線，與本機 CPU 元件共享一份隔離 Python。鏡頭登記、helper／裝置啟動、第一幀及會議接收分開記錄。
 
-本機發布、source 接收、Webex 顯示分開記錄。Webex 組織政策仍可能限制虛擬鏡頭；Mac 未取得真機時維持待驗證。
+本機發布、source 接收、會議軟體顯示分開記錄。會議軟體與組織政策仍可能限制虛擬鏡頭；相容性依各平台與接收端確認。
 
 ## 6. 生成式素材與授權
 
@@ -77,7 +77,7 @@ Windows 11 x64 使用自有 CLSID 的 MF software source，不依賴 OBS；Windo
 - [Mesh rig 欄位](https://github.com/shinshin86/mesh-avatar-studio/blob/main/docs/rig-fields.md)／[素材格式](https://github.com/shinshin86/mesh-avatar-studio/blob/main/docs/format.md)
 - [Electron 全域快捷鍵](https://www.electronjs.org/docs/latest/api/global-shortcut)／[離屏渲染](https://www.electronjs.org/docs/latest/tutorial/offscreen-rendering)／[背景節流](https://www.electronjs.org/docs/latest/api/browser-window)
 - [pyvirtualcam](https://github.com/letmaik/pyvirtualcam)／[OBS 虛擬鏡頭設定](https://obsproject.com/kb/virtual-camera-troubleshooting)
-- [Webex Mac 虛擬鏡頭政策](https://help.webex.com/en-us/article/njflt38/Configure-virtual-cameras-for-calls-and-meetings-in-Control-Hub)
+- 會議軟體的鏡頭選擇與虛擬鏡頭政策，請依實際接收端說明及組織管理設定確認。
 - [LivePortrait](https://github.com/KlingAIResearch/LivePortrait)／[授權](https://github.com/KlingAIResearch/LivePortrait/blob/main/LICENSE)／[MediaPipe 替代分支](https://github.com/kijai/ComfyUI-LivePortraitKJ)
 
 以上來源用於確認候選元件能力；版本變更與本專案整合結果需於施工紀錄更新。
@@ -90,15 +90,15 @@ Windows 11 x64 使用自有 CLSID 的 MF software source，不依賴 OBS；Windo
 
 source.png、motion.json、idle／nod／look-left／look-right.png 共六檔，逐項驗來源 SHA、實際 PNG、RGBA8 共用中性錨點、未用格及總解碼預算。每次輸出共用同一 clock epoch，開始／停止過渡時阻擋動作，最新意圖取代舊意圖；回中性選最近端點且不積累佇列。資料驗證與實際外觀仍是不同驗收。
 
-第一個動態包內部為 320×180／12 FPS；原生輸出每次獨立抽選 4–8 FPS。更大的輸出格式目前只放大同一份低解析素材。使用者退回較長的眨眼，對 250 ms／12 FPS 最多一格全閉眼的短試作回覆「好多了」；新候選採該短節奏，未宣稱所有照片的自然度已通過。
+第一個動態包內部為 320×180／12 FPS；原生輸出每次獨立抽選 4–8 FPS。更大的輸出格式目前只放大同一份低解析素材。使用者退回較長的眨眼，對 250 ms／12 FPS 最多一格全閉眼的短試作回覆「好多了」；新候選採該短節奏，每個人物的效果在預覽中確認。
 
-Windows CPU 備料 runtime 與原生通路分開封裝並核對實際 CPU 神經影格。Mac 自有 extension 的編譯／簽章尚未完成；目前候選改用官方鏡頭元件，仍需 Mac 真機驗證；使用者要求零額外付款，不能假設 GitHub 額度免費或啟動任何遠端費用。
+Windows CPU 運算元件和鏡頭元件分開封裝。Mac 自有延伸功能目前只有原始碼，需在 Mac 編譯、簽章與測試。現有 Mac 實驗版使用官方 OBS 鏡頭元件。
 
 ## 9. dev.4 元件按需安裝
 
 主程式保留輕量分析與已完成素材的播放器。`component-installation.ts` 由可信 main process 管理固定 manifest、CPython 下載／安全展開、單一 Python installer 子程序、下載與安裝進度、取消、啟動逾時及原子 CURRENT 指標。installer 在私有 pending 目錄核對 CPU wheels、來源、CRT 與模型；ready 收據同時綁定完整 manifest 與 runtime 檔案清單。正常程序不透過 shell、pip resolver、系統 Python 或帶私人 token 的伺服器安裝。
 
-初次安裝後僅切換已驗證 runtime，再由相同照片的 pending job 接續製作動態。下載或動態工作期間鎖定衝突操作；取消不開啟 partial runtime，不刪未知私人檔案。工作完成後保留人物素材並清理 per-frame 暫存。獨立 Setup 只安裝主程式，首次動態元件另在 GUI 明示下載。Windows 的 manifest／執行結果不代表 Mac 已有對應產品。
+初次安裝後僅切換已驗證 runtime，再由相同照片的 pending job 接續製作動態。下載或動態工作期間鎖定衝突操作；取消不開啟 partial runtime，不刪未知私人檔案。工作完成後保留人物素材並清理 per-frame 暫存。獨立 Setup 只安裝主程式，首次動態元件另在 GUI 明示下載。Windows 和 Mac 分別保存元件清單與執行結果。
 
 ## 10. 原生 720p 返修路徑
 
@@ -106,7 +106,7 @@ Windows CPU 備料 runtime 與原生通路分開封裝並核對實際 CPU 神經
 
 動態包為來源PNG、完整720p中性PNG、manifest及五個局部圖集，共八檔。每段region取實際像素差的聯集，每個格子以region尺寸存放；全景只存一張，播放器每幀先畫完整neutral再貼局部格子。PNG檔案hash、全景RGBA hash及cropRGBA hash分開核對，所有首尾和padding必須等於共用neutral對應crop。來源、全景及全部padding解碼合計仍限制96MiB；這是素材解碼預算，不是整個程序或一次性PyTorch峰值記憶體。
 
-六格idle是neutral、閉眼、半開、兩個極小頭部姿勢、neutral的資源，不按順序重複播放。共享seed／單調epoch／實際輸出FPS選擇不規則事件；4／6FPS閉一格就開眼，8FPS以上才使用半開格。稀疏小姿勢不代表獨立全身或胸部呼吸模型。頭眼方向採本人自身左右，App自拍預覽只以CSS鏡像，送出的像素保持正常方向。
+六格idle是neutral、閉眼、半開、兩個極小頭部姿勢、neutral的資源，不按順序重複播放。共享seed／單調epoch／實際輸出FPS選擇不規則事件；4／6FPS閉一格就開眼，8FPS以上才使用半開格。小幅動作來自稀疏姿勢取樣，沒有另外建立全身或胸部呼吸模型。頭眼方向採本人自身左右，App自拍預覽只以CSS鏡像，送出的像素保持正常方向。
 
 原生Canvas合成之後在720p加入有界輕微Y/C細雜訊，不重取樣、不改幾何、不累積上一幀、不統一壓暗。只有使用者手選較小輸出時，才於最後依設定縮放。Windows與Mac共用此播放器及native備料；Mac候選仍以CPU準備，沒有暗中回到舊320p worker。
 

@@ -27,7 +27,7 @@ export function inspectMacStorageVolume(folder:string):MacVolumeInspection{
   const local=/^disk\d+(?:s\d+)*$/.test(deviceIdentifier)&&v.MountPoint===mountPoint;
   const readOnly=v.ReadOnlyMedia===true||v.ReadOnlyVolume===true||!(v.ReadOnlyVolume===false||v.Writable===true);
   return{local,readOnly,mountPoint,deviceIdentifier};
- }catch(error){throw new PortableStorageError('unsafe-location','無法確認 Mac 資料夾位於可寫入的本機磁碟；程式尚未下載人物元件。',{cause:error});}
+ }catch(error){throw new PortableStorageError('unsafe-location','無法確認資料夾是否可寫入，已停止下載。請選擇 Mac 上可寫入的本機資料夾。',{cause:error});}
 }
 /** A complete portable folder is required on packaged Mac: never silently choose App Support. */
 export function configurePlatformStorage(app:StorageApp,options:PlatformStorageOptions):StorageLocation{
@@ -42,7 +42,7 @@ export function configurePlatformStorage(app:StorageApp,options:PlatformStorageO
   if(!value||typeof value!=='object'||Array.isArray(value))throw new Error('Invalid marker');
   const v=value as Record<string,unknown>;if(Object.keys(v).sort().join(',')!=='dataDirectory,kind,schemaVersion'||v.schemaVersion!==1||v.kind!=='belka-portable'||v.dataDirectory!=='data')throw new Error('Invalid marker schema');
   const after=lstatSync(marker);if(before.ino!==after.ino||before.size!==after.size||before.mtimeMs!==after.mtimeMs)throw new Error('Marker changed');
- }catch(error){if(error instanceof PortableStorageError)throw error;throw new MacPortableStorageError('invalid-marker','請完整解壓縮 Mac 候選套件，使用 Finder 把「Belka Avatar Cam.app」本身拖進旁邊的「BelkaAvatarCam」資料夾，再開啟裡面的 App。照片與元件會留在目的資料夾的 data；不會改用 App Support。若 macOS 仍拒絕開啟，請保留提示供協助測試者確認。',{cause:error});}
+ }catch(error){if(error instanceof PortableStorageError)throw error;throw new MacPortableStorageError('invalid-marker','請完整解壓縮 Mac 預覽版套件，使用 Finder 把「Belka Avatar Cam.app」本身拖進旁邊的「BelkaAvatarCam」資料夾，再開啟裡面的 App。照片與元件會留在目的資料夾的 data；不會改用 App Support。若 macOS 仍拒絕開啟，請保留提示供協助測試者確認。',{cause:error});}
  for(const name of ['',...fixed])normalAncestors(path.join(dataPath,name));
  const volume=(options.inspectMacVolume??inspectMacStorageVolume)(appFolder);
  if(!volume.local||volume.readOnly)fail('請把完整 Mac 套件移到本機可寫入的資料夾；無法直接從網路磁碟或唯讀映像儲存照片與元件。');

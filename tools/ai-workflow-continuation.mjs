@@ -14,7 +14,7 @@ const proof = await readFile(proofPath), raw = await readFile(rawPath);
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const tracked = ['dist/main.cjs', 'dist/preload.cjs', 'dist/renderer/renderer.js'];
 const hashes = async () => Object.fromEntries(await Promise.all(tracked.map(async file => [file, hash(await readFile(file))])));
-const result = { startedAt: new Date().toISOString(), priorBEvidence: path.join(base, 'ui-run-2026-12-04T10-27-07-501Z/evidence.json'), priorBVideo: path.join(base, 'ui-run-2026-12-04T10-27-07-501Z/actual-ai-closed-eyes-idle-10s.webm'), profile, evidence: 'Actual Electron UI and actual built-in AI RAW, narrow clipboard/recovery/R5 continuation', virtualCamera: 'not used', Webex: 'not tested', raw: { file: rawPath, sha256: hash(raw), width: raw.readUInt32BE(16), height: raw.readUInt32BE(20), externallyResized: false }, sourceProof: { file: proofPath, sha256: hash(proof) }, checks: [], screenshots: [], errors: [], mainLog: [], buildBefore: await hashes(), buildAfter: {} };
+const result = { startedAt: new Date().toISOString(), priorBEvidence: path.join(base, 'ui-run-2026-12-04T10-27-07-501Z/evidence.json'), priorBVideo: path.join(base, 'ui-run-2026-12-04T10-27-07-501Z/actual-ai-closed-eyes-idle-10s.webm'), profile, evidence: 'Actual Electron UI and actual built-in AI RAW, narrow clipboard/recovery/R5 continuation', virtualCamera: 'not used', meetingApp: 'not tested', raw: { file: rawPath, sha256: hash(raw), width: raw.readUInt32BE(16), height: raw.readUInt32BE(20), externallyResized: false }, sourceProof: { file: proofPath, sha256: hash(proof) }, checks: [], screenshots: [], errors: [], mainLog: [], buildBefore: await hashes(), buildAfter: {} };
 await build({ stdin: { contents: "export {preparedManifestTemplate,extractPreparedZip} from './packages/avatar-core/src/prepared-bundle.ts';", resolveDir: root, loader: 'ts' }, outfile: path.join(run, 'qa-functions.mjs'), bundle: true, platform: 'node', format: 'esm', packages: 'external' });
 const { preparedManifestTemplate, extractPreparedZip } = await import(pathToFileURL(path.join(run, 'qa-functions.mjs')).href);
 const { _electron } = await import(pathToFileURL(process.env.BELKA_PLAYWRIGHT || 'C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1203-760-0_26.1203.760.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/playwright/index.mjs').href);
@@ -44,7 +44,7 @@ try {
   });
   await check('C actual open-eye negative keeps original preview usable and requests correction', async () => {
     await drop([{ name: 'result.json', bytes: strToU8(JSON.stringify(preparedManifestTemplate(source))) }, { name: 'closed-eyes.png', bytes: canonical }]);
-    await poll(() => document.getElementById('asset-status').textContent.includes('雙眼尚未自然閉合') && document.getElementById('quality-note').textContent.includes('近似素材') && !document.getElementById('output').disabled);
+    await poll(() => document.getElementById('asset-status').textContent.includes('雙眼沒有自然閉合') && document.getElementById('quality-note').textContent.includes('近似素材') && !document.getElementById('output').disabled);
     const doc = await docInfo(), state = await ui(); assert.equal(doc.assets.includes('closed-eyes.png'), false); assert.equal(doc.source.source_sha256, source.source_sha256); assert.match(state.copy, /修正/); assert.equal(hash(await readFile(assetFile('source-background.png'))), hash(background));
     await shot('01-open-eye-negative'); return { ui: state, source: doc.source };
   });

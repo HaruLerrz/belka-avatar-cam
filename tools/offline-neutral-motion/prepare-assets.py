@@ -232,7 +232,7 @@ def write_index():
         'modelBytes':models['totalBytes'],'modelCount':len(models['files']),'receipts':records,
         'prepareScriptSHA256':digest(Path(__file__)),'exclusions':['InsightFace det_10g/2d106/buffalo_l','203 landmark model','XPose/animals'],
         'globalInstallAttempted':False,'environmentScope':'Windows project-local venv, reusing pre-existing system torch/numpy; not a Mac/end-user runtime',
-        'photoUploaded':False,'photoProcessedByPreparation':False,'modelInference':'NOT_RUN_BY_PREPARATION','cameraOrWebex':'NOT_RUN'}
+        'photoUploaded':False,'photoProcessedByPreparation':False,'modelInference':'NOT_RUN_BY_PREPARATION','cameraOrMeetingApp':'NOT_RUN'}
     (folder/'evidence.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
     text='# Local neutral-motion proof assets\n\n'+'READY for the separate research runner; no visual/animation acceptance is claimed.\n\n'
     text+='Source: '+source['revision']+'; '+str(len(source['files']))+' files / '+str(source['bytes'])+' bytes, each Git blob and SHA verified.\n\n'

@@ -94,17 +94,52 @@ interface Run {
 const MAX_RECEIPT_CHARS = 16384;
 const MAX_DIAGNOSTIC_CHARS = 8192;
 const WINDOWS_ERRORS: Readonly<Record<string, string>> = {
-  registration_required: 'Belka 鏡頭元件尚未完成安裝，請在下方安裝或重新檢查。',
+  registration_required: '請在下方安裝 Belka 鏡頭元件。若已安裝，請按「重新檢查」。',
   installer_required: '請使用 Belka 的整合安裝程式完成鏡頭元件設定。',
   camera_unavailable: '無法啟動 Belka 鏡頭，請檢查系統攝影機權限，停止其他 Belka 輸出後重試。',
   unsupported_platform: '這一版 Belka 原生鏡頭需要 Windows 11 x64。',
-  first_frame_timeout: '鏡頭尚未收到完整畫面，請停止後重新開始。',
+  first_frame_timeout: '鏡頭收不到完整畫面。請停止輸出再重新開始。',
   protocol_error: '鏡頭影格通訊格式不符，請重新開啟 Belka；若再次發生，請保留診斷資訊。',
   pipe_unavailable: 'Belka 鏡頭連線無法建立，請停止其他 Belka 輸出後重試。',
 };
 const EVENTS = new Set(['helper_started', 'device_opened', 'first_frame', 'frames', 'error', 'stopped']);
 function numeric(value: unknown): value is number { return typeof value === 'number' && Number.isFinite(value); }
 function count(value: unknown): value is number { return numeric(value) && Number.isSafeInteger(value) && value >= 0; }
+// Windows can keep an earlier broker between app upgrades. Only the stable
+// protocol fields belong in the UI. Publishing a frame cannot prove reception.
+function receiptDetails(backend: ResolvedOptions['backend'], value: Record<string, unknown>, droppedBySender: number): Record<string, unknown> {
+  if (backend !== 'native-mf') return { ...value, droppedBySender };
+  const result: Record<string, unknown> = { droppedBySender, receiverVerified: false };
+  for (const key of ['event', 'sessionId', 'requestId', 'evidence', 'backend', 'device', 'reason', 'capturedAtUs']) {
+    if (typeof value[key] === 'string') result[key] = value[key];
+  }
+  for (const key of ['protocolVersion', 'pid', 'width', 'height', 'fps', 'bufferMs', 'sequence',
+    'sentFrames', 'newFrames', 'repeatedFrames', 'lastSequence', 'consumerDelivered', 'deliveredToMediaSource']) {
+    if (count(value[key])) result[key] = value[key];
+  }
+  if (value.lastSequence === null) result.lastSequence = null;
+  for (const key of ['monotonicMs', 'elapsedMs', 'actualFps']) {
+    const number = value[key];
+    if (numeric(number) && number >= 0) result[key] = number;
+  }
+  if (value.deliveryStage === 'broker_published') result.deliveryStage = value.deliveryStage;
+  if (value.queue && typeof value.queue === 'object' && !Array.isArray(value.queue)) {
+    const queue = value.queue as Record<string, unknown>;
+    const stats: Record<string, number> = {};
+    for (const key of ['pending', 'dropped', 'rejected', 'retainedBytes']) {
+      const n = queue[key];
+      if (count(n)) stats[key] = n;
+    }
+    result.queue = stats;
+  }
+  if (value.event === 'device_opened' && value.frameServerAccess && typeof value.frameServerAccess === 'object') {
+    const access = value.frameServerAccess as Record<string, unknown>;
+    if (access.scope === 'own_runtime_objects' && typeof access.tokenQuery === 'boolean' && typeof access.processQueryLimited === 'boolean') {
+      result.frameServerAccess = { scope: access.scope, tokenQuery: access.tokenQuery, processQueryLimited: access.processQueryLimited };
+    }
+  }
+  return result;
+}
 function message(error: unknown): string { return error instanceof Error ? error.message : String(error); }
 function validateConfig(config: VirtualcamConfig): void {
   if (!Number.isInteger(config.width) || !Number.isInteger(config.height)
@@ -122,7 +157,7 @@ function validateConfig(config: VirtualcamConfig): void {
 export class VirtualcamSupervisor {
   private readonly options: ResolvedOptions;
   private current: Run | undefined;
-  private lastStatus: VirtualcamStatus = { state: 'stopped', message: '尚未開始輸出。' };
+  private lastStatus: VirtualcamStatus = { state: 'stopped', message: '輸出已停止。' };
   constructor(options: VirtualcamOptions | NativeVirtualcamOptions) {
     const legacy = 'pythonPath' in options;
     const executablePath = legacy ? options.pythonPath : options.executablePath;
@@ -181,7 +216,7 @@ export class VirtualcamSupervisor {
       lastSentFrames: 0, lastDetails: {},
     };
     this.current = run;
-    this.publish(run, 'starting', this.options.simulate ? '正在啟動模擬輸出；尚未連接鏡頭。' : '正在開啟虛擬鏡頭。');
+    this.publish(run, 'starting', this.options.simulate ? '正在啟動模擬輸出，不會連接鏡頭。' : '正在開啟虛擬鏡頭。');
     void this.launch(run);
     return run.ready.promise;
   }
@@ -310,10 +345,10 @@ export class VirtualcamSupervisor {
         || typeof value.device !== 'string' || !value.device) throw new Error('device configuration mismatch');
       run.deviceReady = true;
       clearTimeout(run.startupTimer);
-      run.lastDetails = { ...value, droppedBySender: run.senderDropped };
+      run.lastDetails = receiptDetails(this.options.backend, value, run.senderDropped);
       if (!run.stopping && !run.failed) {
         this.publish(run, 'starting', this.options.simulate ? '模擬程序已就緒，正在等候第一幀。' : '虛擬鏡頭已開啟，正在等候第一幀。', run.lastDetails);
-        run.firstFrameTimer = setTimeout(() => this.fail(run, 'first_frame_timeout', '鏡頭尚未送出第一幀，請重新開始。'), this.options.firstFrameTimeoutMs);
+        run.firstFrameTimer = setTimeout(() => this.fail(run, 'first_frame_timeout', '等候第一幀逾時。請重新開始輸出。'), this.options.firstFrameTimeoutMs);
         run.ready.resolve();
         this.flush(run);
       }
@@ -328,7 +363,7 @@ export class VirtualcamSupervisor {
     if (event === 'stopped') {
       if (run.stoppedReceipt || typeof value.reason !== 'string') throw new Error('invalid or duplicate stopped receipt');
       run.stoppedReceipt = true;
-      run.lastDetails = { ...value, droppedBySender: run.senderDropped };
+      run.lastDetails = receiptDetails(this.options.backend, value, run.senderDropped);
       return;
     }
     if (!run.deviceReady) throw new Error('frame receipt arrived before device_opened');
@@ -344,9 +379,9 @@ export class VirtualcamSupervisor {
     } else if (event === 'frames') {
       if (!numeric(value.actualFps) || value.actualFps < 0 || (value.sentFrames > 0 && !run.firstFrame)) throw new Error('invalid frame rate or missing first_frame');
     }
-    run.lastDetails = { ...value, droppedBySender: run.senderDropped };
+    run.lastDetails = receiptDetails(this.options.backend, value, run.senderDropped);
     if (run.firstFrame && !run.stopping && !run.failed) {
-      this.publish(run, 'sending', this.options.simulate ? '正在模擬送幀；尚未連接虛擬鏡頭。' : '正在向本機虛擬鏡頭送幀；請在 Webex 選擇鏡頭確認接收。', run.lastDetails);
+      this.publish(run, 'sending', this.options.simulate ? '正在模擬送幀，不會連接虛擬鏡頭。' : '正在向本機虛擬鏡頭送幀；請在會議軟體選擇鏡頭確認接收。', run.lastDetails);
     }
   }
   private clearActivityTimers(run: Run): void {

@@ -49,7 +49,7 @@ test('probe states describe registration only and reject foreign or malformed re
   assert.throws(() => parseWindowsProbe('x'.repeat(16385), command));
 });
 
-test('camera selection guidance accepts a localized Windows picker suffix without changing Mac guidance', () => {
+test('camera selection guidance names generic receiving software and actual backend cameras', () => {
   const windows = cameraSelectionGuidance('native-mf');
   assert.match(windows, /名稱以「Belka Avatar Cam」開頭/);
   assert.match(windows, /後綴.*Windows.*語言/);
@@ -57,4 +57,10 @@ test('camera selection guidance accepts a localized Windows picker suffix withou
   const mac = cameraSelectionGuidance('native-cmio');
   assert.match(mac, /選擇「Belka Avatar Cam」鏡頭/);
   assert.doesNotMatch(mac, /Windows|後綴/);
+  const obs = cameraSelectionGuidance('obs-cmioextension');
+  assert.match(obs, /OBS Virtual Camera/);
+  assert.match(obs, /macOS.*政策.*限制虛擬鏡頭/);
+  for (const guidance of [windows, mac, obs, cameraSelectionGuidance(null)]) {
+    assert.match(guidance, /會議軟體的攝影機設定/);
+  }
 });

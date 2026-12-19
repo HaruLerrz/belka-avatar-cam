@@ -8,7 +8,7 @@
 
 使用者提供的 `337be04c60b3` 螢幕錄影中，身體微傾使椅背變成灰白色，下緣出現淺色直線。逐格檢視後以其當前黑 T 恤人物的既有 neutral／mask／background 重現，沒有拿前輪圍巾人物代替驗收。前版0姿勢直接旁路，遠處背景不變與CPU/GPU一致都沒有涵蓋接近0位移的邊緣色跳；本次明確補上此類檢查。
 
-所有使用者圖片、影片及人物 bank 只讀，不提交 Git；未操作執行中的 App、實體攝影機、麥克風、Webex 或 OS 全域按鍵。
+所有使用者圖片、影片及人物 bank 只讀，不提交 Git；未操作執行中的 App、實體攝影機、麥克風、會議軟體或 OS 全域按鍵。
 
 ## 2. 身體修正
 
@@ -21,7 +21,7 @@
 
 使用者黑T與兩個既有公開人物的 hidden Intel 硬體 proof：黑T近乎0姿勢舊max RGB跳131、新0；另外兩身份舊146／123、新0。底列舊max差165–207、新0。兩GPU context逐byte一致，對CPU參考最大差1／255；含readback p95約12.1–16ms，這是隔離body kernel，不是整App或會議FPS保證。14 focused測試通過。
 
-Root與獨立審查者實際檢視完整影像、±側傾／前傾、±.01近零姿勢的原生肩椅及下緣crop；兩個公開身份亦檢查。白椅斑及底線不再出現，沒有以零差異數字代替視覺檢視；未觀察到同類新亮邊或大塊貼圖形變。結論限這些本機樣片，不宣稱使用者自然度或Webex已驗收。
+Root與獨立審查者實際檢視完整影像、±側傾／前傾、±.01近零姿勢的原生肩椅及下緣crop；兩個公開身份亦檢查。白椅斑及底線不再出現，沒有以零差異數字代替視覺檢視；未觀察到同類新亮邊或大塊貼圖形變。結論限這些本機樣片，不宣稱使用者自然度或會議軟體已驗收。
 
 ## 3. 說話節奏與停止
 
@@ -52,7 +52,7 @@ Actual current ClipPlayer直接使用當前黑T的既有圖集：4／6／8FPS各
 
 Main SHA `7b7e698a7ab3de8291e8aeb7cc3dad27908508c10a6c2fa3fbbbb04c13baa3da`、controller JS `0ec7a6573c8120bec2dff1fd76c78a045aac943212cd5f73867908f2a47d5002` 與337逐byte相同；原實際mini31與回歸8沿用相同碼，不重跑無關UI。新的renderer是真實重跑，沒有沿用337的796項冒充本輪。
 
-這些hidden fixture使用mock bridge及明示DOM shim，不啟動product main、OS全域鍵或會議。全部暫存profile在限定路徑清除。自然程度仍需本人預覽；Mac真機啟動、生成、Gatekeeper及Webex尚待驗證。
+這些hidden fixture使用mock bridge及明示DOM shim，不啟動product main、OS全域鍵或會議。全部暫存profile在限定路徑清除。自然程度仍需本人預覽；Mac真機啟動、生成、Gatekeeper及會議軟體尚待驗證。
 
 
 ## 6. 三平台完整包與清理

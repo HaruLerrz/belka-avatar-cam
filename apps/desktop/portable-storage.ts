@@ -33,7 +33,9 @@ export function inspectWindowsStorageLocation(driveRoot:string,existingPaths:rea
  const script=`$ErrorActionPreference='Stop'; [Console]::InputEncoding=New-Object Text.UTF8Encoding($false); [Console]::OutputEncoding=New-Object Text.UTF8Encoding($false); $request=ConvertFrom-Json ([Console]::In.ReadToEnd()); $drive=New-Object System.IO.DriveInfo([string]$request.driveRoot); $reparse=$null; foreach($candidate in $request.paths){$attrs=[System.IO.File]::GetAttributes([string]$candidate); if(($attrs -band [System.IO.FileAttributes]::ReparsePoint) -ne 0){$reparse=[string]$candidate; break}}; @{driveType=[int]$drive.DriveType;reparsePath=$reparse}|ConvertTo-Json -Compress`;
  try{
   const executable=path.join(process.env.SystemRoot??'C:\\Windows','System32','WindowsPowerShell','v1.0','powershell.exe');
-  const result=JSON.parse(execFileSync(executable,['-NoProfile','-NonInteractive','-Command',script],{input:JSON.stringify({driveRoot,paths:existingPaths}),encoding:'utf8',windowsHide:true,timeout:5000,maxBuffer:65536}));
+  // A cold Windows guest needed nearly six seconds for this read-only query.
+  // Keep one bounded attempt and fail closed before assigning any storage paths.
+  const result=JSON.parse(execFileSync(executable,['-NoProfile','-NonInteractive','-Command',script],{input:JSON.stringify({driveRoot,paths:existingPaths}),encoding:'utf8',windowsHide:true,timeout:15000,maxBuffer:65536}));
   if(!result||!Number.isInteger(result.driveType)||(result.reparsePath!==null&&typeof result.reparsePath!=='string'))throw new Error('Invalid Windows storage inspection');
   return result as WindowsLocationInspection;
  }catch(error){throw new PortableStorageError('unsafe-location','無法確認這個程式資料夾可以安全儲存資料。',{cause:error});}

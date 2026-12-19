@@ -21,7 +21,7 @@ lp-expression-v2為16格4×4，前三列保留v1的0/.25/.60，末列-.30。每�
 - artifacts/local/expression-relax-v2-proof/preferences/tests.txt
 - artifacts/local/expression-relax-proof/final-20261206T064808Z/evidence.json
 
-未操作使用者已安裝程式、資料、攝影機、麥克風或Webex；未下載模型、使用付費CI/API或訓練照片。單一公開QA樣片不代表所有照片的自然度驗收。Mac封裝與真機驗收分列。
+未操作使用者已安裝程式、資料、攝影機、麥克風或會議軟體；未下載模型、使用付費CI/API或訓練照片。單一公開QA樣片不代表所有照片的自然度驗收。Mac封裝與真機驗收分列。
 
 ## 實際圖集與本機交付
 

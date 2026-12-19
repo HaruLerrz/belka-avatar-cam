@@ -55,7 +55,7 @@ Setup SHA-256：`af4115e8df5b0741137525172db164aec7d673dbfc2aa9b92b89c7782dfa73f
 - 成品 ZIP **8,529,630 bytes**，SHA `72caa587c2ee0ec1d6ccb972abea0181be8c3d6d4d0c356a09f45b1f922a4fcd`。
 - 共用中性首尾、圖集 SHA、來源綁定與六檔契約通過；完成後已清除此 job 的 75,479,576 bytes 逐幀暫存。
 
-證據：`artifacts/local/neutral-motion-proof/cpu-first-run-2026-12-04T23-26-59-923Z/evidence.json`、`worker-evidence.json`、`progress.jsonl`、`motion.zip` 與 `bank/`。正式 renderer 播放、影片與比對通過；已檢視動作與眨眼連續圖，未見新的笑容或變形。這只支持同張公開來源相對 B 沒有 CPU 回歸，仍與本人素材自然度、OS／Webex 驗收分開判讀。4 FPS 可能略過很短的閉眼格，8 FPS 可見；沒有把量化縮圖或像素差當成人類自然度驗收。
+證據：`artifacts/local/neutral-motion-proof/cpu-first-run-2026-12-04T23-26-59-923Z/evidence.json`、`worker-evidence.json`、`progress.jsonl`、`motion.zip` 與 `bank/`。正式 renderer 播放、影片與比對通過；已檢視動作與眨眼連續圖，未見新的笑容或變形。這只支持同張公開來源相對 B 沒有 CPU 回歸，仍與本人素材自然度、OS／會議軟體驗收分開判讀。4 FPS 可能略過很短的閉眼格，8 FPS 可見；沒有把量化縮圖或像素差當成人類自然度驗收。
 
 ## 5. 失敗與修正保留
 
@@ -65,7 +65,7 @@ Setup SHA-256：`af4115e8df5b0741137525172db164aec7d673dbfc2aa9b92b89c7782dfa73f
 
 ## 6. 驗收界線與容量
 
-這輪沒有開啟實體攝影機、麥克風、虛擬鏡頭接收端或 Webex，也未加入會議；主程式僅做既有元件的唯讀 probe。歷史 Webex 收到 NASA 只證當時通路，外觀已被使用者退回，不當成新版通過。所有同學可用的 Windows／Mac 首版仍未達成，尤其 Mac 沒有可安裝套件，不能以此 Windows 檔替代。
+這輪沒有開啟實體攝影機、麥克風、虛擬鏡頭接收端或會議軟體，也未加入會議；主程式僅做既有元件的唯讀 probe。歷史會議軟體收到 NASA 只證當時通路，外觀已被使用者退回，不當成新版通過。所有同學可用的 Windows／Mac 首版仍未達成，尤其 Mac 沒有可安裝套件，不能以此 Windows 檔替代。
 
 GitHub Actions 工作設為不配置 runner，沒有執行或合併 PR #2，沒有購買簽章帳號或啟動付費服務。使用者自己的生成式 AI 依原帳號方案；程式不代扣或代付同學費用。
 

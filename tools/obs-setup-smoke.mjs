@@ -15,7 +15,7 @@ const installer='OBS-Studio-33.0.3-Windows-x64-Installer.exe';
 const pinnedSHA='700be33c01468c2a1e43820bbcc49ba914f570f0f82250022bb680fba43b2a67';
 const cache=path.join(profile,'setup-downloads/obs-33.0.3');
 const destination=path.join(cache,installer);
-const result={startedAt:new Date().toISOString(),evidence:'realOS',scope:'Native setup IPC, cached official installer integrity and Windows Authenticode; installer not executed.',checks:[],mainLog:[],rendererErrors:[],snapshots:[],buildBefore:{},buildAfter:{},launchInvoked:false,installerExecuted:false,camera:'not tested',Webex:'not tested'};
+const result={startedAt:new Date().toISOString(),evidence:'realOS',scope:'Native setup IPC, cached official installer integrity and Windows Authenticode; installer not executed.',checks:[],mainLog:[],rendererErrors:[],snapshots:[],buildBefore:{},buildAfter:{},launchInvoked:false,installerExecuted:false,camera:'not tested',meetingApp:'not tested'};
 const digest=async filename=>{const hash=createHash('sha256');for await(const chunk of createReadStream(filename))hash.update(chunk);return hash.digest('hex');};
 const tracked=['dist/main.cjs','dist/preload.cjs','dist/renderer/renderer.js','dist/renderer/index.html'];
 const hashes=async()=>Object.fromEntries(await Promise.all(tracked.map(async filename=>[filename,await digest(path.join(root,filename))])));

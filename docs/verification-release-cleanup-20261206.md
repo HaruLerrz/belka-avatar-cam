@@ -11,4 +11,4 @@
 
 本機稽核收據在 artifacts/local/release-cleanup-20261206：plan/result、phase2清單、metadata移轉與final-summary。新唯讀工具 tools/check-release.py 核對catalog、SHA、SFX內App身分、各平台唯一交付，以及指定retained快取殘留；已在實際目錄回報PASS、stalePackageBytes=0。後續交付須依AGENTS與docs/release-retention.md跑此檢查，避免只更新二進位卻漏更新入口或收尾。
 
-安裝器正常Chromium紀錄的保留策略、33項交易與10項身分檢查，見 verification-installer-runtime-log.md。沒有GitHub Release發布、付費CI、模型下載、攝影機或Webex操作。
+安裝器正常Chromium紀錄的保留策略、33項交易與10項身分檢查，見 verification-installer-runtime-log.md。沒有GitHub Release發布、付費CI、模型下載、攝影機或會議軟體操作。

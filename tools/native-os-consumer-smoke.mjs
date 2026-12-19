@@ -24,7 +24,7 @@ const folder = path.join(root,'artifacts/local/native-os-consumer',new Date().to
 await mkdir(folder,{recursive:true});
 const profile = path.join(folder,'profile');
 await cp(path.join(root,'artifacts/local/desktop-smoke/profile/prepared-avatar'),path.join(profile,'prepared-avatar'),{recursive:true});
-const result = { evidence:'realOS-virtual-camera-consumer',startedAt:new Date().toISOString(),probe,Webex:'not-run',physicalCameraOpened:false,microphoneOpened:false,statusHistory:[],errors:[] };
+const result = { evidence:'realOS-virtual-camera-consumer',startedAt:new Date().toISOString(),probe,meetingApp:'not-run',physicalCameraOpened:false,microphoneOpened:false,statusHistory:[],errors:[] };
 let app,browser,server,page;
 try {
  const env = {...process.env,BELKA_SMOKE:'1',BELKA_TEST_USER_DATA:profile};
@@ -95,5 +95,5 @@ finally{
  if(page&&!page.isClosed()){try{result.statusHistory=await page.evaluate(()=>window.__nativeAcceptance??[]);await page.evaluate(()=>window.belka.stopOutput());}catch{}}
  if(browser)await browser.close();if(server)await new Promise(resolve=>server.close(resolve));if(app){try{await app.close();}catch{app.process().kill();}}
  result.finishedAt=new Date().toISOString();await writeFile(path.join(folder,'evidence.json'),JSON.stringify(result,null,2)+'\n');
- console.log(JSON.stringify({status:result.status,evidence:path.join(folder,'evidence.json'),failure:result.failure,Webex:result.Webex}));
+ console.log(JSON.stringify({status:result.status,evidence:path.join(folder,'evidence.json'),failure:result.failure,meetingApp:result.meetingApp}));
 }

@@ -1,0 +1,805 @@
+{
+  "scope": "Windows x64 limited realOS, synthetic input only",
+  "workOrder": "https://github.com/HaruLerrz/belka-avatar-cam/pull/9#issuecomment-7858349270",
+  "branchBase": "b373860a739b4400b99e088a3dd0709ba827e43a",
+  "environment": {
+    "system": "Windows 11 26H2 x64 26300.10253",
+    "cpu": "Intel Core i7-10875H",
+    "electron": "45.6.1",
+    "isolatedReceiver": "159.0.4402.55",
+    "tracks": {
+      "exactBelkaDevice": true,
+      "video": 1,
+      "audio": 0,
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "installed": {
+    "name": "BelkaAvatarCam-20261219-eff717042310-Setup.exe",
+    "sha256": "89225047c252b47db010c5868af26e13c7c1c0a325ae1fb28ffb6d3e4ff378fc",
+    "bytes": 197967982,
+    "source": "6c42354c089789f1a23123c9cddd0b1417707e22",
+    "fingerprint": "eff717042310b88f1c9ff55d421b56e473991e635bbe40bb4074794033e4281d",
+    "verifiedFiles": 333,
+    "cancelNoInstall": true,
+    "setupDurationMs": 29922,
+    "autoLaunch": false,
+    "shortcuts": false,
+    "optimization": {
+      "status": "completed",
+      "algorithm": "XPRESS8K",
+      "logicalBytes": 438431242,
+      "allocatedBytesBefore": 438431242,
+      "allocatedBytesAfter": 247997829,
+      "attemptedFiles": 95,
+      "failedFiles": 0
+    },
+    "managerExit": 0,
+    "priorBackupSha256": [
+      "0faa451a506c90ca5c724dd24dd079bb607f3533327315b19f1ee93bcd8faf2c",
+      "722550154272e76c7646eb036754df2d050b993666abb89f6c2b8858d7f2ee36"
+    ],
+    "registeredSha256": {
+      "BelkaAvatarCamBroker.exe": "82f4802319f8ecefd133d091378cbdcff829093f2124822ae7c9c64edc36279f",
+      "BelkaAvatarCamSource.dll": "fcc6987420f7e14813d1aab6a7fb6a26e8058deb8e957594fc25c1d5daf60266",
+      "BelkaAvatarCamCameraSetup.exe": "256e2b5eb5c2e30f18c290b537ff0b1ce631ceca9fad7203fa3349afac75ad26"
+    },
+    "ownerReceiptSha256": "b5700c7eae10efe4875b81c51eacc786486bb3fe333cbf34a9c75c252a300df1",
+    "pendingRemoval": false,
+    "com64AndUninstallEntryMatched": true
+  },
+  "gui": {
+    "startupMs": {
+      "blank-cold": {
+        "state": "empty",
+        "first-window-visible": 1210.82,
+        "ui-interactive": 1372.953,
+        "restore-avatar-end": 1413.074
+      },
+      "blank-warm": {
+        "state": "empty",
+        "first-window-visible": 1065.087,
+        "ui-interactive": 1181.663,
+        "restore-avatar-end": 1217.971
+      },
+      "ready-cold": {
+        "state": "ready",
+        "first-window-visible": 817.814,
+        "ui-interactive": 886.203,
+        "restore-avatar-end": 2879.632,
+        "avatar-preview": 6526.878,
+        "output-eligible": 6581.102
+      },
+      "ready-warm": {
+        "state": "ready",
+        "first-window-visible": 826.566,
+        "ui-interactive": 935.194,
+        "restore-avatar-end": 3006.116,
+        "avatar-preview": 6948.258,
+        "output-eligible": 7008.266
+      }
+    },
+    "actions": {
+      "ready": {
+        "canStart": true,
+        "pause": true,
+        "global": true,
+        "app": "visible",
+        "ratio": 1.25,
+        "focus": true,
+        "adjust": true
+      },
+      "pauseResume": true,
+      "cropCancel": true,
+      "replaceCancel": true,
+      "localKeys": [
+        "nod",
+        "look-left",
+        "look-right",
+        "neutral",
+        "talk"
+      ],
+      "conflictOne": true,
+      "conflictRecovered": true
+    },
+    "globalKeys": [
+      "nod",
+      "look-left",
+      "look-right",
+      "neutral",
+      "talk"
+    ],
+    "hotkeyChecksIncludingHarnessRetry": 16,
+    "reservedDuringAndFreeAfter": true,
+    "blur": {
+      "ms": 4821.3,
+      "n": 97,
+      "changes": 27,
+      "maxMs": 329.0
+    },
+    "minimized": {
+      "ms": 3614.7,
+      "n": 78,
+      "changes": 21,
+      "maxMs": 60.0
+    },
+    "confirmedCover": {
+      "samples": 16,
+      "points": 144,
+      "hits": 144,
+      "allCovered": true,
+      "n": 120,
+      "changes": 44,
+      "ms": 5584.62,
+      "maxMs": 57.6,
+      "canvasUpdates": 45
+    }
+  },
+  "cadence": [
+    {
+      "fps": 4,
+      "bufferMs": 0,
+      "producer": {
+        "seconds": 30.33105900000036,
+        "delta": {
+          "sent": 121,
+          "fresh": 121,
+          "repeated": 0,
+          "lastSeq": 121,
+          "mf": 643,
+          "dropped": 0,
+          "sender": 0
+        },
+        "perSecond": {
+          "sent": 3.9893,
+          "fresh": 3.9893,
+          "repeated": 0.0,
+          "lastSeq": 3.9893,
+          "mf": 21.1994,
+          "dropped": 0.0,
+          "sender": 0.0
+        }
+      },
+      "receiver": {
+        "elapsedMs": 30000.3,
+        "callbacks": 643,
+        "callbacksPerSecond": 21.4331,
+        "signatureChanges": 120,
+        "changesPerSecond": 4.0,
+        "firstCallbackMs": 24.1,
+        "tailMs": 26.4,
+        "callbackP50Ms": 49.9,
+        "callbackP95Ms": 53.6,
+        "callbackMaxMs": 62.2,
+        "callbackGapsOver250Ms": 0,
+        "mediaDeltaAtMaxMs": 44.518,
+        "presentedDeltaAtMax": 1,
+        "presentedWithoutCallback": 0,
+        "maxBetweenChangesMs": 291.3
+      },
+      "beforeStop": "live",
+      "stopped": true,
+      "warmupMs": 2200,
+      "nearbyCounterOffsetsMs": [
+        63.9,
+        401.3
+      ],
+      "clickToBrokerFirstEventMs": 1695.0,
+      "clickToReceiverFirstIncludingHarnessMs": 7230.0,
+      "receiverOpenToFirstMs": 511.3
+    },
+    {
+      "fps": 4,
+      "bufferMs": 200,
+      "producer": {
+        "seconds": 30.275675999999045,
+        "delta": {
+          "sent": 121,
+          "fresh": 121,
+          "repeated": 0,
+          "lastSeq": 121,
+          "mf": 650,
+          "dropped": 0,
+          "sender": 0
+        },
+        "perSecond": {
+          "sent": 3.9966,
+          "fresh": 3.9966,
+          "repeated": 0.0,
+          "lastSeq": 3.9966,
+          "mf": 21.4694,
+          "dropped": 0.0,
+          "sender": 0.0
+        }
+      },
+      "receiver": {
+        "elapsedMs": 30007.5,
+        "callbacks": 644,
+        "callbacksPerSecond": 21.4613,
+        "signatureChanges": 120,
+        "changesPerSecond": 3.999,
+        "firstCallbackMs": 26.8,
+        "tailMs": 31.9,
+        "callbackP50Ms": 49.9,
+        "callbackP95Ms": 53.6,
+        "callbackMaxMs": 64.5,
+        "callbackGapsOver250Ms": 0,
+        "mediaDeltaAtMaxMs": 43.232,
+        "presentedDeltaAtMax": 1,
+        "presentedWithoutCallback": 0,
+        "maxBetweenChangesMs": 300.3
+      },
+      "beforeStop": "live",
+      "stopped": true,
+      "warmupMs": 2200,
+      "nearbyCounterOffsetsMs": [
+        -309.0,
+        -39.9
+      ],
+      "clickToBrokerFirstEventMs": 1097.1,
+      "clickToReceiverFirstIncludingHarnessMs": 6990.8,
+      "receiverOpenToFirstMs": 505.4
+    },
+    {
+      "fps": 6,
+      "bufferMs": 0,
+      "producer": {
+        "seconds": 30.298524000003933,
+        "delta": {
+          "sent": 182,
+          "fresh": 182,
+          "repeated": 0,
+          "lastSeq": 182,
+          "mf": 649,
+          "dropped": 0,
+          "sender": 0
+        },
+        "perSecond": {
+          "sent": 6.0069,
+          "fresh": 6.0069,
+          "repeated": 0.0,
+          "lastSeq": 6.0069,
+          "mf": 21.4202,
+          "dropped": 0.0,
+          "sender": 0.0
+        }
+      },
+      "receiver": {
+        "elapsedMs": 30002.1,
+        "callbacks": 644,
+        "callbacksPerSecond": 21.4652,
+        "signatureChanges": 175,
+        "changesPerSecond": 5.8329,
+        "firstCallbackMs": 32.9,
+        "tailMs": 3.1,
+        "callbackP50Ms": 50.0,
+        "callbackP95Ms": 53.4,
+        "callbackMaxMs": 64.1,
+        "callbackGapsOver250Ms": 0,
+        "mediaDeltaAtMaxMs": 47.649,
+        "presentedDeltaAtMax": 1,
+        "presentedWithoutCallback": 0,
+        "maxBetweenChangesMs": 337.2
+      },
+      "beforeStop": "live",
+      "stopped": true,
+      "warmupMs": 2200,
+      "nearbyCounterOffsetsMs": [
+        -215.9,
+        80.1
+      ],
+      "clickToBrokerFirstEventMs": 1139.0,
+      "clickToReceiverFirstIncludingHarnessMs": 6980.3,
+      "receiverOpenToFirstMs": 570.0
+    },
+    {
+      "fps": 6,
+      "bufferMs": 200,
+      "producer": {
+        "seconds": 30.24756700000167,
+        "delta": {
+          "sent": 181,
+          "fresh": 181,
+          "repeated": 0,
+          "lastSeq": 181,
+          "mf": 643,
+          "dropped": 0,
+          "sender": 0
+        },
+        "perSecond": {
+          "sent": 5.984,
+          "fresh": 5.984,
+          "repeated": 0.0,
+          "lastSeq": 5.984,
+          "mf": 21.2579,
+          "dropped": 0.0,
+          "sender": 0.0
+        }
+      },
+      "receiver": {
+        "elapsedMs": 30002.7,
+        "callbacks": 645,
+        "callbacksPerSecond": 21.4981,
+        "signatureChanges": 174,
+        "changesPerSecond": 5.7995,
+        "firstCallbackMs": 19.3,
+        "tailMs": 2.6,
+        "callbackP50Ms": 49.9,
+        "callbackP95Ms": 53.3,
+        "callbackMaxMs": 63.2,
+        "callbackGapsOver250Ms": 0,
+        "mediaDeltaAtMaxMs": 44.792,
+        "presentedDeltaAtMax": 1,
+        "presentedWithoutCallback": 0,
+        "maxBetweenChangesMs": 382.8
+      },
+      "beforeStop": "live",
+      "stopped": true,
+      "warmupMs": 2200,
+      "nearbyCounterOffsetsMs": [
+        99.4,
+        337.6
+      ],
+      "clickToBrokerFirstEventMs": 1203.6,
+      "clickToReceiverFirstIncludingHarnessMs": 6619.0,
+      "receiverOpenToFirstMs": 363.3
+    },
+    {
+      "fps": 8,
+      "bufferMs": 0,
+      "producer": {
+        "seconds": 30.286122999995946,
+        "delta": {
+          "sent": 242,
+          "fresh": 238,
+          "repeated": 4,
+          "lastSeq": 242,
+          "mf": 648,
+          "dropped": 4,
+          "sender": 0
+        },
+        "perSecond": {
+          "sent": 7.9905,
+          "fresh": 7.8584,
+          "repeated": 0.1321,
+          "lastSeq": 7.9905,
+          "mf": 21.3959,
+          "dropped": 0.1321,
+          "sender": 0.0
+        }
+      },
+      "receiver": {
+        "elapsedMs": 30003.6,
+        "callbacks": 644,
+        "callbacksPerSecond": 21.4641,
+        "signatureChanges": 236,
+        "changesPerSecond": 7.8657,
+        "firstCallbackMs": 11.2,
+        "tailMs": 42.8,
+        "callbackP50Ms": 50.0,
+        "callbackP95Ms": 53.1,
+        "callbackMaxMs": 60.6,
+        "callbackGapsOver250Ms": 0,
+        "mediaDeltaAtMaxMs": 45.996,
+        "presentedDeltaAtMax": 1,
+        "presentedWithoutCallback": 0,
+        "maxBetweenChangesMs": 234.7
+      },
+      "beforeStop": "live",
+      "stopped": true,
+      "warmupMs": 2200,
+      "nearbyCounterOffsetsMs": [
+        -110.0,
+        225.8
+      ],
+      "clickToBrokerFirstEventMs": 915.5,
+      "clickToReceiverFirstIncludingHarnessMs": 6664.7,
+      "receiverOpenToFirstMs": 364
+    },
+    {
+      "fps": 8,
+      "bufferMs": 200,
+      "producer": {
+        "seconds": 30.27864200000465,
+        "delta": {
+          "sent": 242,
+          "fresh": 242,
+          "repeated": 0,
+          "lastSeq": 242,
+          "mf": 645,
+          "dropped": 0,
+          "sender": 0
+        },
+        "perSecond": {
+          "sent": 7.9924,
+          "fresh": 7.9924,
+          "repeated": 0.0,
+          "lastSeq": 7.9924,
+          "mf": 21.3021,
+          "dropped": 0.0,
+          "sender": 0.0
+        }
+      },
+      "receiver": {
+        "elapsedMs": 30008.8,
+        "callbacks": 644,
+        "callbacksPerSecond": 21.4604,
+        "signatureChanges": 239,
+        "changesPerSecond": 7.9643,
+        "firstCallbackMs": 15.3,
+        "tailMs": 44.5,
+        "callbackP50Ms": 50.0,
+        "callbackP95Ms": 52.9,
+        "callbackMaxMs": 62.6,
+        "callbackGapsOver250Ms": 0,
+        "mediaDeltaAtMaxMs": 45.23,
+        "presentedDeltaAtMax": 1,
+        "presentedWithoutCallback": 0,
+        "maxBetweenChangesMs": 184.8
+      },
+      "beforeStop": "live",
+      "stopped": true,
+      "warmupMs": 2200,
+      "nearbyCounterOffsetsMs": [
+        33.5,
+        299.2
+      ],
+      "clickToBrokerFirstEventMs": 996.1,
+      "clickToReceiverFirstIncludingHarnessMs": 6587.7,
+      "receiverOpenToFirstMs": 402.1
+    }
+  ],
+  "markerDelay8Fps": [
+    {
+      "bufferMs": 0,
+      "submitted": 102,
+      "accepted": 51,
+      "unknownSamples": 0,
+      "p50Ms": 209.62,
+      "p95Ms": 237.66,
+      "maxMs": 246.18,
+      "minMs": 178.9,
+      "expectedDisplayP50Ms": 225.99,
+      "source": "BVC1 before write → first video callback (same PC wall clock)",
+      "nativeExit": 0,
+      "stopped": true
+    },
+    {
+      "bufferMs": 200,
+      "submitted": 104,
+      "accepted": 51,
+      "unknownSamples": 0,
+      "p50Ms": 332.86,
+      "p95Ms": 366.17,
+      "maxMs": 366.91,
+      "minMs": 295.66,
+      "expectedDisplayP50Ms": 349.74,
+      "source": "BVC1 before write → first video callback (same PC wall clock)",
+      "nativeExit": 0,
+      "stopped": true
+    }
+  ],
+  "sessions": {
+    "scene-a": {
+      "open": {
+        "callbacks": 6,
+        "firstMs": 352.9,
+        "last": "ended",
+        "stopped": true,
+        "redMinusBlueRange": [
+          -20,
+          0
+        ]
+      }
+    },
+    "scene-b": {
+      "open": {
+        "callbacks": 117,
+        "firstMs": 434.2,
+        "last": "live",
+        "stopped": true,
+        "redMinusBlueRange": [
+          -20,
+          -20
+        ]
+      },
+      "reconnect": {
+        "callbacks": 428,
+        "firstMs": 255.6,
+        "last": "live",
+        "stopped": true,
+        "redMinusBlueRange": [
+          -21,
+          -19
+        ]
+      },
+      "restart": {
+        "callbacks": 102,
+        "firstMs": 286.8,
+        "last": "live",
+        "stopped": true,
+        "redMinusBlueRange": [
+          -21,
+          -20
+        ]
+      }
+    },
+    "switch-b": {
+      "switch": {
+        "callbacks": 113,
+        "firstMs": 375.0,
+        "last": "live",
+        "stopped": true,
+        "redMinusBlueRange": [
+          206,
+          210
+        ]
+      }
+    },
+    "owner-repaired": {
+      "owner": {
+        "callbacks": 151,
+        "firstMs": 361.8,
+        "last": "live",
+        "stopped": true,
+        "redMinusBlueRange": [
+          -21,
+          -20
+        ]
+      },
+      "returning": {
+        "callbacks": 478,
+        "firstMs": 272.1,
+        "last": "live",
+        "stopped": true,
+        "redMinusBlueRange": [
+          -22,
+          -18
+        ]
+      }
+    }
+  },
+  "secondProducer": {
+    "bothRefusals": {
+      "exit": 2,
+      "events": [
+        "helper_started",
+        "error",
+        "stopped"
+      ],
+      "codes": [
+        "pipe_unavailable"
+      ],
+      "opened": false
+    },
+    "originalLostTrack": true,
+    "originalAbsentAfterProbes": 35,
+    "revisedSecondOnly": {
+      "first": 361.79990234971046,
+      "total": 151,
+      "activeBefore": 20,
+      "activeAfter": 127,
+      "postDurationMs": 5881.343017578125,
+      "distinctSignaturesAfter": 36,
+      "last": "live"
+    },
+    "fixedPrimaryInstalled": false,
+    "invalidWidth": {
+      "exit": 2,
+      "events": [
+        "error"
+      ],
+      "codes": [
+        "protocol_error"
+      ],
+      "opened": false
+    }
+  },
+  "candidate": {
+    "utc": "2026-12-19T02:03:00.440104+00:00",
+    "source": "22697b01956164120646b48429c4b9235606c3e6",
+    "fp": "1690582b38720cdae1c30a87b67e617ab46652b6fbe1ee584d7f6b71e3c82c87",
+    "name": "BelkaAvatarCam-20261219-1690582b3872-Setup.exe",
+    "sha256": "67b21495398a48c4c7dfd4fdc44a41503aae40d1c29f62b4db93dd924ddf23b1",
+    "bytes": 197969689,
+    "receiptSha": "914daabf415ee77d3c6aaafec2435cbca6aa743d1fc6e4d74b025baf247836eb",
+    "payloadSha": "c6cbb5bf1bbc3f95d54f5b8736dac21aca3e6627415b51665c87aa54b8b9adea",
+    "payloadReceiptSha": "9498894713e98887f201ebbd5d4a1f52bf7a5ef2137728c847e792c4f955559b",
+    "fileCount": 333,
+    "localOnly": true,
+    "components": {
+      "BelkaAvatarCamBroker.exe": "9bb039b9dae4c1748d6e73a047a9075b132c559b8f2ab5d29b93147f18715954",
+      "BelkaAvatarCamCameraSetup.exe": "001db8b14093a6da8882f674c6aec23395cbfdc76c20b6611dd3d4434aab02d6",
+      "BelkaAvatarCamSource.dll": "fcc6987420f7e14813d1aab6a7fb6a26e8058deb8e957594fc25c1d5daf60266",
+      "camera-installer-manifest.json": "170200bcc78b43dc8f13a0fb458a935c11642b47a4f1dcce5f5166a85e665294"
+    },
+    "cleanTree": "11082c97f1c6efcfa3fb02584fe84bde8216646f",
+    "parents": [],
+    "sourceChanges": [
+      {
+        "path": "native/windows/broker.cpp",
+        "priorSha256": "1475b27c7f930332097081bc0d090a083e18ae3a0be0b2083233aace76e7b6d2",
+        "resultSha256": "bea6877ef0ced575e75fa8b426712b5b2135b410932659100d7d2817cfcd0dfe"
+      },
+      {
+        "path": "native/windows/tests/producer-ownership.test.mjs",
+        "priorSha256": null,
+        "resultSha256": "b8fef32bd2e7d8dc9ffd2d9869f79df2b7196026d80849f979a289b5e0449a0e"
+      },
+      {
+        "path": "native/windows/belka_ipc.hpp",
+        "priorSha256": "452eadcd97fed1bbc1b20b724ab0837fe061e42dd3215e074fa4f53f0d873548",
+        "resultSha256": "5821eacca7cc452e98475847288c71e2484af8d85c2d1e00ba0849bbdb9cbfaa"
+      }
+    ],
+    "sourceFiles": 489,
+    "policyCount": 487,
+    "verified": {
+      "status": "pass",
+      "kind": "belka-bootstrap-setup-v1",
+      "bytes": 197969689,
+      "payloadBytes": 197846175,
+      "payloadSha256": "c6cbb5bf1bbc3f95d54f5b8736dac21aca3e6627415b51665c87aa54b8b9adea",
+      "expandedBytes": 438432822,
+      "entryCount": 333,
+      "networkUsed": false,
+      "applicationExecuted": false,
+      "filesWritten": false
+    },
+    "unchanged": 325,
+    "changed": [
+      {
+        "name": "SOURCE-CODE-PROVENANCE.json",
+        "newSha256": "542652b9671e4a1a94741e7666bf008fb4e7d50e497f3f2c4514ddb85e32f55f",
+        "previousSha256": "05613d4ff52c4ef97970bcd905829d8e06e12dedd8a7e807a40a2b8902c044c0"
+      },
+      {
+        "name": "SOURCE-CODE.zip",
+        "newSha256": "86251d7319bd100e13688e9f51eeda86cc7b01c8efd9a44053f64bdbed996c38",
+        "previousSha256": "7df2f35daeac19893ee583f2be85549ce54051c4fba26406ddf7e02924fbd4f6"
+      },
+      {
+        "name": "resources/BOOTSTRAP-PACKAGE-INPUTS.json",
+        "newSha256": "3445dfeb0fa39e3116d64d10279294ff43278eaeafaf9b98d44a5eb93a02b0c4",
+        "previousSha256": "2f4231a110a16c74399e33424e1630bf7b2499d16573839ede7213ade6ad9989"
+      },
+      {
+        "name": "resources/app/dist/build-info.json",
+        "newSha256": "5fe85f6b943dfe5b5e1976965c9ff654af1631ad64e63c145790064b019109e4",
+        "previousSha256": "800608e900522444cba39fcf2cdbaf91224c824eb6d2da59f1d1ac6c3b4206b9"
+      },
+      {
+        "name": "resources/licenses/BUILD-SOURCE-REVISION.txt",
+        "newSha256": "c524fa80e10b825d5d0a0ba62e44ff5f3016a5ae35ca88162ec24be556d10229",
+        "previousSha256": "9ca8a806078e1a85ad61aaf5eebc3d51fb8147c438ada615919e38a745651915"
+      },
+      {
+        "name": "resources/native-windows/BelkaAvatarCamBroker.exe",
+        "newSha256": "9bb039b9dae4c1748d6e73a047a9075b132c559b8f2ab5d29b93147f18715954",
+        "previousSha256": "82f4802319f8ecefd133d091378cbdcff829093f2124822ae7c9c64edc36279f"
+      },
+      {
+        "name": "resources/native-windows/BelkaAvatarCamCameraSetup.exe",
+        "newSha256": "001db8b14093a6da8882f674c6aec23395cbfdc76c20b6611dd3d4434aab02d6",
+        "previousSha256": "256e2b5eb5c2e30f18c290b537ff0b1ce631ceca9fad7203fa3349afac75ad26"
+      },
+      {
+        "name": "resources/native-windows/camera-installer-manifest.json",
+        "newSha256": "170200bcc78b43dc8f13a0fb458a935c11642b47a4f1dcce5f5166a85e665294",
+        "previousSha256": "89845092d3d1e4cd36dd69fbe47a5f6f0b6c0acec688bcfd8ba1ee4b4654307a"
+      }
+    ],
+    "knownReferenceGroups": 22,
+    "knownMatches": 0,
+    "regression": {
+      "utc": "2026-12-19T02:00:21.157185+00:00",
+      "before": "82f4802319f8ecefd133d091378cbdcff829093f2124822ae7c9c64edc36279f",
+      "after": "9bb039b9dae4c1748d6e73a047a9075b132c559b8f2ab5d29b93147f18715954",
+      "test": "b8fef32bd2e7d8dc9ffd2d9869f79df2b7196026d80849f979a289b5e0449a0e",
+      "simulatedOwner": true,
+      "oldFailedExpectedReason": true,
+      "updatedPassed": true
+    },
+    "lifecycleSimulated": 40,
+    "typecheckExit": 0,
+    "buildExit": 0,
+    "localRelease": {
+      "status": "PASS",
+      "artifacts": 4,
+      "files": 14,
+      "bytes": 899301892,
+      "stalePackageBytes": 0,
+      "issues": []
+    }
+  },
+  "publicReleaseCopyOnly": [
+    {
+      "id": 487301666,
+      "tag_name": "v0.1.0-dev.6-qa-only-win32-x64-20261218-2c3a777098d5-e6b326586c4f-ee23298cbeb4",
+      "target_commitish": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+      "html_url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-qa-only-win32-x64-20261218-2c3a777098d5-e6b326586c4f-ee23298cbeb4",
+      "draft": false,
+      "prerelease": true,
+      "published_at": "2026-12-18T02:25:19Z",
+      "assets": [
+        {
+          "id": 898939498,
+          "name": "QA-README-20261218-2c3a777098d5-e6b326586c4f-ee23298cbeb4-zh-TW.txt",
+          "size": 1626,
+          "digest": "sha256:81701d7054c4781e64236bed3d31f2bde51c5ea7ca4e830769405f14ffb8b1af"
+        },
+        {
+          "id": 898939542,
+          "name": "SHA256SUMS-QA-20261218-2c3a777098d5-e6b326586c4f-ee23298cbeb4.txt",
+          "size": 293,
+          "digest": "sha256:c6cb0b216705ca9e8a3b6f7e65285c6d1a37698d609c1186d58727b5bd5cd038"
+        },
+        {
+          "id": 898939603,
+          "name": "Belka-Avatar-Cam-QA-only-20261218-win32-x64-2c3a777098d5-e6b326586c4f-ee23298cbeb4-Setup.exe",
+          "size": 197988546,
+          "digest": "sha256:ee23298cbeb4bf23c77d6219773271cf1b6cfee469e8d3acf3f8fc5e7a734500"
+        }
+      ],
+      "tagRevision": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+      "name": "Belka Avatar Cam v0.1.0-dev.6｜Windows x64 開發預覽版（2c3a777）",
+      "bodySha256": "e0aef44a7eb256fe9977a67893bc7a94b00f3fb2456a809afe7711fb46672c18",
+      "verifiedByPublicIdAndTag": true,
+      "updated": "2026-12-19T02:08:18Z",
+      "unchangedAssetsAndTarget": true,
+      "anonymousSetupPrefix": {
+        "id": 487301666,
+        "status": 206,
+        "range": "bytes 0-4095/197988546",
+        "prefixSha256": "457d81b7b9697eb6f4d62cd3d2a5fbe0381bad6277a460f81c4ea9d9237c942e"
+      }
+    },
+    {
+      "id": 487645976,
+      "tag_name": "v0.1.0-dev.6-qa-only-win32-x64-20261218-ffccdea2d3a0-ebebbd996f4e-f0e179a621eb",
+      "target_commitish": "ebebbd996f4e49df584c1de8e68e9f8df090ca43",
+      "html_url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-qa-only-win32-x64-20261218-ffccdea2d3a0-ebebbd996f4e-f0e179a621eb",
+      "draft": false,
+      "prerelease": true,
+      "published_at": "2026-12-18T09:22:30Z",
+      "assets": [
+        {
+          "id": 900310084,
+          "name": "QA-README-20261218-ffccdea2d3a0-ebebbd996f4e-f0e179a621eb-zh-TW.txt",
+          "size": 1484,
+          "digest": "sha256:707b55b750018cb854ff483d03855e69cbf093ff68f7956a0e983a05fc7a01bd"
+        },
+        {
+          "id": 900310197,
+          "name": "SHA256SUMS-QA-20261218-ffccdea2d3a0-ebebbd996f4e-f0e179a621eb.txt",
+          "size": 293,
+          "digest": "sha256:655afd2c57349ce996f0b664c4e806b6a51f13be49c40cb0d05d24cf17aa368a"
+        },
+        {
+          "id": 900310294,
+          "name": "Belka-Avatar-Cam-QA-only-20261218-win32-x64-ffccdea2d3a0-ebebbd996f4e-f0e179a621eb-Setup.exe",
+          "size": 197962532,
+          "digest": "sha256:f0e179a621eb540566a0a75a97b4a6c4a4411293a9768153d4769f5600ee77c1"
+        }
+      ],
+      "tagRevision": "ebebbd996f4e49df584c1de8e68e9f8df090ca43",
+      "name": "Belka Avatar Cam v0.1.0-dev.6｜Windows x64 開發預覽版（ffccdea）",
+      "bodySha256": "ccb3e1d45954309907010ba287493d20f58643c102463110c1609f31bad02ee6",
+      "verifiedByPublicIdAndTag": true,
+      "updated": "2026-12-19T02:08:19Z",
+      "unchangedAssetsAndTarget": true,
+      "anonymousSetupPrefix": {
+        "id": 487645976,
+        "status": 206,
+        "range": "bytes 0-4095/197962532",
+        "prefixSha256": "5005325621b12357ea3dfdfe50bfcaa10e3af25b58f390b43feae80aeb6dda7e"
+      }
+    }
+  ],
+  "temporaryCleanup": {
+    "files": 4430,
+    "logicalBytes": 630494758,
+    "earlierEmbeddedZipBytes": 197846175
+  }
+}

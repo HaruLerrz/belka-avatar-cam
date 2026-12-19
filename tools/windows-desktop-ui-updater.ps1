@@ -157,7 +157,7 @@ function Invoke-AppUpdate([string]$SelectedExe, [bool]$FaultAfterBackup = $false
       [IO.Directory]::Move($stage, $app)
       $installed = $true
       Assert-AppFiles $app $script:Manifest.updated
-      return [pscustomobject]@{ status = 'updated'; app = $app; backup = $backup; message = 'Windows 介面更新完成。請自行開啟原本的 Belka Avatar Cam.exe；Mac 版仍待完成。' }
+      return [pscustomobject]@{ status = 'updated'; app = $app; backup = $backup; message = 'Windows 介面更新完成。請自行開啟原本的 Belka Avatar Cam.exe。此更新只適用於 Windows。' }
     } catch {
       $failure = $_.Exception.Message
       if ($originalMoved) {

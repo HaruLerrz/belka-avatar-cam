@@ -2,9 +2,9 @@
 
 > 歷史自有 Camera Extension／編譯方案，不是 dev.6 Mac 候選的執行路線。現行免費官方 OBS Camera Extension 路線見[Mac 使用指南](mac-candidate-guide.zh-TW.md)及[候選建置紀錄](macos-free-camera-build.md)。本輪沒有新增 hosted CI／付費簽章；下文舊方案及費用研究不構成目前的執行或收費。
 
-使用者安裝 Belka Avatar Cam、依 macOS 的要求允許鏡頭 extension，之後在 Webex 選取 **Belka Avatar Cam**。此路徑不需要 OBS 主程式、OBS 驅動或 pyvirtualcam，也不讀取實體攝影機／麥克風。
+使用者安裝 Belka Avatar Cam、依 macOS 的要求允許鏡頭 extension，之後在會議軟體選取 **Belka Avatar Cam**。此路徑不需要 OBS 主程式、OBS 驅動或 pyvirtualcam，也不讀取實體攝影機／麥克風。
 
-目前提供 `native/macos/` 的來源與 `tools/build-native-macos.mjs`，狀態為 **SOURCE_ONLY_UNCOMPILED_UNVERIFIED**。2026-12-04 在 Windows 執行的 6 項靜態檢查通過；BVC1 fixtures 亦與既有 TypeScript／Python encoder 位元組相同。Swift 編譯、Mac 原生執行、系統啟用、鏡頭接收及 Webex 均未執行。`--preflight` 在 Windows 會以缺少 macOS SDK 明確失敗。
+目前提供 `native/macos/` 的來源與 `tools/build-native-macos.mjs`，狀態為 **SOURCE_ONLY_UNCOMPILED_UNVERIFIED**。2026-12-04 在 Windows 執行的 6 項靜態檢查通過；BVC1 fixtures 亦與既有 TypeScript／Python encoder 位元組相同。Swift 編譯、Mac 原生執行、系統啟用、鏡頭接收及會議軟體均未執行。`--preflight` 在 Windows 會以缺少 macOS SDK 明確失敗。
 
 Apple 自 macOS 12.3 提供 Camera Extension；本專案最低 macOS 13.0，以使用 client signing ID 並涵蓋 arm64／x64。官方起點是 Xcode 的 Camera Extension template。本實作使用公開 API，未抽取、重命名或重新包裝 OBS extension。[Apple 建立教學](https://developer.apple.com/documentation/coremediaio/creating-a-camera-extension-with-core-media-i-o)、[client signingID](https://developer.apple.com/documentation/coremediaio/cmioextensionclient/signingid)
 
@@ -17,7 +17,7 @@ Electron renderer 的最終 BGRA8 畫布
   → CoreMediaIO sink queue：最多 1 個待取樣本
   → Belka Camera Extension：保留 1 個最新 CVPixelBuffer
   → CoreMediaIO source stream
-  → macOS 攝影機服務／Webex
+  → macOS 攝影機服務／會議軟體
 ```
 
 Producer 仍使用既有 session/request UUID、完整影格、receiver monotonic arrival time、0／100／200 ms 延遲與最多 8 個待選影格。輸入只接受偶數尺寸、最大 1280×720、緊密 BGRA8 與 4–24 FPS。原生 camera 格式固定為 1280×720 BGRA8；producer 以 CPU nearest-neighbor 等比例縮放及黑邊補齊，不裁切照片，透明像素明確合成到黑色。像素 pool 另設 4 個配置上限；queue 滿時丟棄這次輸出，不無限累積。
@@ -43,15 +43,15 @@ Belka Avatar Cam.app/Contents/
 
 Node-API `.node` 必須由 **外層 Electron main** 載入；在 Python／CLI process 請求啟用不會成為這個 app 的合法 host。主程序可用 `createRequire(import.meta.url)` 載入受信任、固定的 resources 路徑，型別見 `native/macos/host-bridge/index.d.ts`。不要向 renderer 提供原生路徑、任意操作或 bundle ID。
 
-`status()` 只檢查 bundle，回報 `component-present | component-missing | unsupported-host`、`extensionEmbedded`、`hostInApplications`、`activationState:'unknown'`。它不啟用 extension，也不能證明 installed／approved。`request('activate'|'deactivate', callback)` 只應由明確的使用者操作觸發。callback 是單一 object，帶 `requestId`、`operation`、`state`、`terminal`；可能依序收到 `waiting-user-approval`，再收到 `completed | reboot-required | error`。同步 Error.code 為 `invalid-operation | unsupported-host | component-missing | request-pending | bridge-failed`；系統失敗 event 的 error.code 為 `activation-failed`，保留 domain 與 nativeCode。
+`status()` 只檢查 bundle，回報 `component-present | component-missing | unsupported-host`、`extensionEmbedded`、`hostInApplications`、`activationState:'unknown'`。查詢不啟用 extension，系統安裝與授權狀態另查。`request('activate'|'deactivate', callback)` 只應由明確的使用者操作觸發。callback 是單一 object，帶 `requestId`、`operation`、`state`、`terminal`；可能依序收到 `waiting-user-approval`，再收到 `completed | reboot-required | error`。同步 Error.code 為 `invalid-operation | unsupported-host | component-missing | request-pending | bridge-failed`；系統失敗 event 的 error.code 為 `activation-failed`，保留 domain 與 nativeCode。
 
 外層 app 的 entitlement 包含 `com.apple.developer.system-extension.install` 與共同 `com.apple.security.application-groups`。extension 必須 sandboxed，group 為 `TEAMID.tw.belka.avatar-cam`；`CMIOExtensionMachServiceName` 為該 group 前綴下的 `TEAMID.tw.belka.avatar-cam.camera-extension`。純軟體影格不加入實體攝影機 entitlement，也不加入 disable-library-validation、get-task-allow 或關閉安全政策的設定。Host 的 App Sandbox 不在此工具中啟用，以免改變現有 Electron 行為。[App Groups](https://developer.apple.com/documentation/xcode/configuring-app-groups)、[System Extension entitlement](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.system-extension.install)
 
-正式 app 與 extension 必須使用相同 Team ID。app 要放在系統允許的 Applications 位置；使用者仍須完成 macOS 顯示的 extension 允許操作。Webex 初次使用攝影機亦可能需要自己的系統權限；系統有可能回報需重開機。app 不自動操作系統授權或繞過權限。[Apple 安裝檢查](https://developer.apple.com/documentation/systemextensions/installing-system-extensions-and-drivers)、[簽名 Team ID 規則](https://developer.apple.com/documentation/systemextensions)
+正式 app 與 extension 必須使用相同 Team ID。app 要放在系統允許的 Applications 位置；使用者仍須完成 macOS 顯示的 extension 允許操作。會議軟體初次使用攝影機亦可能需要自己的系統權限；系統有可能回報需重開機。app 不自動操作系統授權或繞過權限。[Apple 安裝檢查](https://developer.apple.com/documentation/systemextensions/installing-system-extensions-and-drivers)、[簽名 Team ID 規則](https://developer.apple.com/documentation/systemextensions)
 
 # 4. 開發者建置與簽名
 
-這是命令列可建置的來源佈局，使用已安裝 Xcode 的 `xcrun swiftc`／`clang++`，不需要額外專案產生器。**目前未在 Mac 編譯，以下命令尚待實際驗證。**
+這是命令列可建置的來源佈局，使用已安裝 Xcode 的 `xcrun swiftc`／`clang++`，不需要額外專案產生器。**下列編譯命令需在 Mac 上執行，本次環境缺少 Mac。**
 
 可在 Windows 執行的來源檢查：
 
@@ -72,7 +72,7 @@ node tools/build-native-macos.mjs --compile --arch all \
 
 `YOURTEAMID` 必須換成既有的 10 碼 Apple Team ID。工具不下載 headers、不建立憑證、不建立 provisioning profile、不啟動雲端工作。headers 的來源／校驗須由建置者驗證；收據記錄其 `node_api.h` SHA，只有穩定 Node-API v8 會被使用。輸出各在 `arm64/`、`x64/` 下，檔名如第 3 節；`generated/` 存展開的身份、plist 與 object。只在目前 Mac 架構執行 Foundation-only Swift fixtures，另一架構會標示未執行。
 
-編譯輸出拒絕覆蓋舊目錄。後續簽名必須通過同目錄的 compile receipt、來源 SHA、Team／build version 與所有 binary SHA 核對。把新 envelope package 放在 repo 的 `build/` 下，整合者先複製上述 native 檔案；若尚未複製，可另外加 `--embed`。同一次只處理一個對應架構的 staged app：
+編譯輸出拒絕覆蓋舊目錄。後續簽名必須通過同目錄的 compile receipt、來源 SHA、Team／build version 與所有 binary SHA 核對。把新 envelope package 放在 repo 的 `build/` 下，整合者先複製上述 native 檔案；若需同時複製，可另外加 `--embed`。同一次只處理一個對應架構的 staged app：
 
 ```sh
 node tools/build-native-macos.mjs --arch arm64 \
@@ -88,7 +88,7 @@ node tools/build-native-macos.mjs --arch arm64 \
 
 **只有建置者另外明確選擇** `--notarize --keychain-profile EXISTING_AUTHORIZED_PROFILE`，工具才會上傳這份自家 staged app 至 Apple、讀取 notary log、staple。它不建立帳號、儲存新認證或產生付費 CI。可用 `--verify` 重驗 codesign、staple 及 Gatekeeper；缺少公證會失敗。正式可下載 ZIP 必須在所有簽名、公證、staple 完成後重新建立，不能用簽名前 envelope 的 SHA 代表交付版本。[Apple notarization 要求](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)、[命令列公證流程](https://developer.apple.com/documentation/security/customizing-the-notarization-workflow)
 
-每次工具輸出 `BUILD-RECEIPT-<timestamp>.json`，綁定來源／二進位／最終 staged native 檔案 SHA。編譯、簽名或公證結果都不會填成 nativeRuntime／activation／Webex 已通過。
+每次工具輸出 `BUILD-RECEIPT-<timestamp>.json`，綁定來源／二進位／最終 staged native 檔案 SHA。編譯、簽名或公證結果都不會填成 nativeRuntime／activation／會議軟體已通過。
 
 # 5. Producer 與驗收回報
 
@@ -98,11 +98,11 @@ node tools/build-native-macos.mjs --arch arm64 \
 belka-camera-producer --session UUID --request-id UUID --width 640 --height 360 --fps 15 --buffer-ms 0 --first-frame-timeout-ms 10000 --report-interval-ms 1000
 ```
 
-stdin 接受既有 BVC1；stdout 只寫 JSONL `helper_started | device_opened | first_frame | frames | error | stopped`，保留 protocolVersion、sessionId、requestId、PID、monotonicMs、sentFrames/newFrames/repeatedFrames。backend 固定 `native-cmio`；沒有把 null sink 當 native 成功的模式。`--probe` 會以新 UUID 開啟 Belka sink 後停止、零影格，不啟用 extension、不讀實體攝影機、不主張 Webex 接收。
+stdin 接受既有 BVC1；stdout 只寫 JSONL `helper_started | device_opened | first_frame | frames | error | stopped`，保留 protocolVersion、sessionId、requestId、PID、monotonicMs、sentFrames/newFrames/repeatedFrames。backend 固定 `native-cmio`；沒有把 null sink 當 native 成功的模式。`--probe` 會以新 UUID 開啟 Belka sink 後停止、零影格，不啟用 extension、不讀實體攝影機、不主張會議軟體接收。
 
-`first_frame` 表示 producer 的 queue enqueue 成功。`publication.stage` 另外區分 `not-enqueued | queued-to-extension | published-by-extension`；`firstFramePublished` 只有在讀到 extension 本次 producer 的 `source.send` 計數後才為 true。`sourceStreamActive` 表示 framework source stream 已啟動，不能用來識別 Webex 或證明遠端顯示。`consumerVerified` 永遠為 false；Webex 測試需另有實際收幀／畫面證據。
+`first_frame` 表示 producer 的 queue enqueue 成功。`publication.stage` 另外區分 `not-enqueued | queued-to-extension | published-by-extension`；`firstFramePublished` 只有在讀到 extension 本次 producer 的 `source.send` 計數後才為 true。`sourceStreamActive` 表示 framework source stream 已啟動，不能用來識別會議軟體或證明遠端顯示。`consumerVerified` 永遠為 false；會議軟體測試需另有實際收幀／畫面證據。
 
-仍需在 Mac 完成：兩架構編譯、Developer ID／provisioning／Gatekeeper 檢查、系統允許／拒絕／需重開機、升級／移除、producer 簽名授權、錯誤 session／截斷 payload／快速 stop-restart、慢速 consumer／queue 滿／producer crash，以及 Webex 選取與持續收幀。Webex 版本、macOS／CPU、app SHA、幀率、停止清理與實際畫面須綁定同一候選套件記錄。Windows 靜態結果不能替代這些驗收。
+仍需在 Mac 完成：兩架構編譯、Developer ID／provisioning／Gatekeeper 檢查、系統允許／拒絕／需重開機、升級／移除、producer 簽名授權、錯誤 session／截斷 payload／快速 stop-restart、慢速 consumer／queue 滿／producer crash，以及會議軟體選取與持續收幀。會議軟體版本、macOS／CPU、app SHA、幀率、停止清理與實際畫面須綁定同一候選套件記錄。Windows 靜態結果不能替代這些驗收。
 
 # 6. 完整 app 組裝與交付入口
 
@@ -127,4 +127,10 @@ python3 -B tools/stage-native-macos.py --arch arm64 \
 
 也可以分開操作：完成簽名公證後，使用 `--release-app '<repo>/build/.../Belka Avatar Cam.app' --native-build '<repo>/build/native-macos-v1' --arch arm64 --release`。ZIP 產生前會再次檢查 code signatures、原生 signing IDs／Team、sandbox／app-group／安裝 entitlement、stapled ticket、Gatekeeper、runtime／模型／來源快照；ZIP 後再查 CRC、原生位元組及 symlink。新檔位於 `release/`，帶版本、native、UTC、架構及獨立 SHA／receipt；不覆蓋原型套件。
 
-這個入口也未在 Mac 執行。即使日後簽名公證全部通過，交付收據仍會把原生 consumer／系統啟用／Webex 記為未驗證，直到有對應實機證據。
+這個入口沒有 Mac 執行紀錄。收據分別記錄簽章、公證、系統啟用、原生 consumer 與會議軟體接收。
+
+## 2026-12-14：main 整合候選的接線界線
+
+此整合分支已接上 App 封裝內明列的 `belkaMacCameraBackend`：`native-cmio` 或 `obs-cmioextension`。封裝設定損壞、缺少或未知時回報錯誤；選原生後缺少元件不暗轉 OBS。一般使用者不需編輯 JSON。既有公開 Mac 候選仍使用官方 OBS 元件。
+
+原生 staging 已接齊目前 GUI、worker、WASM、build-info 與固定 first-use 資產，並保留 manifest、來源、簽章、公證及收據門檻。Windows 的 fixture 覆蓋接線與錯誤處理。自有鏡頭需 Mac、Xcode 和 Apple 簽章資源，還需測試延伸功能啟用、Gatekeeper 與兩種架構的實際接收。公開實驗版繼續使用 OBS。

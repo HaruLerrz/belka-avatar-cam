@@ -30,7 +30,7 @@ export interface CameraSetupSnapshot {
   details?: Record<string, unknown>;
 }
 const run = promisify(execFile);
-const missing = '鏡頭元件尚未包含在這個版本中，請使用完整的 Belka 安裝包。';
+const missing = '這份安裝包缺少鏡頭元件。請下載完整的 Belka 安裝包。';
 
 /** Only main-process constants decide locations. No command, path or URL comes from IPC. */
 export function resolveNativeCamera(options: CameraLocations): NativeCameraCommand | null {
@@ -72,7 +72,7 @@ export function parseWindowsProbe(stdout: string, command: NativeCameraCommand):
     message: '這一版 Belka 原生鏡頭需要 Windows 11。', details: probe };
   return { state: probe.installed ? 'ready' : 'not-installed', backend: command.backend, cameraName: command.cameraName, canInstall: false,
     message: probe.installed ? 'Belka 鏡頭元件已就緒。'+cameraSelectionGuidance(command.backend)
-      : '尚未安裝 Belka 鏡頭元件，請使用包含鏡頭元件的 Belka 安裝包。', details: probe };
+      : '找不到 Belka 鏡頭元件。請從完整的 Belka 安裝包安裝鏡頭。', details: probe };
 }
 
 export async function inspectWindowsCamera(command: NativeCameraCommand): Promise<CameraSetupSnapshot> {

@@ -19,4 +19,4 @@ The fixed readonly restoration bank is `artifacts/local/native-motion-proof/laye
 
 Evidence is written under `artifacts/local/scene-framing-ui-proof/`. Two cropped hidden captures show a wide scene window and the 720-pixel-wide layout scrolled to its actions. Each PNG is bounded below 750 KB. A fresh Temp profile is inventoried without links and removed per file only within its exact owned directory (64 MiB / 4,000-entry guard); unexpected files retain the profile. Earlier failed fixture attempts remain recorded and do not count as passes.
 
-This is source-snapshot UI and data-flow acceptance. It does not certify the final packaged build, real backend persistence, neural quality, foreground lighting, camera devices, Webex or macOS execution. Backend storage/project contracts and real neural proofs have separate owners and evidence.
+This is source-snapshot UI and data-flow acceptance. It does not certify the final packaged build, real backend persistence, neural quality, foreground lighting, camera devices, meeting receiver or macOS execution. Backend storage/project contracts and real neural proofs have separate owners and evidence.

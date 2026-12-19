@@ -29,6 +29,7 @@
 #include <thread>
 #include <vector>
 #include "belka_ipc.hpp"
+#include "frame-deadline.hpp"
 using Microsoft::WRL::ComPtr;
 using Clock = std::chrono::steady_clock;
 namespace ipc = belka::ipc;
@@ -340,8 +341,16 @@ class PipeServer {
         } catch (...) { shared_.pipeFailure = true; SetEvent(shared_.stop); }
     }
 public:
-    explicit PipeServer(Shared& shared) : shared_(shared), pipe_(createPipe()), thread_([this] { work(); }) {}
-    ~PipeServer() { SetEvent(shared_.stop); CancelIoEx(pipe_.get(), nullptr); if (thread_.joinable()) thread_.join(); }
+    // Reserve the only instance without serving clients until the installation is verified.
+    explicit PipeServer(Shared& shared) : shared_(shared), pipe_(createPipe()) {}
+    void start() { thread_ = std::thread([this] { work(); }); }
+    void stopServing() {
+        if (!thread_.joinable()) return;
+        SetEvent(shared_.stop);
+        CancelIoEx(pipe_.get(), nullptr);
+        thread_.join();
+    }
+    ~PipeServer() { stopServing(); }
 };
 std::uint16_t u16(const std::uint8_t* p) { return static_cast<std::uint16_t>(p[0] | (p[1] << 8)); }
 std::uint32_t u32(const std::uint8_t* p) { return std::uint32_t(p[0]) | (std::uint32_t(p[1]) << 8) | (std::uint32_t(p[2]) << 16) | (std::uint32_t(p[3]) << 24); }
@@ -351,6 +360,7 @@ class Decoder {
     const Options& o_; const std::array<std::uint8_t, 16> session_;
 public:
     explicit Decoder(const Options& o) : o_(o), session_(uuidBytes(o.session)) {}
+    bool receivingFrame() const { return frame_ != nullptr; }
     bool feed(const std::uint8_t* data, std::size_t size, Queue& queue) {
         while (size) {
             if (!frame_) {
@@ -434,17 +444,20 @@ int session(const Options& o) {
         std::uint64_t delivered = shared.delivered.load();
         return std::string(",\"sentFrames\":") + std::to_string(sent) + ",\"newFrames\":" + std::to_string(unique) + ",\"repeatedFrames\":" + std::to_string(repeated)
             + ",\"lastSequence\":" + (queue.last ? std::to_string(queue.last->sequence) : "null") + ",\"consumerDelivered\":" + std::to_string(delivered)
-            + ",\"deliveredToMediaSource\":" + std::to_string(delivered) + ",\"deliveryStage\":\"broker_published\",\"webexVerified\":false";
+            + ",\"deliveredToMediaSource\":" + std::to_string(delivered) + ",\"deliveryStage\":\"broker_published\",\"receiverVerified\":false";
     };
     try {
         std::string config = ",\"width\":" + std::to_string(o.width) + ",\"height\":" + std::to_string(o.height) + ",\"fps\":" + std::to_string(o.fps) + ",\"bufferMs\":" + std::to_string(o.bufferMs);
         receipts.emit("helper_started", ",\"platform\":\"win32\",\"architecture\":\"x64\",\"maxPendingFrames\":8" + config);
+        // MFCreateVirtualCamera can reopen the current user's existing device.
+        // A second producer must lose the pipe race before it can acquire or stop that device.
+        server = std::make_unique<PipeServer>(shared);
         allowFrameServerIdentityQueries();
         if (!o.simulate) {
             if (!protectedInstall() || !equalPath(registeredPath(), sourcePath())) throw Failure("registration_required", "Use the protected Belka installer to register the native component first");
             runtime = std::make_unique<MediaRuntime>(); api = std::make_unique<CameraApi>(); camera = api->make();
         }
-        server = std::make_unique<PipeServer>(shared);
+        server->start();
         if (camera) require(camera->Start(nullptr), "camera_unavailable", "Cannot start native camera; check camera privacy and installed component");
         receipts.emit("device_opened", ",\"device\":" + json(o.simulate ? "simulation://native-broker" : "Belka Avatar Cam Windows Virtual Camera") + ",\"versions\":{},\"frameServerAccess\":{\"processQueryLimited\":true,\"tokenQuery\":true,\"scope\":\"own_runtime_objects\"}" + config);
         HANDLE input = GetStdHandle(STD_INPUT_HANDLE); DWORD type = GetFileType(input);
@@ -468,7 +481,16 @@ int session(const Options& o) {
             if (finished) break;
             double now = nowMs();
             if (!sent && now - ready > o.timeoutMs) throw Failure("first_frame_timeout", "No complete frame arrived before timeout; stop and restart output");
-            if (now >= next) {
+            // Do not repeat a frame just before its successor becomes eligible.
+            // Keep servicing stdin and STOP while waiting. Never shift the base clock.
+            double wake = next;
+            if (queue.last && !queue.pending.empty())
+                wake = belka::bufferedDeadline(next, queue.pending.front()->arrived, o.bufferMs, o.fps);
+            // A single BGRA frame spans many reads. At zero buffer, finish an
+            // in-flight frame before repeating, but never wait for more bytes.
+            const bool draining = available && decoder.receivingFrame() && queue.last &&
+                queue.pending.empty() && belka::canFinishFrame(next, now, o.bufferMs, o.fps);
+            if (now >= wake && !draining) {
                 bool fresh = queue.select(now - o.bufferMs);
                 if (queue.last) {
                     { std::lock_guard<std::mutex> lock(shared.mutex); shared.published = queue.last; shared.count = ++sent; }
@@ -476,6 +498,7 @@ int session(const Options& o) {
                     if (sent == 1) receipts.emit("first_frame", ",\"sequence\":" + std::to_string(queue.last->sequence) + ",\"capturedAtUs\":" + json(std::to_string(queue.last->captured)) + counters());
                 }
                 next = (std::max)(next + 1000.0 / o.fps, nowMs());
+                wake = next;
             }
             now = nowMs();
             if (now >= report) {
@@ -483,7 +506,7 @@ int session(const Options& o) {
                     << ",\"queue\":{\"pending\":" << queue.pending.size() << ",\"dropped\":" << queue.dropped << ",\"rejected\":" << queue.rejected << ",\"retainedBytes\":" << queue.retained() << '}';
                 receipts.emit("frames", fields.str()); report = now + o.reportMs;
             }
-            if (!available) WaitForSingleObject(stop.get(), static_cast<DWORD>((std::max)(1.0, (std::min)(5.0, next - now))));
+            if (!available) WaitForSingleObject(stop.get(), static_cast<DWORD>((std::max)(1.0, (std::min)(5.0, wake - now))));
         }
         if (shared.pipeFailure) throw Failure("pipe_failed", "Native pipe worker failed or did not cancel within its bounded deadline");
         if (!finished) reason = "signal";
@@ -493,9 +516,12 @@ int session(const Options& o) {
     } catch (const std::exception& e) {
         reason = "output_failed"; code = 2; receipts.emit("error", ",\"code\":\"output_failed\",\"message\":\"Native camera output failed.\",\"detail\":" + json(e.what()));
     }
-    SetEvent(stop.get()); server.reset();
+    SetEvent(stop.get());
+    if (server) server->stopServing();
     if (camera) { HRESULT hr = camera->Stop(); HRESULT shutdown = camera->Shutdown(); camera.Reset(); if (FAILED(hr) || FAILED(shutdown)) { reason = "close_failed"; code = 2; } }
     api.reset(); runtime.reset(); consoleStop = nullptr; SetConsoleCtrlHandler(control, FALSE);
+    // Keep the exclusive handle until Stop/Shutdown and Media Foundation teardown have returned.
+    server.reset();
     receipts.emit("stopped", ",\"reason\":" + json(reason) + counters() + ",\"elapsedMs\":" + std::to_string(nowMs() - started)); return code;
 }
 } // namespace

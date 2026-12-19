@@ -67,7 +67,7 @@ jobs:
             macOS: execFileSync('sw_vers', [], { encoding: 'utf8' }).trim(),
             xcode: execFileSync('xcodebuild', ['-version'], { encoding: 'utf8' }).trim(),
             purpose: 'UNSIGNED_API_VALIDATION_ONLY', unshippable: true,
-            signing: 'NOT_RUN', activation: 'NOT_RUN', appLaunch: 'NOT_RUN', Webex: 'NOT_RUN'
+            signing: 'NOT_RUN', activation: 'NOT_RUN', appLaunch: 'NOT_RUN', meetingApp: 'NOT_RUN'
           };
           writeFileSync(`${folder}/runner-and-scope.json`, JSON.stringify(record, null, 2));
           console.log(JSON.stringify(record));

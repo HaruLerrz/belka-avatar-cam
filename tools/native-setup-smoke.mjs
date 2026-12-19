@@ -13,7 +13,7 @@ await mkdir(profile);
 await cp(path.join(root, 'artifacts/local/desktop-smoke/profile/prepared-avatar'), path.join(profile, 'prepared-avatar'), { recursive: true });
 const tracked = ['dist/main.cjs', 'dist/preload.cjs', 'dist/renderer/renderer.js', 'dist/renderer/index.html'];
 const hashes = async () => Object.fromEntries(await Promise.all(tracked.map(async name => [name, createHash('sha256').update(await readFile(name)).digest('hex')])));
-const result = { evidence: 'readonly-native-setup-and-refusal', OSInstallation: 'not-run', OSConsumer: 'not-run', Webex: 'not-run', startedAt: new Date().toISOString(), checks: [], errors: [], buildBefore: await hashes() };
+const result = { evidence: 'readonly-native-setup-and-refusal', OSInstallation: 'not-run', OSConsumer: 'not-run', meetingApp: 'not-run', startedAt: new Date().toISOString(), checks: [], errors: [], buildBefore: await hashes() };
 const env = { ...process.env, BELKA_SMOKE: '1', BELKA_TEST_USER_DATA: profile };
 for (const name of ['ELECTRON_RUN_AS_NODE', 'BELKA_SIMULATE', 'BELKA_CAMERA_BACKEND']) delete env[name];
 if(packagedExecutable){env.BELKA_SIMULATE='1';env.BELKA_CAMERA_BACKEND='obs';}
@@ -53,7 +53,7 @@ try {
   assert.ok(!api.includes('downloadSetup') && !api.includes('openSetup'));
   assert.equal(await page.locator('#download-setup').count(), 0);
   assert.equal(await page.locator('#open-setup').count(), 0);
-  assert.match(await page.locator('#webex-note').innerText(), /Belka Avatar Cam/);
+  assert.match(await page.locator('#camera-selection-note').innerText(), /Belka Avatar Cam/);
   result.checks.push('OBS downloader and external setup link removed from exposed product API');
   if (result.snapshot.state !== 'ready') {
     result.startAttempt = await page.evaluate(async () => {
