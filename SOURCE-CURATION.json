@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "kind": "WINDOWS_PREVIEW",
+  "baseCleanSourceCommit": "22697b01956164120646b48429c4b9235606c3e6",
+  "basePolicySha256": "8f7d21b41579a69287f1e4a9193ff865935006404ed17812495584daa8afc7a6",
+  "baseCurationSha256": "4c0d07b6368010e2fd03b854a27b07cfc2ad6e0296260424574a67793dea580d",
+  "changedFiles": [
+    {
+      "path": "DESIGN.md",
+      "priorSha256": "87bab465ef5822948eb487ea35a829d7d42e2bd6298f84ef9d20dd8eb755039b",
+      "resultSha256": "f7a46507fa8a160c2cabf20bafced6b8bf457d7210d697841968e69f187fd1cb"
+    },
+    {
+      "path": "README.md",
+      "priorSha256": "e6e4d81d432289533e82099f01c5dbdbfe6c9db948e14cd2a6e7d8b7563874d8",
+      "resultSha256": "3c64944f9da2f83d28f1641f99b7f47572e99329aa2c4fe503cf1242bae04458"
+    },
+    {
+      "path": "apps/desktop/acceleration.ts",
+      "priorSha256": "1b90408c9509d3fb539cd894334a4eedf0a74d4884ba5df7a7cee48e44c39a4e",
+      "resultSha256": "c5b32ccddb38337e47eaeab95ebb7df41119f69580c08a056880a12f59a9d18a"
+    },
+    {
+      "path": "apps/desktop/camera-backend.ts",
+      "priorSha256": "08857bc02501025987290a0d20891ebf3dcb62052e8fc160d2d1d9ffbacdb962",
+      "resultSha256": "e5861fab6a096a1e2ca110d07fc649bb78d29e94b2a5ec3d85049db745e42223"
+    },
+    {
+      "path": "apps/desktop/component-installation.ts",
+      "priorSha256": "72037749e074d11288b10a9970f6172c4f83bfbe5009b2d1e34b1395c18b1ed9",
+      "resultSha256": "56c5b786d434ee88bc3855d0a8263b0107f83eb854b0c21a4bd4bc68f1749f06"
+    },
+    {
+      "path": "apps/desktop/component-storage.ts",
+      "priorSha256": "276cf2538ea54b4fc46f07382b021276f5d98124426d2eb4d1455697ed2ade2f",
+      "resultSha256": "0d56102e14a37d009fe4deaa150d2fd3f6c440552f4627e3f6079dca559ceef5"
+    },
+    {
+      "path": "apps/desktop/controller.ts",
+      "priorSha256": "ec8093158b42bba601da4d4a45de4a72f0663feb411a790c4e761fe6c09dee42",
+      "resultSha256": "084f45ffb0fbf590186e4de3b632e51d7c872501a67d6c39c46c12f505fcf43b"
+    },
+    {
+      "path": "apps/desktop/expression-family-storage.ts",
+      "priorSha256": "a641fe081507e0668afb89e019fe7f49d8686ee48a7b6638ab5dc826e89ec438",
+      "resultSha256": "b5ca3d629f013a03aeca1d8ef150d3574f9a65fa1a48ea8c5ef5f9b1132568da"
+    },
+    {
+      "path": "apps/desktop/expression-ui.ts",
+      "priorSha256": "33bc0669947f45f18d5b7d5fbe8f5896a13f5e3ceae1050fa2545ba30b4b5b10",
+      "resultSha256": "8efd712a787f3548dc7c922639c99f56b21414d5cc73d699721d9248d415a33d"
+    },
+    {
+      "path": "apps/desktop/frame-editor.ts",
+      "priorSha256": "765d3c4a129bdfe9d1bb70ea7c40666e1114b9c44ef2a9d90d9fd9c20fcc24c8",
+      "resultSha256": "71dd8b7429cf500a8392b573b9e29ff16fd004711b04806c6ed6e3b67eabc239"
+    },
+    {
+      "path": "apps/desktop/index.html",
+      "priorSha256": "264099a3783ecf17903c15bb5c64987a259f2ccb90c0d4a071d97f0f8181d957",
+      "resultSha256": "66c7d2cc568b6ae1887b87fa195515c629bedcdf1961093da5ad6fe05aae43c4"
+    },
+    {
+      "path": "apps/desktop/light-component-installation.ts",
+      "priorSha256": "297d278abd6f84658842882314fe91fcffbc129853fd110c14c5c7a350d251ae",
+      "resultSha256": "1e5a64314ee474895f93398e7405e55729c10056fb4f3d3b157c674fd49bc71e"
+    },
+    {
+      "path": "apps/desktop/mac-component-installation.ts",
+      "priorSha256": "d51b3755215d72606ee2727b07bad70a66cdc77a3333e090a28d75a3f3608f20",
+      "resultSha256": "9c5a8a157de180dc1bde48047e81fef8d3b4cae0e65751bbb50b44a989635ab6"
+    },
+    {
+      "path": "apps/desktop/mac-obs-setup.ts",
+      "priorSha256": "71321c68f4feb7a61f2135cb09a97e3d87b5f967bb6af6d7a630cf61662661b9",
+      "resultSha256": "e802b10e1084b8973a0ef2290a838191b3371046a76dccf97748f6e349583c4d"
+    },
+    {
+      "path": "apps/desktop/mac-portable-storage.ts",
+      "priorSha256": "8f4eafa3ac8bce42016da0211d225d318449a3cbf56d97f0be394b6042927ceb",
+      "resultSha256": "2969bbc2e8f33e1a98324d05559e4628da428364ee8071c3adc1c26ed386e988"
+    },
+    {
+      "path": "apps/desktop/main.ts",
+      "priorSha256": "723651dda6a20f2e3c98bb3b972457240c8ae684d3cda19bea0b55e1740c36f1",
+      "resultSha256": "9e0d20e00318b1a8bae0b3584601ecdf9bc87f70ac3b39d20325274885aae39d"
+    },
+    {
+      "path": "apps/desktop/motion-preparation.ts",
+      "priorSha256": "f8f6c6fb9178d8b9fd2f3d89071048b19b13db5cb7f957c509d6885725e69eef",
+      "resultSha256": "aad36521f0d6e30ab3f9360a2b64fac50b52f32f13ec01c2481cf1906a252713"
+    },
+    {
+      "path": "apps/desktop/native-setup.ts",
+      "priorSha256": "3f90bd76cfb875ac1b080d1f4cef9c49a5c7644ce163ea44dc1a5e31cfbe40aa",
+      "resultSha256": "572fd2b4d2ef985ba56bd60601865642b32492d1e2712a2b89f0496aa5e9b2d5"
+    },
+    {
+      "path": "apps/desktop/obs-setup.ts",
+      "priorSha256": "d9e6601d93f458adcb34e5cfa58a4b1cb809176e77c7999d53d91b345f70e2a5",
+      "resultSha256": "bc91c0149d6abb32b8b1ce1e3cdf7cf7446ee92757c3a0f31d6b9b8211b34947"
+    },
+    {
+      "path": "apps/desktop/preview-warnings.ts",
+      "priorSha256": null,
+      "resultSha256": "3439d80baa27f92b468696cadd03920494923310b86ca00dbe43ec0c4d006230"
+    },
+    {
+      "path": "apps/desktop/renderer.ts",
+      "priorSha256": "0990a6e83f0d17732a634c0eb5c3852cb5cc44a27b17aadeadbe6a7ad60b8928",
+      "resultSha256": "823b1a2da0fb7b7d754dae830a2f3a60c20aa604c6930d10ca936cf249ca8cc9"
+    },
+    {
+      "path": "apps/desktop/shortcut-labels.ts",
+      "priorSha256": "69cdb0ae36afe2080c330ae391f8d7fdf19e376f2037ced20174372b2c036cbc",
+      "resultSha256": "e6404edee57252a96f7cea7ad2a272fcac68d37ecac2ef3048c5cbb24cf53b36"
+    },
+    {
+      "path": "apps/desktop/speaking-preparation.ts",
+      "priorSha256": "948e031ce79715ec90c2e8cef95222b96ca35188ed409489a65da16cc8dd1455",
+      "resultSha256": "22d866c1a6db12cbce2504f6d110a7550df98632e83de941e98d404ae26bedd5"
+    },
+    {
+      "path": "apps/desktop/virtualcam-supervisor.ts",
+      "priorSha256": "7b16eefbfde3aa8d402f11714e526ed3e55d82bcf67872fc96764cf50bf82a55",
+      "resultSha256": "d97277eebbbcf69171388f74df3c4285ab39ad945e16b2972ed7e2b7371ae7a7"
+    },
+    {
+      "path": "docs/acceptance.md",
+      "priorSha256": "51295d670440647bfff52ae653ca02f13f1902225ff4be06615493f1829ea94f",
+      "resultSha256": "09ce4d4ef961b5526d7610ca7b9dc4ca1abe43fad30861d9addd5ddded2ea45d"
+    },
+    {
+      "path": "docs/architecture.md",
+      "priorSha256": "9ef3a6e31f24a85d676a12fa1cb022311571536f652ba6da3a2dbef064a28ec3",
+      "resultSha256": "9a208ca0621d633820f31c7c8204bda585460b928c198051f49f80a40c5aa077"
+    },
+    {
+      "path": "docs/asset-workflow.md",
+      "priorSha256": "915c65b0fd233496b42e2ef95b920742a20a05d066d4610dc7065246d1ee85a7",
+      "resultSha256": "06c2a5c4f8b4a9a820f66195ec10ad5189c97d4900522cc3f4837f1ec87d70e1"
+    },
+    {
+      "path": "docs/dependencies.md",
+      "priorSha256": "860c7d0dd5778b87703352ac7a7a4a787b13759047467d804d74fca00af78c81",
+      "resultSha256": "9aeac4ab6ef617d28473fa28554ad997e7537d817c5b2b741f74502dc84b7b09"
+    },
+    {
+      "path": "docs/first-version-workflow.md",
+      "priorSha256": "730be14a9c42fa385770477ae146086b41e43535879f26fa366b8f11831a72fb",
+      "resultSha256": "d824b677d1f7b409e94501d8447aaef0f7a599f69086e379f0a84f4fa55d2b5a"
+    },
+    {
+      "path": "docs/import-preview-shortcuts-fix.md",
+      "priorSha256": "4bbec2a237854a37251c5775420782aa90744e302e9b1cf2afa3a58dafa7dcba",
+      "resultSha256": "e9dbc9140d9297a0f1072476a7ddcb06eba8018ebf4d8817320f31a46389aa36"
+    },
+    {
+      "path": "docs/mac-build-plan.md",
+      "priorSha256": "1cf633b2ffbcf971725ff907c911fdd3f49d233c99c7767220e036bb556cc59d",
+      "resultSha256": "4e279c1cb65c6fac0285ecc03bb64805f29c17f5acc87cf31238d3d610ee26c2"
+    },
+    {
+      "path": "docs/mac-candidate-guide.zh-TW.md",
+      "priorSha256": "7ebf48857f257f2c79ee93923e77e225e8c4eadb431b6a4174701eb268e5d608",
+      "resultSha256": "70725741ffe49eb133fd859b694de5b7157370b2e829ff9991f560766aaa2baf"
+    },
+    {
+      "path": "docs/macos-free-camera-build.md",
+      "priorSha256": "7f31e7fddff5e4b0992c828fda31b17de42137e53165bab11d6fc438f6d25a2e",
+      "resultSha256": "ee1b8a54f253fae94741a41f36bff69922482035ccef2801f8b37f2d4b7d125a"
+    },
+    {
+      "path": "docs/macos-obs-candidate.zh-TW.md",
+      "priorSha256": "d84d286fbfcdea34d3d8e307d7359f6ca9b76db94f0b2992c83315f34d5cce3f",
+      "resultSha256": "eb4a8f8e5a402a7439b7b6e3e54bf0f6f39b97e57febacf5ed70bfdb69d1f47b"
+    },
+    {
+      "path": "docs/native-camera-workflow.md",
+      "priorSha256": "411f72ba1249b48f27816e3325354d2e926879469e7761785270747e7ff6e087",
+      "resultSha256": "7d34eb4c2d4d4c19053558554b0a8aa01daa261608a4da1da789dc1720de395b"
+    },
+    {
+      "path": "docs/native-macos-camera.md",
+      "priorSha256": "c2fa93b1a0a70dcc63308b70107a9f963991f962f362858223dd05ff31546cd1",
+      "resultSha256": "eb1476bc29b4dda28255ff04e37df2e5948d599d6673ae3011ad36e153ef0530"
+    },
+    {
+      "path": "docs/native-windows-camera.md",
+      "priorSha256": "39e6bf4429259c4cdaecdd0c6cfaaeb0348b1eed871c007e3e1c01909a46d795",
+      "resultSha256": "e10c0a950fe4e297a58e0d7f2ddc46ad3615a29fd1e20834e696917f80ce6739"
+    },
+    {
+      "path": "docs/offscreen-capture.md",
+      "priorSha256": "ab71092789c554c293b1f347a1e3c5a72c39f20e72267351a8e9409775d67451",
+      "resultSha256": "23351876d8966a4547ee5e39ed91667db3449511eb6152098aa0e9db2d4754c7"
+    },
+    {
+      "path": "docs/package-size-budget.md",
+      "priorSha256": "3819339500b40bf4c6b4f55d0033d511a06737bbb44d8d3cb584fd43f66525e8",
+      "resultSha256": "797c218e0ce0f11162af77060a83023564b9a2e20094e4bfe71d5863ae208dee"
+    },
+    {
+      "path": "docs/photo-feasibility.md",
+      "priorSha256": "7798a25e062d3e62227d2ab459e1c19bc5cd8c878abd5c54855d4145d9b48ef3",
+      "resultSha256": "a265000e36df03badc59710b904f6beacd6b555b756e5327eca117ccedc69c29"
+    },
+    {
+      "path": "docs/platform-setup.md",
+      "priorSha256": "598d3956b971fc674ec45d1ac25b7d431f8c3f7d35e21ecadf6623fd868ee62c",
+      "resultSha256": "70f555f1d11260a1ce46379435c92f152656fb40d078d3149d276c35ec04dfb4"
+    },
+    {
+      "path": "docs/product-spec.md",
+      "priorSha256": "89e2391e6feba1e12f6ff6b2acb7c00e04649f001bef1990b697abae4816edf3",
+      "resultSha256": "63a01f3dbc8da1dab8219fdce81a79eda23abee0a51828559940271472100896"
+    },
+    {
+      "path": "docs/release-retention.md",
+      "priorSha256": "890d6f5e9e816c3bb76c0783b6caa7ce6437e46027be6455f116640b58ac6348",
+      "resultSha256": "8600c6e7dcf85251a36f17fb115ae80885412f621c1ced4897963ad719f33e87"
+    },
+    {
+      "path": "docs/windows-dev4-guide.zh-TW.md",
+      "priorSha256": "cdc31ebe0d3f4b9ca8b7d7de1811cefdecbeb462163c36a5911ead468b4eec85",
+      "resultSha256": "5d322c30f3c6333f2d48a87d4d337670b84d3f01de2c598a01c8cc8080bec567"
+    },
+    {
+      "path": "docs/windows-dev5-portable-guide.zh-TW.md",
+      "priorSha256": "d3aa920ab2ef010e5006bc96c3a2e551073c7cf5c61cf6853816b96c451f3cd2",
+      "resultSha256": "63af36d432c65886a68244da57d53b96a29f3772022babc6c2dc8fa11b987690"
+    },
+    {
+      "path": "docs/windows-dev6-guide.zh-TW.md",
+      "priorSha256": "e095d34d114e59a66a4135c64ed81065a6fc2b24439b5e9dfe8f6eb1d3417500",
+      "resultSha256": "c1e7c096aa906c02b01ff61c521b5ea95d94810b40f32a7d2490c47c33fbd603"
+    },
+    {
+      "path": "docs/windows-portable-lifecycle.md",
+      "priorSha256": "1e31836e6c654cf9b02a356eeb1d396b4a2bb3ffbf37d3d5fc0d3c2a6365f3ac",
+      "resultSha256": "d0f611411d4913537b6c0d2ff12013c6e155926bafe891c68dce1f510e312331"
+    },
+    {
+      "path": "helpers/virtualcam/README.md",
+      "priorSha256": "a0c3668eccacf027ec79ea10990d3abddcff099cefb729344fa3b888ae620c9d",
+      "resultSha256": "aea44874874b1799be206a96b07e829b9bafd5d61e39e4ddad30f712e38c6826"
+    },
+    {
+      "path": "helpers/virtualcam/virtualcam_helper.py",
+      "priorSha256": "c726ff07fdbc4476b75527d064ad38d1e01b860c4a99eb6dd8b24da268c92ab0",
+      "resultSha256": "9445899bc68ecd953e1cfb5295226a0277986c6608a2a4d2c12f0be913bc3d68"
+    },
+    {
+      "path": "native/macos/README.md",
+      "priorSha256": "7c25277f0b48d87bf0ac2fbfed5f5008bfcc151c7f4bb4fda2e460f3a995a506",
+      "resultSha256": "3cda675c6a34b8a1d4fa8a166872e965f5c5247940bb0f231910e91d5dc83dbb"
+    },
+    {
+      "path": "native/macos/producer/main.swift",
+      "priorSha256": "60b68e5abe64dde32ce593e5639e9d8d9eea87dea92ad715ee5fe3e279e855d8",
+      "resultSha256": "faa78eb87f467312a6eb46d4b25bec2efb191b1d24e23e14edd8173fa8fc25eb"
+    },
+    {
+      "path": "native/windows/bootstrap-installer/Setup.cs",
+      "priorSha256": "9310c8fef613d3300abca5dd259d052053b87f15f1c8f8aa93bd01c1c6feab21",
+      "resultSha256": "d9d4367509c006c77de5bd6b02ea90b067a2c0b7d97a17f5a20c99fbdb8f3ada"
+    },
+    {
+      "path": "packages/avatar-core/src/body-layer-instructions.ts",
+      "priorSha256": "0bbec01b6f8132e143a8f4bca17f679ae603e6480bba60c772f19ef624788e47",
+      "resultSha256": "893f220c7bba2ae2d568523918e83656a50938007f92165654160b5baacea606"
+    },
+    {
+      "path": "packages/avatar-core/src/camera-scene-instructions.ts",
+      "priorSha256": "21f185fdd07eb8354e0143c963c19e6d1c7b356cbd914b5bf3cb0d979776b121",
+      "resultSha256": "99524c0867ff7a9d44c8424a9f969438f54679fb9a6985f7512971d1a9d362f3"
+    },
+    {
+      "path": "packages/avatar-core/src/generated-alignment.ts",
+      "priorSha256": "325ecba50a1b3f24db222fb3eb1c4bfb0e5d07c34d95be3c7b3dd2e34f093c1f",
+      "resultSha256": "16e2b89c0770ba0cc54957b3a323690d44edd41e9107368e99569f5d229ff5da"
+    },
+    {
+      "path": "packages/avatar-core/src/motion-bundle.ts",
+      "priorSha256": "842c81cc4f007ebd493e07fb765ef71096f751e31cf148ce8489daeff9f22768",
+      "resultSha256": "e97652f0ea005a399b97ddb43bb8b6421a08d8deeb8e91a900c0eb34132831bd"
+    },
+    {
+      "path": "packages/avatar-core/src/photo-preparation.ts",
+      "priorSha256": "0bbd5380f3872a2bcfa7653adc4f4961f47c9f3eefe3650968bb552ea4e09a78",
+      "resultSha256": "13d99ed67c75993cfb33db60d5049b6aac1730c7894a91eb1079f84ea038e550"
+    },
+    {
+      "path": "packages/avatar-core/src/prepared-bundle.ts",
+      "priorSha256": "69623b0be693f8ab81c776b078f8454b26560fc71043416a9dc6a4ec9a0b75a6",
+      "resultSha256": "82afde92d30171421d74cac6a9ae10d536d5753db27a8415e92d07baa33a9c89"
+    },
+    {
+      "path": "packages/avatar-core/src/source-expression.ts",
+      "priorSha256": "541d343da52d08a629c0ed808deb1372cfd8cf318cd5d45b4e7c112a8c367f51",
+      "resultSha256": "497fdb4045ed6b007450543d05955c95a7ace7ed4c3a8f7c5b593211e4466035"
+    },
+    {
+      "path": "packages/avatar-core/test/body-layer-instructions.test.ts",
+      "priorSha256": "2e540a121e748c659bf16e8578beb0c4defb9e2860fdf4cce63f5365fb1a3ea2",
+      "resultSha256": "a77237cb6e5fb8a8a7d7233fc8032de705cd5ab33ab46d4c6668c155fde69a71"
+    },
+    {
+      "path": "packages/avatar-core/test/camera-scene-instructions.test.ts",
+      "priorSha256": "4fb1a28385d9a9551e106c211a9e2139a14c549938fbe1b433116bdba41f36cd",
+      "resultSha256": "99be71839fd1ad6faeb07d8197d97e2f2c0f797c4a684b289b87ae76d2d9750b"
+    },
+    {
+      "path": "packages/avatar-core/test/component-installation.test.ts",
+      "priorSha256": "f2e8553843b1046a5a6dcbd3e2bc4b5e0872dfdf00af9a04176a8067ca91fb81",
+      "resultSha256": "647fa3dc5d9b99785b8e4429f1acaaa5b3bab1363e9b60cb254cfbc86556c854"
+    },
+    {
+      "path": "packages/avatar-core/test/motion-bundle.test.ts",
+      "priorSha256": "c0025aa9a990c601655e92b8ead00bae3f428ba2daca6644299f7d9cae7aee98",
+      "resultSha256": "241fc3a3e50245b74227d956d1ea8bf9d61f4b57090ee7b98121094e520b0297"
+    },
+    {
+      "path": "packages/avatar-core/test/prepared-bundle.test.ts",
+      "priorSha256": "e54d991bdff7e8a8fe7c63dbfa5428ec241e8adc36435df59176e5c621ea8926",
+      "resultSha256": "679d5cf1e8aed099acd0453df19d16331ce0a3c482dd994859bf3528ee206a17"
+    },
+    {
+      "path": "packages/avatar-core/test/shortcut-labels.test.ts",
+      "priorSha256": "a30269be713fd1fa6d5e149f340612c3380078c95ff6b3c95875f0eb0bb68ee2",
+      "resultSha256": "b61e70963ce800f6628793be04b43b682a9776813ba4dcb6f2558683273d40ac"
+    },
+    {
+      "path": "packages/avatar-core/test/source-scene-main.test.ts",
+      "priorSha256": "068583eaea9b1ee7736c586b9ed3529aaae4461bae0bd9b50150ce89ccf310ba",
+      "resultSha256": "706a17b6d61afa0b83c97b4d2d49a91cfda5431f7768ddbdb235ad5b6dcbaa44"
+    },
+    {
+      "path": "packages/avatar-core/test/startup-main.test.ts",
+      "priorSha256": "c782bbf74f4c9af7028669baf1b01dc46b0aadda233ff4bbe88b6d364e480f66",
+      "resultSha256": "1e7d6cd31dc8093afc39977563198819b41d76e729802b21b5ef4dc9ce213f9f"
+    },
+    {
+      "path": "prompts/asset-plan.zh-TW.md",
+      "priorSha256": "cdee2ad4ad6e9faf85c83f2114e35a0f14989db33fb6763bf511c98bb0a4702b",
+      "resultSha256": "d2d417851992b022f0f3bbcd33bc3517dd7c67b8fe55b840c5fa64a8d75a2328"
+    },
+    {
+      "path": "schemas/asset-plan.schema.json",
+      "priorSha256": "13b49461efc5a62cfb2ed2d63ec38bb7314515a20f497997ff966daa02cff91f",
+      "resultSha256": "079cde94ecfb493c7e5b7d9dd4eaac198925298fc9a9b3a73de7849d43e7e914"
+    },
+    {
+      "path": "schemas/prepared-bundle.schema.json",
+      "priorSha256": "b3513013bb9e52939a2f81777c227a5608371f3857b60b05c633504ec09a6989",
+      "resultSha256": "26c053708651299ac2a47cede3be06f4797da24357c3ec14a8d7e4a6b0a5e56f"
+    },
+    {
+      "path": "tools/ai-workflow-continuation.mjs",
+      "priorSha256": "be131984bac756f855de0fa8401ae7db94c3c0a62320d418494cb2486a6a6b84",
+      "resultSha256": "39ef9be9ee4385fd4c18805e61eebf027bdf339955faf1b2adafc8e3cc5ea089"
+    },
+    {
+      "path": "tools/ai-workflow-smoke.mjs",
+      "priorSha256": "d8bdfb8e142e5fa81c011fdec70a2d7f9ac104b7f1ef0ccb295a93ec5f3f11ed",
+      "resultSha256": "2dc843c9fc74647c73102295646c0438563cee2233e9f7fe214951eb173fb115"
+    },
+    {
+      "path": "tools/controller-ui-proof.cjs",
+      "priorSha256": "aeba3d44137edb31c86c84eb06cbfc5dcb212002302ff137a9669914167ebaa7",
+      "resultSha256": "fcc84a2963ddba846c22bcab94f97ec1c9a43860e14653032de624ceb27bfd4a"
+    },
+    {
+      "path": "tools/create-desktop-ui-update.mjs",
+      "priorSha256": "caeb206162a49f827d245263334acf66e6c4297c3142bcae8970dbf76ed939cd",
+      "resultSha256": "1433754ea65a3d1bde3ddbe24850ecbf4b66085a4cfc5a5202c8d58c90fc3ff4"
+    },
+    {
+      "path": "tools/desktop-smoke.mjs",
+      "priorSha256": "172f4225c2d9a8f2854473961e5bd217faffbef03f1940808192895ddb9d439a",
+      "resultSha256": "002bb6199d4eb8f082ca563f895865c444f212c378d827f6b227ad4698fd3b2b"
+    },
+    {
+      "path": "tools/mac-obs-ui-proof.cjs",
+      "priorSha256": "80c02387a45263eac77941708d86b6fd7de944d7090ac2e86c9b596a73907792",
+      "resultSha256": "1d884af701517f3b528e241d926ea469f04ba2d6467cb32fa74064ade053c3c9"
+    },
+    {
+      "path": "tools/native-broker-supervisor-smoke.mjs",
+      "priorSha256": "99a0c1b8da3f9af9b295390690af4610e48adbc48cf7a1a54f6d47fe1036349f",
+      "resultSha256": "3c18c0a3b63fe70662bd8841e9084cae370d450a8a93dc3b0ddb56d33b65afeb"
+    },
+    {
+      "path": "tools/package-bootstrap.py",
+      "priorSha256": "4a15feaffcbd3173f256310654dcce1b67d1f5c914c8c52481e017e9282d9c27",
+      "resultSha256": "110fb60b869e73bdf0edc05df1f34b604a0e475103fc910dd7f7dba070e79c20"
+    },
+    {
+      "path": "tools/package-macos-bootstrap.py",
+      "priorSha256": "25c2d2641230a1c57260fd0a6102409dcac37b23231d0dbe95f4f06e98fd73a5",
+      "resultSha256": "0b74754c56ba07e857f4b9a227646f35a6c10bbb21dcf0752c344c3547e399b0"
+    },
+    {
+      "path": "tools/package.py",
+      "priorSha256": "b53dda56fb3abcf247ad2d9a9c8ceab63372e41e799bee61cd7cf7977e15fc6c",
+      "resultSha256": "f4684ab474cd2556ce82e04c4dc1acd9419e0c4ed8d5a3c3bcd22773aee77bb9"
+    },
+    {
+      "path": "tools/renderer-import-ui-proof/main.cjs",
+      "priorSha256": "707968563fb16cf7435e23ca11cc8038f475e9fac81d258be16e9625d9a88074",
+      "resultSha256": "f6a774b097a0064d1efe0586c16293f7c86db2733ee3861473dfc46ef2d636db"
+    },
+    {
+      "path": "tools/stage-native-macos.py",
+      "priorSha256": "6056a12a0f102a370583484eeb9a597d04a91dbd1d4fde5fc630c74d2c7a9770",
+      "resultSha256": "6ef6c58fcebe22bb340b94ace356dbbced044db5b8ac94caab0575f0f5d73b65"
+    },
+    {
+      "path": "tools/three-asset-ui-proof/full-scene-cases.cjs",
+      "priorSha256": "3b264679eabda6ee1f48618066b824527c10a1cc21f56d2883f924a5c2c51785",
+      "resultSha256": "8280cc3143e88ef1a8128692a07599e5e311b32e7116aef86207f0d652fb9b3f"
+    },
+    {
+      "path": "tools/three-asset-ui-proof/preload.cjs",
+      "priorSha256": "656f050df3b82f52ff654c8359a6c396a0f7ee99e85c236c0e7dc7622f0c3000",
+      "resultSha256": "bb6391d81fd0983a433b400c51a7bdc6cbf84621dc98cb614d9d05243c26a1bb"
+    },
+    {
+      "path": "tools/windows-desktop-ui-updater.ps1",
+      "priorSha256": "c63660413a2ef4ba914709ac6a64bb329ab3ffc897482daafae222638a00ab64",
+      "resultSha256": "df4edae53511f445ef30ec4b715d60830de6c0d499ca71f657738b74c6f4a18a"
+    }
+  ],
+  "projectAndThirdPartyNoticesPreserved": true,
+  "knownReferenceScopeGroups": 22,
+  "scope": "Windows x64 preview. Camera installer, broker, source DLL and component manifests retain their tested binary identities. No personal photos or models are part of this source snapshot."
+}
