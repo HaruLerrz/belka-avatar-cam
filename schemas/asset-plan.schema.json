@@ -3,7 +3,7 @@
   "$id": "urn:belka-avatar-cam:asset-plan:1.0.0",
   "title": "Belka Avatar Cam preparation asset plan",
   "description": "準備階段的 AI 素材規劃回覆契約；不包含 avatar rig、偵測座標、素材檔案或素材完成證明。",
-  "$comment": "呼叫端另須驗證鎖定來源欄位等值、asset_id 跨項唯一、region_id 存在及幾何已確認。JSON Schema 通過不代表規劃內容正確或 PNG 已生成。",
+  "$comment": "呼叫端另須驗證鎖定來源欄位等值、asset_id 跨項唯一、region_id 存在及幾何已確認。JSON Schema 負責檢查資料格式。規劃內容與 PNG 檔另行檢查。",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -54,7 +54,7 @@
     "status": {
       "type": "string",
       "enum": ["ready", "needs_assets", "needs_review"],
-      "description": "ready 僅表示本次準備規劃沒有待補素材或待審事項，不代表 avatar 已可輸出。"
+      "description": "ready 表示本次素材規劃已完成。輸出前需完成動態製作並載入預覽。"
     },
     "motion_profile": {
       "const": "subtle"
@@ -66,7 +66,7 @@
       "items": {
         "$ref": "#/$defs/asset_request"
       },
-      "description": "待準備素材的清單。每個區域至多一項；列入清單僅表示需要素材，不表示已產生檔案。"
+      "description": "待準備素材的清單。每個區域至多一項；清單列出需要製作的素材。實際檔案由匯入步驟核對。"
     },
     "review_reasons": {
       "type": "array",

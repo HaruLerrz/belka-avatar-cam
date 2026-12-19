@@ -105,7 +105,7 @@ export function createComponentStorage(config:ComponentStorageConfig):ComponentS
     files.push({path:file,relative:rel,info,...(row?{sha256:row.sha256}:{sha256:sha(special!.bytes)})});
    }else invalid();
   }}
-  if(files.length!==complete.size+2||[...complete.keys()].some(name=>!found.has(name)))invalid('製作元件尚未完整安裝，已保留所有內容。');
+  if(files.length!==complete.size+2||[...complete.keys()].some(name=>!found.has(name)))invalid('製作元件不完整，已保留所有內容。');
   return {catalog:c,pointer:pointer.entry,pointerBytes:pointer.bytes,files,directories,logicalBytes:files.reduce((n,e)=>n+Number(e.info.size),0)+pointer.bytes.length};
  }
 

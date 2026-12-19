@@ -251,7 +251,7 @@ export function importPreparedInputs(input: readonly NamedBytes[], source: Workf
     const rooms = inspected.filter(({ info }) => !info.hasTransparentPixel && info.hasVisiblePixel);
     if (people.length !== 1 || rooms.length !== 1) fail('需要一張有可見人物與真正透明背景的 PNG，加上一張完整不透明的空房間 PNG。棋盤格圖片或兩張合照不能當作人物分層。');
     if (inspected.reduce((n, { info }) => n + info.width * info.height * 4, 0) > BUNDLE_LIMITS.expandedBytes) fail('兩張分層 PNG 的實際解碼總量超過 96 MB，請 AI 輸出較小的 PNG。');
-    return { person: people[0]!.file.bytes.slice(), background: rooms[0]!.file.bytes.slice(), sourceLabel: sourceLabel.slice(0, 256), warnings: ['程式已依實際透明度關聯人物與背景，未驗證人物身份、椅子歸屬或精確對齊；接著由程式統一畫布並提供預覽。'] };
+    return { person: people[0]!.file.bytes.slice(), background: rooms[0]!.file.bytes.slice(), sourceLabel: sourceLabel.slice(0, 256), warnings: ['已辨識透明人物與房間。請在預覽中檢查人物位置、椅子及輪廓是否對齊。'] };
   }
   if (jsons.length !== 1) fail('請一併拖入一份 result.json 與它列出的 PNG，或拖入素材工具回傳的 ZIP。');
   const json = jsons[0]!;
@@ -300,7 +300,7 @@ export function importPreparedInputs(input: readonly NamedBytes[], source: Workf
   if (portrait) result.portrait = portrait;
   if (person) result.person = person;
   if (background) result.background = background;
-  if (closedEyes) { result.closedEyes = closedEyes; result.warnings.push('閉眼圖僅通過格式檢查；程式將自動對齊，尚待對齊與預覽。尺寸相同也無法證明眼皮位置或雙眼已自然閉合，請先測試眨眼。'); }
+  if (closedEyes) { result.closedEyes = closedEyes; result.warnings.push('程式將自動對齊閉眼圖。請在預覽中測試眨眼，檢查眼皮位置和雙眼閉合的效果。'); }
   if (person) result.warnings.push('請檢查透明人物邊緣與補齊背景，避免頭部微動時出現光暈、缺口或人物重影。');
   return result;
 }
@@ -315,13 +315,13 @@ export function importPreparedPhotoResult(input: readonly NamedBytes[], sourceSn
   validateLooseFiles(input); // Validate the supplied name and byte budgets before assigning a fixed internal name.
   pngHeader(single.bytes); // A renamed JPEG, corrupt header or excessive image must never receive an automatic receipt.
   if (hash(single.bytes) === sourceSnapshot.metadata.source_sha256)
-    fail('這是目前的原始照片，尚未收到修復成品；請拖入 AI 準備好的完整不透明人像 PNG。');
+    fail('這是目前的原始照片。請拖入圖片 AI 製作的完整不透明人像 PNG。');
   const manifest = preparedManifestTemplate(sourceSnapshot.metadata, 'photo-repair');
   const imported = importPreparedInputs([
     { name: 'result.json', bytes: strToU8(JSON.stringify(manifest)) },
     { name: 'portrait.png', bytes: single.bytes },
   ], sourceSnapshot, decode, sourceLabel);
-  imported.warnings.unshift('程式關聯至目前原圖，身份請本人預覽確認。這張單獨 PNG 沒有 AI 來源回執，關聯不代表身份已驗證。');
+  imported.warnings.unshift('這張 PNG 沒有 AI 來源回執，已與目前原圖配對。請比對預覽，確認是同一人。');
   return imported;
 }
 
@@ -338,17 +338,17 @@ ${cameraSceneInstructions()}
 2. 交付較大原生完整 PNG，保留真實場景與上下左右取景餘裕；工具採原生固定解析度時也保留完整畫布，不先裁成最終16:9或1280×720。使用者在程式中拖曳與縮放選取鏡頭取景；不能以拉伸、黑邊或空白框代替場景。
 3. 直接回傳一張完整不透明 PNG 即可，每個像素都須不透明，可以沿用工具給的檔名。不能只交閉眼圖、去背人物或只交背景，也不要把人物與房間分成兩張代替本次完整畫面。
 4. 本人會先在程式確認身份、鏡頭視角、廣角透視、可取景空間、構圖與光線。確認後程式才提供第2階段拆圖指令；第2階段只拆這張已確認完整圖，不重畫人物或房間。確認後固定場景持續使用，不在會議中隨機換背景。
-5. 不要用提示詞、狀態或網址代替實際圖片。格式及來源檢查無法證明人物相似度或自然度，仍須本人預覽確認。只交付本階段要求的實際完整圖片。
+5. 不要用提示詞、狀態或網址代替實際圖片。請對照原圖檢查人物特徵與表情。只交付本階段要求的實際完整圖片。
 `;
   return `你是本機照片 avatar 的素材準備助理。請準備待機動態所需的人像：中性放鬆、閉嘴、嘴角平直，不微笑、不露齒、不加笑眼。若原圖帶笑，請先交付中性主要人像 portrait.png 或完整 person＋background，不能只交閉眼圖沿用笑臉；保留可辨識的同一身份。請以隨附 source.png 製作最少必要的動畫素材；使用者應能將你回傳的 ZIP 或整組 PNG＋JSON 直接拖回程式，無須改檔名或編輯 JSON。
 
 1. 保留同一人物的外觀、原姿態、頭部位置與比例，盡量沿用 ${source.canonical.width}×${source.canonical.height} 或相同長寬比的完整畫布。不要為配合解析度而刻意裁切、鏡像、改變構圖、挪動眼口或重畫成其他人物；保留臉部真實質感。工具若只支援原生固定解析度，直接交付實際 PNG，程式會嘗試依臉部錨點自動對齊；使用者無須手動縮放、裁切或調位置。
 2. 優先只補必要的閉眼圖 closed-eyes.png：整張畫布中僅將雙眼自然閉合，盡力保持頭、嘴、髮型、衣服及背景位置。這是完整圖片，不能只交眼睛裁片。不要以相同像素尺寸保證已準確對齊，也不要把仍睜眼的照片當成閉眼素材。
 3. 若原圖需要清理，可交 portrait.png 作為完整主要照片。若要分離人物及背景，改交透明 person.png 與補齊人物遮擋區域的完整 background.png；兩張必須使用相同的實際畫布尺寸並相互對齊，盡力維持原構圖。person.png 要真正透明，background.png 要填滿。portrait 與 person＋background 擇一；均可另附 closed-eyes.png。只交 closed-eyes.png 也可，程式會沿用原照片。
-4. 不必生成未要求的口腔、表情、大幅側臉或其他資產。不能可靠完成的細節不要宣稱已精確還原。
+4. 不必生成未要求的口腔、表情、大幅側臉或其他資產。無法看清的細節請保留原貌。
 5. 請建立 result.json，來源 source 欄位逐字複製下方模板，不要自行計算或猜測 SHA-256，不要加入座標、遮罩、網址、命令或任意欄位。source.canonical 永遠描述原始 source.png，與生成 PNG 的實際尺寸分開；生成圖採用原生放大或其他尺寸時也不能改寫固定來源資訊。assets 只列出你實際交付的 PNG；slot_id 只能為 portrait、person、background、closed_eyes，各至多一次，file 必須等於實際檔名。
 6. 最佳交付是一個平面 ZIP，內含 result.json 與列出的 PNG，不含資料夾、程式或其他附件。若工具無法建立 ZIP，交出同一組實際 PNG 與 result.json 供使用者一起拖入。不要僅回覆生成提示詞、狀態或下載網址來代替實際圖片檔案；不要要求使用者修改圖片尺寸、重命名檔案或編輯 JSON。
-7. 這些圖片會經實際解碼、有界尺寸檢查及自動處理後進入預覽覆核；程式會嘗試處理工具原生放大與臉部錨點對齊，失敗會指出需重新補圖。JSON 有效、尺寸相同或匯入成功，均無法證明人物相似度、眼皮像素對齊、雙眼自然閉合或動畫自然度。
+7. 這些圖片會經實際解碼、有界尺寸檢查及自動處理後進入預覽覆核；程式會嘗試處理工具原生放大與臉部錨點對齊，失敗會指出需重新補圖。交付前請對照原圖，檢查眼皮位置、閉眼效果及人物特徵。
 
 8. 工作包若包含 regions.json、mask-manifest.json 與遮罩 PNG，請將它們作為唯讀的原始來源引導：region ID／座標不得修改或由 AI 補造；geometry_status 為 unknown 或沒有引導檔時，不得猜測精確座標。eye-edit-mask.png 的白色為眼皮可編輯區、黑色保留原圖；motion-mask.png 以 alpha 表示局部動態權重，RGB 不是編輯區。遮罩不是生成成品，不要把唯讀檔或座標放入 result.json；source 固定欄位仍逐字複製原模板。
 
@@ -369,7 +369,7 @@ export function buildAssetWorkpack(source: WorkflowSource, decode: DecodeImage):
     sha256: hash(bytes), decoded: pngHeader(bytes), ...MASK_SEMANTICS[file as keyof typeof MASK_SEMANTICS] }));
   const maskBytes = strToU8(JSON.stringify({ schema_version: '1.0.0', readonly: true, source: source.metadata,
     regions: { file: 'regions.json', sha256: hash(regionBytes) }, masks,
-    note: '由程式提供的唯讀引導；檔案與尺寸核對不代表遮罩幾何或生成圖片已驗收，AI 不得回填座標。' }, null, 2));
+    note: '遮罩與座標由程式提供，僅供定位。請保留原值，AI 不得回填座標。' }, null, 2));
   const files: Record<string, Uint8Array> = {
     'source.png': source.png,
     'locked-source.json': strToU8(JSON.stringify(source.metadata, null, 2)),

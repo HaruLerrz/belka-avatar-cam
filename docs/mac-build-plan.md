@@ -2,9 +2,9 @@
 
 > 歷史自有 Camera Extension／編譯方案，不是 dev.6 Mac 候選的執行路線。現行免費官方 OBS Camera Extension 路線見[Mac 使用指南](mac-candidate-guide.zh-TW.md)及[候選建置紀錄](macos-free-camera-build.md)。本輪沒有新增 hosted CI／付費簽章；下文舊方案及費用研究不構成目前的執行或收費。
 
-> 2026-12-05 最新決策：使用者沒有額外預算，不允許增加付款。本次不合併 bootstrap PR #2、不 dispatch；PR 保留草稿，沒有啟動任何遠端 Mac job。下列費用僅為方案研究，不能當成已授權支出。
+> 2026-12-05 決策紀錄：使用者沒有額外預算，不允許增加付款。本次不合併 bootstrap PR #2、不 dispatch；PR 保留草稿，沒有啟動任何遠端 Mac job。以下為當時的費用估算，沒有支出授權。
 
-把 Mac 原生來源從「只有 Windows 靜態檢查」推進到 **真正的 macOS arm64／x64 編譯、API／連結驗證與 Foundation-only 協定測試**。本次只準備可供審查的工作檔與工具，尚未推送、合併、dispatch、建立帳號／secret／憑證，亦未消耗遠端額度。
+把 Mac 原生來源從「只有 Windows 靜態檢查」推進到 **真正的 macOS arm64／x64 編譯、API／連結驗證與 Foundation-only 協定測試**。這份規劃涵蓋工作檔與工具，不含啟動遠端工作、帳號或簽章設定。
 
 這一步不需要 Apple Developer Team ID 或發行憑證。新的 `--validate-api` 模式只產生驗證用 binary 及收據，明確標為 `UNSIGNED_VALIDATION_ONLY_UNSHIPPABLE`。它禁止同時提供 Team ID、app、簽名、嵌入、公證或正式驗證選項；既有 stager 只接受 `nativeCompilation:'PASS'` 的正式 compile receipt，所以拒絕此驗證結果。
 
@@ -43,13 +43,13 @@ Headers 下載自 [Electron 官方 artifacts](https://artifacts.electronjs.org/h
 
 2026-12-05 查核的官方規則：標準 M1／Intel macOS runner 均為 **US$0.062／分鐘**。私有 repo 先扣 repository owner 的每月 included compute；目前 Free／Free organization 為 US$12、Pro／Team 為 US$18。這是美元額度，不能套用舊的固定分鐘數與倍率口徑。[GitHub runner pricing](https://docs.github.com/en/billing/reference/actions-runner-pricing)、[各方案額度](https://docs.github.com/en/billing/reference/product-usage-included)
 
-本次估算：兩個 job 若各 15 分鐘，合計約 US$1.86 compute；若各 20 分鐘，約 US$2.48 compute。GitHub 逐 job 按分鐘進位；取消、收尾與實際帳務以平台紀錄為準。20 分鐘 timeout 是工作執行界線，並非帳戶層美元硬上限。可以用 US$3 作為這次 compute 的審查預留估算，不能宣稱已設定 US$3 billing cap。
+本次估算：兩個 job 若各 15 分鐘，合計約 US$1.86 compute；若各 20 分鐘，約 US$2.48 compute。GitHub 逐 job 按分鐘進位；取消、收尾與實際帳務以平台紀錄為準。20 分鐘 timeout 是工作執行界線，並非帳戶層美元硬上限。可以用 US$3 作為這次 compute 的審查預留估算，帳戶沒有因此設下費用上限。
 
 **Owner 的實際方案、剩餘 included credits、其他工作共用額度、artifact storage 剩餘量與既有支出限制，目前均未知。** 沒有先讀到這些資料，不能承諾零現金支出。Artifact 有獨立 storage allowance／超額計價；此工作只留短期小型證據，仍不能假設帳戶沒有其他用量。這次沒有更改付款、預算或帳號設定。[GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
 
 # 4. Default branch 的最小 bootstrap
 
-目前來源在 Draft PR 分支，default `main` 尚無這份 workflow。GitHub 要求 `workflow_dispatch` 的 workflow 先存在 default branch；僅推到 feature branch 不能當成已可 dispatch。REST dispatch 亦使用同一事件，沒有已查證可繞過 discovery 的 API。[GitHub 手動 workflow 規則](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)、[REST dispatch](https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event)
+`main` 與整合分支的工作流程採手動觸發。觸發前需另行確認執行權與費用。[GitHub 手動 workflow 規則](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)、[REST dispatch](https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event)
 
 審查後的最小外部步驟為：
 
@@ -74,20 +74,20 @@ Headers 下載自 [Electron 官方 artifacts](https://artifacts.electronjs.org/h
 | Notarization／下載包 | 檢查、staple、ZIP／SHA／receipt 入口 | 該 Team 已授權的 Apple notarization 認證／現有 keychain profile | Apple 接受、公證 ticket 與 Gatekeeper 檢查 |
 | Mac 實機與會議軟體 | 測試計畫、自動收幀與清理的證據工具 | 可互動、可由 owner 完成系統允許的 arm64 與 Intel Mac，及會議軟體測試環境 | 真正安裝／啟用、影格發布、下游收幀、停止／重啟與視訊畫面 |
 
-GitHub macOS hosted runner 是短生命週期 VM；兩個 job 可分別執行對應 CPU 的程式測試，無法代替使用者對系統 Camera Extension 的允許及會議軟體視覺驗收。以 SDK deployment target 13.0 建置也不能當成 macOS 13 真機測試；仍需最低版本與較新版本的實機證據。[GitHub runner 架構及限制](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
+GitHub macOS hosted runner 是短生命週期 VM；兩個 job 可分別執行對應 CPU 的程式測試，無法代替使用者對系統 Camera Extension 的允許及會議軟體視覺驗收。以 SDK deployment target 13.0 建置後，另需最低版本與較新版本的實機證據。[GitHub runner 架構及限制](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
 
-這些 owner 身分／權限是**尚未提供或驗證**，不能推斷使用者沒有帳號。Apple 正式外部分發要求 host／extension 同 Team（除特殊 redistributable entitlement）及 App Store 或 notarization。現有正式工具核對 host／extension 的對應 provisioning 授權；部分 macOS entitlement 可免 profile，應依該 Team 的實際 capabilities 與 Apple 規則確認，不把 profiles 當 unsigned compile 的前提。[Apple System Extensions](https://developer.apple.com/documentation/systemextensions)、[Provisioning Profiles](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
+目前的環境沒有可用的 Apple 簽章資源。Apple 正式外部分發要求 host／extension 同 Team（除特殊 redistributable entitlement）及 App Store 或 notarization。現有正式工具核對 host／extension 的對應 provisioning 授權；部分 macOS entitlement 可免 profile，應依該 Team 的實際 capabilities 與 Apple 規則確認，不把 profiles 當 unsigned compile 的前提。[Apple System Extensions](https://developer.apple.com/documentation/systemextensions)、[Provisioning Profiles](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
 
-Apple Developer Program 若尚未加入，官方目前一般年費為 US$99／當地幣別；已有會員不需再購買。Developer ID 簽名與 notarization 屬後續發佈階段，這次不建立會員、憑證、profile 或 secrets，也不要求把私鑰／密碼貼進聊天。[Apple 會員](https://developer.apple.com/programs/)、[Developer ID certificates](https://developer.apple.com/help/account/certificates/create-developer-id-certificates)、[Notarization](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)
+Apple Developer Program 新加入時，官方目前一般年費為 US$99／當地幣別；已有會員不需再購買。Developer ID 簽名與 notarization 屬後續發佈階段，這次不建立會員、憑證、profile 或 secrets，也不要求把私鑰／密碼貼進聊天。[Apple 會員](https://developer.apple.com/programs/)、[Developer ID certificates](https://developer.apple.com/help/account/certificates/create-developer-id-certificates)、[Notarization](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)
 
-如 owner 已有啟用的 Xcode Cloud，它隨 Developer Program 提供每月 25 compute hours，亦可作為後續建置資源；目前 CLI 來源尚未建立其 Xcode project／App Store Connect workflow，準備成本高於現成 GitHub runner 路徑。這次不開通服務或調整訂閱。[Apple Xcode Cloud](https://developer.apple.com/xcode-cloud/get-started/)
+如 owner 已有啟用的 Xcode Cloud，它隨 Developer Program 提供每月 25 compute hours，亦可作為後續建置資源；CLI 來源另需 Xcode project 與 App Store Connect workflow，準備成本高於現成 GitHub runner 路徑。這次不開通服務或調整訂閱。[Apple Xcode Cloud](https://developer.apple.com/xcode-cloud/get-started/)
 
 
 # 6. 零額外付款限制下已備妥的本機素材工具
 
 `tools/prepare-motion-runtime-macos.py` 與固定 manifest 已提供兩架構的後續建置入口。Apple Silicon 使用 Python 3.11.18／Torch 2.7.1，Intel 使用 Python 3.11.18／Torch 2.2.2；官方最新版沒有對應 Intel wheel，較新 ARM wheel 的最低 macOS 14 也不適用本案 13+ 目標。18 個 wheel／架構的官方 SHA、大小及最低 OS 已固定，這次沒有下載或執行 Mac 大型 wheel。
 
-Windows 上只執行 `--check` 與 8 項 archive／host／Mach-O metadata fixture。這不能證明 Mac CPU 推論、Camera Extension、簽章或會議軟體已通過。工具只在相符原生 Mac、拒絕錯架構／Rosetta 後允許 stage／prove；CPU 真正產生影格才寫 RUNTIME.json。預設只讀既有 cache，缺資產需由建置者明確指定 `--download` 才取固定公開來源。
+Windows 上只執行 `--check` 與 8 項 archive／host／Mach-O metadata fixture。Mac CPU 推論、Camera Extension、簽章和會議軟體接收使用實機測試。工具只在相符原生 Mac、拒絕錯架構／Rosetta 後允許 stage／prove；CPU 真正產生影格才寫 RUNTIME.json。預設只讀既有 cache，缺資產需由建置者明確指定 `--download` 才取固定公開來源。
 
 下一個真正需要外部資源的步驟：借到可用 Mac／Xcode，先完成 unsigned API 編譯及 CPU 實際影格；正式對外分發還需要既有且合法授權的 Developer ID 團隊在自己的環境簽章、公證，以及系統啟用／會議接收實測。不要傳私鑰或密碼。若能免費借用既有資源，可不新增會員付款；目前沒有確認這些資源存在，也不自動申請付費會員。
 

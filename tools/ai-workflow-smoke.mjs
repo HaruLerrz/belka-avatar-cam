@@ -165,7 +165,7 @@ try {
   await check('fully open original image is rejected as eyelid content while original preview remains usable', async () => {
     const negative = strToU8(JSON.stringify(preparedManifestTemplate(originalMetadata)));
     await drop([{ name: 'result.json', bytes: negative }, { name: 'closed-eyes.png', bytes: originalCanonical }]);
-    await poll(() => document.getElementById('asset-status').textContent.includes('雙眼尚未自然閉合') && document.getElementById('quality-note').textContent.includes('近似素材') && !document.getElementById('output').disabled);
+    await poll(() => document.getElementById('asset-status').textContent.includes('雙眼沒有自然閉合') && document.getElementById('quality-note').textContent.includes('近似素材') && !document.getElementById('output').disabled);
     const info = await documentInfo(), state = await ui();
     assert.equal(info.assets['closed-eyes.png'], undefined);
     assert.equal(info.source.source_sha256, originalMetadata.source_sha256);

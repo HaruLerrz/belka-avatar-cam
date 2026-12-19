@@ -70,7 +70,7 @@ namespace BelkaAvatarCam.BootstrapSetup {
         internal static string Under(string root, string relative) {
             string basePath = Full(root), combined = Path.Combine(basePath, Relative(relative).Replace('/', Path.DirectorySeparatorChar));
             // Reject before .NET Framework normalization can itself throw PathTooLongException.
-            if (combined.Length > MaxPathCharacters) throw new SetupFailure("unsafe_path", "安裝路徑過長，尚未寫入主程式。請將錯誤代碼提供給專案維護者。");
+            if (combined.Length > MaxPathCharacters) throw new SetupFailure("unsafe_path", "安裝路徑太長，已停止寫入。請選擇層級較少的資料夾後重試。");
             string result = Full(combined);
             if (!result.StartsWith(basePath + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
                 throw new SetupFailure("unsafe_path", "安裝路徑過長或超出安裝資料夾，請使用一般 Windows 使用者路徑。");
@@ -275,7 +275,7 @@ namespace BelkaAvatarCam.BootstrapSetup {
         internal static void StopAndConfirm(Func<int, bool> wait, Action stop) {
             try { stop(); } catch (System.ComponentModel.Win32Exception) { } catch (InvalidOperationException) { }
             bool exited; try { exited = wait(5000); } catch { exited = false; }
-            if (!exited) throw new SetupFailure("optimization_process_preserved", "磁碟最佳化程序尚未確認結束，已保留本次暫存與原有程式。請關閉安裝程式後重試，並將錯誤代碼提供維護者；請勿自行刪除暫存資料。");
+            if (!exited) throw new SetupFailure("optimization_process_preserved", "無法確認磁碟最佳化程序是否已結束，已保留本次暫存與原有程式。請關閉安裝程式後重試，並將錯誤代碼提供維護者；請勿自行刪除暫存資料。");
         }
         internal static bool WaitForCompletion(Func<int, bool> wait, Action stop, CancellationToken token, Func<bool> expired) {
             while (!wait(100)) {
@@ -831,7 +831,7 @@ namespace BelkaAvatarCam.BootstrapSetup {
             browse.Name = "browse-destination"; browse.Text = "瀏覽(&B)…"; browse.Size = new Size(110, 38); destinationRow.Controls.Add(destination); destinationRow.Controls.Add(browse);
             optimizeDisk.Name = "optimize-disk"; optimizeDisk.Text = "減少主程式的磁碟占用(&O)"; optimizeDisk.AccessibleName = "減少主程式的磁碟占用"; optimizeDisk.AutoSize = true; optimizeDisk.Checked = true; optimizeDisk.Margin = new Padding(0, 0, 0, 8);
             var optimizeNote = new Label { AutoSize = true, MaximumSize = new Size(610, 0), ForeColor = Color.FromArgb(205, 205, 205), Text = "使用 Windows 透明壓縮，安裝會多花一些時間。只處理新主程式，照片與 data 保持原樣；不支援時照常完成安裝。", Margin = new Padding(0, 0, 0, 16) };
-            var cameraNote = new Label { AutoSize = true, MaximumSize = new Size(610, 0), Text = "虛擬鏡頭仍需由主程式另外引導登錄到 Windows；刪除主程式資料夾不會自動移除已登錄的鏡頭。此候選版尚未數位簽章。", ForeColor = Color.FromArgb(156, 156, 157), Margin = new Padding(0, 0, 0, 16) };
+            var cameraNote = new Label { AutoSize = true, MaximumSize = new Size(610, 0), Text = "這是未簽章的預覽版。主程式可放在自選資料夾，虛擬鏡頭另需管理員同意。刪除主程式資料夾會保留系統鏡頭。", ForeColor = Color.FromArgb(156, 156, 157), Margin = new Padding(0, 0, 0, 16) };
             status.Name = "install-stage"; status.Text = "按「安裝」將程式安裝到你選的資料夾。升級時會保留原有 data。"; status.AutoSize = true; status.MaximumSize = new Size(610, 0); status.Margin = new Padding(0, 0, 0, 12);
             meter.Name = "install-meter"; meter.Dock = DockStyle.Top; meter.Height = 20; meter.Margin = new Padding(0, 0, 0, 12); meter.Visible = false;
             details.Name = "install-progress-detail"; details.ReadOnly = true; details.Multiline = true; details.Height = 48; details.Dock = DockStyle.Top; details.BackColor = BackColor; details.ForeColor = Color.FromArgb(205, 205, 205); details.BorderStyle = BorderStyle.None; details.TabStop = false; details.Visible = false;
@@ -874,7 +874,7 @@ namespace BelkaAvatarCam.BootstrapSetup {
             if (value.Phase == "activate" || value.Phase == "cleanup") { committing = true; cancel.Enabled = false; }
             meter.Visible = true; details.Visible = true;
             meter.Style = value.Total > 0 ? ProgressBarStyle.Continuous : ProgressBarStyle.Marquee;
-            details.Text = value.Total > 0 ? Bytes(value.Done) + " / " + Bytes(value.Total) : "目前階段尚無可計算的進度，請稍候。";
+            details.Text = value.Total > 0 ? Bytes(value.Done) + " / " + Bytes(value.Total) : "正在處理，請稍候。";
             if (value.Total > 0) meter.Value = (int)Math.Min(100, value.Done * 100 / value.Total);
         }
         private async Task BeginInstallation() {

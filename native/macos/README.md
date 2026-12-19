@@ -1,6 +1,6 @@
 # macOS 原生鏡頭來源
 
-**SOURCE_ONLY_UNCOMPILED_UNVERIFIED**。此目錄是待 Mac 編譯、簽名及實測的來源；Windows 上的 plist／協定檢查不代表可用的鏡頭元件。既有 C 版 ZIP 原型未被修改，也未加入尚不存在的 native binary。
+**SOURCE_ONLY_UNCOMPILED_UNVERIFIED**。這裡提供自有鏡頭的原始碼，需在 Mac 編譯、簽章並實測。Windows 測試涵蓋 plist 和協定。現有 Mac 下載版使用官方 OBS 相機延伸功能。
 
 - `camera-config.json`：Belka 固定 bundle ID、裝置／stream UUID、畫布與 FPS 上限。
 - `extension/`：自家的 CoreMediaIO source＋sink Camera Extension。

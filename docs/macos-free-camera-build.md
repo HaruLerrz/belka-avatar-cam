@@ -37,4 +37,4 @@ node tools/package-macos-bootstrap.mjs --target darwin-x64 --shared-root C:\GitH
 
 ## 5. 交付界線
 
-候選檔名、START-HERE 與 receipt 必須保留 `candidate`、`signedByProject:false`、`notarized:false`、`macOSExecution:NOT_RUN`、會議接收端未驗證的狀態。不得以 Windows mock 或預編譯 wheel 存在宣稱 Mac 可交付完成。缺少 Mac 硬體時，實際解壓權限、系統磁碟檢查、CPU 推論、OBS 授權與會議軟體驗收持續列為待驗。
+候選檔名、START-HERE 與 receipt 必須保留 `candidate`、`signedByProject:false`、`notarized:false`、`macOSExecution:NOT_RUN`。實機檢查項目包括解壓權限、磁碟空間、CPU 推論、OBS 授權和會議軟體接收。本次缺少 Mac 硬體。

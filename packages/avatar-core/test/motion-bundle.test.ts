@@ -3,6 +3,22 @@ import assert from 'node:assert/strict';
 import {zipSync,strToU8} from 'fflate';
 import {importMotionBundle,MotionBundleError,hasSpeaking} from '../src/motion-bundle.js';
 import {fixture,hash,opaque} from './motion-bundle-fixtures.js';
+import {previewWarnings} from '../../../apps/desktop/preview-warnings.js';
+
+test('older avatar hints render once without changing the saved warnings or unrelated errors', () => {
+  const saved = Object.freeze([
+    '已核對來源、圖集雜湊、實際尺寸與共用中性首尾。請檢查完整動態品質。',
+    '播放使用預生成影格，不需 Python 或 CUDA。GUI、目標平台或會議軟體相關說明。',
+    '無法讀取備份，請重試。',
+    '播放使用預生成影格，請檢查檔案。',
+  ]);
+  const shown = previewWarnings(saved);
+  assert.equal(shown.length, 3);
+  assert.match(shown[0]!, /眨眼、嘴型和人物邊緣/);
+  assert.deepEqual(shown.slice(1), saved.slice(2));
+  assert.deepEqual(previewWarnings(shown), shown);
+  assert.equal(saved.length, 4);
+});
 
 test('six-file and ZIP imports verify canonical bytes, opaque frame hashes, padding and return plain copies',()=>{
  const f=fixture();
@@ -11,7 +27,7 @@ test('six-file and ZIP imports verify canonical bytes, opaque frame hashes, padd
   assert.deepEqual(bundle.sourcePng,f.sourcePng);assert.notEqual(bundle.sourcePng,f.sourcePng);
   assert.deepEqual(bundle.manifest,f.manifest);assert.notEqual(bundle.manifest,f.manifest);
   for(const id of ['idle','nod','look-left','look-right'] as const){assert.equal(bundle.stats.distinctFrames[id],2);assert.equal(bundle.atlases[id].width,640);assert.notEqual(bundle.atlases[id].png,f.images[id+'.png']);}
-  assert.equal(bundle.stats.decodedBytes,16+4*640*360*4);assert.match(bundle.warnings.join(' '),/仍須確認/);
+  assert.equal(bundle.stats.decodedBytes,16+4*640*360*4);assert.match(bundle.warnings.join(' '),/請在預覽中檢查眨眼、嘴型和人物邊緣/);
   assert.equal(Object.hasOwn(bundle,'ready'),false);assert.deepEqual(structuredClone(bundle),bundle);
  }
 });

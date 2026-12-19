@@ -60,5 +60,5 @@ dev.5 不會自動搬移或刪除舊資料。dev.4 的位置為：
 
 給同學請轉交原始綠色版自解壓檔。你使用過的資料夾含有自己的照片與設定，無須把它整包交給別人。
 
-本版適用 Windows 11 x64，目前沒有可用 Mac 安裝包。主程式綠色版與資料搬移驗證、鏡頭管理替身測試，以及實際 Windows 系統安裝／移除是不同層級；鏡頭管理的新移除流程尚未在這台電腦執行。完整實作說明見 [生命週期紀錄](windows-portable-lifecycle.md)。
+本指南適用於 Windows 11 x64 的 dev.5。該版的鏡頭移除流程只做過模擬測試。新版本的操作步驟見[鏡頭元件的安裝與移除](windows-portable-lifecycle.md)。
 實際測試、檔案SHA與未驗系統流程：[dev.5驗證紀錄](verification-dev5-portable.md)。

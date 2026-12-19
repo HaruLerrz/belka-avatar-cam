@@ -1,5 +1,7 @@
 # Windows 虛擬鏡頭實測與重複啟動修正
 
+> 本文記錄系統鏡頭更新前的狀態。兩路輸出都使用修正版後的結果與下載連結見 [Windows 11 開發預覽版](verification-windows-preview-20261219.md)。
+
 [12 月 19 日工單](https://github.com/HaruLerrz/belka-avatar-cam/pull/9#issuecomment-7858349270) · [數值、檔案身分與下載頁核對](evidence/windows-real-20261219.json) · [上一輪復原與模擬](verification-windows-recovery-20261219.md) · [前版實測](verification-windows-uat-20261219.md)
 
 ## 1. 結果與留置版本

@@ -81,7 +81,7 @@ function writeBundle(stage, manifest) {
   writeNew(path.join(stage, PS_NAME), Buffer.from('\uFEFF' + template));
   const cmd = ['@echo off', 'chcp 65001 >nul', '"%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoLogo -NoProfile -STA -ExecutionPolicy Bypass -File "%~dp0' + PS_NAME + '"', 'if errorlevel 1 (', '  echo 更新未完成，請依上方提示處理後重試。', '  pause', ')', ''].join('\r\n');
   writeNew(path.join(stage, CMD_NAME), Buffer.from(cmd));
-  writeNew(path.join(stage, '使用說明.txt'), Buffer.from('Belka Avatar Cam Windows dev.3 介面小更新\r\n\r\n1. 解壓縮整個更新包。\r\n2. 關閉原本的 Belka Avatar Cam。\r\n3. 雙擊「更新程式.cmd」，選擇原本的 Belka Avatar Cam.exe 或其資料夾。\r\n4. 更新完成後自行開啟原本的程式。\r\n\r\n只適用已核對的 Windows dev.3；Mac 版仍待完成。\r\n版本維持 0.1.0-dev.3，介面識別為 ' + REVISION + '。\r\n保留模型、鏡頭元件及個人素材，不重新下載大型備料元件。\r\n更新器不會自動關閉或啟動程式、不要求管理員權限、不連網。\r\n舊 app 保存在 resources 內唯一的 app.belka-ui-backup-* 資料夾。\r\n失敗時保留現場並嘗試回復；請勿自行合併不同更新包。\r\n'));
+  writeNew(path.join(stage, '使用說明.txt'), Buffer.from('Belka Avatar Cam Windows dev.3 介面小更新\r\n\r\n1. 解壓縮整個更新包。\r\n2. 關閉原本的 Belka Avatar Cam。\r\n3. 雙擊「更新程式.cmd」，選擇原本的 Belka Avatar Cam.exe 或其資料夾。\r\n4. 更新完成後自行開啟原本的程式。\r\n\r\n只適用已核對的 Windows dev.3。此更新只適用於 Windows。\r\n版本維持 0.1.0-dev.3，介面識別為 ' + REVISION + '。\r\n保留模型、鏡頭元件及個人素材，不重新下載大型備料元件。\r\n更新器不會自動關閉或啟動程式、不要求管理員權限、不連網。\r\n舊 app 保存在 resources 內唯一的 app.belka-ui-backup-* 資料夾。\r\n失敗時保留現場並嘗試回復；請勿自行合併不同更新包。\r\n'));
   return manifestHash;
 }
 function makeManifest(baseline, updated, selfTestFixture = false) {

@@ -100,7 +100,7 @@ final class ProducerRun {
     }
     func fail(_ code: String, _ detail: String) -> Never {
         requestStop(code, error: detail)
-        emit("error", ["code": code, "message": "Belka 鏡頭元件尚未就緒或影格傳送失敗，請停止後重試並查看診斷。", "detail": detail])
+        emit("error", ["code": code, "message": "Belka 鏡頭無法送出畫面。請停止後重試，並查看診斷資訊。", "detail": detail])
         finish(2)
     }
     func start() {

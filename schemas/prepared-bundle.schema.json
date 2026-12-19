@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:belka-avatar-cam:prepared-bundle:1.0.0",
   "title": "Belka generated image bundle receipt",
-  "description": "實際圖片檔案的關聯回執；通過格式與尺寸檢查仍須預覽覆核人物相似度及像素對齊。",
+  "description": "實際圖片檔案的關聯回執；請在預覽中確認人物相似度及像素對齊。",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "source", "assets"],

@@ -43,14 +43,14 @@ DESKTOP_RUNTIME = frozenset({
     'speaking-motion/speaking_worker.py', 'speaking-motion/speaking_math.py',
 })
 PORTABLE_MARKER = b'{"schemaVersion":1,"kind":"belka-portable","dataDirectory":"data"}\n'
-NATIVE_INSTALL_TEXT = ('Belka Avatar Cam Mac 原生鏡頭候選\n\n'
-    '此候選須完成對應版本的簽章、公證與實機驗收。先完整解壓縮。\n'
+NATIVE_INSTALL_TEXT = ('Belka Avatar Cam｜Mac 原生鏡頭\n\n'
+    '請使用已簽章及公證的套件，並先完整解壓縮。\n'
     '1. 使用 Finder 將隨包的 BelkaAvatarCam 目的資料夾放進「應用程式」。\n'
     '2. 再把「Belka Avatar Cam.app」本身拖進「應用程式/BelkaAvatarCam」，開啟裡面的 App。\n'
     '照片、人物、設定與按需製作元件保存在該資料夾的 data；請保留同層資料標記。\n'
     '第一次依程式提示，由本人允許 Belka 鏡頭延伸功能；此原生鏡頭不需 OBS。\n'
     '人物仍依兩階段圖片 AI 準備，首次本機 CPU 製作另有元件下載與容量說明。\n'
-    '鏡頭啟用、本機送幀與 會議軟體 接收各自驗證；未有對應證據不代表可用性已通過。\n').encode('utf-8')
+    '開始輸出後，請在會議軟體選擇 Belka Avatar Cam，確認個人預覽。\n').encode('utf-8')
 
 
 def run(command, **options):

@@ -31,8 +31,8 @@ export async function detectWindowsGpuInventory(input:{platform?:NodeJS.Platform
 }
 function inventoryFallback(inventory:GpuInventory):{deviceName:string|null;reason:string}{
  const names=[...new Set(inventory.adapters.map(item=>item.name))],deviceName=names.length?names.join(' / ').slice(0,600):null,vendors=new Set(inventory.adapters.map(item=>item.vendor));
- const summary=deviceName?'偵測到 '+deviceName+'。':'顯示卡清單尚無法完整辨識。';
- const reason=vendors.has('nvidia')?'NVIDIA 驅動工具未能通過安全與相容性檢查，尚不能啟用 CUDA。':vendors.has('amd')&&vendors.has('intel')?'目前版本尚未提供 AMD 或 Intel GPU 加速。':vendors.has('amd')?'目前版本尚未提供 AMD GPU 加速。':vendors.has('intel')?'目前版本尚未提供 Intel GPU 加速。':'顯示卡廠牌或驅動目前無法確認，這一版尚不能驗證其 GPU 加速。';
+ const summary=deviceName?'偵測到 '+deviceName+'。':'無法讀取完整的顯示卡清單。';
+ const reason=vendors.has('nvidia')?'NVIDIA 驅動工具未通過安全與相容性檢查，無法啟用 CUDA。':vendors.has('amd')&&vendors.has('intel')?'這一版不支援 AMD 或 Intel GPU 加速。':vendors.has('amd')?'這一版不支援 AMD GPU 加速。':vendors.has('intel')?'這一版不支援 Intel GPU 加速。':'無法辨識顯示卡或驅動程式。請更新驅動程式，或選擇 CPU。';
  return{deviceName,reason:summary+reason+' 不會下載不適用的 CUDA 元件；可明確使用 CPU，製作可能需要數十分鐘。'};
 }
 /** Only these two OS/Admin protected NVIDIA locations are considered. PATH and environment overrides are ignored. */
@@ -87,6 +87,6 @@ export async function probeCudaRuntime(pythonPath:string,input:{expectedCudaBuil
  }catch(error){
   const cause=String(error instanceof Error?error.stack??error.message:error).replace(/[\u0000-\u001f]/g,' ').slice(0,12000),cancelled=input.signal?.aborted===true;
   if(input.diagnosticsRoot&&path.isAbsolute(input.diagnosticsRoot))try{await safeProbePath(input.diagnosticsRoot);await mkdir(input.diagnosticsRoot,{recursive:true});await safeProbePath(input.diagnosticsRoot);await writeFile(path.join(input.diagnosticsRoot,'component-installation-cuda-probe-'+Date.now()+'-'+randomUUID()+'.json'),JSON.stringify({schemaVersion:1,at:new Date().toISOString(),mode:'cuda',stage:'cuda-probe',status:cancelled?'cancelled':'failed',code:cancelled?'cancelled':'cuda-unavailable',cause})+'\n',{flag:'wx'});}catch{/* Diagnostic failure never exposes raw paths in the product error. */}
-  throw new AccelerationError(cancelled?'cancelled':'cuda-unavailable',cancelled?'GPU 檢查已取消，沒有改用 CPU 或開始製作動態。':'GPU 元件尚未通過 CUDA 運算檢查，沒有切回 CPU。請確認資料夾可寫入、NVIDIA 驅動與 GPU 元件，或明確選擇較慢的 CPU。',{cause,stage:'cuda-probe'});
+  throw new AccelerationError(cancelled?'cancelled':'cuda-unavailable',cancelled?'GPU 檢查已取消，沒有改用 CPU 或開始製作動態。':'CUDA 運算檢查失敗，沒有切回 CPU。請檢查資料夾權限、NVIDIA 驅動與 GPU 元件，或手動切換至 CPU。',{cause,stage:'cuda-probe'});
  }
 }

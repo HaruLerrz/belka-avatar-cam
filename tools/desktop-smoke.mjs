@@ -96,7 +96,7 @@ try {
       const accepted = await run('same-source transport fixture only; no generated eyelid claim', closed, [{ name: 'closed-eyes.png', bytes: doc.composition.original }]);
       return { source, failures, alignmentPending, accepted };
     });
-    assert.ok(imported.failures.every(test => test.accepted === false)); assert.match(imported.failures.find(test => test.description === 'opaque person cutout').message, /透明背景|可見人物/); assert.match(imported.failures.find(test => test.description === 'person/background actual decoded dimensions mismatch').message, /相同的實際畫布尺寸/); assert.ok(imported.alignmentPending.warnings.some(warning => warning.includes('自動對齊，尚待對齊與預覽'))); assert.ok(imported.accepted.closedEyesBytes > 0);
+    assert.ok(imported.failures.every(test => test.accepted === false)); assert.match(imported.failures.find(test => test.description === 'opaque person cutout').message, /透明背景|可見人物/); assert.match(imported.failures.find(test => test.description === 'person/background actual decoded dimensions mismatch').message, /相同的實際畫布尺寸/); assert.ok(imported.alignmentPending.warnings.some(warning => warning.includes('自動對齊閉眼圖。請在預覽中測試眨眼'))); assert.ok(imported.accepted.closedEyesBytes > 0);
     return imported;
   });
   if (!process.argv.includes('--ui-only')) {

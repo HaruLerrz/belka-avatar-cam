@@ -4,7 +4,7 @@
 
 ## 1. 這份候選版的範圍
 
-使用同一套單照片、AI 三步整理、安靜待機、手動動作與說話介面。Mac 以 CPU 製作人物動態；Apple GPU／MPS、Mac 啟動與真實鏡頭接收尚未驗證。這份資料不能當成已完成 Mac／會議軟體驗收。
+從一張照片開始，分兩階段準備完整場景、透明人物與空房間三張圖。Mac 使用 CPU 製作動態，嘴型由你手動切換。這個實驗版缺少 Mac 實機上的啟動、運算與鏡頭接收紀錄。
 
 Mac 鏡頭使用官方 OBS Camera Extension，以及已預先編譯的 pyvirtualcam 0.15.0。首次需要安裝並開啟一次 OBS，日常完成設定後不需要 OBS 場景操作。Windows 安裝版仍使用自己的原生鏡頭元件，不需要 OBS。
 
@@ -15,9 +15,9 @@ Mac 鏡頭使用官方 OBS Camera Extension，以及已預先編譯的 pyvirtual
 - 照片、設定、模型和快取都在外層同層的 `data`，不會寫進 `.app`。程式會顯示實際位置。關閉程式後可整個搬移或移除，既有 OBS 元件仍由 OBS／macOS 管理。
 - 缺少合法目的資料夾標記、網路／唯讀磁碟時，程式會停止並說明安裝步驟，不會默默在 App Support 安裝大型元件。安裝完成後，關閉 App 即可把整個 `BelkaAvatarCam` 目的資料夾搬到本人選擇的位置。
 
-這個一次性 App 拖放步驟參考 [Apple 的 App Translocation 示範](https://developer.apple.com/forums/thread/724969)，移動的是 App 本身；不能宣稱只搬父資料夾就會解除系統隔離。相關行為因 macOS 版本可能不同，仍待真機確認；程式不猜測原始隔離前路徑。
+第一次請移動 App 本身，保留同層的資料標記。程式不會猜測移動前的路徑。詳見 [Apple 的 App Translocation 示範](https://developer.apple.com/forums/thread/724969)。
 
-候選 App 尚未由專案簽章或公證。原始 Electron arm64 主程式保留 linker ad-hoc 簽章，Intel 主程式原本未簽章；這不等於 Gatekeeper 核准。若系統拒絕開啟，請先保留錯誤交給協助測試者，參考 [Apple 開啟 App 說明](https://support.apple.com/en-us/102445)。程式不自動移除 quarantine、不更改系統安全設定，也不要求使用者執行終端機指令。
+Belka App 未經開發者簽章或公證。原始 Electron arm64 主程式保留 linker ad-hoc 簽章，Intel 主程式未簽章。若系統拒絕開啟，請保留錯誤訊息並參考 [Apple 開啟 App 說明](https://support.apple.com/zh-tw/102445)。請保留系統安全設定。
 
 ## 3. 第一次允許官方鏡頭元件
 
@@ -29,7 +29,7 @@ Mac 鏡頭使用官方 OBS Camera Extension，以及已預先編譯的 pyvirtual
 4. 依官方 pyvirtualcam 指引，在 OBS 按一次 **Start Virtual Camera**，再按 **Stop Virtual Camera**，然後關閉 OBS。不需要新增 scene、來源或匯入照片。
 5. 回 Belka 按「重新檢查」。若 macOS 要求重開 OBS／重新啟動電腦，先完成該步。
 
-系統登記通過只表示可以嘗試輸出；「本機送幀」也不等於會議軟體已收到。首次安裝保留必要 OS 授權，沒有假裝自動允許的按鈕。[OBS 官方啟用說明](https://obsproject.com/kb/virtual-camera-troubleshooting)、[pyvirtualcam 官方一次性步驟](https://github.com/letmaik/pyvirtualcam/blob/v0.15.0/README.md#macos-obs)
+完成系統授權後按「開始輸出」。看到「本機送幀」時，請到會議軟體選取 OBS Virtual Camera，確認個人預覽收到畫面。[OBS 官方啟用說明](https://obsproject.com/kb/virtual-camera-troubleshooting)、[pyvirtualcam 官方一次性步驟](https://github.com/letmaik/pyvirtualcam/blob/v0.15.0/README.md#macos-obs)
 
 ## 4. 照片與首次下載
 
@@ -38,9 +38,9 @@ Mac 鏡頭使用官方 OBS Camera Extension，以及已預先編譯的 pyvirtual
 | 完整首次下載 | Apple Silicon | Intel |
 | --- | ---: | ---: |
 | Python、CPU 模型依賴與鏡頭函式庫 | 733,491,526 bytes | 833,201,926 bytes |
-| 官方 OBS 33.0.3（尚未安裝時另需） | 209,590,030 bytes | 221,815,078 bytes |
+| 官方 OBS 33.0.3（初次安裝另計） | 209,590,030 bytes | 221,815,078 bytes |
 
-以上不包含主程式 ZIP，也未以開發機快取扣減。模型元件的展開量目前採 **3 GiB 保守上限**，首次安裝尖峰約 4.03／4.13 GB，包含下載、展開與暫存預留；這些是上限估算，尚非 Mac 實測用量。下載與推論都能取消；完成後沿用本機結果，不會每次再下載或重算。使用已訓練模型推論，不以照片訓練模型。
+上表另計主程式 ZIP。模型展開空間估計上限為 3 GiB。首次安裝請預留約 4.03／4.13 GB，包含下載、展開與暫存。下載與推論都能取消，完成後可重複使用。程式使用現成模型，不會用照片訓練模型。
 
 ## 5. 日常使用
 
@@ -48,6 +48,6 @@ Mac 鏡頭使用官方 OBS Camera Extension，以及已預先編譯的 pyvirtual
 
 Mac 的第三方虛擬鏡頭可能被學校／組織管理員關閉。若系統已啟用但會議軟體清單沒有，需確認組織／網站允許虛擬鏡頭，不能由 Belka 假裝解除政策。
 
-## 6. 尚待實機確認
+## 6. Mac 實機檢查項目
 
 Mac Finder／Gatekeeper 開啟、資料位置檢查、兩架構實際 CPU 生成、Camera Extension sink 輸出、會議軟體個人預覽，以及背景／最小化／快捷鍵都待真機。Windows 上的結構檢查、模擬程序與隱藏 UI 測試會分開記錄，不能取代上述結果。

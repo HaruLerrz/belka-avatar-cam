@@ -43,7 +43,7 @@ Belka Avatar Cam.app/Contents/
 
 Node-API `.node` 必須由 **外層 Electron main** 載入；在 Python／CLI process 請求啟用不會成為這個 app 的合法 host。主程序可用 `createRequire(import.meta.url)` 載入受信任、固定的 resources 路徑，型別見 `native/macos/host-bridge/index.d.ts`。不要向 renderer 提供原生路徑、任意操作或 bundle ID。
 
-`status()` 只檢查 bundle，回報 `component-present | component-missing | unsupported-host`、`extensionEmbedded`、`hostInApplications`、`activationState:'unknown'`。它不啟用 extension，也不能證明 installed／approved。`request('activate'|'deactivate', callback)` 只應由明確的使用者操作觸發。callback 是單一 object，帶 `requestId`、`operation`、`state`、`terminal`；可能依序收到 `waiting-user-approval`，再收到 `completed | reboot-required | error`。同步 Error.code 為 `invalid-operation | unsupported-host | component-missing | request-pending | bridge-failed`；系統失敗 event 的 error.code 為 `activation-failed`，保留 domain 與 nativeCode。
+`status()` 只檢查 bundle，回報 `component-present | component-missing | unsupported-host`、`extensionEmbedded`、`hostInApplications`、`activationState:'unknown'`。查詢不啟用 extension，系統安裝與授權狀態另查。`request('activate'|'deactivate', callback)` 只應由明確的使用者操作觸發。callback 是單一 object，帶 `requestId`、`operation`、`state`、`terminal`；可能依序收到 `waiting-user-approval`，再收到 `completed | reboot-required | error`。同步 Error.code 為 `invalid-operation | unsupported-host | component-missing | request-pending | bridge-failed`；系統失敗 event 的 error.code 為 `activation-failed`，保留 domain 與 nativeCode。
 
 外層 app 的 entitlement 包含 `com.apple.developer.system-extension.install` 與共同 `com.apple.security.application-groups`。extension 必須 sandboxed，group 為 `TEAMID.tw.belka.avatar-cam`；`CMIOExtensionMachServiceName` 為該 group 前綴下的 `TEAMID.tw.belka.avatar-cam.camera-extension`。純軟體影格不加入實體攝影機 entitlement，也不加入 disable-library-validation、get-task-allow 或關閉安全政策的設定。Host 的 App Sandbox 不在此工具中啟用，以免改變現有 Electron 行為。[App Groups](https://developer.apple.com/documentation/xcode/configuring-app-groups)、[System Extension entitlement](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.system-extension.install)
 
@@ -51,7 +51,7 @@ Node-API `.node` 必須由 **外層 Electron main** 載入；在 Python／CLI pr
 
 # 4. 開發者建置與簽名
 
-這是命令列可建置的來源佈局，使用已安裝 Xcode 的 `xcrun swiftc`／`clang++`，不需要額外專案產生器。**目前未在 Mac 編譯，以下命令尚待實際驗證。**
+這是命令列可建置的來源佈局，使用已安裝 Xcode 的 `xcrun swiftc`／`clang++`，不需要額外專案產生器。**下列編譯命令需在 Mac 上執行，本次環境缺少 Mac。**
 
 可在 Windows 執行的來源檢查：
 
@@ -72,7 +72,7 @@ node tools/build-native-macos.mjs --compile --arch all \
 
 `YOURTEAMID` 必須換成既有的 10 碼 Apple Team ID。工具不下載 headers、不建立憑證、不建立 provisioning profile、不啟動雲端工作。headers 的來源／校驗須由建置者驗證；收據記錄其 `node_api.h` SHA，只有穩定 Node-API v8 會被使用。輸出各在 `arm64/`、`x64/` 下，檔名如第 3 節；`generated/` 存展開的身份、plist 與 object。只在目前 Mac 架構執行 Foundation-only Swift fixtures，另一架構會標示未執行。
 
-編譯輸出拒絕覆蓋舊目錄。後續簽名必須通過同目錄的 compile receipt、來源 SHA、Team／build version 與所有 binary SHA 核對。把新 envelope package 放在 repo 的 `build/` 下，整合者先複製上述 native 檔案；若尚未複製，可另外加 `--embed`。同一次只處理一個對應架構的 staged app：
+編譯輸出拒絕覆蓋舊目錄。後續簽名必須通過同目錄的 compile receipt、來源 SHA、Team／build version 與所有 binary SHA 核對。把新 envelope package 放在 repo 的 `build/` 下，整合者先複製上述 native 檔案；若需同時複製，可另外加 `--embed`。同一次只處理一個對應架構的 staged app：
 
 ```sh
 node tools/build-native-macos.mjs --arch arm64 \
@@ -127,10 +127,10 @@ python3 -B tools/stage-native-macos.py --arch arm64 \
 
 也可以分開操作：完成簽名公證後，使用 `--release-app '<repo>/build/.../Belka Avatar Cam.app' --native-build '<repo>/build/native-macos-v1' --arch arm64 --release`。ZIP 產生前會再次檢查 code signatures、原生 signing IDs／Team、sandbox／app-group／安裝 entitlement、stapled ticket、Gatekeeper、runtime／模型／來源快照；ZIP 後再查 CRC、原生位元組及 symlink。新檔位於 `release/`，帶版本、native、UTC、架構及獨立 SHA／receipt；不覆蓋原型套件。
 
-這個入口也未在 Mac 執行。即使日後簽名公證全部通過，交付收據仍會把原生 consumer／系統啟用／會議軟體記為未驗證，直到有對應實機證據。
+這個入口沒有 Mac 執行紀錄。收據分別記錄簽章、公證、系統啟用、原生 consumer 與會議軟體接收。
 
 ## 2026-12-14：main 整合候選的接線界線
 
 此整合分支已接上 App 封裝內明列的 `belkaMacCameraBackend`：`native-cmio` 或 `obs-cmioextension`。封裝設定損壞、缺少或未知時回報錯誤；選原生後缺少元件不暗轉 OBS。一般使用者不需編輯 JSON。既有公開 Mac 候選仍使用官方 OBS 元件。
 
-原生 staging 已接齊目前 GUI、worker、WASM、build-info 與固定 first-use 資產，並保留 manifest、來源、簽章、公證及收據門檻。Windows 上的 fixture 只驗證接線與拒絕行為；目前沒有 Mac／Xcode／Apple 簽章資源，原生編譯、extension 啟用、Gatekeeper、arm64／Intel 真機與會議軟體仍未完成。自有鏡頭免 OBS 尚不能當作已交付產品。
+原生 staging 已接齊目前 GUI、worker、WASM、build-info 與固定 first-use 資產，並保留 manifest、來源、簽章、公證及收據門檻。Windows 的 fixture 覆蓋接線與錯誤處理。自有鏡頭需 Mac、Xcode 和 Apple 簽章資源，還需測試延伸功能啟用、Gatekeeper 與兩種架構的實際接收。公開實驗版繼續使用 OBS。

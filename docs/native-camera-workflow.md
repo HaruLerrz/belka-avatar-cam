@@ -1,10 +1,10 @@
 # 平台鏡頭流程與原生元件決策
 
-## 1. 2026-12-04 使用者決策
+## 1. 各平台的鏡頭
 
-Windows 11 x64 取消 OBS 依賴，使用 Belka 自有原生攝影機元件。Mac dev.6 候選改用免費官方 OBS Camera Extension＋pyvirtualcam0.15.0，首次由介面引導一次啟用，日常 OBS 可關閉；不需使用者學習 OBS 場景設定。自有 Mac extension 來源保留為歷史 source-only 路線，沒有當成可用產品。
+Windows 11 x64 取消 OBS 依賴，使用 Belka 自有原生攝影機元件。Mac dev.6 候選改用免費官方 OBS Camera Extension＋pyvirtualcam0.15.0，首次由介面引導一次啟用，日常 OBS 可關閉；不需使用者學習 OBS 場景設定。自有 Mac 延伸功能目前只提供原始碼。
 
-`0.1.0-dev.1` 舊 ZIP、其 RAW 測試及安裝指引保留作歷史原型證據。它們不代表新的原生元件已安裝或通過驗收。`0.1.0-dev.2` 是原生路徑施工版本；原生元件建置、安裝、OS 接收及會議軟體顯示分開記錄。
+`0.1.0-dev.1` 使用舊版原型。自 `0.1.0-dev.2` 起，分開記錄原生元件建置、安裝、OS 接收與會議軟體顯示。
 
 ## 2. 使用者流程
 
@@ -20,7 +20,7 @@ Windows 11 x64 取消 OBS 依賴，使用 Belka 自有原生攝影機元件。Ma
 
 | 平台 | 元件 | 首次必要操作 | 目前邊界 |
 | --- | --- | --- | --- |
-| Windows 11 x64 | 自有 MF software-camera source DLL＋BVC1 broker | 將自有元件安裝到受保護 Program Files，註冊自有 CLSID；需要 Windows 管理員授權 | Windows 10 的 DirectShow fallback 尚未實作，不能宣稱 Windows 10 可用 |
+| Windows 11 x64 | 自有 MF software-camera source DLL＋BVC1 broker | 將自有元件安裝到受保護 Program Files，註冊自有 CLSID；需要 Windows 管理員授權 | 限 Windows 11 x64 |
 | macOS 13+ arm64／x64 候選 | 官方 OBS Camera Extension＋隔離 Python／pyvirtualcam CMIO adapter | Finder 放置 App、一次官方 OBS Start／Stop 及本人允許延伸功能 | 套件結構可離線驗證；Finder／Gatekeeper、CPU 推論、鏡頭與會議軟體尚需 Mac 真機 |
 
 Windows 元件不放入 System32、不註冊 GitHub／暫存／使用者可寫目錄內的 DLL、不修改其他攝影機。正式 source 僅接受受保護 broker 並驗證攝影機擁有者；測試 DLL 使用不同身分與明確的建置巨集，不隨使用者套件散布。

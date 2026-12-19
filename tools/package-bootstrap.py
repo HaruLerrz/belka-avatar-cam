@@ -351,21 +351,21 @@ def build_plan(timestamp,**source_options):
             if file.is_file() and file.name.lower().startswith(('license', 'licence', 'copying', 'notice')):
                 add(resources + 'licenses/npm/' + file.relative_to(modules).as_posix(), file=file)
     sizes = bootstrap['sizes']
-    readme = ('Belka Avatar Cam Windows dev.6 安裝版\n\n'
+    readme = ('Belka Avatar Cam｜Windows 11 使用指南\n\n'
         '1. 雙擊安裝檔，選擇目的資料夾並按「安裝」，完成後開啟 Belka Avatar Cam。\n'
         '2. 程式會檢查顯示卡，建議相容 NVIDIA 使用 GPU；也可選較慢的 CPU。確認該方式的下載與磁碟需求，再按安裝運算元件。\n'
-        '3. 按介面指引準備照片；需要 AI 時，複製指令、儲存附件，再匯入 AI 結果。\n'
-        '4. 首次安裝 Belka 鏡頭元件後，開始輸出，在會議軟體中選擇名稱以 Belka Avatar Cam 開頭的鏡頭。\n\n'
+        '3. 選擇照片。依畫面指示把指令和附件交給圖片 AI，先匯入並確認完整場景，再匯入透明人物和空房間兩張 PNG。調整取景後製作動態。\n'
+        '4. 首次設定或更新鏡頭需管理員同意。請在鏡頭管理視窗選「安裝／修復」，完成後按「關閉」。開始輸出後，在會議軟體中選取名稱以 Belka Avatar Cam 開頭的鏡頭，確認預覽。\n\n'
         f'CPU 全新安裝另下載：{sizes["totalDownloadBytes"]:,} bytes（{sizes["totalDownloadBytes"]/1_000_000:.1f} MB）。\n'
         f'NVIDIA GPU 全新安裝另下載：{cuda_bootstrap["sizes"]["totalDownloadBytes"]:,} bytes；安裝後 {cuda_bootstrap["sizes"]["expandedBytes"]:,} bytes，安裝時預留 {cuda_bootstrap["sizes"]["peakDiskBytes"]:,} bytes。\n'
         f'CPU 元件展開資料：{sizes["expandedBytes"]:,} bytes；首次準備所需尖峰磁碟空間：{sizes["peakDiskBytes"]:,} bytes。\n'
-        '以上依固定 manifest 實算，沒有用開發機快取扣減。主程式小於 200 MB，不代表完整首次下載總量變小。\n'
-        '照片處理使用已訓練模型進行推論，不是在你的電腦上訓練模型。CPU 準備可能需要數十分鐘，依電腦與照片而異；介面顯示進度並可取消。\n'
+        '以上容量按全新安裝估算，另加主程式下載量。已下載的合格元件可以重用。\n'
+        '照片在這台電腦上處理。CPU 準備可能需要數十分鐘，依電腦與照片而異；介面顯示進度並可取消。\n'
         '下載與備料完成後，一般播放不載入 Python/PyTorch，可沿用已準備的人物素材。\n'
         '日常操作不必另外安裝 OBS、Python 或 Node.js；不啟動實體鏡頭或麥克風。\n'
-        '模型、照片與設定放在程式旁 data/，關閉程式後可整包搬移或刪除，沒有主程式反安裝器。\n'
+        '模型、照片與設定放在主程式旁的 data 資料夾。請先備份，再關閉程式並搬移整個資料夾。刪除資料夾也會刪除裡面的人物。\n'
         '系統鏡頭元件需另外管理；在程式內按「管理／移除系統鏡頭」，或從 Windows 已安裝的應用程式移除 Belka 虛擬鏡頭元件。\n'
-        '這是 Windows 11 x64 候選版，尚未由專案數位簽章；實際 Windows/會議軟體 驗收狀態見交付收據。Mac 可安裝版仍待完成。\n')
+        '這份 Windows 11 x64 預覽版未簽章。請從專案下載頁取得安裝程式，並比對 SHA-256。\n')
     add(base + 'START-HERE.txt', data=readme.encode('utf-8'))
     inputs = {'schemaVersion': 1, 'kind': 'windows-bootstrap-app', 'version': VERSION, 'target': TARGET,
         'electron': MANIFEST['targets'][TARGET]['electron'], 'native': native, 'models': MODELS,

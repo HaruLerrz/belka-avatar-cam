@@ -9,7 +9,7 @@ test('stage one alone constructs the complete camera scene and requires approval
  for(const t of ['第1階段','只交回一張完整不透明 PNG','先確認完整畫面','這張已確認圖','本次不要直接交分層'])assert(single.includes(t),t);assert(!single.includes('若採進階分層'));assert(!single.includes('以下 JSON'));assert(!single.includes(source.source_sha256));
 });
 test('camera construction uses ordinary shared lighting without preserving portrait lighting or adding noise',()=>{
- const p=cameraSceneInstructions();for(const t of ['固定機位取到的一幀','窗戶、燈具或螢幕選擇可用光','再共同重建人物與房間','身份保留不等於保留原照片的打光','不用棚拍補光','不一律壓暗','不能用加噪點'])assert(p.includes(t),t);
+ const p=cameraSceneInstructions();for(const t of ['固定機位取到的一幀','窗戶、燈具或螢幕選擇可用光','再共同重建人物與房間','保留人物特徵，依新場景調整打光','不用棚拍補光','不一律壓暗','不能用加噪點'])assert(p.includes(t),t);
 });
 test('both stages are generic across identities but only stage one may redesign camera and room',()=>{
  const b={...source,source_id:'unrelated-b',source_sha256:'b'.repeat(64)};for(const goal of ['photo-repair','body-layer']as const)assert.equal(assetInstructions(source,goal),assetInstructions(b,goal));
@@ -21,7 +21,7 @@ test('neutral identity no-JSON and no-manual-edit protections survive separate c
  const splitCorrection=assetCorrectionInstructions(source,'背景仍有人','body-layer');assert(splitCorrection.includes('不重生第1階段'));assert(!splitCorrection.includes(cameraSceneInstructions()));
 });
 test('projection and genuine overscan precede crop; stage two keeps exactly that full approved canvas',()=>{
- const p=cameraSceneInstructions();assert(p.indexOf('近距離廣角投影')<p.indexOf('【用場景可用光共同重建】'));for(const t of ['近距離廣角透視','不要把相機移遠再用長焦','不能靠事後2D裁切','像素更多不等於視野更大','上下左右可移動取景空間','不在人物或椅桌邊緣緊裁','不要預先裁成1280×720'])assert(p.includes(t),t);
+ const p=cameraSceneInstructions();assert(p.indexOf('近距離廣角投影')<p.indexOf('【用場景可用光共同重建】'));for(const t of ['近距離廣角透視','不要把相機移遠再用長焦','不能靠事後2D裁切','擴展鏡頭視野，避免只增加像素','上下左右可移動取景空間','不在人物或椅桌邊緣緊裁','不要預先裁成1280×720'])assert(p.includes(t),t);
  for(const goal of ['photo-repair','body-layer']as const)assert(assetInstructions(source,goal).includes('在程式中拖曳與縮放選取鏡頭取景'));assert(assetInstructions(source,'body-layer').includes('完整保留原圖的寬高'));
 });
 test('stage-one scene uses internal webcam POV and cannot show its own carrier laptop',()=>{

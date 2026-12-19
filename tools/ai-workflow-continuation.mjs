@@ -44,7 +44,7 @@ try {
   });
   await check('C actual open-eye negative keeps original preview usable and requests correction', async () => {
     await drop([{ name: 'result.json', bytes: strToU8(JSON.stringify(preparedManifestTemplate(source))) }, { name: 'closed-eyes.png', bytes: canonical }]);
-    await poll(() => document.getElementById('asset-status').textContent.includes('雙眼尚未自然閉合') && document.getElementById('quality-note').textContent.includes('近似素材') && !document.getElementById('output').disabled);
+    await poll(() => document.getElementById('asset-status').textContent.includes('雙眼沒有自然閉合') && document.getElementById('quality-note').textContent.includes('近似素材') && !document.getElementById('output').disabled);
     const doc = await docInfo(), state = await ui(); assert.equal(doc.assets.includes('closed-eyes.png'), false); assert.equal(doc.source.source_sha256, source.source_sha256); assert.match(state.copy, /修正/); assert.equal(hash(await readFile(assetFile('source-background.png'))), hash(background));
     await shot('01-open-eye-negative'); return { ui: state, source: doc.source };
   });

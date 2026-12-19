@@ -36,7 +36,7 @@ try {
  const refusalEvents = [];
  const uninstalled = new VirtualcamSupervisor({ executablePath, backend: 'native-mf', onStatus: value => refusalEvents.push(value) });
  try {
-  await assert.rejects(uninstalled.start({width:640,height:360,fps:13,bufferMs:0}), /尚未完成安裝/);
+  await assert.rejects(uninstalled.start({width:640,height:360,fps:13,bufferMs:0}), /請在下方安裝 Belka 鏡頭元件/);
   assert.equal(uninstalled.status.details.code,'registration_required');
   assert.ok(!refusalEvents.some(value => value.state==='sending'));
   result.registrationRefusal={evidence:'unprotected-development-path-refused-before-MFCreate',statuses:refusalEvents};

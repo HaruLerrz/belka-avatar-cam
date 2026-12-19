@@ -291,7 +291,7 @@ def package(target: str, stamp: str, timestamp, source: bytes, revision: str, st
                     add(resources + 'licenses/npm/' + dependency.relative_to(modules).as_posix() + '/' + path.name, path.read_bytes())
         for filename in ('platform-setup.md', 'dependencies.md'):
             add(base + filename, (ROOT / 'docs' / filename).read_bytes())
-        add(base + 'START-HERE.txt', ('Belka Avatar Cam 開發測試版\n\n解壓縮整個資料夾後，開啟 Belka Avatar Cam' + ('.app' if mac else '.exe') + '。\n照片、素材及設定保留在本機；使用者不必安裝 Node.js 或 Python。\n第一次使用虛擬鏡頭，請依 platform-setup.md 完成 OBS 官方元件設定。\n' + ('Mac 套件未簽章／公證且未在 Mac 真機驗證；系統是否允許啟動須由本人依系統提示判斷。\n' if mac else '') + '跨平台功能與 會議軟體 接收以實測紀錄為準。\n').encode('utf-8'))
+        add(base + 'START-HERE.txt', ('Belka Avatar Cam 開發測試版\n\n解壓縮整個資料夾後，開啟 Belka Avatar Cam' + ('.app' if mac else '.exe') + '。\n照片、素材及設定保留在本機；使用者不必安裝 Node.js 或 Python。\n第一次使用虛擬鏡頭，請依 platform-setup.md 完成 OBS 官方元件設定。\n' + ('Mac 實驗版未簽章、未公證，也缺少 Mac 實機測試。請依系統提示判斷。\n' if mac else '') + '跨平台功能與 會議軟體 接收以實測紀錄為準。\n').encode('utf-8'))
         add(resources + 'PACKAGE-INPUTS.json', json.dumps({'target': target, 'versions': {key: value for key, value in MANIFEST.items() if key.endswith('_version')}, 'inputs': [spec['electron'], spec['python'], *spec['wheels'], *MANIFEST['sources']], 'models': MODELS}, indent=2).encode())
 
     with zipfile.ZipFile(pending) as archive:
