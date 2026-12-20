@@ -251,3 +251,46 @@ test('a failed write leaves the previous view available when the controller reco
  assert.deepEqual((await reconnect).slots[0],value);
  assert.equal(await readFile(file,'utf8'),'{"changed":true}');
 });
+
+for(const key of ['shot1','reset'] as const){
+ test(key+' revokes the current grab without publishing late moves or releases',async t=>{
+  const f=await fixture(t), service=f.open(), doc=person(), g=service.snapshot(doc)!.generation;
+  await service.details(g);
+  const shot={cx:.65,cy:.5,zoom:2.5}, held={cx:.4,cy:.5,zoom:2}, late={...held,cx:.375};
+  await service.edit(g,{action:'save',slot:0,name:'近景',view:shot});
+  const pointer=(id:number,phase:string,view=held)=>service.command(g,{action:'set',view,grab:{id,phase}});
+  pointer(1,'start');
+  const target=await service.shortcut(key,()=>true);
+  assert.deepEqual(target?.to,key==='reset'?base:shot);
+  const count=f.moves.length;
+  assert.equal(pointer(1,'move',late),target);
+  assert.equal(pointer(1,'end',late),target);
+  assert.equal(service.snapshot(doc),target);
+  assert.equal(f.moves.length,count);
+  const next=pointer(2,'start');
+  assert.equal(pointer(1,'end',late),next);
+  const released=pointer(2,'end',late);
+  assert.deepEqual(released.to,late);
+  assert.equal(pointer(2,'move'),released);
+  assert.equal(pointer(2,'end'),released);
+  assert.equal(f.moves.length,count+2);
+ });
+}
+
+test('invalid grabs, disabled shortcuts and empty slots do not displace a live grab',async t=>{
+ const f=await fixture(t), service=f.open(), g=service.snapshot(person())!.generation;
+ await service.details(g);
+ const pointer=(grab:unknown,view=zoom)=>service.command(g,{action:'set',view,grab});
+ pointer({id:1,phase:'start'});
+ for(const grab of [null,{},...[-1,0,1.5,Number.MAX_SAFE_INTEGER+1,'2'].map(id=>({id,phase:'start'})),
+   {id:2,phase:'bad'},{id:2,phase:'start',extra:true}]){
+  assert.throws(()=>pointer(grab));
+ }
+ assert.throws(()=>pointer({id:2,phase:'start'},{...zoom,zoom:NaN}));
+ await assert.rejects(service.shortcut('shot3',()=>true));
+ await service.shortcut('reset',()=>false);
+ assert.equal(f.moves.length,1);
+ const last={...zoom,cx:.45};
+ assert.deepEqual(pointer({id:1,phase:'move'},last).to,last);
+ assert.equal(f.moves.length,2);
+});

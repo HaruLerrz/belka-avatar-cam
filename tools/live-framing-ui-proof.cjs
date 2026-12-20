@@ -15,6 +15,7 @@ module.exports = async function liveFramingProof({js, check, win, evidence}) {
   });
   const samples=await js('(()=>{'+built.outputFiles[0].text+'\nreturn ('+sampleEdges.toString()+')(sampler)})()');
   for(const item of samples)check(item.name,item.bad===0,item);
+  await require('./framing-order-proof.cjs')({js,check,evidence});
   check('Hidden controller only',!win.isVisible());
   check('No unhandled renderer errors',await js('window.__miniProof.errors.length===0'));
 };

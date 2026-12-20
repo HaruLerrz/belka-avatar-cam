@@ -16,7 +16,9 @@ export function installFraming(api:ControllerBridge, now:()=>number) {
   const feedback = get('frame-feedback'), zoomIn = button('zoom-in'), zoomOut = button('zoom-out');
   let session = '', active = false, enabled = false, loading = false, token = 0;
   let details:FrameDetails|undefined, motion:FrameMotion|undefined, painted:FrameView|undefined;
-  let drag:{id:number; x:number; y:number; anchor:FrameView; bounds:DOMRect}|undefined;
+  let nextGrab = 0;
+  let drag:{id:number; x:number; y:number; anchor:FrameView; bounds:DOMRect;
+    grab:number; accepted?:number; lastSwitch:number}|undefined;
   let edit:{slot:Slot; clear:boolean}|undefined, saving = false;
   let direct:FrameView|undefined, serial = 0, animation = 0, pendingMove = 0;
 
@@ -50,14 +52,19 @@ export function installFraming(api:ControllerBridge, now:()=>number) {
     paint(direct ?? sampleFrame(motion, at));
     if (!direct && motion.duration && at < motion.startedAt + motion.duration) animation = requestAnimationFrame(follow);
   }
-  function receive(next:FrameMotion) {
-    if (motion && next.generation === motion.generation && newerFrame(next,motion)) {
-      // A newer recall or reset owns the frame. Discard even a pointer move
-      // queued for the next animation frame before releasing capture.
-      if (next.duration > 0 && (drag || pendingMove)) stop(false);
+  function receive(next:FrameMotion, started?:number) {
+    if (!motion || next.generation !== motion.generation) return;
+    // Only the reply to this press establishes its place in the main
+    // process timeline. A switch notice may arrive before that reply.
+    const advanced = newerFrame(next,motion);
+    if (drag && drag.grab === started) drag.accepted = next.revision;
+    else if (!advanced) return;
+    if (advanced) {
       motion = next;
-      if (!direct) follow();
+      if (drag && next.duration > 0) drag.lastSwitch = next.revision;
     }
+    if (drag?.accepted !== undefined && drag.lastSwitch > drag.accepted) stop(false);
+    if (!direct) follow();
   }
   api.onFrameMove?.(receive);
 
@@ -69,8 +76,10 @@ export function installFraming(api:ControllerBridge, now:()=>number) {
       paint(direct);
     } else direct = undefined;
     feedback.textContent = '';
-    void api.frameCommand(session,details.generation,input).then(receive,error=>{
+    const started = input.action === 'set' && input.grab?.phase === 'start' ? input.grab.id : undefined;
+    void api.frameCommand(session,details.generation,input).then(next=>receive(next,started),error=>{
       if (request === serial) feedback.textContent = message(error);
+      if (drag && drag.grab === started) {stop(false); follow();}
     }).finally(()=>{
       // A newer pointer sample can already be waiting for its animation frame
       // when this older request is acknowledged. Keep that sample for flush().
@@ -80,15 +89,15 @@ export function installFraming(api:ControllerBridge, now:()=>number) {
     });
   }
 
-  function flush() {
+  function flush(phase:'move'|'end') {
     cancelAnimationFrame(pendingMove);
     pendingMove = 0;
-    if (direct) send({action:'set', view:direct});
+    if (direct && drag) send({action:'set', view:direct, grab:{id:drag.grab,phase}});
   }
   function stop(commit=true) {
     const captured = drag;
+    if (pendingMove && commit) flush('end');
     drag = undefined;
-    if (pendingMove && commit) flush();
     if (!commit) {direct=undefined; ++serial;}
     cancelAnimationFrame(pendingMove);
     pendingMove = 0;
@@ -104,17 +113,18 @@ export function installFraming(api:ControllerBridge, now:()=>number) {
     const dy = (event.clientY-current.top)/current.height - (y-bounds.top)/bounds.height;
     direct = dragFrame(details,anchor,dx,dy);
     paint(direct);
-    if (!pendingMove) pendingMove = requestAnimationFrame(flush);
+    if (!pendingMove) pendingMove = requestAnimationFrame(()=>flush('move'));
   }
   map.addEventListener('pointerdown',event=>{
     if (!enabled || !painted || drag || event.button !== 0 || event.target !== box) return;
     event.preventDefault();
     map.focus({preventScroll:true});
     map.setPointerCapture(event.pointerId);
-    drag = {id:event.pointerId, x:event.clientX, y:event.clientY, anchor:painted, bounds:map.getBoundingClientRect()};
+    drag = {id:event.pointerId, x:event.clientX, y:event.clientY, anchor:painted,
+      bounds:map.getBoundingClientRect(), grab:++nextGrab, lastSwitch:0};
     map.classList.add('is-dragging');
     // Grab the *visible* crop, not a new center and not the end of a running shot.
-    send({action:'set', view:painted});
+    send({action:'set', view:painted, grab:{id:drag.grab,phase:'start'}});
   });
   map.addEventListener('pointermove',event=>{
     if (drag?.id !== event.pointerId) return;

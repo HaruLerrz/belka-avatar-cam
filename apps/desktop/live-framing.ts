@@ -32,6 +32,7 @@ interface Active {
   document:ClipAvatarDocument;
   base:FrameView;
   motion:FrameMotion;
+  grab?:number;
   loading?:Promise<Loaded>;
   data?:Loaded;
   saving?:Promise<void>;
@@ -110,6 +111,9 @@ export function createLiveFraming(options:Options) {
   function move(owner:Active, data:Loaded, to:FrameView, smooth:boolean):FrameMotion {
     const target = checkedView(data, to);
     const motion = replaceFrame(owner.motion, target, options.now(), smooth);
+    // A successful recall/reset supersedes only the grab already accepted
+    // here. Its remaining samples may still be in flight from the controller.
+    if (smooth) delete owner.grab;
     owner.motion = motion;
     options.send(motion);
     return motion;
@@ -120,8 +124,21 @@ export function createLiveFraming(options:Options) {
     if (!data) throw stale();
     const action = (input as {action?:unknown}|null)?.action;
     if (action === 'set') {
-      fields(input, ['action','view']);
-      return move(owner, data, checkedView(data, input.view), false);
+      const pointer = Object.hasOwn(input as object,'grab');
+      fields(input, pointer ? ['action','view','grab'] : ['action','view']);
+      const view = checkedView(data, input.view);
+      if (pointer) {
+        fields(input.grab, ['id','phase']);
+        const {id,phase} = input.grab;
+        if (typeof id !== 'number' || !Number.isSafeInteger(id) || id < 1 ||
+            (phase !== 'start' && phase !== 'move' && phase !== 'end')) {
+          throw Error('取景操作有誤，請放開滑鼠後再拖曳。');
+        }
+        if (phase === 'start') owner.grab = id;
+        else if (owner.grab !== id) return owner.motion;
+        else if (phase === 'end') delete owner.grab;
+      }
+      return move(owner, data, view, false);
     }
     if (action === 'reset') {
       fields(input, ['action']);

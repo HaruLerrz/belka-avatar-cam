@@ -17,7 +17,7 @@ export type FrameEdit =
   | {action:'rename'; slot:Slot; name:string}
   | {action:'clear'; slot:Slot};
 export type FrameCommand =
-  | {action:'set'; view:FrameView}
+  | {action:'set'; view:FrameView; grab?:{id:number; phase:'start'|'move'|'end'}}
   | {action:'recall'; slot:Slot}
   | {action:'reset'};
 export interface FrameDetails extends SceneSize {
