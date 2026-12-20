@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "package": "onnxruntime-web",
+  "version": "1.31.1",
+  "cache": ".cache/compact-motion-wasm/ort-web-1.31.1",
+  "downloadLimitBytes": 35000000,
+  "expectedArtifactBytes": 15266476,
+  "approval": "Parent approval for exactly these five fixed publicly available artifacts; no npm tarball or package extraction.",
+  "metadataSources": [
+    "https://data.jsdelivr.com/v1/package/npm/onnxruntime-web@1.31.1/flat",
+    "https://unpkg.com/onnxruntime-web@1.31.1/dist/?meta"
+  ],
+  "files": [
+    {
+      "name": "ort.wasm.min.mjs",
+      "bytes": 53725,
+      "sha256": "c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234",
+      "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.mjs"
+    },
+    {
+      "name": "ort-wasm-simd-threaded.mjs",
+      "bytes": 24738,
+      "sha256": "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3",
+      "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort-wasm-simd-threaded.mjs"
+    },
+    {
+      "name": "ort-wasm-simd-threaded.wasm",
+      "bytes": 14848852,
+      "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d",
+      "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort-wasm-simd-threaded.wasm"
+    },
+    {
+      "name": "LICENSE",
+      "bytes": 1073,
+      "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+      "url": "https://cdn.jsdelivr.net/gh/microsoft/onnxruntime@v1.31.1/LICENSE"
+    },
+    {
+      "name": "ThirdPartyNotices.txt",
+      "bytes": 338088,
+      "sha256": "143764b952fdb1a7c69ce653bfba74a7744d6a8a573bfb73e235fba356c83de3",
+      "url": "https://cdn.jsdelivr.net/gh/microsoft/onnxruntime@v1.31.1/ThirdPartyNotices.txt"
+    }
+  ]
+}

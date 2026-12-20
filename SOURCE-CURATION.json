@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "kind": "WINDOWS_PREVIEW",
+  "baseCleanSourceCommit": "4c37df45cfb917ea25b4c4ad42cba2c7d361f3e4",
+  "basePolicySha256": "1b7277c59e507f99a773998cde576967d1193cb48fb1bdc6d58bf09fff449c1d",
+  "baseCurationSha256": "3c168466519d6b947c7f2de19440a8f15b21eab4b7241cb2c07e518c7d285275",
+  "changedFiles": [
+    {
+      "path": "DESIGN.md",
+      "priorSha256": "f7a46507fa8a160c2cabf20bafced6b8bf457d7210d697841968e69f187fd1cb",
+      "resultSha256": "720d2bba28b38794122d8d1d1dee9f5fd5553f8f7c3b5d586578d75f8c9bb102"
+    },
+    {
+      "path": "README.md",
+      "priorSha256": "3c64944f9da2f83d28f1641f99b7f47572e99329aa2c4fe503cf1242bae04458",
+      "resultSha256": "26b8d4e4f1a788a61c182cb0d0e9e6b6da0769ce64733676757462e58ecf9419"
+    },
+    {
+      "path": "apps/desktop/controller-preload.ts",
+      "priorSha256": "19178ef19382a439ad5117089046573729bb70673728b68883ab4957ba247968",
+      "resultSha256": "0458ad7435ba3ffc333b4eb97e0a2a161fc1f545baba29b83fbb114205563365"
+    },
+    {
+      "path": "apps/desktop/controller.css",
+      "priorSha256": "2caf07139abfe5fcec4e70e317b31cd71f3ee1809490b11e4af651a056aaebba",
+      "resultSha256": "db87247d0578765210dd213c4cc987076a6d8dd16b6226c99b71d1200596a409"
+    },
+    {
+      "path": "apps/desktop/controller.html",
+      "priorSha256": "8fa45ad92de41aff5f381dc665652d2d6cc274da620069db586d2bf515256ce0",
+      "resultSha256": "ea2e9dcb61d95fd8c00b47e874431a43f5ff2911f48ff7c19539cae16c91d7ca"
+    },
+    {
+      "path": "apps/desktop/controller.ts",
+      "priorSha256": "084f45ffb0fbf590186e4de3b632e51d7c872501a67d6c39c46c12f505fcf43b",
+      "resultSha256": "07692bb994769f88372b30621fb4fc1fa089db7cdc61ec84564bd39238efc424"
+    },
+    {
+      "path": "apps/desktop/framing-contract.ts",
+      "priorSha256": null,
+      "resultSha256": "7974c52bd287b618cee35b8c72fd06898caa7da00404e7dfaca6466e24858393"
+    },
+    {
+      "path": "apps/desktop/framing-controls.ts",
+      "priorSha256": null,
+      "resultSha256": "5ced3e97fbdad4f4ef0d1d2ddee314c8abef80f1ae987ee52dfb407288956b52"
+    },
+    {
+      "path": "apps/desktop/guide-framing.svg",
+      "priorSha256": null,
+      "resultSha256": "2b9ddb9e0c5fc46924785515a22923f8a7ca3b3e731bb8960a7b7b0e5fa257bb"
+    },
+    {
+      "path": "apps/desktop/guide-materials.svg",
+      "priorSha256": null,
+      "resultSha256": "ea4c44bf3f539a45f8b4b01292d2b989376af21df966d7698a61977eb2ea44b3"
+    },
+    {
+      "path": "apps/desktop/guide-windows.svg",
+      "priorSha256": null,
+      "resultSha256": "662fc4a7f79aa0e6cec7ce4bd6e984a26dda740ef3bb78d7ff109be3c958a560"
+    },
+    {
+      "path": "apps/desktop/illustrated-help.css",
+      "priorSha256": null,
+      "resultSha256": "ffbd3ccdfbcea301211b4a1c3a82255e55d02dce1fc1167d9c2b345afa5985a5"
+    },
+    {
+      "path": "apps/desktop/illustrated-help.ts",
+      "priorSha256": null,
+      "resultSha256": "cd4d1b55d06a24e3917f04bd1f18d234b38ee002128e1dc9a4bc97af180e8a8a"
+    },
+    {
+      "path": "apps/desktop/index.html",
+      "priorSha256": "66c7d2cc568b6ae1887b87fa195515c629bedcdf1961093da5ad6fe05aae43c4",
+      "resultSha256": "ee7040dc31ce78922a964ad33bfa31628f7970191c426760143a9bcd5e79dd0a"
+    },
+    {
+      "path": "apps/desktop/live-framing.ts",
+      "priorSha256": null,
+      "resultSha256": "883cd9405052ba04eb92639453885e56403c3a6cf3434f1d106c0c9117cda897"
+    },
+    {
+      "path": "apps/desktop/main.ts",
+      "priorSha256": "9e0d20e00318b1a8bae0b3584601ecdf9bc87f70ac3b39d20325274885aae39d",
+      "resultSha256": "df8d7a587f12f0b0cef294dafc435a7bcdc37b827870c5d86928a3f406920325"
+    },
+    {
+      "path": "apps/desktop/preferences.ts",
+      "priorSha256": "97da1b6cd330c5730550914d437c14eab6eecfbee8323c417541687b626b8d61",
+      "resultSha256": "25a6aabaea536d44b47890fe7b8981f01879d27672b6b389744169bd0ec7d755"
+    },
+    {
+      "path": "apps/desktop/preload.ts",
+      "priorSha256": "6b4e572637af74249c024af048e07f392b5505e1762de1ca813478d5baf2fc56",
+      "resultSha256": "07b3b0df345315a0911e3866b71f07125651ba661ba34b1dde0c4b3cc3424f88"
+    },
+    {
+      "path": "apps/desktop/renderer.ts",
+      "priorSha256": "823b1a2da0fb7b7d754dae830a2f3a60c20aa604c6930d10ca936cf249ca8cc9",
+      "resultSha256": "a27614b53c89ca89983a32ad23487dce1fae2106d4feb3fde9a793e1a0812d7b"
+    },
+    {
+      "path": "apps/desktop/scene-crop.ts",
+      "priorSha256": null,
+      "resultSha256": "ea2c1a82b98daf3830f5df3e9d971fd12bcaf399573b3828c340bd8c58820070"
+    },
+    {
+      "path": "apps/desktop/shared.ts",
+      "priorSha256": "85efcb9dabc2efc71e50e6457d9a396dcb8ab212ced8d45e5ee419562a37b984",
+      "resultSha256": "5c18e88f0c3b70748f0d90f068d4f820b08f35b2bb63eae8b5d4f8bca8de1c9f"
+    },
+    {
+      "path": "docs/acceptance.md",
+      "priorSha256": "09ce4d4ef961b5526d7610ca7b9dc4ca1abe43fad30861d9addd5ddded2ea45d",
+      "resultSha256": "f3355d474f892893ce6e3ed91b1c772830bb95c174475e373f391805a5d32ecf"
+    },
+    {
+      "path": "docs/architecture.md",
+      "priorSha256": "9a208ca0621d633820f31c7c8204bda585460b928c198051f49f80a40c5aa077",
+      "resultSha256": "df44b05854c68dbcd3aaa663a2bb4ab589bfea6817fce71fcc3e3d7a81dfbf10"
+    },
+    {
+      "path": "docs/asset-workflow.md",
+      "priorSha256": "06c2a5c4f8b4a9a820f66195ec10ad5189c97d4900522cc3f4837f1ec87d70e1",
+      "resultSha256": "0bc40d91198253e5079a21d01056650e23a2d01604e9faec6e4e18f9fd17f462"
+    },
+    {
+      "path": "docs/product-spec.md",
+      "priorSha256": "63a01f3dbc8da1dab8219fdce81a79eda23abee0a51828559940271472100896",
+      "resultSha256": "8e2993a74349d7e23b5f13efd4e5c185c2e44c4fe6270044727bae18e79dda81"
+    },
+    {
+      "path": "docs/windows-dev6-guide.zh-TW.md",
+      "priorSha256": "c1e7c096aa906c02b01ff61c521b5ea95d94810b40f32a7d2490c47c33fbd603",
+      "resultSha256": "6f31621acf10701d4085aa85b946d56f39e5d3a2f8ee04cf7562fa0d2b8d9682"
+    },
+    {
+      "path": "packages/avatar-core/src/live-framing.ts",
+      "priorSha256": null,
+      "resultSha256": "efa3c918df9016f7244d8c54092b0988b9dab0425a2a4fc8d6395e67d3be07d2"
+    },
+    {
+      "path": "packages/avatar-core/test/framing-state.test.ts",
+      "priorSha256": null,
+      "resultSha256": "18471184fa20263e2a93b7cc3b8e143b111a48c2c1703da6f23d773b19baac2d"
+    },
+    {
+      "path": "packages/avatar-core/test/live-framing.test.ts",
+      "priorSha256": null,
+      "resultSha256": "b5fa0c95c3e8f880333833f192bbace69628af5d383afab5b51f543e881fc3e4"
+    },
+    {
+      "path": "tools/build.mjs",
+      "priorSha256": "3676e207eb71e494f757692b67cf72bd1bed195cc983e84466071e1078b5b2f8",
+      "resultSha256": "4a09f944ecc6810c37c8c6be4e5e387f0a439fd9013ca21ff5697f2908ebc02b"
+    },
+    {
+      "path": "tools/controller-ui-proof.cjs",
+      "priorSha256": "fcc84a2963ddba846c22bcab94f97ec1c9a43860e14653032de624ceb27bfd4a",
+      "resultSha256": "b53b867c314402b081786ef2e125353d946fbd7c7bc3a1000d29f2cc4794d7c8"
+    },
+    {
+      "path": "tools/framing-order-proof.cjs",
+      "priorSha256": null,
+      "resultSha256": "294ff3a915fb1ddeca88e9ac486f772d1a7e2eebf06f757fefcfc79ef1a443b2"
+    },
+    {
+      "path": "tools/live-framing-ui-proof.cjs",
+      "priorSha256": null,
+      "resultSha256": "13ae06eeb8fea57cf099c6987845a46f6be76ade0d5a771cf47e0bfafb4429f4"
+    },
+    {
+      "path": "tools/preferences-ui-proof/edge-cases.cjs",
+      "priorSha256": "d8212e303bcfee53fb16962320f7c3e478ac180621bc18235aa093adee3033b2",
+      "resultSha256": "feeb2da7fb4d6a1d9c66a79f3716098bce4ccc31f8b89bb50ebf76b303580b9f"
+    },
+    {
+      "path": "tools/preferences-ui-proof/main.cjs",
+      "priorSha256": "295cf9bde290693579fceb50e4d2dd981fde383d4f4a6c1488c64f506d5f5849",
+      "resultSha256": "12d1ec9d10ced8516e0beb0c2d7b5447d14bf040e709cbfba5e745570cbf67c0"
+    },
+    {
+      "path": "tools/preferences-ui-proof/preload.cjs",
+      "priorSha256": "292b9dd520986c6ca65ac48f260205a582228765f8d7c593afa4a2be1d622edc",
+      "resultSha256": "098d3c2013ba910033b9f64c360c9ea33b0fb2e8be4921d467d0f147fa5cf2d5"
+    }
+  ],
+  "projectAndThirdPartyNoticesPreserved": true,
+  "knownReferenceScopeGroups": 22,
+  "scope": "Windows x64 live framing preview. Includes the desktop application, offline illustrations, guide, tests and build inputs. Retains the previous clean source policy for historical test fixtures and line endings. Evaluation records stay outside the package."
+}

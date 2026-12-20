@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "target": "win32-x64",
+  "pythonVersion": "3.11.18",
+  "python": {
+    "name": "cpython-3.11.18+20261201-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.11.18%2B20261201-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+    "sha256": "2d16757ea05436136798e235dd87ba3f92fc8691d77c9898e6746f26379430c3",
+    "size": 25494767
+  },
+  "wheels": [
+    {
+      "package": "torch",
+      "version": "2.14.1+cpu",
+      "name": "torch-2.14.1+cpu-cp311-cp311-win_amd64.whl",
+      "url": "https://download-r2.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp311-cp311-win_amd64.whl",
+      "sha256": "d14b0c8a66345b7ba43adfa86fc20d89087a0a92e440004755d49d2468ddc6e0",
+      "size": 123978347,
+      "metadataUrl": "https://download.pytorch.org/whl/cpu/torch/"
+    },
+    {
+      "package": "numpy",
+      "version": "1.26.4",
+      "name": "numpy-1.26.4-cp311-cp311-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/3f/6b/5610004206cf7f8e7ad91c5a85a8c71b2f2f8051a0c0c4d5916b76d6cbb2/numpy-1.26.4-cp311-cp311-win_amd64.whl",
+      "sha256": "cd25bcecc4974d09257ffcd1f098ee778f7834c3ad767fe5db785be9a4aa9cb2",
+      "size": 15811913,
+      "metadataUrl": "https://pypi.org/pypi/numpy/1.26.4/json"
+    },
+    {
+      "package": "scipy",
+      "version": "1.14.1",
+      "name": "scipy-1.14.1-cp311-cp311-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/ea/c2/5ecadc5fcccefaece775feadcd795060adf5c3b29a883bff0e678cfe89af/scipy-1.14.1-cp311-cp311-win_amd64.whl",
+      "sha256": "716e389b694c4bb564b4fc0c51bc84d381735e0d39d3f26ec1af2556ec6aad94",
+      "size": 44781033,
+      "metadataUrl": "https://pypi.org/pypi/scipy/1.14.1/json"
+    },
+    {
+      "package": "PyYAML",
+      "version": "6.0.2",
+      "name": "PyYAML-6.0.2-cp311-cp311-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/ed/23/8da0bbe2ab9dcdd11f4f4557ccaf95c10b9811b13ecced089d43ce59c3c8/PyYAML-6.0.2-cp311-cp311-win_amd64.whl",
+      "sha256": "e10ce637b18caea04431ce14fabcf5c64a1c61ec9c56b071a4b7ca131ca52d44",
+      "size": 161980,
+      "metadataUrl": "https://pypi.org/pypi/PyYAML/6.0.2/json"
+    },
+    {
+      "package": "rich",
+      "version": "13.9.2",
+      "name": "rich-13.9.2-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/67/91/5474b84e505a6ccc295b2d322d90ff6aa0746745717839ee0c5fb4fdcceb/rich-13.9.2-py3-none-any.whl",
+      "sha256": "8c82a3d3f8dcfe9e734771313e606b39d8247bb6b826e196f4914b333b743cf1",
+      "size": 242117,
+      "metadataUrl": "https://pypi.org/pypi/rich/13.9.2/json"
+    },
+    {
+      "package": "pillow",
+      "version": "13.0.0",
+      "name": "pillow-13.0.0-cp311-cp311-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/7d/f6/6e2d96413e4c9dbec12ea584d9e646d602877d4cce3ea669099f959deac6/pillow-13.0.0-cp311-cp311-win_amd64.whl",
+      "sha256": "d7710eb676e9bb68965cb045be0d333b4c0d7f9dfbaa7fbf121385b1588683d3",
+      "size": 7278471,
+      "metadataUrl": "https://pypi.org/pypi/pillow/13.0.0/json"
+    },
+    {
+      "package": "filelock",
+      "version": "4.3.2",
+      "name": "filelock-4.3.2-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/d7/4f/6429bb372197194e65bb33885cd112c7008c2b9cf7496285874aa274e506/filelock-4.3.2-py3-none-any.whl",
+      "sha256": "02a8801bc6b2a80921bf3d7895c63084d53bae2a3c86783adce5ae2b89a1825b",
+      "size": 244905,
+      "metadataUrl": "https://pypi.org/pypi/filelock/4.3.2/json"
+    },
+    {
+      "package": "typing-extensions",
+      "version": "4.16.0",
+      "name": "typing_extensions-4.16.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "size": 45571,
+      "metadataUrl": "https://pypi.org/pypi/typing-extensions/4.16.0/json"
+    },
+    {
+      "package": "sympy",
+      "version": "1.14.0",
+      "name": "sympy-1.14.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+      "size": 6299353,
+      "metadataUrl": "https://pypi.org/pypi/sympy/1.14.0/json"
+    },
+    {
+      "package": "networkx",
+      "version": "3.5",
+      "name": "networkx-3.5-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/eb/8d/776adee7bbf76365fdd7f2552710282c79a4ead5d2a46408c9043a2b70ba/networkx-3.5-py3-none-any.whl",
+      "sha256": "0030d386a9a06dee3565298b4a734b68589749a544acbb6c412dc9e2489ec6ec",
+      "size": 2034406,
+      "metadataUrl": "https://pypi.org/pypi/networkx/3.5/json"
+    },
+    {
+      "package": "jinja2",
+      "version": "3.1.6",
+      "name": "jinja2-3.1.6-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl",
+      "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+      "size": 134899,
+      "metadataUrl": "https://pypi.org/pypi/jinja2/3.1.6/json"
+    },
+    {
+      "package": "fsspec",
+      "version": "2026.9.0",
+      "name": "fsspec-2026.9.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl",
+      "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f",
+      "size": 221738,
+      "metadataUrl": "https://pypi.org/pypi/fsspec/2026.9.0/json"
+    },
+    {
+      "package": "mpmath",
+      "version": "1.3.0",
+      "name": "mpmath-1.3.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl",
+      "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+      "size": 536198,
+      "metadataUrl": "https://pypi.org/pypi/mpmath/1.3.0/json"
+    },
+    {
+      "package": "markdown-it-py",
+      "version": "4.3.0",
+      "name": "markdown_it_py-4.3.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/c9/31/5f0ac2f1a1c67423c995c731a11cd4ad05d081a2be969d74f868bdb9cc70/markdown_it_py-4.3.0-py3-none-any.whl",
+      "sha256": "7aa1511a46c39138de78d9eba92ce47e63124d8003fc98b3a351909e04239efa",
+      "size": 96951,
+      "metadataUrl": "https://pypi.org/pypi/markdown-it-py/4.3.0/json"
+    },
+    {
+      "package": "pygments",
+      "version": "2.21.0",
+      "name": "pygments-2.21.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl",
+      "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+      "size": 1250147,
+      "metadataUrl": "https://pypi.org/pypi/pygments/2.21.0/json"
+    },
+    {
+      "package": "mdurl",
+      "version": "0.1.2",
+      "name": "mdurl-0.1.2-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl",
+      "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+      "size": 9979,
+      "metadataUrl": "https://pypi.org/pypi/mdurl/0.1.2/json"
+    },
+    {
+      "package": "markupsafe",
+      "version": "3.0.4",
+      "name": "markupsafe-3.0.4-cp311-cp311-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/91/89/f2b509f7bf79352e40117824c1070dbeafd4df67031d3fa98165a3134228/markupsafe-3.0.4-cp311-cp311-win_amd64.whl",
+      "sha256": "fdb4ca07ab75ffadab4a8b135ad59cdbb3156b99310f3d565370da74a15d6bd3",
+      "size": 14328,
+      "metadataUrl": "https://pypi.org/pypi/markupsafe/3.0.4/json"
+    },
+    {
+      "package": "opencv-python-headless",
+      "version": "4.10.0.84",
+      "name": "opencv_python_headless-4.10.0.84-cp37-abi3-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/26/d0/22f68eb23eea053a31655960f133c0be9726c6a881547e6e9e7e2a946c4f/opencv_python_headless-4.10.0.84-cp37-abi3-win_amd64.whl",
+      "sha256": "afcf28bd1209dd58810d33defb622b325d3cbe49dcd7a43a902982c33e5fad05",
+      "size": 38754031,
+      "cached": ".cache/liveportrait-proof/wheels/opencv_python_headless-4.10.0.84-cp37-abi3-win_amd64.whl"
+    }
+  ],
+  "newDownloadBytes": 203142336,
+  "maximumNewDownloadBytes": 524288000,
+  "sourceRevision": "9b294b3d0536135442ea73cb01e6cb3ca7029dd3",
+  "modelRevision": "82a4fa6735ca58432b6ce39301b4b9ee066dea47",
+  "purpose": "Local CPU-only motion asset preparation; no camera backend",
+  "crt": {
+    "version": "14.44.35112",
+    "sourceRelativeToVisualStudio": "VC/Redist/MSVC/14.44.35112/x64/Microsoft.VC143.CRT",
+    "distributionListUrl": "https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution",
+    "licenseUrl": "https://visualstudio.microsoft.com/license-terms/vs2022-cruntime/",
+    "files": [
+      {
+        "name": "concrt140.dll",
+        "size": 324208,
+        "sha256": "2405355f0a58067b258f8df33c327e3a3d716eaac5a3a5aebb757842d85bd376"
+      },
+      {
+        "name": "msvcp140.dll",
+        "size": 557728,
+        "sha256": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9"
+      },
+      {
+        "name": "msvcp140_1.dll",
+        "size": 35952,
+        "sha256": "bfad5aef4c63a669e3c140655cdfdf395b6c979b400a447bd5dcb65ed8826c3d"
+      },
+      {
+        "name": "msvcp140_2.dll",
+        "size": 280200,
+        "sha256": "3ea06f0ee098b4823cb79599df3780e7f23cce52c19aac31d2a0d47efe33a5e9"
+      },
+      {
+        "name": "msvcp140_atomic_wait.dll",
+        "size": 50304,
+        "sha256": "640b2aefced484d0368eea5bdd06addd0658a3a70a49256e560d6923b404a479"
+      },
+      {
+        "name": "msvcp140_codecvt_ids.dll",
+        "size": 31872,
+        "sha256": "f2069a52880ec885ee7f0511186100eb7fada0411a2b4948fafea7735b878a18"
+      },
+      {
+        "name": "vcruntime140.dll",
+        "size": 124544,
+        "sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066"
+      },
+      {
+        "name": "vcruntime140_1.dll",
+        "size": 49792,
+        "sha256": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f"
+      },
+      {
+        "name": "vcruntime140_threads.dll",
+        "size": 38528,
+        "sha256": "219915cf20822f34d5e7c1fdd4e21ae7f3396881096c51036225fb8f84b47afa"
+      }
+    ]
+  },
+  "notices": [
+    {
+      "name": "Microsoft-Visual-C-Runtime-2015-2022-License.docx",
+      "url": "https://visualstudio.microsoft.com/wp-content/uploads/2021/09/Visual-C-Runtime-2015-2022-License-1.docx",
+      "size": 39644,
+      "sha256": "f1e3d56ceb2ad68aae0711b910375009e651ac5530fa0760f0dea6e81e54fae1"
+    },
+    {
+      "name": "Microsoft-VS2022-redistribution.html",
+      "url": "https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution",
+      "size": 62612,
+      "sha256": "728c4cb7360bb44ff28fd6f5d677bc9035aaca046621e67df47afa7cc86328e2"
+    }
+  ]
+}

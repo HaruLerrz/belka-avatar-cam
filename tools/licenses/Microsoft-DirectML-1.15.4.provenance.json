@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "belka-third-party-license-provenance",
+  "component": "Microsoft DirectML Redistributable Library",
+  "componentVersion": "1.15.4",
+  "observedProductVersion": "1.15.4+241025-1615.1.dml-1.15.fac7597",
+  "observedBinary": {
+    "relativePath": "python/Lib/site-packages/onnxruntime/capi/DirectML.dll",
+    "bytes": 18527776,
+    "sha256": "c07cb8c2f870f0152bfb690f64c4b048e78bbc219efad420a9758fc896cbecb0"
+  },
+  "licenseName": "Microsoft Software License Terms - Microsoft DirectX Machine Learning (DirectML)",
+  "spdxExpression": "LicenseRef-Microsoft-DirectML-1.15.4",
+  "officialSourceUrl": "https://www.nuget.org/packages/Microsoft.AI.DirectML/1.15.4/License",
+  "sourceFetchedUtc": "2026-12-09T01:27:22.490392+00:00",
+  "sourceHtmlSha256": "c30db7297741dfe81e088c217a1aceb38f84df71b7e1c88e077fc852585e8382",
+  "licenseFile": "Microsoft-DirectML-1.15.4.txt",
+  "licenseBytes": 10390,
+  "licenseSha256": "d1c4da7fca4b95ac69736e59e7c61363371ba27c12b6696a9e78e6a514138b20",
+  "extraction": "Official NuGet license-file pre element; HTML entities decoded; surrounding page whitespace trimmed; CRLF/CR normalized to LF; one terminal LF. The license text is unabridged.",
+  "scope": "Exact DirectML.dll from the pinned onnxruntime-directml1.24.4 wheel. ONNXRuntime MIT and the DirectML repository sample-source MIT do not replace this redistributable binary license.",
+  "packageUse": "A dependency of the Windows Belka photo-animation component; not a standalone DirectML offering. Repack must carry this text and provenance beside other third-party notices.",
+  "rightsSummary": "Section1 permits Windows/Xbox use and distribution in ML applications/services; section3 preserves restrictions and Microsoft/supplier notices. The unabridged license governs; this summary grants no additional rights."
+}
