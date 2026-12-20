@@ -1,3 +1,5 @@
+import type {FrameKeys,FrameReader,FrameRemote} from './framing-contract.js';
+import type {FrameMotion} from '../../packages/avatar-core/src/live-framing.js';
 import type {SourceSceneInput,SourceSceneDocument,SourceSceneReference,SceneWorkflowDraft} from './source-scene-storage.js';
 export type {SourceSceneInput,SourceSceneDocument,SourceSceneReference,SourceSceneView,SceneWorkflowDraft} from './source-scene-storage.js';
 import type {AimTransition} from '../../packages/avatar-core/src/aim-control.js';
@@ -85,12 +87,14 @@ export interface AppPreferences {
  outputSettings:Required<OutputSettings>;
  globalEnabled:boolean;
  shortcuts:Record<Action,string>|null;
- controller:{pinned:boolean;eyesFollowHead:boolean;hold:boolean;mode:'head'|'body';expressionLevel:0|1|2|3};
+ framingKeys?:FrameKeys;
+ controller:{pinned:boolean;eyesFollowHead:boolean;hold:boolean;mode:'head'|'body'|'camera';expressionLevel:0|1|2|3};
 }
 export interface PreferencesPatch {
  outputSettings?:Partial<Required<OutputSettings>>;
  globalEnabled?:boolean;
  shortcuts?:Record<Action,string>|null;
+ framingKeys?:FrameKeys;
  controller?:Partial<AppPreferences['controller']>;
 }
 export interface PreferencesBridge {
@@ -103,12 +107,14 @@ export interface ExpressionFamilyState {desiredLevel:ExpressionFamilyLevel;activ
 export type AvatarChange={revision:number;phase:'prepare'|'rollback';document:AvatarDocument;controller:ControllerState}|{revision:number;phase:'commit';controller:ControllerState};
 export interface AvatarChangeAcknowledgement {revision:number;ok:boolean;error?:string}
 export interface ExpressionFamilyBridge {getExpressionFamily():Promise<ExpressionFamilyState>;selectExpression(level:ExpressionFamilyLevel):Promise<ExpressionFamilyState>}
-export interface ControllerState {revision:number;session:string|null;aim:AimTransition|null;speakingSince:number|null;lastAction:{name:Action;atSeconds:number}|null;ready:boolean;lookControl:boolean;cameraGaze:boolean;eyesFollowHead:boolean;expressionReady:boolean;expressionCurrent:boolean;expressionLevel:0|1|2|3;expressionFamily:ExpressionFamilyState;body:AimTransition|null;bodyLean:boolean;bodyStatus:string;busy:boolean;pinned:boolean;visible:boolean;output:OutputStatus['state'];shortcutLabel:string;shortcutAvailable:boolean;motionEpoch:number;buildHash:string}
-export interface ControllerBridge extends PreferencesBridge,ExpressionFamilyBridge {
+export interface ControllerState {framing?:FrameMotion|null;revision:number;session:string|null;aim:AimTransition|null;speakingSince:number|null;lastAction:{name:Action;atSeconds:number}|null;ready:boolean;lookControl:boolean;cameraGaze:boolean;eyesFollowHead:boolean;expressionReady:boolean;expressionCurrent:boolean;expressionLevel:0|1|2|3;expressionFamily:ExpressionFamilyState;body:AimTransition|null;bodyLean:boolean;bodyStatus:string;busy:boolean;pinned:boolean;visible:boolean;output:OutputStatus['state'];shortcutLabel:string;shortcutAvailable:boolean;motionEpoch:number;buildHash:string}
+export interface ControllerBridge extends FrameRemote,PreferencesBridge,ExpressionFamilyBridge {
  state():Promise<ControllerState>;clock():Promise<number>;setAim(x:number,y:number,session:string):Promise<ControllerState>;holdDirection(x:number,y:number,session:string):Promise<ControllerState>;release(session:string):Promise<ControllerState>;keepAlive(session:string):void;
  setPinned(pinned:boolean):Promise<ControllerState>;setEyesFollowHead(enabled:boolean):Promise<ControllerState>;setBodyLean(sideways:number,forward:number,session:string):Promise<ControllerState>;holdBodyLean(sideways:number,forward:number,session:string):Promise<ControllerState>;releaseBodyLean(session:string):Promise<ControllerState>;action(action:Action):Promise<ControllerState>;setTalking(talking:boolean):Promise<ControllerState>;close():Promise<void>;prepareDirections():Promise<void>;prepareCameraGaze():Promise<void>;prepareBodyLean():Promise<void>;prepareExpression():Promise<void>;onState(listener:(state:ControllerState)=>void):()=>void;
 }
-export interface BelkaBridge extends PreferencesBridge,ExpressionFamilyBridge {
+export interface BelkaBridge extends FrameReader,PreferencesBridge,ExpressionFamilyBridge {
+ onFrameNotice(listener:(message:string)=>void):()=>void;
+ onPreviewMinimized(listener:(value:boolean)=>void):()=>void;
  startupPhase(input:{event:'renderer-restore-start'|'renderer-restore-end'|'renderer-png-decode-start'|'renderer-png-decode-end'|'renderer-webgl-start'|'renderer-webgl-end';run:number;outcome?:import('./startup-timeline.js').StartupOutcome;durationMs?:number}):Promise<void>;
  startupState():Promise<import('./startup-lifecycle.js').StartupSnapshot>;startupUiReady():Promise<import('./startup-lifecycle.js').StartupSnapshot>;retryStartupAvatar():Promise<AvatarDocument|null>;skipStartupAvatar():Promise<import('./startup-lifecycle.js').StartupSnapshot>;startupPreviewReady(run:number,outputEligible:boolean):Promise<void>;onStartupState(listener:(state:import('./startup-lifecycle.js').StartupSnapshot)=>void):()=>void;
  openController():Promise<ControllerState>;controllerState():Promise<ControllerState>;onAim(listener:(aim:AimTransition)=>void):()=>void;onControllerState(listener:(state:ControllerState)=>void):()=>void;onLookControlRequest(listener:()=>void):()=>void;prepareLookControl(input:MotionPreparationInput):Promise<MotionBundle>;prepareSpeaking(input:MotionPreparationInput):Promise<MotionBundle>;prepareCameraGaze(input:MotionPreparationInput):Promise<MotionBundle>;onCameraGazeRequest(listener:()=>void):()=>void;onBodyLeanRequest(listener:()=>void):()=>void;onExpressionRequest(listener:()=>void):()=>void;prepareExpression(input:MotionPreparationInput):Promise<MotionBundle>;prepareBodyLean(input:{sourceSha256:string;neutralFrameSha256:string;background:Uint8Array;mask:Uint8Array}):Promise<MotionBundle>;bodyRenderingStatus(input:{sourceSha256:string;ready:boolean;reason?:string}):Promise<void>;
