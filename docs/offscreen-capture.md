@@ -21,9 +21,9 @@
 
 輸出 canvas 的 CSS 與 backing size 應使用已選定的輸出尺寸。收到 renderer 就緒回報後，另外驗證 viewport、DPR、stage rect 與 backing size，避免用假定的視窗尺寸處理原生像素。
 
-完整 viewport bitmap 可按已驗證的 stage rect 擷取，並在必要時正規化實際 DPR；dirty region 要更新已存在的完整 frame buffer。未知的 bitmap 尺寸應回報具體診斷，不任意把 dirty bitmap 縮放成全畫面。最終仍須驗證完整 BGRA8 長度等於 width×height×4，才交給影格協定。
+完整 viewport bitmap 可按已驗證的 stage rect 擷取，並在必要時正規化實際 DPR；dirty region 要更新已存在的完整 frame buffer。未知的 bitmap 尺寸應回報具體診斷，不任意把 dirty bitmap 縮放成全畫面。送出前檢查完整 BGRA8 長度等於 width×height×4，才交給影格協定。
 
-`getSize(1)` 選擇最接近的 image representation，`toBitmap({scaleFactor:1})` 也不等於強制取得要求的輸出解析度。這次 NativeImage 只有 scale factor `[1]`，兩種讀法都無法消除額外邊界。[官方 NativeImage API](https://www.electronjs.org/docs/latest/api/native-image)
+`getSize(1)` 選擇最接近的 image representation，`toBitmap({scaleFactor:1})` 僅指定取樣比例，輸出解析度另行檢查。這次 NativeImage 只有 scale factor `[1]`，兩種讀法都無法消除額外邊界。[官方 NativeImage API](https://www.electronjs.org/docs/latest/api/native-image)
 
 Electron 文件指出 offscreen 沒有內容更新時不會自動產生新 paint，也提供 painting 啟停及 invalidate。因此 helper 仍須按設定節奏重送最近有效幀；新動畫幀與重複幀分開計數。[離屏渲染說明](https://www.electronjs.org/docs/latest/tutorial/offscreen-rendering)、[webContents painting API](https://www.electronjs.org/docs/latest/api/web-contents)
 
@@ -45,6 +45,6 @@ node -e "const {spawnSync}=require('node:child_process');const env={...process.e
 - `thickFrame:false` 首次成功：`artifacts/local/offscreen-probe/thick-frame-false-run-2026-12-04T09-54-46-856Z/evidence.json`。
 - 加入 nonce CSP 與 probe source hash 後再次成功：`artifacts/local/offscreen-probe/thick-frame-false-run-2026-12-04T09-56-03-563Z/evidence.json`。
 
-所有 probe 都保留 `sandbox:true`、`contextIsolation:true`、`nodeIntegration:false`，未使用 `--no-sandbox`、關閉 web security 或關閉 GPU 的參數。最後一輪 stderr 為空，GPU 初始化完成後 `gpu_compositing`、WebGL 均為 enabled，硬體加速設定為 true。ready 當下的早期 GPU 狀態可能尚未初始化，不把該快照單獨當成硬體加速失敗。
+所有 probe 都保留 `sandbox:true`、`contextIsolation:true`、`nodeIntegration:false`，未使用 `--no-sandbox`、關閉 web security 或關閉 GPU 的參數。最後一輪 stderr 為空，GPU 初始化完成後 `gpu_compositing`、WebGL 均為 enabled，硬體加速設定為 true。ready 當下 GPU 可能仍在初始化，啟動後再確認硬體加速狀態。
 
-這些證據只支持本機 Electron 隱藏離屏影格與尺寸處理，不代表原生虛擬鏡頭、macOS／Retina 或 Webex 接收已通過。正式 app 的全流程另由 desktop smoke 與對應 OS／Webex 實測記錄支持。
+本機 Electron 隱藏離屏測試涵蓋影格與尺寸處理。原生鏡頭、macOS／Retina、會議軟體接收與桌面程式流程分開記錄。

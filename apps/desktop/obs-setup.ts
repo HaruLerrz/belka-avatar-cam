@@ -92,7 +92,7 @@ async function verifyPublisher(filename: string): Promise<OBSSetupSignature> {
     await runFile('/usr/sbin/spctl', ['--assess', '--type', 'open', '--context', 'context:primary-signature', '--verbose=2', filename], { timeout: 60000, maxBuffer: 65536, encoding: 'utf8' });
     return { state: 'verified', method: 'macOS codesign + Gatekeeper', publisher };
   }
-  throw new Error('此平台尚無對應的 OBS 安裝引導。');
+  throw new Error('請依 OBS 官方說明設定這台電腦。');
 }
 
 /** Register after app.whenReady(). Native actions accept no renderer-provided URL or filename. */
@@ -104,7 +104,7 @@ export function registerOBSSetup(options:OBSSetupOptions):OBSInstallerService {
   let snapshot: OBSSetupSnapshot = {
     state: installer ? 'not-downloaded' : 'unsupported', platform: process.platform, arch: process.arch, version: OBS_VERSION,
     installerName: installer?.name ?? null, receivedBytes: 0, totalBytes: installer?.size ?? 0, sha256: installer?.sha256 ?? null,
-    signature: null, obsDetected: false,supportedHost:false,hostVersion:null,extensionPresent:false, cameraRegistration: 'unknown', message: installer ? '第一次使用需安裝 OBS 虛擬鏡頭元件。' : '此平台尚無對應的 OBS 安裝引導。',
+    signature: null, obsDetected: false,supportedHost:false,hostVersion:null,extensionPresent:false, cameraRegistration: 'unknown', message: installer ? '第一次使用需安裝 OBS 虛擬鏡頭元件。' : '請依 OBS 官方說明設定這台電腦。',
   };
   let active: Promise<OBSSetupSnapshot> | undefined;
   let inspection: Promise<OBSSetupSnapshot> | undefined;
@@ -150,7 +150,7 @@ export function registerOBSSetup(options:OBSSetupOptions):OBSInstallerService {
     return inspection;
   };
   const performDownload = async (): Promise<OBSSetupSnapshot> => {
-    if (!installer) throw new Error('此平台尚無對應的 OBS 安裝檔。');
+    if (!installer) throw new Error('請從 OBS 官方網站選擇適用於這台電腦的安裝檔。');
     const signature = await verifyFile();
     if (signature) return publish({ state: 'ready', signature, receivedBytes: installer.size, message: 'OBS 官方安裝檔已核對完成，可開啟安裝程式。' });
     await noReparsePath(folder,true);await mkdir(folder, { recursive: true });await noReparsePath(folder);

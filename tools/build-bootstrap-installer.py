@@ -31,7 +31,7 @@ MAX_MANIFEST = 1024 * 1024
 FIRST_USE = {'firstUseDownloadBytes': 789_711_373, 'firstUseExpandedBytes': 1_395_437_567, 'firstUsePeakDiskBytes': 2_189_343_244}
 PREFIX = 'Belka Avatar Cam-win32-x64/'
 VERSION = '0.1.0-dev.6'
-INSTALLER_UI_REVISION = '2'
+INSTALLER_UI_REVISION = '3'
 PORTABLE_MARKER = b'{"schemaVersion":1,"kind":"belka-portable","dataDirectory":"data"}\n'
 CHUNK = 1024 * 1024
 
@@ -90,7 +90,7 @@ def compile_stub(destination, *, selftest=False):
         command += ['/define:SELFTEST']
     command += ['/reference:' + name for name in ['System.dll', 'System.Core.dll', 'System.Drawing.dll', 'System.Windows.Forms.dll', 'System.Web.Extensions.dll', 'System.IO.Compression.dll']]
     command += [str(normal_path(SOURCE / 'Setup.cs')), str(normal_path(SOURCE / 'SelfTest.cs'))]
-    result = subprocess.run(command, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=60)
+    result = subprocess.run(command, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=60, creationflags=0x08000000)
     if result.returncode:
         raise RuntimeError('C# compile failed:\n' + result.stdout + result.stderr)
     if not destination.is_file() or not 4096 <= destination.stat().st_size <= 2_097_152:
@@ -206,7 +206,7 @@ def append_bundle(stub, payload, manifest, destination):
     return {'bytes': predicted, 'sha256': digest(destination), 'manifestBytes': len(encoded), 'manifestSha256': hashlib.sha256(encoded).hexdigest(), 'payloadBytes': payload.stat().st_size, 'payloadSha256': manifest['payloadSha256'], 'appExpandedBytes': manifest['expandedBytes'], 'entryCount': len(manifest['files']), **FIRST_USE}
 
 def invoke_verifier(stub, bundle):
-    result = subprocess.run([str(stub), '--verify-payload', str(bundle)], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=600)
+    result = subprocess.run([str(stub), '--verify-payload', str(bundle)], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=600, creationflags=0x08000000)
     try:
         value = json.loads(result.stdout)
     except ValueError as error:
@@ -296,7 +296,7 @@ def selftest_package():
     with bad_footer.open('r+b') as output:
         output.seek(-FOOTER.size + 16, 2)
         output.write(struct.pack('<Q', 2**63 - 1))
-    result = subprocess.run([str(stub), '--selftest-package', str(fixture)], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=120)
+    result = subprocess.run([str(stub), '--selftest-package', str(fixture)], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=120, creationflags=0x08000000)
     try:
         evidence = json.loads(result.stdout)
     except ValueError as error:
@@ -390,7 +390,7 @@ def main():
     receipt = {'schemaVersion': 1, 'kind': 'windows-bootstrap-installer', 'file': destination.name, 'version': manifest['version'], 'target': 'win32-x64', 'createdUtc': dt.datetime.now(dt.timezone.utc).isoformat(),
         **measured, **installer_metadata(), **app_identity, 'inputReceiptSha256': digest(receipt_file), 'compiler': compiled, 'verification': verification, 'signedByProject': False, 'productExecuted': False, 'guiOpened': False,
         'portable': True, 'dataDirectory': 'data', 'defaultCreatesShortcuts': False, 'registersApplicationUninstaller': False,
-        'applicationStaged': False, 'firstUseInstall': 'not-tested', 'realOSConsumer': 'not-tested', 'Webex': 'not-tested',
+        'applicationStaged': False, 'firstUseInstall': 'not-tested', 'realOSConsumer': 'not-tested', 'meetingApp': 'not-tested',
         'storagePolicy': 'Candidate remains in dedicated cache. Source ZIP is preserved; root must retire the intermediate ZIP before publishing EXE plus receipt under the release budget.'}
     with destination.with_suffix('.receipt.json').open('x', encoding='utf-8') as output:
         output.write(json.dumps(receipt, ensure_ascii=False, indent=2) + '\n')

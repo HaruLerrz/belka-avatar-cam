@@ -309,7 +309,7 @@ def verify_output(path,plan,expected):
                 need(digest.hexdigest()==row['sha256'],'Non-allowlisted original content changed')
         check_links(expected,links,plan['base'],plan['target'])
     return {'crcAndEveryEntrySHA256':'PASS','nonAllowlistedContentAndMetadata':'PASS','frameworkSymlinks':len(links),'oldDistPrefixFullyReplaced':True,
-            'productExecuted':False,'firstUseInstall':'NOT_RUN','macOSExecution':'NOT_RUN','Gatekeeper':'NOT_RUN','Webex':'NOT_RUN'}
+            'productExecuted':False,'firstUseInstall':'NOT_RUN','macOSExecution':'NOT_RUN','Gatekeeper':'NOT_RUN','meetingApp':'NOT_RUN'}
 
 def output_round(path,src,distribution,identity,execute):
     path=plain(path,missing=True); protected=[src,distribution]
@@ -364,7 +364,7 @@ def main(argv=None):
              'file':plan['filename'],'version':proof['identity']['version'],'target':args.target,'bytes':partial.stat().st_size,'sha256':sha_file(partial),
              'buildIdentity':proof['identity'],'sourceRevision':args.source_revision,'sourceSnapshotSha256':plan['sourceSha'],'files':list(rows.values()),
              'verification':checks,'builtDesktopRepack':summary,'signedByProject':False,'notarized':False,'productExecuted':False,'guiOpened':False,
-             'firstUseInstall':'NOT_RUN','macOSExecution':'NOT_RUN','Gatekeeper':'NOT_RUN','Webex':'NOT_RUN'}
+             'firstUseInstall':'NOT_RUN','macOSExecution':'NOT_RUN','Gatekeeper':'NOT_RUN','meetingApp':'NOT_RUN'}
     if args.target=='win32-x64':
         need(isinstance(plan['bootstrapSizes'],dict),'CPU first-use sizes missing'); receipt['bootstrap']={'sizes':plan['bootstrapSizes']}
     # Receipts contain basenames and relative member names, not input/output paths.

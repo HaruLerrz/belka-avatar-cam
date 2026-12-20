@@ -8,6 +8,8 @@ import argparse,datetime as dt,hashlib,io,json,os,plistlib,re,stat,subprocess,sy
 from dataclasses import dataclass
 from pathlib import Path,PurePosixPath
 from package import ROOT,MANIFEST,MODELS,sha256,native_architecture,source_snapshot,zip_info
+from publication_inputs import publication_notice_inputs,tar_without_demo,source_omission_index,OMISSIONS,project_source_inputs,json_bytes,add_publication_source_arguments,publication_source_options
+from package_dist_policy import include_runtime_dist
 sys.dont_write_bytecode=True
 LIMIT=200_000_000
 RELEASE_LIMIT=1_200_000_000
@@ -135,7 +137,7 @@ def current_identity():
     if len(result.stdout)>16384:raise ValueError('Build identity output bound')
     return json.loads(result.stdout)
 
-def make_plan(target,shared,timestamp):
+def make_plan(target,shared,timestamp,**source_options):
     if target not in ('darwin-arm64','darwin-x64'):raise ValueError('Mac target required')
     app=json.loads(regular(ROOT/'package.json').read_text(encoding='utf-8'))
     identity=json.loads(regular(ROOT/'dist/build-info.json').read_text(encoding='utf-8'))
@@ -177,22 +179,35 @@ def make_plan(target,shared,timestamp):
     for n,t in links.items():resolve_link(n,t,{e.name for e in entries},links)
     destination=base+'BelkaAvatarCam/'
     add(destination+'belka-portable.json',data=b'{"schemaVersion":1,"kind":"belka-portable","dataDirectory":"data"}\n')
-    add(resources+'app/package.json',data=(json.dumps({k:app[k] for k in ('name','version','description','main','private')},ensure_ascii=False,indent=2)+'\n').encode())
+    packaged_app={k:app[k] for k in ('name','version','description','main','private')}
+    packaged_app['belkaMacCameraBackend']='obs-cmioextension'
+    add(resources+'app/package.json',data=(json.dumps(packaged_app,ensure_ascii=False,indent=2)+'\n').encode())
     dist=normal(ROOT/'dist');required={'main.cjs','preload.cjs','renderer/renderer.js','renderer/index.html','renderer/style.css', 'controller-preload.cjs', 'renderer/controller.js', 'renderer/controller.html', 'renderer/controller.css', 'native-motion/native_worker.py', 'native-motion/native_math.py', 'native-motion/speech-motion-v3.json','native-motion/speech-motion-v4.json','native-motion/speech-motion-v4-provenance.json', 'light-motion/light_renderer.py', 'light-motion/component-manifest-win32-x64.json','speaking-motion/speaking_worker.py','speaking-motion/speaking_math.py'};actual=set();stack=[dist]
     while stack:
         for file in sorted(stack.pop().iterdir()):
             file=normal(file)
             if file.is_dir():stack.append(file)
             elif file.is_file():
-                rel=file.relative_to(dist).as_posix();actual.add(rel);add(resources+'app/dist/'+rel,file=file)
+                rel=file.relative_to(dist).as_posix();actual.add(rel)
+                if include_runtime_dist(rel):add(resources+'app/dist/'+rel,file=file)
             else:raise ValueError('Unknown desktop build input')
     if not required<=actual:raise ValueError('Missing complete desktop build')
     for name in ('virtualcam_helper.py','frame_protocol.py'):add(resources+'virtualcam/'+name,file=regular(ROOT/'helpers/virtualcam'/name))
     for name,(digest,size) in MODELS.items():add(resources+'models/'+name,file=pinned([ROOT,shared],'local-data/models/'+name,size,digest),digest=digest)
     for name,file,digest in assets:add(resources+'runtime-bootstrap/'+name,file=file,digest=digest)
-    source,revision,status=source_snapshot(timestamp);add(destination+'SOURCE-CODE.zip',data=source)
+    source,revision,status,publication_source=project_source_inputs(ROOT,timestamp,source_snapshot,identity,**source_options);add(destination+'SOURCE-CODE.zip',data=source)
+    add(destination+'SOURCE-CODE-PROVENANCE.json',data=json_bytes(publication_source))
+    for relative, notice, digest in publication_notice_inputs(ROOT):
+        add(resources+relative,file=notice,digest=digest)
+    source_reports=[]
     for spec in MANIFEST['sources']:
-        add(resources+'licenses/sources/'+spec['name'],file=pinned([ROOT,shared],'.cache/package-downloads/'+spec['name'],spec['size'],spec['sha256']),digest=spec['sha256'])
+        original=pinned([ROOT,shared],'.cache/package-downloads/'+spec['name'],spec['size'],spec['sha256'])
+        if spec['name'] in OMISSIONS:
+            filtered,newname,report=tar_without_demo(original.read_bytes(),spec['name']);source_reports.append(report)
+            add(resources+'licenses/sources/'+newname,data=filtered)
+        else:
+            add(resources+'licenses/sources/'+spec['name'],file=original,digest=spec['sha256'])
+    add(resources+'licenses/sources/BELKA-SOURCE-OMISSIONS.json',data=source_omission_index(source_reports))
     modules=normal(Path(shared)/'node_modules')
     dependencies=[]
     for item in sorted(modules.iterdir()):
@@ -204,10 +219,10 @@ def make_plan(target,shared,timestamp):
         for item in sorted(dependency.iterdir()):
             if item.is_file() and item.name.lower().startswith(('license','licence','copying','notice')):
                 add(resources+'licenses/npm/'+item.relative_to(modules).as_posix(),file=normal(item))
-    readme=('Belka Avatar Cam Mac 候選版（尚無 Mac 實機驗證）\n\n先完整解壓縮。使用 Finder 把外層「Belka Avatar Cam.app」本身拖進旁邊的「BelkaAvatarCam」資料夾，再開啟裡面的 App。這是一次明確安裝步驟；不要直接開啟外層待安裝的 App。\n完成後，App、belka-portable.json 與同層 data 在同一目的資料夾；關閉程式後，可把整個目的資料夾搬到本人選擇的本機可寫位置或整包移除。照片、模型與設定不會寫進 .app，也不會在缺標記時默默安裝到 App Support。\n本候選尚未由專案簽章／公證，Gatekeeper、Finder 啟動、CPU 生成與 Webex 都待 Mac 本人實測。Apple 官方示例是以 Finder 移動 App 本身，不承諾只移動父資料夾可解除隔離；程式不偵測或推算原始 translocation 位置、不移除隔離標記、不更改系統安全設定。\n\n第一次依介面下載官方 OBS，放入應用程式並開啟；本人依 macOS 允許 Camera Extension，再按 OBS Start Virtual Camera、Stop，然後關閉 OBS。不需要設定 scene。首次開 OBS 可能啟用本人既有 OBS 來源，請自行確認；Belka 不背景開啟或修改 OBS 設定。之後 Belka 直接送畫面至 OBS Virtual Camera，日常不需 OBS 開著。\nWebex 請選 OBS Virtual Camera；組織管理員可能禁止 Mac 虛擬鏡頭，需另行確認。\n\n此版 Mac 使用 CPU，Apple GPU/MPS 未驗證，每張照片可能需要數十分鐘。先確認下載量再安裝；完成後沿用動態，無麥克風／攝影機驅動與聲音同步。\n'+f'完整首次 AI／鏡頭 Python 元件下載 {m["sizes"]["downloadBytes"]:,} bytes；另需官方 OBS 主程式，詳介面。展開／尖峰磁碟依保守上界列出，不是已量測實機值。\n主程式低於 200 MB 不代表完整首次下載低於 200 MB。\n')
+    readme=('Belka Avatar Cam｜Mac 實驗版\n\n先完整解壓縮。使用 Finder 把外層「Belka Avatar Cam.app」本身拖進旁邊的「BelkaAvatarCam」資料夾，再開啟裡面的 App。這是一次明確安裝步驟；不要直接開啟外層待安裝的 App。\n完成後，App、belka-portable.json 與同層 data 在同一目的資料夾；關閉程式後，可把整個目的資料夾搬到本人選擇的本機可寫位置或整包移除。照片、模型與設定不會寫進 .app，也不會在缺標記時默默安裝到 App Support。\n此 Mac 實驗版未簽章、未公證，缺少 Mac 實機測試。若系統阻擋開啟，請保留安全設定。\n\n第一次依介面下載官方 OBS，放入應用程式並開啟；本人依 macOS 允許 Camera Extension，再按 OBS Start Virtual Camera、Stop，然後關閉 OBS。不需要設定 scene。首次開 OBS 可能啟用本人既有 OBS 來源，請自行確認；Belka 不背景開啟或修改 OBS 設定。之後 Belka 直接送畫面至 OBS Virtual Camera，日常不需 OBS 開著。\n請在會議軟體選擇 OBS Virtual Camera；組織管理員可能禁止 Mac 虛擬鏡頭，需另行確認。\n\n此版 Mac 使用 CPU 製作動態，每張照片可能需要數十分鐘。先確認下載量再安裝；完成後沿用動態，無麥克風／攝影機驅動與聲音同步。\n'+f'完整首次 AI／鏡頭 Python 元件下載 {m["sizes"]["downloadBytes"]:,} bytes；另需官方 OBS 主程式，詳介面。展開與安裝期間的磁碟需求為估計上限。\n首次下載總量包含主程式和另選的元件。\n')
     add(base+'START-HERE.txt',data=readme.encode('utf-8'))
     add(destination+'START-HERE.txt',data=readme.encode('utf-8'))
-    inputs={'schemaVersion':1,'kind':'macos-obs-bootstrap-candidate','target':target,'version':app['version'],'buildIdentity':identity,'electron':artifact,'originalElectronMain':ORIGINAL_MAIN_PINS[target],'nestedMachOPolicy':'unchanged bytes from fixed official Electron archive; no executable editing','installation':{'method':'explicit-Finder-move-app-into-adjacent-folder','initialApp':bundle,'destinationFolder':destination,'portableMarker':destination+'belka-portable.json','dataDirectoryAfterInstall':destination+'data','FinderAndGatekeeperAcceptance':'NOT_RUN'},'runtimeManifestSha256':assets[0][2],'runtimeSizes':m['sizes'],'cameraBackend':'obs-cmioextension','embeddedPythonRuntime':False,'embeddedNeuralModels':False,'signedByProject':False,'notarized':False,'macOSExecution':'NOT_RUN','Webex':'NOT_RUN'}
+    inputs={'publicationSource':publication_source,'schemaVersion':1,'kind':'macos-obs-bootstrap-candidate','target':target,'version':app['version'],'buildIdentity':identity,'electron':artifact,'originalElectronMain':ORIGINAL_MAIN_PINS[target],'nestedMachOPolicy':'unchanged bytes from fixed official Electron archive; no executable editing','installation':{'method':'explicit-Finder-move-app-into-adjacent-folder','initialApp':bundle,'destinationFolder':destination,'portableMarker':destination+'belka-portable.json','dataDirectoryAfterInstall':destination+'data','FinderAndGatekeeperAcceptance':'NOT_RUN'},'runtimeManifestSha256':assets[0][2],'runtimeSizes':m['sizes'],'cameraBackend':'obs-cmioextension','embeddedPythonRuntime':False,'embeddedNeuralModels':False,'signedByProject':False,'notarized':False,'macOSExecution':'NOT_RUN','meetingApp':'NOT_RUN'}
     add(resources+'BOOTSTRAP-PACKAGE-INPUTS.json',data=(json.dumps(inputs,ensure_ascii=False,indent=2)+'\n').encode())
     return {'entries':entries,'electron':electron,'electronSha256':artifact['sha256'],'base':base,'bundle':bundle,'links':links,'inputs':inputs,'sourceRevision':revision,'sourceSnapshotSha256':hashlib.sha256(source).hexdigest()}
 
@@ -254,11 +269,11 @@ def verify(file,rows,bundle,target):
         if marker not in expected or base+'belka-portable.json' in expected:raise ValueError('Missing explicit Finder install destination marker')
         if json.loads(archive.read(marker))!={'schemaVersion':1,'kind':'belka-portable','dataDirectory':'data'}:raise ValueError('Invalid portable install marker')
         if any(n.startswith(base+'BelkaAvatarCam/data/') for n in expected):raise ValueError('Candidate must never contain user data')
-    return {'crc':'PASS','allEntrySHA256':'PASS','macElectronArchitecture':'PASS','relativeSymlinks':'PASS','symlinkCount':len(links),'macOSExecution':'NOT_RUN','Gatekeeper':'NOT_RUN','Webex':'NOT_RUN'}
+    return {'crc':'PASS','allEntrySHA256':'PASS','macElectronArchitecture':'PASS','relativeSymlinks':'PASS','symlinkCount':len(links),'macOSExecution':'NOT_RUN','Gatekeeper':'NOT_RUN','meetingApp':'NOT_RUN'}
 
-def package(target,shared,check_only):
+def package(target,shared,check_only,**source_options):
     now=dt.datetime.now(dt.timezone.utc);stamp=now.strftime('%Y%m%dT%H%M%SZ');timestamp=(now.year,now.month,now.day,now.hour,now.minute,now.second)
-    plan=make_plan(target,shared,timestamp);counter=Sink(LIMIT);rows=stream(plan,counter,timestamp)
+    plan=make_plan(target,shared,timestamp,**source_options);counter=Sink(LIMIT);rows=stream(plan,counter,timestamp)
     print(json.dumps({'status':'DRY-PASS','target':target,'zipBytes':counter.count,'expandedBytes':sum(r['bytes'] for r in rows),'symlinkCount':len(plan['links']),'firstUse':plan['inputs']['runtimeSizes'],'downloadsPerformed':0}))
     if check_only:return
     release=ROOT/'release';release.mkdir(exist_ok=True);normal(release)
@@ -288,5 +303,5 @@ def release_usage(release):
     return total
 
 def main():
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--target',required=True,choices=['darwin-arm64','darwin-x64']);ap.add_argument('--shared-root',type=Path,required=True);ap.add_argument('--check-inputs',action='store_true');args=ap.parse_args();package(args.target,normal(args.shared_root),args.check_inputs)
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--target',required=True,choices=['darwin-arm64','darwin-x64']);ap.add_argument('--shared-root',type=Path,required=True);ap.add_argument('--check-inputs',action='store_true');add_publication_source_arguments(ap);args=ap.parse_args();package(args.target,normal(args.shared_root),args.check_inputs,**publication_source_options(args))
 if __name__=='__main__':main()

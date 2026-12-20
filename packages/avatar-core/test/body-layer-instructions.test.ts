@@ -14,12 +14,12 @@ test('stage two splits only the approved full scene and preserves identity rathe
 });
 test('normal delivery uses independent alpha-person and opaque-room tool operations on the same canvas',()=>{
  const s=bodyLayerInstructions(source);
- for(const t of ['分兩次獨立影像編輯操作','不要把兩張併成一張','先呼叫影像編輯工具並啟用透明背景輸出','真正的 alpha 透明通道','另一次影像編輯','每個像素都必須不透明','相同的完整畫布','相同像素尺寸','完整保留原圖的寬高','不要把人物緊邊裁切','不需要手工對齊','人物層不得包含椅背','椅子、桌子、家具全部留在第二張背景原位置','不補造被椅桌遮住的身體','不能保留人形透明洞','平面 ZIP','任何正常檔名','與已確認完整圖一起對照','無法還原'])assert(s.includes(t),t);
+ for(const t of ['分兩次獨立影像編輯操作','不要把兩張併成一張','先呼叫影像編輯工具並啟用透明背景輸出','真正的 alpha 透明通道','另一次影像編輯','每個像素都必須不透明','相同的完整畫布','相同像素尺寸','完整保留原圖的寬高','不要把人物緊邊裁切','不需要手工對齊','人物層不得包含椅背','椅子、桌子、家具全部留在第二張背景原位置','不補造被椅桌遮住的身體','不能保留人形透明洞','平面 ZIP','任何正常檔名','與已確認完整圖一起對照','遮住的區域請依鄰近紋理、透視和光線自然補全'])assert(s.includes(t),t);
  assert.doesNotMatch(s,/json|schema|source_id|source_sha|canonical|metadata|\bhash\b|sha-?256/i);
 });
 test('file inspection is conditional and the user is never asked to inspect or repair exported files',()=>{
  const s=bodyLayerInstructions(source);
- for(const t of ['若你有檔案檢查工具','讀取人物 PNG 的 alpha','若沒有，請正確啟用透明輸出模式','不宣稱已讀檔驗證','不要求使用者自行檢查或修檔','不能以實色背景或畫出的棋盤格冒充透明'])assert(s.includes(t),t);
+ for(const t of ['若你有檔案檢查工具','讀取人物 PNG 的 alpha','若沒有，請正確啟用透明輸出模式','只回報實際檢查過的項目','不要求使用者自行檢查或修檔','不能以實色背景或畫出的棋盤格冒充透明'])assert(s.includes(t),t);
 });
 test('solid colour is only an intermediate after actual tool failure and must become alpha before final delivery',()=>{
  const s=bodyLayerInstructions(source),fallback=s.indexOf('只有本次工具確實無法直接輸出透明 PNG 時');assert(fallback>s.indexOf('先呼叫影像編輯工具並啟用透明背景輸出'));
@@ -40,7 +40,7 @@ test('person button requests one independent true-alpha edit and preserves an al
 });
 test('room button requests one opaque edit that removes people but keeps the original furniture',()=>{
  const s=bodyLayerRoomInstructions(source);
- for(const t of ['本次只產出一張完整不透明空房間 PNG，不產人物圖','獨立呼叫影像編輯工具並使用不透明輸出','不啟用透明背景','每個像素都必須不透明','只移除所有人物','不能再生成任何人物','椅背、椅腳、桌子、家具與其他房間物件全部保留在原位置','不改原圖可見背景','無法還原','若你有檔案檢查工具','不要求使用者自行檢查或修檔','這次只回傳一張','已正確的人物圖原樣保留'])assert(s.includes(t),t);
+ for(const t of ['本次只產出一張完整不透明空房間 PNG，不產人物圖','獨立呼叫影像編輯工具並使用不透明輸出','不啟用透明背景','每個像素都必須不透明','只移除所有人物','不能再生成任何人物','椅背、椅腳、桌子、家具與其他房間物件全部保留在原位置','不改原圖可見背景','遮住的區域請依鄰近紋理、透視和光線自然補全','若你有檔案檢查工具','不要求使用者自行檢查或修檔','這次只回傳一張','已正確的人物圖原樣保留'])assert(s.includes(t),t);
  assert(!s.includes('純色底'));assert(!s.includes('啟用透明背景輸出'));assert(!s.includes('保留原圖同一位本人'));
 });
 test('both single-output instructions bind the approved full canvas and retain the final pair import contract',()=>{

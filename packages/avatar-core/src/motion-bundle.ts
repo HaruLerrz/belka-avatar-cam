@@ -213,8 +213,7 @@ export function importMotionBundle(input:readonly NamedBytes[],options:MotionBun
   distinctFrames[id]=unique.size;atlases[id]={png:png.slice(),width,height};
  }
  return {manifest:JSON.parse(JSON.stringify(manifest)) as MotionManifest,sourcePng:sourcePng.slice(),...(neutral?{neutral}:{}),...(bodyLean?{bodyLean}:{}),atlases,stats:{decodedBytes,distinctFrames},warnings:[
-  '已核對來源、圖集雜湊、實際尺寸與共用中性首尾；仍須確認人物相似度、中性閉嘴、背景及完整動態品質。',
-  '播放使用預生成影格，不需 Python 或 CUDA；格式驗證不代表 GUI、目標平台或會議軟體已通過驗收。',
+  '請在預覽中檢查眨眼、嘴型和人物邊緣，並確認背景保持固定。',
  ]};
 }
 

@@ -1,0 +1,1250 @@
+{
+  "schemaVersion": 1,
+  "kind": "MAIN_BASED_FUNCTIONAL_INTEGRATION_DELIVERY_WITH_SCOPED_LOCAL_PROOF",
+  "recordedDateTaipei": "2026-12-15",
+  "workOrder": "https://github.com/HaruLerrz/belka-avatar-cam/pull/6#issuecomment-7690475946",
+  "refs": {
+    "mainBase": "75b7410892d2be80646b589a6de62d2a97c62a7d",
+    "pr5Source": "dc591759bca913939f1366057ed60a0536327047",
+    "pr6Source": "456b777cf204a94d8d47924dd2f3f96eafc27e44",
+    "publicIntegrationCodeCommit": "bfe845ba00b38eb6b551d634c270c8cc105a06c9",
+    "originalTestedLocalIntegrationIdentitySha256": "ba46abeba5ff6698c1c6c8f13eb661e94a094b2f98037c646cb1678a4921fab4",
+    "cleanPackagedSourceCommit": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+    "deliveryDocumentationCommit": "The Git commit containing this receipt. Test logs bind original local A0; public A differs only in one non-runtime notice-provenance record. Packaged source B is independently pinned.",
+    "draftBranch": "codex/main-functional-integration-20261214"
+  },
+  "engineeringDiffAtTestedCode": {
+    "files": 48,
+    "insertions": 2157,
+    "deletions": 161,
+    "READMEEqualsMain": true,
+    "newDependencies": false,
+    "productionFiles": 136,
+    "sourceFingerprint": "2c3a777098d57eff121c6403e98736ee1a47dfdc44c223103089b98fc0d4dff6"
+  },
+  "hostObservationAfterProof": {
+    "osVersion": "Microsoft Windows NT 10.0.26300.0",
+    "osArchitecture": "X64",
+    "shellProcessArchitecture": "X64",
+    "observationDateTaipei": "2026-12-15",
+    "observedAfterProofNotCapturedByOriginalProof": true
+  },
+  "tests": [
+    {
+      "receiptAlias": "tsc-result.json",
+      "task": "tsc",
+      "startedUtc": "2026-12-14T08:01:45.889051+00:00",
+      "durationSeconds": 0.906,
+      "exitCode": 0,
+      "nodeVersion": "v24.24.0",
+      "pythonVersion": "3.10.11",
+      "command": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "counts": {},
+      "rawLogSha256": "a3680b6601c39b586ea892ad2bbaa58a7f72b62a64f73917b09aa8c5f188110e",
+      "logPublic": false
+    },
+    {
+      "receiptAlias": "build-result.json",
+      "task": "build",
+      "startedUtc": "2026-12-14T08:16:03.582477+00:00",
+      "durationSeconds": 0.734,
+      "exitCode": 0,
+      "nodeVersion": "v24.24.0",
+      "pythonVersion": "3.10.11",
+      "command": [
+        "tools/build.mjs"
+      ],
+      "counts": {},
+      "rawLogSha256": "dee46fadfc523de7b66d73a729f41bd1d5e737f5999675397cc6adb7485621d1",
+      "logPublic": false
+    },
+    {
+      "receiptAlias": "core-regression-result.json",
+      "task": "core-regression",
+      "startedUtc": "2026-12-14T07:40:06.970352+00:00",
+      "durationSeconds": 64.61,
+      "exitCode": 1,
+      "nodeVersion": "v24.24.0",
+      "pythonVersion": "3.10.11",
+      "command": [
+        "tools/test.mjs"
+      ],
+      "counts": {
+        "tests": 683,
+        "pass": 681,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "rawLogSha256": "4fe653a30a885a61e665b47b127d6c20a44f482277743cc8435401bc4ded6218",
+      "logPublic": false
+    },
+    {
+      "receiptAlias": "windows/windows-metadata-targeted-serial-result-20261214-v1.json",
+      "startedUtc": "2026-12-14T07:58:35.940600+00:00",
+      "finishedUtc": "2026-12-14T07:58:46.043284+00:00",
+      "durationSeconds": 10.094,
+      "actualExitCode": 0,
+      "nodeVersion": "v24.24.0",
+      "command": [
+        "<CODEX_BUNDLED_NODE_24.24.0>",
+        "--test",
+        "--test-reporter=tap",
+        "--test-concurrency=1",
+        "build/test/component-storage.test.mjs",
+        "build/test/portable-storage.test.mjs"
+      ],
+      "counts": {
+        "tests": 27,
+        "pass": 27,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "receiptAlias": "core-regression-serial-result.json",
+      "task": "core-regression-serial",
+      "startedUtc": "2026-12-14T08:01:31.493971+00:00",
+      "durationSeconds": 221.234,
+      "exitCode": 0,
+      "nodeVersion": "v24.24.0",
+      "pythonVersion": "3.10.11",
+      "command": [
+        "node",
+        "inline exact tools/test.mjs build loop for all current tests",
+        "node --test --test-reporter=tap --test-concurrency=1"
+      ],
+      "counts": {
+        "tests": 683,
+        "pass": 683,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "rawLogSha256": "a8d1388d7da050fd514a37789f73573476f4b0e75aa633cd07b28adc9bf27923",
+      "logPublic": false
+    },
+    {
+      "receiptAlias": "startup-targeted-result.json",
+      "task": "startup-targeted",
+      "startedUtc": "2026-12-14T07:21:27.204369+00:00",
+      "durationSeconds": 8.797,
+      "exitCode": 0,
+      "nodeVersion": "v24.24.0",
+      "pythonVersion": "3.10.11",
+      "command": [
+        "node",
+        "inline esbuild seven startup/persistence tests, then node --test --test-reporter=tap"
+      ],
+      "counts": {
+        "tests": 57,
+        "pass": 57,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "rawLogSha256": "7dc46c36c1e53b719926f618fe6e74ea0a906eb3e91e76f2cfd558c463f78757",
+      "logPublic": false
+    },
+    {
+      "receiptAlias": "startup-guards-result.json",
+      "task": "startup-guards",
+      "startedUtc": "2026-12-14T07:21:54.465984+00:00",
+      "durationSeconds": 0.703,
+      "exitCode": 0,
+      "nodeVersion": "v24.24.0",
+      "pythonVersion": "3.10.11",
+      "command": [
+        "-B",
+        "tools/startup-benchmark/test_guards.py"
+      ],
+      "counts": {
+        "tests": 14,
+        "status": "OK"
+      },
+      "rawLogSha256": "451616d9457fcb10282d9070dc4b283c06177e0a0261ec097297ceb25edc90f2",
+      "logPublic": false
+    },
+    {
+      "receiptAlias": "bootstrap-package-fixtures-result.json",
+      "task": "bootstrap-package-fixtures",
+      "startedUtc": "2026-12-14T08:12:01.100925+00:00",
+      "durationSeconds": 0.282,
+      "exitCode": 0,
+      "nodeVersion": "v24.24.0",
+      "pythonVersion": "3.10.11",
+      "command": [
+        "-B",
+        "tools/test_package_bootstrap.py"
+      ],
+      "counts": {
+        "tests": 8,
+        "status": "OK"
+      },
+      "rawLogSha256": "6ed422d4e00369de6491a68e4b42889635489a5f2c3aaaa36f732a68c2d7cb21",
+      "logPublic": false
+    },
+    {
+      "receiptAlias": "mac-package-fixtures-result.json",
+      "task": "mac-package-fixtures",
+      "startedUtc": "2026-12-14T08:12:00.231247+00:00",
+      "durationSeconds": 0.359,
+      "exitCode": 0,
+      "nodeVersion": "v24.24.0",
+      "pythonVersion": "3.10.11",
+      "command": [
+        "-B",
+        "tools/test_package_macos_bootstrap.py"
+      ],
+      "counts": {
+        "tests": 12,
+        "status": "OK"
+      },
+      "rawLogSha256": "dd9b0ad40f616d86a0d535a98df61dd354c737c23828647aa0e89b9d14c607c0",
+      "logPublic": false
+    },
+    {
+      "receiptAlias": "runtime-installer-fixtures-result.json",
+      "task": "runtime-installer-fixtures",
+      "startedUtc": "2026-12-14T08:11:59.740984+00:00",
+      "durationSeconds": 1.797,
+      "exitCode": 0,
+      "nodeVersion": "v24.24.0",
+      "pythonVersion": "3.10.11",
+      "command": [
+        "-B",
+        "tools/runtime-bootstrap/test_installer.py"
+      ],
+      "counts": {
+        "tests": 18,
+        "status": "OK"
+      },
+      "rawLogSha256": "b6a04d91d7757b4e7c3b78ccd139e572c2a429c0a2d418aee4ac977bc786a0ff",
+      "logPublic": false
+    },
+    {
+      "receiptAlias": "publication-golden-result.json",
+      "task": "publication-golden",
+      "startedUtc": "2026-12-14T08:10:50.898822+00:00",
+      "durationSeconds": 0.828,
+      "exitCode": 0,
+      "nodeVersion": "v24.24.0",
+      "pythonVersion": "3.10.11",
+      "command": [
+        "-B",
+        "tools/test_publication_inputs.py",
+        "PublicationInputsTests.test_fixed_cached_archives_match_published_safe_bytes_and_index",
+        "-v"
+      ],
+      "counts": {
+        "tests": 1,
+        "status": "OK"
+      },
+      "rawLogSha256": "ca7d8046ff87e9bef3236c700b5fc196abc154374a2fd8b43fcd009a4d16cbca",
+      "logPublic": false
+    },
+    {
+      "receiptAlias": "clean-runtime-contract-final-source-result.json",
+      "step": "runtime-contract",
+      "startedUtc": "2026-12-15T01:30:39.622408+00:00",
+      "seconds": 2.734,
+      "actualExitCode": 0,
+      "commandAlias": "python -B tools/runtime-bootstrap/test_installer.py",
+      "tests": 18,
+      "rawLogSha256": "8a92ba4b85a5d38ffdd964e1218291d8d0573d43020132bc4fb87715b0b06346",
+      "rawLogPublic": false
+    },
+    {
+      "receiptAlias": "clean-build-result.json",
+      "step": "build",
+      "startedUtc": "2026-12-15T01:25:38.471732+00:00",
+      "seconds": 1.828,
+      "actualExitCode": 0,
+      "commandAlias": "node tools/build.mjs",
+      "tests": null,
+      "rawLogSha256": "dee46fadfc523de7b66d73a729f41bd1d5e737f5999675397cc6adb7485621d1",
+      "rawLogPublic": false
+    },
+    {
+      "receiptAlias": "clean-payload-result.json",
+      "step": "payload",
+      "startedUtc": "2026-12-15T01:25:53.998954+00:00",
+      "seconds": 111.234,
+      "actualExitCode": 0,
+      "commandAlias": "python -B tools/package-bootstrap.py + four pinned publication source options",
+      "tests": null,
+      "rawLogSha256": "28371af44f8745df1e7181f7def6bb81ca814d38429e35e35e46adb24715e126",
+      "rawLogPublic": false
+    },
+    {
+      "receiptAlias": "clean-sfx-result.json",
+      "step": "sfx",
+      "startedUtc": "2026-12-15T01:28:25.590406+00:00",
+      "seconds": 20.641,
+      "actualExitCode": 0,
+      "commandAlias": "python -B tools/build-bootstrap-installer.py --payload NEW --receipt NEW --output NEW",
+      "tests": null,
+      "rawLogSha256": "51967082b3387aefa9277d84cce6835cfa552f0ce18bec7f0a7053c258043a77",
+      "rawLogPublic": false
+    }
+  ],
+  "windowsDifferentialTests": [
+    {
+      "test": "dist-policy",
+      "startedUtc": "2026-12-14T07:28:15.927494+00:00",
+      "finishedUtc": "2026-12-14T07:28:16.130655+00:00",
+      "seconds": 0.204,
+      "actualExitCode": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "public": false
+      },
+      "stderr": {
+        "bytes": 315,
+        "sha256": "674a6f1a6bd38503bbea7564075febe5ecd4d21c34d88f38e6262f2f4864ea4c",
+        "public": false
+      },
+      "passed": 2,
+      "failed": 0,
+      "status": "PASS"
+    },
+    {
+      "test": "owned-process-lifecycle",
+      "startedUtc": "2026-12-14T07:28:16.130655+00:00",
+      "finishedUtc": "2026-12-14T07:28:16.616970+00:00",
+      "seconds": 0.484,
+      "actualExitCode": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "public": false
+      },
+      "stderr": {
+        "bytes": 590,
+        "sha256": "693e246aa6240fb146718204c7270131aa4de179e3df4aa096d841863585d1b7",
+        "public": false
+      },
+      "passed": 5,
+      "failed": 0,
+      "status": "PASS"
+    },
+    {
+      "test": "installer-tiny-selftest",
+      "startedUtc": "2026-12-14T07:28:16.616970+00:00",
+      "finishedUtc": "2026-12-14T07:28:29.253717+00:00",
+      "seconds": 12.641,
+      "actualExitCode": 0,
+      "stdout": {
+        "bytes": 343,
+        "sha256": "bba7ada515de42ed4abac5930e7344216e26265724c6f495c3ba1f1951871c6f",
+        "public": false
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "public": false
+      },
+      "passed": 44,
+      "failed": 0,
+      "status": "pass"
+    },
+    {
+      "test": "full-proof-tiny-arguments",
+      "startedUtc": "2026-12-14T07:28:29.260760+00:00",
+      "finishedUtc": "2026-12-14T07:28:31.785698+00:00",
+      "seconds": 2.516,
+      "actualExitCode": 0,
+      "stdout": {
+        "bytes": 287,
+        "sha256": "6d837b611c3d3293c08b0a85aa8ea60b3e744d11a158bee58855b805ea725db3",
+        "public": false
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "public": false
+      },
+      "passed": 7,
+      "failed": 0,
+      "status": "PASS"
+    }
+  ],
+  "blinkMac": {
+    "result": "PASS",
+    "typescript": {
+      "tests": 61,
+      "pass": 61,
+      "fail": 0,
+      "exitCode": 0,
+      "node": "v24.24.0",
+      "command": "CodexPrimaryRuntime node run-targeted.mjs (esbuild exact four tests; node --test --test-reporter=tap)"
+    },
+    "python": {
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "exitCode": 0,
+      "python": "3.10.11",
+      "command": "python -B tools/test_stage_native_macos.py"
+    },
+    "mainWiring": "five integration points verified in shared main.ts; no child edits to main.ts",
+    "scope": "deterministic synthetic/offline code and file fixtures only",
+    "notRun": [
+      "GUI",
+      "Mac Xcode compilation",
+      "signing",
+      "notarization",
+      "Gatekeeper",
+      "native camera activation",
+      "Webex"
+    ],
+    "initialStagingFailure": "publication_inputs.py missing; resolved by authorized privacy dependency port; initial log preserved",
+    "runnerState": "After completed receipt, exec session 34933 returned no additional output on two polls; exact node runner/git command process query returned zero matches. No unrelated process terminated.",
+    "writesComplete": true
+  },
+  "originalPublicationSuiteEvidenceLimit": {
+    "terminalReportedRan": 19,
+    "terminalReportedSkipped": 1,
+    "terminalReportedPassed": 18,
+    "originalRawLog": "NOT_SAVED",
+    "uniqueGoldenSupplementPassed": 1,
+    "uniqueCasesCoveredAcrossBoth": 19,
+    "claimOriginalRawLogIndependentlyRead": false
+  },
+  "initialCoreFailureDisposition": {
+    "initialPass": 681,
+    "initialFail": 2,
+    "portableCauseObserved": "ETIMEDOUT",
+    "componentInnerCause": "NOT_RETAINED_BY_ORIGINAL_ASSERTION",
+    "sharedHelperPressureCause": "INFERENCE_ONLY",
+    "timeoutMsUnchanged": 5000,
+    "targetedSerialPassed": 27,
+    "fullSerialPassed": 683,
+    "testOrProductionTimeoutRelaxed": false
+  },
+  "sourcePublicationRepair": {
+    "publicCodeCommit": "bfe845ba00b38eb6b551d634c270c8cc105a06c9",
+    "publicDiffToMain": {
+      "files": 48,
+      "insertions": 2150,
+      "deletions": 161
+    },
+    "receipt": {
+      "schemaVersion": 1,
+      "kind": "UNPUBLISHED_OUTBOUND_SOURCE_PROVENANCE_REPAIR",
+      "oldTestedIntegrationIdentitySha256": "ba46abeba5ff6698c1c6c8f13eb661e94a094b2f98037c646cb1678a4921fab4",
+      "changedFiles": 1,
+      "sourceGuideOnly": true,
+      "productionChanges": 0,
+      "noticeContentPreserved": true,
+      "newProvenanceEqualsActuallyPackagedCleanSource": true,
+      "oldPrivateInputAliases": [
+        "OLD_PUBLIC_FP_75EB"
+      ],
+      "newKnownPrefixHits": 0,
+      "priorBytesSha256": "764829070abd46d0e97dd615d2be1b8b6a6b801d97706dd769f1a09ba85657da",
+      "newBytesSha256": "3515c1b781e5b98698c5348eb633c456cad09e25feb0df902a35ab7201504e5e",
+      "remoteBranchPreviouslyAbsent": true,
+      "remoteHistoryChanged": false
+    },
+    "originalTestedA0Mapping": "Controlled local mapping only; original A0 was not pushed. Exact test evidence is retained, not claimed rerun at public A.",
+    "productionRowsAfterRepair": {
+      "schemaVersion": 1,
+      "publicCodeCommit": "bfe845ba00b38eb6b551d634c270c8cc105a06c9",
+      "cleanSourceCommit": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+      "allNormalizedProductionRowsEqual": true,
+      "files": 136,
+      "sourceFingerprint": "2c3a777098d57eff121c6403e98736ee1a47dfdc44c223103089b98fc0d4dff6",
+      "testsRepeated": false
+    },
+    "originalNoticesUnchanged": true,
+    "remoteHistoryRewritten": false
+  },
+  "testSourceScope": "Core/targeted receipts are original local A0; clean-* steps are packaged source B. Public A has only the separately recorded non-runtime provenance repair, so trusted product tests are reused.",
+  "cleanSource": {
+    "receipt": "privacy/independent-clean-source-verification-20261215.json",
+    "bytes": 2046,
+    "sha256": "70287b50e6598ad8ca9430e2c40dadde44ae867599da138b6d61cfa6c5f75f43",
+    "result": {
+      "schemaVersion": 1,
+      "kind": "INDEPENDENT_CLEAN_SOURCE_SCOPED_VERIFICATION",
+      "sourceRevision": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+      "integrationIdentitySha256": "ba46abeba5ff6698c1c6c8f13eb661e94a094b2f98037c646cb1678a4921fab4",
+      "sourceFileCount": 501,
+      "zeroParent": true,
+      "gitCleanBeforeAndAfter": true,
+      "policySha256": "dd4d5d933be7a9e275f79016226322454f42119b0d0deb67523cb942e5eb14bc",
+      "policyEntries": 499,
+      "allPolicyModesBytesSHA256": "PASS",
+      "allDiskEqualsGitRaw": "PASS",
+      "canonicalArchive": {
+        "bytes": 3526199,
+        "sha256": "50718373139d1f5e60f798cd0e503391ccaddbb9d30cf0b2ff009f6f2656582a",
+        "all501FileBytesModes": "PASS"
+      },
+      "knownReferenceGate": {
+        "inputSha256": "bc78650813ce63d90a24dc19be30bf2d98a797d4d202a07687c9642a1e55931a",
+        "groups": 22,
+        "matches": 0,
+        "encodings": [
+          "UTF8",
+          "UTF16LE",
+          "UTF16BE"
+        ],
+        "slashJsonAndPointerVariants": true,
+        "scope": "Configured references only; not universal privacy clearance."
+      },
+      "production": {
+        "files": 136,
+        "allNormalizedFileRowsEqualIntegration": true,
+        "sourceFingerprint": "2c3a777098d57eff121c6403e98736ee1a47dfdc44c223103089b98fc0d4dff6",
+        "packageJSONRawUnchanged": true,
+        "newFamilyMarkerAdded": false
+      },
+      "licenseFilesCompared": 5,
+      "allLicenseBytesModesUnchanged": "PASS",
+      "undici1090ByteNoticePin": "PASS",
+      "undiciHistoricalRetrievalPointersRemoved": true,
+      "sourceDifferences": {
+        "omittedHistoricalRecords": 8,
+        "omittedOneOffTools": 2,
+        "addedPolicyAndCuration": 2,
+        "restatedGuidanceAndProvenance": 2,
+        "rawPinRepresentationOnly": 3,
+        "sourceOnlyAttributesAndContract": 2
+      },
+      "sourceCurationContainsExactPreCurationGitLocator": false,
+      "technicalIntegrity": "PASS",
+      "disposition": "GO_PACKAGE_SCOPED",
+      "limits": [
+        "Source and configured-reference integrity only. No new package scanned. No device/Webex/opaque/legal/global-history clearance."
+      ],
+      "worktreesModified": false,
+      "network": false,
+      "productAppExecuted": false
+    }
+  },
+  "directLocatorSupplement": {
+    "receipt": "privacy/independent-clean-source-direct-locator-supplement-20261215.json",
+    "bytes": 769,
+    "sha256": "e653e929e2a0bf8674f052d5259262bdfe3c1df5f4b6250b5155d9eda408a33b",
+    "result": {
+      "schemaVersion": 1,
+      "kind": "INDEPENDENT_DIRECT_PRE_CURATION_PROJECT_LOCATOR_SUPPLEMENT",
+      "sourceRevision": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+      "filesActuallyRead": 501,
+      "countsByAliasAndPrefixLength": {
+        "INTEGRATION_A": {
+          "7": 0,
+          "12": 0,
+          "40": 0
+        },
+        "MAIN_CURRENT": {
+          "7": 0,
+          "12": 0,
+          "40": 0
+        },
+        "PR6_CURRENT": {
+          "7": 0,
+          "12": 0,
+          "40": 0
+        },
+        "PR5_CURRENT": {
+          "7": 0,
+          "12": 0,
+          "40": 0
+        }
+      },
+      "disposition": "PASS_SCOPED",
+      "scope": "Explicit current integration/main/PR5/PR6 project identity ASCII tokens only; complements full known22 three-encoding gate, not all-history clearance.",
+      "sourceWorktreesModified": false,
+      "network": false
+    }
+  },
+  "newWindowsCandidate": {
+    "deliveryFile": "belka-avatar-cam-0.1.0-dev.6-integration-clean-20261215-r1-2c3a777098d5-e6b326586c4f-win32-x64-Setup.exe",
+    "bytes": 197988546,
+    "sha256": "ee23298cbeb4bf23c77d6219773271cf1b6cfee469e8d3acf3f8fc5e7a734500",
+    "builderOriginalAlias": "belka-avatar-cam-0.1.0-dev.6-integration-clean-20261215-r1-e6b326586c4f-win32-x64-Setup.exe",
+    "aliasesAreSameNewBinary": true,
+    "renamedOldHeldCandidate": false,
+    "payload": {
+      "file": "belka-avatar-cam-0.1.0-dev.6-bootstrap-20261215T012554Z-win32-x64.zip",
+      "bytes": 197866057,
+      "sha256": "8e3c62efe5d4fdcdd2e6478cd52a7002578fe8e8e2aa16301e9824d800f93394"
+    },
+    "deliveryStatus": "LOCAL_ONLY_NOT_PUBLISHED",
+    "projectSigned": false
+  },
+  "privacy": {
+    "receipt": "new-windows-candidate-independent-byte-public-20261215-v1.json",
+    "bytes": 13776,
+    "sha256": "6a70b5fa2315bfbfbcd64ba729c0b47d002c2e18dd45723dface7d83b7ae6199",
+    "result": {
+      "schemaVersion": 1,
+      "kind": "INDEPENDENT_NEW_WINDOWS_INTEGRATION_CANDIDATE_SCOPED_BYTE_RECEIPT",
+      "status": "PASS_WITH_LIMITS",
+      "technicalGateStatus": "PASS_SCOPED_KNOWN22_SOURCE_METADATA_AND_EXACT_GENERIC_DISPOSITION",
+      "createdUtc": "2026-12-15T01:42:25.670488+00:00",
+      "inputs": {
+        "setup": {
+          "sha256": "ee23298cbeb4bf23c77d6219773271cf1b6cfee469e8d3acf3f8fc5e7a734500",
+          "bytes": 197988546
+        },
+        "payload": {
+          "sha256": "8e3c62efe5d4fdcdd2e6478cd52a7002578fe8e8e2aa16301e9824d800f93394",
+          "bytes": 197866057
+        },
+        "sourceRevision": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+        "sourceFingerprint": "2c3a777098d57eff121c6403e98736ee1a47dfdc44c223103089b98fc0d4dff6",
+        "sourcePolicySha256": "dd4d5d933be7a9e275f79016226322454f42119b0d0deb67523cb942e5eb14bc",
+        "sourceZipSha256": "50718373139d1f5e60f798cd0e503391ccaddbb9d30cf0b2ff009f6f2656582a"
+      },
+      "buildIdentity": {
+        "schemaVersion": 1,
+        "version": "0.1.0-dev.6",
+        "buildHash": "2c3a777098d5",
+        "sourceFingerprint": "2c3a777098d57eff121c6403e98736ee1a47dfdc44c223103089b98fc0d4dff6",
+        "sourceRevision": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+        "productionFiles": 136
+      },
+      "source": {
+        "commit": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+        "zipSha256": "50718373139d1f5e60f798cd0e503391ccaddbb9d30cf0b2ff009f6f2656582a",
+        "policySha256": "dd4d5d933be7a9e275f79016226322454f42119b0d0deb67523cb942e5eb14bc",
+        "regularFiles": 501,
+        "directories": 52,
+        "all501PolicyBytesModesAndReviewedDiskBytes": "PASS",
+        "canonicalZeroParentBindingReceiptSha256": "70287b50e6598ad8ca9430e2c40dadde44ae867599da138b6d61cfa6c5f75f43",
+        "production136Binding": "Actual embedded source is byte-identical to independently verified B source; source FP and normalized equality to A reuse the exact bound B2 receipt, not a newly recomputed FP.",
+        "rawChangedSourceCount": 432
+      },
+      "outer": {
+        "fileCount": 333,
+        "expandedBytes": 438526261,
+        "everyMemberCrcShaAndDeclarations": "PASS_V1_COMPLETED_BEFORE_ADAPTER_COUNT_ERROR",
+        "fullSetupAndPayloadKnown22Scan": "PASS",
+        "firstReadReceiptSha256": "b2a4ce7714f6b0439c531cecbc787d0f8351d8f0e916413ab4e655b1f81f52c9",
+        "narrowSupplementReceiptSha256": "17b4119596ab7931edf5fe95848d6a577996a760b4a9f953a108d0fdccdc812a"
+      },
+      "sidecars": {
+        "payloadSha256": "766a96ec1ab5ad3529ed454594e3b2619bda9dc35c6ad4fc4025a7e579dc5cff",
+        "setupSha256": "ddfcdad45fab3ea3ecc8fee106f038711cafb1a0499de52a9c0b63d775eeafeb"
+      },
+      "knownReferences": {
+        "groups": 22,
+        "encodings": [
+          "UTF8",
+          "UTF16LE",
+          "UTF16BE"
+        ],
+        "slashJsonPointerVariants": true,
+        "fullPhysicalAndExpandedOuterHits": 0,
+        "sourceAndNarrowMetadataSupplementHits": 0,
+        "scope": "Configured known references only; not universal privacy clearance."
+      },
+      "genericReview": {
+        "newOrRawChangedContentFindings": 15,
+        "categories": {
+          "UNEXPANDED_MAC_SIGNING_TEMPLATE_SYNTAX": 5,
+          "SYNTHETIC_IN_MEMORY_LONG_PROFILE_PATH": 1,
+          "SYNTHETIC_EXECUTABLE_REJECTION_FIXTURE": 1,
+          "SYNTHETIC_MAC_METADATA_FIXTURE": 6,
+          "SYNTHETIC_ERROR_REDACTION_FIXTURE": 1,
+          "RESERVED_DOMAIN_SYNTHETIC_GIT_IDENTITY": 1
+        },
+        "unresolved": 0,
+        "exactDispositionSha256": "3b15f240c4fb859e010a34b9ef89f2e5eae34e2b3214f0a8047826df4f97be2e",
+        "exactFindingAliases": [
+          {
+            "alias": "G01",
+            "category": "UNEXPANDED_MAC_SIGNING_TEMPLATE_SYNTAX",
+            "fileSha256": "1e0188fed8e56eb19cb00fb70a037dd99b399fd1b94da301b2e7ff048076fb09",
+            "matchSha256": "3191d340f15b71f48da09bd5bb3480a824e6f0fe55a29ab815faf1552562d125",
+            "contextSha256": "fbd82af1f6f3871ab3abbcb7f74c7b76aa454e3c16b88f5d350b351cd89bcaf8"
+          },
+          {
+            "alias": "G02",
+            "category": "UNEXPANDED_MAC_SIGNING_TEMPLATE_SYNTAX",
+            "fileSha256": "c376d4da798b83b3932e3d606904b9c7d7aa7c9631388339eb95e5ce12ccd045",
+            "matchSha256": "490451c0c21e6cdff084a489277d6cfeb4343f756bd09cfe4c9e83987d562f3e",
+            "contextSha256": "c9a138ce1de3dec006c0b952af775688ef71d118dd20563a4382d49d374b0e89"
+          },
+          {
+            "alias": "G03",
+            "category": "UNEXPANDED_MAC_SIGNING_TEMPLATE_SYNTAX",
+            "fileSha256": "2eb328c613455e0a6e7e910a16465143f184be97017a5b241e2a17209cc1cfb2",
+            "matchSha256": "490451c0c21e6cdff084a489277d6cfeb4343f756bd09cfe4c9e83987d562f3e",
+            "contextSha256": "3042cbd8d47cecbca6abd35c0fa15248b6a1ec828a8ef42096546185a3705c85"
+          },
+          {
+            "alias": "G04",
+            "category": "UNEXPANDED_MAC_SIGNING_TEMPLATE_SYNTAX",
+            "fileSha256": "2eb328c613455e0a6e7e910a16465143f184be97017a5b241e2a17209cc1cfb2",
+            "matchSha256": "490451c0c21e6cdff084a489277d6cfeb4343f756bd09cfe4c9e83987d562f3e",
+            "contextSha256": "0e3884fd07355b3e93dc4c7a7112ab810ada085b99fa90110ceaa0d437217eee"
+          },
+          {
+            "alias": "G05",
+            "category": "UNEXPANDED_MAC_SIGNING_TEMPLATE_SYNTAX",
+            "fileSha256": "c3f2b9987a651ccd5c05981f93c318d7bdc9f2110ecdaf17c9464b7297d1fc58",
+            "matchSha256": "490451c0c21e6cdff084a489277d6cfeb4343f756bd09cfe4c9e83987d562f3e",
+            "contextSha256": "c9a138ce1de3dec006c0b952af775688ef71d118dd20563a4382d49d374b0e89"
+          },
+          {
+            "alias": "G06",
+            "category": "SYNTHETIC_IN_MEMORY_LONG_PROFILE_PATH",
+            "fileSha256": "d9bfb1b4ae571de9bbc29d520cd9d09132d9bf590217a249ca7827ea3d48b6fe",
+            "matchSha256": "309e5fa0afe8051d225a3d1a6dafe7b2d65d23b6d224cc39077ce5090efdfecd",
+            "contextSha256": "c6493a933de0cddddd22a8694ab3ac022f4a480ec5d537c91c88e7760198fcc9"
+          },
+          {
+            "alias": "G07",
+            "category": "SYNTHETIC_EXECUTABLE_REJECTION_FIXTURE",
+            "fileSha256": "f2f0d3467504515fddebab75aaf471bbe85c62adc79fd12b5031eb8ac2f23091",
+            "matchSha256": "504a0801759b1711152326bfd4a440aefabab3de44b60e9c39ad65fdf4e22176",
+            "contextSha256": "f7a235058a670f65c882f2ce5e0394eaa8d9533049caae26c5d89edbb5bb18b7"
+          },
+          {
+            "alias": "G08",
+            "category": "SYNTHETIC_MAC_METADATA_FIXTURE",
+            "fileSha256": "e4b384fe7a47c36d185c637c5c74cf91a01076edb05d26db4a1231c485822a81",
+            "matchSha256": "e37ccd978a9a169832a4ccd536ed1e46be57b6d3d274b6029746526bc9480622",
+            "contextSha256": "56176f3d395e8c3dbf09cf66b75730035c7ea9147ab39fc17b51e65bdfdc968e"
+          },
+          {
+            "alias": "G09",
+            "category": "SYNTHETIC_MAC_METADATA_FIXTURE",
+            "fileSha256": "e4b384fe7a47c36d185c637c5c74cf91a01076edb05d26db4a1231c485822a81",
+            "matchSha256": "e37ccd978a9a169832a4ccd536ed1e46be57b6d3d274b6029746526bc9480622",
+            "contextSha256": "23b6cecb1b7087ab0e79e3c2959d468c31206c15e68ba86ba2d3c1b40637a5db"
+          },
+          {
+            "alias": "G10",
+            "category": "SYNTHETIC_MAC_METADATA_FIXTURE",
+            "fileSha256": "e4b384fe7a47c36d185c637c5c74cf91a01076edb05d26db4a1231c485822a81",
+            "matchSha256": "e37ccd978a9a169832a4ccd536ed1e46be57b6d3d274b6029746526bc9480622",
+            "contextSha256": "5e36cdbb8dce6b26dc19f76cbefb2046f85d15f0d85d74893874fe57cc4aac6c"
+          },
+          {
+            "alias": "G11",
+            "category": "SYNTHETIC_MAC_METADATA_FIXTURE",
+            "fileSha256": "e4b384fe7a47c36d185c637c5c74cf91a01076edb05d26db4a1231c485822a81",
+            "matchSha256": "1f101f44b96149f563b60a40b9e960c33988701248fcddaa5c856c6e59c31765",
+            "contextSha256": "f39ade3e855c6978bae021ad9c9155da909ca483d10d9177d49e84824a507d86"
+          },
+          {
+            "alias": "G12",
+            "category": "SYNTHETIC_MAC_METADATA_FIXTURE",
+            "fileSha256": "e4b384fe7a47c36d185c637c5c74cf91a01076edb05d26db4a1231c485822a81",
+            "matchSha256": "e37ccd978a9a169832a4ccd536ed1e46be57b6d3d274b6029746526bc9480622",
+            "contextSha256": "9d41e9e268ef2cf4e89fb5c744e28bb0145a833ff4ad3c8898e33fb77d20950a"
+          },
+          {
+            "alias": "G13",
+            "category": "SYNTHETIC_MAC_METADATA_FIXTURE",
+            "fileSha256": "e4b384fe7a47c36d185c637c5c74cf91a01076edb05d26db4a1231c485822a81",
+            "matchSha256": "1f101f44b96149f563b60a40b9e960c33988701248fcddaa5c856c6e59c31765",
+            "contextSha256": "e5e3ff6ad9f5850688181d009e8da2e4d4ec3ac24fe3cf78de7be1fe2b3a7365"
+          },
+          {
+            "alias": "G14",
+            "category": "SYNTHETIC_ERROR_REDACTION_FIXTURE",
+            "fileSha256": "0d99cd7cb1932f8ce4e1410773ac0cfa1f22aa8c936a682f32b2a1202c5895c8",
+            "matchSha256": "13ef7dd0bceadbe3a11a0d247ee0b25e9c195855f1ff99a36e3655c6a6eb964e",
+            "contextSha256": "d92e8f404fdfc46d10aea4d75b6010619c6059f4d24a36a29630d861767b6c53"
+          },
+          {
+            "alias": "G15",
+            "category": "RESERVED_DOMAIN_SYNTHETIC_GIT_IDENTITY",
+            "fileSha256": "7882eccf0571986f01dd4ebbac753e142e1c1d5cfc0ede4f7e4ccf7317b981cc",
+            "matchSha256": "cc6d96611cffa9f02c3626f0b9ee897dc171e2d540a5cae349d4ec316104997b",
+            "contextSha256": "418d9bc49c7c47540e3ecbe9e586c9f693c2a9172af95001097c6a9e17e23611"
+          }
+        ],
+        "scope": "Exact current source/match SHA identities; general runtime generic scanning reused only for unchanged byte identities."
+      },
+      "delta": {
+        "priorMemberExactByteHashCount": 320,
+        "changedMemberCount": 12,
+        "addedMemberCount": 1,
+        "removedMemberCount": 0,
+        "priorWholeBinaryRehashed": false,
+        "priorPrivacyPassInherited": false,
+        "sensitivePriorSourcePathsPublished": false
+      },
+      "licenses": {
+        "noticeMemberCount": 177,
+        "priorExactByteHashCount": 172,
+        "changedOrAdded": [
+          "Belka Avatar Cam-win32-x64/resources/licenses/BUILD-SOURCE-REVISION.txt",
+          "Belka Avatar Cam-win32-x64/resources/licenses/Microsoft-Windows-Camera-MIT.txt",
+          "Belka Avatar Cam-win32-x64/resources/licenses/native/CppWinRT-MIT.txt",
+          "Belka Avatar Cam-win32-x64/resources/licenses/native/WIL-MIT.txt",
+          "Belka Avatar Cam-win32-x64/resources/licenses/native/WIL-ThirdPartyNotices.txt"
+        ],
+        "projectAndUndiciActualPinnedBytes": "PASS",
+        "exactFourRawEolDifferences": [
+          {
+            "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/Microsoft-Windows-Camera-MIT.txt",
+            "oldRawSha256": "dea9265341829002e2c23a7372393eb2ed6e26085fb623f38a4ba0af833f30a6",
+            "newRawSha256": "27ebda9d51f0a56b7e281ccd8230a27236dcb51c05f64b07869ecf6e965d68b0",
+            "oldBytes": 1183,
+            "newBytes": 1162,
+            "oldCRLFCount": 21,
+            "newCRLFCount": 0,
+            "comparison": "EXACT_CONTENT_AFTER_ONLY_OLD_CRLF_TO_NEW_LF"
+          },
+          {
+            "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/native/CppWinRT-MIT.txt",
+            "oldRawSha256": "9906940f61b1f0b533fa7d99baf55178b2808fbe113ea51dfbfad8572ccd5f2b",
+            "newRawSha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+            "oldBytes": 1162,
+            "newBytes": 1141,
+            "oldCRLFCount": 21,
+            "newCRLFCount": 0,
+            "comparison": "EXACT_CONTENT_AFTER_ONLY_OLD_CRLF_TO_NEW_LF"
+          },
+          {
+            "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/native/WIL-MIT.txt",
+            "oldRawSha256": "dea9265341829002e2c23a7372393eb2ed6e26085fb623f38a4ba0af833f30a6",
+            "newRawSha256": "27ebda9d51f0a56b7e281ccd8230a27236dcb51c05f64b07869ecf6e965d68b0",
+            "oldBytes": 1183,
+            "newBytes": 1162,
+            "oldCRLFCount": 21,
+            "newCRLFCount": 0,
+            "comparison": "EXACT_CONTENT_AFTER_ONLY_OLD_CRLF_TO_NEW_LF"
+          },
+          {
+            "relativePath": "Belka Avatar Cam-win32-x64/resources/licenses/native/WIL-ThirdPartyNotices.txt",
+            "oldRawSha256": "32403680d9c8b4a4c68c0bf650090dcfc063f99ad8a37d7ff84e00d9709a518f",
+            "newRawSha256": "b1d0aa5e4e0016af85d45817b58e0b72d008e5baa71a1016c75445d00b102864",
+            "oldBytes": 4248,
+            "newBytes": 4164,
+            "oldCRLFCount": 84,
+            "newCRLFCount": 0,
+            "comparison": "EXACT_CONTENT_AFTER_ONLY_OLD_CRLF_TO_NEW_LF"
+          }
+        ],
+        "allRetainedNoticeRawBytesUniversal": false
+      },
+      "packagedSourceMaps": {
+        "count": 0,
+        "status": "NOT_PRESENT_BY_EXACT_RUNTIME_DIST_EXCLUSION_POLICY",
+        "excludedLocalDebugMaps": [
+          "main.cjs.map",
+          "preload.cjs.map",
+          "controller-preload.cjs.map",
+          "renderer/renderer.js.map",
+          "renderer/controller.js.map"
+        ],
+        "decodedSourcesContent": "NOT_APPLICABLE_NO_PACKAGED_MAPS"
+      },
+      "nativeSourceArchives": {
+        "windowsTarGzMembers": 0,
+        "status": "NOT_PRESENT; existing Mac TAR results not rerun"
+      },
+      "boundaries": {
+        "newFull198MBHashRerun": false,
+        "network": false,
+        "packageModified": false,
+        "extractionToDisk": false,
+        "targetProductExecuted": false,
+        "foreground": false,
+        "producerCodeImported": false,
+        "privateUserDataRead": false
+      },
+      "readReuse": {
+        "newLargeBinaryFullHashRepeated": false,
+        "firstAuditError": "Source ZIP directories were initially counted as regular files; the first actual full-byte and outer-member reads completed before that adapter error.",
+        "narrowSupplement": "501 regular files plus 52 directories verified; package contains no debug sourcemaps by the exact runtime exclusion policy; four notice entries are exact CRLF-to-LF changes.",
+        "upstreamAndUnchangedOpaqueGenericScanRerun": false
+      },
+      "limits": [
+        "Opaque runtime/binary semantics remain UNKNOWN despite byte equality and known-reference scans.",
+        "Source A, clean root B, production fingerprint, payload and Setup identities are distinct.",
+        "GUI cold/warm startup, foreground upgrade, genuine user data, camera, Mac hardware and Webex remain NOT_RUN.",
+        "Historical Git exposure remains a separate open scope; this receipt does not prove old history was removed.",
+        "No publication, merge, deployment, Support submission or remote history change was performed."
+      ]
+    }
+  },
+  "installationAndNodeOnly": {
+    "receipt": "windows/new-integration-setup-hidden-proof-20261215-v3.json",
+    "bytes": 9747,
+    "sha256": "8fb3c6353045ef72d7d0a7c692da89753a4c20892b0ffe622a874f090cbd6774",
+    "result": {
+      "schemaVersion": 1,
+      "kind": "NEW_INTEGRATION_SETUP_HIDDEN_REAL_PACKAGE_PROOF",
+      "startedUtc": "2026-12-15T01:32:16.122966+00:00",
+      "status": "PASS_WITH_LIMITS",
+      "input": {
+        "file": "belka-avatar-cam-0.1.0-dev.6-integration-clean-20261215-r1-e6b326586c4f-win32-x64-Setup.exe",
+        "bytes": 197988546,
+        "sha256": "ee23298cbeb4bf23c77d6219773271cf1b6cfee469e8d3acf3f8fc5e7a734500",
+        "payloadBytes": 197866057,
+        "payloadSha256": "8e3c62efe5d4fdcdd2e6478cd52a7002578fe8e8e2aa16301e9824d800f93394"
+      },
+      "expectedBuildIdentity": {
+        "schemaVersion": 1,
+        "version": "0.1.0-dev.6",
+        "buildHash": "2c3a777098d5",
+        "sourceFingerprint": "2c3a777098d57eff121c6403e98736ee1a47dfdc44c223103089b98fc0d4dff6",
+        "sourceRevision": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+        "productionFiles": 136
+      },
+      "sourceAlias": "CLEAN_INTEGRATION_B",
+      "boundaries": {
+        "foreground": false,
+        "productAppMainExecuted": false,
+        "camera": false,
+        "microphone": false,
+        "Webex": false,
+        "network": false,
+        "shortcuts": false,
+        "realUserData": false,
+        "existingTempDeleted": false
+      },
+      "priorTinyTestsRerun": false,
+      "inputBindings": {
+        "setupSidecar": {
+          "bytes": 2682,
+          "sha256": "ddfcdad45fab3ea3ecc8fee106f038711cafb1a0499de52a9c0b63d775eeafeb"
+        },
+        "payloadReceipt": {
+          "bytes": 86524,
+          "sha256": "766a96ec1ab5ad3529ed454594e3b2619bda9dc35c6ad4fc4025a7e579dc5cff"
+        },
+        "payloadBuildInfoSha256": "ac59b8447de7c1218f1f14be33b6955c7c8923133c2079b066721b2c6e235547",
+        "payloadProvenanceSha256": "fabc94d137bfe0a00208f50be957bbb102cae7bd2d18a7e7ca5205b1cd77d409",
+        "sourceSnapshotSha256": "50718373139d1f5e60f798cd0e503391ccaddbb9d30cf0b2ff009f6f2656582a",
+        "sourcePolicySha256": "dd4d5d933be7a9e275f79016226322454f42119b0d0deb67523cb942e5eb14bc",
+        "allIdentityBindingsMatch": true
+      },
+      "fullProofActualExitCode": 0,
+      "fullProofLog": {
+        "stdout": {
+          "bytes": 387,
+          "sha256": "8d623b23b8bc4b341514013a88ef3e22eb8013a55b87f9c0d90657c57e039984",
+          "public": false
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "public": false
+        }
+      },
+      "fullProof": {
+        "status": "PASS",
+        "mode": "isolated-install-and-optimized-upgrade",
+        "setupBytes": 197988546,
+        "setupSha256": "ee23298cbeb4bf23c77d6219773271cf1b6cfee469e8d3acf3f8fc5e7a734500",
+        "payloadSha256": "8e3c62efe5d4fdcdd2e6478cd52a7002578fe8e8e2aa16301e9824d800f93394",
+        "manifestSha256": "c870c95de1854218570743c937b30d83dd33ae73591f0c49194952a773eb6abd",
+        "version": "0.1.0-dev.6",
+        "target": "win32-x64",
+        "entryCount": 333,
+        "appExpandedBytes": 438526261,
+        "newPhysicalBytesUpperBound": 893829738,
+        "newPhysicalBytesCap": 1000000000,
+        "existingReceiptVerified": true,
+        "everyInstalledFileSha256Verified": true,
+        "archiveContentsSha256Verified": true,
+        "guiOpened": false,
+        "shortcutsCreated": false,
+        "applicationExecuted": false,
+        "cameraUsed": false,
+        "networkUsed": false,
+        "realLocalAppDataUsed": false,
+        "requestedOptimizedUpgrade": true,
+        "syntheticDataPreserved": true,
+        "syntheticFileIdentityPreserved": true,
+        "allocatedBytesBefore": 438526261,
+        "allocatedBytesAfter": 248032345,
+        "diskReductionObserved": true
+      },
+      "fullProofRawEvidence": {
+        "bytes": 30515,
+        "sha256": "c9c40a1c4ae7071a22381d46a5959d5814d064456d4fb7ff3a3df05452d1ae29",
+        "public": false
+      },
+      "installedIdentityBindings": {
+        "buildInfoSha256": "ac59b8447de7c1218f1f14be33b6955c7c8923133c2079b066721b2c6e235547",
+        "provenanceSha256": "fabc94d137bfe0a00208f50be957bbb102cae7bd2d18a7e7ca5205b1cd77d409",
+        "exactPayloadMatch": true
+      },
+      "nodeOnly": {
+        "actualExitCode": 0,
+        "durationSeconds": 3.781,
+        "stdoutBytes": 729,
+        "stdoutSha256": "c17d9a1a8da3c1399d8b8f759a86d8fcdded7a8c8442551f9d7d1b9e85080d0a",
+        "stderrBytes": 0,
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "result": {
+          "status": "PASS",
+          "mode": "ELECTRON_RUN_AS_NODE_BUILTINS_ONLY",
+          "versions": {
+            "node": "24.23.0",
+            "electron": "45.6.1",
+            "modules": "150",
+            "v8": "15.6.75.95-electron.3a67486a9f260d90"
+          },
+          "identity": {
+            "schemaVersion": 1,
+            "version": "0.1.0-dev.6",
+            "buildHash": "2c3a777098d5",
+            "sourceFingerprint": "2c3a777098d57eff121c6403e98736ee1a47dfdc44c223103089b98fc0d4dff6",
+            "sourceRevision": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+            "productionFiles": 136
+          },
+          "buildInfoSha256": "ac59b8447de7c1218f1f14be33b6955c7c8923133c2079b066721b2c6e235547",
+          "provenanceSha256": "fabc94d137bfe0a00208f50be957bbb102cae7bd2d18a7e7ca5205b1cd77d409",
+          "syntheticDataSha256": "41c511a435c3b92320d23aec11077251bd5f692619b0a6eb8832ff706c811a11",
+          "productMainRequired": false,
+          "guiOpened": false
+        }
+      },
+      "limits": [
+        "Isolated synthetic install and optimized upgrade only; no GUI, existing-user upgrade, global hotkeys, camera, runtime/model installation, Mac hardware or Webex acceptance.",
+        "Installed EXE was executed only as Node with builtin fs/crypto; product main.cjs was not loaded.",
+        "Raw paths and full proof output remain local private evidence; no existing Temp or retained package was deleted.",
+        "Disk-size values are sums from GetCompressedFileSizeW for payload files; they do not establish FILE_STANDARD_INFO allocation, whole-folder physical usage or net free-space change. Bundled lightweight models are included; future separately installed AI/runtime models are excluded."
+      ],
+      "durationSeconds": 78.812,
+      "finishedUtc": "2026-12-15T01:33:34.925154+00:00",
+      "supplementedUtc": "2026-12-15T01:36:35.703540+00:00",
+      "supersedesMetadataOnly": {
+        "file": "new-integration-setup-hidden-proof-20261215-v2.json",
+        "bytes": 5491,
+        "sha256": "9020ad963eb841589b4fa2a5ecd6ff9b7b2c01fdc03f7420abb09d892a0cf6c2",
+        "retained": true,
+        "originalExecutionNotRepeated": true
+      },
+      "measurementApi": "GetCompressedFileSizeW per payload file",
+      "measurementClarification": {
+        "legacyFieldNames": "allocatedBytesBefore/allocatedBytesAfter are names in the existing C# receipt; their API is GetCompressedFileSizeW, not FILE_STANDARD_INFO.AllocationSize.",
+        "reportedCompressedFileSizeSumBefore": 438526261,
+        "reportedCompressedFileSizeSumAfter": 248032345,
+        "reportedDifferenceBytes": 190493916,
+        "payloadLogicalBytesBefore": 438526261,
+        "payloadLogicalBytesAfter": 438526261,
+        "logicalBytesUnchanged": true,
+        "payloadFileCount": 333,
+        "optimization": {
+          "status": "completed",
+          "algorithm": "XPRESS8K",
+          "logicalBytes": 438526261,
+          "allocatedBytesBefore": 438526261,
+          "allocatedBytesAfter": 248032345,
+          "attemptedFiles": 95,
+          "failedFiles": 0
+        },
+        "scopeIncluded": "All 333 payload-manifest files, including the two bundled lightweight model files; no file contents were reduced.",
+        "bundledModelFileCount": 2,
+        "scopeExcluded": [
+          "directory storage itself",
+          "portable data including the synthetic preservation fixture",
+          "separately installed runtime components and downloaded AI models outside this payload",
+          "filesystem metadata/slack and other filesystem overhead",
+          "net free-space changes",
+          "GUI behavior and performance"
+        ],
+        "claimsNotMade": [
+          "FILE_STANDARD_INFO AllocationSize measurement",
+          "whole-installation physical allocation",
+          "total free-space savings",
+          "payload logical-size or EXE-byte reduction",
+          "existing real-user upgrade or foreground performance acceptance"
+        ]
+      },
+      "existingProofEnvironment": {
+        "operatingSystem": "Windows",
+        "osVersion": {
+          "status": "NOT_RECORDED_BY_EXISTING_PROOF",
+          "value": null
+        },
+        "filesystem": {
+          "value": "NTFS",
+          "evidenceLevel": "INFERRED_FROM_EXISTING_EXECUTED_CODE_GATE",
+          "basis": "Setup.cs requires DriveFormat NTFS before a completed XPRESS8K optimization; existing result is completed, attemptedFiles 95, failedFiles 0. No new drive query was performed."
+        },
+        "additionalSystemInventoryPerformed": false
+      },
+      "metadataReadbackOnly": {
+        "installedReceipt": {
+          "logicalBytes": 53592,
+          "sha256": "d4d612c41fd8ab04479971c431947c96ba50c8d87cd442d71c7b4500ee55f978"
+        },
+        "installedExecutable": {
+          "pathAlias": "GUARDED_APP/Belka Avatar Cam.exe",
+          "logicalBytes": 250806784,
+          "sha256": "31ad458e4d8d04164652574f4cbf9cf05e3e661975110e58585bbdcd1b035f32",
+          "shaEvidence": "Existing complete installed-file SHA256 verification against the exact payload manifest; no large EXE rehash in this supplement.",
+          "currentLogicalSizeMatchesManifest": true
+        },
+        "syntheticPreservationFixture": {
+          "pathAlias": "GUARDED_APP/data/SYNTHETIC_PRESERVATION_FIXTURE",
+          "bytes": 81,
+          "sha256": "41c511a435c3b92320d23aec11077251bd5f692619b0a6eb8832ff706c811a11",
+          "fullProofBytesAndFileIdPreserved": true,
+          "nodeOnlyShaMatches": true
+        },
+        "actualProofSourceHashes": {
+          "native/windows/bootstrap-installer/Setup.cs": "c2ebeb0a99d1bb4fee81fa3b81f09051c5c97102ce77de16b273ab67f56c20a1",
+          "native/windows/bootstrap-installer/FullPackageProof.cs": "2f37bdf4aad0baab1576beb4171aaa3e18b171134b4bc595f9cd567e28d68aa1",
+          "tools/bootstrap-full-package-proof.py": "231487910226ece302f157997f6d601c19f8c92529370e53a9b796ba76d75988"
+        },
+        "installationRepeated": false,
+        "nodeProbeRepeated": false,
+        "productSourceChanged": false,
+        "packageChanged": false,
+        "newFilesystemOrSystemScan": false
+      }
+    }
+  },
+  "localReleaseChecker": {
+    "receipt": "isolated-release-check-20261215.json",
+    "bytes": 339,
+    "sha256": "b52c7e621b503dd5358be28b43caa88fc6eb81155665b53cc03a5fc93a231f8f",
+    "result": {
+      "status": "PASS",
+      "issues": [],
+      "checkedArtifacts": 4,
+      "checkedArtifactBytes": 899301648,
+      "releaseBytes": 899576451,
+      "stalePackageBytes": 0,
+      "readOnly": true,
+      "scanScope": "release flat entries and only .cache/retained-{main,foreground,scene-flow,layer-prompts}* flat entries; no runtime/model/userdata scan"
+    }
+  },
+  "localCatalog": {
+    "newIsolatedCatalog": true,
+    "primaryAndHistoricalCatalogsUnchanged": true,
+    "artifactCount": 4,
+    "flatFileCount": 14,
+    "files": [
+      {
+        "file": "belka-avatar-cam-0.1.0-dev.6-integration-clean-20261215-r1-2c3a777098d5-e6b326586c4f-win32-x64-Setup.exe",
+        "target": "win32-x64",
+        "kind": "desktop-setup",
+        "bytes": 197988546,
+        "sha256": "ee23298cbeb4bf23c77d6219773271cf1b6cfee469e8d3acf3f8fc5e7a734500",
+        "appBuild": {
+          "schemaVersion": 1,
+          "version": "0.1.0-dev.6",
+          "buildHash": "2c3a777098d5",
+          "sourceFingerprint": "2c3a777098d57eff121c6403e98736ee1a47dfdc44c223103089b98fc0d4dff6",
+          "sourceRevision": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+          "productionFiles": 136
+        }
+      },
+      {
+        "file": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Apple-arm64-candidate.zip",
+        "target": "darwin-arm64",
+        "kind": "desktop-candidate",
+        "bytes": 157607555,
+        "sha256": "ac93e5144359dc4790d1e97d355dcb583b5fa62d98b9d64665683cbeddcfdfaf",
+        "appBuild": {
+          "sourceRevision": "f54437f566aef8eda675cba6cb49705367627573",
+          "sourceFingerprint": "152c72e1db01e1676ccfe2f580d306778331f7fde369cbdbd45b99002499322d",
+          "buildHash": "152c72e1db01",
+          "productionFiles": 135
+        },
+        "newMacBuildThisRound": false,
+        "cameraBackend": "obs-cmioextension",
+        "unchangedExistingCleanSourceCandidate": true,
+        "priorPublishedReleaseId": 481063214,
+        "priorPublishedAssetId": 877607784
+      },
+      {
+        "file": "belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Intel-x64-candidate.zip",
+        "target": "darwin-x64",
+        "kind": "desktop-candidate",
+        "bytes": 161909109,
+        "sha256": "fb4cc7387cf7f509ea8eae9105c75871526dc488cf07d107359a565c41853f4e",
+        "appBuild": {
+          "sourceRevision": "f54437f566aef8eda675cba6cb49705367627573",
+          "sourceFingerprint": "152c72e1db01e1676ccfe2f580d306778331f7fde369cbdbd45b99002499322d",
+          "buildHash": "152c72e1db01",
+          "productionFiles": 135
+        },
+        "newMacBuildThisRound": false,
+        "cameraBackend": "obs-cmioextension",
+        "unchangedExistingCleanSourceCandidate": true,
+        "priorPublishedReleaseId": 481063214,
+        "priorPublishedAssetId": 877608824
+      },
+      {
+        "file": "Belka-Light-win32-x64-onnx-v1-5fb05699f03f.zip",
+        "target": "win32-x64",
+        "kind": "optional-light-components",
+        "bytes": 381796438,
+        "sha256": "2e381d5d48ad5b130e67241495254779e8bffc8e9674cb09e327f619825aa2db"
+      }
+    ],
+    "hardlinkCopiesDoNotClaimReleasedSpace": true
+  },
+  "cloudBoundary": {
+    "schemaVersion": 1,
+    "kind": "GITHUB_READ_ONLY_PREPUSH_BOUNDARY_CHECK",
+    "checkedDateTaipei": "2026-12-15",
+    "main": "75b7410892d2be80646b589a6de62d2a97c62a7d",
+    "workOrder": {
+      "pr": 6,
+      "comment": 7690475946,
+      "updatedUtc": "2026-12-14T07:02:38Z",
+      "latestReadCommentId": 7690475946
+    },
+    "workflow": {
+      "path": ".github/workflows/macos-native-compile-check.yml",
+      "gitBlob": "068627cd4b264430221862a2df09489e11a7307e",
+      "fullContentActuallyRead": true,
+      "manualDispatchOnly": true,
+      "jobExplicitlyFalse": true,
+      "automaticEventsFound": false,
+      "officialPublicWorkflowListActuallyRead": true,
+      "workflowCount": 1,
+      "workflowId": 445172602,
+      "workflowRegistrationState": "active",
+      "registrationStateDoesNotEnableTheExplicitlyFalseJob": true
+    },
+    "releases": {
+      "count": 8,
+      "assetCount": 60,
+      "readOnly": true
+    },
+    "mutations": {
+      "workflow": false,
+      "release": false,
+      "Support": false,
+      "foreground": false
+    }
+  },
+  "notRun": [
+    "Product GUI cold/warm startup and performance",
+    "Real-user or prior-release data migration",
+    "Foreground installer/DPI/minimize/global hotkeys",
+    "Runtime/model first-use installation",
+    "Camera/microphone/Webex consumer",
+    "Mac Xcode/signing/notarization/Gatekeeper/hardware",
+    "Continuous real-photo naturalness acceptance",
+    "Global Git history privacy cleanup"
+  ],
+  "permissions": {
+    "normalWorkBranchAndDraftPR": true,
+    "merge": false,
+    "deploy": false,
+    "newBinaryRelease": false,
+    "deleteExisting60CloudAssets": false,
+    "forcePushOrRemoteHistoryRewrite": false,
+    "CIOrRunner": false,
+    "SupportCancelled": true,
+    "foreground": false
+  },
+  "completionScope": "Authorized main-based integration, new scoped local candidate proof, normal Draft PR and PR6 report. Product/device acceptance and publication remain separate."
+}

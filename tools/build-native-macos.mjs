@@ -81,7 +81,7 @@ async function check() {
   assert(!ids.includes('7626645E-4425-469E-9D8B-97E0FA59AC75'), 'OBS identity must not be reused');
   const python = process.platform === 'win32' ? 'python' : 'python3';
   process.stdout.write(run(python, ['-B', join(source, 'tests', 'test_static.py')], { cwd: root }) + '\n');
-  console.log(JSON.stringify({ check: 'macos-source-static', result: 'PASS', nativeCompile: 'NOT_RUN', activation: 'NOT_RUN', webex: 'NOT_RUN' }));
+  console.log(JSON.stringify({ check: 'macos-source-static', result: 'PASS', nativeCompile: 'NOT_RUN', activation: 'NOT_RUN', meetingApp: 'NOT_RUN' }));
 }
 if (options['verify-headers']) {
   console.log(JSON.stringify({ check: 'pinned-electron-headers', result: 'PASS', headers: await verifiedHeaders() }));
@@ -124,7 +124,7 @@ const receipt = { schemaVersion: 1, configuration: config, teamID: validationOnl
   unshippable: validationOnly, signingEligible: !validationOnly,
   sourceGit: run('git', ['rev-parse', 'HEAD'], { cwd: root }),
   sourceDirty: run('git', ['status', '--porcelain'], { cwd: root }) !== '',
-  nativeCompilation: 'NOT_RUN', nativeRuntime: 'NOT_RUN', activation: 'NOT_RUN', webex: 'NOT_RUN',
+  nativeCompilation: 'NOT_RUN', nativeRuntime: 'NOT_RUN', activation: 'NOT_RUN', meetingApp: 'NOT_RUN',
   signing: 'NOT_RUN', notarization: 'NOT_RUN', targets: [], sourceHashes: {} };
 for (const file of [...await children(source), fileURLToPath(import.meta.url)].sort()) {
   receipt.sourceHashes[relative(root, file).split(sep).join('/')] = sha(await readFile(file));
@@ -347,10 +347,10 @@ if (app) {
     `Contents/Library/SystemExtensions/${config.extensionBundleID}.systemextension/Contents/MacOS/BelkaCameraExtension`,
   ]) receipt.stagedNativeFiles[part] = sha(await readFile(join(app, part)));
 }
-receipt.result = validationOnly ? 'UNSIGNED_VALIDATION_ONLY_UNSHIPPABLE' : 'BUILD_OR_SIGNING_ONLY_NOT_A_NATIVE_RUNTIME_OR_WEBEX_ACCEPTANCE';
+receipt.result = validationOnly ? 'UNSIGNED_VALIDATION_ONLY_UNSHIPPABLE' : 'BUILD_OR_SIGNING_ONLY_NOT_A_NATIVE_RUNTIME_OR_RECEIVER_ACCEPTANCE';
 await writeFile(join(out, `BUILD-RECEIPT-${Date.now()}.json`), JSON.stringify(receipt, null, 2));
 console.log(JSON.stringify({ out, result: receipt.result, nativeCompilation: receipt.nativeCompilation, signing: receipt.signing,
-  notarization: receipt.notarization, unshippable: validationOnly, purpose: receipt.purpose, nativeRuntime: 'NOT_RUN', webex: 'NOT_RUN' }));
+  notarization: receipt.notarization, unshippable: validationOnly, purpose: receipt.purpose, nativeRuntime: 'NOT_RUN', meetingApp: 'NOT_RUN' }));
 
 
 

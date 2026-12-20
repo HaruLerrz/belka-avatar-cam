@@ -1,6 +1,6 @@
 # dev.6 ffdded0a1ca1 Windows 候選驗證
 
-目前本機交付為 **Windows 11 x64 完整安裝檔，197.04 MB**。使用者已肯定普通房間 AI prompt 的方向，仍指出人物光影像合成；本輪沿用同一房間修光並加入即時成像 B。這不代表最終動態自然度、這版 Webex 或 Mac 已驗收。
+目前本機交付為 **Windows 11 x64 完整安裝檔，197.04 MB**。使用者已肯定普通房間 AI prompt 的方向，仍指出人物光影像合成；本輪沿用同一房間修光並加入即時成像 B。這不代表最終動態自然度、這版會議軟體或 Mac 已驗收。
 
 ## 同一份交付來源
 
@@ -55,7 +55,7 @@ Preview/output 共用 epoch、speakingSince、seed 與 sensor B：320×180 → �
 | 完整Setup解包 | 323項逐SHA，未開安裝GUI或系統登記 |
 | 真封裝App啟動／搬移／副本隔離 | 44/44、3次exit0；自有測試App／data經逐SHA、程序及reparse檢查後清除 |
 
-Renderer fixture使用mock主橋接及受控內容時鐘。影片證明真renderer畫面，不代表OS／Webex收到或低階機效能。新版v3未另做完整CPU／Mac大型重算；前版CPU耗時不能冒稱本版效能。檢查數量不等於自然度接受。
+Renderer fixture使用mock主橋接及受控內容時鐘。影片證明真renderer畫面，不代表OS／會議軟體收到或低階機效能。新版v3未另做完整CPU／Mac大型重算；前版CPU耗時不能冒稱本版效能。檢查數量不等於自然度接受。
 
 ## 本機證據與隱私
 
@@ -72,8 +72,8 @@ Renderer fixture使用mock主橋接及受控內容時鐘。影片證明真render
 
 ## 平台狀態
 
-Windows本機完整候選未數位簽章；新版系統鏡頭安裝／移除／重啟及Webex未自動操作。使用者曾確認舊測試像可被Webex接收，不能外推新版外觀已合格。
+Windows本機完整候選未數位簽章；新版系統鏡頭安裝／移除／重啟及會議軟體未自動操作。使用者曾確認舊測試像可被會議軟體接收，不能外推新版外觀已合格。
 
-Mac免費路線在隔離worktree實作：官方OBS Camera Extension＋pyvirtualcam0.15.0雙架構預編譯元件。首次須macOS核准及一次OBS啟用，之後Belka直接送幀；使用既有鏡頭元件不需另買Apple Developer帳號。Belka自身Gatekeeper、雙架構套件、Mac CPU推論、CMIO送幀及Webex尚未真機驗證，不能稱完整跨平台第一版完成。
+Mac免費路線在隔離worktree實作：官方OBS Camera Extension＋pyvirtualcam0.15.0雙架構預編譯元件。首次須macOS核准及一次OBS啟用，之後Belka直接送幀；使用既有鏡頭元件不需另買Apple Developer帳號。Belka自身Gatekeeper、雙架構套件、Mac CPU推論、CMIO送幀及會議軟體尚未真機驗證，不能稱完整跨平台第一版完成。
 
 撤回基準保留於 `docs/history/verification-dev6-2e3eb728dbb6-withdrawn.md`。

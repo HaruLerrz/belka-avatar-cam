@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import childProcess from 'node:child_process';
+import {syncBuiltinESMExports} from 'node:module';
 import {lstatSync,mkdtempSync,mkdirSync,writeFileSync,readFileSync,readdirSync,rmdirSync,unlinkSync,symlinkSync,renameSync,realpathSync,existsSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
@@ -83,6 +85,30 @@ test('startup inspects only fixed roots and ancestors, without recursively enume
 test('open-folder accepts only the trusted app/data enum and never treats input as a filesystem path',()=>{
  const location={portable:true,dataPath:'C:\\Belka\\data',appFolder:'C:\\Belka'};assert.equal(storageFolderFor(location,'app'),location.appFolder);assert.equal(storageFolderFor(location,'data'),location.dataPath);
  for(const target of [undefined,null,'C:\\elsewhere','../data','APP','',{},['data']])assert.throws(()=>storageFolderFor(location,target));
+});
+
+test('a slow Windows drive inspection gets one bounded attempt and a timeout cannot create portable data', {skip:process.platform!=='win32'},t=>{
+ const f=fixture();t.after(()=>cleanup(f.root));putMarker(f.appFolder);
+ const m=appMock(),data=path.join(f.appFolder,'data');
+ let calls=0,budget=0,fail=true;
+ const inspect=(_file:string,_args:readonly string[],opts:{timeout:number;windowsHide:boolean;input:string})=>{
+  calls++;budget=opts.timeout;
+  assert.equal(opts.windowsHide,true);
+  assert.ok(JSON.parse(opts.input).paths.includes(f.exePath));
+  // A valid read in a fresh Windows guest took 5,947 ms. Model the deadline without a wall-clock sleep.
+  if(fail||budget<5947)throw Object.assign(new Error('slow metadata query'),{code:'ETIMEDOUT'});
+  return '{"driveType":3,"reparsePath":null}';
+ };
+ t.mock.method(childProcess,'execFileSync',inspect);
+ syncBuiltinESMExports();
+ try{
+  const launch=()=>configureDesktopStorage(m.app,{platform:'win32',packaged:true,exePath:f.exePath});
+  assert.throws(launch,rejects('unsafe-location'));
+  assert.equal(calls,1);assert.equal(m.calls.length,0);assert.equal(m.state.defaultReads,0);assert(!existsSync(data));
+  fail=false;
+  assert.equal(launch().portable,true);
+  assert.equal(calls,2);assert(budget>=5947&&budget<=15000);assert.equal(m.calls.length,4);
+ }finally{t.mock.restoreAll();syncBuiltinESMExports();}
 });
 
 test('the real bounded Windows metadata query accepts the local fixture without opening any GUI', {skip:process.platform!=='win32'},t=>{

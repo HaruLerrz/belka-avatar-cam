@@ -185,7 +185,7 @@ export function landmarksToRig(landmarks: readonly NormalizedLandmark[], width: 
   const eyeMidpoint = mean(eyeCenters);
   // Strong finite projection asymmetry is guidance, not a certified pose or occlusion detector.
   if (eyeSpan < 1 || Math.min(...eyeWidths) / Math.max(...eyeWidths) < 0.45 || Math.abs(nose[0] - eyeMidpoint[0]) / eyeSpan > 0.65)
-    throw new SourcePhotoNeedsPreparationError('profile-view', '這張照片的側面朝向或五官透視不適合直接備料；可讓自己的 AI 準備同一人物清楚、中性閉嘴、保留房間的普通鏡頭畫面，補齊看不到的細節後仍須本人預覽確認。');
+    throw new SourcePhotoNeedsPreparationError('profile-view', '這張照片的側面朝向或五官透視不適合直接備料；可讓自己的 AI 準備同一人物清楚、中性閉嘴、保留房間的普通鏡頭畫面，再用預覽確認補圖效果。');
   const eyeArea = (index: number) => { const center = eyeCenters[index]!; return ellipse(center[0], center[1], fw * 0.16, fh * 0.12); };
   const scale = Math.max(0.5, height / 960);
   const chestY = Math.min(height - 2, fy + fh * 1.45), neckY = Math.min(height - 3, fy + fh * 1.1);
@@ -390,5 +390,5 @@ export async function prepareBodyLeanMask(source:HTMLCanvasElement,options:Pick<
  if(source.width!==1280||source.height!==720)throw new Error('身體姿勢需要完整720p人物畫面。');
  options.onProgress?.('正在讀取本機人物分離元件');const vision=await FilesetResolver.forVisionTasks(options.wasmRoot);
  const segmenter=await ImageSegmenter.createFromOptions(vision,{baseOptions:{modelAssetPath:options.segmentationModelUrl,delegate:'CPU'},runningMode:'IMAGE',outputCategoryMask:false,outputConfidenceMasks:true});
- try{options.onProgress?.('正在準備人物輪廓');const result=segmenter.segment(source);try{const background=result.confidenceMasks?.[0];if(!background||result.confidenceMasks?.length!==6)throw new Error('人物輪廓尚未正確取得，請重試或換一張有完整上半身的照片。');const values=checkedConfidenceMask(background),alpha=new Uint8Array(320*180);for(let y=0;y<180;y++)for(let x=0;x<320;x++)alpha[y*320+x]=Math.round(255*clamp((1-sampleMask(values,background.width,background.height,x,y,320,180)-.12)/.76));return alpha;}finally{result.close();}}finally{segmenter.close();}
+ try{options.onProgress?.('正在準備人物輪廓');const result=segmenter.segment(source);try{const background=result.confidenceMasks?.[0];if(!background||result.confidenceMasks?.length!==6)throw new Error('無法辨識人物輪廓。請重試或換一張上半身完整的照片。');const values=checkedConfidenceMask(background),alpha=new Uint8Array(320*180);for(let y=0;y<180;y++)for(let x=0;x<320;x++)alpha[y*320+x]=Math.round(255*clamp((1-sampleMask(values,background.width,background.height,x,y,320,180)-.12)/.76));return alpha;}finally{result.close();}}finally{segmenter.close();}
 }

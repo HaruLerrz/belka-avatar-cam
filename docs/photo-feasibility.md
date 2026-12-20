@@ -4,9 +4,9 @@
 
 `packages/avatar-core/src/photo-preparation.ts` 使用本機 MediaPipe Face Landmarker IMAGE mode 與 SelfieMulticlass。人臉偵測上限為 2，結果必須剛好一人；定位、分離及分層不開啟實體攝影機、麥克風或雲端生成服務。
 
-以同一 canonical canvas 產生 source SHA-256、快取鍵、五官區域、24 點上下眼曲線與 mesh-avatar Rig。真人照片的眼球及上下眼皮窄帶由原圖取樣；眼區底圖使用鄰近皮膚插值補片。原圖閉眼紋理、口腔、額外表情照片尚未產生，張嘴保持停用；眨眼自然程度須看實際片段。
+以同一 canonical canvas 產生 source SHA-256、快取鍵、五官區域、24 點上下眼曲線與 mesh-avatar Rig。真人照片的眼球及上下眼皮窄帶由原圖取樣；眼區底圖使用鄰近皮膚插值補片。當時缺少原圖閉眼紋理、口腔與額外表情照片，張嘴保持停用；眨眼自然程度須看實際片段。
 
-基礎合成保留原照片背景及人物外緣：先畫完整原照片，再將 runtime 畫面限制於固定、羽化的臉部與衣服內側遮罩。遮罩會侵蝕人物邊界並排除低信心區域。人物外緣與原照片背景維持原位置；微動幅度有限，無法據此宣稱可做大角度轉頭。
+基礎合成保留原照片背景及人物外緣：先畫完整原照片，再將 runtime 畫面限制於固定、羽化的臉部與衣服內側遮罩。遮罩會侵蝕人物邊界並排除低信心區域。人物外緣與原照片背景維持原位置；微動幅度有限，僅提供小幅轉頭。
 
 2026-12-05 使用者修訂要求課堂人物中性放鬆、嘴巴閉合，取消微笑動作。MotionController 的 mouthForm／eyeSmile／mouthOpen 固定為 0，但這不會改寫來源照片中的笑容或牙齒。先前微笑的 NASA 樣片只保留為歷史功能素材，不符合新的表情要求；像素變動與送幀通過也不構成真人動畫視覺驗收。新的來源及可見動畫須另行驗證。
 
@@ -35,7 +35,7 @@ node tools/photo-proof.mjs
 node tools/photo-proof.mjs --review-video
 ```
 
-工具將 NASA 官方公開照片下載至 ignored `artifacts/local/photo-proof/`，保存官方來源及使用依據，並使用本機 Electron 實際執行定位、分離和 WebGL runtime。輸出原圖、neutral／blink／nod／gaze、固定遮罩、診斷，以及 60 秒待機與動作 WebM。錄製 FPS 每個 session 在 7–24 之間獨立抽選，動作採單調實際時間。這是 software 照片渲染證據，無法代替 OBS 裝置或 Webex 接收結果。
+工具將 NASA 官方公開照片下載至 ignored `artifacts/local/photo-proof/`，保存官方來源及使用依據，並使用本機 Electron 實際執行定位、分離和 WebGL runtime。輸出原圖、neutral／blink／nod／gaze、固定遮罩、診斷，以及 60 秒待機與動作 WebM。錄製 FPS 每個 session 在 7–24 之間獨立抽選，動作採單調實際時間。這是 software 照片渲染證據，無法代替 OBS 裝置或會議軟體接收結果。
 
 2026-12-04 Windows x64 初次幀驗證：實際單人照片 canonical 763×960，人物覆蓋率約 0.407。點頭有 15,796 個有差異的遮罩內像素；遮罩外有差異像素為 0。檢視原圖、neutral 與 blink 後，人物五官對齊、原背景固定，眨眼可見；閉眼皮膚補片較柔，保留品質限制，不標記為自然程度驗收通過。
 

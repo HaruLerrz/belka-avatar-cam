@@ -78,7 +78,7 @@ def main():
  out.mkdir(parents=True,exist_ok=False)
  evidence={"schemaVersion":1,"status":"running","phase":args.phase,"device":args.device,"startedAtUtc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"offlineOnly":True,"sourceRevision":SOURCE_REVISION,"controlVersion":CONTROL_VERSION,"pid":os.getpid(),
   "quality":{"naturalness":"NOT_REVIEWED","neutralAppearance":"NOT_REVIEWED","headMotion":"NOT_REVIEWED","gaze":"NOT_REVIEWED","blink":"NOT_REVIEWED","breathing":"NOT_IMPLEMENTED"},
-  "boundaries":{"appOrUIOpened":False,"physicalCameraOpened":False,"virtualCameraOpened":False,"WebexOpened":False,"networkUsedByRunner":False,"paidServiceUsed":False,"CUDARequiredForPlayback":False,"InsightFaceImported":False,"InsightFaceWeightsLoaded":False,"203LandmarkModelLoaded":False},
+  "boundaries":{"appOrUIOpened":False,"physicalCameraOpened":False,"virtualCameraOpened":False,"meetingAppOpened":False,"networkUsedByRunner":False,"paidServiceUsed":False,"CUDARequiredForPlayback":False,"InsightFaceImported":False,"InsightFaceWeightsLoaded":False,"203LandmarkModelLoaded":False},
   "frameTimings":[],"failures":[]}
  receipt=out/"evidence.json";write_json(receipt,evidence)
  started=time.perf_counter()

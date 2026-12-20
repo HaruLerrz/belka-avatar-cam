@@ -1,6 +1,6 @@
 # macOS 原生鏡頭來源
 
-**SOURCE_ONLY_UNCOMPILED_UNVERIFIED**。此目錄是待 Mac 編譯、簽名及實測的來源；Windows 上的 plist／協定檢查不代表可用的鏡頭元件。既有 C 版 ZIP 原型未被修改，也未加入尚不存在的 native binary。
+**SOURCE_ONLY_UNCOMPILED_UNVERIFIED**。這裡提供自有鏡頭的原始碼，需在 Mac 編譯、簽章並實測。Windows 測試涵蓋 plist 和協定。現有 Mac 下載版使用官方 OBS 相機延伸功能。
 
 - `camera-config.json`：Belka 固定 bundle ID、裝置／stream UUID、畫布與 FPS 上限。
 - `extension/`：自家的 CoreMediaIO source＋sink Camera Extension。
@@ -11,3 +11,7 @@
 - `tests/`、`fixtures/`：可在 Windows 檢查的真實協定位元組及待 Mac 執行的 Swift tests。
 
 完整建置、整合、簽名與驗收步驟見 [Mac 原生鏡頭文件](../../docs/native-macos-camera.md)。
+
+## 2026-12-14 整合候選
+
+最新 main 基準的整合分支已接上封裝內的 native／OBS 明確路線與完整 staging 輸入；缺少原生元件不會回退 OBS。來源與 fixtures 可供審查，現有公開 Mac 包仍走 OBS。沒有 Mac／Xcode 與簽章資源，未執行真機或 會議軟體；詳見 `docs/native-macos-camera.md` 的整合候選界線。

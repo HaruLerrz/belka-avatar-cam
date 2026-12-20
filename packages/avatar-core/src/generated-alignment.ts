@@ -111,7 +111,7 @@ export async function alignGeneratedClosedEyes(reference: HTMLCanvasElement, gen
   const sourceEyeOpenness = eyeOpenness(target), generatedEyeOpenness = eyeOpenness(source);
   const closedEyeThresholds = sourceEyeOpenness.map(open => Math.max(0.045, Math.min(0.14, open * 0.7))) as [number, number];
   if (generatedEyeOpenness.some((open, eye) => open > closedEyeThresholds[eye]!)) {
-    throw new GeneratedAlignmentError('closed-eyes-not-closed', 'AI 素材中的雙眼尚未自然閉合。原預覽保持可用；請複製修正指令，要求兩眼完全放鬆閉合，保留原來眉毛、眼角及臉部角度。', { sourceEyeOpenness, generatedEyeOpenness, closedEyeThresholds });
+    throw new GeneratedAlignmentError('closed-eyes-not-closed', 'AI 素材中的雙眼沒有自然閉合。原預覽仍可使用。請複製修正指令，要求雙眼放鬆閉合，保留原來的眉毛、眼角和臉部角度。', { sourceEyeOpenness, generatedEyeOpenness, closedEyeThresholds });
   }
   const referenceEyeDistancePx = distance(eyeCenter(target, 0), eyeCenter(target, 1));
   if (referenceEyeDistancePx < 18 || Math.min(eyeWidth(source, 0), eyeWidth(source, 1)) < 10) throw new GeneratedAlignmentError('alignment-unreliable', 'AI 素材的人臉細節太小，無法可靠對齊眼皮。請複製修正指令，要求保留清楚的頭肩照片。');
@@ -139,7 +139,7 @@ export async function alignGeneratedClosedEyes(reference: HTMLCanvasElement, gen
   const patchCoverage = actualAlpha / Math.max(1, expectedAlpha);
   if (patchCoverage < 0.96) throw new GeneratedAlignmentError('alignment-unreliable', 'AI 素材的眼區有缺角或透明空洞，無法完整補齊。請複製修正指令，要求完整保留兩眼及眼皮周圍。', { patchCoverage });
   return { canvas: aligned,
-    warnings: ['已自動校正 AI 素材的尺寸與五官位置，只保留雙眼附近的羽化補片。', '請預覽眨眼，確認閉眼外觀、皮膚邊緣與人物相似度；五官定位檢查無法保證身份與視覺品質。'],
+    warnings: ['已自動校正 AI 素材的尺寸與五官位置，只保留雙眼附近的羽化補片。', '請預覽眨眼，檢查雙眼閉合時的位置、眼角與皮膚邊緣。'],
     metrics: { inputWidth: generated.width, inputHeight: generated.height, referenceWidth: reference.width, referenceHeight: reference.height, outputWidth: aligned.width, outputHeight: aligned.height, anchorIndices: ANCHORS,
       scale: fit.scale, rotationDegrees: fit.rotationRadians * 180 / Math.PI, translateX: fit.tx, translateY: fit.ty, rmsePx: fit.rmsePx, maxErrorPx: fit.maxErrorPx, anchorErrorsPx: fit.anchorErrorsPx,
       sourceEyeOpenness, generatedEyeOpenness, closedEyeThresholds, rmseLimitPx, maxErrorLimitPx, referenceEyeDistancePx, nosePoseDelta, eyeWidthRatioDelta, patchCoverage } };

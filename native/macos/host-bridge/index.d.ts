@@ -22,7 +22,7 @@ export interface BelkaMacRequestEvent {
 export function status(): BelkaMacCameraStatus;
 /** Invoke only from an explicit user action in the installed, signed outer Electron main process.
  * Synchronous Error.code: unsupported-host, component-missing, request-pending, invalid-operation, bridge-failed.
- * callback receives one event object, not Node's (error, data) pair. Completion is not Webex acceptance.
+ * callback receives one event object, not Node's (error, data) pair. Completion is not meeting receiver acceptance.
  */
 export function request(operation: BelkaMacOperation, callback: (event: BelkaMacRequestEvent) => void): {
   requestId: string; operation: BelkaMacOperation; accepted: true;

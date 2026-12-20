@@ -25,7 +25,7 @@ class MacPackageTests(unittest.TestCase):
   for target,links,names in [('/etc/passwd',{},set()),('../../outside',{},set()),('missing',{},set()),('other',{n:'other',B+'Contents/other':'link'},{n,B+'Contents/other'})]:
    with self.subTest(target=target),self.assertRaises(ValueError):m.resolve_link(n,target,names,links)
  def test_tiny_zip_preserves_exec_mode_links_marker_and_all_entry_sha(self):
-  root,p=self.plan();data=io.BytesIO();sink=m.Sink(100000,data);rows=m.stream(p,sink,STAMP);f=root/'result.zip';f.write_bytes(data.getvalue());r=m.verify(f,rows,B,'darwin-arm64');self.assertEqual(r['symlinkCount'],1);self.assertEqual(r['macOSExecution'],'NOT_RUN');self.assertEqual(r['Webex'],'NOT_RUN')
+  root,p=self.plan();data=io.BytesIO();sink=m.Sink(100000,data);rows=m.stream(p,sink,STAMP);f=root/'result.zip';f.write_bytes(data.getvalue());r=m.verify(f,rows,B,'darwin-arm64');self.assertEqual(r['symlinkCount'],1);self.assertEqual(r['macOSExecution'],'NOT_RUN');self.assertEqual(r['meetingApp'],'NOT_RUN')
   with zipfile.ZipFile(f) as z:self.assertEqual(json.loads(z.read('Candidate/BelkaAvatarCam/belka-portable.json'))['dataDirectory'],'data');self.assertNotIn('Candidate/belka-portable.json',z.namelist());self.assertTrue((z.getinfo(B+'Contents/MacOS/Electron').external_attr>>16)&0o111)
  def test_wrong_architecture_is_not_hidden_by_structure_pass(self):
   root,p=self.plan('x64');data=io.BytesIO();rows=m.stream(p,m.Sink(100000,data),STAMP);f=root/'wrong.zip';f.write_bytes(data.getvalue())

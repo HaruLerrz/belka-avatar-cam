@@ -9,7 +9,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../..')
 const bin=path.join(root,'artifacts/local/native-windows/bin');
 const run=path.join(root,'artifacts/local/native-windows/tests',new Date().toISOString().replaceAll(':','-'));
 await mkdir(run,{recursive:true});
-const evidence={startedAt:new Date().toISOString(),kind:'native-prototype-unregistered',physicalCameraOpened:false,deviceRegistered:false,webexVerified:false,checks:[],processes:[],binaries:{}};
+const evidence={startedAt:new Date().toISOString(),kind:'native-prototype-unregistered',physicalCameraOpened:false,deviceRegistered:false,receiverVerified:false,checks:[],processes:[],binaries:{}};
 for(const file of ['BelkaAvatarCamBroker.exe','BelkaAvatarCamSource.dll','BelkaAvatarCamSource.Test.dll','BelkaNativeSourceSmoke.exe']){
  const bytes=await readFile(path.join(bin,file));evidence.binaries[file]={bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};
 }
@@ -67,7 +67,7 @@ await check('direct-DLL-pixels-formats-and-ack',async()=>{
  }
  await until(r,r=>r.receipts.find(x=>x.event==='frames'&&x.deliveredToMediaSource>=12));
  assert.equal(await finish(r),0);
- return {outputs,process:processEvidence(r),meaning:'Real source state machine and pixels over simulated broker; no registered OS camera or Webex receipt.'};
+ return {outputs,process:processEvidence(r),meaning:'Real source state machine and pixels over simulated broker; no registered OS camera or meeting receiver receipt.'};
 });
 for(const policy of ['owner-mismatch','session-mismatch','production']){
  await check('identity-guard-'+policy,async()=>{

@@ -107,7 +107,7 @@ GitHub 主樹的檔名查詢、部分文字檔閱讀、PR 留言樣式檢查，�
 
 - [新版預覽版下載入口](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-28a4942d4d10)：已發布，14 附件合計 901,594,392 bytes，逐一與 server digest／大小比對通過；repo 仍為 Private。舊雲端 14 附件已退役、剩餘 0；本機替換及舊包退役亦已驗證完成，沒有動到照片、模型或已安裝資料。
 - GitHub 仍保留舊 PR #1 head、PR #2 merge 與舊 SHA 物件，沒有宣稱已完全清除。已核對作者自己的公開簡歷本來就有同一帳號／信箱對應；依最新指示，該既公開聯絡資料不再阻擋公開。其餘已核本機工具／QA 參照路徑評為低風險備註。Support 草稿未送出，完全清理屬可選後續，非公開前必要條件；完整依據見[報告第 10 節](publication-audit-report.md#10-公開資料確認與最新風險取捨)。
-- 新候選的 Windows／Mac 執行、安裝、Gatekeeper 與 Webex 驗證均為 `NOT_RUN`；本輪沒有啟動產品、模型、鏡頭或付費 CI。
+- 新候選的 Windows／Mac 執行、安裝、Gatekeeper 與會議軟體驗證均為 `NOT_RUN`；本輪沒有啟動產品、模型、鏡頭或付費 CI。
 
 Repo 維持 Private，沒有切換 Public 或合併 PR。舊備份僅私下保留，不提交或隨新包散布。
 

@@ -49,6 +49,22 @@ namespace BelkaAvatarCam.CameraSetup {
             if (length != expected.bytes || sha256 != expected.sha256)
                 throw new SetupFailure("installed_hash", "鏡頭檔案與來源紀錄不符，已保留所有檔案。");
         }
+        // Only an install may migrate the exact pre-receipt pair. Do not add
+        // these hashes to Legacy(): removal must retain its narrower policy.
+        internal static void VerifyForInstall(CameraOwnership expected, bool registeredHere, bool hasReceipt,
+            bool hasManager, bool hasArp, Action<CameraOwnedFile, bool> verify) {
+            try {
+                foreach (CameraOwnedFile file in expected.files) verify(file, true);
+                return;
+            } catch (SetupFailure failure) {
+                if (failure.Code != "installed_hash" || !registeredHere || hasReceipt || hasManager || hasArp ||
+                    expected.files.Length != 2 || expected.files[0].name != Constants.Broker || expected.files[1].name != Constants.Source) throw;
+            }
+            // Both files must be present and pass the same protected-handle
+            // and byte checks. Never combine one old and one current file.
+            verify(new CameraOwnedFile { name = Constants.Broker, bytes = 339968, sha256 = "0faa451a506c90ca5c724dd24dd079bb607f3533327315b19f1ee93bcd8faf2c" }, false);
+            verify(new CameraOwnedFile { name = Constants.Source, bytes = 250368, sha256 = "722550154272e76c7646eb036754df2d050b993666abb89f6c2b8858d7f2ee36" }, false);
+        }
     }
     // The transaction knows no paths, registry, process API or real filesystem.
     internal interface ICameraRemovalHost {
@@ -161,10 +177,10 @@ namespace BelkaAvatarCam.CameraSetup {
                 CameraOwnershipPolicy.Observed(file, new FileInfo(path).Length, Payloads.HashFile(path));
             }
         }
-        internal static void CheckArp(string root) {
+        internal static bool CheckArp(string root) {
             using (RegistryKey machine = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64))
             using (RegistryKey key = machine.OpenSubKey(ArpPath, false)) {
-                if (key == null) return;
+                if (key == null) return false;
                 HashSet<string> allowed = new HashSet<string>(new string[] { "DisplayName", "DisplayVersion", "InstallLocation", "UninstallString", "DisplayIcon", "NoModify", "NoRepair" }, StringComparer.OrdinalIgnoreCase);
                 if (key.SubKeyCount != 0) throw new SetupFailure("arp_conflict", "Windows 移除入口含有其他內容，已保留。");
                 foreach (string name in key.GetValueNames()) if (!allowed.Contains(name)) throw new SetupFailure("arp_conflict", "Windows 移除入口含有其他內容，已保留。");
@@ -173,6 +189,7 @@ namespace BelkaAvatarCam.CameraSetup {
                 if ((key.GetValue("DisplayName") as string) != DisplayName || String.IsNullOrEmpty(location) || !Equal(location, root) ||
                     command != "\"" + Path.Combine(root, Manager) + "\"")
                     throw new SetupFailure("arp_conflict", "Windows 移除入口與自家元件不符，已保留原狀。");
+                return true;
             }
         }
         internal static void WriteArp(string root) {
@@ -191,12 +208,15 @@ namespace BelkaAvatarCam.CameraSetup {
         internal static void BeforeInstall(string root) {
             if (Native.Attributes(Path.Combine(root, Pending)).HasValue)
                 throw new SetupFailure("restart_required", "上一輪移除仍待最後清理。請先重新啟動 Windows，再安裝／修復鏡頭元件。");
-            CheckArp(root);
+            bool hasArp = CheckArp(root);
+            bool hasReceipt = Native.Attributes(Path.Combine(root, Receipt)).HasValue;
+            bool hasManager = Native.Attributes(Path.Combine(root, Manager)).HasValue;
             CameraOwnership receipt = Ownership(root);
-            foreach (CameraOwnedFile entry in receipt.files) Verify(root, entry, true);
             bool present; string registration = Registration(out present);
             if (present && !Equal(registration, Path.Combine(root, Constants.Source)))
                 throw new SetupFailure("registration_conflict", "自家鏡頭識別指向其他位置，已停止設定。");
+            CameraOwnershipPolicy.VerifyForInstall(receipt, present, hasReceipt, hasManager, hasArp,
+                delegate(CameraOwnedFile entry, bool allowMissing) { Verify(root, entry, allowMissing); });
         }
         private static void WriteNew(string path, byte[] bytes) {
             using (FileStream output = new FileStream(path, FileMode.CreateNew, System.Security.AccessControl.FileSystemRights.FullControl,
@@ -300,7 +320,7 @@ namespace BelkaAvatarCam.CameraSetup {
                     Verify(root, entry, !registered);
                     if (entry.name == Manager || !Native.Attributes(Path.Combine(root, entry.name)).HasValue) continue;
                     try { using (FileStream exclusive = new FileStream(Path.Combine(root, entry.name), FileMode.Open, FileAccess.ReadWrite, FileShare.None)) { } }
-                    catch (IOException) { throw new SetupFailure("component_in_use", "鏡頭元件仍被使用。請停止 Belka 輸出、關閉 Webex 等會議程式後重試；程式不會結束其他應用程式。"); }
+                    catch (IOException) { throw new SetupFailure("component_in_use", "鏡頭元件仍被使用。請停止 Belka 輸出、關閉會議軟體後重試；程式不會結束其他應用程式。"); }
                     catch (UnauthorizedAccessException) { throw new SetupFailure("component_in_use", "無法獨占鏡頭元件。請關閉會議程式後重試，現有檔案保留。"); }
                 }
                 if (registered && (!Native.Attributes(Path.Combine(root, Constants.Broker)).HasValue || !Native.Attributes(Path.Combine(root, Constants.Source)).HasValue))

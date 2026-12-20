@@ -87,11 +87,11 @@ parent bundle digest：`120c863a6484d49c39eb802b0bc790e4876acfb050ed9ad15e53ea02
 
 實際 renderer 證據釘選 source SHA `173cd3cc78a7a1ce6801e45de24cd13fe7692fe52deddf8ccd0e26c941d0b22d`；私有測試 bundle 只移除自動 boot 並附加檢視出口。之後 sourceBusy／入口鎖定改動由最終 consumer focused 9 個測試補覆蓋，沒有重新執行一輪 hidden Electron。該 UI closeout 的後續 renderer source SHA 為 `a2310bd19038b3444186db8a806158c325fd2fec054633d20e4b3d914d4712b2`；影像 mount／bitmap 函式未再改，但不把先前 source 快照冒稱為對最後 dist 重跑同一輪真實 Electron。
 
-此實證未使用 production main/preload：受控測試 main 提供預驗圖包與 ACK，正式 family 磁碟／selector 由前節後端測試驗證。共用 clock 為受控內容時間，不是效能 benchmark。未開實體或軟體鏡頭、麥克風、Webex，未操作使用者 App 或前景；只使用自有 loopback。
+此實證未使用 production main/preload：受控測試 main 提供預驗圖包與 ACK，正式 family 磁碟／selector 由前節後端測試驗證。共用 clock 為受控內容時間，不是效能 benchmark。未開實體或軟體鏡頭、麥克風、會議軟體，未操作使用者 App 或前景；只使用自有 loopback。
 
 ## 7. 尚未涵蓋
 
-Mac 實機、Gatekeeper、OBS／相機延伸功能及 Webex 接收未在本輪執行。完整 GUI 端到端還原／資料夾搬移與所有三表情、多人自然度也不能由以上單一照片或替身測試推論。
+Mac 實機、Gatekeeper、OBS／相機延伸功能及會議軟體接收未在本輪執行。完整 GUI 端到端還原／資料夾搬移與所有三表情、多人自然度也不能由以上單一照片或替身測試推論。
 
 本輪原始碼提交 `8f15aedeb5e016edc99b9c10c4f064dfd3683189`，建置 `94b07fb411ad`，完整 production fingerprint `94b07fb411ad48a8709e3420f212aec172ca4165c59156c9a8de1cb6ec5f13e3`，132 個 production source 檔案。這是來源／建置身份，不是安裝或會議接收驗收。
 
@@ -118,7 +118,7 @@ release 最終 906,665,601 bytes；本輪觀測峰值 1,105,121,171 bytes，低�
 
 [完整封裝／retention收據 公開摘要](evidence/expression-profile-20261206.md#package-result)；[唯讀check-release結果 公開摘要](evidence/expression-profile-20261206.md#package-check)：PASS、4 artifacts、issues空、stalePackageBytes=0。
 
-封裝與保留清理階段只做離線封裝與唯讀驗包，沒有安裝或執行App、沒有新增神經推論、下載、付費CI，沒有碰使用者已安裝資料、照片、攝影機、麥克風或Webex。Windows安裝／實際會議接收為NOT_RUN；Mac未簽章、公證、真機執行、Gatekeeper及相機延伸／Webex驗收皆NOT_RUN。封裝檢查不能當成這些項目通過。
+封裝與保留清理階段只做離線封裝與唯讀驗包，沒有安裝或執行App、沒有新增神經推論、下載、付費CI，沒有碰使用者已安裝資料、照片、攝影機、麥克風或會議軟體。Windows安裝／實際會議接收為NOT_RUN；Mac未簽章、公證、真機執行、Gatekeeper及相機延伸／會議軟體驗收皆NOT_RUN。封裝檢查不能當成這些項目通過。
 
 
 帳務分開：gross 已刪二進位 722,967,122 bytes，包含本輪建立後內嵌的中間 ZIP；相對本輪起點 release 906,474,698 bytes，最終目錄淨變化為 +190,903 bytes。這不是淨釋放前述 gross 大小；新包已替換舊包，小收據另有保留。

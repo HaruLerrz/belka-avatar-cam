@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "kind": "BAC_SB01_MEETING_SAFE_BACKGROUND_UAT_PROGRESS",
+  "recordedUtc": "2026-12-17T02:58:15.624187+00:00",
+  "overallWindowsUat": "INCOMPLETE_BLOCKED_BY_ACTIVE_WEBEX",
+  "workOrder": {
+    "url": "https://github.com/HaruLerrz/belka-avatar-cam/pull/9#issuecomment-7726322535",
+    "readUpdatedUtc": "2026-12-17T02:16:51Z"
+  },
+  "refs": {
+    "main": "75b7410892d2be80646b589a6de62d2a97c62a7d",
+    "reviewHeadBeforeReport": "ca275b2ba52bd57bee57cbbc22bc94a320ee7ca2",
+    "functionalA": "bfe845ba00b38eb6b551d634c270c8cc105a06c9",
+    "packagedSourceB": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143"
+  },
+  "candidate": {
+    "bytes": 197988546,
+    "actualFullSha256": "ee23298cbeb4bf23c77d6219773271cf1b6cfee469e8d3acf3f8fc5e7a734500",
+    "wholeHashReadCount": 1,
+    "sourceRevision": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+    "sourceFingerprint": "2c3a777098d57eff121c6403e98736ee1a47dfdc44c223103089b98fc0d4dff6"
+  },
+  "host": {
+    "osVersion": "Microsoft Windows NT 10.0.26300.0",
+    "architecture": "X64",
+    "cpuModel": "Intel(R) Core(TM) i7-10875H CPU @ 2.30GHz",
+    "logicalProcessors": 16,
+    "administratorToken": false,
+    "gpu": "UNKNOWN_NOT_MEASURED",
+    "WebexVersion": "NOT_QUERIED",
+    "WebexState": "USER_DECLARED_ACTIVE",
+    "vmIsolation": "NOT_ESTABLISHED",
+    "availableRamBytesAtSecondRun": 38107832320
+  },
+  "newSimulatedRun": {
+    "status": "PASS_SCOPED",
+    "seconds": 11.922,
+    "checks": [
+      {
+        "name": "Exact final renderer starts fresh with no photo or model analysis",
+        "passed": true
+      },
+      {
+        "name": "Final build requires complete-scene stage before any new model preparation",
+        "passed": true
+      },
+      {
+        "name": "Final build rejects pair-only shortcut before approving a complete image",
+        "passed": true
+      },
+      {
+        "name": "Final build displays full-scene approval instead of making a model",
+        "passed": true
+      },
+      {
+        "name": "Pre-model scene approval keeps full-canvas review controls hidden",
+        "passed": true
+      },
+      {
+        "name": "Final build approves one full original then changes to pure split instructions",
+        "passed": true
+      },
+      {
+        "name": "Stage-two person instruction keeps its exact image role and approved source",
+        "passed": true
+      },
+      {
+        "name": "Stage-two room instruction keeps its exact image role and approved source",
+        "passed": true
+      },
+      {
+        "name": "Final split error keeps approved original and does not restart stage one",
+        "passed": true
+      },
+      {
+        "name": "Final build resumes saved split stage after a real page reload",
+        "passed": true
+      },
+      {
+        "name": "Final build keeps three original PNGs and their common saved viewport",
+        "passed": true
+      },
+      {
+        "name": "Final build shows all three real thumbnails before final model confirmation",
+        "passed": true
+      },
+      {
+        "name": "Final build has not crossed into photo, neural or hardware execution",
+        "passed": true
+      },
+      {
+        "name": "Exact-dist scope remains hidden with zero media or unhandled error",
+        "passed": true
+      },
+      {
+        "name": "Source unchanged apps/desktop/frame-editor.ts",
+        "passed": true
+      },
+      {
+        "name": "Source unchanged packages/avatar-core/src/frame-view.ts",
+        "passed": true
+      },
+      {
+        "name": "Source unchanged apps/desktop/renderer.ts",
+        "passed": true
+      },
+      {
+        "name": "Source unchanged apps/desktop/body-layer-source.ts",
+        "passed": true
+      },
+      {
+        "name": "Source unchanged apps/desktop/index.html",
+        "passed": true
+      },
+      {
+        "name": "Source unchanged apps/desktop/style.css",
+        "passed": true
+      },
+      {
+        "name": "Source unchanged packages/avatar-core/src/prepared-bundle.ts",
+        "passed": true
+      },
+      {
+        "name": "Source unchanged packages/avatar-core/src/body-layer-instructions.ts",
+        "passed": true
+      },
+      {
+        "name": "Source unchanged packages/avatar-core/src/rgba-png.ts",
+        "passed": true
+      },
+      {
+        "name": "Source unchanged apps/desktop/source-scene-storage.ts",
+        "passed": true
+      },
+      {
+        "name": "Source unchanged packages/avatar-core/src/scene-view.ts",
+        "passed": true
+      }
+    ],
+    "renderer": {
+      "rendererSha256": "201752083aec7d96c293bdb8f570ce0b22edd715a96a9c9572070d86aa55084e",
+      "rendererBytes": 684318,
+      "buildIdentity": {
+        "schemaVersion": 1,
+        "version": "0.1.0-dev.6",
+        "buildHash": "2c3a777098d5",
+        "sourceFingerprint": "2c3a777098d57eff121c6403e98736ee1a47dfdc44c223103089b98fc0d4dff6",
+        "sourceRevision": "e6b326586c4f5ca6291c6e4c6e227dbbbd24c143",
+        "productionFiles": 136
+      },
+      "unchangedRenderer": true,
+      "analyzerMocked": false,
+      "sourceStateHooks": false
+    },
+    "htmlAndCssFilesUnchanged": true,
+    "servedHtmlInstrumentedWithFixtureBootstrap": true,
+    "standaloneOfficialElectronVersion": "45.6.1",
+    "runtimeFilePins": 73,
+    "harnessEntryPins": 23,
+    "manifestSha256": "42f2f4b94bc63f2dc063236978085aad9d20ac1aa53a69f88395d34d6cc8b8b5",
+    "caseSha256": "aecf9b352ce9f5cdf4122507160d62602a4b51d4200a6014ccb8952773df0dff",
+    "toolMainSha256": "ab9c775faa93451a6379f64552f133c16dc0423f357a1eb8a67a46b616d9216b",
+    "toolPreloadSha256": "26cd662ba187c2a176691706f6c6ad9c7bb052c7bf68b40c3e0f2b315dc5e0c3",
+    "resultSha256": "6198abc8541b4671ec89580a1a3a6c6f16419bee4347570c4bf715998e09b7f1",
+    "supervisorExitCode": 0,
+    "ownedTreeExitConfirmed": true,
+    "window": {
+      "show": false,
+      "focusable": false,
+      "offscreen": true,
+      "desktopInputSent": false
+    },
+    "fixtures": "Algorithmic PNGs only; no photographed person, private image or generated AI output.",
+    "bridge": "Independent fixture main/preload; current product renderer and pure production import/storage/prompt code. Startup/component/shortcut/analyzer bridges are mocks. Mode stops before final apply or analysis.",
+    "observed": {
+      "browserErrors": 0,
+      "mediaAttempts": 0,
+      "WebGlContextAttempts": 0,
+      "motionCalls": 0,
+      "documentCommits": 0,
+      "modelOrWasmRequests": 0,
+      "externalRequestsCanceled": 4,
+      "externalRequestDetail": "Local filtering-software injection URLs canceled; query values withheld."
+    },
+    "limits": {
+      "hardwareAccelerationDisabled": true,
+      "processPriority": "BELOW_NORMAL",
+      "minimumAvailableRamBytes": 3221225472,
+      "hardProcessMemoryCap": false,
+      "requestedRuntimeLimitSeconds": 90,
+      "parentWholeLimitSeconds": 110,
+      "zeroResourceUseClaim": false
+    },
+    "coverage": [
+      "Stage-one pair-only rejection",
+      "Full-canvas scene approval",
+      "Separate visible person/room instructions and approved-source SHA binding",
+      "Bad split retains stage two and approved source",
+      "Real renderer page reload resumes stage two",
+      "Three PNG bytes and shared full-canvas viewport retained",
+      "Three nonempty thumbnails and final confirmation gate",
+      "Cancel before final apply; no preparation/model/hardware execution"
+    ],
+    "notProven": [
+      "Unmodified packaged app startup",
+      "Actual Setup GUI",
+      "Cold/warm visible timing",
+      "Global keys",
+      "Native camera or consumer",
+      "Webex",
+      "AI-generated image quality",
+      "Naturalness",
+      "Post-final-apply analysis or backup/restore GUI"
+    ],
+    "invocation": {
+      "executable": "python",
+      "arguments": [
+        "-B",
+        "launch_safe_renderer_gui.py",
+        "--manifest",
+        "<owned manifest>",
+        "--manifest-sha256",
+        "42f2f4b94bc63f2dc063236978085aad9d20ac1aa53a69f88395d34d6cc8b8b5"
+      ],
+      "mode": "dist only",
+      "originalDownloadCapableRunMjsExecuted": false
+    }
+  },
+  "initialAttempt": {
+    "status": "FAIL_FIXTURE_EXPECTATION",
+    "passedPrefixChecks": 5,
+    "seconds": 31.859,
+    "ownedTreeExitConfirmed": true,
+    "diagnosis": "Retired combined-prompt text assertion; current renderer uses separate person/room instructions. Updated only two waits and added exact role/source/text-SHA assertions.",
+    "productChanges": false,
+    "oldManifestCaseAndOutputRetained": true,
+    "externalRequestsCanceled": 2
+  },
+  "matrix": [
+    {
+      "scope": "candidate-and-host-readonly",
+      "grade": "software",
+      "status": "PASS_NEW",
+      "detail": "One complete Setup SHA; OS/CPU/RAM metadata. No meeting/device/process inventory."
+    },
+    {
+      "scope": "shared-desktop-startup-side-effects",
+      "grade": "software-static",
+      "status": "COMPLETE_NEW",
+      "detail": "Default app startup registers global keys; ordinary Setup can focus and defaults to app auto-launch. Real GUI remains blocked."
+    },
+    {
+      "scope": "current-exact-renderer-three-asset-wizard",
+      "grade": "simulated",
+      "status": "PASS_SCOPED_NEW",
+      "checks": 25,
+      "behaviorAndBoundaryChecks": 14,
+      "unchangedSourceChecks": 11
+    },
+    {
+      "scope": "683-serial-tsc-build-source501-privacy-known22",
+      "grade": "software",
+      "status": "REUSED",
+      "detail": "Prior pinned evidence only; no repeat or universal privacy claim."
+    },
+    {
+      "scope": "333-file-install-same-package-reinstall-data-retention-95-compressed-node-only",
+      "grade": "realOS-file-and-process-only",
+      "status": "REUSED",
+      "detail": "Synthetic data only; not actual app GUI or prior-release real-user upgrade."
+    },
+    {
+      "scope": "Setup-GUI-product-GUI-cold-warm-start-minimize",
+      "grade": "realOS-product-GUI",
+      "status": "BLOCKED_BY_ACTIVE_WEBEX"
+    },
+    {
+      "scope": "global-hotkeys-native-camera-real-consumer",
+      "grade": "realOS-device",
+      "status": "BLOCKED_BY_ACTIVE_WEBEX"
+    },
+    {
+      "scope": "Webex-preview-or-meeting",
+      "grade": "Webex",
+      "status": "BLOCKED_BY_ACTIVE_WEBEX"
+    },
+    {
+      "scope": "real-person-continuous-naturalness",
+      "grade": "human-quality",
+      "status": "NOT_RUN"
+    },
+    {
+      "scope": "Mac-native-build-sign-notarize-device",
+      "grade": "Mac-realOS",
+      "status": "OUT_OF_SCOPE"
+    }
+  ],
+  "localEvidenceDigests": [
+    {
+      "localReceiptAlias": "candidate-host-metadata-offscreen-preflight-20261217-v1.json",
+      "bytes": 5876,
+      "sha256": "f97bedcb6ecb30a34282b7d6b56072e31a5293809a745de290fd0654de281872",
+      "rawPublished": false
+    },
+    {
+      "localReceiptAlias": "app-startup-shared-desktop-isolation-static-review-20261217-v1.json",
+      "bytes": 17130,
+      "sha256": "0000277579b18cff9e89f50f332128d1c66a2e1679eda7457f5884d53be29791",
+      "rawPublished": false
+    },
+    {
+      "localReceiptAlias": "setup-gui-active-webex-static-assessment-20261217.json",
+      "bytes": 11018,
+      "sha256": "f4f4785dc0a29ac3c3b7e8a2df6b9442aa8b29d5abb69e8b3a398b25a790f033",
+      "rawPublished": false
+    },
+    {
+      "localReceiptAlias": "safe-offscreen-renderer-harness-manifest.json",
+      "bytes": 28294,
+      "sha256": "42f2f4b94bc63f2dc063236978085aad9d20ac1aa53a69f88395d34d6cc8b8b5",
+      "rawPublished": false
+    },
+    {
+      "localReceiptAlias": "launch_safe_renderer_gui.py",
+      "bytes": 16996,
+      "sha256": "7e248ede3b7201bf90ed9aa3b2b6304249122077d1cad00f9e0fa5aa3fdb0f8f",
+      "rawPublished": false
+    },
+    {
+      "localReceiptAlias": "manifest-attempt1.json",
+      "bytes": 27530,
+      "sha256": "5f1f8569bcc90801f4b6ebe462196c6dc958ee67d8b9e51f07706c97ac72e1ba",
+      "rawPublished": false
+    },
+    {
+      "localReceiptAlias": "evidence.json",
+      "bytes": 15613,
+      "sha256": "b4ef5a6f1ab40e82c5f9ac2ee4ebd03e64cc0f4ae0f8a76a2f75a3145fee5b11",
+      "rawPublished": false
+    },
+    {
+      "localReceiptAlias": "evidence.json",
+      "bytes": 17675,
+      "sha256": "6198abc8541b4671ec89580a1a3a6c6f16419bee4347570c4bf715998e09b7f1",
+      "rawPublished": false
+    },
+    {
+      "localReceiptAlias": "launcher-receipt.private.json",
+      "bytes": 1647,
+      "sha256": "3fe98926b28ee0df257a8e8115c7377f29b38ef252e30e9da15f1de8cd4d9b1c",
+      "rawPublished": false
+    }
+  ],
+  "unchanged": {
+    "productSource": true,
+    "sourceB": true,
+    "SetupBytes": true,
+    "normalUserDataAndPhotos": true,
+    "existingReleases": true
+  },
+  "restrictions": {
+    "productOrInstallerLaunchedThisRound": false,
+    "WebexInspectedOrOperated": false,
+    "physicalOrVirtualCameraOperated": false,
+    "globalKeysRegisteredOrPressed": false,
+    "systemPermissionsOrSettingsChanged": false,
+    "uacRebootLogout": false,
+    "modelsOrFullSuiteRepeated": false,
+    "newBinaryPublished": false,
+    "SupportContacted": false,
+    "mergeOrHistoryRewrite": false
+  },
+  "nextRequiredCondition": "Explicitly lift the active-meeting restrictions for affected operations, or provide an actually verified separate Windows environment. No product GUI/device/Webex PASS before then.",
+  "privacy": "Allowlisted summary only. No private paths, usernames, raw logs, injected URL queries, meeting identifiers, photos or binaries published. Bounded results are not universal privacy acceptance."
+}

@@ -183,7 +183,7 @@ def run(args: argparse.Namespace) -> int:
         while not stop_event.is_set():
             now = time.monotonic()
             if sent == 0 and now - ready_at > args.first_frame_timeout_ms / 1000:
-                raise HelperFailure('first_frame_timeout', '尚未收到完整影格，請停止輸出後重新開始。')
+                raise HelperFailure('first_frame_timeout', '等候完整畫面逾時，請停止輸出再重新開始。')
             if now < next_frame_at:
                 stop_event.wait(min(next_frame_at - now, 0.05))
                 continue

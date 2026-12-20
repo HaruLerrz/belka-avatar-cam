@@ -2,9 +2,9 @@
 
 ## 1. 來源與交付狀態
 
-專案資料夾為 C:\GitHub\belka-avatar-cam，沿用 PR #1 的 docs/initial-spec-and-work-order 分支。原始規格起點 eea5c27261dbc1441f573ccad5f1f1e10aa85fe8。程式、照片品質、封裝、原生鏡頭與 Webex 分別驗證；本文件的通過狀態僅適用於列明的層級。
+專案資料夾為 C:\GitHub\belka-avatar-cam，沿用 PR #1 的 docs/initial-spec-and-work-order 分支。原始規格起點 eea5c27261dbc1441f573ccad5f1f1e10aa85fe8。程式、照片品質、封裝、原生鏡頭與會議軟體分別驗證；本文件的通過狀態僅適用於列明的層級。
 
-App 版本 0.1.0-dev.1；Electron 45.6.1；建置使用 Node.js 24.22.3。Windows x64 本機執行，離屏 probe 回報作業系統 Microsoft Windows NT 10.0.26300.0。隨包 Python 3.11.18、NumPy 2.2.6、pyvirtualcam 0.15.0；實際 OS 鏡頭元件及 Webex 版本尚待完成設定後記錄。
+App 版本 0.1.0-dev.1；Electron 45.6.1；建置使用 Node.js 24.22.3。Windows x64 本機執行，離屏 probe 回報作業系統 Microsoft Windows NT 10.0.26300.0。隨包 Python 3.11.18、NumPy 2.2.6、pyvirtualcam 0.15.0；實際 OS 鏡頭元件及會議軟體版本尚待完成設定後記錄。
 
 ## 2. 靜態與邏輯
 
@@ -51,7 +51,7 @@ FINAL C：artifacts/local/desktop-smoke/run-2026-12-04T10-38-23-241Z/evidence.js
 
 驗證涵蓋實際照片選取／準備、前景動作、主視窗最小化、模擬第一幀與後續回執、停止與新 session 重啟、啟動中取消、helper PID 及 handle 清理、720 px／200% 文字、單行動作按鈕及可見焦點。兩次 session 分別抽選 13／22 FPS；最小化後送幀 129→142，實際送幀約 12.91 FPS，新輸入幀持續增加。helper 38064／51680 均退出；無未捕捉 renderer 錯誤。保留兩筆上游 TFLite 的 Created TensorFlow Lite XNNPACK delegate for CPU INFO 訊息，沒有當成產品失敗或刪除原始資料。
 
-本輪鏡頭層級為 simulated。實際送入 OBS 或由 Webex 接收尚待另行驗證。
+本輪鏡頭層級為 simulated。實際送入 OBS 或由會議軟體接收尚待另行驗證。
 
 ## 5. 官方元件安裝引導
 
@@ -79,8 +79,8 @@ Windows x64、Mac arm64、Mac x64 的 19 個來源輸入已固定大小及 SHA-2
 
 結構與來源驗證完成後，仍需：
 
-1. Windows 原生 OBS 送幀及 Webex 接收、前景快捷鍵與停止／重啟。
-2. Mac 套件簽章／公證、arm64／x64 真機啟動、OBS Camera Extension、Webex 接收與前景控制。
+1. Windows 原生 OBS 送幀及會議軟體接收、前景快捷鍵與停止／重啟。
+2. Mac 套件簽章／公證、arm64／x64 真機啟動、OBS Camera Extension、會議軟體接收與前景控制。
 3. 真人樣片自然度，以及使用者本人照片的預覽驗收。
 
 目前沒有 Mac 實機；相關項目維持待驗證。第一版可供同學使用的完成判準保持原工單要求，沒有以模擬通過或封裝檔存在代替。
@@ -92,8 +92,8 @@ Windows x64、Mac arm64、Mac x64 的 19 個來源輸入已固定大小及 SHA-2
 
 Windows ZIP 235,060,961 bytes；Mac arm64 199,847,797 bytes；Mac x64 211,054,700 bytes。兩個 Mac 包各保留 24 個框架及 Python 符號連結、最低 macOS 13.0。完整雜湊與逐包收據位於 release/PACKAGED-QA-20261204T104320Z.json 與 BUILD-BINDING-20261204T104320Z.json。
 
-真正解壓後的 Windows EXE（app.isPackaged=true）原生檢查 9/9 通過：套件資源、兩個固定模型實際回傳的大小與 SHA、隨包 Python／NumPy／pyvirtualcam、官方安裝檔及 UI 簽章橋接、預期的缺裝置錯誤及程序釋放。實機為 Windows 11 Pro 10.0.26300／Intel i7-10875H／x64。原生 helper 回報 camera_unavailable、零送幀；沒有宣稱 OBS 或 Webex 接收通過。完整證據在 artifacts/local/packaged-smoke/20261204T104320Z/qa-2026-12-04T10-51-52-352Z/evidence.json。
+真正解壓後的 Windows EXE（app.isPackaged=true）原生檢查 9/9 通過：套件資源、兩個固定模型實際回傳的大小與 SHA、隨包 Python／NumPy／pyvirtualcam、官方安裝檔及 UI 簽章橋接、預期的缺裝置錯誤及程序釋放。實機為 Windows 11 Pro 10.0.26300／Intel i7-10875H／x64。原生 helper 回報 camera_unavailable、零送幀；沒有宣稱 OBS 或會議軟體接收通過。完整證據在 artifacts/local/packaged-smoke/20261204T104320Z/qa-2026-12-04T10-51-52-352Z/evidence.json。
 
 已知介面限制：若在輸出中手動重新載入主視窗，快取人物就緒到下一次 helper 回報之間，按鈕可能短暫顯示開始；本機實測約 331–887 ms。此時主程序會拒絕重複啟動，原 helper 仍持續送幀，下一筆回報恢復停止按鈕；沒有第二個 helper 或殘留程序。證據在 artifacts/local/reload-probe/C-issue-evidence.json。一般開始、停止、最小化及啟動中取消均已另行通過。
 
-以上套件仍是驗收候選。Windows 的真實鏡頭／Webex、Mac 簽章／公證／原生實機／Webex、以及真人自然程度與本人照片驗收均保留待完成。封裝 runtime commit 與後續文件 tip 分別記錄，文件更新沒有改動已驗證的程式位元組。
+以上套件仍是驗收候選。Windows 的真實鏡頭／會議軟體、Mac 簽章／公證／原生實機／會議軟體、以及真人自然程度與本人照片驗收均保留待完成。封裝 runtime commit 與後續文件 tip 分別記錄，文件更新沒有改動已驗證的程式位元組。

@@ -31,7 +31,7 @@ Windows 系統鏡頭另有小型管理程式。現行系統影像服務需要已
 | 隱藏 UI | 45／45，位置顯示與兩目標folder橋接；Explorer／管理程式為mock，無真開啟 | `artifacts/local/renderer-import-ui-proof/2026-12-05T02-54-02-920Z/evidence.json` |
 | 鏡頭管理 | 25項替身交易、11項ACL、requireAdmin／asInvoker與資源／來源binding核對；生產GUI未啟動 | `artifacts/local/native-windows/installer-build/20261205-025105-7a068e67/` |
 
-新鏡頭管理程式 634,368 bytes，SHA `d5e80443f48f34bb948e99d9408d295088773678c1ea2ba435be993a0c09dd38`。broker／DLL bytes 沒有改動。本輪沒有真實安裝或移除系統鏡頭、寫 ARP、執行重新啟動排程、開 Webex 或加入會議。這些系統整合仍需要實機驗收，不能以 mock 取代。
+新鏡頭管理程式 634,368 bytes，SHA `d5e80443f48f34bb948e99d9408d295088773678c1ea2ba435be993a0c09dd38`。broker／DLL bytes 沒有改動。本輪沒有真實安裝或移除系統鏡頭、寫 ARP、執行重新啟動排程、開會議軟體或加入會議。這些系統整合仍需要實機驗收，不能以 mock 取代。
 
 五個動態 workers、CPU元件 manifest、模型均未改動，沿用 [dev.4完整196格CPU及renderer證據](verification-dev4-bootstrap.md)，沒有重跑數十分鐘相同推論。首次元件仍另下載789,711,373 bytes，安裝payload1,395,437,567 bytes，暫存上界2,189,343,244 bytes；這些不含主程式及個人資料。
 

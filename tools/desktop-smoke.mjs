@@ -9,7 +9,7 @@ const { _electron } = await import(pathToFileURL(playwrightPath).href);
 const base = path.join(root, 'artifacts/local/desktop-smoke');
 const run = path.join(base, 'run-' + new Date().toISOString().replaceAll(':', '-').replaceAll('.', '-'));
 await mkdir(run, { recursive: true });
-const result = { startedAt: new Date().toISOString(), evidence: 'simulated', physicalCamera: 'not tested', Webex: 'not tested', checks: [], screenshots: [], rendererErrors: [], consoleErrors: [], mainLog: [], helperPids: [], statusHistory: [], buildBefore: {}, buildAfter: {} };
+const result = { startedAt: new Date().toISOString(), evidence: 'simulated', physicalCamera: 'not tested', meetingApp: 'not tested', checks: [], screenshots: [], rendererErrors: [], consoleErrors: [], mainLog: [], helperPids: [], statusHistory: [], buildBefore: {}, buildAfter: {} };
 const tracked = ['dist/main.cjs', 'dist/preload.cjs', 'dist/renderer/renderer.js'];
 const hashes = async () => Object.fromEntries(await Promise.all(tracked.map(async name => [name, createHash('sha256').update(await readFile(name)).digest('hex')])));
 result.buildBefore = await hashes();
@@ -96,7 +96,7 @@ try {
       const accepted = await run('same-source transport fixture only; no generated eyelid claim', closed, [{ name: 'closed-eyes.png', bytes: doc.composition.original }]);
       return { source, failures, alignmentPending, accepted };
     });
-    assert.ok(imported.failures.every(test => test.accepted === false)); assert.match(imported.failures.find(test => test.description === 'opaque person cutout').message, /透明背景|可見人物/); assert.match(imported.failures.find(test => test.description === 'person/background actual decoded dimensions mismatch').message, /相同的實際畫布尺寸/); assert.ok(imported.alignmentPending.warnings.some(warning => warning.includes('自動對齊，尚待對齊與預覽'))); assert.ok(imported.accepted.closedEyesBytes > 0);
+    assert.ok(imported.failures.every(test => test.accepted === false)); assert.match(imported.failures.find(test => test.description === 'opaque person cutout').message, /透明背景|可見人物/); assert.match(imported.failures.find(test => test.description === 'person/background actual decoded dimensions mismatch').message, /相同的實際畫布尺寸/); assert.ok(imported.alignmentPending.warnings.some(warning => warning.includes('自動對齊閉眼圖。請在預覽中測試眨眼'))); assert.ok(imported.accepted.closedEyesBytes > 0);
     return imported;
   });
   if (!process.argv.includes('--ui-only')) {

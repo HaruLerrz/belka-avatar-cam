@@ -119,7 +119,7 @@ test('generated portrait and eyelids preserve native pixels while original sourc
   ]), { 'portrait.png': nativePortrait, 'closed-eyes.png': nativeEyes }), source, decode);
   assert.deepEqual(result.portrait, nativePortrait); assert.deepEqual(result.closedEyes, nativeEyes);
   assert.notEqual(result.portrait, nativePortrait); assert.notEqual(result.closedEyes, nativeEyes);
-  assert.ok(result.warnings.some(warning => warning.includes('程式將自動對齊，尚待對齊與預覽')));
+  assert.ok(result.warnings.some(warning => warning.includes('程式將自動對齊閉眼圖。請在預覽中測試眨眼')));
   assert.deepEqual(source.metadata.canonical, { width: 2, height: 2 });
   const changedLineage = { ...manifest(), source: { ...source.metadata, canonical: { width: 7, height: 9 } } };
   assert.throws(() => importPreparedInputs(files(changedLineage, { 'portrait.png': nativePortrait }), source, decode), /其他照片|舊的來源/);
@@ -377,7 +377,7 @@ test('trusted photo repair accepts one opaque PNG without JSON and keeps its ori
   const imported = importPreparedPhotoResult([{ name: 'AI 生成的照片 2026.PNG', bytes: native }], repair, decode, '單張 PNG');
   assert.deepEqual(imported.portrait, native); assert.notEqual(imported.portrait, native);
   assert.equal(imported.sourceLabel, '單張 PNG');
-  assert.match(imported.warnings[0]!, /程式關聯至目前原圖，身份請本人預覽確認/);
+  assert.match(imported.warnings[0]!, /已與目前原圖配對。請比對預覽，確認是同一人/);
   assert.match(imported.warnings[0]!, /沒有 AI 來源回執/);
   assert.deepEqual(repair.png, beforeSource); assert.deepEqual(repair.metadata, beforeMetadata); assert.deepEqual(native, beforeResult);
   assert.throws(() => importPreparedInputs([{ name: 'AI.png', bytes: native }], repair, decode), /一份 result.json/);
@@ -430,7 +430,7 @@ test('camera repair uses ordinary laptop framing without a private reference pos
  assert.match(prompt,/不指定固定的臉部位置、大小百分比或坐姿/);
  assert.doesNotMatch(prompt,/22–26%|39–46%|56–62%|55–65%|15–25%|人物偏下|人物更小且偏下/);
  assert.match(prompt,/不是所有人的人物比例、頭部位置、坐姿或光線規格/);
- assert.match(prompt,/不要人像景深、bokeh、背景虛化/);assert.match(prompt,/保留同一人的五官、自然膚色與真實皮膚質感/);assert.match(prompt,/人物與背景應共用同一主要光源方向、色溫、曝光與白平衡/);assert.match(prompt,/身份保留不等於保留原照片的打光/);
+ assert.match(prompt,/不要人像景深、bokeh、背景虛化/);assert.match(prompt,/保留同一人的五官、自然膚色與真實皮膚質感/);assert.match(prompt,/人物與背景應共用同一主要光源方向、色溫、曝光與白平衡/);assert.match(prompt,/保留人物特徵，依新場景調整打光/);
  assert.match(prompt,/明亮場景可以保持明亮/);assert.match(prompt,/不一律壓暗/);
  assert.match(prompt,/原生固定解析度.*完整畫布/);assert.match(prompt,/在程式中拖曳與縮放選取鏡頭取景/);
  assert.doesNotMatch(prompt,/JSON|schema|source_id|source_sha|canonical/i);assert.equal(JSON.stringify(source.metadata),before);assert.deepEqual(preparedManifestTemplate(source.metadata,'photo-repair').source,source.metadata);
@@ -454,7 +454,7 @@ test('background defaults are tidy everyday rooms and never inherit clutter from
 test('photo repair sets room lighting first and reconstructs identity under that shared light, without preserving studio lighting',()=>{
  const before=JSON.stringify(source.metadata),prompt=assetInstructions(source.metadata,'photo-repair');
  assert.match(prompt,/保留可辨識身份、髮型、衣著、年齡特徵及自然皺紋/);
- assert.match(prompt,/身份保留不等於保留原照片的打光/);
+ assert.match(prompt,/保留人物特徵，依新場景調整打光/);
  assert.match(prompt,/先從房間.*選擇可用光，再共同重建人物與房間/);
  assert.match(prompt,/穿戴配件的反射與陰影也服從同一場景/);
  assert.match(prompt,/不用棚拍補光、修容輪廓或磨皮美化/);

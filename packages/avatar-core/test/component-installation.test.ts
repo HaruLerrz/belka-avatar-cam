@@ -9,7 +9,7 @@ import { basename, dirname, isAbsolute, join, relative } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import type { ChildProcess } from 'node:child_process';
 import test from 'node:test';
-import { createComponentInstallation, ComponentInstallationError, type ComponentInstallationConfig } from '../../../apps/desktop/component-installation.js';
+import { createComponentInstallation, workerMessage, ComponentInstallationError, type ComponentInstallationConfig } from '../../../apps/desktop/component-installation.js';
 const sha=(bytes:Uint8Array|string)=>createHash('sha256').update(bytes).digest('hex');
 const known=['python/python.exe','python/Lib/site-packages/torch/lib/torch_cpu.dll','source/src/live_portrait_wrapper.py','source/src/config/models.yaml','source-receipt.json','models-receipt.json','tools/bank.py','tools/bank_math.py','tools/neutral_math.py','tools/proof.py','tools/render_core.py',
  ...['appearance_feature_extractor.pth','motion_extractor.pth','warping_module.pth','spade_generator.pth'].map(name=>'models/liveportrait/base_models/'+name),'models/liveportrait/retargeting_models/stitching_retargeting_module.pth'];
@@ -222,4 +222,10 @@ test('GPU progress accepts the real 5838967820-byte expanded total while CPU ret
 
 test('a transient read timeout retries only once and reuses the original bootstrap and partial download',async t=>{
  const f=await fixture();t.after(()=>cleanup(f.root));f.setMode('timeout-once');const phases:string[]=[];await createComponentInstallation(f.config).install({onProgress:progress=>phases.push(progress.phase)});assert.deepEqual(f.counts(),{downloads:1,spawned:2});assert.equal(phases.filter(phase=>phase==='download-retry').length,1);const cache=f.requests[0]!.cacheRoot as string;assert.equal(await readFile(join(cache,f.manifest.models[0]!.name+'.partial'),'utf8'),'123');
+});
+
+test('pinned installer notices explain next steps without changing unrelated messages', () => {
+  assert.equal(workerMessage('CPU元件已就緒，請開始首次製作'), 'CPU 元件已就緒，可以製作人物動態。');
+  assert.equal(workerMessage('下載元件 SHA 不符，中止執行。'), '下載元件的校驗碼不符，已停止安裝。請重新下載元件。');
+  for (const raw of ['下載 models.zip', 'CUDA 初始化成功。', 'CPU元件已就緒，但安裝失敗。', '自訂訊息']) assert.equal(workerMessage(raw), raw);
 });

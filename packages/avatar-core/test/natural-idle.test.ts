@@ -8,11 +8,38 @@ test('short physical blink has a 70ms close and 180ms reopening with no full-clo
  assert(Math.abs(shortBlinkClosure(.035)-.35)<1e-12);assert(Math.abs(shortBlinkClosure(.16)-.35)<1e-12);
  assert(shortBlinkClosure(.069)<.7&&shortBlinkClosure(.071)<.7);assert.throws(()=>shortBlinkClosure(NaN));
 });
-test('event starts remain physical-time seeded jitter rather than aligning or stretching to output ticks',()=>{
+test('physical-time jitter is preserved while each rate captures one most-closed authored representative',()=>{
  const reference=events(24),starts=[...reference.keys()];assert(starts.length>25);
  for(let i=1;i<starts.length;i++){const gap=starts[i]!-starts[i-1]!;assert(gap>=4&&gap<=11,'physical gap '+gap);}
- for(const fps of [4,6,8,12]){const actual=events(fps);assert(actual.size>15);for(const [start,frames]of actual){assert(reference.has(start));assert(!frames.has(1),'default .7 curve never forces .85 state');}assert([...actual.keys()].some(start=>Math.abs(start*fps-Math.round(start*fps))>.05));}
- const low=events(4);assert(low.size<reference.size,'low FPS may miss a whole visible blink');assert([...low.values()].some(frames=>!frames.has(6)),'low FPS may miss the peak instead of forcing a closed frame');
+ for(const fps of [4,6,8,12]){const actual=events(fps);assert(actual.size>15);for(const [start]of actual)assert(reference.has(start));assert([...actual.keys()].some(start=>Math.abs(start*fps-Math.round(start*fps))>.05));}
+ for(const fps of[4,6,8,12]){const actual=events(fps);assert.deepEqual([...actual.keys()],[...reference.keys()]);for(const frames of actual.values())assert(frames.has(1),'each visible blink retains the authored most-closed cell at '+fps+'FPS');}
+});
+
+test('seed44 regression retains the7.442s closure at4/6/8FPS without a leading slow half-close',()=>{
+ for(const fps of[4,6,8]){
+  const idle=new NaturalIdle({seed:44,outputFps:fps}),draws=[];
+  for(let tick=Math.floor(7*fps);tick<=Math.ceil(8*fps);tick++)draws.push({time:tick/fps,...idle.sample(tick/fps)});
+  const closed=draws.filter(v=>v.frameIndex===1);assert.equal(closed.length,1);assert.equal(closed[0]!.time,7.5);assert.equal(closed[0]!.eventStartSeconds,7.372);
+  if(fps<=6){assert.equal(draws.filter(v=>v.phase==='half-open').length,0);assert.equal(idle.sample(7.5-1/fps).frameIndex,0);assert.equal(idle.sample(7.5+1/fps).frameIndex,0);}
+ }
+});
+
+test('all output rates select the most-closed representative once per completed event across many seeds',()=>{
+ for(const fps of[4,6,8,24])for(let seed=0;seed<96;seed++){
+  const high=new NaturalIdle({seed,outputFps:24}),expected=new Set<number>();
+  for(let tick=0;tick<24*46;tick++){const value=high.sample(tick/24);if(value.frameIndex===1&&value.eventStartSeconds!<44)expected.add(value.eventStartSeconds!);}
+  const idle=new NaturalIdle({seed,outputFps:fps}),counts=new Map<number,number>();
+  for(let tick=0;tick<fps*46;tick++){const value=idle.sample(tick/fps);if(value.frameIndex!==1||value.eventStartSeconds!>=44)continue;const start=value.eventStartSeconds!;assert(tick/fps+1e-9>=start+.07);assert(tick/fps<start+.07+1/fps+1e-9);counts.set(start,(counts.get(start)??0)+1);}
+  assert.deepEqual([...counts.keys()],[...expected]);for(const count of counts.values())assert.equal(count,1);
+ }
+});
+
+test('low-rate closure is causal, occupies one existing output slot and is never caught up after a skipped draw',()=>{
+ for(const fps of[4,6])for(let seed=0;seed<96;seed++){
+  const idle=new NaturalIdle({seed,outputFps:fps}),closed=new Map<number,number[]>();
+  for(let tick=0;tick<fps*45;tick++){const value=idle.sample(tick/fps);assert.notEqual(value.phase,'half-open');if(value.phase==='closed'){const start=value.eventStartSeconds!;assert(tick/fps+1e-9>=start+.07);assert(tick/fps<start+.07+1/fps+1e-9);if(!closed.has(start))closed.set(start,[]);closed.get(start)!.push(tick);assert.equal(idle.sample((tick+1)/fps).phase==='closed',false);}}
+  assert(closed.size>=4);for(const ticks of closed.values())assert.equal(ticks.length,1);
+ }
 });
 test('independent consumers and random access agree exactly by seed, content time and FPS',()=>{
  const a=new NaturalIdle({seed:19,outputFps:8}),b=new NaturalIdle({seed:19,outputFps:8});for(let tick=0;tick<1200;tick++){const actual=a.sample(tick/8);if(tick%7===0)assert.deepEqual(b.sample(tick/8),actual);}assert.deepEqual(b.sample(100000),a.sample(100000));
