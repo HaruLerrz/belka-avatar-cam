@@ -6,6 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' blob:; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Belka Avatar Cam</title>
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/illustrated-help.css">
 
 <script type="module" src="/renderer.js"></script>
 </head>
@@ -72,6 +73,7 @@
     </div>
   </div>
   <p id="photo-workflow-step" class="workflow-status" role="status" aria-live="polite">第一步：選擇照片，先準備完整鏡頭場景。</p>
+  <div data-guide="materials"></div>
   <div id="photo-progress-slot" class="progress-slot">
    <div id="preparation-progress" class="preparation-progress" role="status" aria-live="polite" hidden>
     <div class="progress-heading"><strong id="progress-title">正在處理</strong><span id="progress-percent"></span></div>
@@ -158,9 +160,11 @@
   <button id="output" class="primary" disabled>開始輸出</button>
 </section>
 <section class="panel">
-  <h2>動作與說話嘴型</h2>
+  <h2>取景、動作與說話嘴型</h2>
   <div class="button-row"><button id="open-controller">開啟小控制窗</button><button id="prepare-directions" hidden>補上上下與斜向控制</button><button id="prepare-camera-gaze" hidden>準備視線切換</button><button id="prepare-body" hidden>準備穩定身體</button></div>
-  <p class="muted">小控制窗可置頂，用滑鼠或方向鍵調整視線。啟用全域快捷鍵後，Ctrl／⌘ + Alt + 0 可開關小窗。</p>
+  <p class="muted">在置頂小窗選「鏡頭取景」，拖曳框線內的畫面就能移動鏡頭。也可切換到頭部或身體。啟用全域快捷鍵後，Ctrl／⌘ + Alt + 0 可開關小窗。</p>
+  <div data-guide="framing"></div>
+  <div data-guide="remote"></div>
   <p id="body-status" role="status" aria-live="polite"></p><div id="body-progress-slot" class="progress-slot"></div>
   <p id="direction-status" role="status" aria-live="polite"></p><div id="direction-progress-slot" class="progress-slot"></div>
   <div class="settings-grid"><label>人物表情<select id="expression-level" disabled><option id="expression-relax" value="3" disabled>嘴角放鬆（減少笑意）</option><option value="0" selected>原照</option><option value="1">嘴角稍揚</option><option value="2">微笑</option></select></label><button id="prepare-expression" hidden>準備完整表情動作（一次）</button></div>
@@ -201,15 +205,20 @@
 </details>
 <details class="panel">
   <summary>在其他視窗中操作</summary>
-  <label class="check"><input id="global-enabled" type="checkbox" checked>切到會議視窗也能控制動作</label>
+  <label class="check"><input id="global-enabled" type="checkbox" checked>啟用全域快捷鍵，在其他視窗也能操作</label>
   <p id="shortcut-help" class="muted"></p>
   <div class="settings-grid" id="shortcut-settings"></div>
+  <details class="framing-bindings">
+    <summary>取景快捷鍵（選用）</summary>
+    <p id="frame-shortcut-help" class="muted">取景框的左右以小窗為準。點選欄位後按組合鍵，按 Delete 清除，Esc 取消。關閉全域快捷鍵仍可在小窗用滑鼠取景。</p>
+    <div class="settings-grid" id="frame-shortcut-settings"></div>
+  </details>
   <button id="save-shortcuts">套用組合鍵</button>
   <p id="shortcut-status" role="status" aria-live="polite"></p>
 </details>
 <details class="panel" id="setup">
   <summary>第一次設定與鏡頭問題</summary>
-  <div id="native-setup-guide"><ol><li>第一次使用請按「安裝鏡頭元件」。更新鏡頭請先停止輸出，再到「資料位置與移除」按「管理／移除系統鏡頭」。</li><li>核准 Windows 提示後，按「安裝／修復」。完成後按「關閉」，回到這裡按「重新檢查」。</li><li>開始輸出後，在會議軟體的攝影機設定選擇名稱以「Belka Avatar Cam」開頭的鏡頭。</li></ol><p class="muted">系統鏡頭由 Windows 管理。日常啟動 Belka 和播放人物不必重裝鏡頭。</p></div>
+  <div id="native-setup-guide"><div data-guide="windows"></div><ol><li>第一次使用請按「安裝鏡頭元件」。更新鏡頭請先停止輸出，再到「資料位置與移除」按「管理／移除系統鏡頭」。</li><li>核准 Windows 提示後，按「安裝／修復」。完成後按「關閉」，回到這裡按「重新檢查」。</li><li>開始輸出後，在會議軟體的攝影機設定選擇名稱以「Belka Avatar Cam」開頭的鏡頭。</li></ol><p class="muted">系統鏡頭由 Windows 管理。日常啟動 Belka 和播放人物不必重裝鏡頭。</p></div>
   <div id="mac-setup-guide" hidden>
     <h2>Mac 第一次設定：官方 OBS 鏡頭</h2>
     <p>這個 Mac 版本借用官方 OBS 的相機延伸功能。第一次需要本人開啟一次 OBS 與允許系統提示；日常由 Belka 傳送照片動態，不需保持 OBS 開著。</p>

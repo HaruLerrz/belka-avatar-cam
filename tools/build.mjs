@@ -10,7 +10,7 @@ await build({ entryPoints: ['apps/desktop/preload.ts'], outfile: 'dist/preload.c
 await build({ entryPoints: ['apps/desktop/renderer.ts'], outfile: 'dist/renderer/renderer.js', bundle: true, platform: 'browser', format: 'esm', sourcemap: true });
 await build({entryPoints:['apps/desktop/controller-preload.ts'],outfile:'dist/controller-preload.cjs',bundle:true,platform:'node',format:'cjs',external:['electron'],sourcemap:true});
 await build({entryPoints:['apps/desktop/controller.ts'],outfile:'dist/renderer/controller.js',bundle:true,platform:'browser',format:'esm',sourcemap:true});
-for(const name of ['controller.html','controller.css'])await copyFile('apps/desktop/'+name,'dist/renderer/'+name);
+for(const name of ['controller.html','controller.css','illustrated-help.css','guide-framing.svg','guide-materials.svg','guide-windows.svg'])await copyFile('apps/desktop/'+name,'dist/renderer/'+name);
 await copyFile('apps/desktop/index.html', 'dist/renderer/index.html');
 await copyFile('apps/desktop/style.css', 'dist/renderer/style.css');
 const visionRoot=dirname(fileURLToPath(import.meta.resolve('@mediapipe/tasks-vision')));

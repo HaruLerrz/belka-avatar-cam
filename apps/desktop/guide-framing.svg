@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="826" viewBox="0 0 640 826" role="img" aria-labelledby="title desc">
+<title id="title">在小窗拖曳取景框，對照鏡頭輸出</title>
+<desc id="desc">小窗顯示鏡像全景。向右拖曳到書架一側、放大人物後可存為近景。送出的畫面保持原方向，沒有取景框。</desc>
+<defs>
+  <linearGradient id="wall" x2="1" y2=".35">
+    <stop stop-color="#dabfa0"/><stop offset=".5" stop-color="#f5ebd4"/><stop offset="1" stop-color="#eed6af"/>
+  </linearGradient>
+  <linearGradient id="wood" x2=".25" y2="1">
+    <stop stop-color="#b06d44"/><stop offset="1" stop-color="#814732"/>
+  </linearGradient>
+  <linearGradient id="jacket" x2="0" y2="1">
+    <stop stop-color="#438982"/><stop offset="1" stop-color="#16555d"/>
+  </linearGradient>
+  <linearGradient id="skin" x2=".8" y2=".6">
+    <stop stop-color="#ffdab2"/><stop offset="1" stop-color="#e9a37b"/>
+  </linearGradient>
+  <g id="books">
+    <path fill="#405970" d="M0 12h22v88H0z"/>
+    <path fill="#d46b48" d="M24 0h17v100H24z"/>
+    <path fill="#f6dd91" d="M43 20h17v80H43z"/>
+    <path fill="#418d87" d="M63 7h28v93H63z"/>
+    <path fill="#f1ceb0" d="m96 14 20-4 18 86-20 4z"/>
+    <path fill="none" stroke="#f6d998" stroke-width="4" d="M3 19h16M27 14h11m-11 64h11m28-57h22M66 85h22"/>
+  </g>
+  <g id="plant">
+    <path d="M-2 0Q-5-51-44-75M-4 0Q-16-62 18-93M-1 0Q4-53 46-63" stroke="#486959" stroke-width="7" fill="none"/>
+    <path d="M-20-42Q-72-34-69-85Q-18-91-20-42M1-59Q-3-111 38-117Q49-65 1-59" fill="#368471"/>
+    <path d="M8-21Q5-64 66-74Q71-16 8-21M-7-3Q-50 8-52-32Q-14-37-7-3" fill="#608252"/>
+    <path fill="#cf6645" d="M-37-6H37L28 52Q0 58-28 52Z"/>
+    <rect x="-42" y="-9" width="84" height="16" rx="5" fill="#f0955d"/>
+  </g>
+  <g id="room">
+    <rect width="960" height="540" fill="url(#wall)"/>
+    <path fill="#fff5d8" opacity=".58" d="M352 0h282L424 387H126Z"/>
+    <path fill="#d8b38c" d="M0 495h960v45H0z"/>
+    <path fill="#a08b79" d="M0 482h960v13H0z"/>
+    <path fill="#cda37d" d="M34 145h253v352H34z"/>
+    <path fill="url(#wood)" d="M22 131h246v404H22z"/>
+    <path fill="#563c38" d="M39 149h211v109H39zm0 125h211v116H39z"/>
+    <use xlink:href="#books" x="46" y="158"/>
+    <use xlink:href="#books" transform="translate(245 290) scale(-1 1)"/>
+    <path d="M180 204h63v54h-63z" fill="#b59467"/>
+    <path d="M185 210h53v42h-53z" fill="#ecdab9"/>
+    <path d="M191 225h41" stroke="#a59276" stroke-width="5"/>
+    <rect x="50" y="324" width="48" height="66" rx="5" fill="#8799ad"/>
+    <path d="M37 406h214v114H37z" fill="#a05c3a"/>
+    <path d="M144 404v116" stroke="#734737" stroke-width="4"/>
+    <circle cx="121" cy="460" r="7" fill="#efc073"/><circle cx="167" cy="460" r="7" fill="#efc073"/>
+    <use xlink:href="#plant" transform="translate(105 94) scale(.7)"/>
+    <path d="M196 62h37v69h-37z" fill="#a44634"/><path d="M199 76h31" stroke="#f8c876" stroke-width="7"/>
+    <rect x="319" y="74" width="111" height="139" rx="3" fill="#c99b6d"/>
+    <rect x="326" y="81" width="97" height="125" fill="#fff4da"/>
+    <circle cx="389" cy="116" r="19" fill="#dd8557"/>
+    <path fill="#79968a" d="m338 149 26-28 46 45v25h-72z"/>
+    <path fill="#466566" d="m338 174 52-33 20 19v31h-72z"/>
+    <rect x="701" y="31" width="226" height="487" fill="#aa9279"/>
+    <rect x="691" y="23" width="226" height="495" rx="4" fill="#fff2d6"/>
+    <rect x="705" y="38" width="197" height="480" fill="#304854"/>
+    <rect x="715" y="48" width="179" height="464" fill="#497887"/>
+    <path fill="#99c5c7" d="M733 66h143v176H733z"/>
+    <path fill="#d7e6d5" d="M733 199 823 66h41L744 242h-11zm46 43 97-143v25l-81 118z"/>
+    <path stroke="#497887" stroke-width="11" d="M805 63v186m-74-93h149"/>
+    <path stroke="#365a6a" stroke-width="7" fill="none" d="M737 310h134v170H737z"/>
+    <circle cx="736" cy="277" r="13" fill="#efd07e"/>
+    <path d="M736 277h39" stroke="#f6d888" stroke-linecap="round" stroke-width="9"/>
+    <path fill="#764933" d="M580 431h122v14H580zm12 14h12v95h-12zm85 0h12v95h-12z"/>
+    <use xlink:href="#plant" transform="translate(643 384) scale(.88)"/>
+    <rect x="293" y="334" width="356" height="302" rx="76" fill="#384554"/>
+    <rect x="305" y="343" width="330" height="253" rx="62" fill="#56616b"/>
+  </g>
+  <g id="person">
+    <path fill="#392d35" d="M367 224Q339 106 436 90Q534 47 587 144Q612 188 586 270L557 319H398Z"/>
+    <path fill="#ffc8a5" d="m361 228q-29-5-16 34 9 23 36 24h204q22-2 26-33 2-27-21-22Z"/>
+    <path fill="#e8a07f" d="M424 307h107v106H424z"/>
+    <path fill="#c67964" d="M424 322q56 14 107-12v35q-64 26-107 6Z"/>
+    <path fill="#f9e9ca" d="m378 384 46-25q50 44 106 0l52 29 28 152H334Z"/>
+    <path fill="url(#jacket)" d="M405 352q-17 5-94 36-53 22-59 74l-14 78h216zm144 0 88 37q54 17 64 83l13 68H503Z"/>
+    <path fill="#236266" d="M303 447q39 42 37 93h-22zm338 0q-44 36-40 93h26z"/>
+    <path fill="#65a69a" d="m406 349-45 48 35 19-23 15 73 109h16zm140-2 49 50-34 19 23 15-75 109h-17z"/>
+    <path fill="#f4b669" d="M610 453a10 10 0 1 1-20 0 10 10 0 1 1 20 0M586 467h28v6h-28z"/>
+    <path fill="url(#skin)" d="M374 185q0-77 101-78 112-1 110 82l-8 70q-7 60-78 81-23 8-47-2-64-21-73-78Z"/>
+    <path fill="#392d35" d="M366 235Q336 167 375 133Q381 71 438 82Q512 40 554 94Q610 98 589 207L581 239L569 181Q541 168 532 139Q489 183 424 177L445 154Q417 178 393 178L376 237Z"/>
+    <path fill="#6d4940" d="M392 139Q420 84 497 96Q446 102 392 139M548 111Q575 129 580 167Q555 133 548 111"/>
+    <path d="M405 211q18-9 38-5m66 0q25-5 42 6" stroke="#55332d" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M410 236q15-9 30 0m74 0q17-9 31 0" fill="none" stroke="#5f3c38" stroke-width="5" stroke-linecap="round"/>
+    <g fill="#332d38"><ellipse cx="426" cy="237" rx="6.8" ry="9"/><ellipse cx="529" cy="237" rx="6.8" ry="9"/></g>
+    <g fill="#fffaee"><circle cx="428" cy="234" r="2.4"/><circle cx="531" cy="234" r="2.4"/></g>
+    <g stroke="#2b4254" stroke-width="6" fill="none"><rect x="389" y="217" width="73" height="51" rx="22"/><rect x="493" y="217" width="73" height="51" rx="22"/><path d="M462 232q16-8 31 0m73-4 19-7m-196 7-20-7"/></g>
+    <path d="M477 242q-4 18-9 24l13 2" stroke="#c17a60" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M455 296q22 5 46-1" stroke="#8d5049" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+  <g id="scene"><use xlink:href="#room"/><use xlink:href="#person"/></g>
+  <g id="mirror" transform="translate(960 0) scale(-1 1)"><use xlink:href="#scene"/></g>
+
+</defs>
+<rect width="640" height="826" rx="16" fill="#10171f"/>
+<g fill="#f4f6f8" font-family="system-ui, Microsoft JhengHei, PingFang TC, sans-serif" font-size="23" font-weight="600">
+<text x="24" y="39" fill="#acdcf6">小窗・自拍方向</text><text x="344" y="39" fill="#f2cf87">實際輸出・原方向</text>
+<svg x="24" y="59" width="272" height="153" viewBox="0 0 960 540" overflow="hidden"><use xlink:href="#mirror"/><path d="M0 0h960v540H0zM0 0h960v540H0z" fill-rule="evenodd" fill="#05131d" opacity=".62"/><rect x="5" y="5" width="950" height="530" stroke="#fff" stroke-width="10" fill="none"/></svg>
+<path d="M307 135h25m-11-11 11 11-11 11" stroke="#b5d9ed" stroke-width="4" fill="none" stroke-linecap="round"/>
+<svg x="344" y="59" width="272" height="153" viewBox="0 0 960 540" overflow="hidden"><use xlink:href="#scene"/></svg>
+<text x="24" y="245">原構圖　門在左，送出後門在右</text>
+<svg x="24" y="281" width="272" height="153" viewBox="0 0 960 540" overflow="hidden"><use xlink:href="#mirror"/><path d="M0 0h960v540H0zM272 36h672v378H272z" fill-rule="evenodd" fill="#05131d" opacity=".62"/><rect x="277" y="41" width="662" height="368" stroke="#fff" stroke-width="10" fill="none"/><path d="M675 315h174m-48-46 48 46-48 46" fill="none" stroke="#042533" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/><path d="M675 315h174m-48-46 48 46-48 46" fill="none" stroke="#89e3fc" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<path d="M307 357h25m-11-11 11 11-11 11" stroke="#b5d9ed" stroke-width="4" fill="none" stroke-linecap="round"/>
+<svg x="344" y="281" width="272" height="153" viewBox="16 36 672 378" overflow="hidden"><use xlink:href="#scene"/></svg>
+<text x="24" y="467">向右拖　取到書架，預覽中的人往左移</text>
+<svg x="24" y="503" width="272" height="153" viewBox="0 0 960 540" overflow="hidden"><use xlink:href="#mirror"/><path d="M0 0h960v540H0zM220 30h560v315H220z" fill-rule="evenodd" fill="#05131d" opacity=".62"/><rect x="225" y="35" width="550" height="305" stroke="#fff" stroke-width="10" fill="none"/></svg>
+<path d="M307 579h25m-11-11 11 11-11 11" stroke="#b5d9ed" stroke-width="4" fill="none" stroke-linecap="round"/>
+<svg x="344" y="503" width="272" height="153" viewBox="180 30 560 315" overflow="hidden"><use xlink:href="#scene"/></svg>
+<text x="24" y="689">放大　框變小，人物和背景一起放大</text>
+<rect x="24" y="721" width="592" height="2" fill="#405260"/><g font-size="21"><rect x="24" y="746" width="139" height="56" rx="10" fill="#293d4b"/><text x="48" y="782">＋ 儲存 1</text><text x="176" y="782" fill="#bdddf2">→</text><rect x="214" y="746" width="110" height="56" rx="10" fill="#bde6f8"/><text x="247" y="782" fill="#102a3c">近景</text><text x="343" y="782">或</text><rect x="388" y="746" width="228" height="56" rx="10" fill="#293d4b"/><text x="450" y="782">回到原構圖</text></g>
+</g>
+</svg>

@@ -2,6 +2,9 @@ import {contextBridge,ipcRenderer} from 'electron';
 import type {Action,AvatarDocument,BelkaBridge,OutputSettings,OutputStatus,SetupSnapshot} from './shared.js';
 const listen=<T>(channel:string,listener:(value:T)=>void):(()=>void)=>{const handler=(_event:Electron.IpcRendererEvent,value:T):void=>listener(value);ipcRenderer.on(channel,handler);return()=>ipcRenderer.removeListener(channel,handler);};
 const api:BelkaBridge={
+ onFrameMove:listener=>listen('framing:move',listener),
+ onFrameNotice:listener=>listen('framing:notice',listener),
+ onPreviewMinimized:listener=>listen('preview:minimized',listener),
  startupPhase:input=>ipcRenderer.invoke('startup:renderer-phase',input),
  startupState:()=>ipcRenderer.invoke('startup:state'),startupUiReady:()=>ipcRenderer.invoke('startup:ui-ready'),retryStartupAvatar:()=>ipcRenderer.invoke('startup:retry-avatar'),skipStartupAvatar:()=>ipcRenderer.invoke('startup:skip-avatar'),startupPreviewReady:(run,outputEligible)=>ipcRenderer.invoke('startup:preview-ready',{run,outputEligible}),onStartupState:listener=>listen('startup:state',listener),
  getExpressionFamily:()=>ipcRenderer.invoke('expression:family'),selectExpression:level=>ipcRenderer.invoke('expression:select',level),prepareExpressionProfile:input=>ipcRenderer.invoke('expression:prepare-profile',input),onAvatarChanged:listener=>listen('avatar:changed',listener),acknowledgeAvatarChange:value=>ipcRenderer.invoke('avatar:change-ack',value),

@@ -26,6 +26,9 @@ import { existsSync,createReadStream } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createHash, randomInt, randomUUID } from 'node:crypto';
+import {createLiveFraming} from './live-framing.js';
+import {FRAME_KEYS, FRAME_LABELS} from './framing-contract.js';
+import {sceneContentRect} from '../../packages/avatar-core/src/scene-view.js';
 import { normalizeShortcutAccelerator,shortcutLabel } from './shortcut-labels.js';
 import { registerAssetWorkflow } from './asset-workflow.js';
 import { registerNativeSetup } from './native-setup.js';
@@ -193,12 +196,12 @@ function preferenceSender(event:Electron.IpcMainInvokeEvent):void{if(event.sende
 function applyPreferences(value:AppPreferences,notify=true):void{
  const previous=preferences;preferences=value;controllerPinned=value.controller.pinned;eyesFollowHead=value.controller.eyesFollowHead;
  if(controllerWindow&&!controllerWindow.isDestroyed())controllerWindow.setAlwaysOnTop(controllerPinned);
- if((previous.controller.hold&&!value.controller.hold)||previous.controller.mode!==value.controller.mode){releaseAim(undefined,true);releaseBody(undefined,true);}
+ if((previous.controller.hold&&!value.controller.hold)||(previous.controller.mode!==value.controller.mode && previous.controller.mode!=='camera' && value.controller.mode!=='camera')){releaseAim(undefined,true);releaseBody(undefined,true);}
  if(!eyesFollowHead&&!controllerSnapshot().cameraGaze)releaseAim(undefined,true);
  if(notify){controlSend('preferences:changed',structuredClone(value));publishController();}
 }
 async function updatePreferences(patch:PreferencesPatch):Promise<AppPreferences>{if(closing)throw new Error('程式正在關閉，請等待完成。');const value=await preferenceStore.update(patch);applyPreferences(value);return value;}
-function controllerSnapshot():ControllerState{return {revision:controllerRevision,session:controllerSession,aim:aimState,speakingSince,lastAction:lastControllerAction,ready:avatar?.kind==='clips'&&hasCurrentCameraMotion(avatar.motionBundle),lookControl:avatar?.kind==='clips'&&hasLookControl(avatar.motionBundle),cameraGaze:avatar?.kind==='clips'&&hasCameraGaze(avatar.motionBundle),eyesFollowHead,expressionReady:avatar?.kind==='clips'&&hasExpression(avatar.motionBundle),expressionCurrent:avatar?.kind==='clips'&&hasCurrentExpression(avatar.motionBundle),expressionLevel:expressionFamilyState().activeLevel,expressionFamily:expressionFamilyState(),body:bodyState,bodyLean:avatar?.kind==='clips'&&hasReliableBodyLean(avatar.motionBundle)&&bodyRendererAvailable!==false,bodyStatus:avatar?.kind==='clips'&&!hasReliableBodyLean(avatar.motionBundle)?'身體姿勢需要透明人物與獨立房間；頭部與說話仍可使用。':bodyRendererReason,busy:closing||familyBusy||avatarChanges.busy||starting||motionPreparationBusy||componentInstallBusy||componentStorageBusy||Boolean(motionOperation),pinned:controllerPinned,visible:Boolean(controllerWindow&&!controllerWindow.isDestroyed()&&controllerWindow.isVisible()),output:outputStatus.state,shortcutLabel:shortcutLabel('CommandOrControl+Alt+0',process.platform),shortcutAvailable:controllerShortcutReady,motionEpoch,buildHash:controllerIdentity?.buildHash??''};}
+function controllerSnapshot():ControllerState{return {framing:framing.snapshot(avatar),revision:controllerRevision,session:controllerSession,aim:aimState,speakingSince,lastAction:lastControllerAction,ready:avatar?.kind==='clips'&&hasCurrentCameraMotion(avatar.motionBundle),lookControl:avatar?.kind==='clips'&&hasLookControl(avatar.motionBundle),cameraGaze:avatar?.kind==='clips'&&hasCameraGaze(avatar.motionBundle),eyesFollowHead,expressionReady:avatar?.kind==='clips'&&hasExpression(avatar.motionBundle),expressionCurrent:avatar?.kind==='clips'&&hasCurrentExpression(avatar.motionBundle),expressionLevel:expressionFamilyState().activeLevel,expressionFamily:expressionFamilyState(),body:bodyState,bodyLean:avatar?.kind==='clips'&&hasReliableBodyLean(avatar.motionBundle)&&bodyRendererAvailable!==false,bodyStatus:avatar?.kind==='clips'&&!hasReliableBodyLean(avatar.motionBundle)?'身體姿勢需要透明人物與獨立房間；頭部與說話仍可使用。':bodyRendererReason,busy:closing||familyBusy||avatarChanges.busy||starting||motionPreparationBusy||componentInstallBusy||componentStorageBusy||Boolean(motionOperation),pinned:controllerPinned,visible:Boolean(controllerWindow&&!controllerWindow.isDestroyed()&&controllerWindow.isVisible()),output:outputStatus.state,shortcutLabel:shortcutLabel('CommandOrControl+Alt+0',process.platform),shortcutAvailable:controllerShortcutReady,motionEpoch,buildHash:controllerIdentity?.buildHash??''};}
 function controlSend(channel:string,value:unknown):void{for(const window of [mainWindow,outputWindow,controllerWindow])if(window&&!window.isDestroyed())try{window.webContents.send(channel,value);}catch{/* A closed/crashed consumer does not stop other views. */}}
 function publishController():ControllerState{controllerRevision++;const snapshot=controllerSnapshot();controlSend('controller:state',snapshot);return snapshot;}
 function publishAim():void{if(aimState)controlSend('controller:aim',aimState);publishController();}
@@ -210,9 +213,17 @@ function releaseBody(owner?:number,force=false):void{if(owner!==undefined&&bodyO
 function releasePuppet(owner?:number,force=false):void{releaseAim(owner,force);releaseBody(owner,force);}
 function setControllerBody(event:Electron.IpcMainInvokeEvent,value:unknown,latched=false):ControllerState{controllerSender(event);if(!controllerWindow?.isVisible()||!controllerWindow.isFocused())throw new Error('請先切回人物遙控視窗。');if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).sort().join(',')!=='forward,session,sideways')throw new Error('身體姿勢資料不完整。');const v=value as {sideways:unknown;forward:unknown;session:unknown};if(v.session!==controllerSession)throw new Error('小控制窗已更新，請重新開啟。');const current=controllerSnapshot();if(!current.ready||current.busy||!current.bodyLean)throw new Error(current.bodyStatus||'請先準備身體姿勢。');const p=validateAimPoint({x:v.sideways,y:v.forward});if(p.y<0)throw new Error('前傾範圍不正確。');const at=controllerNow();bodyOwner=event.sender.id;bodyLatched=latched;bodyLease=latched?Infinity:at+.65;if(at-lastBodyInput<.025&&!latched)return current;lastBodyInput=at;bodyState=createAimTransition(bodyState,{atSeconds:at,held:true,to:p});return publishController();}
 async function showController(toggle=false):Promise<ControllerState>{if(controllerWindow&&!controllerWindow.isDestroyed()){if(toggle&&controllerWindow.isVisible()){releasePuppet(controllerWindow.webContents.id,true);controllerWindow.hide();}else{controllerWindow.show();controllerWindow.focus();}return publishController();}
- if(!controllerIdentity)throw new Error('請稍候再開啟小控制窗。');const area=screen.getPrimaryDisplay().workArea,width=Math.min(380,area.width),height=Math.min(590,area.height),saved=controllerBounds;const bounds={width:Math.min(saved?.width??width,area.width),height:Math.min(saved?.height??height,area.height),x:Math.max(area.x,Math.min(saved?.x??area.x+area.width-width-24,area.x+area.width-(saved?.width??width))),y:Math.max(area.y,Math.min(saved?.y??area.y+48,area.y+area.height-(saved?.height??height)))};
+ if(!controllerIdentity)throw new Error('請稍候再開啟小控制窗。');const area=screen.getPrimaryDisplay().workArea,width=Math.min(380,area.width),height=Math.min(654,area.height),saved=controllerBounds;const bounds={width:Math.min(saved?.width??width,area.width),height:Math.min(saved?.height??height,area.height),x:Math.max(area.x,Math.min(saved?.x??area.x+area.width-width-24,area.x+area.width-(saved?.width??width))),y:Math.max(area.y,Math.min(saved?.y??area.y+48,area.y+area.height-(saved?.height??height)))};
  const window=new BrowserWindow({...bounds,minWidth:320,minHeight:460,show:false,title:formatBuildTitle(controllerIdentity),backgroundColor:'#07080A',alwaysOnTop:controllerPinned,autoHideMenuBar:true,webPreferences:{preload:path.join(root,'dist/controller-preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true}});controllerWindow=window;controllerSession=randomUUID();lockBuildTitle(window,controllerIdentity);secureWindow(window);window.webContents.on('will-navigate',(event,url)=>{if(url!=='belka://app/controller.html')event.preventDefault();});const owner=window.webContents.id;
- window.on('blur',()=>releasePuppet(owner));window.on('hide',()=>{controllerSession=randomUUID();releasePuppet(owner,true);publishController();});window.on('move',()=>{if(!window.isDestroyed())controllerBounds=window.getBounds();});window.on('resize',()=>{if(!window.isDestroyed())controllerBounds=window.getBounds();});window.webContents.on('render-process-gone',()=>{controllerSession=randomUUID();releasePuppet(owner,true);publishController();});window.webContents.on('did-start-navigation',(_event,_url,_inPlace,mainFrame)=>{if(mainFrame){controllerSession=randomUUID();releasePuppet(owner,true);publishController();}});window.on('closed',()=>{releasePuppet(owner,true);if(controllerWindow===window){controllerWindow=null;controllerSession=null;publishController();}});
+ // Native minimization can leave document.hasFocus() true, including while
+ // the pointer is held. Discard only the grab. Keep the last accepted view.
+ const interrupt=()=>{
+  if(!window.isDestroyed()&&!window.webContents.isDestroyed())window.webContents.send('framing:interrupt');
+  releasePuppet(owner);
+ };
+ window.on('blur',interrupt);
+ window.on('minimize',interrupt);
+ window.on('hide',()=>{controllerSession=randomUUID();releasePuppet(owner,true);publishController();});window.on('move',()=>{if(!window.isDestroyed())controllerBounds=window.getBounds();});window.on('resize',()=>{if(!window.isDestroyed())controllerBounds=window.getBounds();});window.webContents.on('render-process-gone',()=>{controllerSession=randomUUID();releasePuppet(owner,true);publishController();});window.webContents.on('did-start-navigation',(_event,_url,_inPlace,mainFrame)=>{if(mainFrame){controllerSession=randomUUID();releasePuppet(owner,true);publishController();}});window.on('closed',()=>{releasePuppet(owner,true);if(controllerWindow===window){controllerWindow=null;controllerSession=null;publishController();}});
  await window.loadURL('belka://app/controller.html');if(!window.isDestroyed()&&!closing){window.show();window.focus();}return publishController();}
 const controllerLeaseTimer=setInterval(()=>{if(aimOwner!==null&&!aimLatched&&controllerNow()>aimLease)releaseAim(aimOwner,true);if(bodyOwner!==null&&!bodyLatched&&controllerNow()>bodyLease)releaseBody(bodyOwner,true);},200);controllerLeaseTimer.unref();
 const status=(value:OutputStatus):void=>{outputStatus=value;mainWindow?.webContents.send('output:status',value);publishController();};
@@ -268,6 +279,29 @@ const scenePngInspector:SourceSceneInspector=png=>{
  const image=nativeImage.createFromBuffer(Buffer.from(png));if(image.isEmpty())throw new Error('原始場景 PNG 無法解碼。');const size=image.getSize(),bitmap=image.toBitmap();if(bitmap.length!==size.width*size.height*4)throw new Error('原始場景像素尺寸不符。');let hasTransparentPixel=false,hasVisiblePixel=false;for(let i=3;i<bitmap.length;i+=4){if(bitmap[i]!==255)hasTransparentPixel=true;if(bitmap[i]!==0)hasVisiblePixel=true;}return{...size,hasTransparentPixel,hasVisiblePixel};
 };
 const sourceScenes=createSourceSceneStorage({root:path.join(app.getPath('userData'),'source-scenes'),inspectPng:scenePngInspector});
+const framing=createLiveFraming({
+ root:app.getPath('userData'), now:controllerNow,
+ send:motion=>controlSend('framing:move',motion),
+ async thumbnail(document){
+  const layers=await sourceScenes.get(document.scene!.id);
+  if(layers?.kind!=='layers')throw Error('請先在主視窗補齊三張素材。');
+  const {width,height}=layers, rect=sceneContentRect(width,height);
+  // source.png is the original composite fitted to the model canvas. Strip
+  // its padding and metadata before sharing a bounded image with the remote.
+  const full=nativeImage.createFromBuffer(Buffer.from(document.motionBundle.sourcePng));
+  if(full.getSize().width!==1280||full.getSize().height!==720)throw Error('請重新載入完整人物。');
+  const scale=Math.min(1,640/rect.width,480/rect.height);
+  const image=full.crop(rect).resize({width:Math.max(1,Math.round(rect.width*scale)),height:Math.max(1,Math.round(rect.height*scale)),quality:'best'}).toJPEG(88);
+  return {width,height,image:new Uint8Array(image)};
+ }
+});
+function framingSender(event:Electron.IpcMainInvokeEvent,session:unknown,writing:boolean):void{
+ controllerSender(event);
+ if(!controllerSession||session!==controllerSession)throw Error('請重新開啟小控制窗。');
+ const state=controllerSnapshot();
+ if(!state.ready||!state.framing)throw Error('請先在主視窗完成完整人物。');
+ if(writing&&(!controllerWindow?.isVisible()||controllerWindow.isMinimized()||!controllerWindow.isFocused()||state.busy||state.output==='stopping'))throw Error('請回到小控制窗，等人物準備好再試。');
+}
 let activeFamily:ExpressionFamilyIndex|undefined,familyBusy=false,restoredExpressionOverride:ExpressionFamilyLevel|undefined;
 const importedFamilyByBank=new Map<string,string>();
 const familyStore=createExpressionFamilyStorage({root:path.join(app.getPath('userData'),'prepared-avatar'),persistBank:bundle=>persistMotionBank(path.join(app.getPath('userData'),'prepared-avatar'),bundle),loadBank:folder=>readFamilyBank(folder)});
@@ -548,6 +582,20 @@ app.whenReady().then(async()=>{
  ipcMain.handle('preferences:update',async(event,patch:PreferencesPatch)=>{preferenceSender(event);return updatePreferences(patch);});
  ipcMain.handle('controller:open',async event=>{fromMain(event);return showController();});
  ipcMain.handle('controller:state',event=>{controllerReader(event);return controllerSnapshot();});
+ ipcMain.handle('framing:details',async(event,session:unknown,generation:number)=>{
+  framingSender(event,session,false);
+  const result=await framing.details(generation);
+  framingSender(event,session,false);
+  return result;
+ });
+ ipcMain.handle('framing:command',(event,session:unknown,generation:number,input:unknown)=>{
+  framingSender(event,session,true);
+  return framing.command(generation,input);
+ });
+ ipcMain.handle('framing:edit',(event,session:unknown,generation:number,input:unknown)=>{
+  framingSender(event,session,true);
+  return trackFamilyWork(framing.edit(generation,input));
+ });
  ipcMain.handle('controller:clock',event=>{controllerSender(event);return controllerNow();});
  ipcMain.handle('controller:aim',(event,value:unknown)=>setControllerAim(event,value));
  ipcMain.handle('controller:hold',(event,value:unknown)=>setControllerAim(event,value,true));
@@ -726,9 +774,26 @@ app.whenReady().then(async()=>{
    }
    const controllerKey=normalizeShortcutAccelerator('CommandOrControl+Alt+0',process.platform)!;
    if(registered.has(controllerKey))failures.push('小控制窗：'+shortcutLabel(controllerKey,process.platform)+' 已用於另一個動作');else try{controllerShortcutReady=globalShortcut.register(controllerKey,()=>void showController(true).catch(error=>status({...outputStatus,message:String(error)})));if(!controllerShortcutReady)failures.push('小控制窗：'+shortcutLabel(controllerKey,process.platform)+' 已被其他程式占用');}catch{failures.push('小控制窗快捷鍵無法使用');}publishController();
+   for(const key of FRAME_KEYS){
+     const raw=preferences.framingKeys?.[key];
+     if(!raw)continue;
+     const accelerator=normalizeShortcutAccelerator(raw,process.platform);
+     const enabled=()=>{const current=controllerSnapshot();return current.ready&&!current.busy&&current.output!=='stopping'&&preferences.globalEnabled&&preferences.framingKeys?.[key]===raw;};
+     try{
+       if(accelerator&&accelerator!==controllerKey&&!registered.has(accelerator)&&globalShortcut.register(accelerator,()=>{
+        void framing.shortcut(key,enabled).catch(()=>mainWindow?.webContents.send('framing:notice','請在小控制窗確認完整場景與已儲存的機位。'));
+       }))registered.add(accelerator);
+       else failures.push(FRAME_LABELS[key]+'的組合鍵已占用，請換一組。');
+     }catch{failures.push(FRAME_LABELS[key]+'的組合鍵無法使用，請換一組。');}
+   }
    return failures;
  });
  mainWindow=new BrowserWindow({width:1100,height:850,minWidth:540,minHeight:480,show:false,title:formatBuildTitle(buildIdentity),backgroundColor:'#07080A',webPreferences:{preload:path.join(root,'dist','preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,backgroundThrottling:false}});
+ // Only the local preview may omit invisible pixel work. The output window
+ // must keep its own animation clock and can never receive this message.
+ const previewContents=mainWindow.webContents;
+ mainWindow.on('minimize',()=>previewContents.send('preview:minimized',true));
+ mainWindow.on('restore',()=>previewContents.send('preview:minimized',false));
  startupTimeline.mark('window-created');mainWindow.once('show',()=>startupTimeline.mark('first-window-visible'));mainWindow.once('ready-to-show',()=>{if(closing||!mainWindow||mainWindow.isDestroyed())return;if(process.env.BELKA_SMOKE!=='1')mainWindow.show();startupWork!.windowPainted();});
  lockBuildTitle(mainWindow,buildIdentity);secureWindow(mainWindow);const mainConsumerId=mainWindow.webContents.id;mainWindow.on('closed',()=>{mainWindow=null;avatarChanges.dropSender(mainConsumerId);app.quit();});
  await mainWindow.loadURL('belka://app/');
