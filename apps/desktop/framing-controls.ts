@@ -124,7 +124,13 @@ export function installFraming(api:ControllerBridge, now:()=>number) {
   for (const type of ['lostpointercapture','pointercancel'] as const) {
     map.addEventListener(type,event=>{ if (drag?.id === event.pointerId) stop(); });
   }
+  map.addEventListener('blur',()=>stop());
   window.addEventListener('blur',()=>stop());
+  api.onFrameInterrupted?.(()=>{
+    if (!drag && !pendingMove) return;
+    stop(false);
+    follow();
+  });
   window.addEventListener('pagehide',()=>stop(false));
   document.addEventListener('visibilitychange',()=>{ if (document.hidden) stop(); });
   function zoom(delta:number) {

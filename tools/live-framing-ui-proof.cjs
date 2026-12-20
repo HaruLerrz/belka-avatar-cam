@@ -81,9 +81,10 @@ async function browserChecks() {
     expect(prefix+'release outside clamps corner and ends capture',!map.hasPointerCapture(19)&&
       Math.abs(edge.right-start.right)<.25&&Math.abs(edge.top-start.top)<.25);
     el('return-frame').click();el('zoom-in').click();el('zoom-in').click();await tick();
-    for(const reason of ['pointercancel','lostpointercapture','blur']){
+    for(const reason of ['pointercancel','lostpointercapture','blur','native interrupt']){
       pointer('pointerdown',.5,.5);pointer('pointermove',.49,.52);await tick();
       if(reason==='blur')window.dispatchEvent(new Event('blur'));
+      else if(reason==='native interrupt')window.__miniProof.interrupt();
       else pointer(reason,.49,.52);
       const last=current.to;
       pointer('pointermove',.3,.3);

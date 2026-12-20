@@ -4,6 +4,11 @@ const api:ControllerBridge={
  frameDetails:(session,generation)=>ipcRenderer.invoke('framing:details',session,generation),
  frameCommand:(session,generation,input)=>ipcRenderer.invoke('framing:command',session,generation,input),
  editShot:(session,generation,input)=>ipcRenderer.invoke('framing:edit',session,generation,input),
+ onFrameInterrupted:listener=>{
+  const handler=()=>listener();
+  ipcRenderer.on('framing:interrupt',handler);
+  return()=>ipcRenderer.removeListener('framing:interrupt',handler);
+ },
  onFrameMove:listener=>{
   const handler=(_event:Electron.IpcRendererEvent,motion:import('../../packages/avatar-core/src/live-framing.js').FrameMotion)=>listener(motion);
   ipcRenderer.on('framing:move',handler);

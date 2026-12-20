@@ -30,6 +30,7 @@ export interface FrameReader {
   onFrameMove(listener:(value:FrameMotion)=>void):()=>void;
 }
 export interface FrameRemote extends FrameReader {
+  onFrameInterrupted(listener:()=>void):()=>void;
   frameDetails(session:string, generation:number):Promise<FrameDetails>;
   frameCommand(session:string, generation:number, input:FrameCommand):Promise<FrameMotion>;
   editShot(session:string, generation:number, input:FrameEdit):Promise<Slots>;

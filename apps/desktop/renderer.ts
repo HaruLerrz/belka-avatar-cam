@@ -115,9 +115,9 @@ const sensorPixels=new ImageData(320,180);let legacyCcd:CcdSensor|undefined;let 
 let nativeSceneSize:{width:number;height:number}|undefined;
 const viewCanvas=document.createElement('canvas');viewCanvas.width=1280;viewCanvas.height=720;const viewContext=viewCanvas.getContext('2d',{willReadFrequently:true})!;
 const viewInput=new ImageData(1280,720);
+let previewMinimized=false;
 // Keep a single unfiltered composite while panning across an unchanged pose.
 // A fresh patch (including an eye/mouth overlay) always has a new ImageData.
-let previewMinimized=false;
 let composed:{raw:ImageData;sideways:number;forward:number;uploaded:boolean}|undefined;
 const nativeCanvas=document.createElement('canvas');nativeCanvas.width=1280;nativeCanvas.height=720;const nativeContext=nativeCanvas.getContext('2d',{willReadFrequently:true})!;let nativeNeutral:ImageBitmap|undefined,nativeBackground:ImageBitmap|undefined,nativeForeground=false,nativeCcd:CcdSensor|undefined,nativePixels:ImageData|undefined,nativeRaw:ImageData|undefined,nativeFrameKey='';
 const compositeCanvas=document.createElement('canvas');compositeCanvas.width=1280;compositeCanvas.height=720;const compositeContext=compositeCanvas.getContext('2d',{willReadFrequently:true})!;

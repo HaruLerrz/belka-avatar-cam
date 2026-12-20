@@ -215,7 +215,15 @@ function setControllerBody(event:Electron.IpcMainInvokeEvent,value:unknown,latch
 async function showController(toggle=false):Promise<ControllerState>{if(controllerWindow&&!controllerWindow.isDestroyed()){if(toggle&&controllerWindow.isVisible()){releasePuppet(controllerWindow.webContents.id,true);controllerWindow.hide();}else{controllerWindow.show();controllerWindow.focus();}return publishController();}
  if(!controllerIdentity)throw new Error('請稍候再開啟小控制窗。');const area=screen.getPrimaryDisplay().workArea,width=Math.min(380,area.width),height=Math.min(654,area.height),saved=controllerBounds;const bounds={width:Math.min(saved?.width??width,area.width),height:Math.min(saved?.height??height,area.height),x:Math.max(area.x,Math.min(saved?.x??area.x+area.width-width-24,area.x+area.width-(saved?.width??width))),y:Math.max(area.y,Math.min(saved?.y??area.y+48,area.y+area.height-(saved?.height??height)))};
  const window=new BrowserWindow({...bounds,minWidth:320,minHeight:460,show:false,title:formatBuildTitle(controllerIdentity),backgroundColor:'#07080A',alwaysOnTop:controllerPinned,autoHideMenuBar:true,webPreferences:{preload:path.join(root,'dist/controller-preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true}});controllerWindow=window;controllerSession=randomUUID();lockBuildTitle(window,controllerIdentity);secureWindow(window);window.webContents.on('will-navigate',(event,url)=>{if(url!=='belka://app/controller.html')event.preventDefault();});const owner=window.webContents.id;
- window.on('blur',()=>releasePuppet(owner));window.on('hide',()=>{controllerSession=randomUUID();releasePuppet(owner,true);publishController();});window.on('move',()=>{if(!window.isDestroyed())controllerBounds=window.getBounds();});window.on('resize',()=>{if(!window.isDestroyed())controllerBounds=window.getBounds();});window.webContents.on('render-process-gone',()=>{controllerSession=randomUUID();releasePuppet(owner,true);publishController();});window.webContents.on('did-start-navigation',(_event,_url,_inPlace,mainFrame)=>{if(mainFrame){controllerSession=randomUUID();releasePuppet(owner,true);publishController();}});window.on('closed',()=>{releasePuppet(owner,true);if(controllerWindow===window){controllerWindow=null;controllerSession=null;publishController();}});
+ // Native minimization can leave document.hasFocus() true, including while
+ // the pointer is held. Discard only the grab. Keep the last accepted view.
+ const interrupt=()=>{
+  if(!window.isDestroyed()&&!window.webContents.isDestroyed())window.webContents.send('framing:interrupt');
+  releasePuppet(owner);
+ };
+ window.on('blur',interrupt);
+ window.on('minimize',interrupt);
+ window.on('hide',()=>{controllerSession=randomUUID();releasePuppet(owner,true);publishController();});window.on('move',()=>{if(!window.isDestroyed())controllerBounds=window.getBounds();});window.on('resize',()=>{if(!window.isDestroyed())controllerBounds=window.getBounds();});window.webContents.on('render-process-gone',()=>{controllerSession=randomUUID();releasePuppet(owner,true);publishController();});window.webContents.on('did-start-navigation',(_event,_url,_inPlace,mainFrame)=>{if(mainFrame){controllerSession=randomUUID();releasePuppet(owner,true);publishController();}});window.on('closed',()=>{releasePuppet(owner,true);if(controllerWindow===window){controllerWindow=null;controllerSession=null;publishController();}});
  await window.loadURL('belka://app/controller.html');if(!window.isDestroyed()&&!closing){window.show();window.focus();}return publishController();}
 const controllerLeaseTimer=setInterval(()=>{if(aimOwner!==null&&!aimLatched&&controllerNow()>aimLease)releaseAim(aimOwner,true);if(bodyOwner!==null&&!bodyLatched&&controllerNow()>bodyLease)releaseBody(bodyOwner,true);},200);controllerLeaseTimer.unref();
 const status=(value:OutputStatus):void=>{outputStatus=value;mainWindow?.webContents.send('output:status',value);publishController();};
@@ -292,7 +300,7 @@ function framingSender(event:Electron.IpcMainInvokeEvent,session:unknown,writing
  if(!controllerSession||session!==controllerSession)throw Error('請重新開啟小控制窗。');
  const state=controllerSnapshot();
  if(!state.ready||!state.framing)throw Error('請先在主視窗完成完整人物。');
- if(writing&&(!controllerWindow?.isVisible()||!controllerWindow.isFocused()||state.busy||state.output==='stopping'))throw Error('請回到小控制窗，等人物準備好再試。');
+ if(writing&&(!controllerWindow?.isVisible()||controllerWindow.isMinimized()||!controllerWindow.isFocused()||state.busy||state.output==='stopping'))throw Error('請回到小控制窗，等人物準備好再試。');
 }
 let activeFamily:ExpressionFamilyIndex|undefined,familyBusy=false,restoredExpressionOverride:ExpressionFamilyLevel|undefined;
 const importedFamilyByBank=new Map<string,string>();
