@@ -1,0 +1,943 @@
+{
+  "schemaVersion": 1,
+  "platform": "Windows 11 x64",
+  "kind": "WINDOWS_LIVE_FRAMING_PREVIEW",
+  "mergeCommit": "1cc02a4e433fe5a2e637aefd68b84532bef03048",
+  "approvedCommit": "fbba045bbb4c7a9dd3a972b320bf307969599660",
+  "mergeAndApprovedTree": "7411ac7018c91fb84a9fef4330dd7dba41675165",
+  "cleanSource": {
+    "utc": "2026-12-20T03:39:17.432134+00:00",
+    "anonymous": true,
+    "ref": "refs/heads/codex/windows-preview-20261220",
+    "commit": "9f4304d40d1c0552d8d02bf896f0178e8a7a5484",
+    "tree": "80ea6db517eec5b8836b428c673cfc8f5baf8676",
+    "files": 504,
+    "bytes": 11797572,
+    "verifiedContents": 504,
+    "modeAndObjectChecks": 504,
+    "manifestSha256": "16971d90706f133acca01a9e89772cc2616a4527b67746770c90ee807e0c4dc2",
+    "parents": [],
+    "policyEntries": 502,
+    "policySHA256": "492aa36dd8e047b1a487378f2a56ae2f378622df0f9139b8d9d022fc5905cd6c",
+    "archiveSHA256": "62aca36e130c05b1cdb180604f23944f695fef28abfa6fe9cbec2515e819e05c",
+    "archiveFilesChecked": 504
+  },
+  "build": {
+    "schemaVersion": 1,
+    "version": "0.1.0-dev.6",
+    "buildHash": "006f1842eb1d",
+    "sourceFingerprint": "006f1842eb1d4845260677182249cfae2f9cc967d6d5a8a33a8efd17a990f3f8",
+    "sourceRevision": "9f4304d40d1c0552d8d02bf896f0178e8a7a5484",
+    "productionFiles": 148
+  },
+  "release": {
+    "utc": "2026-12-20T03:43:13.833772+00:00",
+    "id": 489678249,
+    "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-preview-win11-x64-20261220",
+    "tag": "v0.1.0-dev.6-preview-win11-x64-20261220",
+    "revision": "9f4304d40d1c0552d8d02bf896f0178e8a7a5484",
+    "publishedUtc": "2026-12-20T03:41:43Z",
+    "prerelease": true,
+    "draft": false,
+    "method": "HTTPS full GET, no credentials or cookies, streamed to SHA-256",
+    "assets": [
+      {
+        "id": 908897400,
+        "name": "BelkaAvatarCam-20261220-006f1842eb1d-zh-TW.txt",
+        "serverDigest": "sha256:cacd5794360f1203f0e456edc18cdfcd473fba73fc121d87ef01d1772f63a1bf",
+        "utc": "2026-12-20T03:41:59.679770+00:00",
+        "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-preview-win11-x64-20261220/BelkaAvatarCam-20261220-006f1842eb1d-zh-TW.txt",
+        "finalHost": "release-assets.githubusercontent.com",
+        "bytes": 3882,
+        "sha256": "cacd5794360f1203f0e456edc18cdfcd473fba73fc121d87ef01d1772f63a1bf",
+        "http": 200,
+        "fullBody": true,
+        "seconds": 1.156
+      },
+      {
+        "id": 908897551,
+        "name": "SHA256SUMS-20261220-006f1842eb1d.txt",
+        "serverDigest": "sha256:1c691a151f824861bb80fb18921564cb584e6c9f3f22f82bef50834862f00ea8",
+        "utc": "2026-12-20T03:42:00.919290+00:00",
+        "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-preview-win11-x64-20261220/SHA256SUMS-20261220-006f1842eb1d.txt",
+        "finalHost": "release-assets.githubusercontent.com",
+        "bytes": 226,
+        "sha256": "1c691a151f824861bb80fb18921564cb584e6c9f3f22f82bef50834862f00ea8",
+        "http": 200,
+        "fullBody": true,
+        "seconds": 1.235
+      },
+      {
+        "id": 908892914,
+        "name": "BelkaAvatarCam-20261220-006f1842eb1d-Setup.exe",
+        "serverDigest": "sha256:e0ca82e8e8e5925f9809de9acf6532106c868bddee2a9772cd0e02fef4e21807",
+        "utc": "2026-12-20T03:43:10.405440+00:00",
+        "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-preview-win11-x64-20261220/BelkaAvatarCam-20261220-006f1842eb1d-Setup.exe",
+        "finalHost": "release-assets.githubusercontent.com",
+        "bytes": 198052697,
+        "sha256": "e0ca82e8e8e5925f9809de9acf6532106c868bddee2a9772cd0e02fef4e21807",
+        "http": 200,
+        "fullBody": true,
+        "seconds": 69.484
+      }
+    ],
+    "priorReleasesPreserved": 11,
+    "priorAttachmentsPreserved": 69,
+    "unchangedPriorTags": 11,
+    "bodySha256": "07859fd8be678fade17c28bca560f4a7049d6b83c0eea1938b7e7379cf1144d2"
+  },
+  "links": [
+    {
+      "url": "https://github.com/HaruLerrz/belka-avatar-cam/blob/9f4304d40d1c0552d8d02bf896f0178e8a7a5484/docs/windows-dev6-guide.zh-TW.md#live-framing",
+      "http": 200,
+      "fragmentVerified": true
+    },
+    {
+      "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01",
+      "http": 200,
+      "fragmentVerified": false
+    },
+    {
+      "url": "https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-preview-win11-x64-20261220",
+      "http": 200,
+      "fragmentVerified": false
+    },
+    {
+      "url": "https://github.com/HaruLerrz/belka-avatar-cam/tree/9f4304d40d1c0552d8d02bf896f0178e8a7a5484",
+      "http": 200,
+      "fragmentVerified": false
+    }
+  ],
+  "setupSigned": false,
+  "checkExitCodes": {
+    "check": 0,
+    "build": 0,
+    "ui": 0,
+    "inputcheck": 0,
+    "payload": 0,
+    "installer": 0,
+    "verify": 0,
+    "install-new": 0,
+    "install-old": 0,
+    "install-upgrade": 0,
+    "release-check": 0
+  },
+  "packageVerifier": {
+    "status": "pass",
+    "kind": "belka-bootstrap-setup-v1",
+    "bytes": 198052697,
+    "payloadBytes": 197928595,
+    "payloadSha256": "ad946e498974f8ba1353930b6ccda61ab354f23bb8ff730641bc12fd4c6327df",
+    "expandedBytes": 438580962,
+    "entryCount": 337,
+    "networkUsed": false,
+    "applicationExecuted": false,
+    "filesWritten": false
+  },
+  "comparison": {
+    "previousSetupSha256": "dca6cd7e8758c66d8fa50e5ae1fce0c966fe9519a01706532ab5306f2fd60ca0",
+    "identicalFiles": 320,
+    "total": 337,
+    "changed": [
+      {
+        "name": "SOURCE-CODE-PROVENANCE.json",
+        "newSha256": "0dcf7bf698658fb6021bf74970ba58ad447d5e936e1f929f839491c1e77bda87",
+        "previousSha256": "0bb4620c31d83b80e19581074d2df2a3405aab2377f973aacdd2cbdf83a4ff8d"
+      },
+      {
+        "name": "SOURCE-CODE.zip",
+        "newSha256": "62aca36e130c05b1cdb180604f23944f695fef28abfa6fe9cbec2515e819e05c",
+        "previousSha256": "868fd5f5e77cf06d6939984da928f12dfd5710b493041cdd6f5fdef574b0d620"
+      },
+      {
+        "name": "resources/BOOTSTRAP-PACKAGE-INPUTS.json",
+        "newSha256": "6d2c381714b523f0d22b0a7ba889d72158fa8497cfc90eb3c29a996b7c54a3ca",
+        "previousSha256": "d3f0b3be7985a402cab31df68ab55cbf8ac041b71a3f4939c2a6053e5178c89f"
+      },
+      {
+        "name": "resources/app/dist/build-info.json",
+        "newSha256": "20df77fc7ca3b5ae7fbf579497b938f94ba282cae700a38ffe111b42578779b8",
+        "previousSha256": "4722186dbaa539580488cb7f7039303f1b9fda55f6e9fe1fc317fedd0f93ff14"
+      },
+      {
+        "name": "resources/app/dist/controller-preload.cjs",
+        "newSha256": "d464decfc3f0c71c8e2500c544c68c06f3633e79604c91783aed7bed07e5df72",
+        "previousSha256": "41904ae8b809e5352fa4bcd18fd9855a3e1400660d8765b7cce0727ebfb10767"
+      },
+      {
+        "name": "resources/app/dist/main.cjs",
+        "newSha256": "e0303667532e4d1d7a28599049df96c1c058a5295f07ce94e40eae6404aaa6c1",
+        "previousSha256": "dd7e89b4b3d5307db611a6def33b2875ec6fbd973c343c47efa426d1eaffe06c"
+      },
+      {
+        "name": "resources/app/dist/preload.cjs",
+        "newSha256": "79bdb4ec1e7b25b359c971ce57e7565b141754233816f51b5ddfce9aaeacf46a",
+        "previousSha256": "6dfd2f967b76a5f7493262866891333c937619fcddf1c0265544bf8deb77ef36"
+      },
+      {
+        "name": "resources/app/dist/renderer/controller.css",
+        "newSha256": "db87247d0578765210dd213c4cc987076a6d8dd16b6226c99b71d1200596a409",
+        "previousSha256": "2caf07139abfe5fcec4e70e317b31cd71f3ee1809490b11e4af651a056aaebba"
+      },
+      {
+        "name": "resources/app/dist/renderer/controller.html",
+        "newSha256": "ea2e9dcb61d95fd8c00b47e874431a43f5ff2911f48ff7c19539cae16c91d7ca",
+        "previousSha256": "8fa45ad92de41aff5f381dc665652d2d6cc274da620069db586d2bf515256ce0"
+      },
+      {
+        "name": "resources/app/dist/renderer/controller.js",
+        "newSha256": "ccfe281b6b625b1c01fec002da0f88e96818cf6f90c663534e1a123d971adf9f",
+        "previousSha256": "2de14b682ef9b77d99a01d546f0e71ee41e97affbfb289b02066a2c0ece74521"
+      },
+      {
+        "name": "resources/app/dist/renderer/index.html",
+        "newSha256": "ee7040dc31ce78922a964ad33bfa31628f7970191c426760143a9bcd5e79dd0a",
+        "previousSha256": "66c7d2cc568b6ae1887b87fa195515c629bedcdf1961093da5ad6fe05aae43c4"
+      },
+      {
+        "name": "resources/app/dist/renderer/renderer.js",
+        "newSha256": "8ce152601b2834985303e6dca470b8bcd71f830d809b90a8a1455bb6f1334c41",
+        "previousSha256": "8a8d3ba0962c30bda134ecc47a642a0ec966335abd9cee9a033d1a19d8477d12"
+      },
+      {
+        "name": "resources/licenses/BUILD-SOURCE-REVISION.txt",
+        "newSha256": "59abd0ef71234b70cda8706f6a7867ebdeee0e9d455aebb4dc69400fd62c770e",
+        "previousSha256": "08fa89a4d829282f0bbfe442992b146e4adcdcf506cf97624f7387501a0cc230"
+      },
+      {
+        "name": "resources/app/dist/renderer/guide-framing.svg",
+        "newSha256": "2b9ddb9e0c5fc46924785515a22923f8a7ca3b3e731bb8960a7b7b0e5fa257bb",
+        "previousSha256": null
+      },
+      {
+        "name": "resources/app/dist/renderer/guide-materials.svg",
+        "newSha256": "ea4c44bf3f539a45f8b4b01292d2b989376af21df966d7698a61977eb2ea44b3",
+        "previousSha256": null
+      },
+      {
+        "name": "resources/app/dist/renderer/guide-windows.svg",
+        "newSha256": "662fc4a7f79aa0e6cec7ce4bd6e984a26dda740ef3bb78d7ff109be3c958a560",
+        "previousSha256": null
+      },
+      {
+        "name": "resources/app/dist/renderer/illustrated-help.css",
+        "newSha256": "ffbd3ccdfbcea301211b4a1c3a82255e55d02dce1fc1167d9c2b345afa5985a5",
+        "previousSha256": null
+      }
+    ],
+    "unchangedCameraFiles": {
+      "BelkaAvatarCamBroker.exe": "9bb039b9dae4c1748d6e73a047a9075b132c559b8f2ab5d29b93147f18715954",
+      "BelkaAvatarCamCameraSetup.exe": "001db8b14093a6da8882f674c6aec23395cbfdc76c20b6611dd3d4434aab02d6",
+      "BelkaAvatarCamSource.dll": "fcc6987420f7e14813d1aab6a7fb6a26e8058deb8e957594fc25c1d5daf60266",
+      "camera-installer-manifest.json": "170200bcc78b43dc8f13a0fb458a935c11642b47a4f1dcce5f5166a85e665294"
+    },
+    "guideFiles": [
+      "guide-framing.svg",
+      "guide-materials.svg",
+      "guide-windows.svg",
+      "illustrated-help.css"
+    ]
+  },
+  "privacy": {
+    "knownReferenceGroups": 22,
+    "knownMatches": 0,
+    "additionalFindings": 0,
+    "shippedMaps": 0,
+    "inheritedMapNames": 5,
+    "scope": "Known reference scan of the archive, changed content and notices. Previously reviewed dependencies and unchanged binaries matched by digest."
+  },
+  "tests": {
+    "node": "24.24.0",
+    "electron": "45.6.1",
+    "controller": 92,
+    "timingCases": [
+      {
+        "name": "shot-1 then grab at 150 ms",
+        "ok": true,
+        "target": {
+          "cx": 0.4,
+          "zoom": 2
+        },
+        "actual": {
+          "cx": 0.4,
+          "cy": 0.5,
+          "zoom": 2
+        },
+        "visible": {
+          "cx": 0.4,
+          "zoom": 2
+        },
+        "capturedAtRelease": true,
+        "overwrites": 0
+      },
+      {
+        "name": "shot-1 then grab at 250 ms",
+        "ok": true,
+        "target": {
+          "cx": 0.4401685000000001,
+          "zoom": 2.113177563971168
+        },
+        "actual": {
+          "cx": 0.4401682249671978,
+          "cy": 0.5,
+          "zoom": 2.1131767451952723
+        },
+        "visible": {
+          "cx": 0.4401685,
+          "zoom": 2.113177563971168
+        },
+        "capturedAtRelease": true,
+        "overwrites": 0
+      },
+      {
+        "name": "shot1 interrupts drag, release at 662 ms, extra reply lag 0 ms",
+        "ok": true,
+        "target": {
+          "cx": 0.65,
+          "cy": 0.5,
+          "zoom": 2.5
+        },
+        "actual": {
+          "cx": 0.65,
+          "cy": 0.5,
+          "zoom": 2.5
+        },
+        "visible": {
+          "cx": 0.6499999999999999,
+          "zoom": 2.5
+        },
+        "capturedAtRelease": false,
+        "overwrites": 0
+      },
+      {
+        "name": "shot1 interrupts drag, release at 64 ms, extra reply lag 0 ms",
+        "ok": true,
+        "target": {
+          "cx": 0.65,
+          "cy": 0.5,
+          "zoom": 2.5
+        },
+        "actual": {
+          "cx": 0.65,
+          "cy": 0.5,
+          "zoom": 2.5
+        },
+        "visible": {
+          "cx": 0.6499999999999999,
+          "zoom": 2.5
+        },
+        "capturedAtRelease": true,
+        "overwrites": 0
+      },
+      {
+        "name": "shot1 interrupts drag, release at 662 ms, extra reply lag 80 ms",
+        "ok": true,
+        "target": {
+          "cx": 0.65,
+          "cy": 0.5,
+          "zoom": 2.5
+        },
+        "actual": {
+          "cx": 0.65,
+          "cy": 0.5,
+          "zoom": 2.5
+        },
+        "visible": {
+          "cx": 0.6499999999999999,
+          "zoom": 2.5
+        },
+        "capturedAtRelease": false,
+        "overwrites": 0
+      },
+      {
+        "name": "return-frame then grab at 150 ms",
+        "ok": true,
+        "target": {
+          "cx": 0.4,
+          "zoom": 2
+        },
+        "actual": {
+          "cx": 0.4,
+          "cy": 0.5,
+          "zoom": 2
+        },
+        "visible": {
+          "cx": 0.4,
+          "zoom": 2
+        },
+        "capturedAtRelease": true,
+        "overwrites": 0
+      },
+      {
+        "name": "return-frame then grab at 250 ms",
+        "ok": true,
+        "target": {
+          "cx": 0.3999999999999999,
+          "zoom": 1.577550820799692
+        },
+        "actual": {
+          "cx": 0.39999999999999997,
+          "cy": 0.5,
+          "zoom": 1.5775506136829485
+        },
+        "visible": {
+          "cx": 0.39999999999999997,
+          "zoom": 1.577550820799692
+        },
+        "capturedAtRelease": true,
+        "overwrites": 0
+      },
+      {
+        "name": "reset interrupts drag, release at 662 ms, extra reply lag 0 ms",
+        "ok": true,
+        "target": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "zoom": 1
+        },
+        "actual": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "zoom": 1
+        },
+        "visible": {
+          "cx": 0.5,
+          "zoom": 1
+        },
+        "capturedAtRelease": false,
+        "overwrites": 0
+      },
+      {
+        "name": "reset interrupts drag, release at 64 ms, extra reply lag 0 ms",
+        "ok": true,
+        "target": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "zoom": 1
+        },
+        "actual": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "zoom": 1
+        },
+        "visible": {
+          "cx": 0.5,
+          "zoom": 1
+        },
+        "capturedAtRelease": true,
+        "overwrites": 0
+      },
+      {
+        "name": "reset interrupts drag, release at 662 ms, extra reply lag 80 ms",
+        "ok": true,
+        "target": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "zoom": 1
+        },
+        "actual": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "zoom": 1
+        },
+        "visible": {
+          "cx": 0.5,
+          "zoom": 1
+        },
+        "capturedAtRelease": false,
+        "overwrites": 0
+      },
+      {
+        "name": "Release without a preceding move",
+        "ok": true,
+        "target": {
+          "cx": 0.4,
+          "zoom": 2
+        },
+        "actual": {
+          "cx": 0.4,
+          "cy": 0.5,
+          "zoom": 2
+        },
+        "visible": {
+          "cx": 0.4,
+          "zoom": 2
+        },
+        "capturedAtRelease": true,
+        "overwrites": 0
+      },
+      {
+        "name": "Blur commits the last sample and drops later release",
+        "ok": true,
+        "target": {
+          "cx": 0.4,
+          "zoom": 2
+        },
+        "actual": {
+          "cx": 0.4,
+          "cy": 0.5,
+          "zoom": 2
+        },
+        "visible": {
+          "cx": 0.4,
+          "zoom": 2
+        },
+        "capturedAtRelease": false,
+        "overwrites": 0
+      }
+    ],
+    "installScope": "Actual Setup backend on isolated local paths, no foreground wizard, no shortcut creation or optimization",
+    "installation": [
+      {
+        "programFiles": 337,
+        "source": "9f4304d40d1c0552d8d02bf896f0178e8a7a5484",
+        "build": "006f1842eb1d",
+        "receipt": "8485dc95494bb9ef93376ae16b50901f988d01f5ab13fd9f70cf72b088c1db09",
+        "matchedData": 0,
+        "dataDigest": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "manifest": "80528e61dc1669b29c78f55a4e70197ab9e0bcb8933eebc178ba6ed145ae6566"
+      },
+      {
+        "programFiles": 333,
+        "source": "4c37df45cfb917ea25b4c4ad42cba2c7d361f3e4",
+        "build": "10afbfaf10e4",
+        "receipt": "eaef92c473681920657903d4c9a3be44b1faa41fb8d02b25ad85af0791ccb350",
+        "matchedData": 0,
+        "dataDigest": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "manifest": "8cf344daae94aaef1d438a7d87be13dab7ff8e147d944fd534836b6d0b2b6b9c"
+      },
+      {
+        "programFiles": 333,
+        "source": "4c37df45cfb917ea25b4c4ad42cba2c7d361f3e4",
+        "build": "10afbfaf10e4",
+        "receipt": "eaef92c473681920657903d4c9a3be44b1faa41fb8d02b25ad85af0791ccb350",
+        "matchedData": 20,
+        "dataDigest": "d442c6a29d61eaf425c2222355cde7bc37d2d3f74831f0798cf773f2fe9a7b96",
+        "manifest": "8cf344daae94aaef1d438a7d87be13dab7ff8e147d944fd534836b6d0b2b6b9c"
+      },
+      {
+        "programFiles": 337,
+        "source": "9f4304d40d1c0552d8d02bf896f0178e8a7a5484",
+        "build": "006f1842eb1d",
+        "receipt": "8485dc95494bb9ef93376ae16b50901f988d01f5ab13fd9f70cf72b088c1db09",
+        "matchedData": 20,
+        "dataDigest": "d442c6a29d61eaf425c2222355cde7bc37d2d3f74831f0798cf773f2fe9a7b96",
+        "manifest": "80528e61dc1669b29c78f55a4e70197ab9e0bcb8933eebc178ba6ed145ae6566"
+      }
+    ],
+    "mouse": [
+      {
+        "installation": "new",
+        "firstLaunchChecks": [
+          "main offline guide materials",
+          "main offline guide framing",
+          "main offline guide remote",
+          "main offline guide windows",
+          "controller offline guide framing",
+          "base on open",
+          "fresh scene",
+          "wheel 1.1x",
+          "wheel back to 1x",
+          "while held",
+          "stationary release",
+          "mouse reset",
+          "visible smooth transition",
+          "first target settled",
+          "recall 2",
+          "recall 3",
+          "mouse reset",
+          "mouse takeover",
+          "holds after takeover",
+          "mouse reset",
+          "recall 3",
+          "shortcuts off, zero keys, manifest unchanged",
+          "output stopped"
+        ],
+        "restartChecks": [
+          "base on open",
+          "three names survived",
+          "recall 3",
+          "recall 2",
+          "recall 1",
+          "mouse reset",
+          "shortcuts off, zero keys, manifest unchanged",
+          "output stopped"
+        ],
+        "guidesOpened": [
+          {
+            "key": "materials",
+            "where": "main",
+            "src": "guide-materials.svg",
+            "protocol": "belka:",
+            "decoded": true,
+            "steps": 3,
+            "visible": true,
+            "style": "block"
+          },
+          {
+            "key": "framing",
+            "where": "main",
+            "src": "guide-framing.svg",
+            "protocol": "belka:",
+            "decoded": true,
+            "steps": 5,
+            "visible": true,
+            "style": "block"
+          },
+          {
+            "key": "remote",
+            "where": "main",
+            "src": "guide-windows.svg",
+            "protocol": "belka:",
+            "decoded": true,
+            "steps": 3,
+            "visible": true,
+            "style": "block"
+          },
+          {
+            "key": "windows",
+            "where": "main",
+            "src": "guide-windows.svg",
+            "protocol": "belka:",
+            "decoded": true,
+            "steps": 2,
+            "visible": true,
+            "style": "block"
+          },
+          {
+            "key": "framing",
+            "where": "controller",
+            "src": "guide-framing.svg",
+            "protocol": "belka:",
+            "decoded": true,
+            "steps": 5,
+            "visible": true,
+            "style": "block"
+          }
+        ],
+        "wheel": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "zoom": 1.1
+        },
+        "held": {
+          "cx": 0.40000001842848854,
+          "cy": 0.5,
+          "zoom": 2
+        },
+        "transitionZoom": 1.12,
+        "press": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "zoom": 1.0576334040272253
+        },
+        "release": {
+          "cx": 0.4727536007241401,
+          "cy": 0.5,
+          "zoom": 1.0576334040272253
+        },
+        "pressTrace": [
+          {
+            "name": "click",
+            "at": 10221.40000000596,
+            "zoom": 1
+          },
+          {
+            "name": "notice",
+            "at": 10222.90000000596,
+            "to": 2,
+            "duration": 0.5,
+            "revision": 24
+          },
+          {
+            "name": "press",
+            "at": 10329.60000000149,
+            "zoom": 1.0576336293649862
+          },
+          {
+            "name": "notice",
+            "at": 10333.10000000149,
+            "to": 1.0576334040272253,
+            "duration": 0,
+            "revision": 25
+          }
+        ],
+        "slotNames": [
+          "近景",
+          "全景",
+          "左側"
+        ],
+        "slotViews": [
+          {
+            "cx": 0.5,
+            "cy": 0.5,
+            "zoom": 2
+          },
+          {
+            "cx": 0.5,
+            "cy": 0.5,
+            "zoom": 1
+          },
+          {
+            "cx": 0.40000001842848854,
+            "cy": 0.5,
+            "zoom": 2
+          }
+        ],
+        "shotsUnchanged": true,
+        "preferencesStableAfterRestart": true,
+        "originalDataFilesIdenticalAfterUse": 19,
+        "globalShortcuts": false,
+        "keyboardEvents": [
+          0,
+          0
+        ],
+        "programFilesVerifiedAfterRestart": 337,
+        "closedNormally": true
+      },
+      {
+        "installation": "from19",
+        "firstLaunchChecks": [
+          "main offline guide materials",
+          "main offline guide framing",
+          "main offline guide remote",
+          "main offline guide windows",
+          "controller offline guide framing",
+          "base on open",
+          "fresh scene",
+          "wheel 1.1x",
+          "wheel back to 1x",
+          "while held",
+          "stationary release",
+          "mouse reset",
+          "visible smooth transition",
+          "first target settled",
+          "recall 2",
+          "recall 3",
+          "mouse reset",
+          "mouse takeover",
+          "holds after takeover",
+          "mouse reset",
+          "recall 3",
+          "mouse reset",
+          "125ms retry matches white frame",
+          "125ms retry stable",
+          "mouse reset",
+          "recall 3",
+          "shortcuts off, zero keys, manifest unchanged",
+          "output stopped"
+        ],
+        "restartChecks": [
+          "base on open",
+          "three names survived",
+          "recall 3",
+          "recall 2",
+          "recall 1",
+          "mouse reset",
+          "shortcuts off, zero keys, manifest unchanged",
+          "output stopped"
+        ],
+        "guidesOpened": [
+          {
+            "key": "materials",
+            "where": "main",
+            "src": "guide-materials.svg",
+            "protocol": "belka:",
+            "decoded": true,
+            "steps": 3,
+            "visible": true,
+            "style": "block"
+          },
+          {
+            "key": "framing",
+            "where": "main",
+            "src": "guide-framing.svg",
+            "protocol": "belka:",
+            "decoded": true,
+            "steps": 5,
+            "visible": true,
+            "style": "block"
+          },
+          {
+            "key": "remote",
+            "where": "main",
+            "src": "guide-windows.svg",
+            "protocol": "belka:",
+            "decoded": true,
+            "steps": 3,
+            "visible": true,
+            "style": "block"
+          },
+          {
+            "key": "windows",
+            "where": "main",
+            "src": "guide-windows.svg",
+            "protocol": "belka:",
+            "decoded": true,
+            "steps": 2,
+            "visible": true,
+            "style": "block"
+          },
+          {
+            "key": "framing",
+            "where": "controller",
+            "src": "guide-framing.svg",
+            "protocol": "belka:",
+            "decoded": true,
+            "steps": 5,
+            "visible": true,
+            "style": "block"
+          }
+        ],
+        "wheel": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "zoom": 1.1
+        },
+        "held": {
+          "cx": 0.40000001842848854,
+          "cy": 0.5,
+          "zoom": 2
+        },
+        "transitionZoom": 1.12,
+        "press": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "zoom": 1.0608971446422288
+        },
+        "release": {
+          "cx": 0.4712992230444897,
+          "cy": 0.5,
+          "zoom": 1.0608971446422288
+        },
+        "pressTrace": [
+          {
+            "name": "click",
+            "at": 9289.79999999702,
+            "zoom": 1
+          },
+          {
+            "name": "notice",
+            "at": 9290.39999999851,
+            "to": 2,
+            "duration": 0.5,
+            "revision": 24
+          },
+          {
+            "name": "press",
+            "at": 9401.5,
+            "zoom": 1.06089764671684
+          },
+          {
+            "name": "notice",
+            "at": 9403.29999999702,
+            "to": 1.0608971446422288,
+            "duration": 0,
+            "revision": 25
+          }
+        ],
+        "slotNames": [
+          "近景",
+          "全景",
+          "左側"
+        ],
+        "slotViews": [
+          {
+            "cx": 0.5,
+            "cy": 0.5,
+            "zoom": 2
+          },
+          {
+            "cx": 0.5,
+            "cy": 0.5,
+            "zoom": 1
+          },
+          {
+            "cx": 0.40000001842848854,
+            "cy": 0.5,
+            "zoom": 2
+          }
+        ],
+        "shotsUnchanged": true,
+        "preferencesStableAfterRestart": true,
+        "originalDataFilesIdenticalAfterUse": 19,
+        "globalShortcuts": false,
+        "keyboardEvents": [
+          0,
+          0
+        ],
+        "programFilesVerifiedAfterRestart": 337,
+        "closedNormally": true,
+        "fixedDelayRepeat": {
+          "events": [
+            {
+              "name": "click",
+              "at": 12795.09999999404,
+              "zoom": 1
+            },
+            {
+              "name": "notice",
+              "at": 12795.59999999404,
+              "to": 2,
+              "duration": 0.5,
+              "revision": 35
+            },
+            {
+              "name": "press",
+              "at": 12973.89999999851,
+              "zoom": 1.1636255313405082
+            },
+            {
+              "name": "notice",
+              "at": 12974.79999999702,
+              "to": 1.1636256387929516,
+              "duration": 0,
+              "revision": 36
+            }
+          ],
+          "accepted": {
+            "generation": 1,
+            "revision": 36,
+            "from": {
+              "cx": 0.5,
+              "cy": 0.5,
+              "zoom": 1.1636256387929516
+            },
+            "to": {
+              "cx": 0.5,
+              "cy": 0.5,
+              "zoom": 1.1636256387929516
+            },
+            "startedAt": 48647.32326,
+            "duration": 0
+          }
+        }
+      }
+    ],
+    "attemptNote": "One fixed-delay takeover check missed its range. No press sample retained. Rechecked with the visible frame at press, accepted revision and original timing.",
+    "preferenceChange": "All 20 synthetic inputs matched through upgrade. After switching mode, 19 stayed byte-identical. Preferences recorded camera mode, default action mapping and empty framing keys. Global shortcuts stayed off.",
+    "cameraOutput": false,
+    "systemCameraChanged": false,
+    "meetingSoftware": false,
+    "physicalMediaDevices": false,
+    "realPersonAcceptance": false,
+    "previousFpsEvidence": "https://github.com/HaruLerrz/belka-avatar-cam/pull/11#issuecomment-7878464971"
+  },
+  "delivery": {
+    "status": "PASS",
+    "files": 14,
+    "releaseBytes": 899412200,
+    "issues": [],
+    "stalePackageBytes": 0,
+    "manualInventory": {
+      "pattern": "BelkaAvatarCam-*Setup.exe",
+      "folders": [
+        "release"
+      ],
+      "files": [
+        "BelkaAvatarCam-20261220-006f1842eb1d-Setup.exe"
+      ],
+      "catalog": "dfe2774e80bfa6fea2d5bbfa8638d34162f9a005b6f19664d8e2d1fffcd1f0b5"
+    }
+  }
+}
