@@ -1,0 +1,2566 @@
+{
+  "schema": 1,
+  "issue": 10,
+  "source": {
+    "baseline": "58ad8ddf9f104904b5242559efbec0936a9fe679",
+    "mouseAndCadence": {
+      "commit": "60b674f78ac48993af4de76fb35a0cfbe775e8eb",
+      "productionFingerprint": "7b9322624d208d755eb8c4e3474536fbb92d73b6b4dbaddfac55119e3b69232d"
+    },
+    "interruption": {
+      "commit": "463a901d7d5e32b061da8316185d46d0c7ade0a1",
+      "productionFingerprint": "fe23485c5d0c4a3828c0d4a597c42db76c562e92f29eaa03c2242d14a2856d8d"
+    },
+    "crop": {
+      "commit": "6cac479af5191264b93871c9dd01d9ab7e89fcd5",
+      "productionFingerprint": "20061604af1ce7d17ee9a308362456bf8a4de94df3cfc0ca5d92d3583408342a"
+    }
+  },
+  "testEnvironment": {
+    "os": "Windows 11 x64",
+    "node": "24.24.0",
+    "electron": "45.6.1",
+    "receiverVersion": "159.0.4402.55",
+    "camera": "Belka virtual camera",
+    "quality": "clear",
+    "texture": "webcam",
+    "bufferMs": 0,
+    "material": "original synthetic room and figure, synthetic atlas",
+    "globalEnabled": false
+  },
+  "files": {
+    "guide-framing.svg": {
+      "bytes": 9522,
+      "sha256": "2b9ddb9e0c5fc46924785515a22923f8a7ca3b3e731bb8960a7b7b0e5fa257bb"
+    },
+    "guide-materials.svg": {
+      "bytes": 9626,
+      "sha256": "ea4c44bf3f539a45f8b4b01292d2b989376af21df966d7698a61977eb2ea44b3"
+    },
+    "guide-windows.svg": {
+      "bytes": 8764,
+      "sha256": "662fc4a7f79aa0e6cec7ce4bd6e984a26dda740ef3bb78d7ff109be3c958a560"
+    },
+    "held-drag.webp": {
+      "bytes": 268736,
+      "sha256": "c71e384d561831db2644602cbec4ec0560761f2f003a1c7d45b06618d0978650"
+    }
+  },
+  "tests": {
+    "initial": {
+      "files": [
+        "actions-shortcuts.test.ts",
+        "aim-control.test.ts",
+        "avatar-persistence.test.ts",
+        "body-layer.test.ts",
+        "body-lean.test.ts",
+        "build-identity.test.ts",
+        "camera-backend.test.ts",
+        "clip-player-look-camera.test.ts",
+        "clip-player.test.ts",
+        "expression-family-main.test.ts",
+        "expression-family.test.ts",
+        "expression-main.test.ts",
+        "expression-ui.test.ts",
+        "frame-protocol.test.ts",
+        "frame-view.test.ts",
+        "framing-state.test.ts",
+        "live-framing.test.ts",
+        "motion-controller.test.ts",
+        "motion-foreground.test.ts",
+        "motion-look-camera.test.ts",
+        "motion-look-control.test.ts",
+        "motion-speaking.test.ts",
+        "output-settings.test.ts",
+        "preferences-main.test.ts",
+        "preferences.test.ts",
+        "scene-view.test.ts",
+        "shortcut-labels.test.ts",
+        "source-framing.test.ts",
+        "source-scene-main.test.ts",
+        "source-scene-storage.test.ts",
+        "source-scene-workflow.test.ts",
+        "startup-lifecycle.test.ts",
+        "startup-main.test.ts",
+        "startup-motion-validation.test.ts",
+        "startup-renderer.test.ts",
+        "virtualcam-supervisor.test.ts"
+      ],
+      "tests": 295,
+      "pass": 290,
+      "fail": 5,
+      "skipped": 0
+    },
+    "isolatedRetry": {
+      "reason": "symlink EPERM",
+      "cases": [
+        13,
+        14,
+        85,
+        184,
+        238
+      ],
+      "passed": 5
+    },
+    "overlappingFollowup": {
+      "files": [
+        "asset-plan.test.ts",
+        "expression-family-main.test.ts",
+        "expression-main.test.ts",
+        "framing-state.test.ts",
+        "layered-motion.test.ts",
+        "live-framing.test.ts",
+        "preferences-main.test.ts",
+        "scene-view.test.ts",
+        "source-scene-main.test.ts",
+        "startup-main.test.ts",
+        "startup-renderer.test.ts"
+      ],
+      "tests": 97,
+      "pass": 97,
+      "fail": 0,
+      "skipped": 0
+    },
+    "hiddenUI": [
+      {
+        "suite": "controller",
+        "args": "",
+        "passed": 31
+      },
+      {
+        "suite": "controller",
+        "args": "--head-body-regression",
+        "passed": 8
+      },
+      {
+        "suite": "controller",
+        "args": "--live-framing",
+        "passed": 65
+      },
+      {
+        "suite": "preferences",
+        "args": "--execute",
+        "passed": 56
+      },
+      {
+        "suite": "preferences",
+        "args": "--expression-edge",
+        "passed": 12
+      },
+      {
+        "suite": "preferences",
+        "args": "--race",
+        "passed": 1
+      }
+    ]
+  },
+  "runs": [
+    {
+      "run": "visible-6",
+      "build": "mouseAndCadence",
+      "fps": 6,
+      "minimized": false,
+      "visibility": [],
+      "device": {
+        "width": 1280,
+        "height": 720,
+        "rate": 30,
+        "video": 1,
+        "audio": 0,
+        "exact": true
+      },
+      "track": {
+        "same": true,
+        "ended": false,
+        "stopped": true,
+        "muted": 0
+      },
+      "keyboardEvents": 0,
+      "selectionMs": [
+        197,
+        8486
+      ],
+      "allObservedCounters": {
+        "sent": 247,
+        "fresh": 245,
+        "repeated": 2,
+        "dropped": 3,
+        "sender": 1
+      },
+      "interaction": {
+        "producerSeconds": 33.1966,
+        "producer": {
+          "sent": 199,
+          "fresh": 199,
+          "repeated": 0,
+          "dropped": 0,
+          "sender": 0
+        },
+        "counterBoundaryOffsetMs": [
+          -316,
+          430
+        ],
+        "receiver": {
+          "elapsedMs": 32500.6,
+          "callbacks": 695,
+          "signatureChanges": 192,
+          "signatureRepeats": 502,
+          "callbackP50Ms": 50.0,
+          "callbackP95Ms": 54.0,
+          "callbackMaxMs": 109.5,
+          "callbackGapsOver250Ms": 0,
+          "presentedWithoutCallback": 4,
+          "maxBetweenChangesMs": 331.7
+        }
+      },
+      "panWindow": {
+        "producerSeconds": 10.0637,
+        "producer": {
+          "sent": 61,
+          "fresh": 61,
+          "repeated": 0,
+          "dropped": 0,
+          "sender": 0
+        },
+        "counterBoundaryOffsetMs": [
+          -102,
+          -124
+        ],
+        "receiver": {
+          "elapsedMs": 10042.0,
+          "callbacks": 216,
+          "signatureChanges": 60,
+          "signatureRepeats": 155,
+          "callbackP50Ms": 50.0,
+          "callbackP95Ms": 54.0,
+          "callbackMaxMs": 63.0,
+          "callbackGapsOver250Ms": 0,
+          "presentedWithoutCallback": 0,
+          "maxBetweenChangesMs": 203.0
+        }
+      },
+      "pointerToObservationMs": {
+        "n": 51,
+        "min": 419.0,
+        "p50": 498.4,
+        "p95": 585.1,
+        "max": 657.3
+      },
+      "pointerToMainNotificationMs": {
+        "n": 51,
+        "min": 0.6,
+        "p50": 36.3,
+        "p95": 114.4,
+        "max": 174.3
+      },
+      "sweeps": [
+        {
+          "commands": 47,
+          "seen": 26,
+          "whilePressed": 22,
+          "inputDurationMs": 4412,
+          "postDownMarkerMs": 30,
+          "postUpMarkerMs": 153,
+          "nextInputMsAfterRelease": 871,
+          "reversals": 0,
+          "final": true,
+          "maxAdvanceGapMs": 751,
+          "pointerToObservationMs": {
+            "n": 24,
+            "min": 419.0,
+            "p50": 481.5,
+            "p95": 522.5,
+            "max": 527.9
+          }
+        },
+        {
+          "commands": 45,
+          "seen": 29,
+          "whilePressed": 26,
+          "inputDurationMs": 4861,
+          "postDownMarkerMs": 42,
+          "postUpMarkerMs": 141,
+          "nextInputMsAfterRelease": 732,
+          "reversals": 0,
+          "final": true,
+          "maxAdvanceGapMs": 600,
+          "pointerToObservationMs": {
+            "n": 27,
+            "min": 450.5,
+            "p50": 509.8,
+            "p95": 593.8,
+            "max": 657.3
+          }
+        }
+      ],
+      "recallsAfterTakeover": [
+        {
+          "target": "shot2",
+          "firstChangeMs": 618,
+          "nearEndMs": 951,
+          "interior": 2,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 951,
+            "withinTolerance": 14,
+            "within1point1s": true,
+            "samplingLimitMs": 1594
+          }
+        },
+        {
+          "target": "shot1",
+          "firstChangeMs": 652,
+          "nearEndMs": 964,
+          "interior": 2,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 964,
+            "withinTolerance": 14,
+            "within1point1s": true,
+            "samplingLimitMs": 1604
+          }
+        },
+        {
+          "target": "shot3",
+          "firstChangeMs": 534,
+          "nearEndMs": 1041,
+          "interior": 3,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 1041,
+            "withinTolerance": 11,
+            "within1point1s": true,
+            "samplingLimitMs": 1552
+          }
+        },
+        {
+          "target": "reset",
+          "firstChangeMs": 583,
+          "nearEndMs": 1080,
+          "interior": 3,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 1080,
+            "withinTolerance": 16,
+            "within1point1s": true,
+            "samplingLimitMs": 1850
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "name": "base",
+          "held": false,
+          "view": [
+            0.5,
+            0.5,
+            1
+          ],
+          "expectedCropMae": 5.75,
+          "mirrorPairMae": 2.04,
+          "oppositeMae": 42.24,
+          "tMsFromFirstPair": 0
+        },
+        {
+          "name": "drag-left",
+          "held": true,
+          "view": [
+            0.675,
+            0.5,
+            1.6
+          ],
+          "expectedCropMae": 4.62,
+          "mirrorPairMae": 1.94,
+          "oppositeMae": 69.02,
+          "tMsFromFirstPair": 5530.5
+        },
+        {
+          "name": "drag-mid",
+          "held": true,
+          "view": [
+            0.5,
+            0.5,
+            1.6
+          ],
+          "expectedCropMae": 5.04,
+          "mirrorPairMae": 2.04,
+          "oppositeMae": 39.57,
+          "tMsFromFirstPair": 8647.5
+        },
+        {
+          "name": "drag-right",
+          "held": true,
+          "view": [
+            0.33,
+            0.5,
+            1.6
+          ],
+          "expectedCropMae": 4.35,
+          "mirrorPairMae": 2.14,
+          "oppositeMae": 69.25,
+          "tMsFromFirstPair": 11133.9
+        },
+        {
+          "name": "interrupted",
+          "held": false,
+          "view": [
+            0.53618,
+            0.5,
+            1.07802
+          ],
+          "expectedCropMae": 5.53,
+          "mirrorPairMae": 2.03,
+          "oppositeMae": 62.0,
+          "tMsFromFirstPair": 26411.1
+        },
+        {
+          "name": "reset",
+          "held": false,
+          "view": [
+            0.5,
+            0.5,
+            1
+          ],
+          "expectedCropMae": 5.67,
+          "mirrorPairMae": 2.04,
+          "oppositeMae": 42.24,
+          "tMsFromFirstPair": 31890.6
+        }
+      ]
+    },
+    {
+      "run": "min-4",
+      "build": "mouseAndCadence",
+      "fps": 4,
+      "minimized": true,
+      "visibility": [
+        true,
+        false
+      ],
+      "device": {
+        "width": 1280,
+        "height": 720,
+        "rate": 30,
+        "video": 1,
+        "audio": 0,
+        "exact": true
+      },
+      "track": {
+        "same": true,
+        "ended": false,
+        "stopped": true,
+        "muted": 0
+      },
+      "keyboardEvents": 0,
+      "selectionMs": [
+        188,
+        6107
+      ],
+      "allObservedCounters": {
+        "sent": 153,
+        "fresh": 151,
+        "repeated": 2,
+        "dropped": 4,
+        "sender": 0
+      },
+      "interaction": {
+        "producerSeconds": 26.2125,
+        "producer": {
+          "sent": 105,
+          "fresh": 105,
+          "repeated": 0,
+          "dropped": 0,
+          "sender": 0
+        },
+        "counterBoundaryOffsetMs": [
+          280,
+          25
+        ],
+        "receiver": {
+          "elapsedMs": 26466.6,
+          "callbacks": 570,
+          "signatureChanges": 106,
+          "signatureRepeats": 463,
+          "callbackP50Ms": 50.0,
+          "callbackP95Ms": 53.3,
+          "callbackMaxMs": 60.4,
+          "callbackGapsOver250Ms": 0,
+          "presentedWithoutCallback": 0,
+          "maxBetweenChangesMs": 292.4
+        }
+      },
+      "panWindow": {
+        "producerSeconds": 9.0781,
+        "producer": {
+          "sent": 36,
+          "fresh": 36,
+          "repeated": 0,
+          "dropped": 0,
+          "sender": 0
+        },
+        "counterBoundaryOffsetMs": [
+          41,
+          216
+        ],
+        "receiver": {
+          "elapsedMs": 8903.4,
+          "callbacks": 192,
+          "signatureChanges": 36,
+          "signatureRepeats": 155,
+          "callbackP50Ms": 49.9,
+          "callbackP95Ms": 53.0,
+          "callbackMaxMs": 60.4,
+          "callbackGapsOver250Ms": 0,
+          "presentedWithoutCallback": 0,
+          "maxBetweenChangesMs": 289.2
+        }
+      },
+      "pointerToObservationMs": {
+        "n": 31,
+        "min": 348.0,
+        "p50": 399.0,
+        "p95": 460.9,
+        "max": 480.4
+      },
+      "pointerToMainNotificationMs": {
+        "n": 31,
+        "min": 0.1,
+        "p50": 0.3,
+        "p95": 0.5,
+        "max": 1.1
+      },
+      "sweeps": [
+        {
+          "commands": 47,
+          "seen": 18,
+          "whilePressed": 14,
+          "inputDurationMs": 4003,
+          "postDownMarkerMs": 34,
+          "postUpMarkerMs": 141,
+          "nextInputMsAfterRelease": 787,
+          "reversals": 0,
+          "final": true,
+          "maxAdvanceGapMs": 500,
+          "pointerToObservationMs": {
+            "n": 16,
+            "min": 348.0,
+            "p50": 384.9,
+            "p95": 475.1,
+            "max": 480.4
+          }
+        },
+        {
+          "commands": 45,
+          "seen": 17,
+          "whilePressed": 15,
+          "inputDurationMs": 4178,
+          "postDownMarkerMs": 24,
+          "postUpMarkerMs": 139,
+          "nextInputMsAfterRelease": 724,
+          "reversals": 0,
+          "final": true,
+          "maxAdvanceGapMs": 516,
+          "pointerToObservationMs": {
+            "n": 15,
+            "min": 373.4,
+            "p50": 401.7,
+            "p95": 436.8,
+            "max": 448.6
+          }
+        }
+      ],
+      "recallsAfterTakeover": [
+        {
+          "target": "shot2",
+          "firstChangeMs": 519,
+          "nearEndMs": 1088,
+          "interior": 2,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 1088,
+            "withinTolerance": 8,
+            "within1point1s": true,
+            "samplingLimitMs": 1462
+          }
+        },
+        {
+          "target": "shot1",
+          "firstChangeMs": 442,
+          "nearEndMs": 958,
+          "interior": 2,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 958,
+            "withinTolerance": 11,
+            "within1point1s": true,
+            "samplingLimitMs": 1466
+          }
+        },
+        {
+          "target": "shot3",
+          "firstChangeMs": 590,
+          "nearEndMs": 807,
+          "interior": 1,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 807,
+            "withinTolerance": 14,
+            "within1point1s": true,
+            "samplingLimitMs": 1465
+          }
+        },
+        {
+          "target": "reset",
+          "firstChangeMs": 434,
+          "nearEndMs": 956,
+          "interior": 2,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 956,
+            "withinTolerance": 15,
+            "within1point1s": true,
+            "samplingLimitMs": 1595
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "name": "restored",
+          "held": false,
+          "view": [
+            0.5,
+            0.5,
+            1
+          ],
+          "expectedCropMae": 5.72,
+          "mirrorPairMae": 2.03,
+          "oppositeMae": 42.23,
+          "tMsFromFirstPair": 0.0
+        }
+      ]
+    },
+    {
+      "run": "min-6",
+      "build": "mouseAndCadence",
+      "fps": 6,
+      "minimized": true,
+      "visibility": [
+        true,
+        false
+      ],
+      "device": {
+        "width": 1280,
+        "height": 720,
+        "rate": 30,
+        "video": 1,
+        "audio": 0,
+        "exact": true
+      },
+      "track": {
+        "same": true,
+        "ended": false,
+        "stopped": true,
+        "muted": 0
+      },
+      "keyboardEvents": 0,
+      "selectionMs": [
+        180,
+        6268
+      ],
+      "allObservedCounters": {
+        "sent": 223,
+        "fresh": 222,
+        "repeated": 1,
+        "dropped": 3,
+        "sender": 0
+      },
+      "interaction": {
+        "producerSeconds": 26.2272,
+        "producer": {
+          "sent": 157,
+          "fresh": 157,
+          "repeated": 0,
+          "dropped": 0,
+          "sender": 0
+        },
+        "counterBoundaryOffsetMs": [
+          -299,
+          -256
+        ],
+        "receiver": {
+          "elapsedMs": 26184.3,
+          "callbacks": 562,
+          "signatureChanges": 156,
+          "signatureRepeats": 405,
+          "callbackP50Ms": 49.9,
+          "callbackP95Ms": 53.2,
+          "callbackMaxMs": 61.6,
+          "callbackGapsOver250Ms": 0,
+          "presentedWithoutCallback": 0,
+          "maxBetweenChangesMs": 203.8
+        }
+      },
+      "panWindow": {
+        "producerSeconds": 9.091,
+        "producer": {
+          "sent": 55,
+          "fresh": 55,
+          "repeated": 0,
+          "dropped": 0,
+          "sender": 0
+        },
+        "counterBoundaryOffsetMs": [
+          8,
+          30
+        ],
+        "receiver": {
+          "elapsedMs": 9069.1,
+          "callbacks": 195,
+          "signatureChanges": 54,
+          "signatureRepeats": 140,
+          "callbackP50Ms": 49.9,
+          "callbackP95Ms": 53.6,
+          "callbackMaxMs": 61.6,
+          "callbackGapsOver250Ms": 0,
+          "presentedWithoutCallback": 0,
+          "maxBetweenChangesMs": 203.1
+        }
+      },
+      "pointerToObservationMs": {
+        "n": 47,
+        "min": 407.1,
+        "p50": 463.8,
+        "p95": 520.3,
+        "max": 545.4
+      },
+      "pointerToMainNotificationMs": {
+        "n": 47,
+        "min": 0.3,
+        "p50": 0.6,
+        "p95": 0.9,
+        "max": 7.4
+      },
+      "sweeps": [
+        {
+          "commands": 47,
+          "seen": 26,
+          "whilePressed": 22,
+          "inputDurationMs": 4146,
+          "postDownMarkerMs": 28,
+          "postUpMarkerMs": 140,
+          "nextInputMsAfterRelease": 784,
+          "reversals": 0,
+          "final": true,
+          "maxAdvanceGapMs": 567,
+          "pointerToObservationMs": {
+            "n": 24,
+            "min": 407.1,
+            "p50": 455.6,
+            "p95": 500.6,
+            "max": 520.1
+          }
+        },
+        {
+          "commands": 45,
+          "seen": 25,
+          "whilePressed": 22,
+          "inputDurationMs": 4199,
+          "postDownMarkerMs": 28,
+          "postUpMarkerMs": 141,
+          "nextInputMsAfterRelease": 727,
+          "reversals": 0,
+          "final": true,
+          "maxAdvanceGapMs": 517,
+          "pointerToObservationMs": {
+            "n": 23,
+            "min": 424.8,
+            "p50": 475.4,
+            "p95": 525.5,
+            "max": 545.4
+          }
+        }
+      ],
+      "recallsAfterTakeover": [
+        {
+          "target": "shot2",
+          "firstChangeMs": 657,
+          "nearEndMs": 992,
+          "interior": 2,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 992,
+            "withinTolerance": 12,
+            "within1point1s": true,
+            "samplingLimitMs": 1534
+          }
+        },
+        {
+          "target": "shot1",
+          "firstChangeMs": 565,
+          "nearEndMs": 1064,
+          "interior": 3,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 1064,
+            "withinTolerance": 11,
+            "within1point1s": true,
+            "samplingLimitMs": 1535
+          }
+        },
+        {
+          "target": "shot3",
+          "firstChangeMs": 588,
+          "nearEndMs": 923,
+          "interior": 2,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 923,
+            "withinTolerance": 14,
+            "within1point1s": true,
+            "samplingLimitMs": 1525
+          }
+        },
+        {
+          "target": "reset",
+          "firstChangeMs": 640,
+          "nearEndMs": 956,
+          "interior": 2,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 956,
+            "withinTolerance": 14,
+            "within1point1s": true,
+            "samplingLimitMs": 1603
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "name": "restored",
+          "held": false,
+          "view": [
+            0.5,
+            0.5,
+            1
+          ],
+          "expectedCropMae": 5.72,
+          "mirrorPairMae": 2.04,
+          "oppositeMae": 42.24,
+          "tMsFromFirstPair": 0.0
+        }
+      ]
+    },
+    {
+      "run": "min-8",
+      "build": "mouseAndCadence",
+      "fps": 8,
+      "minimized": true,
+      "visibility": [
+        true,
+        false
+      ],
+      "device": {
+        "width": 1280,
+        "height": 720,
+        "rate": 30,
+        "video": 1,
+        "audio": 0,
+        "exact": true
+      },
+      "track": {
+        "same": true,
+        "ended": false,
+        "stopped": true,
+        "muted": 0
+      },
+      "keyboardEvents": 0,
+      "selectionMs": [
+        184,
+        6363
+      ],
+      "allObservedCounters": {
+        "sent": 314,
+        "fresh": 300,
+        "repeated": 14,
+        "dropped": 6,
+        "sender": 0
+      },
+      "interaction": {
+        "producerSeconds": 28.2102,
+        "producer": {
+          "sent": 226,
+          "fresh": 222,
+          "repeated": 4,
+          "dropped": 2,
+          "sender": 0
+        },
+        "counterBoundaryOffsetMs": [
+          -65,
+          118
+        ],
+        "receiver": {
+          "elapsedMs": 28027.6,
+          "callbacks": 603,
+          "signatureChanges": 220,
+          "signatureRepeats": 382,
+          "callbackP50Ms": 49.9,
+          "callbackP95Ms": 53.6,
+          "callbackMaxMs": 62.1,
+          "callbackGapsOver250Ms": 0,
+          "presentedWithoutCallback": 0,
+          "maxBetweenChangesMs": 267.0
+        }
+      },
+      "panWindow": {
+        "producerSeconds": 10.0794,
+        "producer": {
+          "sent": 80,
+          "fresh": 78,
+          "repeated": 2,
+          "dropped": 0,
+          "sender": 0
+        },
+        "counterBoundaryOffsetMs": [
+          99,
+          -232
+        ],
+        "receiver": {
+          "elapsedMs": 10411.1,
+          "callbacks": 223,
+          "signatureChanges": 80,
+          "signatureRepeats": 142,
+          "callbackP50Ms": 50.0,
+          "callbackP95Ms": 53.4,
+          "callbackMaxMs": 58.2,
+          "callbackGapsOver250Ms": 0,
+          "presentedWithoutCallback": 0,
+          "maxBetweenChangesMs": 267.0
+        }
+      },
+      "pointerToObservationMs": {
+        "n": 67,
+        "min": 197.0,
+        "p50": 374.7,
+        "p95": 451.3,
+        "max": 472.6
+      },
+      "pointerToMainNotificationMs": {
+        "n": 67,
+        "min": 0.1,
+        "p50": 0.5,
+        "p95": 1.0,
+        "max": 3.5
+      },
+      "sweeps": [
+        {
+          "commands": 47,
+          "seen": 35,
+          "whilePressed": 32,
+          "inputDurationMs": 4504,
+          "postDownMarkerMs": 25,
+          "postUpMarkerMs": 138,
+          "nextInputMsAfterRelease": 1406,
+          "reversals": 0,
+          "final": true,
+          "maxAdvanceGapMs": 267,
+          "pointerToObservationMs": {
+            "n": 33,
+            "min": 197.0,
+            "p50": 274.4,
+            "p95": 435.3,
+            "max": 455.1
+          }
+        },
+        {
+          "commands": 45,
+          "seen": 36,
+          "whilePressed": 33,
+          "inputDurationMs": 4567,
+          "postDownMarkerMs": 32,
+          "postUpMarkerMs": 136,
+          "nextInputMsAfterRelease": 719,
+          "reversals": 0,
+          "final": true,
+          "maxAdvanceGapMs": 417,
+          "pointerToObservationMs": {
+            "n": 34,
+            "min": 337.2,
+            "p50": 407.5,
+            "p95": 451.2,
+            "max": 472.6
+          }
+        }
+      ],
+      "recallsAfterTakeover": [
+        {
+          "target": "shot2",
+          "firstChangeMs": 526,
+          "nearEndMs": 891,
+          "interior": 3,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 891,
+            "withinTolerance": 9,
+            "within1point1s": true,
+            "samplingLimitMs": 1315
+          }
+        },
+        {
+          "target": "shot1",
+          "firstChangeMs": 525,
+          "nearEndMs": 908,
+          "interior": 3,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 908,
+            "withinTolerance": 9,
+            "within1point1s": true,
+            "samplingLimitMs": 1324
+          }
+        },
+        {
+          "target": "shot3",
+          "firstChangeMs": 512,
+          "nearEndMs": 748,
+          "interior": 2,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 748,
+            "withinTolerance": 13,
+            "within1point1s": true,
+            "samplingLimitMs": 1317
+          }
+        },
+        {
+          "target": "reset",
+          "firstChangeMs": 510,
+          "nearEndMs": 879,
+          "interior": 3,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 879,
+            "withinTolerance": 16,
+            "within1point1s": true,
+            "samplingLimitMs": 1605
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "name": "restored",
+          "held": false,
+          "view": [
+            0.5,
+            0.5,
+            1
+          ],
+          "expectedCropMae": 5.76,
+          "mirrorPairMae": 2.03,
+          "oppositeMae": 42.24,
+          "tMsFromFirstPair": 0.0
+        }
+      ]
+    },
+    {
+      "run": "visible-8-interrupt",
+      "build": "interruption",
+      "fps": 8,
+      "minimized": false,
+      "visibility": [],
+      "device": {
+        "width": 1280,
+        "height": 720,
+        "rate": 30,
+        "video": 1,
+        "audio": 0,
+        "exact": true
+      },
+      "track": {
+        "same": true,
+        "ended": false,
+        "stopped": true,
+        "muted": 0
+      },
+      "keyboardEvents": 0,
+      "selectionMs": [
+        267,
+        7494
+      ],
+      "allObservedCounters": {
+        "sent": 451,
+        "fresh": 426,
+        "repeated": 25,
+        "dropped": 14,
+        "sender": 3
+      },
+      "interaction": {
+        "producerSeconds": 31.2186,
+        "producer": {
+          "sent": 250,
+          "fresh": 244,
+          "repeated": 6,
+          "dropped": 7,
+          "sender": 0
+        },
+        "counterBoundaryOffsetMs": [
+          -199,
+          33
+        ],
+        "receiver": {
+          "elapsedMs": 30952.1,
+          "callbacks": 660,
+          "signatureChanges": 241,
+          "signatureRepeats": 418,
+          "callbackP50Ms": 50.0,
+          "callbackP95Ms": 54.7,
+          "callbackMaxMs": 101.8,
+          "callbackGapsOver250Ms": 0,
+          "presentedWithoutCallback": 6,
+          "maxBetweenChangesMs": 290.7
+        }
+      },
+      "panWindow": {
+        "producerSeconds": 9.0479,
+        "producer": {
+          "sent": 72,
+          "fresh": 69,
+          "repeated": 3,
+          "dropped": 3,
+          "sender": 0
+        },
+        "counterBoundaryOffsetMs": [
+          315,
+          -380
+        ],
+        "receiver": {
+          "elapsedMs": 9785.7,
+          "callbacks": 211,
+          "signatureChanges": 75,
+          "signatureRepeats": 135,
+          "callbackP50Ms": 49.9,
+          "callbackP95Ms": 54.8,
+          "callbackMaxMs": 58.3,
+          "callbackGapsOver250Ms": 0,
+          "presentedWithoutCallback": 0,
+          "maxBetweenChangesMs": 290.7
+        }
+      },
+      "pointerToObservationMs": {
+        "n": 64,
+        "min": 257.6,
+        "p50": 323.1,
+        "p95": 551.2,
+        "max": 575.4
+      },
+      "pointerToMainNotificationMs": {
+        "n": 64,
+        "min": 0.3,
+        "p50": 44.1,
+        "p95": 213.5,
+        "max": 250.0
+      },
+      "sweeps": [
+        {
+          "commands": 47,
+          "seen": 35,
+          "whilePressed": 31,
+          "inputDurationMs": 4517,
+          "postDownMarkerMs": 26,
+          "postUpMarkerMs": 138,
+          "nextInputMsAfterRelease": 864,
+          "reversals": 0,
+          "final": true,
+          "maxAdvanceGapMs": 411,
+          "pointerToObservationMs": {
+            "n": 33,
+            "min": 262.4,
+            "p50": 321.1,
+            "p95": 389.2,
+            "max": 475.7
+          }
+        },
+        {
+          "commands": 45,
+          "seen": 33,
+          "whilePressed": 31,
+          "inputDurationMs": 4518,
+          "postDownMarkerMs": 53,
+          "postUpMarkerMs": 155,
+          "nextInputMsAfterRelease": 756,
+          "reversals": 0,
+          "final": true,
+          "maxAdvanceGapMs": 654,
+          "pointerToObservationMs": {
+            "n": 31,
+            "min": 257.6,
+            "p50": 343.0,
+            "p95": 557.9,
+            "max": 575.4
+          }
+        }
+      ],
+      "recallsAfterTakeover": [
+        {
+          "target": "shot2",
+          "firstChangeMs": 503,
+          "nearEndMs": 788,
+          "interior": 2,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 788,
+            "withinTolerance": 15,
+            "within1point1s": true,
+            "samplingLimitMs": 1457
+          }
+        },
+        {
+          "target": "shot1",
+          "firstChangeMs": 359,
+          "nearEndMs": 725,
+          "interior": 3,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 725,
+            "withinTolerance": 17,
+            "within1point1s": true,
+            "samplingLimitMs": 1487
+          }
+        },
+        {
+          "target": "shot3",
+          "firstChangeMs": 375,
+          "nearEndMs": 743,
+          "interior": 3,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 743,
+            "withinTolerance": 16,
+            "within1point1s": true,
+            "samplingLimitMs": 1449
+          }
+        },
+        {
+          "target": "reset",
+          "firstChangeMs": 362,
+          "nearEndMs": 729,
+          "interior": 3,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 729,
+            "withinTolerance": 24,
+            "within1point1s": true,
+            "samplingLimitMs": 1850
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "name": "base",
+          "held": false,
+          "view": [
+            0.5,
+            0.5,
+            1
+          ],
+          "expectedCropMae": 5.87,
+          "mirrorPairMae": 2.03,
+          "oppositeMae": 42.24,
+          "tMsFromFirstPair": 0.0
+        },
+        {
+          "name": "drag-left",
+          "held": true,
+          "view": [
+            0.675,
+            0.5,
+            1.6
+          ],
+          "expectedCropMae": 4.68,
+          "mirrorPairMae": 1.94,
+          "oppositeMae": 69.03,
+          "tMsFromFirstPair": 5241.4
+        },
+        {
+          "name": "drag-mid",
+          "held": true,
+          "view": [
+            0.5,
+            0.5,
+            1.6
+          ],
+          "expectedCropMae": 5.04,
+          "mirrorPairMae": 2.05,
+          "oppositeMae": 39.54,
+          "tMsFromFirstPair": 7593.2
+        },
+        {
+          "name": "drag-right",
+          "held": true,
+          "view": [
+            0.33,
+            0.5,
+            1.6
+          ],
+          "expectedCropMae": 4.38,
+          "mirrorPairMae": 2.12,
+          "oppositeMae": 69.24,
+          "tMsFromFirstPair": 10061.6
+        },
+        {
+          "name": "interrupted",
+          "held": false,
+          "view": [
+            0.53892,
+            0.5,
+            1.08442
+          ],
+          "expectedCropMae": 4.85,
+          "mirrorPairMae": 2.03,
+          "oppositeMae": 62.92,
+          "tMsFromFirstPair": 24842.4
+        },
+        {
+          "name": "reset",
+          "held": false,
+          "view": [
+            0.5,
+            0.5,
+            1
+          ],
+          "expectedCropMae": 5.8,
+          "mirrorPairMae": 2.03,
+          "oppositeMae": 42.23,
+          "tMsFromFirstPair": 30443.2
+        }
+      ]
+    },
+    {
+      "run": "visible-6-final",
+      "build": "crop",
+      "fps": 6,
+      "minimized": false,
+      "visibility": [],
+      "device": {
+        "width": 1280,
+        "height": 720,
+        "rate": 30,
+        "video": 1,
+        "audio": 0,
+        "exact": true
+      },
+      "track": {
+        "same": true,
+        "ended": false,
+        "stopped": true,
+        "muted": 0
+      },
+      "keyboardEvents": 0,
+      "selectionMs": [
+        447,
+        9861
+      ],
+      "allObservedCounters": {
+        "sent": 272,
+        "fresh": 256,
+        "repeated": 16,
+        "dropped": 9,
+        "sender": 7
+      },
+      "interaction": {
+        "producerSeconds": 35.2753,
+        "producer": {
+          "sent": 212,
+          "fresh": 201,
+          "repeated": 11,
+          "dropped": 5,
+          "sender": 0
+        },
+        "counterBoundaryOffsetMs": [
+          286,
+          -385
+        ],
+        "receiver": {
+          "elapsedMs": 35877.7,
+          "callbacks": 770,
+          "signatureChanges": 200,
+          "signatureRepeats": 569,
+          "callbackP50Ms": 49.9,
+          "callbackP95Ms": 54.7,
+          "callbackMaxMs": 140.1,
+          "callbackGapsOver250Ms": 0,
+          "presentedWithoutCallback": 6,
+          "maxBetweenChangesMs": 500.1
+        }
+      },
+      "panWindow": {
+        "producerSeconds": 9.0569,
+        "producer": {
+          "sent": 54,
+          "fresh": 52,
+          "repeated": 2,
+          "dropped": 3,
+          "sender": 0
+        },
+        "counterBoundaryOffsetMs": [
+          287,
+          -450
+        ],
+        "receiver": {
+          "elapsedMs": 9820.6,
+          "callbacks": 212,
+          "signatureChanges": 56,
+          "signatureRepeats": 155,
+          "callbackP50Ms": 49.9,
+          "callbackP95Ms": 53.6,
+          "callbackMaxMs": 62.4,
+          "callbackGapsOver250Ms": 0,
+          "presentedWithoutCallback": 0,
+          "maxBetweenChangesMs": 332.5
+        }
+      },
+      "pointerToObservationMs": {
+        "n": 48,
+        "min": 237.0,
+        "p50": 309.2,
+        "p95": 483.5,
+        "max": 537.1
+      },
+      "pointerToMainNotificationMs": {
+        "n": 48,
+        "min": 0.4,
+        "p50": 1.0,
+        "p95": 99.2,
+        "max": 127.9
+      },
+      "sweeps": [
+        {
+          "commands": 47,
+          "seen": 27,
+          "whilePressed": 24,
+          "inputDurationMs": 4559,
+          "postDownMarkerMs": 48,
+          "postUpMarkerMs": 150,
+          "nextInputMsAfterRelease": 819,
+          "reversals": 0,
+          "final": true,
+          "maxAdvanceGapMs": 520,
+          "pointerToObservationMs": {
+            "n": 25,
+            "min": 250.5,
+            "p50": 403.6,
+            "p95": 505.3,
+            "max": 537.1
+          }
+        },
+        {
+          "commands": 45,
+          "seen": 25,
+          "whilePressed": 23,
+          "inputDurationMs": 4514,
+          "postDownMarkerMs": 34,
+          "postUpMarkerMs": 154,
+          "nextInputMsAfterRelease": 774,
+          "reversals": 0,
+          "final": true,
+          "maxAdvanceGapMs": 367,
+          "pointerToObservationMs": {
+            "n": 23,
+            "min": 237.0,
+            "p50": 301.3,
+            "p95": 350.9,
+            "max": 403.8
+          }
+        }
+      ],
+      "recallsAfterTakeover": [
+        {
+          "target": "shot2",
+          "firstChangeMs": 504,
+          "nearEndMs": 836,
+          "interior": 2,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 836,
+            "withinTolerance": 12,
+            "within1point1s": true,
+            "samplingLimitMs": 1379
+          }
+        },
+        {
+          "target": "shot1",
+          "firstChangeMs": 330,
+          "nearEndMs": 829,
+          "interior": 2,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 829,
+            "withinTolerance": 12,
+            "within1point1s": true,
+            "samplingLimitMs": 1381
+          }
+        },
+        {
+          "target": "shot3",
+          "firstChangeMs": 337,
+          "nearEndMs": 854,
+          "interior": 3,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 854,
+            "withinTolerance": 13,
+            "within1point1s": true,
+            "samplingLimitMs": 1433
+          }
+        },
+        {
+          "target": "reset",
+          "firstChangeMs": 398,
+          "nearEndMs": 914,
+          "interior": 3,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 914,
+            "withinTolerance": 20,
+            "within1point1s": true,
+            "samplingLimitMs": 1850
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "name": "base",
+          "held": false,
+          "view": [
+            0.5,
+            0.5,
+            1
+          ],
+          "expectedCropMae": 5.77,
+          "mirrorPairMae": 2.03,
+          "oppositeMae": 42.22,
+          "tMsFromFirstPair": 0.0
+        },
+        {
+          "name": "drag-left",
+          "held": true,
+          "view": [
+            0.675,
+            0.5,
+            1.6
+          ],
+          "expectedCropMae": 4.69,
+          "mirrorPairMae": 1.95,
+          "oppositeMae": 69.04,
+          "tMsFromFirstPair": 7596.0
+        },
+        {
+          "name": "drag-mid",
+          "held": true,
+          "view": [
+            0.5,
+            0.5,
+            1.6
+          ],
+          "expectedCropMae": 4.99,
+          "mirrorPairMae": 2.04,
+          "oppositeMae": 39.55,
+          "tMsFromFirstPair": 10814.4
+        },
+        {
+          "name": "drag-right",
+          "held": true,
+          "view": [
+            0.33,
+            0.5,
+            1.6
+          ],
+          "expectedCropMae": 4.37,
+          "mirrorPairMae": 2.13,
+          "oppositeMae": 69.25,
+          "tMsFromFirstPair": 14068.6
+        },
+        {
+          "name": "interrupted",
+          "held": false,
+          "view": [
+            0.55921,
+            0.5,
+            1.13434
+          ],
+          "expectedCropMae": 6.01,
+          "mirrorPairMae": 2.01,
+          "oppositeMae": 68.66,
+          "tMsFromFirstPair": 29482.3
+        },
+        {
+          "name": "reset",
+          "held": false,
+          "view": [
+            0.5,
+            0.5,
+            1
+          ],
+          "expectedCropMae": 5.79,
+          "mirrorPairMae": 2.03,
+          "oppositeMae": 42.23,
+          "tMsFromFirstPair": 35260.1
+        }
+      ]
+    },
+    {
+      "run": "min-4-final",
+      "build": "crop",
+      "fps": 4,
+      "minimized": true,
+      "visibility": [
+        true,
+        false
+      ],
+      "device": {
+        "width": 1280,
+        "height": 720,
+        "rate": 30,
+        "video": 1,
+        "audio": 0,
+        "exact": true
+      },
+      "track": {
+        "same": true,
+        "ended": false,
+        "stopped": true,
+        "muted": 0
+      },
+      "keyboardEvents": 0,
+      "selectionMs": [
+        193,
+        6184
+      ],
+      "allObservedCounters": {
+        "sent": 149,
+        "fresh": 146,
+        "repeated": 3,
+        "dropped": 4,
+        "sender": 0
+      },
+      "interaction": {
+        "producerSeconds": 26.1873,
+        "producer": {
+          "sent": 104,
+          "fresh": 102,
+          "repeated": 2,
+          "dropped": 2,
+          "sender": 0
+        },
+        "counterBoundaryOffsetMs": [
+          262,
+          118
+        ],
+        "receiver": {
+          "elapsedMs": 26331.3,
+          "callbacks": 567,
+          "signatureChanges": 104,
+          "signatureRepeats": 462,
+          "callbackP50Ms": 50.0,
+          "callbackP95Ms": 53.6,
+          "callbackMaxMs": 60.9,
+          "callbackGapsOver250Ms": 0,
+          "presentedWithoutCallback": 0,
+          "maxBetweenChangesMs": 520.8
+        }
+      },
+      "panWindow": {
+        "producerSeconds": 9.0733,
+        "producer": {
+          "sent": 36,
+          "fresh": 36,
+          "repeated": 0,
+          "dropped": 0,
+          "sender": 0
+        },
+        "counterBoundaryOffsetMs": [
+          502,
+          415
+        ],
+        "receiver": {
+          "elapsedMs": 9161.0,
+          "callbacks": 198,
+          "signatureChanges": 36,
+          "signatureRepeats": 161,
+          "callbackP50Ms": 50.0,
+          "callbackP95Ms": 54.3,
+          "callbackMaxMs": 60.9,
+          "callbackGapsOver250Ms": 0,
+          "presentedWithoutCallback": 0,
+          "maxBetweenChangesMs": 288.4
+        }
+      },
+      "pointerToObservationMs": {
+        "n": 33,
+        "min": 667.5,
+        "p50": 730.0,
+        "p95": 762.3,
+        "max": 786.2
+      },
+      "pointerToMainNotificationMs": {
+        "n": 33,
+        "min": 0.3,
+        "p50": 0.5,
+        "p95": 0.8,
+        "max": 0.9
+      },
+      "sweeps": [
+        {
+          "commands": 47,
+          "seen": 19,
+          "whilePressed": 15,
+          "inputDurationMs": 4277,
+          "postDownMarkerMs": 28,
+          "postUpMarkerMs": 139,
+          "nextInputMsAfterRelease": 774,
+          "reversals": 0,
+          "final": true,
+          "maxAdvanceGapMs": 734,
+          "pointerToObservationMs": {
+            "n": 17,
+            "min": 677.2,
+            "p50": 743.9,
+            "p95": 762.8,
+            "max": 786.2
+          }
+        },
+        {
+          "commands": 45,
+          "seen": 18,
+          "whilePressed": 14,
+          "inputDurationMs": 4161,
+          "postDownMarkerMs": 23,
+          "postUpMarkerMs": 138,
+          "nextInputMsAfterRelease": 732,
+          "reversals": 0,
+          "final": true,
+          "maxAdvanceGapMs": 728,
+          "pointerToObservationMs": {
+            "n": 16,
+            "min": 667.5,
+            "p50": 728.4,
+            "p95": 759.8,
+            "max": 770.3
+          }
+        }
+      ],
+      "recallsAfterTakeover": [
+        {
+          "target": "shot2",
+          "firstChangeMs": 966,
+          "nearEndMs": null,
+          "interior": 1,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 1200,
+            "withinTolerance": 13,
+            "within1point1s": false,
+            "samplingLimitMs": 1787
+          }
+        },
+        {
+          "target": "shot1",
+          "firstChangeMs": 865,
+          "nearEndMs": null,
+          "interior": 2,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 1326,
+            "withinTolerance": 10,
+            "within1point1s": false,
+            "samplingLimitMs": 1793
+          }
+        },
+        {
+          "target": "shot3",
+          "firstChangeMs": 956,
+          "nearEndMs": null,
+          "interior": 1,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 1190,
+            "withinTolerance": 14,
+            "within1point1s": false,
+            "samplingLimitMs": 1799
+          }
+        },
+        {
+          "target": "reset",
+          "firstChangeMs": 8,
+          "nearEndMs": null,
+          "interior": 3,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 1358,
+            "withinTolerance": 6,
+            "within1point1s": false,
+            "samplingLimitMs": 1612
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "name": "restored",
+          "held": false,
+          "view": [
+            0.5,
+            0.5,
+            1
+          ],
+          "expectedCropMae": 5.74,
+          "mirrorPairMae": 2.03,
+          "oppositeMae": 42.25,
+          "tMsFromFirstPair": 0
+        }
+      ]
+    },
+    {
+      "run": "min-6-final",
+      "build": "crop",
+      "fps": 6,
+      "minimized": true,
+      "visibility": [
+        true,
+        false
+      ],
+      "device": {
+        "width": 1280,
+        "height": 720,
+        "rate": 30,
+        "video": 1,
+        "audio": 0,
+        "exact": true
+      },
+      "track": {
+        "same": true,
+        "ended": false,
+        "stopped": true,
+        "muted": 0
+      },
+      "keyboardEvents": 0,
+      "selectionMs": [
+        200,
+        6499
+      ],
+      "allObservedCounters": {
+        "sent": 302,
+        "fresh": 282,
+        "repeated": 20,
+        "dropped": 12,
+        "sender": 0
+      },
+      "interaction": {
+        "producerSeconds": 37.2745,
+        "producer": {
+          "sent": 224,
+          "fresh": 208,
+          "repeated": 16,
+          "dropped": 8,
+          "sender": 0
+        },
+        "counterBoundaryOffsetMs": [
+          377,
+          -306
+        ],
+        "receiver": {
+          "elapsedMs": 37958.4,
+          "callbacks": 823,
+          "signatureChanges": 209,
+          "signatureRepeats": 613,
+          "callbackP50Ms": 49.9,
+          "callbackP95Ms": 55.6,
+          "callbackMaxMs": 65.8,
+          "callbackGapsOver250Ms": 0,
+          "presentedWithoutCallback": 0,
+          "maxBetweenChangesMs": 509.2
+        }
+      },
+      "panWindow": {
+        "producerSeconds": 18.1449,
+        "producer": {
+          "sent": 109,
+          "fresh": 100,
+          "repeated": 9,
+          "dropped": 5,
+          "sender": 0
+        },
+        "counterBoundaryOffsetMs": [
+          338,
+          -251
+        ],
+        "receiver": {
+          "elapsedMs": 18733.5,
+          "callbacks": 407,
+          "signatureChanges": 101,
+          "signatureRepeats": 305,
+          "callbackP50Ms": 49.9,
+          "callbackP95Ms": 56.4,
+          "callbackMaxMs": 65.8,
+          "callbackGapsOver250Ms": 0,
+          "presentedWithoutCallback": 0,
+          "maxBetweenChangesMs": 500.6
+        }
+      },
+      "pointerToObservationMs": {
+        "n": 65,
+        "min": 318.1,
+        "p50": 443.0,
+        "p95": 623.2,
+        "max": 665.8
+      },
+      "pointerToMainNotificationMs": {
+        "n": 65,
+        "min": 0.8,
+        "p50": 1.2,
+        "p95": 2.6,
+        "max": 4.2
+      },
+      "sweeps": [
+        {
+          "commands": 47,
+          "seen": 33,
+          "whilePressed": 31,
+          "inputDurationMs": 7833,
+          "postDownMarkerMs": 66,
+          "postUpMarkerMs": 642,
+          "nextInputMsAfterRelease": 3344,
+          "reversals": 0,
+          "final": true,
+          "maxAdvanceGapMs": 652,
+          "pointerToObservationMs": {
+            "n": 31,
+            "min": 318.1,
+            "p50": 516.6,
+            "p95": 622.3,
+            "max": 628.4
+          }
+        },
+        {
+          "commands": 45,
+          "seen": 36,
+          "whilePressed": 33,
+          "inputDurationMs": 9334,
+          "postDownMarkerMs": 1033,
+          "postUpMarkerMs": 165,
+          "nextInputMsAfterRelease": 775,
+          "reversals": 0,
+          "final": true,
+          "maxAdvanceGapMs": 2384,
+          "pointerToObservationMs": {
+            "n": 34,
+            "min": 324.5,
+            "p50": 404.5,
+            "p95": 592.0,
+            "max": 665.8
+          }
+        }
+      ],
+      "recallsAfterTakeover": [
+        {
+          "target": "shot2",
+          "firstChangeMs": 537,
+          "nearEndMs": 863,
+          "interior": 2,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 863,
+            "withinTolerance": 18,
+            "within1point1s": true,
+            "samplingLimitMs": 1694
+          }
+        },
+        {
+          "target": "shot1",
+          "firstChangeMs": 656,
+          "nearEndMs": 840,
+          "interior": 1,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 840,
+            "withinTolerance": 17,
+            "within1point1s": true,
+            "samplingLimitMs": 1612
+          }
+        },
+        {
+          "target": "shot3",
+          "firstChangeMs": 699,
+          "nearEndMs": 832,
+          "interior": 1,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 832,
+            "withinTolerance": 17,
+            "within1point1s": true,
+            "samplingLimitMs": 1595
+          }
+        },
+        {
+          "target": "reset",
+          "firstChangeMs": 589,
+          "nearEndMs": 906,
+          "interior": 2,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 906,
+            "withinTolerance": 16,
+            "within1point1s": true,
+            "samplingLimitMs": 1631
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "name": "restored",
+          "held": false,
+          "view": [
+            0.5,
+            0.5,
+            1
+          ],
+          "expectedCropMae": 5.79,
+          "mirrorPairMae": 2.03,
+          "oppositeMae": 42.24,
+          "tMsFromFirstPair": 0.0
+        }
+      ]
+    },
+    {
+      "run": "min-8-final",
+      "build": "crop",
+      "fps": 8,
+      "minimized": true,
+      "visibility": [
+        true,
+        false
+      ],
+      "device": {
+        "width": 1280,
+        "height": 720,
+        "rate": 30,
+        "video": 1,
+        "audio": 0,
+        "exact": true
+      },
+      "track": {
+        "same": true,
+        "ended": false,
+        "stopped": true,
+        "muted": 0
+      },
+      "keyboardEvents": 0,
+      "selectionMs": [
+        211,
+        6699
+      ],
+      "allObservedCounters": {
+        "sent": 322,
+        "fresh": 292,
+        "repeated": 30,
+        "dropped": 4,
+        "sender": 0
+      },
+      "interaction": {
+        "producerSeconds": 28.1853,
+        "producer": {
+          "sent": 225,
+          "fresh": 208,
+          "repeated": 17,
+          "dropped": 0,
+          "sender": 0
+        },
+        "counterBoundaryOffsetMs": [
+          212,
+          -296
+        ],
+        "receiver": {
+          "elapsedMs": 28692.8,
+          "callbacks": 620,
+          "signatureChanges": 200,
+          "signatureRepeats": 419,
+          "callbackP50Ms": 49.9,
+          "callbackP95Ms": 55.7,
+          "callbackMaxMs": 67.5,
+          "callbackGapsOver250Ms": 0,
+          "presentedWithoutCallback": 0,
+          "maxBetweenChangesMs": 449.8
+        }
+      },
+      "panWindow": {
+        "producerSeconds": 11.0736,
+        "producer": {
+          "sent": 89,
+          "fresh": 85,
+          "repeated": 4,
+          "dropped": 0,
+          "sender": 0
+        },
+        "counterBoundaryOffsetMs": [
+          -461,
+          477
+        ],
+        "receiver": {
+          "elapsedMs": 10135.9,
+          "callbacks": 219,
+          "signatureChanges": 73,
+          "signatureRepeats": 145,
+          "callbackP50Ms": 49.8,
+          "callbackP95Ms": 56.1,
+          "callbackMaxMs": 67.5,
+          "callbackGapsOver250Ms": 0,
+          "presentedWithoutCallback": 0,
+          "maxBetweenChangesMs": 413.3
+        }
+      },
+      "pointerToObservationMs": {
+        "n": 67,
+        "min": 279.1,
+        "p50": 358.7,
+        "p95": 462.6,
+        "max": 482.1
+      },
+      "pointerToMainNotificationMs": {
+        "n": 67,
+        "min": 0.4,
+        "p50": 1.0,
+        "p95": 3.6,
+        "max": 14.1
+      },
+      "sweeps": [
+        {
+          "commands": 47,
+          "seen": 37,
+          "whilePressed": 32,
+          "inputDurationMs": 4636,
+          "postDownMarkerMs": 36,
+          "postUpMarkerMs": 155,
+          "nextInputMsAfterRelease": 855,
+          "reversals": 0,
+          "final": true,
+          "maxAdvanceGapMs": 413,
+          "pointerToObservationMs": {
+            "n": 35,
+            "min": 279.1,
+            "p50": 358.7,
+            "p95": 459.4,
+            "max": 482.1
+          }
+        },
+        {
+          "commands": 45,
+          "seen": 34,
+          "whilePressed": 32,
+          "inputDurationMs": 4734,
+          "postDownMarkerMs": 35,
+          "postUpMarkerMs": 156,
+          "nextInputMsAfterRelease": 770,
+          "reversals": 0,
+          "final": true,
+          "maxAdvanceGapMs": 473,
+          "pointerToObservationMs": {
+            "n": 32,
+            "min": 292.2,
+            "p50": 358.5,
+            "p95": 448.1,
+            "max": 477.7
+          }
+        }
+      ],
+      "recallsAfterTakeover": [
+        {
+          "target": "shot2",
+          "firstChangeMs": 389,
+          "nearEndMs": 907,
+          "interior": 3,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 907,
+            "withinTolerance": 13,
+            "within1point1s": true,
+            "samplingLimitMs": 1464
+          }
+        },
+        {
+          "target": "shot1",
+          "firstChangeMs": 459,
+          "nearEndMs": 818,
+          "interior": 1,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 818,
+            "withinTolerance": 13,
+            "within1point1s": true,
+            "samplingLimitMs": 1439
+          }
+        },
+        {
+          "target": "shot3",
+          "firstChangeMs": 465,
+          "nearEndMs": 831,
+          "interior": 3,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 831,
+            "withinTolerance": 14,
+            "within1point1s": true,
+            "samplingLimitMs": 1433
+          }
+        },
+        {
+          "target": "reset",
+          "firstChangeMs": 413,
+          "nearEndMs": 779,
+          "interior": 3,
+          "opticalTarget": {
+            "beforeNextInputMs": 1100,
+            "firstConfirmedMs": 779,
+            "withinTolerance": 18,
+            "within1point1s": true,
+            "samplingLimitMs": 1600
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "name": "restored",
+          "held": false,
+          "view": [
+            0.5,
+            0.5,
+            1
+          ],
+          "expectedCropMae": 5.77,
+          "mirrorPairMae": 2.03,
+          "oppositeMae": 42.22,
+          "tMsFromFirstPair": 0.0
+        }
+      ]
+    }
+  ],
+  "boundary": {
+    "scenes": {
+      "4:3": {
+        "before": [
+          {
+            "case": "natural",
+            "sides": [
+              "l",
+              "r"
+            ],
+            "sampled": 1440,
+            "changedByMoreThanOne": 1440,
+            "nonOpaque": 0,
+            "maxChannelError": 30
+          },
+          {
+            "case": "zoom1.1dir-1",
+            "sides": [
+              "r",
+              "t"
+            ],
+            "sampled": 2000,
+            "changedByMoreThanOne": 721,
+            "nonOpaque": 0,
+            "maxChannelError": 38
+          },
+          {
+            "case": "zoom1.1dir1",
+            "sides": [
+              "l",
+              "b"
+            ],
+            "sampled": 2000,
+            "changedByMoreThanOne": 721,
+            "nonOpaque": 0,
+            "maxChannelError": 38
+          },
+          {
+            "case": "zoom3dir-1",
+            "sides": [
+              "r",
+              "t"
+            ],
+            "sampled": 2000,
+            "changedByMoreThanOne": 722,
+            "nonOpaque": 0,
+            "maxChannelError": 89
+          },
+          {
+            "case": "zoom3dir1",
+            "sides": [
+              "l",
+              "b"
+            ],
+            "sampled": 2000,
+            "changedByMoreThanOne": 722,
+            "nonOpaque": 0,
+            "maxChannelError": 89
+          }
+        ],
+        "after": [
+          {
+            "case": "natural",
+            "sides": [
+              "l",
+              "r"
+            ],
+            "sampled": 1440,
+            "changedByMoreThanOne": 0,
+            "nonOpaque": 0,
+            "maxChannelError": 0
+          },
+          {
+            "case": "zoom1.1dir-1",
+            "sides": [
+              "r",
+              "t"
+            ],
+            "sampled": 2000,
+            "changedByMoreThanOne": 0,
+            "nonOpaque": 0,
+            "maxChannelError": 0
+          },
+          {
+            "case": "zoom1.1dir1",
+            "sides": [
+              "l",
+              "b"
+            ],
+            "sampled": 2000,
+            "changedByMoreThanOne": 0,
+            "nonOpaque": 0,
+            "maxChannelError": 0
+          },
+          {
+            "case": "zoom3dir-1",
+            "sides": [
+              "r",
+              "t"
+            ],
+            "sampled": 2000,
+            "changedByMoreThanOne": 0,
+            "nonOpaque": 0,
+            "maxChannelError": 0
+          },
+          {
+            "case": "zoom3dir1",
+            "sides": [
+              "l",
+              "b"
+            ],
+            "sampled": 2000,
+            "changedByMoreThanOne": 0,
+            "nonOpaque": 0,
+            "maxChannelError": 0
+          }
+        ]
+      },
+      "wide": {
+        "before": [
+          {
+            "case": "natural",
+            "sides": [
+              "t",
+              "b"
+            ],
+            "sampled": 2560,
+            "changedByMoreThanOne": 2560,
+            "nonOpaque": 0,
+            "maxChannelError": 30
+          },
+          {
+            "case": "zoom1.1dir-1",
+            "sides": [
+              "r",
+              "t"
+            ],
+            "sampled": 2000,
+            "changedByMoreThanOne": 1281,
+            "nonOpaque": 0,
+            "maxChannelError": 38
+          },
+          {
+            "case": "zoom1.1dir1",
+            "sides": [
+              "l",
+              "b"
+            ],
+            "sampled": 2000,
+            "changedByMoreThanOne": 1281,
+            "nonOpaque": 0,
+            "maxChannelError": 38
+          },
+          {
+            "case": "zoom3dir-1",
+            "sides": [
+              "r",
+              "t"
+            ],
+            "sampled": 2000,
+            "changedByMoreThanOne": 1282,
+            "nonOpaque": 0,
+            "maxChannelError": 89
+          },
+          {
+            "case": "zoom3dir1",
+            "sides": [
+              "l",
+              "b"
+            ],
+            "sampled": 2000,
+            "changedByMoreThanOne": 1282,
+            "nonOpaque": 0,
+            "maxChannelError": 89
+          }
+        ],
+        "after": [
+          {
+            "case": "natural",
+            "sides": [
+              "t",
+              "b"
+            ],
+            "sampled": 2560,
+            "changedByMoreThanOne": 0,
+            "nonOpaque": 0,
+            "maxChannelError": 0
+          },
+          {
+            "case": "zoom1.1dir-1",
+            "sides": [
+              "r",
+              "t"
+            ],
+            "sampled": 2000,
+            "changedByMoreThanOne": 0,
+            "nonOpaque": 0,
+            "maxChannelError": 0
+          },
+          {
+            "case": "zoom1.1dir1",
+            "sides": [
+              "l",
+              "b"
+            ],
+            "sampled": 2000,
+            "changedByMoreThanOne": 0,
+            "nonOpaque": 0,
+            "maxChannelError": 0
+          },
+          {
+            "case": "zoom3dir-1",
+            "sides": [
+              "r",
+              "t"
+            ],
+            "sampled": 2000,
+            "changedByMoreThanOne": 0,
+            "nonOpaque": 0,
+            "maxChannelError": 0
+          },
+          {
+            "case": "zoom3dir1",
+            "sides": [
+              "l",
+              "b"
+            ],
+            "sampled": 2000,
+            "changedByMoreThanOne": 0,
+            "nonOpaque": 0,
+            "maxChannelError": 0
+          }
+        ]
+      }
+    },
+    "legacyPrompt": true
+  },
+  "contactSheetRun": "visible-6-final",
+  "isolatedDesktop": {
+    "independentProfile": [
+      "Base on real restart",
+      "Different scene has three free slots",
+      "Independent writes"
+    ],
+    "restart": [
+      "Base on real restart",
+      "All three slot names persisted",
+      "Persisted second position"
+    ],
+    "captureAndActions": [
+      "Base on real restart",
+      "OS minimize ends capture at accepted crop even if Chromium focus persists",
+      "Lose focus while held",
+      "Closing while held preserves crop",
+      "Reopen keeps current crop",
+      "Head latch active",
+      "Pan retains latched head",
+      "Forward hold active",
+      "Recall retains latched body",
+      "Speech active",
+      "Speech and expression unchanged while panning",
+      "Original actions",
+      "Offline images and alt text",
+      "Base manifest identical and all shortcuts disabled"
+    ],
+    "guideSizeAndAltLength": [
+      [
+        [
+          "materials",
+          640,
+          776,
+          47
+        ],
+        [
+          "framing",
+          640,
+          826,
+          48
+        ],
+        [
+          "remote",
+          640,
+          650,
+          27
+        ],
+        [
+          "windows",
+          640,
+          650,
+          56
+        ]
+      ],
+      [
+        [
+          "framing",
+          640,
+          826,
+          48
+        ],
+        [
+          "remote",
+          640,
+          650,
+          27
+        ]
+      ]
+    ],
+    "whileStreaming": [
+      "OS minimize ends capture at accepted crop even if Chromium focus persists",
+      "Lose focus while held",
+      "Closing while held preserves crop",
+      "Reopen keeps current crop",
+      "Head latch active",
+      "Pan retains latched head",
+      "Forward hold active",
+      "Recall retains latched body",
+      "Speech active",
+      "Speech and expression unchanged while panning",
+      "Original actions",
+      "Same original manifest after live interruptions"
+    ]
+  }
+}
