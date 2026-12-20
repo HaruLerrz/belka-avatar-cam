@@ -130,3 +130,37 @@ python -B tools/check-release.py --root $r --json
 | --- | --- |
 | [按住拖曳與回原構圖](evidence/live-framing-20261220/held-drag.webp) | `c71e384d561831db2644602cbec4ec0560761f2f003a1c7d45b06618d0978650` |
 | [九組量測與測試範圍](evidence/live-framing-20261220/windows.json) | `fc3dc2807273d131783e9256a69c894b6960d70b6dbee4e31f5d23a12561e104` |
+
+<a id="shot-repair"></a>
+## 5. 機位儲存與切換返修
+
+[監工複審](https://github.com/HaruLerrz/belka-avatar-cam/pull/11#issuecomment-7878772218) · [程式修正](https://github.com/HaruLerrz/belka-avatar-cam/commit/eb0b2b4e6ea98b58d4929b473f689ee695219d31) · [修前與修後數據](evidence/live-framing-20261220/shot-repair.json)
+
+本節比較 `e2a9679` 和 `eb0b2b4`，建置指紋分別為 `20061604af1c` 和 `ffc63034edbe`。修正版在提交前建置。第 1–4 節是先前的接收試驗。本次保留原圖和數據，沒有重跑鏡頭傳輸。
+
+| 重現方式 | 修前 | 修後 |
+| --- | --- | --- |
+| 儲存第三格 2 倍，延遲寫入，隱藏再顯示。分別讓寫入或重新顯示先完成 | 顯示「+ 儲存 3」，點擊開啟編輯 | 兩種順序都顯示原名，點擊直接召回 2 倍 |
+| 回原構圖後刻意用過期的空位要求新增 | 檔案被換成 1 倍 | 拒絕覆寫，原檔逐位元組相同。另開程序仍讀到原名、x=0.40、2 倍 |
+| 首次讀取延遲 150 ms，先按機位 1，約 50 ms 後按機位 2 或復位 | 兩組都停在機位 1 | 每組只執行一個目標，分別到機位 2 和原構圖 |
+| 拖到 x=0.40、2 倍後按住，接收召回或復位，600 ms 後原地放開 | 跳回舊抓取點 | 分別保持 x=0.65、2.5 倍及 x=0.50、1 倍。尚在等待繪製的舊位移也會取消 |
+| 1 倍切到 2 倍，約 250 ms 時開啟編輯，穩定後才按更新 | 存成約 1.33 倍 | 存成 2 倍。若在過渡中確認，就存當下可見的框。單純改名保留位置 |
+
+- **狀態與檔案。** `framing-state.test.ts` 修前 9/13、修後 13/13。同一批新測試套用到兩版，原有更新測項各自使用該版的 IPC 操作。另三檔 25/25。使用實際儲存模組、隔離檔案與獨立 Node 程序確認寫入和重啟。初次讀取與按鍵間隔另用計時器複驗。全域鍵直接呼叫處理函式，未註冊作業系統按鍵。
+- **隱藏小窗。** 原版的六份小窗資產已對照前次建置雜湊。搭配相同的模擬橋接與指標事件，11 個對照案例有 9 個在原版重現異常，修後 11 個都通過，已計入修後的 80/80。倍率標籤會四捨五入，測試等到過渡完成再檢查精確值，另對照過渡中按下更新時的實際框寬。
+- **Windows 11 x64 程式實測。** 在獨立桌面以合成資料啟動及重啟程式，使用實際小窗、主程序與機位檔。兩次皆停用全域鍵，鏡頭輸出關閉，主窗與小窗的鍵盤輸入均為 0。用滑鼠拖曳、切換途中接手、復位、更新及改名，重啟從原構圖開始，三格可按名稱召回，原人物設定檔雜湊不變。
+
+### 複驗指令
+
+型別檢查、建置和隱藏小窗使用第 4 節的 `tsc --noEmit`、`node tools/build.mjs`、`node tools/controller-ui-proof.cjs --live-framing`。下列命令可在安裝鎖定相依套件的工作區重現四檔測試。依 `tools/test.mjs` 的設定先編譯，再逐一執行。
+
+```powershell
+$cases = 'framing-state','live-framing','scene-view','preferences'
+foreach ($case in $cases) {
+  node --input-type=module -e "import {build} from 'esbuild'; await build({entryPoints:['packages/avatar-core/test/$case.test.ts'],bundle:true,platform:'node',format:'esm',packages:'external',outfile:'build/test/$case.test.mjs'})"
+  if ($LASTEXITCODE -ne 0) { throw 'build failed' }
+}
+node --test --test-concurrency=1 build/test/framing-state.test.mjs build/test/live-framing.test.mjs build/test/scene-view.test.mjs build/test/preferences.test.mjs
+```
+
+量測摘要 SHA-256 為 `5f7ce6d4f0400039fd1fb64787ed12335c4f5177f3687a98d46535f1943b26d3`。公開資料只包含合成場景及彙整結果。

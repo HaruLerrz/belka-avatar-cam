@@ -1,0 +1,414 @@
+{
+  "issue": 10,
+  "pullRequest": 11,
+  "reviewComment": 7878772218,
+  "environment": {
+    "os": "Windows 11 x64",
+    "node": "24.24.0",
+    "electron": "45.6.1",
+    "data": "isolated synthetic scenes and shot names only"
+  },
+  "before": {
+    "commit": "e2a96799cbd2315071a634a2dd6a8f51b5fd8c0b",
+    "fingerprint": "20061604af1ce7d17ee9a308362456bf8a4de94df3cfc0ca5d92d3583408342a",
+    "controllerSha256": "46703b1070cf69a183ef0f380a03299c405e5324038cb47dd5b5e47372c5810c"
+  },
+  "after": {
+    "commit": "eb0b2b4e6ea98b58d4929b473f689ee695219d31",
+    "fingerprint": "ffc63034edbe329e5f07db7b03a95eda19fec02ee76debb42cdc6b41b6ace50b",
+    "controllerSha256": "4f7c5e43d12e801262be9d71e30916d033e72052569c2a9b5ba3765a33f28b67"
+  },
+  "typecheckExit": 0,
+  "delivery": {
+    "issues": [],
+    "stalePackageBytes": 0
+  },
+  "nodeTest": {
+    "before": {
+      "files": [
+        "framing-state.test.ts"
+      ],
+      "failedCases": [
+        "reconnecting during an edit sees the same name and position as a fresh process",
+        "a stale create cannot overwrite an occupied slot, and update cannot create one",
+        "cold shortcut burst keeps the last usable target: shot1 then shot2",
+        "cold shortcut burst keeps the last usable target: shot1 then reset"
+      ],
+      "tests": 13,
+      "pass": 9,
+      "fail": 4,
+      "skipped": 0
+    },
+    "after": {
+      "files": [
+        "framing-state.test.ts"
+      ],
+      "failedCases": [],
+      "tests": 13,
+      "pass": 13,
+      "fail": 0,
+      "skipped": 0
+    },
+    "related": {
+      "files": [
+        "live-framing.test.ts",
+        "preferences.test.ts",
+        "scene-view.test.ts"
+      ],
+      "failedCases": [],
+      "tests": 25,
+      "pass": 25,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "persistenceAndColdStart": {
+    "scope": "Real files and fresh Node processes. Delayed rename and thumbnail. Shortcut entry called directly, no OS bindings.",
+    "before": {
+      "heldRenameMs": 150,
+      "readBeforeRelease": true,
+      "shown": null,
+      "firstRestart": {
+        "initial": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "zoom": 1
+        },
+        "name": "第三機位",
+        "view": {
+          "cx": 0.4,
+          "cy": 0.5,
+          "zoom": 2
+        }
+      },
+      "staleCreateRejected": false,
+      "bytesPreserved": false,
+      "secondRestart": {
+        "initial": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "zoom": 1
+        },
+        "name": "過期的新增",
+        "view": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "zoom": 1
+        }
+      },
+      "shortcuts": [
+        {
+          "second": "shot2",
+          "intervalMs": 54,
+          "loadingMs": 150,
+          "target": {
+            "cx": 0.4,
+            "cy": 0.5,
+            "zoom": 2
+          },
+          "count": 1
+        },
+        {
+          "second": "reset",
+          "intervalMs": 58,
+          "loadingMs": 150,
+          "target": {
+            "cx": 0.4,
+            "cy": 0.5,
+            "zoom": 2
+          },
+          "count": 1
+        }
+      ]
+    },
+    "after": {
+      "heldRenameMs": 150,
+      "readBeforeRelease": false,
+      "shown": {
+        "name": "第三機位",
+        "view": {
+          "cx": 0.4,
+          "cy": 0.5,
+          "zoom": 2
+        }
+      },
+      "firstRestart": {
+        "initial": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "zoom": 1
+        },
+        "name": "第三機位",
+        "view": {
+          "cx": 0.4,
+          "cy": 0.5,
+          "zoom": 2
+        }
+      },
+      "staleCreateRejected": true,
+      "bytesPreserved": true,
+      "secondRestart": {
+        "initial": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "zoom": 1
+        },
+        "name": "第三機位",
+        "view": {
+          "cx": 0.4,
+          "cy": 0.5,
+          "zoom": 2
+        }
+      },
+      "shortcuts": [
+        {
+          "second": "shot2",
+          "intervalMs": 53,
+          "loadingMs": 150,
+          "target": {
+            "cx": 0.65,
+            "cy": 0.5,
+            "zoom": 2.5
+          },
+          "count": 1
+        },
+        {
+          "second": "reset",
+          "intervalMs": 58,
+          "loadingMs": 150,
+          "target": {
+            "cx": 0.5,
+            "cy": 0.5,
+            "zoom": 1
+          },
+          "count": 1
+        }
+      ]
+    }
+  },
+  "hiddenController": {
+    "scope": "Built controller with mock bridge, pointer capture shim and simulated incoming frame events. Only the before/after shot scenarios are paired.",
+    "afterPass": 80,
+    "scenarios": [
+      {
+        "scenario": "finish write first: reconnected slot shows its name",
+        "beforePassed": false,
+        "before": "+ 儲存 3",
+        "afterPassed": true,
+        "after": "第三機位"
+      },
+      {
+        "scenario": "finish write first: stored slot only recalls",
+        "beforePassed": false,
+        "before": {
+          "editor": true,
+          "zoom": 1
+        },
+        "afterPassed": true,
+        "after": {
+          "editor": false,
+          "zoom": 2
+        }
+      },
+      {
+        "scenario": "show first: reconnected slot shows its name",
+        "beforePassed": false,
+        "before": "+ 儲存 3",
+        "afterPassed": true,
+        "after": "第三機位"
+      },
+      {
+        "scenario": "show first: stored slot only recalls",
+        "beforePassed": false,
+        "before": {
+          "editor": true,
+          "zoom": 1
+        },
+        "afterPassed": true,
+        "after": {
+          "editor": false,
+          "zoom": 2
+        }
+      },
+      {
+        "scenario": "Global recall wins over stationary release",
+        "beforePassed": false,
+        "before": {
+          "released": false,
+          "cx": 0.4,
+          "zoom": 2
+        },
+        "afterPassed": true,
+        "after": {
+          "released": true,
+          "cx": 0.65,
+          "zoom": 2.5
+        }
+      },
+      {
+        "scenario": "Global reset wins over stationary release",
+        "beforePassed": false,
+        "before": {
+          "released": false,
+          "cx": 0.4,
+          "zoom": 2
+        },
+        "afterPassed": true,
+        "after": {
+          "released": true,
+          "cx": 0.5,
+          "zoom": 1
+        }
+      },
+      {
+        "scenario": "An unsent pointer sample cannot undo a new shot",
+        "beforePassed": false,
+        "before": 2,
+        "afterPassed": true,
+        "after": 2.5
+      },
+      {
+        "scenario": "Mouse takes over mid-transition and stays put",
+        "beforePassed": true,
+        "before": {
+          "cx": 0.42,
+          "cy": 0.5,
+          "zoom": 1.333067
+        },
+        "afterPassed": true,
+        "after": {
+          "cx": 0.42,
+          "cy": 0.5,
+          "zoom": 1.333067
+        }
+      },
+      {
+        "scenario": "Update samples the visible crop at confirmation",
+        "beforePassed": false,
+        "before": {
+          "openingZoom": "1.33×",
+          "storedZoom": 1.333067
+        },
+        "afterPassed": true,
+        "after": {
+          "openingZoom": "1.33×",
+          "storedZoom": 2
+        }
+      },
+      {
+        "scenario": "Renaming never replaces the saved view",
+        "beforePassed": true,
+        "before": 1.333067,
+        "afterPassed": true,
+        "after": 2
+      },
+      {
+        "scenario": "Mid-flight update matches the displayed rectangle",
+        "beforePassed": false,
+        "before": {
+          "displayed": 1.428204,
+          "storedZoom": 1
+        },
+        "afterPassed": true,
+        "after": {
+          "displayed": 1.428204,
+          "storedZoom": 1.428204
+        }
+      }
+    ]
+  },
+  "desktop": {
+    "scope": "Separate non-interactive desktop, production controller and local IPC. Global shortcuts disabled. Output stopped. Mouse events only. No media devices or calls.",
+    "runs": [
+      {
+        "kind": "first",
+        "checks": [
+          "base on open",
+          "fresh scene",
+          "while held",
+          "stationary release",
+          "mouse reset",
+          "edit during transition",
+          "updated after settling",
+          "recall 3",
+          "mouse reset",
+          "mouse takeover",
+          "holds after takeover",
+          "mouse reset",
+          "recall 3",
+          "shortcuts off, zero keys, manifest unchanged",
+          "output stopped"
+        ],
+        "build": "ffc63034edbe",
+        "held": {
+          "cx": 0.4,
+          "cy": 0.5,
+          "zoom": 2
+        },
+        "opening": 1.11,
+        "intermediate": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "zoom": 1.183243
+        },
+        "takeover": {
+          "cx": 0.46,
+          "cy": 0.5,
+          "zoom": 1.183243
+        },
+        "names": [
+          "近景",
+          "全景",
+          "左側"
+        ],
+        "keydown": 0
+      },
+      {
+        "kind": "again",
+        "checks": [
+          "base on open",
+          "three names survived",
+          "recall 3",
+          "recall 2",
+          "recall 1",
+          "mouse reset",
+          "shortcuts off, zero keys, manifest unchanged",
+          "output stopped"
+        ],
+        "build": "ffc63034edbe",
+        "names": [
+          "近景",
+          "全景",
+          "左側"
+        ],
+        "keydown": 0
+      }
+    ],
+    "finalSlots": [
+      {
+        "name": "近景",
+        "view": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "zoom": 2
+        }
+      },
+      {
+        "name": "全景",
+        "view": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "zoom": 2
+        }
+      },
+      {
+        "name": "左側",
+        "view": {
+          "cx": 0.4,
+          "cy": 0.5,
+          "zoom": 2
+        }
+      }
+    ]
+  }
+}
