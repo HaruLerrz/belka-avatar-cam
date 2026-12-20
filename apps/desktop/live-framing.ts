@@ -34,7 +34,8 @@ interface Active {
   motion:FrameMotion;
   loading?:Promise<Loaded>;
   data?:Loaded;
-  saving?:boolean;
+  saving?:Promise<void>;
+  pendingKeys?:{keys:Map<FrameKey,()=>boolean>; done:Promise<FrameMotion|undefined>};
 }
 interface Options {
   root:string;
@@ -98,6 +99,9 @@ export function createLiveFraming(options:Options) {
       delete owner.loading;
       throw error;
     }));
+    // A new controller may connect while the previous one is committing.
+    // On failure the writer gets the error and readers keep the last good copy.
+    while (owner.saving) await owner.saving.catch(()=>{});
     current(generation);
     const {width,height,image,slots,warning} = data;
     return {generation, width, height, image, slots:structuredClone(slots), warning};
@@ -135,38 +139,35 @@ export function createLiveFraming(options:Options) {
     const owner = current(generation), data = owner.data;
     if (!data || data.warning || owner.saving) throw Error('目前無法儲存機位，請稍後重試。');
     const action = (input as {action?:unknown}|null)?.action;
-    if (action !== 'save' && action !== 'clear' && action !== 'rename') throw Error('請選擇機位操作。');
-    fields(input, ['action','slot',...(action === 'clear' ? [] : ['name']),...(action === 'save' ? ['view'] : [])]);
+    const storesView = action === 'save' || action === 'update';
+    if (!storesView && action !== 'clear' && action !== 'rename') throw Error('請選擇機位操作。');
+    fields(input, ['action','slot',...(action === 'clear' ? [] : ['name']),...(storesView ? ['view'] : [])]);
     checkSlot(input.slot);
     const slots = structuredClone(data.slots);
     const previous = slots[input.slot];
+    if (previous && action === 'save') throw Error('這個機位已儲存。請重新開啟小控制窗，使用筆形按鈕更新。');
     if (!previous && action !== 'save') throw Error('這個機位是空的。');
     slots[input.slot] = action === 'clear' ? null : {
       name:shotName(input.name),
-      view:action === 'save' ? checkedView(data, input.view) : previous!.view
+      view:storesView ? checkedView(data, input.view) : previous!.view
     };
     const bytes = Buffer.from(JSON.stringify({schemaVersion:1, key:owner.key, slots}) + '\n');
-    owner.saving = true;
-    try {
-      await commitPreferenceBytes(data.file, data.known, bytes, undefined, () => current(generation));
+    owner.saving = commitPreferenceBytes(data.file, data.known, bytes, undefined, () => current(generation)).then(()=>{
       data.known = bytes;
       data.slots = slots;
+    });
+    try {
+      await owner.saving;
       return structuredClone(slots);
     } catch {
       throw Error('機位未儲存。請確認資料夾可寫入，若設定已在別處變更，請重開程式後再試。');
     } finally {
-      owner.saving = false;
+      delete owner.saving;
     }
   }
 
-  async function shortcut(key:FrameKey, enabled:()=>boolean) {
-    const owner = active;
-    if (!owner || !enabled()) return;
-    const {generation, revision} = owner.motion;
-    if (!owner.data) {
-      await details(generation);
-      if (!enabled() || owner !== active || revision !== owner.motion.revision) return;
-    }
+  function applyShortcut(owner:Active, key:FrameKey) {
+    const {generation} = owner.motion;
     if (key === 'reset') return command(generation, {action:'reset'});
     if (key === 'shot1' || key === 'shot2' || key === 'shot3') {
       return command(generation, {action:'recall', slot:Number(key.slice(-1)) - 1});
@@ -174,6 +175,32 @@ export function createLiveFraming(options:Options) {
     const data = owner.data!;
     const at = checkedView(data, sampleFrame(owner.motion, options.now()));
     return move(owner, data, stepFrame(data, at, key, true), false);
+  }
+
+  async function shortcut(key:FrameKey, enabled:()=>boolean) {
+    const owner = active;
+    if (!owner || !enabled()) return;
+    if (owner.data) return applyShortcut(owner,key);
+
+    // One load, one decision. Keep at most one entry per key in press order.
+    // Manual moves, changing scenes and disabling a binding still take priority.
+    if (owner.pendingKeys) {
+      owner.pendingKeys.keys.delete(key);
+      owner.pendingKeys.keys.set(key,enabled);
+      return owner.pendingKeys.done;
+    }
+    const {generation, revision} = owner.motion;
+    const keys = new Map([[key,enabled]]);
+    const done = details(generation).then(({slots})=>{
+      if (owner !== active || revision !== owner.motion.revision) return;
+      const usable = [...keys].reverse().filter(([,allowed])=>allowed()).map(([k])=>k);
+      // An empty slot cannot displace a valid target. If none is valid,
+      // let command() give the usual empty-slot feedback.
+      const latest = usable.find(k=>!k.startsWith('shot') || slots[Number(k.slice(-1))-1]) ?? usable[0];
+      if (latest) return applyShortcut(owner,latest);
+    }).finally(()=>{delete owner.pendingKeys;});
+    owner.pendingKeys = {keys,done};
+    return done;
   }
   return {snapshot, details, command, edit, shortcut};
 }

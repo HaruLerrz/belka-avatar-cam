@@ -13,7 +13,7 @@ export interface Shot {name:string; view:FrameView}
 export type Slots = [Shot|null, Shot|null, Shot|null];
 export type Slot = 0|1|2;
 export type FrameEdit =
-  | {action:'save'; slot:Slot; name:string; view:FrameView}
+  | {action:'save'|'update'; slot:Slot; name:string; view:FrameView}
   | {action:'rename'; slot:Slot; name:string}
   | {action:'clear'; slot:Slot};
 export type FrameCommand =

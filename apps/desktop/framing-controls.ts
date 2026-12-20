@@ -17,7 +17,7 @@ export function installFraming(api:ControllerBridge, now:()=>number) {
   let session = '', active = false, enabled = false, loading = false, token = 0;
   let details:FrameDetails|undefined, motion:FrameMotion|undefined, painted:FrameView|undefined;
   let drag:{id:number; x:number; y:number; anchor:FrameView; bounds:DOMRect}|undefined;
-  let edit:{slot:Slot; view:FrameView; clear:boolean}|undefined, saving = false;
+  let edit:{slot:Slot; clear:boolean}|undefined, saving = false;
   let direct:FrameView|undefined, serial = 0, animation = 0, pendingMove = 0;
 
   function message(error:unknown) {
@@ -52,6 +52,9 @@ export function installFraming(api:ControllerBridge, now:()=>number) {
   }
   function receive(next:FrameMotion) {
     if (motion && next.generation === motion.generation && newerFrame(next,motion)) {
+      // A newer recall or reset owns the frame. Discard even a pointer move
+      // queued for the next animation frame before releasing capture.
+      if (next.duration > 0 && (drag || pendingMove)) stop(false);
       motion = next;
       if (!direct) follow();
     }
@@ -158,7 +161,7 @@ export function installFraming(api:ControllerBridge, now:()=>number) {
   function openEditor(slot:Slot) {
     if (!enabled || !details || !painted || details.warning || saving) return;
     const saved = details.slots[slot];
-    edit = {slot,view:painted,clear:false};
+    edit = {slot,clear:false};
     name.value = saved?.name ?? '機位 '+(slot+1);
     name.disabled = false;
     get('shot-fields').hidden = false;
@@ -225,12 +228,13 @@ export function installFraming(api:ControllerBridge, now:()=>number) {
   dialog.addEventListener('cancel',event=>{ if (saving) event.preventDefault(); });
   dialog.addEventListener('close',()=>{ edit=undefined; });
   async function commit(update:boolean) {
-    if (!edit || !details || !enabled || saving) return;
-    const {slot,view,clear} = edit, owner = details;
+    if (!edit || !details || !painted || !enabled || saving) return;
+    // A transition may have continued while the name dialog was open.
+    const {slot,clear} = edit, owner = details, view = painted;
     let input:FrameEdit;
     try {
       input = clear ? {action:'clear',slot} :
-        update || !owner.slots[slot] ? {action:'save',slot,view,name:shotName(name.value)} :
+        update || !owner.slots[slot] ? {action:update?'update':'save',slot,view,name:shotName(name.value)} :
         {action:'rename',slot,name:shotName(name.value)};
     } catch (error) { get('shot-error').textContent = message(error); name.focus(); return; }
     const lock = (value:boolean)=>{
@@ -247,7 +251,13 @@ export function installFraming(api:ControllerBridge, now:()=>number) {
       go[slot]!.focus({preventScroll:true});
     } catch (error) {
       if (owner === details) get('shot-error').textContent=message(error);
-    } finally { lock(false); refresh(); }
+    } finally {
+      lock(false);
+      // Hiding the controller rotates its session. The returning window
+      // needs a fresh copy, not the result addressed to the old session.
+      if (enabled && motion && !details && !loading) void load(motion.generation);
+      refresh();
+    }
   }
   button('shot-update').addEventListener('click',()=>void commit(true));
   get('shot-form').addEventListener('submit',event=>{event.preventDefault();void commit(false);});
@@ -295,7 +305,10 @@ export function installFraming(api:ControllerBridge, now:()=>number) {
       placeholder.textContent=state.ready?'這份人物已先裁切。請停止輸出，到主視窗選「改用完整人物取景（需重做一次）」。':'請先在主視窗完成三張素材並製作人物。';
       return;
     }
-    if (!details && !loading && (changed || !wasActive || !wasEnabled && enabled)) void load(motion.generation);
+    if (enabled && !details && !loading && (changed || !wasActive || !wasEnabled)) {
+      if (saving) placeholder.textContent='正在儲存機位…';
+      else void load(motion.generation);
+    }
     if (changed || wasActive !== active || wasEnabled !== enabled) refresh();
   }
   return {accept};

@@ -3,6 +3,7 @@
 module.exports = async function liveFramingProof({js, check, win, evidence}) {
   evidence.proofMode='live-framing';
   const results=await js('('+browserChecks.toString()+')()');
+  evidence.shotScenarios=results.filter(result=>Object.hasOwn(result,'actual'));
   for(const result of results)check(result.name,result.ok);
   // Replay interpolation in Chromium, not just rectangle math. Use the
   // real post-composition sampler in the same offline, hidden renderer.
@@ -145,6 +146,115 @@ async function browserChecks() {
     el('shot-cancel').click();await tick();
     expect(prefix+'no horizontal overflow',document.documentElement.scrollWidth<=innerWidth);
   }
+  // Run through the production renderer while a mock bridge separates
+  // "write started" from "durable". No native key registration is needed.
+  const report=(name,ok,actual)=>results.push({name,ok:Boolean(ok),actual});
+  const makeImage=window.remote.frameDetails;
+  size={width:1280,height:720};
+  const two={cx:.5,cy:.5,zoom:2},other={cx:.65,cy:.5,zoom:2.5};
+  current={generation:4,revision:0,from:two,to:two,duration:0,startedAt:0};
+  const bank=[{name:'近景',view:two},{name:'遠景',view:base},null];
+  const dialog=el('shot-dialog');
+  let finishWrite;
+  window.remote.frameDetails=async(...args)=>{
+    const snapshot=structuredClone(bank);
+    return {...await makeImage(...args),slots:snapshot};
+  };
+  window.remote.editShot=async(_session,_generation,v)=>{
+    if(v.slot===2)await new Promise(resolve=>{finishWrite=resolve;});
+    bank[v.slot]={name:v.name,view:v.action==='rename'?bank[v.slot].view:v.view};
+    return structuredClone(bank);
+  };
+  function position(to,smooth=false,elapsed=0){
+    current={...current,from:smooth?current.to:to,to,duration:smooth ? .5 : 0,
+      startedAt:performance.now()/1000-elapsed,revision:current.revision+1};
+    window.__miniProof.move(current);
+    return current;
+  }
+  window.remote.frameCommand=async(_session,_generation,v)=>{
+    calls.push(v);
+    if(v.action==='set')return position(v.view);
+    return position(v.action==='recall'?bank[v.slot].view:base,true);
+  };
+  const ready=()=>!el('camera-tools').hidden&&!el('shot-1').disabled;
+  const done=async()=>{await until(()=>!dialog.open);await tick();};
+  for(const showFirst of [false,true]){
+    const order=showFirst?'show first':'finish write first';
+    bank[2]=null;
+    finishWrite=undefined;
+    current={...current,generation:current.generation+1,from:two,to:two,duration:0};
+    emit({ready:true,busy:false,visible:true,session:'writing-'+order,framing:current,shortcutAvailable:false});
+    await until(ready);
+    el('shot-3').click();
+    el('shot-name').value='第三機位';
+    el('shot-save').click();
+    await until(()=>finishWrite);
+    emit({session:'reconnected-'+order,visible:false,framing:current});
+    await tick();
+    if(showFirst){emit({visible:true});await tick();}
+    finishWrite();
+    await until(()=>bank[2]!==null);
+    if(!showFirst)emit({visible:true});
+    await until(ready);
+    const label=el('shot-3').textContent;
+    report(order+': reconnected slot shows its name',label===bank[2].name,label);
+    position(base);
+    el('shot-3').click();await tick();
+    report(order+': stored slot only recalls',!dialog.open&&current.to.zoom===2&&bank[2].view.zoom===2,
+      {editor:dialog.open,zoom:current.to.zoom});
+    if(dialog.open){el('shot-cancel').click();await done();}
+  }
+
+  for(const [action,target] of [['recall',other],['reset',base]]){
+    position(two);
+    pointer('pointerdown',.5,.5);pointer('pointermove',.6,.5);await tick();await tick();
+    expect(action+' starts from the held crop',near(current.to.cx,.4)&&current.to.zoom===2);
+    position(target,true);
+    await new Promise(resolve=>setTimeout(resolve,600));
+    const released=!map.hasPointerCapture(19)&&!map.classList.contains('is-dragging');
+    pointer('pointerup',.6,.5);await tick();
+    report('Global '+action+' wins over stationary release',released&&near(current.to.cx,target.cx)&&current.to.zoom===target.zoom,
+      {released,cx:current.to.cx,zoom:current.to.zoom});
+  }
+  position(two);
+  pointer('pointerdown',.5,.5);pointer('pointermove',.58,.5);
+  position(other,true);await tick();await tick();
+  pointer('pointerup',.58,.5);await tick();
+  report('An unsent pointer sample cannot undo a new shot',current.to===other,current.to.zoom);
+  // The other ordering must still work: grab the middle of a recall.
+  position(base);position(two,true,.25);
+  pointer('pointerdown',.5,.5);
+  const atGrab=current.to;
+  pointer('pointermove',.58,.5);pointer('pointerup',.58,.5);await tick();
+  const held=current.to;
+  await new Promise(resolve=>setTimeout(resolve,550));
+  report('Mouse takes over mid-transition and stays put',atGrab.zoom>1&&atGrab.zoom<2&&
+    near(held.cx,.42)&&held.zoom===atGrab.zoom&&current.to===held,held);
+  el('return-frame').click();await until(()=>el('frame-zoom').textContent==='1.00×');
+  expect('Mouse-only reset reaches the base',current.to===base);
+
+  position(two,true,.25);
+  el('shot-2-manage').click();
+  const openingZoom=el('frame-zoom').textContent;
+  // A rounded 2.00 label alone may appear before the transition ends.
+  await until(()=>performance.now()/1000>=current.startedAt+current.duration);
+  await tick();
+  expect('The full transition reached the saved position',el('shot-1').getAttribute('aria-current')==='true');
+  el('shot-update').click();await done();
+  report('Update samples the visible crop at confirmation',openingZoom!=='2.00×'&&bank[1].view.zoom===2,
+    {openingZoom,storedZoom:bank[1].view.zoom});
+  position(base);
+  const saved=bank[1].view;
+  el('shot-2-manage').click();el('shot-name').value='只改名';el('shot-save').click();await done();
+  report('Renaming never replaces the saved view',bank[1].name==='只改名'&&bank[1].view===saved,bank[1].view.zoom);
+  // Also confirm before arrival. The visible box, not the dialog opening
+  // view or the destination, is the reference at the instant of the click.
+  el('shot-2-manage').click();
+  position(other,true,.25);
+  const displayed=100/parseFloat(box.style.width);
+  el('shot-update').click();await done();
+  report('Mid-flight update matches the displayed rectangle',displayed>1&&displayed<2.5&&
+    near(bank[1].view.zoom,displayed),{displayed,storedZoom:bank[1].view.zoom});
   emit({busy:true,framing:current});
   const before=calls.length;
   pointer('pointerdown',.5,.5);
