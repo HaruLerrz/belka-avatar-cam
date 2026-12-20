@@ -6,13 +6,17 @@
 
 | 你的電腦 | 下載 | 使用條件 |
 | --- | --- | --- |
-| Windows 11 x64 | [Windows 開發預覽版](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-preview-win11-x64-20261219) | 第一次安裝或更新系統鏡頭時需要管理員同意 |
+| Windows 11 x64 | [下載 Windows 即時取景預覽版](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-preview-win11-x64-20261220/BelkaAvatarCam-20261220-006f1842eb1d-Setup.exe) · [版本與校驗碼](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-preview-win11-x64-20261220) | 第一次安裝或更新系統鏡頭時需要管理員同意 |
 | Mac（Apple M 系列） | [Mac Apple Silicon 實驗版](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Apple-arm64-candidate.zip) | 157.6 MB，需官方 OBS 鏡頭元件 |
 | Mac（Intel） | [Mac Intel 實驗版](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01/belka-avatar-cam-0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01-macOS-Intel-x64-candidate.zip) | 161.9 MB，需官方 OBS 鏡頭元件 |
 
-Windows 預覽版修正了第二次啟動輸出會讓原畫面中斷的問題。安裝程式未簽章。下載頁列出檔案大小與 SHA-256，請先備份人物與設定。主程式與資料可以一起搬移，系統鏡頭需在每台電腦上各自設定。
+Windows 11 x64 預覽版 `006f1842eb1d` 可在輸出時拖曳取景框、縮放和切換三個機位。安裝程式未簽章，請從本專案下載。主程式和資料可一起搬移，系統鏡頭需在每台電腦各自設定。
 
-**更新舊版時也要更新鏡頭。** 關閉輸出，到 Belka 的「資料位置與移除」按「管理／移除系統鏡頭」。核准 Windows 提示，按「安裝／修復」，完成後按「關閉」。只更新主程式會沿用原本的系統鏡頭。
+安裝檔大小為 **198,052,697 bytes**。[繁中操作說明](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-preview-win11-x64-20261220/BelkaAvatarCam-20261220-006f1842eb1d-zh-TW.txt) · [SHA-256 清單](https://github.com/HaruLerrz/belka-avatar-cam/releases/download/v0.1.0-dev.6-preview-win11-x64-20261220/SHA256SUMS-20261220-006f1842eb1d.txt) · [獨立來源](https://github.com/HaruLerrz/belka-avatar-cam/tree/9f4304d40d1c0552d8d02bf896f0178e8a7a5484)
+
+**從 12 月 19 日預覽版升級**
+
+如果已安裝 12 月 19 日預覽版（`10afbfaf10e4`）隨附的鏡頭元件，可直接沿用。只要停止輸出、關閉 Belka，備份整個安裝資料夾，再執行新版安裝檔並選擇原資料夾。人物、設定與運算元件會保留在 `data`。 [第一次安裝或從較舊版本升級](docs/windows-dev6-guide.zh-TW.md#camera-setup)
 
 Windows 輕量模式首次製作可能需要 [Light 元件（約 382 MB）](https://github.com/HaruLerrz/belka-avatar-cam/releases/tag/v0.1.0-dev.6-cleanup-b6-20261214-r2-152c72e1db01)。請在該頁選「共用 Light 元件」，保留 ZIP 原檔。已安裝相同元件可直接沿用。[其他運算方式與容量](docs/windows-dev6-guide.zh-TW.md#2-下載多少要等多久)
 
@@ -20,7 +24,7 @@ Mac 實驗版使用 CPU 和官方 OBS 相機延伸功能。兩種 Mac 套件均�
 
 ### 拖曳取景框，切換鏡頭位置
 
-這是 [#10](https://github.com/HaruLerrz/belka-avatar-cam/issues/10) 開發分支的操作。上方 Windows 預覽版 `10afbfaf10e4` 與 Mac 實驗版沿用固定構圖。
+Windows 預覽版可在主視窗或小窗按「查看圖解」離線閱讀。若舊人物已經裁切，請先停止輸出，按「改用完整人物取景（需重做一次）」並確認原來三張圖。Mac 實驗版沿用固定構圖。
 
 ![鏡像小窗中，往右拖框就能看到更多書架。實際輸出的書架在左，沒有框線。下方示範放大、儲存和回到原構圖。](apps/desktop/guide-framing.svg)
 
@@ -61,6 +65,7 @@ Belka 在本機保存人物、照片與設定。使用圖片 AI 時，只有你�
 
 ## 6. 開發與變更紀錄
 
+- [Windows 即時取景預覽版下載與安裝校驗](docs/evidence/windows-preview-20261220.json)
 - [Windows 開發與使用紀錄](https://github.com/HaruLerrz/belka-avatar-cam/pull/9)
 - [PR #1：桌面程式整合紀錄](https://github.com/HaruLerrz/belka-avatar-cam/pull/1)
 - [PR #3：公開前稽核與修補紀錄](https://github.com/HaruLerrz/belka-avatar-cam/pull/3)
