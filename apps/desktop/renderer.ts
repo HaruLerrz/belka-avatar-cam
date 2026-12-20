@@ -4,7 +4,8 @@ import type {ExpressionFamilyState,ExpressionFamilyLevel} from './shared.js';
 import {installIllustratedHelp} from './illustrated-help.js';
 import {newerFrame,sampleFrame,type FrameMotion} from '../../packages/avatar-core/src/live-framing.js';
 import {FRAME_LABELS,FRAME_KEYS,type FrameKey,type FrameKeys} from './framing-contract.js';
-import {sceneOutputRect,sceneContentRect,type SceneContentRect} from '../../packages/avatar-core/src/scene-view.js';
+import {createSceneCrop} from './scene-crop.js';
+import {sceneContentRect,type SceneContentRect} from '../../packages/avatar-core/src/scene-view.js';
 import {SceneFrameEditor} from './frame-editor.js';
 import {DEFAULT_FRAME_VIEW,type FrameView} from '../../packages/avatar-core/src/frame-view.js';
 import {BodyLayerWebGL} from '../../packages/avatar-core/src/body-layer-webgl.js';
@@ -112,20 +113,19 @@ const frameEditor=new SceneFrameEditor(element<HTMLCanvasElement>('framing-sourc
 const sensorCanvas=document.createElement('canvas');sensorCanvas.width=320;sensorCanvas.height=180;
 const sensorContext=sensorCanvas.getContext('2d',{willReadFrequently:true})!;
 const sensorPixels=new ImageData(320,180);let legacyCcd:CcdSensor|undefined;let cameraTexture:'off'|'standard'|'strong'|'webcam'='webcam';let naturalBlinkEnabled=true;let signalArtifacts=false,signalHasFrame=false;let signalFx:SignalArtifacts|undefined;
-let nativeSceneSize:{width:number;height:number}|undefined;
-const viewCanvas=document.createElement('canvas');viewCanvas.width=1280;viewCanvas.height=720;const viewContext=viewCanvas.getContext('2d',{willReadFrequently:true})!;
+let sceneCrop:ReturnType<typeof createSceneCrop>|undefined;
 const viewInput=new ImageData(1280,720);
 let previewMinimized=false;
 // Keep a single unfiltered composite while panning across an unchanged pose.
 // A fresh patch (including an eye/mouth overlay) always has a new ImageData.
-let composed:{raw:ImageData;sideways:number;forward:number;uploaded:boolean}|undefined;
+let composed:{raw:ImageData;sideways:number;forward:number}|undefined;
 const nativeCanvas=document.createElement('canvas');nativeCanvas.width=1280;nativeCanvas.height=720;const nativeContext=nativeCanvas.getContext('2d',{willReadFrequently:true})!;let nativeNeutral:ImageBitmap|undefined,nativeBackground:ImageBitmap|undefined,nativeForeground=false,nativeCcd:CcdSensor|undefined,nativePixels:ImageData|undefined,nativeRaw:ImageData|undefined,nativeFrameKey='';
 const compositeCanvas=document.createElement('canvas');compositeCanvas.width=1280;compositeCanvas.height=720;const compositeContext=compositeCanvas.getContext('2d',{willReadFrequently:true})!;
 const runtimeCanvas=document.createElement('canvas');runtimeCanvas.className='runtime-canvas';runtimeCanvas.setAttribute('aria-hidden','true');document.body.append(runtimeCanvas);
 const cutout=document.createElement('canvas'),cut=context(cutout);
 let lastTick=now(),sourceImage:HTMLImageElement|undefined,maskImage:HTMLImageElement|undefined,closedPatch:HTMLCanvasElement|undefined;
 const labels:Record<Action,string>={nod:'點頭','look-left':'向左看（你的左側）','look-right':'向右看（你的右側）',neutral:'回到待機',talk:'說話／停止說話'};
-function dispose():void{avatarResourceGeneration++;for(const bitmap of new Set(Object.values(clipImages)))bitmap.close();nativeSceneSize=undefined;composed=undefined;bodyGpu?.destroy();bodyGpu=undefined;bodyPixels=undefined;bodyFailureReported=false;signalHasFrame=false;signalFx=undefined;if(timer)clearInterval(timer);timer=undefined;engine?.destroy();engine=undefined;motion=undefined;clipPlayer=undefined;clipImages={};legacyCcd=undefined;nativeNeutral=undefined;nativeBackground=undefined;nativeForeground=false;nativeCcd=undefined;nativePixels=undefined;nativeRaw=undefined;nativeFrameKey='';releaseUrls?.();releaseUrls=undefined;sourceImage=undefined;maskImage=undefined;closedPatch=undefined;}
+function dispose():void{avatarResourceGeneration++;for(const bitmap of new Set(Object.values(clipImages)))bitmap.close();sceneCrop=undefined;composed=undefined;bodyGpu?.destroy();bodyGpu=undefined;bodyPixels=undefined;bodyFailureReported=false;signalHasFrame=false;signalFx=undefined;if(timer)clearInterval(timer);timer=undefined;engine?.destroy();engine=undefined;motion=undefined;clipPlayer=undefined;clipImages={};legacyCcd=undefined;nativeNeutral=undefined;nativeBackground=undefined;nativeForeground=false;nativeCcd=undefined;nativePixels=undefined;nativeRaw=undefined;nativeFrameKey='';releaseUrls?.();releaseUrls=undefined;sourceImage=undefined;maskImage=undefined;closedPatch=undefined;}
 /** Decode one active bank only; stale asynchronous work closes its own resources. */
 async function loadClipBitmaps(documentData:ClipAvatarDocument,native:boolean,generation:number):Promise<Record<string,ImageBitmap>>{
  const decodeStarted=performance.now();let decodeOutcome:'ready'|'error'='error';emitStartupPhase('renderer-png-decode-start');try{
@@ -183,30 +183,21 @@ function draw():void{
     try{
      if(composed?.raw!==nativeRaw||composed.sideways!==sideways||composed.forward!==forward||!bodyGpu.available){
       bodyGpu.composeInto(nativeRaw.data,{sideways,forward},bodyPixels,nativeFrameKey);
-      composed={raw:nativeRaw,sideways,forward,uploaded:false};
+      composed={raw:nativeRaw,sideways,forward};
      }
      bodySource=bodyPixels;
     }catch(error){reportBodyFailure(error);}
    }
    if(!bodyGpu){if(!nativeBackground)return;compositeContext.globalCompositeOperation='copy';compositeContext.drawImage(nativeBackground,0,0);compositeContext.globalCompositeOperation='source-over';compositeContext.drawImage(nativeCanvas,0,0);bodySource=compositeContext.getImageData(0,0,1280,720).data;}
   }
-  if(nativeSceneSize&&currentDocument?.scene?.modelSpace==='full-scene-v1'){
+  if(sceneCrop&&currentDocument?.scene?.modelSpace==='full-scene-v1'){
    const view=editingFraming&&framingDraft?.role==='output-view' ? frameEditor.view :
     liveFrame ? sampleFrame(liveFrame,t) : currentDocument.scene.view;
-   const r=sceneOutputRect(nativeSceneSize.width,nativeSceneSize.height,view);
-   if(r.x!==0||r.y!==0||r.width!==1280||r.height!==720){
-    if(bodySource!==viewInput.data)viewInput.data.set(bodySource);
-    if(!composed?.uploaded){
-     compositeContext.putImageData(viewInput,0,0);
-     if(composed)composed.uploaded=true;
-    }
-    viewContext.globalCompositeOperation='copy';
-    viewContext.drawImage(compositeCanvas,r.x,r.y,r.width,r.height,0,0,1280,720);
-    bodySource=viewContext.getImageData(0,0,1280,720).data;
-   }
+   if(bodySource!==viewInput.data)viewInput.data.set(bodySource);
+   bodySource=sceneCrop(viewInput,view,compositeContext,composed);
   }
   const contentTick=Math.floor(Math.max(0,t-clipEpoch)*frameRate+1e-8);nativePixels.data.set(nativeCcd?nativeCcd.process(bodySource,contentTick/frameRate):bodySource);if(signalFx)nativePixels.data.set(signalFx.process(nativePixels.data,contentTick/frameRate));signalHasFrame=true;
-  if(stage.width===1280&&stage.height===720)stageContext.putImageData(nativePixels,0,0);else{if(composed)composed.uploaded=false;compositeContext.putImageData(nativePixels,0,0);stageContext.globalCompositeOperation='copy';stageContext.imageSmoothingEnabled=true;stageContext.imageSmoothingQuality='high';stageContext.drawImage(compositeCanvas,0,0,stage.width,stage.height);}if(editingFraming&&framingDraft?.role==='output-view')frameEditor.showRenderedPreview(stage);return;
+  if(stage.width===1280&&stage.height===720)stageContext.putImageData(nativePixels,0,0);else{compositeContext.putImageData(nativePixels,0,0);stageContext.globalCompositeOperation='copy';stageContext.imageSmoothingEnabled=true;stageContext.imageSmoothingQuality='high';stageContext.drawImage(compositeCanvas,0,0,stage.width,stage.height);}if(editingFraming&&framingDraft?.role==='output-view')frameEditor.showRenderedPreview(stage);return;
  }
  if(clipPlayer&&!nativeNeutral){const frame=clipPlayer.sample(t),atlas=clipImages[frame.clipId];if(!atlas)return;const r=frame.sourceRect;
   sensorContext.globalCompositeOperation='source-over';sensorContext.fillStyle='#101111';sensorContext.fillRect(0,0,320,180);sensorContext.drawImage(atlas,r.x,r.y,r.width,r.height,0,0,320,180);
@@ -260,7 +251,7 @@ async function mount(documentData:AvatarDocument,width:number,height:number,fps:
    const loading=loadClipBitmaps(documentData,native,generation);pendingClipBitmapLoad=loading;let loaded:Record<string,ImageBitmap>;
    try{loaded=await loading;}finally{if(pendingClipBitmapLoad===loading)pendingClipBitmapLoad=undefined;}
    if(generation!==avatarResourceGeneration){for(const bitmap of Object.values(loaded))bitmap.close();throw new Error('人物載入已取消。');}clipImages=loaded;
-   if(documentData.scene?.modelSpace==='full-scene-v1'){const full=await window.belka.getSourceScene(documentData.scene.id);if(generation!==avatarResourceGeneration)throw new Error('人物載入已取消。');if(!full||full.kind!=='layers')throw new Error('無法載入人物場景，已保留原資料。');nativeSceneSize={width:full.width,height:full.height};}
+   if(documentData.scene?.modelSpace==='full-scene-v1'){const full=await window.belka.getSourceScene(documentData.scene.id);if(generation!==avatarResourceGeneration)throw new Error('人物載入已取消。');if(!full||full.kind!=='layers')throw new Error('無法載入人物場景，已保留原資料。');sceneCrop=createSceneCrop(full.width,full.height);}
    if(native){nativeBackground=clipImages['body-background'];nativeNeutral=clipImages['native-neutral'];if(nativeNeutral?.width!==1280||nativeNeutral.height!==720)throw new Error('原生中性畫面尺寸不符，請重新製作動態。');nativePixels=new ImageData(1280,720);}configureCameraTexture(cameraTexture);configureSignal(signalArtifacts);configureBody(documentData);
    if(handoff&&handoff.controller.body&&!bodyGpu&&[handoff.controller.body.from.x,handoff.controller.body.from.y,handoff.controller.body.to.x,handoff.controller.body.to.y].some(value=>value!==0))throw new Error('無法保留目前身體姿勢，已保留切換前畫面。');
    clipPlayer=createClipPlayer(documentData.motionBundle,{idleEpochSeconds:clipEpoch,seed:documentData.seed,outputFps:fps,blinkEnabled:naturalBlinkEnabled,eyesFollowHead:latestEyesFollowHead,expressionLevel:control?activeAvatarExpression(control):documentData.motionBundle.manifest.preparation.expression_profile?.level??0,requireConsistentExpression:true});

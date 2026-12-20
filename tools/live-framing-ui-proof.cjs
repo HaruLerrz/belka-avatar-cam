@@ -4,9 +4,51 @@ module.exports = async function liveFramingProof({js, check, win, evidence}) {
   evidence.proofMode='live-framing';
   const results=await js('('+browserChecks.toString()+')()');
   for(const result of results)check(result.name,result.ok);
+  // Replay interpolation in Chromium, not just rectangle math. Use the
+  // real post-composition sampler in the same offline, hidden renderer.
+  const built=await require('esbuild').build({
+    stdin:{resolveDir:require('node:path').resolve(__dirname,'..'),loader:'ts',contents:
+      "export {createSceneCrop} from './apps/desktop/scene-crop.ts';"+
+      "export {sceneContentRect} from './packages/avatar-core/src/scene-view.ts';"},
+    platform:'browser',format:'iife',globalName:'sampler',write:false,bundle:true
+  });
+  const samples=await js('(()=>{'+built.outputFiles[0].text+'\nreturn ('+sampleEdges.toString()+')(sampler)})()');
+  for(const item of samples)check(item.name,item.bad===0,item);
   check('Hidden controller only',!win.isVisible());
   check('No unhandled renderer errors',await js('window.__miniProof.errors.length===0'));
 };
+
+function sampleEdges({createSceneCrop,sceneContentRect}){
+  const results=[];
+  const input=document.createElement('canvas'), output=document.createElement('canvas');
+  input.width=output.width=1280;
+  input.height=output.height=720;
+  const g=input.getContext('2d',{willReadFrequently:true});
+  const target=output.getContext('2d',{willReadFrequently:true});
+  for(const [w,h] of [[960,720],[1280,720],[1280,540],[1123,843],[2239,889]]){
+    const bounds=sceneContentRect(w,h), sample=createSceneCrop(w,h);
+    g.fillStyle='#ff00ff';g.fillRect(0,0,1280,720);
+    const frame=g.getImageData(0,0,1280,720);
+    // Every pixel in a uniform scene must stay uniform. A one-pixel
+    // interpolated fringe is detectable even at subpixel crop positions.
+    for(const [pass,green] of [212,131,80].entries()){
+      g.fillStyle='rgb(19,'+green+',67)';
+      g.fillRect(bounds.x,bounds.y,bounds.width,bounds.height);
+      frame.data.set(g.getImageData(0,0,1280,720).data);
+      const revision=pass<2?{}:undefined;
+      let bad=0,views=0;
+      for(const zoom of [1,1.1,3])for(const cx of [0,1])for(const cy of [0,1]){
+        const data=sample(frame,{cx,cy,zoom},target,revision);
+        views++;
+        for(let i=0;i<data.length;i+=4){
+          if(data[i]!==19||data[i+1]!==green||data[i+2]!==67||data[i+3]!==255)bad++;
+        }
+      }
+      results.push({name:w+'×'+h+' clamps scaled pixels, pass '+(pass+1),views,bad});
+    }
+  }
+  return results;
+}
 
 async function browserChecks() {
   const {emit}=window.__miniProof;
